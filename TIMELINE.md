@@ -6,6 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 15:49 — Stage FX and the events module are live on the server 🚀
+- **NibiruEvents 0.2.0 is on blocky.** The server was restarted (Askarion and xScriN_ were online) and started cleanly: the core lists it as the module `events`, all 30 stage fixtures found their place on the main stage, and the demo shows loaded.
+- A full backup of the world and plugins was taken right before (`backup-pre-events-0.2.0-…tar.gz` in the server folder).
+- Try it in-game (op): `/ne fixture flames fire chase`, `/ne fixture heads sweep`, `/ne show play pyro-demo`, `/ne blackout`.
+- **Still missing:** our textures (laser beams, light cones, CO2 cloud) are not in the server texture pack yet, so those show as placeholder blocks until the pack is rebuilt with `/nibiru pack build`. Flames, smoke particles, fireworks and the real light on the floor work without it.
+- The server really runs **Paper 26.4** (checked in the log). The module is built for 26.3 and runs fine on 26.4.
+
 ### 15:30 — The events module is plugged into the core (NibiruCore 0.4.0) 🔌
 - NibiruEvents now **registers itself as the `events` module** of ey's core. `/nibiru modules` lists it, and every `/ne` command also works as `/nibiru events …`.
 - What it shares with the core:
@@ -16,7 +23,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
   - **Shows seen per player:** ready for the passport in the menus.
   - **One texture pack:** sent by the core, so there is never a second pack.
 - Without the core on the server, NibiruEvents works on its own exactly as before.
-- Note: this module builds against Paper 26.3, as Askarion asked, while [SERVER.md](docs/SERVER.md) still lists the server on 26.4. **To confirm which version the server runs before the first deploy.**
+- Note: this module builds against Paper 26.3; the server runs 26.4 (confirmed at the 15:49 deploy), where it works too.
 - 23 automatic tests pass. **Not yet tested on the server.** Details: [EVENTS-MODULE.md](docs/EVENTS-MODULE.md#with-nibirucore-the-events-module).
 ### 15:22 — Stage FX on the music: flames, fireworks, CO2, lasers, lights (written, not deployed yet) 🔥🎆
 - The main stage now has a festival rig on the stage itself. It is controlled from shows, on the beat of the music:
