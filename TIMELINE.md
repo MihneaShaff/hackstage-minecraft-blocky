@@ -60,6 +60,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Giant chess:** right click the white or black podium to play, with real rules and big pieces. If nobody joins in 10 seconds you play against an NPC. Points: 40 for beating a player, 30 for beating the NPC, 3 times a day.
 - **Maze:** step on the start mat; a timer starts. Collect 3 crystals only you can see, reach the lit centre, get points and a place on the best-times board. The guide at the entrance explains it; SHIFT + click him for lantern mode (dark, +10 points).
 
+### 23:01 — Lunapark rides and roller rink work (0.7.4)
+- Right click the sign at the entrance of each ride: **Ferris wheel** (one 90-second turn), **carousel** (bobbing horses, waltz), **drop tower** (lift, 3-2-1, free fall, soft brake), **bumper cars** (drive with W/A/S/D, SPACE honks, NPC cars join when few people are there), **roller coaster** (2 laps), **swing ride**. SHIFT gets you off safely at the exit.
+- **Roller rink:** walking through the gate gives you skates (faster, slippery). Laps are timed: 3 points a lap, up to 10 laps a day, a 10-point bonus for the day's record. Disco lights and music while someone skates.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
