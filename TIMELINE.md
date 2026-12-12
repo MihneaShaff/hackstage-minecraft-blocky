@@ -56,6 +56,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Central stage:** the DJ now has a real DJ booth instead of the FOH desk.
 - Flight case lids in the backstage no longer flicker.
 
+### 22:59 — Giant chess and the maze are playable (0.7.3)
+- **Giant chess:** right click the white or black podium to play, with real rules and big pieces. If nobody joins in 10 seconds you play against an NPC. Points: 40 for beating a player, 30 for beating the NPC, 3 times a day.
+- **Maze:** step on the start mat; a timer starts. Collect 3 crystals only you can see, reach the lit centre, get points and a place on the best-times board. The guide at the entrance explains it; SHIFT + click him for lantern mode (dark, +10 points).
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
