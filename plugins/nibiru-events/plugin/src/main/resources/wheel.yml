@@ -1,0 +1,38 @@
+# Roata norocului NEBUNIRU: the prize wheel website (docs/PRIZE-WHEEL.md).
+# Players get a personal link with /ne site, sign in on the site and spend their points on spins.
+site:
+  enabled: true
+  bind: "0.0.0.0"
+  port: 7010
+  # The address players open; /ne site links go here (it replaces points.website-url from activations.yml).
+  public-url: "http://localhost:7010/"
+  session-hours: 12
+
+cost: 50            # points per spin
+daily-spins: 5      # spins per player per day (Europe/Bucharest day)
+
+# Drawn clockwise from the top pointer, in this order. weight = relative chance.
+# voucher: true gives a code (NBR-XXXX-XXXX). points: given back in the game. daily-stock: how many a day for everyone
+# (0 = no limit); when a prize is out of stock the spin gives the fallback prize instead.
+fallback: d10
+segments:
+  - {id: promenada4, short: "4 BILETE PROMENADA", title: "4 bilete gratis pe Promenada NEBUNIRU", icon: ticket4, color: "#f5b014", weight: 1, voucher: true, daily-stock: 2,
+     description: "Patru intrari pe Promenada NEBUNIRU, pentru tine si gasca ta."}
+  - {id: bilet, short: "BILET GRATIS", title: "Bilet gratis la NIBIRU", icon: ticket, color: "#ff5fb0", weight: 2, voucher: true, daily-stock: 3,
+     description: "Un bilet de o zi la festival, din partea noastra."}
+  - {id: d30, short: "-30% BILET", title: "30% reducere la biletul NIBIRU", icon: percent, color: "#8a3ffc", weight: 6, voucher: true,
+     description: "Cod de reducere de 30% la un bilet NIBIRU."}
+  - {id: d20, short: "-20% CONCERTE", title: "20% reducere la biletele de concert", icon: percent, color: "#43e0ff", weight: 10, voucher: true,
+     description: "Cod de reducere de 20% la biletele de concert NIBIRU."}
+  - {id: party, short: "INTRARE PARTY", title: "Intrare gratuita la un after party NIBIRU", icon: party, color: "#e03ac8", weight: 4, voucher: true, daily-stock: 10,
+     description: "Intri gratis la unul dintre after party-urile festivalului."}
+  - {id: vip, short: "ZI VIP", title: "O zi cu acces in zona VIP", icon: vip, color: "#ff8a3d", weight: 2, voucher: true, daily-stock: 3,
+     description: "Acces o zi in zona VIP, langa scena principala."}
+  - {id: d10, short: "-10% BILET", title: "10% reducere la biletul NIBIRU", icon: percent, color: "#7ee04a", weight: 20, voucher: true,
+     description: "Cod de reducere de 10% la un bilet NIBIRU."}
+  - {id: tricou, short: "TRICOU", title: "Tricou NEBUNIRU", icon: shirt, color: "#f5f1ea", weight: 5, voucher: true, daily-stock: 20,
+     description: "Tricoul oficial NEBUNIRU, il ridici de la standul de merch."}
+  - {id: puncte, short: "+25 PUNCTE", title: "25 de puncte inapoi in joc", icon: coin, color: "#f5b014", weight: 25, points: 25,
+     description: "Primesti 25 de puncte inapoi, direct in cont."}
+  - {id: retry, short: "MAI INCEARCA", title: "Mai incearca", icon: retry, color: "#3a2a5c", weight: 25,
+     description: "De data asta nu. Mai aduna puncte si invarte iar!"}

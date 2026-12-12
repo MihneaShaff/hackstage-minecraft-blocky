@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140a26">
+  <title>Roata norocului NEBUNIRU</title>
+  <link rel="icon" href="assets/mascot.png">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="bar">
+    <div class="brand"><img src="assets/mascot.png" alt="">NEBUNIRU</div>
+    <div id="account" hidden>
+      <strong class="balance"><span id="coin"></span><span id="amount"></span> <small>puncte</small></strong>
+      <span id="avatar"></span><b id="name"></b>
+      <button id="logout">Iesi</button>
+    </div>
+  </div></header>
+  <main>
+    <div class="intro">
+      <h1>Roata <em>norocului</em><span id="suffix"> NEBUNIRU</span></h1>
+      <div id="stats" hidden>
+        <span id="price"></span><span id="today"></span>
+      </div>
+      <div id="note" role="status">Se incarca...</div>
+    </div>
+    <section class="stage" aria-label="Roata">
+      <div class="wheel">
+        <div class="disc">
+          <svg id="rotor" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
+          <div id="lights"></div>
+          <button id="spin" disabled aria-label="Invarte roata" aria-describedby="reason">INVARTE</button>
+          <svg class="pointer" viewBox="0 0 64 78" aria-hidden="true">
+            <defs><linearGradient id="pin" x2="0" y2="1"><stop stop-color="#fff68a"/><stop offset=".5" stop-color="#ffb31e"/><stop offset="1" stop-color="#ff6515"/></linearGradient></defs>
+            <path d="M5 30a27 27 0 1 1 54 0Q58 40 35 73Q32 77 29 73Q6 40 5 30" fill="url(#pin)" stroke="#fff9db" stroke-width="4"/>
+            <circle cx="32" cy="29" r="13" fill="#c4530d"/><circle cx="32" cy="30" r="10" fill="#fff5be"/>
+          </svg>
+        </div>
+        <button id="sound" aria-label="Sunet"></button>
+      </div>
+      <p id="reason" role="status"></p>
+    </section>
+    <aside>
+      <section id="steps" hidden>
+        <h2>Cum joci?</h2>
+        <ol>
+          <li>Joaca pe serverul NEBUNIRU si aduna puncte la activari.</li>
+          <li>Scrie <code>/ne site</code> in chat.</li>
+          <li>Apasa linkul primit: te duce aici, deja logat.</li>
+        </ol>
+      </section>
+      <section class="panel">
+        <nav aria-label="Informatii">
+          <button id="prizes" aria-pressed="true">Premii</button>
+          <button id="history" hidden>Premiile mele</button>
+          <button id="earn" hidden>Cum castig puncte</button>
+        </nav>
+        <div id="list" tabindex="0"></div>
+      </section>
+    </aside>
+  </main>
+  <footer>NEBUNIRU - festivalul NIBIRU in Minecraft &middot; Hackstage 2026 &middot; Demo: codurile se activeaza dupa lansare.</footer>
+  <dialog aria-labelledby="title">
+    <button id="close" aria-label="Inchide">&times;</button>
+    <div id="result" aria-live="polite"></div>
+    <button id="done">Inapoi la roata</button>
+    <canvas aria-hidden="true"></canvas>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -90,6 +90,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - A soft-play floor, a padded wall with two entrances, lights, a rules board, an instructor who explains the game and a kid cheering.
 - `main` on GitHub now has everything from the feature branch, including the new README.
 
+### 00:34 — Prize wheel website (Roata norocului)
+- **New website** where players spend their in-game points on a prize wheel. You sign in with no password: type `/ne site` in the game and click the link.
+- A spin costs 50 points, at most 5 a day. Prizes: 4 free tickets for Promenada NEBUNIRU, a free NIBIRU ticket, 30% / 20% (concerts) / 10% off, free after party entry, a VIP day, a NEBUNIRU T-shirt, 25 points back, or try again. Each prize shows its odds, and the rare ones have a daily stock.
+- Voucher prizes get a code (`NBR-XXXX-XXXX`), shown on the site and in the game chat. "Premiile mele" keeps them all.
+- Built with Codex (the page) and Claude (the server part, checks). It looks like a festival app, works on phones, and has a demo mode (`?demo`).
+- Prize wheel test address [REDACTED]. The codes are for demonstration only.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.

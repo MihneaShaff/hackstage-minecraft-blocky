@@ -335,6 +335,11 @@ public final class PointsService {
         }
     }
 
+    /** Points /ne site links somewhere else (the prize wheel site sets its own address). */
+    public void setWebsiteUrl(String url) {
+        websiteUrl = url;
+    }
+
     /** The website address players get links to. */
     public String websiteUrl() {
         return websiteUrl;

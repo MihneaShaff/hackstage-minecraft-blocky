@@ -13,6 +13,8 @@ tasks.processResources {
     val props = mapOf("version" to project.version)
     inputs.properties(props)
     filesMatching("plugin.yml") { expand(props) }
+    // The prize wheel website (repo web/, made with Codex) is served from the jar by ro.nibiru.events.web.WheelSite.
+    from(rootProject.file("../../web")) { into("web"); exclude("README.md") }
 }
 
 // Pluginul final include si clasele din :api, ca sa fie un singur jar: NibiruEvents-<versiune>.jar

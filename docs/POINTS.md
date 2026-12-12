@@ -23,6 +23,8 @@ A small gold coin, the balance and the word "puncte", near the top right of the 
 - Without the resource pack (it failed or was declined), the counter shows centred at the top as `★ 125 puncte`, with a thin white bar.
 - The counter takes the first boss bar row, so other boss bars show one row lower.
 
+> **The website exists now:** the prize wheel ([PRIZE-WHEEL.md](PRIZE-WHEEL.md)) runs inside NibiruEvents at `http://localhost:7010/`. `/ne site` links go there (`wheel.yml` `site.public-url` replaces `website-url`), and it spends points directly, without the server-to-server API below.
+
 ## The personal website link
 
 `/ne site` sends the player a clickable **[Deschide contul meu NIBIRU]**. The link opens the website already signed in to *that* Minecraft account.

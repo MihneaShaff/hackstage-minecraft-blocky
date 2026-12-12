@@ -53,6 +53,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     /** Fisierele de configurare copiate la prima pornire in plugins/NibiruEvents/. */
     private static final List<String> DEFAULT_FILES = List.of(
             "config.yml",
+            "wheel.yml",
             "brands.yml",
             "zones.yml",
             "events.yml",
@@ -91,6 +92,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private PointsService points;
     private PointsHud pointsHud;
     private PointsApi pointsApi;
+    private ro.nibiru.events.web.WheelSite wheelSite;
     private ScreenService screens;
     private LifeService life;
     private VenueService venues;
@@ -190,6 +192,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         points = new PointsService(getLogger(), analytics, timezone);
         pointsHud = new PointsHud(this, points);
         pointsApi = new PointsApi(this, points);
+        wheelSite = new ro.nibiru.events.web.WheelSite(this, points, timezone);
         screens = new ScreenService(this, zones);
         screens.setContext(screenContext());
         life = new LifeService(this, zones, analytics, timezone);
@@ -408,6 +411,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (pointsApi != null) {
             pointsApi.stop();
         }
+        if (wheelSite != null) {
+            wheelSite.stop();
+        }
         if (pointsHud != null) {
             pointsHud.shutdown();
         }
@@ -465,6 +471,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         points.load(pointsYaml, new File(data, "data/points"));
         pointsHud.load(pointsYaml == null ? null : pointsYaml.getConfigurationSection("hud"));
         pointsApi.load(pointsYaml == null ? null : pointsYaml.getConfigurationSection("api"), new File(data, "data/points"));
+        wheelSite.load(new File(data, "wheel.yml"), new File(data, "data/wheel"));
         activations.load(activationsYaml, new File(data, "data/activation-plays.yml"));
         reports.load(getConfig().getConfigurationSection("reports"));
         life.load(new File(data, "life.yml"), new File(data, "data/life-seen.yml"));
