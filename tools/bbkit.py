@@ -232,6 +232,42 @@ class Animation:
         return keys[0][times[-1]]
 
 
+def load(path):
+    """A saved .bbmodel as a Model again, for rendering (its textures are already baked)."""
+    doc = json.loads(Path(path).read_text())
+    m = Model(doc["name"])
+    sheet = Image.open(io.BytesIO(base64.b64decode(doc["textures"][0]["source"].split(",", 1)[1]))).convert("RGBA")
+    cubes, groups = {e["uuid"]: e for e in doc["elements"]}, {g["uuid"]: g for g in doc["groups"]}
+
+    def walk(node, parent):
+        g = groups[node["uuid"]]
+        b = (parent or m).bone(g["name"], g["origin"], g["rotation"])
+        for kid in node["children"]:
+            if isinstance(kid, dict):
+                walk(kid, b)
+                continue
+            e, faces = cubes[kid], {}
+            for f, face in e["faces"].items():
+                if face["texture"] is not None:
+                    u0, v0, u1, v1 = face["uv"]
+                    box = (int(u0), int(v0), max(int(u0) + 1, math.ceil(u1)), max(int(v0) + 1, math.ceil(v1)))
+                    faces[f] = "_".join(map(str, box))
+                    m.materials.setdefault(faces[f], sheet.crop(box))
+            b.cube(e["from"], e["to"], faces, e.get("rotation", (0, 0, 0)), e["origin"], "fit", e["light_emission"], e["inflate"])
+
+    for node in doc["outliner"]:
+        walk(node, None)
+    names = {b.uuid: b.name for b in m.bones.values()}
+    for a in doc["animations"]:
+        anim = m.animation(a["name"], a["length"], a["loop"])
+        for uid, track in a["animators"].items():
+            for k in track["keyframes"]:
+                point = tuple(float(k["data_points"][0][c]) for c in "xyz")
+                keys, _ = anim.tracks.setdefault(names.get(uid, track["name"]), {}).setdefault(k["channel"], ({}, k["interpolation"]))
+                keys[k["time"]] = point
+    return m
+
+
 class Model:
     def __init__(self, name):
         assert name.replace("_", "").isalnum() and name == name.lower(), "model ids are lowercase a-z0-9_"
@@ -500,8 +536,9 @@ class Model:
             walk(b, np.eye(4))
         return out
 
-    def render(self, path, yaw=35, pitch=20, size=900, anim=None, time=0, background="#aecbe8", player=True, zoom=1.0):
-        """Orthographic picture. yaw 0 looks at the north (front) face, 180 at the back. `player` adds a 1.8 m person for scale."""
+    def render(self, path, yaw=35, pitch=20, size=900, anim=None, time=0, background="#aecbe8", player=True, zoom=1.0, camera=None):
+        """Orthographic picture. yaw 0 looks at the north (front) face, 180 at the back. `player` adds a 1.8 m person for scale.
+        Returns the camera (scale, centre); pass it to the next render to keep frames of an animation aligned."""
         sheet, place = self._atlas()
         tex = np.asarray(sheet, float)
         quads = self._quads(place, anim, time)
@@ -520,6 +557,7 @@ class Model:
             low, high = np.minimum(low, p2.min(0)), np.maximum(high, p2.max(0))
         s = size * 0.92 / max(high[0] - low[0], high[1] - low[1]) * zoom
         cx, cy = (low[0] + high[0]) / 2, (low[1] + high[1]) / 2
+        s, cx, cy = camera or (s, cx, cy)
         img = np.ones((size, size, 3)) * np.array(rgb(background))
         depth = np.full((size, size), -1e9)
         sun = np.array([-0.35, 0.8, -0.5])
@@ -564,3 +602,4 @@ class Model:
             depth[y0:y1, x0:x1][solid] = z[solid]
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(img.clip(0, 255).astype("uint8")).save(path)
+        return s, cx, cy

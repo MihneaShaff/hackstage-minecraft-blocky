@@ -102,8 +102,7 @@ final class Screens {
         Body page = new Body(words.build(), BODY);
         if (v.art()) {
             List<Glyphs.Pin> pins = festival.stampPlaces().stream().map(p -> new Glyphs.Pin(p.x(), p.z(), p.color())).toList();
-            page = new Body(Component.text().append(glyphs.map(pins, new Glyphs.Pin(v.x(), v.z(), NamedTextColor.WHITE)),
-                    Component.newline(), Component.newline(), page.text()).build(), BODY);
+            page = new Body(Component.text().append(glyphs.map(pins, new Glyphs.Pin(v.x(), v.z(), NamedTextColor.WHITE)), Component.newline()).build(), page.text(), BODY);
         }
         List<Button> buttons = festival.stampPlaces().stream().map(p -> place(p, THIRD, v)).toList();
         return new Screen("map", title(v, "map", text(v, "map.title")), List.of(page), List.of(), buttons, 3, back(v, "hub"));
@@ -214,7 +213,7 @@ final class Screens {
                 Placeholder.unparsed("total", String.valueOf(all.size())));
         Component hint = text(v, missing.isEmpty() ? "passport.done" : "passport.hint");
         List<Body> body = new ArrayList<>();
-        body.add(v.art() ? new Body(Component.text().append(stampPage(all, v), Component.newline(), Component.newline(), progress).build(), BODY) : new Body(progress, BODY));
+        body.add(v.art() ? new Body(Component.text().append(stampPage(all, v), Component.newline()).build(), progress, BODY) : new Body(progress, BODY));
         List<Button> buttons = new ArrayList<>();
         for (Place p : missing.subList(0, Math.min(MISSING_SHOWN, missing.size()))) buttons.add(place(p, THIRD, v));
         if (buttons.isEmpty()) buttons.add(new Button(label(v, "map", text(v, "map.title")), null, HALF, Action.of(Verb.OPEN, "map")));
@@ -259,7 +258,7 @@ final class Screens {
                 : new Button(label(v, "play", text(v, "tour.next")), Lang.parse(festival.places().get(festival.tour().get(stop + 1)).name().in(v.romanian())),
                 WIDE, Action.of(Verb.TOUR, String.valueOf(stop + 1)));
         Button exit = new Button(label(v, last ? "back" : "close", text(v, last ? "close" : "tour.stop")), null, WIDE, Action.of(Verb.CLOSE));
-        return new Screen("tour", title(v, p.icon(), title), body, List.of(), List.of(next), 1, exit);
+        return new Screen("tour", title(v, p.icon(), title), body, List.of(), List.of(next), 1, exit, p.id());
     }
 
     private Screen settings(Viewer v) {
@@ -330,7 +329,7 @@ final class Screens {
 
     /** A picture with its words in one block: separate blocks cost 18 px of window height each. */
     private Body under(Component glyph, int height, Component words) {
-        return new Body(Component.text().append(glyph, Glyphs.clear(height), Component.newline(), words).build(), BODY);
+        return new Body(Component.text().append(glyph, Glyphs.clear(height)).build(), words, BODY);
     }
 
     private Button back(Viewer v, String to) {
