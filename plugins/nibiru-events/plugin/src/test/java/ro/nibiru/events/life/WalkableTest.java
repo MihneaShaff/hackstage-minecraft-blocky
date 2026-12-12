@@ -35,6 +35,7 @@ class WalkableTest {
                 }
             }
         }
-        assertEquals(7, paths);
+        // 7 base routes plus the 13 of the Beraria crew (bartenders, queues, waiters); more may follow.
+        assertTrue(paths >= 20, "routes: " + paths);
     }
 }

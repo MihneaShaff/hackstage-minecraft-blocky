@@ -64,6 +64,7 @@ Every new command goes in this table, in the same commit.
 | `/ne fool build`, `status`, `restore` | admin | Open, inspect or restore [The Fool](LANDMARKS.md). |
 | `/ne central build`, `status`, `restore` | admin | Open, inspect or restore [Central Stage](CENTRAL-STAGE.md). |
 | `/ne vip build`, `status`, `restore` | admin | Open, inspect or restore both [VIP lounges](VIP.md). Guest access uses `nibiru.events.vip`. |
+| `/ne beraria build`, `status`, `restore` | admin | Open, inspect or restore the [Beraria](BERARIA.md) overlay: three alcohol-free bars, the small concert stage with its house band, tables and guests. |
 | `/ne show play central-stage-demo` | admin | Run the 20-second central lighting rehearsal. |
 | `/ne preset skyline` | admin | Fire a pink heart between two cyan chrysanthemums behind Arena A. |
 | `/ne life list` | admin | Living zones, NPCs, active or not ([ZONE-LIFE.md](ZONE-LIFE.md)) |
