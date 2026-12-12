@@ -32,7 +32,7 @@ import ro.nibiru.events.fx.Colors;
  *
  * <p>Actiuni: {@code launch}, {@code comet} (doar dara), {@code mine} (jerba de la sol).
  * Parametri: shell (peony, chrysanthemum, willow, palm, ring, crossette, strobe, crackle, salute), shape
- * (forma vanilla, suprascrie shell-ul), height (implicit 84), diameter (20-40), flight, color / colors, fade, spread, sound.
+ * (forma vanilla, suprascrie shell-ul), height (implicit 44), diameter (20-40), flight, color / colors, fade, spread, sound.
  */
 final class FireworkDriver implements FixtureDriver {
 
@@ -66,7 +66,7 @@ final class FireworkDriver implements FixtureDriver {
 
     private void launch(Run run, Location at, FixtureAction action, boolean burst) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        double height = action.number("height", burst ? 84 : 40);
+        double height = action.number("height", burst ? 44 : 40);
         double spread = action.number("spread", 0);
         int flight = flightTicks(action);
         Location base = at.clone().add(0, 0.5, 0);

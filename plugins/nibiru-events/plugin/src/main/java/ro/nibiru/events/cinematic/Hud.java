@@ -1,312 +1,251 @@
 package ro.nibiru.events.cinematic;
 
+import java.time.Duration;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import net.kyori.adventure.bossbar.BossBar;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextComponent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.ShadowColor;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
-import org.bukkit.Color;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import net.kyori.adventure.title.Title;
 import org.bukkit.World;
-import org.bukkit.entity.BlockDisplay;
-import org.bukkit.entity.Display;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.TextDisplay;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.util.Transformation;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
-import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 /**
- * The cinematic's on-screen layer, drawn with display entities that only the viewer sees instead of the HUD (titles,
- * boss bars, action bar). So F1 hides the game's HUD (boss bars, points, hotbar, chat) while the cinematic's own
- * black bars, framed texts and fades stay. Every element rides the camera entity as a passenger, so the client puts
- * it exactly where the camera is on every frame (no separate interpolation, no wobble), and is billboarded
- * ({@code CENTER}: oriented like the camera). Its place on screen is the transformation's translation in that
- * billboard frame: +x right, +y up, -z in front of the camera.
+ * The cinematic's on-screen layer, drawn in the game's own HUD with the resource pack's {@code nibiru:cine*} fonts,
+ * so it is glued to the screen and can never shake (the earlier version used display entities in the world, which the
+ * client moved a little out of step with the camera).
  *
- * <p>Screen units: the visible half-height at distance 1 for the default 70 degree FOV is {@link #HALF_H}; layout
- * assumes 16:9. A larger FOV only makes the bars a bit thinner, never leaves a gap (they reach past the edges).
+ * <ul>
+ *   <li><b>Top black bar, chapter tag, fades</b>: the name of a boss bar only the viewer sees. A boss bar's text line
+ *   starts 3 px from the top of the screen; glyphs with their own ascent draw the bar (44 px from the top edge), the
+ *   chapter centred inside it, and a full-screen black glyph in five opacities for fades.</li>
+ *   <li><b>Bottom black bar and info texts</b>: the action bar, re-sent every tick. Its line starts 72 px above the
+ *   bottom; glyphs pushed down draw the bar (the bottom 44 px) and up to three text lines inside it, left or right,
+ *   with a pink accent.</li>
+ *   <li><b>Titles</b>: the vanilla title (the subtitle line, twice the normal size, in the middle of the screen); a
+ *   title's second line is shown as a caption in the bottom bar.</li>
+ * </ul>
+ *
+ * Every piece is followed by negative space so the whole line has zero width, which keeps it anchored at the centre
+ * of the screen. F1 hides the HUD, so the cinematic is recorded <b>without</b> F1; the viewer's other boss bars are
+ * hidden for the duration and shown again at the end. Positions assume the side texts start 206 GUI px from the
+ * centre, which fits every GUI scale at 1920x1080 and 2560x1440.
  */
 final class Hud {
 
-    static final double HALF_H = Math.tan(Math.toRadians(35)); // 0.700
-    static final double HALF_W = HALF_H * 16 / 9;               // 1.245
-    /** Half the height of the picture between the black bars (2.39:1 inside 16:9). */
-    static final double INNER = HALF_H * (16.0 / 9) / 2.39;     // 0.521
-    private static final double PX = 0.025;                     // a font pixel, in blocks, at scale 1
+    private static final Key CINE = Key.key("nibiru", "cine");
+    private static final Key TOP = Key.key("nibiru", "cine_top");
+    /** Advance of each character from 0x20 to 0x7E in vanilla's ascii.png, as digits ('0' + advance). */
+    private static final String ADVANCE =
+            "42466662444626266666666666225656766666666466666666666666666464663666665662653666666646666664247";
+    private static final int SIDE = 206;
+    private static final int TOP_BAR = 1408;    // width of one top-bar glyph (advance + 1)
+    private static final int BOTTOM_BAR = 1536; // width of one bottom-bar glyph
+    private static final int FADE = 1024;       // width of one fade glyph
 
-    private final Plugin plugin;
     private final Player viewer;
-    private final List<Element> elements = new ArrayList<>();
-    private final Element fade;
-    private Element title;
-    private Element subtitle;
-    private Element panel;
-    private Element chapter;
-    private int teleportTicks;
+    private final BossBar bar = BossBar.bossBar(Component.empty(), 0f, BossBar.Color.YELLOW, BossBar.Overlay.PROGRESS);
+    private final Set<BossBar> hidden = new LinkedHashSet<>();
+    private Component chapter;
+    private int chapterWidth;
+    private List<Line> panel = List.of();
+    private boolean panelRight;
+    private long panelUntil;
+    private List<Line> caption = List.of();
+    private long captionFrom;
+    private long captionUntil;
+    private double black = 1;
+    private Component lastName;
 
-    private org.bukkit.entity.Entity vehicle;
-
-    Hud(Plugin plugin, Player viewer, org.bukkit.entity.Entity camera, boolean letterbox) {
-        this.plugin = plugin;
-        this.viewer = viewer;
-        this.vehicle = camera;
-        this.teleportTicks = 0;
-        Location at = camera.getLocation();
-        if (letterbox) {
-            double h = 0.8;
-            elements.add(bar(at, INNER + h / 2, h));
-            elements.add(bar(at, -INNER - h / 2, h));
-        }
-        fade = text(at, " ", 0, -18, 0.6, 60, 0xFF000000, false); // ~15 blocks tall from its bottom edge: centred
-        fade.alpha = 1; // start from black
-        fade.apply();
+    private record Line(Component text, int width) {
     }
 
-    /** Moves every element onto a new camera entity (after the old one died). */
-    void mount(org.bukkit.entity.Entity camera) {
-        vehicle = camera;
-        for (Element e : elements) {
-            if (e.display.isValid()) camera.addPassenger(e.display);
-        }
+    Hud(Plugin plugin, Player viewer, Entity camera, boolean letterbox) {
+        this.viewer = viewer;
+        viewer.showBossBar(bar);
+        tick(null, null, 0);
+    }
+
+    /** Nothing rides the camera any more. */
+    void mount(Entity camera) {
     }
 
     // ------------------------------------------------------------------ content
 
-    void title(Component text, Component sub, long now, double fadeIn, double stay, double fadeOut) {
-        remove(title);
-        remove(subtitle);
-        title = text(viewerLocation(), "", 0, 0.03, 1.0, 0.5, 0, true);
-        title.text = text;
-        title.timed(now, fadeIn, stay, fadeOut);
-        subtitle = text(viewerLocation(), "", 0, -0.075, 1.0, 0.2, 0, true);
-        subtitle.text = sub;
-        subtitle.timed(now, fadeIn, stay, fadeOut);
+    void title(String title, String sub, long now, double fadeIn, double stay, double fadeOut) {
+        Component t = Text.mm(clean(title).replace("<b>", "").replace("</b>", ""), viewer);
+        viewer.showTitle(Title.title(Component.empty(), t,
+                Title.Times.times(ms(fadeIn), ms(stay), ms(fadeOut))));
+        caption = sub == null || sub.isBlank() ? List.of() : lines(sub);
+        captionFrom = now + (long) (fadeIn * 1000);
+        captionUntil = now + (long) ((fadeIn + stay) * 1000);
     }
 
-    /** A framed text box at the bottom left (or right) of the picture, above the bar. */
-    void panel(Component text, long now, double seconds, boolean right) {
-        remove(panel);
-        double scale = 0.16;
-        int lineWidth = 250;
-        double width = (Math.min(lineWidth, Measure.width(plain(text))) + 6) * PX * scale;
-        double x = right ? HALF_W - 0.08 - width / 2 : -HALF_W + 0.08 + width / 2;
-        panel = text(viewerLocation(), "", x, -INNER + 0.05, 1.0, scale, 0xC8140A2A, true);
-        panel.lineWidth = lineWidth;
-        panel.left = true;
-        panel.text = Component.text(" ").append(text).append(Component.text(" "));
-        panel.timed(now, 0.35, Math.max(0.5, seconds - 0.7), 0.35);
+    /** Up to three lines in the bottom bar, at the left (or right) of the picture. */
+    void panel(String text, long now, double seconds, boolean right) {
+        panel = lines(text);
+        panelRight = right;
+        panelUntil = now + (long) (seconds * 1000);
     }
 
-    /** The small chapter tag at the top left, under the bar. Stays until the next chapter. */
-    void chapter(Component text, long now) {
-        remove(chapter);
-        if (text == null) {
+    /** The chapter tag, centred in the top bar. Stays until the next chapter. */
+    void chapter(String text, long now) {
+        if (text == null || text.isBlank()) {
+            chapter = null;
             return;
         }
-        double scale = 0.13;
-        double width = (Measure.width(plain(text)) + 6) * PX * scale;
-        chapter = text(viewerLocation(), "", -HALF_W + 0.08 + width / 2, INNER - 0.05 - 10 * PX * scale, 1.0, scale,
-                0x80140A2A, true);
-        chapter.text = text;
-        chapter.timed(now, 0.5, 1e9, 0.5);
+        Line l = line(text, TOP);
+        chapter = l.text();
+        chapterWidth = l.width();
     }
 
     /** 0 = clear, 1 = black. */
     void black(double alpha) {
-        fade.alpha = Math.max(0, Math.min(1, alpha));
+        black = Math.max(0, Math.min(1, alpha));
     }
 
     void teleportTicks(int ticks) {
-        // Elements ride the camera: nothing to smooth.
     }
 
     // ------------------------------------------------------------------ per tick
 
     void tick(CameraTrack.Pose pose, World world, long now) {
-        for (Element e : List.copyOf(elements)) {
-            if (e.until > 0 && now > e.until) {
-                remove(e);
-                continue;
+        for (BossBar other : List.copyOf(collect(viewer.activeBossBars()))) {
+            if (other != bar) {
+                hidden.add(other);
+                viewer.hideBossBar(other);
             }
-            e.animate(now);
-            if (e.display.isValid() && vehicle != null && vehicle.isValid() && e.display.getVehicle() != vehicle) {
-                vehicle.addPassenger(e.display);
+        }
+        // Top: bar, chapter, fade.
+        TextComponent.Builder top = Component.text();
+        top.append(space(-TOP_BAR)).append(glyph('')).append(space(-1)).append(glyph(''))
+                .append(space(-TOP_BAR - 1));
+        if (chapter != null) {
+            int half = chapterWidth / 2;
+            top.append(space(-half)).append(chapter).append(space(half - chapterWidth));
+        }
+        int level = (int) Math.round(black * 5);
+        if (level > 0) {
+            char g = (char) (0xE210 + level);
+            top.append(space(-FADE)).append(glyph(g)).append(space(-1)).append(glyph(g)).append(space(-FADE - 1));
+        }
+        Component name = top.build();
+        if (!name.equals(lastName)) {
+            bar.name(name);
+            lastName = name;
+        }
+        // Bottom: bar and texts.
+        TextComponent.Builder bottom = Component.text();
+        bottom.append(space(-BOTTOM_BAR)).append(glyph('')).append(space(-1)).append(glyph(''))
+                .append(space(-BOTTOM_BAR - 1));
+        if (black < 0.5) {
+            if (now < panelUntil && !panel.isEmpty()) {
+                texts(bottom, panel, panelRight ? 1 : -1);
+            } else if (now >= captionFrom && now < captionUntil && !caption.isEmpty()) {
+                texts(bottom, caption, 0);
             }
+        }
+        viewer.sendActionBar(bottom.build());
+    }
+
+    /** side: -1 left, 0 centred, 1 right. */
+    private void texts(TextComponent.Builder b, List<Line> lines, int side) {
+        int n = Math.min(3, lines.size());
+        int top = switch (n) {
+            case 1 -> 46;
+            case 2 -> 41;
+            default -> 36;
+        };
+        if (side != 0) {
+            int ax = side < 0 ? -SIDE - 7 : SIDE + 4;
+            b.append(space(ax)).append(glyph((char) (0xE220 + n))).append(space(-ax - 3));
+        }
+        for (int i = 0; i < n; i++) {
+            Line l = lines.get(i);
+            Component text = Component.text().font(Key.key("nibiru", "cine_d" + (top + 10 * i))).append(l.text()).build();
+            int x = side < 0 ? -SIDE : side > 0 ? SIDE - l.width() : -l.width() / 2;
+            b.append(space(x)).append(text).append(space(-x - l.width()));
         }
     }
 
     void remove() {
-        for (Element e : elements) {
-            e.display.remove();
+        viewer.hideBossBar(bar);
+        viewer.clearTitle();
+        viewer.sendActionBar(Component.empty());
+        for (BossBar other : hidden) {
+            viewer.showBossBar(other);
         }
-        elements.clear();
+        hidden.clear();
     }
 
-    // ------------------------------------------------------------------ elements
+    // ------------------------------------------------------------------ helpers
 
-    private Location viewerLocation() {
-        return fade.display.getLocation();
-    }
-
-    private void remove(Element e) {
-        if (e != null) {
-            e.display.remove();
-            elements.remove(e);
+    private List<Line> lines(String text) {
+        List<Line> out = new ArrayList<>();
+        for (String part : clean(text).split("<newline>|<br>|\n")) {
+            out.add(line(part, null));
         }
+        return out;
     }
 
-    private Element bar(Location at, double y, double height) {
-        BlockDisplay d = at.getWorld().spawn(at, BlockDisplay.class, b -> {
-            b.setBlock(Material.BLACK_CONCRETE.createBlockData());
-            b.setBrightness(new Display.Brightness(0, 0));
-            prepare(b);
-            double w = HALF_W * 2 + 4;
-            b.setTransformation(new Transformation(new Vector3f((float) (-w / 2), (float) (y - height / 2), -1f),
-                    new Quaternionf(), new Vector3f((float) w, (float) height, 0.001f), new Quaternionf()));
-        });
-        Element e = new Element(d, 0, y, 1.0);
-        elements.add(e);
-        vehicle.addPassenger(d);
-        return e;
-    }
-
-    private Element text(Location at, String text, double x, double y, double distance, double scale, int argb,
-                         boolean shadow) {
-        TextDisplay d = at.getWorld().spawn(at, TextDisplay.class, t -> {
-            t.text(Component.text(text));
-            t.setDefaultBackground(false);
-            t.setBackgroundColor(Color.fromARGB(argb));
-            t.setShadowed(shadow);
-            t.setSeeThrough(false);
-            t.setBrightness(new Display.Brightness(15, 15));
-            t.setTransformation(new Transformation(new Vector3f((float) (x * distance), (float) (y * distance),
-                    (float) -distance), new Quaternionf(),
-                    new Vector3f((float) scale, (float) scale, (float) scale), new Quaternionf()));
-            prepare(t);
-        });
-        Element e = new Element(d, x, y, distance);
-        e.argb = argb;
-        elements.add(e);
-        vehicle.addPassenger(d);
-        return e;
-    }
-
-    private void prepare(Display d) {
-        d.setBillboard(Display.Billboard.CENTER);
-        d.setVisibleByDefault(false);
-        d.setPersistent(false);
-        d.setTeleportDuration(teleportTicks);
-        d.setViewRange(4f);
-        Props.tag(d, Actors.OWNER);
-        viewer.showEntity(plugin, d);
-    }
-
-    private static String plain(Component c) {
-        return PlainTextComponentSerializer.plainText().serialize(c);
-    }
-
-    /** One display in front of the camera, with an optional fade in, hold and fade out. */
-    private static final class Element {
-        final Display display;
-        final double x;
-        final double y;
-        final double distance;
-        double offsetY;
-        Component text;
-        int lineWidth;
-        boolean left;
-        int argb;
-        double alpha = 1;
-        long start;
-        double fadeIn;
-        double stay;
-        double fadeOut;
-        long until;
-        private boolean timed;
-        private int lastOpacity = -1;
-
-        Element(Display display, double x, double y, double distance) {
-            this.display = display;
-            this.x = x;
-            this.y = y;
-            this.distance = distance;
+    private Line line(String mini, Key font) {
+        Component c = Text.mm(clean(mini).replace("<b>", "").replace("</b>", ""), viewer);
+        int w = width(PlainTextComponentSerializer.plainText().serialize(c));
+        if (font != null) {
+            c = Component.text().font(font).append(c).build();
         }
+        return new Line(c, w);
+    }
 
-        void timed(long now, double fadeIn, double stay, double fadeOut) {
-            this.timed = true;
-            this.start = now;
-            this.fadeIn = fadeIn;
-            this.stay = stay;
-            this.fadeOut = fadeOut;
-            this.until = stay >= 1e8 ? 0 : now + (long) ((fadeIn + stay + fadeOut) * 1000);
-            if (display instanceof TextDisplay t) {
-                if (lineWidth > 0) t.setLineWidth(lineWidth);
-                if (left) t.setAlignment(TextDisplay.TextAlignment.LEFT);
-                t.text(text);
+    /** Only characters the ascii font has. */
+    private static String clean(String s) {
+        return s.replace('•', '-').replace('—', '-').replace('–', '-').replace('’', '\'')
+                .replace('„', '"').replace('”', '"');
+    }
+
+    static int width(String s) {
+        int w = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            w += c >= 0x20 && c < 0x7F ? ADVANCE.charAt(c - 0x20) - '0' : 6;
+        }
+        return w;
+    }
+
+    private static Component glyph(char c) {
+        return Component.text(String.valueOf(c)).font(CINE).color(NamedTextColor.WHITE).shadowColor(ShadowColor.none());
+    }
+
+    /** Horizontal space from the {@code nibiru:cine} font (powers of two, both ways). */
+    static Component space(int px) {
+        StringBuilder sb = new StringBuilder();
+        int v = Math.abs(px);
+        int base = px < 0 ? 0xE120 : 0xE100;
+        for (int k = 11; k >= 0; k--) {
+            while (v >= 1 << k) {
+                sb.append((char) (base + k));
+                v -= 1 << k;
             }
-            alpha = 0;
-            apply();
         }
-
-        void animate(long now) {
-            if (timed) {
-                double t = (now - start) / 1000.0;
-                double total = fadeIn + stay + fadeOut;
-                alpha = t < fadeIn ? t / Math.max(0.001, fadeIn)
-                        : (stay < 1e8 && t > fadeIn + stay) ? Math.max(0, (total - t) / Math.max(0.001, fadeOut)) : 1;
-            }
-            apply();
-        }
-
-        void apply() {
-            if (!(display instanceof TextDisplay t)) {
-                return;
-            }
-            int opacity = (int) Math.round(Math.max(0, Math.min(1, alpha)) * 255);
-            if (opacity == lastOpacity) {
-                return;
-            }
-            lastOpacity = opacity;
-            // Alpha below 4 is drawn fully opaque by the font renderer: hide the text instead.
-            t.setTextOpacity((byte) Math.max(4, opacity));
-            if (text != null) t.text(opacity < 8 ? Component.empty() : text);
-            int bgAlpha = (int) Math.round(((argb >>> 24) & 0xFF) * Math.max(0, Math.min(1, alpha)));
-            t.setBackgroundColor(Color.fromARGB((bgAlpha << 24) | (argb & 0xFFFFFF)));
-        }
+        return Component.text(sb.toString()).font(CINE);
     }
 
-    /** Approximate pixel widths of the default Minecraft font, enough to place a box next to the screen edge. */
-    static final class Measure {
-        private Measure() {
-        }
+    private static Duration ms(double seconds) {
+        return Duration.ofMillis(Math.round(seconds * 1000));
+    }
 
-        /** The widest line, in font pixels. */
-        static int width(String s) {
-            int best = 0;
-            for (String line : s.split("\n", -1)) {
-                best = Math.max(best, line(line));
-            }
-            return best;
-        }
-
-        private static int line(String s) {
-            int w = 0;
-            for (int i = 0; i < s.length(); i++) {
-                char c = s.charAt(i);
-                w += switch (c) {
-                    case 'i', '!', '.', ',', ':', ';', '|', '\'' -> 2;
-                    case 'l', '`' -> 3;
-                    case 't', 'I', ' ', '[', ']' -> 4;
-                    case 'f', 'k', '"', '(', ')', '*', '<', '>', '{', '}' -> 5;
-                    case '@', '~' -> 7;
-                    default -> 6;
-                };
-            }
-            return w;
-        }
+    private static <T> List<T> collect(Iterable<? extends T> it) {
+        List<T> out = new ArrayList<>();
+        it.forEach(out::add);
+        return out;
     }
 }

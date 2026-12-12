@@ -21,6 +21,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 20:28 — Tour: steady black bars and texts (0.6.3)
 - The black bars and the texts shook on screen during camera moves. They are now attached to the camera itself, so they stay perfectly still.
 
+### 20:55 — Tour texts glued to the screen, fireworks lower (0.6.4)
+- The tour's black bars, texts and fades are now drawn directly on the screen through the resource pack, so they can't shake. Record **without F1** and with chat hidden.
+- Main stage fireworks now burst just above the stage instead of very high, so they fit in the picture.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
