@@ -51,3 +51,9 @@ pieces:
 The first build writes `plugins/NibiruEvents/data/stage-backup.dat` before clearing any blocks. It stores the world UUID, inclusive bounds, a palette of full block data strings and one index per block in gzip format. It preserves block states such as stair orientation. Inventories, sign text, other block entity data and entities are outside this format. Keep the edit volume free of any custom objects that require those data.
 
 The service processes up to 4,096 positions per tick and allows one operation at a time. If an edit is interrupted after the snapshot is written, keep the backup in place. Run `/ne stage restore` to return to the original blocks or repeat `/ne stage build` with the same world and bounds. Restore uses the saved world and bounds even if the configured box has changed. A different build region requires restoring the original first. A failed operation is reported in the server log and stage status.
+
+## Start-up order
+
+BetterModel finishes loading its models after NibiruEvents starts. Since 0.3.1, stage pieces and fixture bodies whose model isn't loaded yet are retried after the server finishes starting: every 2 seconds, for up to 30 seconds. You don't need `/ne reload` after a restart any more. A model that is still missing after that is logged as `BetterModel: lipsește modelul …`.
+
+The players' pack must contain BetterModel's assets. NibiruCore 0.4.0 serves only its `base` folder, so after `/bm reload` with new or changed models, copy `assets/bettermodel/` from `plugins/BetterModel/build.zip` into `plugins/NibiruCore/resourcepack/base/`, run `/nibiru pack build`, and update `resource-pack.sha1` ([SERVER.md](SERVER.md)). NibiruCore 0.4.1 can include that pack automatically (`resource-pack.include`).
