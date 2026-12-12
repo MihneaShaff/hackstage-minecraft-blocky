@@ -18,9 +18,9 @@ Right-click the bars at X 46 to 48, Z 176. The gate moves one person across, lea
 
 ## Artist village
 
-![Seven cabin interiors and their door signs](img/backstage/artist-village.png)
+![Kito's entrance and privacy screen](img/stage/crew.png)
 
-The open doorways at Z 166 are ten blocks apart. From west to east the artists are Luma, Rivo, Aura, Kito, Vela, Nori and Sola. Each cabin pairs a lit nameplate and mirror with a sofa, equalizer artwork, patterned carpet, plants and a fruit and water table. Kito and Vela greet visitors. The runner points out catering at X 30, the stage manager directs artists to the east steps and security explains entry. Production and flight cases are at X -76.
+The dark oak doors at Z 166 are ten blocks apart. Solid spruce fronts and deepslate sides block the view from the lane. Step inside, turn two blocks left or right at Z 167 and pass the coloured screen at Z 168. It shields the room even with the door open. Doors are manually operated and unlocked. The existing artist and crew check applies at the yard boundary. See the [original interiors](img/backstage/artist-village.png) and [upgrade steps](FOH-CORRIDOR-RUNWAY.md#live-upgrade). From west to east the artists are Luma, Rivo, Aura, Kito, Vela, Nori and Sola. Each cabin pairs a lit nameplate and mirror with a sofa, equalizer artwork, patterned carpet, plants and a fruit and water table. Kito and Vela greet visitors. The runner points out catering at X 30, the stage manager directs artists to the east steps and security explains entry. Production and flight cases are at X -76.
 
 ![Partner fence artwork](img/backstage/partner-fence.png)
 
