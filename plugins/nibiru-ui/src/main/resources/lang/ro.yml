@@ -22,14 +22,14 @@ passport.title: Pașaport
 passport.progress: "<white><stamps> din <total> ștampile</white>"
 passport.hint: "<gray>Mergi la un loc și ștampila vine singură.</gray>"
 passport.missing: "<gray>Îți mai lipsesc:</gray>"
-passport.done: "<gradient:#ff5fb0:#f5b014><b>NEBUN CU ACTE ÎN REGULĂ</b></gradient>\n<gray>Ai fost peste tot. Respect.</gray>"
+passport.done: "<gradient:#ff5fb0:#f5b014><b>EXPLORATOR CU ACTE IN REGULA</b></gradient>\n<gray>Ai fost peste tot. Respect.</gray>"
 passport.new: "<yellow>Ștampilă nouă:</yellow> <white><place></white> <gray>(<stamps>/<total>)</gray>"
-passport.complete: "<gradient:#ff5fb0:#f5b014><b>Pașaport complet!</b></gradient> <white>Ești nebun cu acte în regulă.</white>"
+passport.complete: "<gradient:#ff5fb0:#f5b014><b>Pasaport complet!</b></gradient> <white>Esti explorator cu acte in regula.</white>"
 roulette.title: Azi mănânci
 roulette.again: Altceva
 tour.title: "Tur <n>/<total>"
 tour.next: Următoarea oprire
-tour.finish: Gata, sunt nebun
+tour.finish: Gata, am vazut tot
 tour.stop: Opresc turul
 tour.hint: "<gray>Uită-te în jur, turul continuă imediat.</gray>"
 tour.done: "<yellow>Gata turul!</yellow> <white>Restul descoperi tu. Meniul e la</white> <aqua>/menu</aqua>"

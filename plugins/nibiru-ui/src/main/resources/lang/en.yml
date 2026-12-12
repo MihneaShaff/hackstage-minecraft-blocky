@@ -22,14 +22,14 @@ passport.title: Passport
 passport.progress: "<white><stamps> of <total> stamps</white>"
 passport.hint: "<gray>Walk up to a place and the stamp comes by itself.</gray>"
 passport.missing: "<gray>Still missing:</gray>"
-passport.done: "<gradient:#ff5fb0:#f5b014><b>CERTIFIED CRAZY</b></gradient>\n<gray>You've been everywhere. Respect.</gray>"
+passport.done: "<gradient:#ff5fb0:#f5b014><b>CERTIFIED EXPLORER</b></gradient>\n<gray>You've been everywhere. Respect.</gray>"
 passport.new: "<yellow>New stamp:</yellow> <white><place></white> <gray>(<stamps>/<total>)</gray>"
-passport.complete: "<gradient:#ff5fb0:#f5b014><b>Passport complete!</b></gradient> <white>You are certified crazy.</white>"
+passport.complete: "<gradient:#ff5fb0:#f5b014><b>Passport complete!</b></gradient> <white>You are a certified explorer.</white>"
 roulette.title: Today you eat
 roulette.again: Something else
 tour.title: "Tour <n>/<total>"
 tour.next: Next stop
-tour.finish: Done, I'm crazy now
+tour.finish: Done, I've seen it all
 tour.stop: Stop the tour
 tour.hint: "<gray>Look around, the tour continues in a moment.</gray>"
 tour.done: "<yellow>Tour finished!</yellow> <white>The rest is yours to find. The menu is</white> <aqua>/menu</aqua>"

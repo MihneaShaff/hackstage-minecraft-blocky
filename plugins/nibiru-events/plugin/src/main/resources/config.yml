@@ -56,3 +56,21 @@ resource-pack:
 analytics:
   # Scrie masuratorile in plugins/NibiruEvents/analytics/AAAA-LL-ZZ.jsonl
   enabled: true
+
+reports:
+  # Rapoarte de campanie per brand (/ne report <brand|all> [zile]). Documentatie: docs/BRAND-REPORTS.md
+  # Fisierele: plugins/NibiruEvents/<folder>/<brand>/<data>.html si .md
+  folder: reports
+  # Raport zilnic automat pentru toate brandurile, la ora data (HH:MM, ora festivalului). Gol = oprit.
+  auto-time: ""
+  # Perioada raportului zilnic: gol = toata perioada, "1" = doar azi, "7" = ultimele 7 zile.
+  auto-period: ""
+  ai:
+    # Rezumatul executiv si recomandarile scrise de Claude. Fara cheie se foloseste un sablon (merge offline).
+    enabled: true
+    # Cheia API Anthropic. Mai sigur: lasati gol si setati variabila de mediu ANTHROPIC_API_KEY pe server.
+    # Nu puneti cheia in git. Pluginul nu o scrie niciodata in log.
+    api-key: ""
+    model: claude-opus-5-5
+    effort: medium
+    timeout-seconds: 120

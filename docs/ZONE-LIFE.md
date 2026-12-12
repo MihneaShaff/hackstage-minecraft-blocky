@@ -48,7 +48,7 @@ areas:
     intro:
       repeat: daily                 # once | daily | always (always = at most every 10 min)
       title: "<#ffd05a><b>Stand-up</b></#ffd05a>"
-      subtitle: "<gray>Glume proaste, aplauze sincere</gray>"
+      subtitle: "<gray>Glume de buzunar, aplauze sincere</gray>"
       sound: "minecraft:ui.toast.in"
       lines:
         - {at: 1s, text: "<white>Open mic in fiecare seara.</white>"}
@@ -83,9 +83,29 @@ areas:
 - **`anim`:** `swing`, `wave`, `jump`, `cheer`, `clap`, `dance`, `sneak`, `spin`, `eat`, `nod`, `bow`.
 - **`particle`:** a Bukkit particle without extra data (`NOTE`, `HEART`, `END_ROD`, `HAPPY_VILLAGER`…).
 
+### Dancing on the beat (`groove`) and zone lights (`lights`)
+
+```yaml
+    groove: {bpm: 124, npcs: [dj, "dancer*"]}       # who dances, and how fast
+    lights: {targets: [disco], colors: [blue, green, red], radius: 22, every: 8s, swing: 25}
+```
+
+- **`groove`:** the selected NPCs (`*`, an id, or `prefix*`) dance continuously while the zone is spawned. The beat comes from the clock (`bpm`, 40 to 200, default 120), so every dancer stays in time without a music track. Each dancer gets one of four styles from its id (hop and arm swing, knee bounce, fist pump, side sway); an id starting with `dj` nods and works the decks. A dancer that is talking pauses; grooving NPCs don't turn to look at guests. Scene beats still work on them (`say`, `particle`), but keep `anim` for the others.
+- **`lights`:** fixture ids or groups from `fixtures.yml`, lit only for non-spectator players within `radius` blocks of the centre (the fixture's own viewer list, nobody else sees the beam). Every `every` (at least 2s) the colours rotate one step across the fixtures and each head sweeps `swing` degrees left and right around the yaw it has in `fixtures.yml`. With no one near, the lights go off. Colours are the [stage colour names](STAGE-FX.md) or `#rrggbb`.
+
+### Silent disco
+
+The `silentdisco` zone sits on NibiruCore's silent disco floor (glass ring of radius 10 around 78, 82; DJ booth at z 69..71), with the anchor `silent_disco` (78.5, 80, 82.5, yaw 180, facing the booth):
+
+- **DJ Nibi** behind the decks at offset [0, 1, 13] (on the booth floor), red headphones, nodding on the beat.
+- **Six dancers** on the glass, each wearing headphones in the colour of the channel they listen to: blue, green or red. They dance at 124 BPM in four styles, so the floor is never in sync, which is the joke of a silent disco.
+- **The host** by the rack at offset [12, 0, 0], holding green headphones, inviting guests to pick a channel.
+- **Four moving heads** (`disco-ne`, `disco-nw`, `disco-se`, `disco-sw`, group `disco`, model `fx_moving_head`) on the four corner speaker stacks, 4.1 blocks up, aimed at the centre. Only players within 22 blocks see them; they cycle blue, green and red and sweep every 8 seconds.
+- **Headphones** are item models `nibiru:cosmetic/headphones_blue|green|red` (`minecraft:paper@nibiru:cosmetic/headphones_<colour>` in `life.yml`): a graphite band over two glowing cups, 16x16 textures in `resourcepack/assets/nibiru/textures/item/cosmetic/`. Worn on the head they sit over the ears; any plugin can give them as items.
+
 ## Zones in the default file
 
-The entrance, Arena A, stand-up, Food Corner, Beer Garden, Hype Play, Lunapark, the beach, Space Theatre, the Planets and the sports courts. It also has the five brand corners (a promoter NPC each, see [ACTIVATIONS.md](ACTIVATIONS.md)).
+The entrance, Arena A, stand-up, Food Corner, Beer Garden, Hype Play, Lunapark, the beach, Space Theatre, the Planets and the sports courts. It also has the five brand corners (a promoter NPC each, see [ACTIVATIONS.md](ACTIVATIONS.md)) and the silent disco (below).
 
 ## Placement and movement
 

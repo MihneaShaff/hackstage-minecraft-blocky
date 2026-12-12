@@ -10,8 +10,8 @@ menus:
     art: welcome
     title: {ro: Bine ai venit, en: Welcome}
     body:
-      ro: "<white>Salut, <yellow><player></yellow>! Ai ajuns în <gradient:#ff5fb0:#f5b014><b>NEBUNIRU WORLD</b></gradient>,</white>\n<gray>cel mai nebun loc de pe litoral.</gray>"
-      en: "<white>Hey <yellow><player></yellow>! This is <gradient:#ff5fb0:#f5b014><b>NEBUNIRU WORLD</b></gradient>,</white>\n<gray>the craziest place on the coast.</gray>"
+      ro: "<white>Salut, <yellow><player></yellow>! Ai ajuns în <gradient:#ff5fb0:#f5b014><b>NEBUNIRU WORLD</b></gradient>,</white>\n<gray>cel mai vesel loc de pe litoral.</gray>"
+      en: "<white>Hey <yellow><player></yellow>! This is <gradient:#ff5fb0:#f5b014><b>NEBUNIRU WORLD</b></gradient>,</white>\n<gray>the liveliest place on the coast.</gray>"
     columns: 2
     buttons:
       - {icon: play, text: {ro: Fă turul, en: Take the tour}, do: tour/0, hint: {ro: "7 opriri, cam 2 minute", en: "7 stops, about 2 minutes"}}
@@ -57,8 +57,8 @@ menus:
     icon: food
     title: {ro: Mâncare, en: Food}
     body:
-      ro: "<white>48 de tarabe și nicio idee?</white>\n<gray>Lasă nebunia să aleagă pentru tine.</gray>"
-      en: "<white>48 stalls and no idea?</white>\n<gray>Let the madness pick for you.</gray>"
+      ro: "<white>48 de tarabe și nicio idee?</white>\n<gray>Lasa roata sa aleaga pentru tine.</gray>"
+      en: "<white>48 stalls and no idea?</white>\n<gray>Let the wheel pick for you.</gray>"
     columns: 1
     buttons:
       - {icon: dice, text: {ro: "<yellow>Ce mănânc azi?</yellow>", en: "<yellow>What do I eat today?</yellow>"}, do: roulette}

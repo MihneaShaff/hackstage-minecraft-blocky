@@ -33,6 +33,8 @@ abstract class Game {
     final List<Entity> temp = new ArrayList<>();
     long ticks;
     boolean over;
+    /** When the game started, from the clock (play time in the analytics). */
+    final java.time.Instant started = ro.nibiru.events.util.EventClock.now();
 
     Game(ActivationService service, Activation activation, Player player, Location base) {
         this.service = service;

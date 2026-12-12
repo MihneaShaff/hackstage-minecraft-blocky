@@ -306,22 +306,23 @@ class StageTest {
         }
         var service = new SimpleFixtureService(plugin, zones, models);
         service.load(file.toFile());
-        assertEquals(30, ids.size());
+        // Counts include the 4 silent disco heads (anchor silent_disco, always placed).
+        assertEquals(34, ids.size());
         assertFalse(ids.contains("runway-fire-1"));
         service.stageBuilt(true);
         service.stageBuilt(true);
-        assertEquals(64, ids.size());
+        assertEquals(68, ids.size());
         assertTrue(ids.contains("runway-fire-1"));
         service.stageBuilt(false);
-        assertEquals(30, ids.size());
+        assertEquals(34, ids.size());
         assertTrue(ids.contains("heads-1"));
         service.stageBuilt(true);
-        assertEquals(138, service.all().size());
+        assertEquals(142, service.all().size());
         service.centralBuilt(true);
-        assertEquals(70, ids.size());
+        assertEquals(74, ids.size());
         assertEquals(6, service.resolve("central-rig").size());
         service.centralBuilt(false);
-        assertEquals(64, ids.size());
+        assertEquals(68, ids.size());
         assertTrue(service.groups().containsAll(List.of("top", "bottom", "towers", "runway", "pit", "foh")));
         var anchors = resource("zones.yml");
         for (var f : service.all()) assertTrue(anchors.contains("anchors." + f.anchor()));
