@@ -30,6 +30,13 @@ public final class Fun {
     public static void build(Site s) {
         s.object("ferrisWheel");
         ferrisWheel(s, -160, -236);
+        // The boarding apron stays outside the wheel model footprint.
+        Draw.ring(s.out,-160,GROUND,-236,21,22,Palettes.INLAY);
+        Draw.ring(s.out,-160,GROUND,-236,22,23,Draw.m("minecraft:cut_sandstone"));
+        for (int x : new int[]{-171,-149}) {
+            Kit.lamp(s.out,x,-217,true);
+            Draw.box(s.out,x-2,GROUND,-218,x+2,GROUND,-216,"minecraft:cut_sandstone");
+        }
         s.object("carousel");
         carousel(s, -204, -214);
         s.object("dropTower");
@@ -103,13 +110,19 @@ public final class Fun {
         int r = 8;
         Draw.disc(o, cx, GROUND, cz, r + 1, Palettes.INLAY);
         Draw.disc(o, cx, Y, cz, r, Mix.of("pale_oak_planks", 60, "birch_planks", 40));
-        Draw.box(o, cx, Y + 1, cz, cx, Y + 6, cz, "minecraft:gold_block");
+        Draw.box(o, cx, Y + 1, cz, cx, Y + 11, cz, "minecraft:gold_block");
         String[] horses = {"white_wool", "pink_wool", "light_blue_wool", "yellow_wool"};
         for (int k = 0; k < 12; k++) {
             double a = k * Math.PI * 2 / 12;
             int x = cx + (int) Math.round(Math.cos(a) * (r - 2)), z = cz + (int) Math.round(Math.sin(a) * (r - 2));
-            Draw.box(o, x, Y + 1, z, x, Y + 5, z, "minecraft:end_rod[facing=up]");
-            o.set(x, Y + 2, z, "minecraft:" + horses[k % horses.length]);
+            Draw.box(o,x,Y+1,z,x,Y+7,z,"minecraft:end_rod[facing=up]");
+            int level = Y+2+k%2;
+            String horse = "minecraft:" + horses[k%horses.length];
+            o.set(x,level,z,horse);
+            int[] d = Kit.dir(Kit.facingOf(-Math.sin(a),Math.cos(a)));
+            o.set(x+d[0],level,z+d[1],horse);
+            o.set(x+d[0],level+1,z+d[1],horse);
+            o.set(x,level+1,z,"minecraft:spruce_slab");
         }
         for (int dx = -r - 1; dx <= r + 1; dx++)
             for (int dz = -r - 1; dz <= r + 1; dz++) {
@@ -118,9 +131,18 @@ public final class Fun {
                 int y = Y + 6 + (int) Math.round((r + 1 - d) * 0.55);
                 boolean stripe = Math.floorMod((int) Math.floor((Math.atan2(dz, dx) + Math.PI) / (Math.PI * 2) * 16), 2) == 0;
                 o.set(cx + dx, y, cz + dz, stripe ? "minecraft:magenta_wool" : "minecraft:white_wool");
-                if (d > r + 0.2) o.set(cx + dx, y - 1, cz + dz, stripe ? "minecraft:magenta_carpet" : "minecraft:air");
+                if (d > r-.3) {
+                    o.set(cx+dx,Y+5,cz+dz,(dx+dz)%3==0 ? "minecraft:ochre_froglight" : "minecraft:red_concrete");
+                    o.set(cx+dx,Y+6,cz+dz,"minecraft:yellow_terracotta");
+                }
             }
+        Draw.ring(o,cx,Y+4,cz,1,2,Draw.m("minecraft:ochre_froglight"));
+        Draw.ring(o,cx,Y+5,cz,1,3,Draw.m("minecraft:red_concrete"));
+        Draw.disc(o,cx,Y+10,cz,2,Draw.m("minecraft:yellow_concrete"));
+        Draw.box(o,cx-2,Y,cz+9,cx+2,Y,cz+9,"minecraft:birch_slab");
         o.set(cx, Y + 12, cz, "minecraft:pearlescent_froglight[axis=y]");
+        Draw.box(o,cx+1,Y+12,cz,cx+3,Y+12,cz,"minecraft:magenta_wool");
+        s.prop(Prop.text(cx+.5,Y+5.1,cz+10.1,"<gold><bold>CARUSEL</bold></gold>",2,0,"FIXED"));
     }
 
     /** Drop tower: 2×2 lattice mast 40 m high, seat ring halfway, beacon on top. */
@@ -131,6 +153,13 @@ public final class Fun {
         for (int dx = 0; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) Draw.box(o, cx + dx, Y, cz + dz, cx + dx, top, cz + dz, "minecraft:iron_bars");
         for (int y = Y + 4; y < top; y += 5) Draw.box(o, cx, y, cz, cx + 1, y, cz + 1, "minecraft:iron_block");
         Draw.ring(o, cx + 0.5, Y + 18, cz + 0.5, 1.6, 3.2, Draw.m("minecraft:magenta_concrete"));
+        for (int side : new int[]{-1,1}) for (int dx = -1; dx <= 2; dx++) {
+            int z = cz + (side < 0 ? -2 : 3);
+            o.set(cx+dx,Y+18,z,"minecraft:magenta_concrete");
+            o.set(cx+dx,Y+19,z,"minecraft:blackstone_stairs[facing=" + (side < 0 ? "south" : "north") + "]");
+            o.set(cx+dx,Y+17,z,"minecraft:pearlescent_froglight");
+        }
+        Draw.ring(o,cx,GROUND,cz,5,6,Draw.m("minecraft:magenta_concrete"));
         Draw.box(o, cx - 1, top + 1, cz - 1, cx + 2, top + 1, cz + 2, "minecraft:polished_deepslate");
         o.set(cx, top + 2, cz, "minecraft:pearlescent_froglight[axis=y]");
         o.set(cx + 1, top + 2, cz + 1, "minecraft:pearlescent_froglight[axis=y]");
@@ -139,19 +168,28 @@ public final class Fun {
     /** Bumper-car hall: open steel roof over a black floor with coloured cars. */
     static void bumperCars(Site s, int cx, int cz) {
         Out o = s.out;
-        int hx = 9, hz = 6;
+        int hx = 8, hz = 6;
         Draw.box(o, cx - hx, GROUND, cz - hz, cx + hx, GROUND, cz + hz, "minecraft:polished_blackstone");
-        for (int x = cx - hx; x <= cx + hx; x += 6) for (int z : new int[]{cz - hz, cz + hz}) Draw.box(o, x, Y, z, x, Y + 4, z, "minecraft:iron_bars");
+        for (int x = cx - hx; x <= cx + hx; x += 4) for (int z : new int[]{cz - hz, cz + hz}) Draw.box(o, x, Y, z, x, Y + 4, z, "minecraft:iron_bars");
         Draw.box(o, cx - hx, Y + 5, cz - hz, cx + hx, Y + 5, cz + hz, "minecraft:iron_bars");
         Draw.walls(o, cx - hx - 1, Y + 6, cz - hz - 1, cx + hx + 1, Y + 6, cz + hz + 1, Palettes.PINK);
         Draw.walls(o, cx - hx, Y, cz - hz, cx + hx, Y, cz + hz, Draw.m("minecraft:yellow_concrete"));
         String[] cars = {"red", "blue", "lime", "orange", "magenta", "cyan"};
-        Random rnd = new Random(42);
+        Draw.box(o,cx-2,Y,cz+hz,cx+2,Y+4,cz+hz,"minecraft:air");
+        Draw.box(o,cx-2,Y,cz-hz,cx+2,Y+4,cz-hz,"minecraft:air");
+        Draw.walls(o,cx-hx-1,Y+5,cz-hz-1,cx+hx+1,Y+5,cz+hz+1,Draw.m("minecraft:polished_deepslate"));
+        for (int x = cx-hx; x <= cx+hx; x+=4) {
+            Draw.box(o,x,Y+5,cz-hz,x,Y+5,cz+hz,"minecraft:iron_block");
+            for (int z = cz-hz; z<=cz+hz; z+=3) o.set(x,Y+5,z,"minecraft:sea_lantern");
+        }
+        s.prop(Prop.text(cx+.5,Y+5.4,cz+hz+2.1,"<bold><yellow>BUF BUF</yellow></bold>",2,0,"FIXED"));
         for (int i = 0; i < 8; i++) {
-            int x = cx - hx + 2 + rnd.nextInt(hx * 2 - 3), z = cz - hz + 2 + rnd.nextInt(hz * 2 - 3);
+            int x = cx - 6 + (i%4)*4, z = cz + (i<4 ? -1 : 1)*(2+i%2);
             o.set(x, Y, z, "minecraft:" + cars[i % cars.length] + "_concrete");
             o.set(x + 1, Y, z, "minecraft:" + cars[i % cars.length] + "_concrete");
-            o.set(x, Y + 1, z, "minecraft:end_rod[facing=up]");
+            o.set(x+1,Y+1,z,"minecraft:blackstone_stairs[facing=east]");
+            o.set(x,Y+1,z,"minecraft:light_blue_stained_glass");
+            Draw.box(o,x+1,Y+2,z,x+1,Y+4,z,"minecraft:iron_chain[axis=y]");
         }
     }
 
@@ -214,29 +252,57 @@ public final class Fun {
         s.prop(Prop.text(cx + 0.5, Y + 3, cz + 0.5, "<bold><gray>SKATE</gray></bold>", 2.2f, 0, "VERTICAL"));
     }
 
-    /**
-     * Compact steel coaster: a closed loop of red track on lattice supports with hills and a lift, around an
-     * ellipse; cars parked in the station.
-     */
+    /** A closed, cardinal rail circuit. All bends are level. Both hills have
+     * an uninterrupted supporting spine and at most one metre of rise per metre. */
     static void coaster(Site s, int cx, int cz) {
         Out o = s.out;
         int rx = 26, rz = 11;
-        int prevX = Integer.MIN_VALUE, prevZ = 0, prevY = 0;
-        for (double t = 0; t < Math.PI * 2; t += 0.004) {
-            int x = cx + (int) Math.round(Math.cos(t) * rx), z = cz + (int) Math.round(Math.sin(t) * rz);
-            double hill = t < 1.2 ? t / 1.2 * 16 : 16 * Math.max(0, Math.cos((t - 1.2) * 2.2)) * Math.exp(-(t - 1.2) * 0.35) + 2;
-            int y = Y + 1 + (int) Math.round(Math.max(0, hill));
-            if (x == prevX && z == prevZ && y == prevY) continue;
-            o.set(x, y, z, "minecraft:red_concrete");
-            o.set(x, y + 1, z, Math.abs(y - prevY) == 0 ? "minecraft:rail[shape=north_south]" : "minecraft:air");
-            if (Math.floorMod(x + z, 4) == 0) Draw.box(o, x, Y, z, x, y - 1, z, "minecraft:iron_bars");
-            prevX = x; prevZ = z; prevY = y;
+        for (int side : new int[]{-1,1}) {
+            int z = cz + side*rz;
+            int[] grade = new int[2*rx+1];
+            for (int i = 0; i < grade.length; i++) {
+                double t = Math.max(0,Math.min(1,(i-3)/46.0));
+                double wave = Math.sin(t*Math.PI*(side > 0 ? 1 : 2));
+                grade[i] = (int)Math.round(wave*wave*(side > 0 ? 14 : 7));
+            }
+            for (int i = 1; i < grade.length-1; i++) {
+                int x = cx-rx+i, y = Y+1+grade[i];
+                String shape = grade[i+1] > grade[i] ? "ascending_east"
+                        : grade[i-1] > grade[i] ? "ascending_west" : "east_west";
+                track(o,x,y,z,shape,i%5 == 1);
+            }
+            int x = cx+side*rx;
+            for (int dz = -rz; dz <= rz; dz++) {
+                String shape = Math.abs(dz) == rz ? (dz < 0 ? "south_" : "north_") + (side < 0 ? "east" : "west") : "north_south";
+                track(o,x,Y+1,cz+dz,shape,dz%4 == 0);
+            }
         }
-        // Station + parked train.
-        Draw.box(o, cx + rx - 3, GROUND, cz - 4, cx + rx + 3, GROUND, cz + 4, Palettes.STAGE_DECK);
-        for (int i = 0; i < 4; i++) o.set(cx + rx, Y + 2, cz - 3 + i * 2, i % 2 == 0 ? "minecraft:yellow_concrete" : "minecraft:blue_concrete");
-        Kit.pavilion(o, cx + rx - 3, cz - 5, cx + rx + 3, cz + 5, 4, false);
-        s.prop(Prop.text(cx + 0.5, Y + 22, cz + 0.5, "<bold><gradient:#ff4f4f:#ffe14f>ROLLER COASTER</gradient></bold>", 3f, 0, "VERTICAL"));
+        // Open platform alongside the track with a sheltered queue and steps.
+        int station = cx+rx;
+        Kit.pavilion(o,station-3,cz-5,station+3,cz+5,5,false);
+        for (int side : new int[]{-1,1}) {
+            Draw.box(o,station+side,Y,cz-4,station+side*2,Y+1,cz+4,"minecraft:stripped_spruce_wood");
+            Draw.box(o,station+side*3,Y,cz-2,station+side*3,Y,cz+2,"minecraft:spruce_stairs[facing=" + (side < 0 ? "east" : "west") + "]");
+            for (int dz : new int[]{-3,3}) o.set(station+side*2,Y+4,cz+dz,"minecraft:ochre_froglight");
+        }
+        for (int dz = -3; dz <= 3; dz+=2) {
+            s.prop(Prop.block(station+.5,Y+2.48,cz+dz+.5,"minecraft:yellow_concrete",1.3f,.6f,1.9f,0,0,0,false,2));
+            s.prop(Prop.block(station+.5,Y+3,cz+dz+.5,"minecraft:red_concrete",1.1f,.5f,.5f,0,0,0,false,2));
+        }
+        s.prop(Prop.text(cx+.5,Y+19,cz+.5,"<bold><gradient:#ff4f4f:#ffe14f>ROLLER COASTER</gradient></bold>",3f,0,"VERTICAL"));
+    }
+
+    private static void track(Out o, int x, int y, int z, String shape, boolean bent) {
+        o.set(x,y,z,"minecraft:red_concrete");
+        o.set(x,y+1,z,"minecraft:rail[shape=" + shape + "]");
+        o.set(x,y-1,z,"minecraft:red_terracotta");
+        if (!bent) return;
+        for (int dz : new int[]{-1,1}) {
+            for (int h = Y; h < y; h++)
+                o.set(x,h,z+dz,h == Y ? "minecraft:polished_deepslate" : "minecraft:iron_block");
+            o.set(x,y,z+dz,"minecraft:ochre_froglight");
+        }
+        for (int h = Y+2; h < y; h+=3) o.set(x,h,z,"minecraft:iron_bars");
     }
 
     /** Chair swing ride: central mast, rotating top with chains and seats. */
@@ -244,12 +310,14 @@ public final class Fun {
         Out o = s.out;
         Draw.disc(o, cx, GROUND, cz, 9, Palettes.INLAY);
         Draw.box(o, cx, Y, cz, cx, Y + 14, cz, "minecraft:iron_block");
-        Draw.disc(o, cx, Y + 14, cz, 4, Mix.of("magenta_concrete", 50, "yellow_concrete", 50).clump(0, 1));
+        Draw.disc(o,cx,Y+14,cz,6.6,Draw.m("minecraft:magenta_concrete"));
+        Draw.ring(o,cx,Y+14,cz,5,6.6,Draw.m("minecraft:ochre_froglight"));
+        Draw.disc(o,cx,Y+15,cz,4,Draw.m("minecraft:yellow_concrete"));
         Draw.disc(o, cx, Y + 15, cz, 2, Draw.m("minecraft:pearlescent_froglight[axis=y]"));
         for (int k = 0; k < 12; k++) {
             double a = k * Math.PI / 6;
             int x = cx + (int) Math.round(Math.cos(a) * 6), z = cz + (int) Math.round(Math.sin(a) * 6);
-            Draw.line(o, cx + (int) Math.round(Math.cos(a) * 4), Y + 13, cz + (int) Math.round(Math.sin(a) * 4), x, Y + 6, z, Draw.m("minecraft:iron_chain[axis=y]"));
+            Draw.box(o,x,Y+6,z,x,Y+13,z,"minecraft:iron_chain[axis=y]");
             o.set(x, Y + 5, z, k % 2 == 0 ? "minecraft:cyan_concrete" : "minecraft:yellow_concrete");
         }
     }
