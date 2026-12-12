@@ -1,0 +1,42 @@
+# Timeline — NIBIRU in Minecraft (blocky)
+
+Live log for the organizers. Newest entries at the top. Times are Romania time (EET, UTC+2).
+
+---
+
+## 2026-12-12
+
+### 10:50 — GitHub repo connected
+- The project is now on GitHub (`hackstage-minecraft-blocky`); this timeline updates with every step.
+
+### 10:43 — Nibiru render video under analysis
+- Downloaded the Nibiru promo render from Facebook (46 s, 1080p) → [`references/nibiru-render/render.mp4`](references/nibiru-render/render.mp4).
+- An AI model (Astra 6.3) is watching the video and describing it: structures, dimensions, the main stage, layout, block palette → `references/nibiru-render/DESCRIPTION.md`.
+
+### 10:42 — Server ready for building ✅
+- `blocky` is running on **Paper 26.3** + **ViaVersion**, so it accepts **26.3 and 26.4** players.
+- **Void** world with a bedrock block at **0 80 0** (spawn).
+- Optimized for building: time frozen at noon, no weather, no mobs, nothing decays or grows on its own.
+- Plugins: FastAsyncWorldEdit (building), NibiruCore (ours — waypoints, blueprints, spawn).
+- Verified in the console: anchor block in place, gamerules applied, clean log.
+
+### 10:39 — NibiruCore 0.1.0 plugin built
+- `/spawn`, `/wp` (shared waypoints), `/fs` (fly speed), `/nv` (night vision).
+- `/bp` — lays an image (the official map, renders) on the ground as colored blocks, to build over it at 1 block ≈ 1 m.
+- Source: [`plugins/nibiru-core/`](plugins/nibiru-core/).
+
+### 10:35 — Server reconfigured
+- Full backup before any change.
+- Switched from the Paper 26.4 alpha to 26.3 stable: the building tools (WorldEdit/FAWE) don't support 26.4 yet; 26.4 players join through ViaVersion.
+
+### 10:30 — Research
+- Nibiru = the resort in Costinești where *Beach, Please!* takes place. Found the official 2026 map (Arena, Central Stage, promenade, food corner, planet park, Ferris wheel, camping, beach).
+- The official map was added to the server as a blueprint (`nibiru-site-2026.png`).
+
+### 10:20 — Kickoff
+- Identified the `blocky` server on Pterodactyl (fresh, no plugins, created at 10:14).
+- Goal: recreate NIBIRU in Minecraft. First the *Beach, Please!* stage, then the map, minigames, food and activities.
+
+---
+
+Plan by phase: [`docs/ROADMAP.md`](docs/ROADMAP.md) · Technical server state: [`docs/SERVER.md`](docs/SERVER.md)
