@@ -21,6 +21,7 @@ import ro.nibiru.events.music.SimpleMusicService;
 import ro.nibiru.events.pack.ResourcePackService;
 import ro.nibiru.events.show.BuiltinCues;
 import ro.nibiru.events.show.SimpleShowService;
+import ro.nibiru.events.stage.StageService;
 import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.zone.SimpleZoneService;
 import ro.nibiru.events.activation.ActivationService;
@@ -51,6 +52,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "life.yml",
             "screens.yml",
             "activations.yml",
+            "stage.yml",
             "shows/artist-reveal-demo.yml",
             "shows/concert-demo.yml",
             "shows/pyro-demo.yml");
@@ -63,6 +65,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private SimpleShowService shows;
     private SimpleMusicService music;
     private SimpleFixtureService fixtures;
+    private StageService stage;
     private SimpleCampaignService campaigns;
     private SimpleEventService events;
     private ResourcePackService resourcePack;
@@ -94,6 +97,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         music = new SimpleMusicService(getLogger());
         shows.setMusic(music);
         fixtures = new SimpleFixtureService(this, zones, createModels());
+        stage = new StageService(this, zones, createModels());
         fixtures.registerBuiltinDrivers(getConfig().getBoolean("fixtures.flip-beam-models", false));
         campaigns = new SimpleCampaignService(getLogger(), analytics,
                 new File(getDataFolder(), "data/campaign-progress.yml"));
@@ -118,7 +122,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         });
 
         campaigns.loadProgress();
-        reloadContent();
+        loadContent();
 
         getServer().getPluginManager().registerEvents(zones, this);
         getServer().getPluginManager().registerEvents(campaigns, this);
@@ -146,6 +150,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
         NibiruEvents.register(this);
         connectCore();
+        loadStage();
         getLogger().info("NibiruEvents pornit. Efecte: " + effects.ids().size() + ", tipuri de cue: " + shows.cueTypes().size()
                 + ". NibiruCore: " + coreStatus);
     }
@@ -179,6 +184,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
     public EventsCommand command() {
         return command;
+    }
+
+    public StageService stage() {
+        return stage;
     }
 
     public ResourcePackService resourcePack() {
@@ -264,6 +273,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (points != null) {
             points.shutdown();
         }
+        if (stage != null) {
+            stage.shutdown();
+        }
         if (campaigns != null) {
             campaigns.saveProgress();
         }
@@ -274,6 +286,18 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
     /** Reciteste toate fisierele YAML (folosit si de {@code /ne reload}). */
     public void reloadContent() {
+        loadContent();
+        afterReload.run();
+        loadStage();
+    }
+
+    // Resolve shared core points only after the bridge has linked the zone service.
+    private void loadStage() {
+        fixtures.load(new File(getDataFolder(), "fixtures.yml"));
+        stage.load();
+    }
+
+    private void loadContent() {
         reloadConfig();
         File data = getDataFolder();
         shows.setCatchUpTicks(Durations.toTicks(getConfig().getString("show.catch-up-window", "2s")));
@@ -282,7 +306,6 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
         brands.load(new File(data, "brands.yml"));
         zones.load(new File(data, "zones.yml"));
-        fixtures.load(new File(data, "fixtures.yml"));
         music.load(new File(data, "tracks.yml"));
         shows.loadDirectory(new File(data, "shows"));
         campaigns.load(new File(data, "campaigns.yml"), timezone);
@@ -293,7 +316,6 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         activations.load(activationsYaml, new File(data, "data/activation-plays.yml"));
         life.load(new File(data, "life.yml"), new File(data, "data/life-seen.yml"));
         screens.load(new File(data, "screens.yml"), new File(data, "data/screen-maps.yml"));
-        afterReload.run();
     }
 
     public void setAfterReload(Runnable hook) {
@@ -309,9 +331,13 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             return FixtureModels.none();
         }
         try {
-            return (FixtureModels) Class.forName("ro.nibiru.events.fixture.model.BetterModelRigs")
+            var models = (FixtureModels) Class.forName("ro.nibiru.events.fixture.model.BetterModelRigs")
                     .getConstructor(java.util.logging.Logger.class)
                     .newInstance(getLogger());
+            if (models instanceof org.bukkit.event.Listener listener) {
+                getServer().getPluginManager().registerEvents(listener, this);
+            }
+            return models;
         } catch (ReflectiveOperationException | LinkageError e) {
             getLogger().warning("BetterModel e instalat, dar integrarea nu a pornit (" + e + "). Continui fara modele.");
             return FixtureModels.none();
