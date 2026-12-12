@@ -1,0 +1,20 @@
+# Meniul celor trei baruri din Beraria (/ne beraria build). Documentatie: docs/BERARIA.md
+# TOATE bauturile sunt FARA ALCOOL: un nume cu vin, vodca, gin, rom... este refuzat, iar o bere sau un radler
+# trebuie sa scrie "fara alcool" in nume.
+#
+# Format: "bar | id | nume afisat | pret fictiv"
+#   bar = halba (berea la halba), limonada (limonaderia) sau fresh (fresh si ceai rece); 1-4 bauturi pe bar
+#   id  = paharul din resource pack (nibiru:drink/<id>): bere0, radler0, apa, limonada, menta, zmeura,
+#         portocale, mere, ceai, cola
+# Pretul e doar afisat; bonul arata mereu 0 lei. Dupa schimbari: python models/beraria/make.py (tablele de meniu).
+menu:
+  - "halba | bere0 | Bere fara alcool | 15 lei"
+  - "halba | radler0 | Radler fara alcool | 14 lei"
+  - "halba | apa | Apa minerala | 6 lei"
+  - "limonada | limonada | Limonada clasica | 14 lei"
+  - "limonada | menta | Limonada cu menta | 15 lei"
+  - "limonada | zmeura | Limonada cu zmeura | 16 lei"
+  - "fresh | portocale | Fresh de portocale | 18 lei"
+  - "fresh | mere | Suc de mere | 12 lei"
+  - "fresh | ceai | Ceai rece cu piersici | 12 lei"
+  - "fresh | cola | Bulbuc Cola | 10 lei"

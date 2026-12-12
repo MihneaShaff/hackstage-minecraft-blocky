@@ -98,3 +98,6 @@ anchors:
   pit: {world: world, x: -16.5, y: 80, z: 121.5, yaw: 180, pitch: 0}
   foh: {world: world, x: -16.5, y: 83, z: 78.5, yaw: 180, pitch: 0}
   crew_lane: {world: world, x: -27.5, y: 80, z: 96, yaw: 180, pitch: 0}
+  # Beraria (/ne beraria build): fata scenei mici, cu fata spre public (est), si fata barului de limonada (spre sud).
+  beraria_stage: {world: world, x: -277.5, y: 80, z: -144.5, yaw: -90, pitch: 0}
+  beraria_bars: {world: world, x: -247.5, y: 80, z: -170.5, yaw: 0, pitch: 0}
