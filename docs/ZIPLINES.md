@@ -12,3 +12,6 @@ Climb the north ladder and right-click the trolley at the centre of START in sur
 Sneak to finish early. Disconnecting records the destination for rejoin. A blocked landing uses another clear spot on the same platform, then world spawn if the entire platform is blocked. Wait 15 seconds after landing before boarding either line. There is no boarding control at SOSIRE.
 
 Rehearse both lines with two players. Check queue rejection, the ride across chunk boundaries, early exit, reconnect and the return ladder. Clear the towers and run `/ne ziplines restore` to return both to the generated layout.
+
+## Boarding (0.7.0)
+ click the start post from within 5 blocks; the seat is placed on the cable start, so the exact spot on the deck does not matter. Creative players can ride (organizers test in creative); spectators cannot. Every refusal says why on the action bar (too far, spectator, line busy or cooldown, could not mount). Before 0.7.0 a click in creative, or off the exact deck height, did nothing.

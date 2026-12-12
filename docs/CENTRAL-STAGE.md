@@ -11,8 +11,11 @@ Stand at X 192, Y 80, Z -217 and look south. The original 37-degree landmark had
 
 ## Rehearsal
 
-Run `/ne show play central-stage-demo` for a 20-second wash and sweep. The four `central-heads` hang at `central_roof` (192.5, 96, -186.5). Two `central-wash` fixtures sit at `central_front` (192.5, 82, -186.5). Both anchors face north. Use `/ne fixture central-rig off` to darken both groups. The fixtures and booth staff are active only with this overlay.
+Run `/ne show play central-stage-demo` for a 20-second wash and sweep. The four `central-heads` hang at `central_roof` (192.5, 96, -174.5). Two `central-wash` fixtures sit at `central_front` (192.5, 82, -186.5). Both anchors face north. Use `/ne fixture central-rig off` to darken both groups. The fixtures and booth staff are active only with this overlay.
 
 ## Closing and recovery
 
 Stop shows and clear the site before `/ne central restore`. Wait for status to report inactive before repasting or rebuilding. Each venue saves block states in `plugins/NibiruEvents/data/venues/<name>.gz` before edits begin. A `.live` marker records completion. Keep both files together across restarts. If interrupted after backup, use restore first. A protected block stops the edit. Check the logged location and preserve any inventory before retrying. Restore replaces later edits within the plan.
+
+## Orientation (0.7.0)
+ stage faces **south**: lit front edge at Z -174, stairs and the pit barrier at Z -173..-169, crowd area Z -168..-160; LED backdrop at Z -185..-183. Anchors `central_front` and `central_roof` are at Z -174.5 with yaw 0, so the rig, the DJ and the steward (`venue-staff.yml`, offsets in the anchor's frame) turned with it. The overlay now clears and paves Z -201..-160. A server with the old (north-facing) build runs `/ne central restore` with the old plugin first, then `/ne central build`.
