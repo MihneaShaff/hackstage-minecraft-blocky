@@ -6,6 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 11:05 — Render described: the main stage has dimensions 📐
+- Astra 6.3 watched the video and wrote the builder's reference → [`references/nibiru-render/DESCRIPTION.md`](references/nibiru-render/DESCRIPTION.md).
+- **Beach, Please! main stage** (likely; there's no visible sign in the clip): about **96 m wide × 24 m deep × 28 m tall**, green-and-black base, stepped truss towers (tallest ~28 m at 20 m from center), 4 vertical screens, a catwalk down to a B-stage, the FOH tower ~45 m in front, a lawn ~180 × 170 m up to the Ferris wheel.
+- Also mapped: the circular black stage by the sea, the **NIBIRU FESTIVAL CITY** arch with the astronaut holding the pink planet, the 30 m Ferris wheel, the fair, the shop market, the courts, the silver dome, the *DARE TO DREAM* wall, the coastline with the breakwater.
+- Included: color palette + Minecraft blocks for every material.
+- Note: the video shows the site **during setup** (daytime, screens off), not the finished show.
+
 ### 10:54 — Server moved to Minecraft 26.4 ✅
 - `blocky` now runs on **Paper 26.4** (the newest version). **26.3** players join through ViaBackwards; older versions are blocked.
 - FastAsyncWorldEdit doesn't support 26.4 yet, so we're temporarily using **WorldEdit** (the official build with 26.4 support). FAWE comes back as soon as it's updated.
