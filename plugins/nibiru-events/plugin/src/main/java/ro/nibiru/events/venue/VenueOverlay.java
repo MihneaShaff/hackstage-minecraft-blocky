@@ -27,6 +27,8 @@ final class VenueOverlay {
     private Iterator<Map.Entry<Pos,String>> cursor;
     private VenuePlan plan;
     private boolean sampling, restoring;
+    /** Chunks held loaded while an edit runs, so a build far from players does not crawl one block per tick. */
+    private final Set<Long> held = new HashSet<>();
     boolean active;
     String error;
 
@@ -62,6 +64,21 @@ final class VenueOverlay {
         sampling = true;
         cursor = changes.entrySet().iterator();
         error = null;
+        var owner = Bukkit.getPluginManager().getPlugin("NibiruEvents");
+        if (owner != null) {
+            for (Pos p : changes.keySet()) {
+                long key = ((long) (p.x() >> 4) << 32) | ((p.z() >> 4) & 0xffffffffL);
+                if (held.add(key)) world.addPluginChunkTicket(p.x() >> 4, p.z() >> 4, owner);
+            }
+        }
+    }
+
+    private void release() {
+        var owner = Bukkit.getPluginManager().getPlugin("NibiruEvents");
+        if (owner != null) {
+            for (long key : held) world.removePluginChunkTicket((int) (key >> 32), (int) key, owner);
+        }
+        held.clear();
     }
 
     /** Never overwrite a block with an inventory or data, except the empty bar barrels of ey's old VIP decks. */
@@ -112,6 +129,7 @@ final class VenueOverlay {
         before.clear();
         cursor=null;
         plan=null;
+        release();
     }
 
     private void save() throws IOException {

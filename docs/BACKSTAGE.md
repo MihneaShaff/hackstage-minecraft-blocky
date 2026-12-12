@@ -33,3 +33,6 @@ The 44 eight-block panels carry two-sided prints based on the five fictional scr
 3. With the main stage built and the yard empty, run `/ne backstage build` as admin. Check `/ne backstage status` until active. Wait for edits to finish before reloads or site pastes. The venue saves original blocks to `data/venues/backstage.gz` before writing and marks completion with `backstage.live`. Protected block entities stop the edit. Keep the backup after an interruption.
 4. Test entry, denial, exit and both wing routes. Inspect signs and fence seams after dark. Check the five staff positions, `/ne life check` (zero problems), `/ne brands check` (all OK), fireworks and the existing venues. Reload and revisit to check persistence.
 5. Run `/ne backstage restore` before rebuilding, changing the footprint or restoring the main stage. This closes access checks, removes the models and staff, and returns the original blocks. Verify the marquees, gate apron and unmodified stage. A successful restore removes the backup.
+
+## Building far from players
+ venue edit (backstage, VIP, central, ziplines) holds plugin chunk tickets on all the chunks it touches until it ends (`VenueOverlay`), so `/ne backstage build` from the console finishes in seconds even when nobody is near. Before 0.6.9 the build waited on a chunk load for almost every block.
