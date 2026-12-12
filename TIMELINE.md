@@ -6,6 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 18:40 — Gentler descriptions in the site menu
+- Three texts in the festival menu (NibiruUI) read as too harsh. Now:
+  - **Silent Disco:** "Pune-ti castile si alege-ti canalul. Trei DJ, o singura petrecere."
+  - **Giant Chess:** "Piese cat tine de mari. Fiecare mutare se face cu tot corpul."
+  - **Roller Coaster:** "Loopinguri, viteza si cea mai buna priveliste peste plaja."
+- The change is in ey's plugin (NibiruUI 0.2.1), made at the organizers' request; ey has been told.
+
 ### 18:31 — Lights face the crowd; the 'PLAJA, TE ROG!' text is gone
 - **Lights and lasers were shining toward the back of the stage.** The game turns these models by 180°; the setting that corrects it is now on by default and on the server.
 - The floating text **PLAJA, TE ROG!** above the stage was removed. A NIBIRU logo hung from the truss will take its place.

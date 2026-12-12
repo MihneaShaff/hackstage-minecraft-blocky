@@ -170,3 +170,7 @@ Read-only review of the Core and UI sources. Line numbers refer to the current w
 |---|---|
 | 5 | `"ui.quick.passport": "Pașaport",` |
 | 6 | `"ui.quick.close": "Închide"` |
+
+## Changed for you (2026-12-12)
+
+At the organizers' request, three `about` texts in `plugins/nibiru-ui/src/main/resources/festival.yml` were rewritten (Silent Disco, Giant Chess, Roller Coaster), and NibiruUI was bumped to 0.2.1 and deployed. Nothing else in NibiruUI changed.
