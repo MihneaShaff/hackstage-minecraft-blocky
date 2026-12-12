@@ -301,17 +301,37 @@ public final class Kit {
 
     /** Hemispherical dome shell (radius r) on a 1-block plinth ring; {@code skin} is the shell mix, glass bands optional. */
     public static void dome(Out o, int cx, int cz, int r, Mix skin, boolean ribs) {
-        Draw.ring(o, cx, GROUND, cz, r - 0.5, r + 1.5, Palettes.INLAY);
-        for (int dx = -r; dx <= r; dx++)
-            for (int dz = -r; dz <= r; dz++)
-                for (int dy = 0; dy <= r; dy++) {
-                    double d = Math.sqrt(dx * dx + dz * dz + dy * dy);
-                    if (d > r + 0.5 || d < r - 0.6) continue;
-                    double ang = Math.atan2(dz, dx);
-                    boolean rib = ribs && Math.abs(Math.sin(ang * 6)) < 0.12;
-                    boolean door = dy <= 2 && Math.abs(dx) <= 1 && dz > 0; // door on the south side
-                    o.set(cx + dx, Y + dy, cz + dz, door ? "minecraft:air" : rib ? "minecraft:iron_block" : skin.pick(cx + dx, Y + dy, cz + dz));
-                }
+        Draw.disc(o,cx,GROUND,cz,r,Palettes.STAGE_DECK);
+        Draw.ring(o,cx,GROUND,cz,r-.5,r+1.5,Palettes.INLAY);
+        Draw.ring(o,cx,GROUND,cz,r-4,r-3,Draw.m("minecraft:cyan_concrete"));
+        for (int dx = -r-1; dx <= r+1; dx++) for (int dz = -r-1; dz <= r+1; dz++) {
+            double a = Math.atan2(dz,dx), radius = Math.hypot(dx,dz);
+            boolean rib = ribs && Math.abs(Math.sin(a*6))*radius < 3.8;
+            int x = cx+dx, z = cz+dz;
+            for (int h = 0; h <= r; h++) {
+                double d = Math.hypot(radius,h);
+                if (d > r+(rib ? 1.15 : .45) || d < r-.75) continue;
+                if (dz > 0 && Math.abs(dx)<=2 && h <= 3) continue;
+                String material = skin.pick(x,Y+h,z);
+                if (h == 0) material = "minecraft:polished_deepslate";
+                else if (rib) material = h%5 == 1 ? "minecraft:sea_lantern" : "minecraft:smooth_quartz";
+                else if (h == 2 || h == 3 || h == r-3) material = "minecraft:cyan_stained_glass";
+                else if (h == 4) material = "minecraft:dark_prismarine";
+                o.set(x,Y+h,z,material);
+            }
+            if (radius < r-2 && radius > r-4 && Math.abs(dx)>2 && Math.abs(dz)>1)
+                o.set(x,Y,z,"minecraft:warped_stairs[facing=" + facingOf(dx,dz) + "]");
+        }
+        // Recessed entrance, double collar and a skylight with a luminous curb.
+        for (int sign : new int[]{-1,1}) {
+            Draw.box(o,cx+3*sign,Y,cz+r-1,cx+3*sign,Y+4,cz+r+2,"minecraft:smooth_quartz");
+            Draw.box(o,cx+3*sign,Y+1,cz+r+2,cx+3*sign,Y+3,cz+r+2,"minecraft:sea_lantern");
+        }
+        Draw.box(o,cx-3,Y+4,cz+r,cx+3,Y+4,cz+r+2,"minecraft:dark_prismarine");
+        Draw.box(o,cx-2,Y+5,cz+r,cx+2,Y+5,cz+r+2,"minecraft:smooth_quartz_slab");
+        Draw.disc(o,cx,Y+r,cz,3,Draw.m("minecraft:light_blue_stained_glass"));
+        Draw.ring(o,cx,Y+r,cz,2.4,3.8,Draw.m("minecraft:sea_lantern"));
+        Draw.ring(o,cx,Y+r+1,cz,2.4,3.8,Draw.m("minecraft:dark_prismarine_slab"));
     }
 
     /** Solid sphere with latitude bands (planets). {@code bands} are bottom→top block ids repeated. */

@@ -291,7 +291,20 @@ public final class Landmarks {
                 o.set(cx + dx, GROUND, cz + dz, ray ? Palettes.INLAY.pick(cx + dx, GROUND, cz + dz) : Palettes.PLAZA.pick(cx + dx, GROUND, cz + dz));
             }
         Kit.dome(o, cx, cz, 13, Mix.of("iron_block", 35, "light_gray_concrete", 30, "white_concrete", 20, "polished_diorite", 15).clump(0.5, 3), true);
-        Draw.disc(o, cx, Y + 13, cz, 2, Draw.m("minecraft:light_blue_stained_glass"));
+        // Star field above the audience and an illuminated circular projection screen.
+        Draw.disc(o,cx,GROUND,cz,4,Draw.m("minecraft:purple_stained_glass"));
+        Draw.disc(o,cx,GROUND-1,cz,4,Draw.m("minecraft:pearlescent_froglight"));
+        for (int dx = -7; dx <= 7; dx++) for (int h = 1; h <= 8; h++) {
+            double distance = Math.hypot(dx,h-4);
+            String tint = distance < 3 ? "magenta" : Math.abs(h-4-.35*dx)<.7 ? "yellow" : "purple";
+            o.set(cx+dx,Y+h,cz-8,"minecraft:sea_lantern");
+            o.set(cx+dx,Y+h,cz-7,"minecraft:" + tint + "_stained_glass");
+            o.set(cx+dx,Y+h,cz-9,"minecraft:polished_deepslate");
+        }
+        for (int x = -6; x <= 6; x+=3) for (int z = -4; z <= 5; z+=3) {
+            int height = (int)Math.round(Math.sqrt(169-x*x-z*z));
+            o.set(cx+x,Y+height-1,cz+z,"minecraft:pearlescent_froglight");
+        }
         s.prop(Prop.text(cx + 0.5, Y + 17, cz + 0.5, "<bold><gradient:#43e0ff:#a05cff>SPACE THEATRE</gradient></bold>", 3f, 0, "VERTICAL"));
     }
 
@@ -309,6 +322,15 @@ public final class Landmarks {
                 for (int y = Y; y < Y + tier; y++) o.set(x, y, z, tier % 2 == 0 ? Palettes.PINK.pick(x, y, z) : "minecraft:smooth_quartz");
                 o.set(x, Y + tier, z, "minecraft:smooth_quartz_stairs[facing=" + Kit.facingOf(dx, dz) + "]");
             }
+        for (int side : new int[]{-1,1}) {
+            int x = cx+side*6;
+            Draw.box(o,x,Y,cz+4,x,Y+6,cz+5,"minecraft:stripped_dark_oak_wood");
+            Draw.box(o,x,Y+2,cz+4,x,Y+5,cz+4,"minecraft:ochre_froglight");
+        }
+        Draw.box(o,cx-6,Y+6,cz+4,cx+6,Y+6,cz+5,"minecraft:dark_oak_planks");
+        Draw.box(o,cx-5,Y+1,cz+5,cx+5,Y+5,cz+5,"minecraft:purple_wool");
+        for (int x = -5; x <= 5; x+=2) Draw.box(o,cx+x,Y+1,cz+4,cx+x,Y+5,cz+4,"minecraft:magenta_wool");
+        Draw.ring(o,cx,GROUND,cz,6,7,Draw.m("minecraft:ochre_froglight"));
         s.prop(Prop.text(cx + 0.5, Y + 4, cz + 0.5, "<bold><yellow>THE FOOL</yellow></bold>\n<white>comedy</white>", 2.5f, 0, "VERTICAL"));
     }
 
