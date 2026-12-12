@@ -5,7 +5,7 @@ import sys
 from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'tools'))
-from bbkit import Model, noise, rgb
+from bbkit import Model, ramp, rgb, texture
 
 m = Model('nebuniru_entrance')
 root = m.bone('ne_gate')
@@ -18,13 +18,14 @@ def color(k):
     return rgb(colors[k])
 
 for name, value in colors.items():
-    img = noise(value, 6, 32, 32)
-    draw = ImageDraw.Draw(img)
-    for y, gain in [(0, 29), (2, 10), (23, -12), (29, -26)]:
-        draw.rectangle((0,y,31, y+1 if y < 3 else 31), tuple(max(0,min(255,c+gain)) for c in color(name)))
-    m.material(name,img)
+    kind = 'metal' if name in ('steel','gold','black') else 'painted'
+    m.paint(name,kind,value)
+    m.paint('lit_'+name,'neon',value)
+m.stripes('awning','fabric',[colors[k] for k in ('pink','orange','gold')],15)
 
 def box(x,y,z,w,h,d,mat,b=root,angle=0,light=False,origin=None):
+    if light and isinstance(mat,str) and mat in colors:
+        mat='lit_'+mat
     b.cube((x-w/2,y-h/2,z-d/2),(x+w/2,y+h/2,z+d/2),mat,
            rotation=(0,0,angle),origin=origin,light=15 if light else 0,uv='fit')
 
@@ -56,7 +57,7 @@ for dx,dy in [(-23,5),(-17,-13),(-4,-21),(15,-16),(22,-2),(14,14),(-12,15)]:
     p.polygon([(20,71),(20+dx//2,64+dy//2),(20+dx,71+dy),
                (20+dx//2,70+dy//2)],color('ink'))
 for i,img in enumerate([sky,sky.transpose(Image.Transpose.FLIP_LEFT_RIGHT)]):
-    panel('coast'+str(i),img.convert('RGBA'))
+    m.material('coast'+str(i),img.convert('RGBA'))
 
 # Hand-pixelled Romanian marquee. The comma has a clear gap under the S.
 font = dict(O='6999996',R='e99eaa9',A='699f999',Ș='788611e',U='9999996',
@@ -75,19 +76,65 @@ for i,ch in enumerate('ORAȘUL FESTIVAL'):
     if ch=='Ș':
         p.line((x+4,19,x+4,20,x+3,21),color('sun'),2)
 marquee=panel('marquee',sign)
-box(0,190,0,316,28,66,'plum')
-box(0,189,0,202,25,76,marquee,light=True)
+# The bulbs, side diamonds and speaker cones are all painted in place.
+trim=texture('neon',colors['pink'],350,4)
+p=ImageDraw.Draw(trim)
+for x in range(7,350,12):
+    p.rectangle((x-2,0,x+1,3),color('sun'))
+fascia=texture('painted',colors['plum'],316,28)
+p=ImageDraw.Draw(fascia)
+for side in (-1,1):
+    for i in range(5):
+        x=158+side*(107+i*10)
+        p.polygon([(x-4,14),(x,10),(x+4,14),(x,18)],color('gold'))
+        p.line((x-2,14,x,12,x+2,14),color('sun'),2)
+woofer=texture('metal',colors['black'],28,52)
+p=ImageDraw.Draw(woofer)
+for y in (13,38):
+    for radius,k in [(12,'plum'),(10,'pink'),(8,'ink'),(5,'blue'),(3,'black')]:
+        p.ellipse((14-radius,y-radius,14+radius,y+radius),color(k))
+    p.line((8,y-7,12,y-9),color('snow'),2)
+    p.line((12,y-3,15,y-3),color('lilac'))
+speaker=panel('woofer',woofer)
+scanner=texture('metal',colors['steel'],8,23)
+p=ImageDraw.Draw(scanner)
+p.rectangle((0,4,7,10),color('black'))
+p.rectangle((1,5,6,6),color('cyan'))
+reader=panel('reader',scanner)
+sidewall=texture('painted',colors['ink'],64,170)
+p=ImageDraw.Draw(sidewall)
+for i in range(14):
+    y=154-i*9
+    w=12+i%4*3
+    k=['violet','pink','orange','gold'][i//4]
+    p.rectangle((32-w,y,32+w,y+3),color(k))
+    p.line((32-w,y,32+w,y),ramp(colors[k])[3])
+m.material('vents',sidewall)
+# Sew the diamond patch directly into the fabric on both sides.
+flag_art=Image.new('RGBA',(45,24))
+for i,k in enumerate(('pink','orange','gold')):
+    flag_art.paste(texture('fabric',colors[k],15,24,i),(15*i,0))
+p=ImageDraw.Draw(flag_art)
+for r,k in [(9,'ink'),(5,'snow'),(2,'pink')]:
+    p.polygon([(22-r,12),(22,12-r),(22+r,12),(22,12+r)],color(k))
+cloth=panel('pennant',flag_art)|{'*':'awning'}
+housing=texture('metal',colors['ink'],62,170)
+p=ImageDraw.Draw(housing)
+for x in (11,40):
+    for j,k in enumerate(('pink','orange','sun')):
+        for t in range(2+j):
+            p.rectangle((x+4*j,15-3*t,x+4*j+2,16-3*t),color(k))
+m.material('housing',housing)
+box(0,190,0,316,28,66,panel('fascia',fascia),light=True)
+box(0,189,0,192,24,76,marquee,light=True)
 box(0,178,0,301,3,70,'cyan',light=True)
-box(0,225,0,372,45,56,'violet')
 box(0,224,0,370,42,65,'ink')
 box(0,251,0,355,23,60,'plum')
-box(0,263,0,350,4,61,'pink',light=True)
-for x in range(-168,169,12):
-    box(x,263,0,4,4,64,'sun',light=True)
+box(0,263,0,350,4,61,panel('bulbs',trim),light=True)
 for s in (-1,1):
     x=s*184
-    box(x,117,0,62,170,64,'ink')
-    box(x,106,0,46,136,68,'coast'+str(int(s>0)),light=True)
+    box(x,117,0,62,170,64,dict(east='vents',west='vents',north='housing',south='housing',**{'*':'ink'}))
+    box(x,106,0,46,136,68,dict(north='coast'+str(int(s>0)),south='coast'+str(int(s<0)),**{'*':'plum'}),light=True)
     for a in (-1,1):
         box(x+a*27,107,0,6,137,73,'violet')
         box(x+a*27,107,0,3,133,76,'pink',light=True)
@@ -98,35 +145,16 @@ for s in (-1,1):
     # A walk-through ticket lane in each tower.
     for a in (-1,1):
         xx=x+a*27
-        box(xx,15.7,0,9,31.4,61,'plum')
+        box(xx,16,0,9,32,61,'plum')
         box(xx,3,0,10,6,66,'violet')
-        for f in (-1,1):
-            box(xx,16,f*32,7,23,5,'steel')
-            box(xx,19,f*35,8,7,4,'black')
-            box(xx,20,f*37.5,5,2,2,'cyan',light=True)
-    for f in (-1,1):
-        for a in (-1,1):
-            box(x+a*14,28,f*32,18,3,4,'sun',light=True)
-            for i,k in enumerate(['pink','orange','sun']):
-                box(x+a*14+i*4-4,188,f*34,3,5+i*2,4,k,light=True)
-        for i in range(5):
-            box(s*(109+9*i),189,f*35,5,5,4,'sun',angle=45,light=True)
-    # Twin woofers in a stepped cabinet.
-    box(s*201,224,0,28,52,71,'black')
-    for y in (212,236):
-        for j,(r,k) in enumerate([(21,'plum'),(17,'pink'),(14,'ink'),(8,'blue'),(5,'black')]):
-            box(s*201,y,0,r,r,73+2*j,k,angle=45 if j in (1,3) else 0,light=j==1)
-    for i in range(14):
-        box(x,46+i*9,0,63,3,24+i%4*6,['violet','pink','orange','gold'][i//4])
+        box(xx,16,0,8,23,70,reader,light=True)
+    box(x,29,0,40,3,68,'sun',light=True)
+    box(s*201,224,0,28,52,71,speaker)
     box(s*156,265,0,4,72,5,'gold')
     box(s*156,302,0,7,7,7,'sun',angle=45,light=True)
     flag=root.bone('ne_flag_'+str(int(s>0)),(s*156,285,0))
     idle.rotate(flag,cycle(s,12,1))
-    for j,k in enumerate(['pink','orange','gold']):
-        box(s*(164+15*j),284-j*2,0,15.2,25-j*4,3+j*.3,k,flag)
-    for f in (-1,1):
-        box(s*175,283,3*f,10,10,3,'ink',flag,45)
-        box(s*175,283,5*f,5,5,2,'snow',flag,45,True)
+    box(s*179,283,0,45,24,3,cloth,flag)
 
 # Stroke rectangles measured from the centre of a 36 x 46 cap.
 stems=[(-13,0,10,46),(13,0,10,46)]
@@ -141,7 +169,7 @@ for i,(ch,x,y,tilt) in enumerate(zip('NEBUNIRU',[-157,-112,-67,-21,25,59,94,141]
                                     [231,237,230,234,232,237,231,236],[-7,5,-4,7,-6,-5,-7,7])):
     b=root.bone('ne_letter_'+str(i),(0,y,0))
     idle.move(b,cycle(-i*.8,2.1))
-    strokes=glyphs[ch]+([(4,-26,4,14),(4,-36,5,5)] if i==7 else [])
+    strokes=glyphs[ch]
     for f in (-1,1):
         for j,(u,v,w,h,*rot) in enumerate(strokes):
             t=math.radians(tilt)
@@ -151,51 +179,74 @@ for i,(ch,x,y,tilt) in enumerate(zip('NEBUNIRU',[-157,-112,-67,-21,25,59,94,141]
                 box(xx,yy+off,f*(depth+j*.18),w+pad,h+pad,10,k,b,
                     f*(tilt+(rot or [0])[0]),k=='snow')
 
-# Layered, bevelled planet with a twin face and a continuous tilted orbit.
+# Three intersecting volumes round out the silhouette. Both cheeks and the
+# mouth live on the broad face, leaving just the glasses proud of the surface.
 planet=root.bone('ne_planet',(0,317,0))
 idle.move(planet,cycle(0,3))
-for i,(y,w,d,k) in enumerate([(255,54,46,'plum'),(265,85,68,'red'),(277,105,85,'berry'),
- (291,121,99,'violet'),(307,132,107,'violet'),(324,130,105,'violet'),
- (340,119,98,'violet'),(354,102,84,'violet'),(366,79,65,'lilac'),(375,47,40,'pink')]):
-    h=[10,10,14,14,18,16,16,12,12,6][i]
-    box(0,y,0,w,h,d,k,planet)
-    for s in (-1,1):
-        box(s*w*.42,y,0,w*.19,h-.25,d*.69,'plum' if s>0 else 'berry',planet)
+face=texture('painted',colors['violet'],110,106)
+p=ImageDraw.Draw(face)
+tones=ramp(colors['violet'])
+for x,y,r in [(19,17,7),(33,11,4),(86,18,8),(98,24,3),(12,86,5),(95,92,7)]:
+    p.ellipse((x-r,y-r,x+r,y+r),tones[3])
+    p.ellipse((x-r,y-r,x+r,y+r-2),tones[1])
+    p.rectangle((x-r+2,y-2,x+1,y+1),tones[2])
+for x in (14,95):
+    p.rectangle((x-6,64,x+6,68),color('pink'))
+    p.line((x-4,64,x,64),color('snow'))
+for width,y,h,k in [(56,69,8,'black'),(46,77,6,'black'),(32,83,5,'black'),
+                    (44,71,5,'snow'),(32,76,3,'snow'),(17,82,3,'pink')]:
+    left=55-width//2
+    p.rectangle((left,y,left+width-1,y+h-1),color(k))
+box(0,317,0,110,106,108,panel('planet',face)|{'*':'violet'},planet)
+box(0,317,0,132,78,82,'violet',planet)
+box(0,317,0,84,122,84,'violet',planet)
+lens=texture('metal',colors['black'],48,29)
+p=ImageDraw.Draw(lens)
+p.rectangle((3,4,44,24),color('ink'))
+p.rectangle((4,5,43,20),color('black'))
+for x,h in [(16,12),(25,8)]:
+    p.line((x,7,x-h*2//3,7+h),color('snow'),4)
+glasses=panel('lens',lens)|{'*':'black'}
 for f in (-1,1):
     for s in (-1,1):
-        for j,(w,h,y,k) in enumerate([(48,23,326,'black'),(38,9,313,'black'),
-                                      (34,6,318,'plum')]):
-            box(s*27,y,f*(55+j),w,h,9,k,planet)
-        for j in range(2):
-            box(s*27+f*(j*9-6),329,f*61,4,13-j*5,3,'snow',planet,-f*35,True)
-        box(s*55,333,f*51,14,8,10,'black',planet)
-        box(s*39,301,f*52,11,5,6,'pink',planet)
+        box(s*27,324,f*57,48,29,9,glasses,planet)
+        box(s*55,333,f*48,14,8,19,'black',planet)
     box(0,330,f*55,15,7,8,'black',planet)
-    for j,(w,y,h,k) in enumerate([(54,296,8,'black'),(44,290,8,'black'),(29,284,7,'black'),
-                                 (43,296,5,'snow'),(31,292,4,'snow'),(16,286,3,'pink')]):
-        box(0,y,f*(53+j*.6),w,h,7,k,planet,light=k=='snow')
-    for x,y,w in [(-24,356,18),(-38,349,9),(25,349,5)]:
-        box(f*x,y,f*43,w,5,6,'lilac',planet)
 ring=planet.bone('ne_orbit',(0,273,0),rotation=(0,0,-4))
 idle.rotate(ring,cycle(0,2,2))
-for i in range(32):
-    a,b=[math.pi*j/16 for j in (i,i+1)]
+for i in range(16):
+    a,b=[math.pi*j/8 for j in (i,i+1)]
     x,z=116*(math.cos(a)+math.cos(b))/2,79*(math.sin(a)+math.sin(b))/2
     dx,dz=116*(math.cos(b)-math.cos(a)),79*(math.sin(b)-math.sin(a))
-    for dy,h,k,width in [(-3,6,'orange',10),(2,5,'gold',11),(5,2,'sun',9)]:
-        # Sweep both arcs below the grin and up at the tips.
-        rise=20*(math.cos(b)**2-math.cos(a)**2)+7*(math.sin(b)-math.sin(a))
-        y=273+10*(math.cos(a)**2+math.cos(b)**2)+3.5*(math.sin(a)+math.sin(b))+dy+(i%2)*.22
-        l=math.sqrt(dx*dx+dz*dz+rise*rise)/2+1.1
-        ring.cube((x-l,y-h/2,z-width/2),(x+l,y+h/2,z+width/2),k,
-                  rotation=(0,-math.degrees(math.asin(dz/(2*l-2.2))),math.degrees(math.atan2(rise,dx))),uv='fit',light=15 if k=='sun' else 0)
+    # Sweep both arcs below the grin and up at the tips.
+    rise=20*(math.cos(b)**2-math.cos(a)**2)+7*(math.sin(b)-math.sin(a))
+    y=273+10*(math.cos(a)**2+math.cos(b)**2)+3.5*(math.sin(a)+math.sin(b))
+    length=math.sqrt(dx*dx+dz*dz+rise*rise)
+    half=math.ceil(length+2)/2
+    ring.cube((x-half,y-6,z-5),(x+half,y+6,z+5),'gold',
+              rotation=(0,-math.degrees(math.asin(dz/length)),math.degrees(math.atan2(rise,dx))))
 
 for x,y,r in [(-123,347,10),(-95,364,5),(100,351,9),(127,320,5),(-119,282,6),(89,276,8)]:
-    for w,h,d,k in [(r*.55,r*2.7,5,'gold'),(r*2,r*.55,6,'gold'),(r,r,7,'sun')]:
-        box(x,y,0,w,h,d,k,angle=45 if w==h else 0,light=True)
+    star=Image.new('RGBA',(2*r+1,3*r+1))
+    p=ImageDraw.Draw(star)
+    mid=3*r//2
+    p.polygon([(r,0),(r+r//3,mid-r//3),(2*r,mid),(r+r//3,mid+r//3),
+               (r,3*r),(r-r//3,mid+r//3),(0,mid),(r-r//3,mid-r//3)],color('gold'))
+    p.line((r,mid-r//2,r,mid+r//2),color('sun'),2)
+    name='star'+str(r)
+    m.material(name,star)
+    box(x,y,0,star.width,star.height,1,dict(north=name,south=name,**{'*':None}),light=True)
 
 print(m.cube_count(),len(m.bones))
 assert m.cube_count()<=900
+for bone in m.bones.values():
+    for cube in bone.cubes:
+        lo,hi=cube['frm'],cube['to']
+        assert all(b-a>=1 and abs(round(b-a)-(b-a))<1e-6 for a,b in zip(lo,hi))
+        if lo[1]<176:
+            assert bone is root and not any(cube['rotation'])
+            assert lo[0]>=152 or hi[0]<=-152
+assert not m.lint()
 m.save(HERE/'nebuniru_entrance.bbmodel')
 for name,yaw,pitch,t in [('front',0,0,0),('back',180,4,0),('angle',35,11,0),
                          ('detail',-9,3,0),('idle_1',0,0,1),('idle_3',0,0,3),('idle_6',0,0,6)]:

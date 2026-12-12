@@ -2,7 +2,7 @@
 
 | Model | Ground footprint | Peak height | Cubes | Bones | Animation |
 | --- | --- | --- | --- | --- | --- |
-| nebuniru_entrance | 27 × 4.875 blocks | 23.8125 blocks | 590 | 13 | idle · 8 s loop |
+| nebuniru_entrance | 27 × 4.875 blocks | 23.8125 blocks | 261 | 13 | idle · 8 s loop |
 
 Place at the festival entrance in place of the block gate and its text displays. Anchor at ground level in the centre of the passage, facing north (−Z). Rotate 90° for a passage running east–west. Both approaches have readable lettering and a smiling face.
 
