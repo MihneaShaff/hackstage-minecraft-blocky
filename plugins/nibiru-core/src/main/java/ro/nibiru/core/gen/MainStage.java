@@ -46,8 +46,17 @@ public final class MainStage {
     }
 
     public static Canvas build() {
+        return build(false);
+    }
+
+    /**
+     * @param site true when the stage is placed inside the full site (Arena A): the site supplies the ground,
+     *             and the far-flank decks, the outermost delay tower and the seaward barrier are left out so the
+     *             stage fits between the arena's palm walls.
+     */
+    public static Canvas build(boolean site) {
         Canvas c = new Canvas();
-        ground(c);
+        if (!site) ground(c);
         base(c);
         centre(c);
         for (int side : new int[]{-1, 1}) {
@@ -57,9 +66,9 @@ public final class MainStage {
         }
         thrustAndBStage(c);
         foh(c);
-        for (int x : new int[]{18, -18, 53, -53, -85}) delayTower(c, x, 46);
-        barriers(c);
-        decks(c);
+        for (int x : site ? new int[]{18, -18, 53, -53} : new int[]{18, -18, 53, -53, -85}) delayTower(c, x, 46);
+        barriers(c, site);
+        if (!site) decks(c);
         serviceYard(c);
         return c;
     }
@@ -290,13 +299,13 @@ public final class MainStage {
         c.set(x, 11, d - 2, "minecraft:iron_chain");
     }
 
-    private static void barriers(Canvas c) {
+    private static void barriers(Canvas c, boolean site) {
         for (int side : new int[]{-1, 1}) {
             barrierRun(c, side * 48, 3, side * 23, 46);
             barrierRun(c, side * 23, 46, side * 60, 62);
             barrierRun(c, side * 8, 13, side * 8, 24);
         }
-        barrierRun(c, -60, 62, -95, 62); // transverse run across the seaward lawn
+        if (!site) barrierRun(c, -60, 62, -95, 62); // transverse run across the seaward lawn
     }
 
     private static void barrierRun(Canvas c, int x1, int d1, int x2, int d2) {

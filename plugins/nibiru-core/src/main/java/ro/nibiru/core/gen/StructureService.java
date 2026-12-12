@@ -45,7 +45,9 @@ final class StructureService {
                 BlockVector3.at(-c.minX(), c.maxH(), -c.minD()));
         BlockArrayClipboard clipboard = new BlockArrayClipboard(region);
         clipboard.setOrigin(BlockVector3.ZERO);
-        c.forEach((x, h, d, data) -> clipboard.setBlock(BlockVector3.at(-x, h, -d), BukkitAdapter.adapt(data)));
+        java.util.Map<String, com.sk89q.worldedit.world.block.BlockState> states = new java.util.HashMap<>();
+        c.forEach((x, h, d, id) -> clipboard.setBlock(BlockVector3.at(-x, h, -d),
+                states.computeIfAbsent(id, k -> BukkitAdapter.adapt(Bukkit.createBlockData(k)))));
         return clipboard;
     }
 

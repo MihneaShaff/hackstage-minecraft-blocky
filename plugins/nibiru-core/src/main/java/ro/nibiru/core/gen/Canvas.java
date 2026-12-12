@@ -1,8 +1,5 @@
 package ro.nibiru.core.gen;
 
-import org.bukkit.Bukkit;
-import org.bukkit.block.data.BlockData;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -18,8 +15,8 @@ import java.util.Map;
  */
 public final class Canvas {
 
-    private final Map<Long, BlockData> blocks = new HashMap<>();
-    private final Map<String, BlockData> cache = new HashMap<>();
+    private final Map<Long, String> blocks = new HashMap<>();
+    private final Map<String, String> intern = new HashMap<>();
     private int minX = Integer.MAX_VALUE, minH = Integer.MAX_VALUE, minD = Integer.MAX_VALUE;
     private int maxX = Integer.MIN_VALUE, maxH = Integer.MIN_VALUE, maxD = Integer.MIN_VALUE;
 
@@ -32,16 +29,13 @@ public final class Canvas {
         return (raw << 11) >> 11; // sign-extend 21 bits
     }
 
-    public BlockData data(String id) {
-        return cache.computeIfAbsent(id, Bukkit::createBlockData);
+    /** Block-state strings are interned so the buffer holds one String per distinct state. */
+    private String data(String id) {
+        return intern.computeIfAbsent(id, k -> k);
     }
 
     public void set(int x, int h, int d, String id) {
-        set(x, h, d, data(id));
-    }
-
-    public void set(int x, int h, int d, BlockData data) {
-        blocks.put(key(x, h, d), data);
+        blocks.put(key(x, h, d), data(id));
         minX = Math.min(minX, x); maxX = Math.max(maxX, x);
         minH = Math.min(minH, h); maxH = Math.max(maxH, h);
         minD = Math.min(minD, d); maxD = Math.max(maxD, d);
@@ -53,7 +47,7 @@ public final class Canvas {
 
     /** Inclusive box, corners in any order. */
     public void box(int x1, int h1, int d1, int x2, int h2, int d2, String id) {
-        BlockData data = data(id);
+        String data = data(id);
         for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++)
             for (int h = Math.min(h1, h2); h <= Math.max(h1, h2); h++)
                 for (int d = Math.min(d1, d2); d <= Math.max(d1, d2); d++)
@@ -63,7 +57,7 @@ public final class Canvas {
     /** 3D line of blocks between two points (inclusive). */
     public void line(int x1, int h1, int d1, int x2, int h2, int d2, String id) {
         int steps = Math.max(Math.abs(x2 - x1), Math.max(Math.abs(h2 - h1), Math.abs(d2 - d1)));
-        BlockData data = data(id);
+        String data = data(id);
         for (int i = 0; i <= steps; i++) {
             double t = steps == 0 ? 0 : (double) i / steps;
             set((int) Math.round(x1 + (x2 - x1) * t), (int) Math.round(h1 + (h2 - h1) * t), (int) Math.round(d1 + (d2 - d1) * t), data);
@@ -106,6 +100,6 @@ public final class Canvas {
 
     @FunctionalInterface
     public interface BlockSink {
-        void accept(int x, int h, int d, BlockData data);
+        void accept(int x, int h, int d, String blockState);
     }
 }

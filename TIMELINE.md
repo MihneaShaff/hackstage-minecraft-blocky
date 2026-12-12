@@ -6,6 +6,55 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 12:35 — The whole festival site is built: food court, minigame area, lunapark, planets, arena 🗺️
+- **New generator:** `/nibiru gen site paste` builds the entire Nibiru site from the **official 2026 map**, 1 block ≈ 1 m. It covers **764 × 516 blocks** with **1.75 million blocks placed in 8 s**. It replaces stage v1, which now sits inside Arena A.
+- **Food court (Food Corner, stands 1–48):**
+  - 23 stalls on the north street, 2 curved rows of stalls around the central park, and 13 stalls along the east promenade.
+  - Every stall has a counter, a kitchen with smoker and campfire, a striped awning, and a lit name sign (SHAORMA, LANGOȘI, KURTOS, MICI…).
+  - Picnic tables, parasols and string lights.
+- **Berăria (zona C):** a reed-roofed beer hall with a bar, a big garden of picnic tables with parasols, and warm string lights.
+- **Minigame area, Hype Play (zona E):** playable arenas:
+  - spleef (snow floor over a pit)
+  - giant chess with all pieces
+  - hedge maze (with a guaranteed path)
+  - rainbow parkour
+  - trampolines
+  - skate bowl
+  - arcade dome
+  - the 2-storey HYPE PLAY hall
+- **Lunapark (zona F):** a 40 m Ferris wheel with 20 gondolas, a roller coaster, a drop tower, a carousel, a chair swing ride and bumper cars.
+- **Sports:** a basketball court, 2 padel courts with glass walls, the roller rink (Q), and 2 ziplines (J).
+- **Planets Museum (G):** 10 giant planets (including Saturn with its ring) and the striped big top.
+- **Landmarks:**
+  - the NIBIRU / FESTIVAL CITY entrance arches and the 13 m astronaut holding the pink planet
+  - giant NIBIRU letters
+  - the Space Theatre dome, the amphitheatre (The Fool) and the Central Stage (B), turned to match the map
+  - the beach with dunes and the sea, plus the rusty shipwreck offshore
+- **Arena A:** the Beach, Please! stage on a sand-coloured plaza with the pink swirl logo, palm roundels and VIP decks.
+- **Professional style rules** in [`docs/STYLE.md`](docs/STYLE.md), researched from professional build teams' guides:
+  - textures in gradients and clusters, not random speckle
+  - worn path centres, kerbs, and coarse-dirt edges where lawn meets path
+  - the shoreline steps through dry sand, wet sand, shallows and deep water
+  - building facades have 3 depth planes
+  - lamps no more than 13–18 m apart
+  - custom palms and trees, not saplings
+- **"Models":** about 1,300 display entities, with no resource pack needed, so 26.3 and 26.4 clients both see them:
+  - glowing zone signs
+  - stall menus
+  - string-light bulbs
+  - the zipline cables
+- **Teleports:** `/wp arena`, `/wp foodcourt`, `/wp crescent`, `/wp beergarden`, `/wp lunapark`, `/wp hypeplay`, `/wp planets`, `/wp sports`, `/wp centralstage`, `/wp spacetheatre`, `/wp entrance`, `/wp beach`.
+- A full world backup was taken before the build. Previews (rendered from the real block textures):
+
+![Site from above](references/renders/site-v1/site-top.jpg)
+
+| | |
+|---|---|
+| ![Hype Play](references/renders/site-v1/zone-hypeplay.jpg) | ![Food court](references/renders/site-v1/zone-foodcourt-crescent.jpg) |
+| ![Lunapark + Berăria](references/renders/site-v1/zone-beergarden-lunapark.jpg) | ![Arena A](references/renders/site-v1/zone-arena.jpg) |
+
+More views: [planets](references/renders/site-v1/zone-planets.jpg) · [sports + zipline](references/renders/site-v1/zone-sports-zipline.jpg) · [Central Stage + beach](references/renders/site-v1/zone-central-stage-beach.jpg) · [domes, amphitheatre, wreck](references/renders/site-v1/zone-domes-amphi-wreck.jpg) · [entrance + astronaut](references/renders/site-v1/zone-entrance-astronaut.jpg) · [whole site, 3/4 view](references/renders/site-v1/site-oblique.jpg)
+
 ### 11:30 — Beach, Please! main stage, first version, built on the server 🏗️
 - A generator in NibiruCore (`/nibiru gen mainstage`) builds the stage from the measurements in the render: **191 × 229 × 30 blocks, 76,806 blocks placed in 1.4 seconds**.
 - Includes: the green-and-black stage with stepped truss towers (peaks at 28 m), 4 screens, speakers, a catwalk + B-stage, the FOH tower, 5 delay towers, barriers, the lawn with the roundel and paths, the VIP side decks, the service yard with tents.

@@ -1,0 +1,441 @@
+package ro.nibiru.core.gen.zones;
+
+import ro.nibiru.core.gen.site.Draw;
+import ro.nibiru.core.gen.site.Out;
+import ro.nibiru.core.gen.site.Prop;
+import ro.nibiru.core.gen.site.Site;
+import ro.nibiru.core.gen.tex.Mix;
+import ro.nibiru.core.gen.tex.Noise;
+import ro.nibiru.core.gen.tex.Palettes;
+
+import java.util.ArrayDeque;
+import java.util.Random;
+
+import static ro.nibiru.core.gen.site.Draw.GROUND;
+import static ro.nibiru.core.gen.zones.Kit.Y;
+
+/**
+ * The minigame / experience side of the site:
+ * amusement park (F + Ferris wheel H), Hype Play (E) with playable minigame arenas, sports courts (O, P),
+ * roller rink (Q) and the two ziplines (J).
+ */
+public final class Fun {
+
+    private Fun() {
+    }
+
+    public static void build(Site s) {
+        ferrisWheel(s, -160, -236);
+        carousel(s, -204, -214);
+        dropTower(s, -226, -240);
+        bumperCars(s, -186, -204);
+        coaster(s, -205, -258);
+        swingRide(s, -128, -226);
+        s.reserve(-240, -275, -125, -195);
+        Kit.totem(s, -232, -205, "LUNAPARK", "zona F", 90);
+
+        hypePlay(s);
+        sports(s);
+        rollerRink(s, -269, -72);
+        s.reserveDisc(-269, -72, 20);
+        s.reserve(-114, -140, -56, -110);
+        zipline(s, -143, -84, 16, -80, -24, 6);
+        zipline(s, 124, -186, 18, 210, -80, 6);
+    }
+
+    // ------------------------------------------------------------------ amusement park
+
+    /** 40 m Ferris wheel in the X–Y plane: twin rims, spokes, 20 gondolas, A-frame legs, lit rim. */
+    static void ferrisWheel(Site s, int cx, int cz) {
+        Out o = s.out;
+        int r = 19, hubY = Y + 22;
+        Mix rim = Mix.of("white_concrete", 70, "iron_block", 30).clump(0.2, 2);
+        for (int side : new int[]{-1, 1}) {
+            int z = cz + side;
+            for (double a = 0; a < Math.PI * 2; a += 0.5 / r) {
+                int x = cx + (int) Math.round(Math.cos(a) * r), y = hubY + (int) Math.round(Math.sin(a) * r);
+                o.set(x, y, z, rim);
+            }
+            for (int k = 0; k < 20; k++) {
+                double a = k * Math.PI * 2 / 20;
+                Draw.line(o, cx, hubY, z, cx + (int) Math.round(Math.cos(a) * r), hubY + (int) Math.round(Math.sin(a) * r), z, Draw.m("minecraft:iron_bars"));
+                // Rim lights.
+                o.set(cx + (int) Math.round(Math.cos(a + 0.157) * r), hubY + (int) Math.round(Math.sin(a + 0.157) * r), z, "minecraft:pearlescent_froglight[axis=y]");
+            }
+            // A-frame legs to the ground.
+            Draw.line(o, cx, hubY, cz + side * 2, cx - 12, Y, cz + side * 6, Draw.m("minecraft:light_gray_concrete"));
+            Draw.line(o, cx, hubY, cz + side * 2, cx + 12, Y, cz + side * 6, Draw.m("minecraft:light_gray_concrete"));
+        }
+        for (int z = cz - 2; z <= cz + 2; z++) o.set(cx, hubY, z, "minecraft:polished_deepslate");
+        // Gondolas hang below the axle points between the rims.
+        String[] cabins = {"magenta", "purple", "cyan", "yellow", "pink"};
+        for (int k = 0; k < 20; k++) {
+            double a = k * Math.PI * 2 / 20;
+            int gx = cx + (int) Math.round(Math.cos(a) * r), gy = hubY + (int) Math.round(Math.sin(a) * r);
+            String c = cabins[k % cabins.length];
+            o.set(gx, gy, cz, "minecraft:iron_chain[axis=y]");
+            o.set(gx, gy - 1, cz, "minecraft:" + c + "_stained_glass");
+            o.set(gx, gy - 2, cz, "minecraft:" + c + "_concrete");
+        }
+        // Boarding station.
+        Draw.box(o, cx - 5, GROUND, cz - 4, cx + 5, GROUND, cz + 4, Palettes.STAGE_DECK);
+        Draw.box(o, cx - 3, Y, cz - 3, cx + 3, Y, cz - 3, "minecraft:iron_bars");
+        s.prop(Prop.text(cx + 0.5, hubY + r + 3, cz + 0.5, "<bold><gradient:#ff4fd8:#43e0ff>ROATA PANORAMICĂ</gradient></bold>", 3f, 0, "VERTICAL"));
+    }
+
+    /** Carousel: round deck, centre column, striped cone canopy, "horses" on poles. */
+    static void carousel(Site s, int cx, int cz) {
+        Out o = s.out;
+        int r = 8;
+        Draw.disc(o, cx, GROUND, cz, r + 1, Palettes.INLAY);
+        Draw.disc(o, cx, Y, cz, r, Mix.of("pale_oak_planks", 60, "birch_planks", 40));
+        Draw.box(o, cx, Y + 1, cz, cx, Y + 6, cz, "minecraft:gold_block");
+        String[] horses = {"white_wool", "pink_wool", "light_blue_wool", "yellow_wool"};
+        for (int k = 0; k < 12; k++) {
+            double a = k * Math.PI * 2 / 12;
+            int x = cx + (int) Math.round(Math.cos(a) * (r - 2)), z = cz + (int) Math.round(Math.sin(a) * (r - 2));
+            Draw.box(o, x, Y + 1, z, x, Y + 5, z, "minecraft:end_rod[facing=up]");
+            o.set(x, Y + 2, z, "minecraft:" + horses[k % horses.length]);
+        }
+        for (int dx = -r - 1; dx <= r + 1; dx++)
+            for (int dz = -r - 1; dz <= r + 1; dz++) {
+                double d = Math.hypot(dx, dz);
+                if (d > r + 1.2) continue;
+                int y = Y + 6 + (int) Math.round((r + 1 - d) * 0.55);
+                boolean stripe = Math.floorMod((int) Math.floor((Math.atan2(dz, dx) + Math.PI) / (Math.PI * 2) * 16), 2) == 0;
+                o.set(cx + dx, y, cz + dz, stripe ? "minecraft:magenta_wool" : "minecraft:white_wool");
+                if (d > r + 0.2) o.set(cx + dx, y - 1, cz + dz, stripe ? "minecraft:magenta_carpet" : "minecraft:air");
+            }
+        o.set(cx, Y + 12, cz, "minecraft:pearlescent_froglight[axis=y]");
+    }
+
+    /** Drop tower: 2×2 lattice mast 40 m high, seat ring halfway, beacon on top. */
+    static void dropTower(Site s, int cx, int cz) {
+        Out o = s.out;
+        int top = Y + 40;
+        Draw.disc(o, cx, GROUND, cz, 6, Palettes.STAGE_DECK);
+        for (int dx = 0; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) Draw.box(o, cx + dx, Y, cz + dz, cx + dx, top, cz + dz, "minecraft:iron_bars");
+        for (int y = Y + 4; y < top; y += 5) Draw.box(o, cx, y, cz, cx + 1, y, cz + 1, "minecraft:iron_block");
+        Draw.ring(o, cx + 0.5, Y + 18, cz + 0.5, 1.6, 3.2, Draw.m("minecraft:magenta_concrete"));
+        Draw.box(o, cx - 1, top + 1, cz - 1, cx + 2, top + 1, cz + 2, "minecraft:polished_deepslate");
+        o.set(cx, top + 2, cz, "minecraft:pearlescent_froglight[axis=y]");
+        o.set(cx + 1, top + 2, cz + 1, "minecraft:pearlescent_froglight[axis=y]");
+    }
+
+    /** Bumper-car hall: open steel roof over a black floor with coloured cars. */
+    static void bumperCars(Site s, int cx, int cz) {
+        Out o = s.out;
+        int hx = 9, hz = 6;
+        Draw.box(o, cx - hx, GROUND, cz - hz, cx + hx, GROUND, cz + hz, "minecraft:polished_blackstone");
+        for (int x = cx - hx; x <= cx + hx; x += 6) for (int z : new int[]{cz - hz, cz + hz}) Draw.box(o, x, Y, z, x, Y + 4, z, "minecraft:iron_bars");
+        Draw.box(o, cx - hx, Y + 5, cz - hz, cx + hx, Y + 5, cz + hz, "minecraft:iron_bars");
+        Draw.walls(o, cx - hx - 1, Y + 6, cz - hz - 1, cx + hx + 1, Y + 6, cz + hz + 1, Palettes.PINK);
+        Draw.walls(o, cx - hx, Y, cz - hz, cx + hx, Y, cz + hz, Draw.m("minecraft:yellow_concrete"));
+        String[] cars = {"red", "blue", "lime", "orange", "magenta", "cyan"};
+        Random rnd = new Random(42);
+        for (int i = 0; i < 8; i++) {
+            int x = cx - hx + 2 + rnd.nextInt(hx * 2 - 3), z = cz - hz + 2 + rnd.nextInt(hz * 2 - 3);
+            o.set(x, Y, z, "minecraft:" + cars[i % cars.length] + "_concrete");
+            o.set(x + 1, Y, z, "minecraft:" + cars[i % cars.length] + "_concrete");
+            o.set(x, Y + 1, z, "minecraft:end_rod[facing=up]");
+        }
+    }
+
+    // ------------------------------------------------------------------ Hype Play (E)
+
+    static void hypePlay(Site s) {
+        Out o = s.out;
+        s.reserve(58, 30, 154, 156);
+        // Hall: long pink-and-white two-storey block (map: pink building east side of E).
+        Kit.modern(o, 116, 56, 142, 104, 2, Palettes.PINK);
+        s.prop(Prop.text(129.5, Y + 12, 55.3, "<bold><gradient:#ff4fd8:#ffe14f>HYPE PLAY</gradient></bold>", 6f, 180, "FIXED"));
+        // Arcade dome.
+        Kit.dome(o, 72, 46, 10, Mix.of("pink_concrete", 50, "magenta_concrete", 30, "pink_terracotta", 20).clump(0.5, 3), true);
+        o.set(72, Y + 11, 46, "minecraft:pearlescent_froglight[axis=y]");
+        s.prop(Prop.text(72.5, Y + 14, 46.5, "<bold><light_purple>ARCADE</light_purple></bold>", 2.5f, 0, "VERTICAL"));
+        trampolines(s, 92, 36);
+        spleef(s, 78, 82);
+        chess(s, 94, 72);
+        maze(s, 60, 100);
+        parkour(s, 102, 116);
+        skateBowl(s, 128, 140);
+        // Hype-coloured checker plazas tying the zone together (map: magenta/white checker fields).
+        for (int x = 100; x <= 112; x++) for (int z = 92; z <= 106; z++) o.set(x, GROUND, z, ((x / 2 + z / 2) % 2 == 0) ? "minecraft:magenta_concrete" : "minecraft:white_concrete");
+        Kit.totem(s, 98, 30, "HYPE PLAY", "minigames · zona E", 0);
+    }
+
+    /** Trampoline park: 3×4 slime pads in coloured frames over a soft pit. */
+    static void trampolines(Site s, int x0, int z0) {
+        Out o = s.out;
+        String[] frames = {"magenta", "cyan", "yellow", "lime"};
+        for (int i = 0; i < 4; i++)
+            for (int j = 0; j < 3; j++) {
+                int x = x0 + i * 5, z = z0 + j * 5;
+                Draw.box(o, x - 2, GROUND, z - 2, x + 2, GROUND, z + 2, Draw.m("minecraft:" + frames[(i + j) % 4] + "_concrete"));
+                Draw.box(o, x - 1, GROUND, z - 1, x + 1, GROUND, z + 1, "minecraft:slime_block");
+            }
+        s.prop(Prop.text(x0 + 7.5, Y + 4, z0 - 3, "<bold><green>TRAMPOLINE</green></bold>", 2.2f, 0, "VERTICAL"));
+    }
+
+    /** Skate bowl: stepped concrete bowl with coping. */
+    static void skateBowl(Site s, int cx, int cz) {
+        Out o = s.out;
+        int r = 9;
+        for (int dx = -r - 1; dx <= r + 1; dx++)
+            for (int dz = -r - 1; dz <= r + 1; dz++) {
+                double d = Math.hypot(dx * 0.8, dz);
+                int x = cx + dx, z = cz + dz;
+                if (d > r + 0.8) continue;
+                if (d > r) { o.set(x, GROUND, z, "minecraft:polished_andesite"); continue; }
+                int depth = (int) Math.round(Math.min(3, (r - d) * 0.6));
+                for (int y = GROUND - depth + 1; y <= GROUND; y++) o.set(x, y, z, "minecraft:air");
+                o.set(x, GROUND - depth, z, d < 3 ? "minecraft:light_gray_concrete" : "minecraft:smooth_stone");
+            }
+        s.prop(Prop.text(cx + 0.5, Y + 3, cz + 0.5, "<bold><gray>SKATE</gray></bold>", 2.2f, 0, "VERTICAL"));
+    }
+
+    /**
+     * Compact steel coaster: a closed loop of red track on lattice supports with hills and a lift, around an
+     * ellipse; cars parked in the station.
+     */
+    static void coaster(Site s, int cx, int cz) {
+        Out o = s.out;
+        int rx = 26, rz = 11;
+        int prevX = Integer.MIN_VALUE, prevZ = 0, prevY = 0;
+        for (double t = 0; t < Math.PI * 2; t += 0.004) {
+            int x = cx + (int) Math.round(Math.cos(t) * rx), z = cz + (int) Math.round(Math.sin(t) * rz);
+            double hill = t < 1.2 ? t / 1.2 * 16 : 16 * Math.max(0, Math.cos((t - 1.2) * 2.2)) * Math.exp(-(t - 1.2) * 0.35) + 2;
+            int y = Y + 1 + (int) Math.round(Math.max(0, hill));
+            if (x == prevX && z == prevZ && y == prevY) continue;
+            o.set(x, y, z, "minecraft:red_concrete");
+            o.set(x, y + 1, z, Math.abs(y - prevY) == 0 ? "minecraft:rail[shape=north_south]" : "minecraft:air");
+            if (Math.floorMod(x + z, 4) == 0) Draw.box(o, x, Y, z, x, y - 1, z, "minecraft:iron_bars");
+            prevX = x; prevZ = z; prevY = y;
+        }
+        // Station + parked train.
+        Draw.box(o, cx + rx - 3, GROUND, cz - 4, cx + rx + 3, GROUND, cz + 4, Palettes.STAGE_DECK);
+        for (int i = 0; i < 4; i++) o.set(cx + rx, Y + 2, cz - 3 + i * 2, i % 2 == 0 ? "minecraft:yellow_concrete" : "minecraft:blue_concrete");
+        Kit.pavilion(o, cx + rx - 3, cz - 5, cx + rx + 3, cz + 5, 4, false);
+        s.prop(Prop.text(cx + 0.5, Y + 22, cz + 0.5, "<bold><gradient:#ff4f4f:#ffe14f>ROLLER COASTER</gradient></bold>", 3f, 0, "VERTICAL"));
+    }
+
+    /** Chair swing ride: central mast, rotating top with chains and seats. */
+    static void swingRide(Site s, int cx, int cz) {
+        Out o = s.out;
+        Draw.disc(o, cx, GROUND, cz, 9, Palettes.INLAY);
+        Draw.box(o, cx, Y, cz, cx, Y + 14, cz, "minecraft:iron_block");
+        Draw.disc(o, cx, Y + 14, cz, 4, Mix.of("magenta_concrete", 50, "yellow_concrete", 50).clump(0, 1));
+        Draw.disc(o, cx, Y + 15, cz, 2, Draw.m("minecraft:pearlescent_froglight[axis=y]"));
+        for (int k = 0; k < 12; k++) {
+            double a = k * Math.PI / 6;
+            int x = cx + (int) Math.round(Math.cos(a) * 6), z = cz + (int) Math.round(Math.sin(a) * 6);
+            Draw.line(o, cx + (int) Math.round(Math.cos(a) * 4), Y + 13, cz + (int) Math.round(Math.sin(a) * 4), x, Y + 6, z, Draw.m("minecraft:iron_chain[axis=y]"));
+            o.set(x, Y + 5, z, k % 2 == 0 ? "minecraft:cyan_concrete" : "minecraft:yellow_concrete");
+        }
+    }
+
+    /** Giant chess board, 16×16 (2×2 tiles), with block pieces in the starting position. */
+    static void chess(Site s, int x0, int z0) {
+        Out o = s.out;
+        Draw.walls(o, x0 - 1, GROUND, z0 - 1, x0 + 16, GROUND, z0 + 16, Draw.m("minecraft:polished_tuff"));
+        for (int x = 0; x < 16; x++)
+            for (int z = 0; z < 16; z++)
+                o.set(x0 + x, GROUND, z0 + z, ((x / 2 + z / 2) % 2 == 0) ? "minecraft:white_concrete" : "minecraft:black_concrete");
+        String[] back = {"R", "N", "B", "Q", "K", "B", "N", "R"};
+        for (int file = 0; file < 8; file++) {
+            piece(o, x0 + file * 2, z0, back[file], true);
+            piece(o, x0 + file * 2, z0 + 2, "P", true);
+            piece(o, x0 + file * 2, z0 + 12, "P", false);
+            piece(o, x0 + file * 2, z0 + 14, back[file], false);
+        }
+        s.prop(Prop.text(x0 + 8, Y + 6, z0 - 2, "<bold><white>ȘAH GIGANT</white></bold>", 2f, 0, "VERTICAL"));
+    }
+
+    private static void piece(Out o, int x, int z, String kind, boolean white) {
+        String body = white ? "minecraft:quartz_block" : "minecraft:polished_blackstone";
+        String top = white ? "minecraft:smooth_quartz_slab[type=bottom]" : "minecraft:polished_blackstone_slab[type=bottom]";
+        int h = switch (kind) { case "P" -> 1; case "R", "N", "B" -> 2; default -> 3; };
+        for (int y = 0; y < h; y++) o.set(x, Y + y, z, body);
+        String crown = switch (kind) {
+            case "K" -> "minecraft:gold_block";
+            case "Q" -> "minecraft:amethyst_block";
+            case "N" -> white ? "minecraft:quartz_stairs[facing=north]" : "minecraft:polished_blackstone_stairs[facing=south]";
+            case "R" -> white ? "minecraft:quartz_bricks" : "minecraft:polished_blackstone_bricks";
+            case "B" -> white ? "minecraft:end_rod[facing=up]" : "minecraft:lightning_rod[facing=up]";
+            default -> top;
+        };
+        o.set(x, Y + h, z, crown);
+    }
+
+    /** Spleef arena: snow floor over a 3-deep pit, purple ring wall, stands. */
+    static void spleef(Site s, int cx, int cz) {
+        Out o = s.out;
+        int r = 9;
+        for (int dx = -r - 3; dx <= r + 3; dx++)
+            for (int dz = -r - 3; dz <= r + 3; dz++) {
+                double d = Math.hypot(dx, dz);
+                int x = cx + dx, z = cz + dz;
+                if (d <= r) {
+                    o.set(x, GROUND - 3, z, "minecraft:magenta_concrete");
+                    o.set(x, GROUND - 2, z, "minecraft:air");
+                    o.set(x, GROUND - 1, z, "minecraft:air");
+                    o.set(x, GROUND, z, "minecraft:snow_block");
+                } else if (d <= r + 1) {
+                    for (int y = GROUND - 3; y <= Y; y++) o.set(x, y, z, Palettes.PURPLE);
+                    o.set(x, Y + 1, z, "minecraft:purple_stained_glass_pane");
+                } else if (d <= r + 3) {
+                    int tier = d <= r + 2 ? 1 : 2;
+                    for (int y = Y; y < Y + tier; y++) o.set(x, y, z, "minecraft:smooth_quartz");
+                }
+            }
+        s.prop(Prop.text(cx + 0.5, Y + 6, cz + 0.5, "<bold><aqua>SPLEEF</aqua></bold>", 3f, 0, "VERTICAL"));
+    }
+
+    /** Parkour line: rainbow pillars stepping up and down, start/finish pads. */
+    static void parkour(Site s, int x0, int z0) {
+        Out o = s.out;
+        String[] rainbow = {"red", "orange", "yellow", "lime", "light_blue", "blue", "purple", "magenta"};
+        Random rnd = new Random(7);
+        int x = x0, z = z0, y = Y;
+        Draw.box(o, x - 1, GROUND, z - 1, x + 1, GROUND, z + 1, Draw.m("minecraft:lime_concrete"));
+        for (int i = 0; i < 18; i++) {
+            x += 2 + rnd.nextInt(2);
+            z += rnd.nextInt(3) - 1;
+            z = Math.max(z0 - 6, Math.min(z0 + 12, z));
+            y += i < 9 ? (rnd.nextInt(3) == 0 ? 0 : 1) : (rnd.nextInt(3) == 0 ? 0 : -1);
+            y = Math.max(Y, Math.min(Y + 9, y));
+            String c = rainbow[i % rainbow.length];
+            Draw.box(o, x, Y, z, x, y - 1, z, Draw.m("minecraft:" + c + "_concrete"));
+            o.set(x, y, z, "minecraft:" + c + "_concrete");
+            if (i % 5 == 4) o.set(x, y - 1, z, "minecraft:sea_lantern");
+        }
+        Draw.box(o, x + 2, GROUND, z - 1, x + 4, GROUND, z + 1, Draw.m("minecraft:gold_block"));
+        s.prop(Prop.text(x0 + 0.5, Y + 4, z0 - 2, "<bold><gradient:#ff4f4f:#ffe14f:#4fff8a>PARKOUR</gradient></bold>", 2.5f, 0, "VERTICAL"));
+    }
+
+    /** Hedge maze (randomised depth-first, deterministic), 2-high azalea hedges, lit centre goal. */
+    static void maze(Site s, int x0, int z0) {
+        Out o = s.out;
+        int cells = 9, size = cells * 2 + 1;
+        boolean[][] open = new boolean[size][size];
+        Random rnd = new Random(2027);
+        ArrayDeque<int[]> stack = new ArrayDeque<>();
+        open[1][1] = true;
+        stack.push(new int[]{1, 1});
+        int[][] dirs = {{2, 0}, {-2, 0}, {0, 2}, {0, -2}};
+        while (!stack.isEmpty()) {
+            int[] c = stack.peek();
+            java.util.List<int[]> nb = new java.util.ArrayList<>();
+            for (int[] d : dirs) {
+                int nx = c[0] + d[0], nz = c[1] + d[1];
+                if (nx > 0 && nz > 0 && nx < size - 1 && nz < size - 1 && !open[nx][nz]) nb.add(new int[]{nx, nz, d[0] / 2, d[1] / 2});
+            }
+            if (nb.isEmpty()) { stack.pop(); continue; }
+            int[] n = nb.get(rnd.nextInt(nb.size()));
+            open[c[0] + n[2]][c[1] + n[3]] = true;
+            open[n[0]][n[1]] = true;
+            stack.push(new int[]{n[0], n[1]});
+        }
+        open[0][1] = true;                  // entrance (west)
+        open[size - 1][size - 2] = true;    // exit (east)
+        Mix hedge = Mix.of("azalea_leaves[persistent=true]", 60, "oak_leaves[persistent=true]", 25, "flowering_azalea_leaves[persistent=true]", 15).clump(0.5, 2);
+        for (int i = 0; i < size; i++)
+            for (int j = 0; j < size; j++) {
+                int x = x0 + i * 2, z = z0 + j * 2;
+                for (int ox = 0; ox < 2; ox++)
+                    for (int oz = 0; oz < 2; oz++) {
+                        o.set(x + ox, GROUND, z + oz, open[i][j] ? "minecraft:gravel" : "minecraft:moss_block");
+                        if (!open[i][j]) { o.set(x + ox, Y, z + oz, hedge); o.set(x + ox, Y + 1, z + oz, hedge); }
+                    }
+            }
+        int mid = x0 + size, midz = z0 + size;
+        o.set(mid, Y, midz, "minecraft:pearlescent_froglight[axis=y]");
+        s.prop(Prop.text(x0 + size, Y + 5, z0 - 1, "<bold><green>LABIRINT</green></bold>", 2.5f, 0, "VERTICAL"));
+    }
+
+    // ------------------------------------------------------------------ sports
+
+    static void sports(Site s) {
+        Out o = s.out;
+        // Basketball (O): 24×14, orange with white lines, hoops at both ends.
+        int bx1 = -110, bx2 = -87, bz1 = -134, bz2 = -121;
+        for (int x = bx1; x <= bx2; x++)
+            for (int z = bz1; z <= bz2; z++) {
+                boolean line = x == bx1 || x == bx2 || z == bz1 || z == bz2 || x == (bx1 + bx2) / 2
+                        || Math.abs(Math.hypot(x - (bx1 + bx2) / 2.0, z - (bz1 + bz2) / 2.0) - 2.5) < 0.5;
+                o.set(x, GROUND, z, line ? "minecraft:white_concrete" : "minecraft:orange_terracotta");
+            }
+        for (int x : new int[]{bx1 - 1, bx2 + 1}) {
+            int z = (bz1 + bz2) / 2, dir = x < bx1 ? 1 : -1;
+            Draw.box(o, x, Y, z, x, Y + 3, z, "minecraft:polished_blackstone_wall");
+            o.set(x, Y + 3, z, "minecraft:white_concrete");
+            o.set(x + dir, Y + 3, z, "minecraft:white_stained_glass");
+            o.set(x + dir * 2, Y + 2, z, "minecraft:orange_stained_glass_pane");
+        }
+        Draw.walls(o, bx1 - 2, Y, bz1 - 2, bx2 + 2, Y + 2, bz2 + 2, Draw.m("minecraft:iron_bars"));
+        // Padel (P): two 20×10 blue courts with glass ends and mesh sides.
+        for (int c = 0; c < 2; c++) {
+            int x1 = -80, x2 = -61, z1 = -136 + c * 12, z2 = z1 + 9;
+            for (int x = x1; x <= x2; x++)
+                for (int z = z1; z <= z2; z++) {
+                    boolean line = x == x1 + 4 || x == x2 - 4 || (z == (z1 + z2) / 2 && x > x1 + 4 && x < x2 - 4);
+                    o.set(x, GROUND, z, line ? "minecraft:white_concrete" : "minecraft:blue_concrete");
+                }
+            // Glass back walls (ends + first 3 m of the sides), mesh along the rest of the sides.
+            for (int y = Y; y <= Y + 2; y++) {
+                for (int z = z1 - 1; z <= z2 + 1; z++) { o.set(x1 - 1, y, z, "minecraft:glass_pane"); o.set(x2 + 1, y, z, "minecraft:glass_pane"); }
+                for (int x = x1; x <= x2; x++) {
+                    boolean glass = x - x1 < 3 || x2 - x < 3;
+                    String side = glass ? "minecraft:glass_pane" : y < Y + 2 ? "minecraft:iron_bars" : "minecraft:air";
+                    o.set(x, y, z1 - 1, side);
+                    o.set(x, y, z2 + 1, side);
+                }
+            }
+            int mx = (x1 + x2) / 2;
+            for (int z = z1; z <= z2; z++) o.set(mx, Y, z, "minecraft:white_stained_glass_pane");
+        }
+        Kit.totem(s, -98, -140, "SPORT", "baschet · padel", 0);
+    }
+
+    /** Roller rink (Q): smooth orange oval track around a light infield, barrier with posts, light poles. */
+    static void rollerRink(Site s, int cx, int cz) {
+        Out o = s.out;
+        int r = 15;
+        for (int dx = -r - 1; dx <= r + 1; dx++)
+            for (int dz = -r - 1; dz <= r + 1; dz++) {
+                double d = Math.hypot(dx, dz);
+                int x = cx + dx, z = cz + dz;
+                if (d <= r - 6) o.set(x, GROUND, z, (Math.floorMod(dx + dz, 6) < 3) ? "minecraft:white_concrete" : "minecraft:light_gray_concrete");
+                else if (d <= r) o.set(x, GROUND, z, d > r - 1 || d < r - 5 ? "minecraft:white_concrete" : "minecraft:orange_concrete");
+                else if (d <= r + 1.2) { o.set(x, GROUND, z, "minecraft:polished_tuff"); o.set(x, Y, z, "minecraft:white_concrete"); o.set(x, Y + 1, z, Noise.hash(3, x, z) < 0.15 ? "minecraft:magenta_concrete" : "minecraft:white_stained_glass_pane"); }
+            }
+        for (int k = 0; k < 6; k++) {
+            double a = k * Math.PI / 3;
+            int x = cx + (int) Math.round(Math.cos(a) * (r + 3)), z = cz + (int) Math.round(Math.sin(a) * (r + 3));
+            Kit.lamp(o, x, z, false);
+        }
+        s.prop(Prop.text(cx + 0.5, Y + 7, cz + 0.5, "<bold><gradient:#ff9a3d:#ff4fd8>ROLLER RINK</gradient></bold>", 3f, 0, "VERTICAL"));
+    }
+
+    /** Zipline: launch tower (scaffold + deck + roof), landing deck, cable as a thin display beam. */
+    static void zipline(Site s, int x1, int z1, int h1, int x2, int z2, int h2) {
+        Out o = s.out;
+        tower(o, x1, z1, h1);
+        tower(o, x2, z2, h2);
+        double dx = x2 - x1, dz = z2 - z1, dy = (h2 - h1);
+        double len = Math.sqrt(dx * dx + dz * dz + dy * dy);
+        float yaw = (float) Math.toDegrees(Math.atan2(dx, dz));              // Y-rotation applied after the X tilt
+        float pitch = (float) Math.toDegrees(Math.acos(dy / len));
+        s.prop(new Prop(Prop.Kind.BLOCK, x1 + 0.5, Y + h1 + 2.5, z1 + 0.5, "minecraft:gray_concrete",
+                0.08f, (float) len, 0.08f, yaw, pitch, 0, -0.04f, 0f, -0.04f, false, 3f, "FIXED"));
+        s.prop(Prop.text(x1 + 0.5, Y + h1 + 6, z1 + 0.5, "<bold><yellow>ZIPLINE</yellow></bold>", 2.5f, 0, "VERTICAL"));
+    }
+
+    private static void tower(Out o, int x, int z, int h) {
+        for (int dx = -1; dx <= 1; dx += 2) for (int dz = -1; dz <= 1; dz += 2) Draw.box(o, x + dx, Y, z + dz, x + dx, Y + h + 3, z + dz, "minecraft:stripped_spruce_log[axis=y]");
+        for (int y = Y + 3; y < Y + h; y += 4) Draw.walls(o, x - 1, y, z - 1, x + 1, y, z + 1, Draw.m("minecraft:scaffolding[bottom=false,distance=0]"));
+        Draw.box(o, x - 2, Y + h, z - 2, x + 2, Y + h, z + 2, Palettes.DECK);
+        Draw.box(o, x - 2, Y + h + 4, z - 2, x + 2, Y + h + 4, z + 2, "minecraft:magenta_concrete");
+        for (int y = Y; y < Y + h; y++) o.set(x, y, z - 2, "minecraft:ladder[facing=north]");
+    }
+}
