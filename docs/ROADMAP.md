@@ -8,8 +8,9 @@ Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is 
 - References: official 2026 map (`plugins/NibiruCore/blueprints/`), render video (`references/nibiru-render/render.mp4`).
 
 ## Phase 1 — Beach, Please! main stage (current)
-- Block out the main stage from the render plus festival photos: silhouette, towers, LED walls, catwalk, VIP platforms.
-- Then the crowd field / Golden Circle, barricades, front-of-house tower.
+- ✅ v1 block-out generated (`/nibiru gen mainstage`) and placed at 0 80 120: stage, truss wings, screens, B-stage, FOH, delay towers, barriers, lawn, side decks, service yard. Previews in `references/renders/`.
+- Next: detail pass by hand (skirt graphics, lighting, LED content), night lighting, and checking against festival photos.
+- Open: confirm the stage's place on the official map (the video puts it across the lawn from the Ferris wheel).
 
 ## Phase 2 — site map
 - Lay the official map as a blueprint, set the scale, and trace the zones: Arena (A), Central Stage (B), promenade, food corner, planets park, Ferris wheel, camping, beach.

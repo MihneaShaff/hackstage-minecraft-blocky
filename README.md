@@ -17,5 +17,6 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 | `plugins/nibiru-core/` | NibiruCore plugin (build helpers). Build: `./gradlew build` (JDK 25) |
 | `references/` | Render video, maps and descriptions used as build references |
 | `docs/` | Roadmap, server notes |
+| `tools/render_schem.py` | Render a `.schem` to front/top PNG previews (no dependencies) |
 
 Created in [T3 Code](https://t3.codes).

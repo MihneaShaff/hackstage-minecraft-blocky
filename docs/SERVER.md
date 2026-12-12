@@ -9,8 +9,8 @@ Pterodactyl server `blocky`, short id `f99886a5` (UUID `f99886a5-5b9b-4e36-86ff-
 | Server | Paper **26.4** build 64 (alpha) | team decision: run the newest version |
 | 26.3 clients | ViaBackwards **5.13.0** (+ ViaVersion 5.13.0) | lets 26.3 players join the 26.4 server |
 | Blocked clients | everything below 26.3 (`block-versions: ["<26.3"]`) | only 26.3 and 26.4 are supported, and old protocols are exploitable |
-| Building | WorldEdit **7.4.7-SNAPSHOT** CI build #7751 (`9715df1`) | the first build with 26.4 support (EngineHub PRs #3061/#3064). FAWE has no 26.4 build yet (its PR #3761 is open), so switch back to FAWE when it ships |
-| Helpers | NibiruCore **0.1.1** (this repo, `plugins/nibiru-core`), compiled against the 26.4 API | anchor, waypoints, blueprints |
+| Building | FastAsyncWorldEdit **2.16.4-SNAPSHOT+5c61522**, the official CI build of 26.4 PR [#3761](https://github.com/IntellectualSites/FastAsyncWorldEdit/pull/3761) (`d956425`) | the team chose FAWE. No FAWE release supports 26.4 yet; swap in the official release once #3761 ships |
+| Helpers | NibiruCore **0.2.1** (this repo, `plugins/nibiru-core`), compiled against the 26.4 API and the WorldEdit 7.4.6 API | anchor, waypoints, blueprints, structure generators |
 
 The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`. Only bump the build on purpose, after testing it.
 
@@ -33,6 +33,11 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 08:52 | Stopped; backup `/var/backups/pterodactyl/blocky-pre-264-20261212T085234Z.tar.gz` (sha256 `2c4df2d8…76e9`) | tar verified |
 | 2026-12-12 08:53 | Paper 26.3-273 → **26.4-64** (sha256 `0836f930…6bea` verified). FAWE 2.16.3 and NibiruCore 0.1.0 archived to `/var/backups/pterodactyl/blocky-archived-plugins/`. Added ViaBackwards-5.13.0 (`e4917afc…`, Modrinth sha512 verified), WorldEdit 7.4.7-SNAPSHOT b7751 (`7a98179d…`), NibiruCore-0.1.1 (`28c66fb5…`) | |
 | 2026-12-12 08:54 | Started on 26.4: clean log; WorldEdit uses the native `v26_4` adapter; world upgraded with the anchor intact; gamerules kept. ViaVersion `block-versions: ["<26.3"]` | console via Wings |
+| 2026-12-12 09:02–09:09 | Teammate (panel subuser) deleted WorldEdit 7.4.7 and uploaded `FastAsyncWorldEdit-Paper-2.16.2-SNAPSHOT.jar` (`89d5d433…`, pre-26.4) | panel activity log |
+| 2026-12-12 09:19 | Restart to load NibiruCore 0.2.0 → FAWE 2.16.2 failed (`NoSuchFieldError CONFIGURED_FEATURE`) and crashed startup (`NoCapablePlatformException` in the help map) | crash-reports 09.19.21 / 09.19.36 |
+| 2026-12-12 09:26 | Archived FAWE 2.16.2 to `blocky-archived-plugins/`; installed FAWE 2.16.4-SNAPSHOT PR #3761 build (`ba3bdeb1…`). Clean start, FAWE uses the `v26_4` adapter | |
+| 2026-12-12 09:27 | NibiruCore 0.2.1 (`bf9dc6f5…`; 0.2.0 used the removed `minecraft:chain` id, now `iron_chain`; all ids checked against the 26.4 `Material` list) | |
+| 2026-12-12 09:28 | `nibiru gen mainstage paste` → 191×229×30, 76,806 blocks at 0 80 120 in 1.4 s; area backed up as `nibiru-mainstage-before-1797067680.schem`. 10/10 `execute if block` spot checks passed | console via Wings |
 
 ## Access notes
 
