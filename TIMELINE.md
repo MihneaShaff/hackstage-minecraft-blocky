@@ -6,6 +6,27 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 16:52 — NIBIRU points on screen and a personal link to the website 🪙
+- **Points counter at the top right:** a gold coin with your points, always visible, updated live. Players can hide it with `/ne hud off`.
+- **`/ne site`** gives every player a link in their own chat that opens the NIBIRU website already signed in to *their* Minecraft account. Rewards there: ticket discount codes and free tickets.
+  - Nobody else can get into your account. The link is only in your chat, works only once, expires in 10 minutes, and a new link cancels the old one.
+  - The server never stores the link itself, only an unreadable fingerprint of it.
+- **Ready for the website:** a small private API lets the website check a link, read your points and spend them on a reward, never twice for the same order. It is off until the website exists. Details: [docs/POINTS.md](docs/POINTS.md).
+
+### 16:50 — The site comes alive: characters in every zone, LED screens, brand stands with games 🎭
+- **Every zone has something going on** ([docs/ZONE-LIFE.md](docs/ZONE-LIFE.md)):
+  - when you arrive, a short intro flies the camera around the place and tells you what happens there (SHIFT skips it);
+  - then characters keep the place alive: a comedian tells jokes at the stand-up corner, the grill man shouts at Food Corner, fans jump at the Arena, and more;
+  - right-click a character to talk to it.
+- **LED screens** ([docs/SCREENS.md](docs/SCREENS.md)) at the entrance, the Arena and every brand stand: welcome texts, what's next on stage, the clock, brand ads. Shows can flash them in sync with the music.
+- **5 brand corners with games** ([docs/ACTIVATIONS.md](docs/ACTIVATIONS.md)), with parody brands, because we can't use the real names:
+  - **Bulbuc Cola**: shake the bottle;
+  - **Banca Transilvampira**: crack the safe;
+  - **eMagie**: catch the flash deals;
+  - **Lădița**: remember the shopping list;
+  - **OPA!**: lightning selfie.
+  - Each game gives points, with a daily limit.
+- **To check in-game:** the positions of the brand corners, the stand-up corner and the screens are estimates. Move them with `/ne anchor set <id>`.
 ### 16:38 — New stage gear and a modern main stage, made with Codex (GPT-6.3-Astra) 🏗️
 - **New style rules for textures:** [docs/TEXTURE-STYLE.md](docs/TEXTURE-STYLE.md). They are built from the Blockbench and Faithful guides and the Minecraft look: 16 pixels per block, 3–5 shades per colour, light from above, no noise or gradients.
 - **6 models for the stage gear** ([models/stagefx/](models/stagefx/README.md)), each with its animations:

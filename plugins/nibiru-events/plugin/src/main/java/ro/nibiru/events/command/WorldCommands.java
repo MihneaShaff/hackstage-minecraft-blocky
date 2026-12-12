@@ -54,6 +54,10 @@ final class WorldCommands {
                                         .executes(this::give))))
                 .then(Commands.literal("export").requires(this::isAdmin).executes(this::export)));
         root.then(Commands.literal("cont").executes(this::link));
+        root.then(Commands.literal("site").executes(this::link));
+        root.then(Commands.literal("hud")
+                .then(Commands.literal("on").executes(ctx -> hud(ctx, true)))
+                .then(Commands.literal("off").executes(ctx -> hud(ctx, false))));
         root.then(Commands.literal("intro")
                 .then(Commands.literal("on").executes(ctx -> intros(ctx, true)))
                 .then(Commands.literal("off").executes(ctx -> intros(ctx, false))));
@@ -120,7 +124,8 @@ final class WorldCommands {
     /** Help lines for {@code /ne}. */
     void help(CommandSender sender) {
         sender.sendMessage(Text.mm("<gray>/ne puncte</gray> <dark_gray>-</dark_gray> punctele tale NIBIRU · <gray>/ne puncte top</gray>"));
-        sender.sendMessage(Text.mm("<gray>/ne cont</gray> <dark_gray>-</dark_gray> cod pentru a lega contul de site"));
+        sender.sendMessage(Text.mm("<gray>/ne site</gray> <dark_gray>-</dark_gray> linkul tau personal catre site (puncte, reduceri la bilete)"));
+        sender.sendMessage(Text.mm("<gray>/ne hud on|off</gray> <dark_gray>-</dark_gray> contorul de puncte din dreapta sus"));
         sender.sendMessage(Text.mm("<gray>/ne intro on|off</gray> <dark_gray>-</dark_gray> animatiile de intrare in zone"));
         if (sender.hasPermission(ADMIN)) {
             sender.sendMessage(Text.mm("<gray>/ne life list|intro|place|respawn</gray> <dark_gray>-</dark_gray> zone vii, NPC-uri"));
@@ -140,7 +145,7 @@ final class WorldCommands {
         PointsService points = plugin.points();
         reply(ctx, "<gold>" + points.balance(player.getUniqueId()) + " " + points.unit() + "</gold> <gray>· azi "
                 + points.earnedToday(player.getUniqueId()) + "/" + points.dailyCap() + "</gray>");
-        reply(ctx, "<gray>Le strangi la standurile brandurilor. In curand le schimbi pe site pe reduceri la bilete: </gray><white>/ne cont</white>");
+        reply(ctx, "<gray>Le strangi la standurile brandurilor. Le schimbi pe site pe reduceri la bilete sau bilete gratuite: </gray><white>/ne site</white>");
         return Command.SINGLE_SUCCESS;
     }
 
@@ -183,10 +188,27 @@ final class WorldCommands {
             reply(ctx, "<red>Doar pentru jucatori.</red>");
             return 0;
         }
-        PointsService.LinkCode code = plugin.points().linkCode(player);
-        reply(ctx, "<gray>Codul tau pentru site:</gray> <click:copy_to_clipboard:" + code.code() + "><hover:show_text:'Click: copiaza'><gold><b>"
-                + code.code() + "</b></gold></hover></click> <gray>(expira in " + plugin.points().codeLifetime().toMinutes() + " min)</gray>");
-        reply(ctx, "<gray>Site-ul nu e inca gata; codul va merge cand il deschidem.</gray>");
+        PointsService.Link link = plugin.points().link(player);
+        if (link.url() == null) {
+            reply(ctx, "<gray>Ai cerut un link acum putin. Mai incearca in <white>" + Math.max(1, link.retryIn().toSeconds()) + " s</white>.</gray>");
+            return 0;
+        }
+        // The link goes only to this player's chat: it is their personal key to the website.
+        player.sendMessage(Text.prefixed("<gray>Linkul tau personal pentru site:</gray> <click:open_url:'" + link.url()
+                + "'><hover:show_text:'<gray>Deschide site-ul NIBIRU, logat pe contul " + Text.escape(player.getName())
+                + "</gray>'><gold><b><u>[Deschide contul meu NIBIRU]</u></b></gold></hover></click>"));
+        player.sendMessage(Text.mm("<dark_gray>Merge o singura data, doar " + plugin.points().linkLifetime().toMinutes()
+                + " minute, si doar pe contul tau. Nu-l da nimanui: oricine il are intra pe contul tau. Un link nou il anuleaza pe cel vechi.</dark_gray>"));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int hud(CommandContext<CommandSourceStack> ctx, boolean on) {
+        if (!(ctx.getSource().getSender() instanceof Player player)) {
+            reply(ctx, "<red>Doar pentru jucatori.</red>");
+            return 0;
+        }
+        plugin.pointsHud().setOff(player, !on);
+        reply(ctx, on ? "<gray>Contorul de puncte e afisat.</gray>" : "<gray>Contorul de puncte e ascuns. Il readuci cu /ne hud on.</gray>");
         return Command.SINGLE_SUCCESS;
     }
 
