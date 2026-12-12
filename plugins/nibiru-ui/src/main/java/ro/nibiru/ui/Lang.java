@@ -11,7 +11,8 @@ record Lang(YamlConfiguration ro, YamlConfiguration en) {
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
     Component get(boolean romanian, String key, TagResolver... tags) {
-        return parse((romanian ? ro : en).getString(key, key), tags);
+        String text = (romanian ? ro : en).getString(key);   // getString(key, key) would skip the fallback from the jar
+        return parse(text == null ? key : text, tags);
     }
 
     /** Only for texts from our own files. Anything a player typed goes in as a {@code Placeholder.unparsed}. */

@@ -49,6 +49,15 @@ class ScreensTest {
     }
 
     @Test
+    void aKeyMissingOnTheServerComesFromTheJar() {
+        var old = new org.bukkit.configuration.file.YamlConfiguration();
+        var jar = new org.bukkit.configuration.file.YamlConfiguration();
+        jar.set("canvas.stamps", "ștampile");
+        old.setDefaults(jar);
+        assertEquals(net.kyori.adventure.text.Component.text("ștampile"), new Lang(old, old).get(true, "canvas.stamps"));
+    }
+
+    @Test
     void everyScreenIsCompleteInBothLanguages() throws Exception {
         Festival f = festival();
         Set<String> keys = yaml("lang/ro.yml").getKeys(true);
