@@ -12,6 +12,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - The festival's name no longer appears in the tour; in-game texts that said NIBIRU now say NEBUNIRU.
 - New shot: real brands that already ran Minecraft activations with the team (LEGO, NVIDIA, Carrefour, Retele Electrice), as text. The tour now lasts 3:01.
 
+### 20:13 — The main command is now /nebuniru
+- `/nebuniru` replaces `/nibiru` (for example `/nebuniru pack build`, `/nebuniru events`). `/nibiru` still works, so nothing breaks. Help texts and docs use `/nebuniru`.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.

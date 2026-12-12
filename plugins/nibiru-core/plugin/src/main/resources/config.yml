@@ -37,7 +37,7 @@ gamerules:
 # Time of day locked when advance_time is false (6000 = noon).
 locked-time: 6000
 
-# Default paste origins for /nibiru gen <name> paste (x y z = standing level under the structure's origin).
+# Default paste origins for /nebuniru gen <name> paste (x y z = standing level under the structure's origin).
 # Ground blocks go one below. Main stage: front faces north towards spawn, lip centre 120 blocks south of 0 0.
 structures:
   mainstage:
@@ -72,10 +72,10 @@ resource-pack:
   # external = another plugin (e.g. ItemsAdder) builds, hosts and sends the pack; NibiruCore never sends one.
   # off      = no server resource pack.
   mode: core
-  # Public https URL of the zip built with /nibiru pack build, and its SHA-1 (printed by the build). Empty = not sent.
+  # Public https URL of the zip built with /nebuniru pack build, and its SHA-1 (printed by the build). Empty = not sent.
   url: ""
   sha1: ""
-  # Packs made by other plugins, merged into /nibiru pack build after the modules: zips or folders, relative to
+  # Packs made by other plugins, merged into /nebuniru pack build after the modules: zips or folders, relative to
   # plugins/NibiruCore. A missing one is skipped with a warning. [] = none.
   include:
     - ../BetterModel/build.zip

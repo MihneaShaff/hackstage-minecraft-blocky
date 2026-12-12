@@ -52,14 +52,14 @@ NibiruCore 0.4.0 ([CORE-API.md](CORE-API.md)) is the core, and NibiruEvents plug
 
 | Core service | What NibiruEvents does with it | Setting (`config.yml` → `core:`) |
 |---|---|---|
-| `modules()` | Registers `events`; `/nibiru modules` lists it. `/nibiru reload` also reloads our YAML. | `enabled` |
+| `modules()` | Registers `events`; `/nebuniru modules` lists it. `/nebuniru reload` also reloads our YAML. | `enabled` |
 | `points()` | An anchor can live in the core's points as `events-<anchor>` (for example `/wp set events-stage_front`). That point wins over `zones.yml`. `/ne anchor set` saves to both. An anchor missing everywhere else falls back to a core point with the same name (`arena`, `beach`, …). `/ne anchor list` shows where each one comes from. | `point-prefix` |
 | `zones()` | A show or event can target a core zone (for example `arena`) when `zones.yml` has no zone with that id. | — |
 | `clock()` | Shows and events run on the core clock, so its `clock.offset` (rehearsals) applies to them too. Analytics keep the real time. | `use-core-clock` |
 | `telemetry()` | Every analytics line is also sent to the core as `events.<name>` (for example `events.show.pornit`). Our own `analytics/*.jsonl` keep working. | `telemetry` |
 | `playerData()` | At the end of a show, every viewer gets `stats.shows_seen`, `stats.last_show` and `shows.<id>.seen` in the namespace `events` (for NibiruUI's passport, for example). | `player-stats` |
 | `resourcePack()` | When the core's pack mode is `core` or `external`, the core owns the one server pack and NibiruEvents never sends its own. Our assets (`assets/nibiru/...`) are already in the repo's `resourcepack/`, which is the core's base pack. | — |
-| `commands()` | The whole `/ne` tree is also available as `/nibiru events ...`. `/ne` stays. | — |
+| `commands()` | The whole `/ne` tree is also available as `/nebuniru events ...`. `/ne` stays. | — |
 
 Not moved yet, on purpose:
 

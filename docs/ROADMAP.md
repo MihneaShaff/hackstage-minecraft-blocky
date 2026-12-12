@@ -8,12 +8,12 @@ Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is 
 - References: official 2026 map (`plugins/NibiruCore/blueprints/`), render video (`references/nibiru-render/render.mp4`).
 
 ## Phase 1 — Beach, Please! main stage ✅
-- ✅ v1 block-out generated (`/nibiru gen mainstage`) and placed at 0 80 120: stage, truss wings, screens, B-stage, FOH, delay towers, barriers, lawn, side decks, service yard. Previews in `references/renders/`.
+- ✅ v1 block-out generated (`/nebuniru gen mainstage`) and placed at 0 80 120: stage, truss wings, screens, B-stage, FOH, delay towers, barriers, lawn, side decks, service yard. Previews in `references/renders/`.
 - Next: detail pass by hand (skirt graphics, lighting, LED content), night lighting, and checking against festival photos.
 - Placed in Arena A (south of the site, facing north) per the official map.
 
 ## Phase 2 — site map ✅ (v1, 2026-12-12)
-- `/nibiru gen site paste`: whole site from the official map at 0.30 blocks/px (map px 2642,1250 = world 0,0), 764 × 516 blocks.
+- `/nebuniru gen site paste`: whole site from the official map at 0.30 blocks/px (map px 2642,1250 = world 0,0), 764 × 516 blocks.
 - Zones: Arena A, Central Stage B, Berăria C, The Fool D, Hype Play E (minigame arenas), Lunapark F + Ferris wheel, Planets G, Space Theatre I/V, ziplines J, sports O/P, roller rink Q, Food Corner 1–48, entrances + astronaut, beach, sea, wreck.
 - Style rules: `docs/STYLE.md`. Generators are Bukkit-free (`gen/site`, `gen/zones`) and render offline with `Preview`.
 - Next: hand detail passes per zone, night lighting, camping (north, outside the current bounds), interiors.
@@ -21,8 +21,8 @@ Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is 
 ## Core API v1 ✅ (2026-12-12)
 - NibiruCore is the project core; features are modules (separate plugins with `depend: [NibiruCore]`). Guide: [`docs/CORE-API.md`](CORE-API.md).
 - Gradle split: `plugins/nibiru-core/api` (`ro.nibiru.core.api`, compileOnly for modules) + `plugin` (one jar, api bundled). Modules build against the api with `includeBuild`.
-- Shared services: module lifecycle (`/nibiru reload` reloads modules), points (`/wp` migrated from waypoints.yml), cuboid zones with enter/exit events, brands, telemetry (daily JSONL), per-module player data, one resource pack (`core|external|off`, ItemsAdder-ready), `/nibiru` Brigadier subcommands, audience helpers, wall-clock scheduling.
-- Next: define the 12 zone cuboids on the server (`/nibiru zone define`), first module NibiruEvents on top, real pack assets + hosting.
+- Shared services: module lifecycle (`/nebuniru reload` reloads modules), points (`/wp` migrated from waypoints.yml), cuboid zones with enter/exit events, brands, telemetry (daily JSONL), per-module player data, one resource pack (`core|external|off`, ItemsAdder-ready), `/nebuniru` Brigadier subcommands, audience helpers, wall-clock scheduling.
+- Next: define the 12 zone cuboids on the server (`/nebuniru zone define`), first module NibiruEvents on top, real pack assets + hosting.
 
 ## Phase 3 — life inside Nibiru (next)
 - Minigames that fit the festival (ideas: crowd-surf parkour, DJ rhythm game, Ferris-wheel ride, beach volleyball, padel, zipline, roller rink, planet scavenger hunt).
@@ -34,7 +34,7 @@ Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is 
 ## Events module (NibiruEvents)
 Runs in parallel with the build phases. Design: [EVENTS-MODULE.md](EVENTS-MODULE.md). A module of the NibiruCore core ([CORE-API.md](CORE-API.md)).
 
-- ✅ 0.2.0 stage fixtures + music sync: flame jets, firework racks (9 shells, burst on the beat), CO2 jets, lasers (fans, sweeps, strobe), moving-head lights with real light on the floor, 9 patterns, shows written in bars and beats (`tracks.yml`), BetterModel bodies, ItemsAdder pack export, and the connection to NibiruCore 0.4.0 as the module `events` (points, zones, clock, telemetry, player data, pack, `/nibiru events`). Builds against 26.3. 23 unit tests pass. Not tested on the server yet. Docs: [STAGE-FX.md](STAGE-FX.md), [MUSIC-SYNC.md](MUSIC-SYNC.md).
+- ✅ 0.2.0 stage fixtures + music sync: flame jets, firework racks (9 shells, burst on the beat), CO2 jets, lasers (fans, sweeps, strobe), moving-head lights with real light on the floor, 9 patterns, shows written in bars and beats (`tracks.yml`), BetterModel bodies, ItemsAdder pack export, and the connection to NibiruCore 0.4.0 as the module `events` (points, zones, clock, telemetry, player data, pack, `/nebuniru events`). Builds against 26.3. 23 unit tests pass. Not tested on the server yet. Docs: [STAGE-FX.md](STAGE-FX.md), [MUSIC-SYNC.md](MUSIC-SYNC.md).
 - ✅ 0.1.0 skeleton (`plugins/nibiru-events`): event schedule with warmup countdown and attendance, YAML show engine synced to the clock, 7 stage effects, zones and anchors, brand campaigns with rewards, JSONL analytics, base resource pack, and the `/ne` tools. Builds against 26.4. Unit tests pass.
 - Next:
   - **First live test on blocky:** deployed and starts cleanly (2026-12-12). Still to do in-game: the checklist in [plugins/nibiru-events/README.md](../plugins/nibiru-events/README.md#first-test-on-blocky)), then host the resource pack.

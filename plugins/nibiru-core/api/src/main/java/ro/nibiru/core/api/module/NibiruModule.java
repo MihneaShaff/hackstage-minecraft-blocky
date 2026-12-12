@@ -10,7 +10,7 @@ import ro.nibiru.core.api.NibiruCoreApi;
  * Nibiru.api().modules().register(this, new EventsModule());
  * }</pre>
  *
- * <p>The core calls {@link #enable} right away (main thread), {@link #reload} on {@code /nibiru reload}, and
+ * <p>The core calls {@link #enable} right away (main thread), {@link #reload} on {@code /nebuniru reload}, and
  * {@link #disable} when the owning plugin or the core shuts down, or on {@link ModuleRegistry#unregister}. A module
  * that throws from {@code enable} is marked {@link ModuleInfo.State#FAILED} and gets no further calls.
  */

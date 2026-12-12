@@ -19,7 +19,7 @@ NibiruEvents 0.1.0 is a separate plugin (`softdepend: [NibiruCore]`) that brings
 | Resource pack delivery | `ResourcePackService` (internal) | **Move to core.** There can be only one server pack. Modules contribute assets, and the core zips and sends it. |
 | Campaigns, objectives, rewards | `CampaignService` | Core or a separate "campaigns" module. Rewards should share the **festival token economy** (ROADMAP Phase 3). |
 | Events, show engine, stage FX, fixtures, music sync | `EventService`, `ShowService`, `EffectService`, `FixtureService`, `MusicService` | **Stay in the events module.** |
-| `/ne` commands | Brigadier tree | Could become `/nibiru events ...` if the core offers command registration. |
+| `/ne` commands | Brigadier tree | Could become `/nebuniru events ...` if the core offers command registration. |
 
 ## Proposed core API surface
 
@@ -31,7 +31,7 @@ public interface NibiruModule {
     String id();                              // "events"
     void enable(NibiruCoreApi core);          // core calls this once it's ready
     void disable();
-    default void reload() {}                  // on /nibiru reload
+    default void reload() {}                  // on /nebuniru reload
 }
 
 public interface NibiruCoreApi {
@@ -49,7 +49,7 @@ public interface NibiruCoreApi {
     ResourcePack resourcePack();              // contribute assets, current URL/hash
 
     // Plumbing
-    void registerSubcommand(String name, LiteralCommandNode<CommandSourceStack> node); // /nibiru <name> ...
+    void registerSubcommand(String name, LiteralCommandNode<CommandSourceStack> node); // /nebuniru <name> ...
     File dataFolder(String moduleId);         // plugins/NibiruCore/modules/<id>/
 }
 ```
@@ -65,7 +65,7 @@ Things the events module relies on, which would be good to keep in the core's de
 
 1. **Core API ships.** NibiruEvents adds a `compileOnly` dependency on it.
 2. **Adapters:** `CoreZoneService implements ZoneService` and the other services delegate to the core. The local implementations are deleted. Shows and YAML don't change.
-3. **Register as a module.** `/ne` becomes `/nibiru events` if the core offers subcommands. Its config moves to `plugins/NibiruCore/modules/events/`.
+3. **Register as a module.** `/ne` becomes `/nebuniru events` if the core offers subcommands. Its config moves to `plugins/NibiruCore/modules/events/`.
 4. **Move `zones.yml` anchors** into the core's point registry (one-time import).
 
 Until step 1, NibiruEvents keeps working as a standalone plugin, so it can be tested on blocky right away.

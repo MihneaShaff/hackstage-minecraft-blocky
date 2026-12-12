@@ -53,7 +53,7 @@ public interface NibiruCoreApi {
     /** The single server resource pack: module asset folders, sending on join. */
     ResourcePackService resourcePack();
 
-    /** Subcommands under {@code /nibiru}. */
+    /** Subcommands under {@code /nebuniru}. */
     CommandService commands();
 
     /** Who should see an effect: zone audiences, nearby players, per-player particles and entities. */

@@ -174,3 +174,5 @@ Read-only review of the Core and UI sources. Line numbers refer to the current w
 ## Changed for you (2026-12-12)
 
 At the organizers' request, three `about` texts in `plugins/nibiru-ui/src/main/resources/festival.yml` were rewritten (Silent Disco, Giant Chess, Roller Coaster), and NibiruUI was bumped to 0.2.1 and deployed. Nothing else in NibiruUI changed.
+
+- **NibiruCore 0.4.2:** the organizers asked for the main command to be `/nebuniru`. The Brigadier root is now `nebuniru` with `nibiru` registered as an alias (`NibiruCore#onEnable`), so old commands and scripts keep working; help and usage texts say `/nebuniru`. Nothing else changed.

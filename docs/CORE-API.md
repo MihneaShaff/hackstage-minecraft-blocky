@@ -97,7 +97,7 @@ public final class HelloPlugin extends JavaPlugin {
 `Bukkit.getServicesManager().load(NibiruCoreApi.class)`. Either works.
 
 You do **not** need an `onDisable`: when your plugin disables, the core calls `module.disable()` for you and removes
-your `/nibiru` subcommands and resource-pack folder.
+your `/nebuniru` subcommands and resource-pack folder.
 
 ### Step 5: the module
 
@@ -138,7 +138,7 @@ public final class HelloModule implements NibiruModule, Listener {
         this.data = api.playerData().namespace(id());
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
 
-        // /nibiru hello
+        // /nebuniru hello
         api.commands().register(id(), Commands.literal("hello").executes(ctx -> {
             ctx.getSource().getSender().sendMessage(Component.text("Hello from a module!"));
             return Command.SINGLE_SUCCESS;
@@ -172,16 +172,16 @@ This exact example was compiled against the API with `includeBuild` while v1 was
 ### Step 6: deploy
 
 Put `NibiruHello-0.1.0.jar` next to `NibiruCore-<version>.jar` in `plugins/` and restart. Check with
-`/nibiru modules`. Your data folder is `plugins/NibiruCore/modules/hello/`.
+`/nebuniru modules`. Your data folder is `plugins/NibiruCore/modules/hello/`.
 
 ### Lifecycle
 
 | When | Core calls |
 |---|---|
 | `modules().register(owner, module)` | `module.enable(api)` immediately (main thread). If it throws, the module is `FAILED` and gets no other calls. |
-| `/nibiru reload` | Core reloads config, points, zones and brands first, then `module.reload()` on every module. A module that never enabled gets `enable()` again. |
-| `/nibiru modules reload <id>` | `module.reload()` on that module only. |
-| Owner plugin disables, core shuts down, or `modules().unregister(id)` | `module.disable()`, then the core removes the module's `/nibiru` subcommands and pack folder, and cancels its wall-clock tasks. |
+| `/nebuniru reload` | Core reloads config, points, zones and brands first, then `module.reload()` on every module. A module that never enabled gets `enable()` again. |
+| `/nebuniru modules reload <id>` | `module.reload()` on that module only. |
+| Owner plugin disables, core shuts down, or `modules().unregister(id)` | `module.disable()`, then the core removes the module's `/nebuniru` subcommands and pack folder, and cancels its wall-clock tasks. |
 
 ---
 
@@ -230,7 +230,7 @@ except `telemetry()` and `playerData()`, which are safe from any thread.
 | `telemetry()` | `Telemetry` | analytics events → daily JSONL files |
 | `playerData()` | `PlayerDataService` | per-player key/value, namespaced per module |
 | `resourcePack()` | `ResourcePackService` | the one server pack: module asset folders, sending |
-| `commands()` | `CommandService` | Brigadier subcommands under `/nibiru` |
+| `commands()` | `CommandService` | Brigadier subcommands under `/nebuniru` |
 | `audiences()` | `Audiences` | zone/nearby audiences, per-player particles and entities |
 | `clock()` | `WallClock` | wall-clock time and scheduling |
 | `moduleDataFolder(id)` | — | `plugins/NibiruCore/modules/<id>/` |
@@ -302,7 +302,7 @@ public void onEnter(ZoneEnterEvent e) {
 }
 ```
 
-**YAML** (`zones.yml`; run `/nibiru reload` after editing by hand):
+**YAML** (`zones.yml`; run `/nebuniru reload` after editing by hand):
 
 ```yaml
 zones:
@@ -320,16 +320,16 @@ zones:
 
 | Command | What |
 |---|---|
-| `/nibiru zone list` | all zones |
-| `/nibiru zone here` | zones at your position |
-| `/nibiru zone info <id>` / `who <id>` | details / players inside |
-| `/nibiru zone define <id>` | from your WorldEdit/FAWE selection |
-| `/nibiru zone define <id> <x y z> <x y z>` | from two corners (`~` works) |
-| `/nibiru zone name <id> <name…>` | display name |
-| `/nibiru zone tag <id> <tag>` | toggle a tag |
-| `/nibiru zone brand <id> <brand\|none>` | link a brand |
-| `/nibiru zone priority <id> <n>` | overlap priority |
-| `/nibiru zone delete <id>` | delete |
+| `/nebuniru zone list` | all zones |
+| `/nebuniru zone here` | zones at your position |
+| `/nebuniru zone info <id>` / `who <id>` | details / players inside |
+| `/nebuniru zone define <id>` | from your WorldEdit/FAWE selection |
+| `/nebuniru zone define <id> <x y z> <x y z>` | from two corners (`~` works) |
+| `/nebuniru zone name <id> <name…>` | display name |
+| `/nebuniru zone tag <id> <tag>` | toggle a tag |
+| `/nebuniru zone brand <id> <brand\|none>` | link a brand |
+| `/nebuniru zone priority <id> <n>` | overlap priority |
+| `/nebuniru zone delete <id>` | delete |
 
 ### Brands
 
@@ -350,8 +350,8 @@ brands:
     logo: ""     # optional: a font glyph from the resource pack
 ```
 
-Commands: `/nibiru brand list`, `/nibiru brand set <id> #RRGGBB <name…>`, `/nibiru brand logo <id> <glyph|none>`,
-`/nibiru brand delete <id>`.
+Commands: `/nebuniru brand list`, `/nebuniru brand set <id> #RRGGBB <name…>`, `/nebuniru brand logo <id> <glyph|none>`,
+`/nebuniru brand delete <id>`.
 
 ### Telemetry
 
@@ -406,7 +406,7 @@ Workflow:
 
 1. Copy the repo's `resourcepack/` to `plugins/NibiruCore/resourcepack/base/`. The core creates a minimal base if
    it's missing.
-2. Run `/nibiru pack build`. It merges the base, every contribution and the included packs (below) into
+2. Run `/nebuniru pack build`. It merges the base, every contribution and the included packs (below) into
    `plugins/NibiruCore/resourcepack/build/nibiru-pack.zip` and prints the SHA-1.
    - On a path clash, the earlier source wins: the base first, then modules in registration order, then includes.
      Clashes and skipped sources are logged.
@@ -414,8 +414,8 @@ Workflow:
      `lang/*.json`. For a language key set twice, the earlier source wins.
    - Only the base may provide root files such as `pack.png`. Its `pack.mcmeta` keeps its description and formats.
 3. Upload the zip to a public https host. Set `resource-pack.url` and `resource-pack.sha1` in `config.yml`, then run
-   `/nibiru reload`.
-4. Players get the pack on join. `/nibiru pack` shows the status, and `/nibiru pack send [players]` re-sends it.
+   `/nebuniru reload`.
+4. Players get the pack on join. `/nebuniru pack` shows the status, and `/nebuniru pack send [players]` re-sends it.
 
 **Overlays** (files for some client versions only). Put a `pack.mcmeta` in your folder that declares them; only its
 `overlays.entries` are used, and only `assets/` inside each directory:
@@ -447,7 +447,7 @@ A missing one is skipped with a warning. Build again after the other plugin rege
 | Mode | Behaviour |
 |---|---|
 | `core` (default) | NibiruCore sends url + sha1 on join. It does nothing while url/sha1 are empty. |
-| `external` | Another plugin owns the pack, e.g. **ItemsAdder**, which generates and hosts its own. NibiruCore never sends. Contributions are still listed by `/nibiru pack`: copy the base and module folders into that plugin's pack sources (for ItemsAdder, its `contents/<namespace>/` folders). |
+| `external` | Another plugin owns the pack, e.g. **ItemsAdder**, which generates and hosts its own. NibiruCore never sends. Contributions are still listed by `/nebuniru pack`: copy the base and module folders into that plugin's pack sources (for ItemsAdder, its `contents/<namespace>/` folders). |
 | `off` | No server pack. |
 
 Modules should check `api.resourcePack().mode()` only if they need to tell players something. They must not send
@@ -455,7 +455,7 @@ packs themselves.
 
 ### Commands
 
-Modules add Brigadier subcommands under `/nibiru` (Paper's `Commands` API):
+Modules add Brigadier subcommands under `/nebuniru` (Paper's `Commands` API):
 
 ```java
 api.commands().register(id(), Commands.literal("events")
@@ -467,12 +467,12 @@ api.commands().register(id(), Commands.literal("events")
 
 - The literal must be a valid id, and it can't be a core name (`api.commands().reserved()`: info, help, reload,
   anchor, gen, modules, zone, brand, pack, point, …).
-- The `/nibiru` tree is built when Paper loads commands.
+- The `/nebuniru` tree is built when Paper loads commands.
   - Register in `enable()` during start-up and the subcommand is there right away.
   - Registering later (a plugin loaded by hand) takes effect after `/minecraft:reload` or a restart.
 - Your subcommands are removed when your module disables.
 
-Core subcommands: `/nibiru` (info), `reload`, `anchor`, `gen …` (unchanged), `modules [reload <id>]`, `zone …`,
+Core subcommands: `/nebuniru` (info), `reload`, `anchor`, `gen …` (unchanged), `modules [reload <id>]`, `zone …`,
 `brand …`, `pack [build|send]`.
 
 ### Audiences

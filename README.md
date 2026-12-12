@@ -34,7 +34,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 | `plugins/nibiru-core/plugin/` | The implementation (commands, generators, services); its jar bundles the api classes |
 | `plugins/nibiru-events/` | NibiruEvents module (by Askarion), built on the core API: events, show engine synced to music, stage fixtures (flames, fireworks, CO2, lasers, lights), brand campaigns; command `/ne`. Build: `./gradlew build` (JDK 25). See [its README](plugins/nibiru-events/README.md) |
 | `plugins/nibiru-ui/` | NibiruUI module: welcome window, menus, live map, programme, passport, event bar. [README](plugins/nibiru-ui/README.md) |
-| `resourcepack/` | Source of the one server resource pack (base for `/nibiru pack build`) |
+| `resourcepack/` | Source of the one server resource pack (base for `/nebuniru pack build`) |
 | `references/` | Render video, maps and descriptions used as build references |
 | `docs/` | Roadmap, server notes, style guide, [core API](docs/CORE-API.md), events module docs |
 | `tools/render_schem.py` | Render a `.schem` to front/top PNG previews (no dependencies) |

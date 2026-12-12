@@ -57,7 +57,7 @@ public final class EventsCommand {
 
     /**
      * The whole command tree under another literal. {@code /ne} uses "ne"; with NibiruCore the same tree is also
-     * registered as {@code /nibiru events ...}.
+     * registered as {@code /nebuniru events ...}.
      */
     public LiteralArgumentBuilder<CommandSourceStack> tree(String literal) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal(literal)

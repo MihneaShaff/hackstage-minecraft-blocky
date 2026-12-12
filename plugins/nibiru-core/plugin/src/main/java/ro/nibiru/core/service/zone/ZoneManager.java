@@ -37,7 +37,7 @@ import java.util.logging.Logger;
 public final class ZoneManager implements ZoneService, Listener {
 
     static final String HEADER = """
-            # NibiruCore zones: named cuboids. Edit here or with /nibiru zone (then /nibiru reload if edited by hand).
+            # NibiruCore zones: named cuboids. Edit here or with /nebuniru zone (then /nebuniru reload if edited by hand).
             # Ids (zone, tag, brand): a-z 0-9 - _ ; modules reference them from their own YAML, so keep them stable.
             # zones:
             #   arena:

@@ -11,10 +11,10 @@ import java.util.function.Supplier;
 import java.util.logging.Level;
 
 /**
- * /nibiru gen                      — list generators
- * /nibiru gen <name>               — write plugins/WorldEdit/schematics/<schem>.schem
- * /nibiru gen <name> paste [x y z] — also back up the target area and paste (default origin from config)
- * /nibiru gen site <scan|paste|props> — the whole festival site from the official map (see SiteGen)
+ * /nebuniru gen                      — list generators
+ * /nebuniru gen <name>               — write plugins/WorldEdit/schematics/<schem>.schem
+ * /nebuniru gen <name> paste [x y z] — also back up the target area and paste (default origin from config)
+ * /nebuniru gen site <scan|paste|props> — the whole festival site from the official map (see SiteGen)
  */
 public final class GenCommand {
 
@@ -36,7 +36,7 @@ public final class GenCommand {
     public void run(CommandSender sender, String[] args) {
         if (args.length < 2) {
             sender.sendMessage(NibiruCore.msg("<gray>Generators: <white>" + String.join(", ", names())
-                    + "</white>. <gray>/nibiru gen <name> [paste [x y z]]"));
+                    + "</white>. <gray>/nebuniru gen <name> [paste [x y z]]"));
             return;
         }
         String name = args[1].toLowerCase();

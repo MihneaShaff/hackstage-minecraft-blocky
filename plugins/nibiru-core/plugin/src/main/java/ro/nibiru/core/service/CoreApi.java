@@ -117,7 +117,7 @@ public final class CoreApi implements NibiruCoreApi, Listener {
         resourcePack.loadConfig();
     }
 
-    /** /nibiru reload: core files first, then every module. */
+    /** /nebuniru reload: core files first, then every module. */
     public List<ro.nibiru.core.api.module.ModuleInfo> reload() {
         loadConfigValues();
         points.load();

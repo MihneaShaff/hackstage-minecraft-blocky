@@ -39,9 +39,9 @@ import java.util.logging.Level;
 /**
  * In-game side of the site generator.
  * <ul>
- *   <li>{@code /nibiru gen site scan}  — count existing blocks in the site volume (outside the v1 stage box)</li>
- *   <li>{@code /nibiru gen site paste} — clear the v1 stage box, stream the site buffer through FAWE, spawn display props</li>
- *   <li>{@code /nibiru gen site props} — only respawn the display props</li>
+ *   <li>{@code /nebuniru gen site scan}  — count existing blocks in the site volume (outside the v1 stage box)</li>
+ *   <li>{@code /nebuniru gen site paste} — clear the v1 stage box, stream the site buffer through FAWE, spawn display props</li>
+ *   <li>{@code /nebuniru gen site props} — only respawn the display props</li>
  * </ul>
  */
 public final class SiteGen {
@@ -91,7 +91,7 @@ public final class SiteGen {
                     }
                 });
             }
-            default -> sender.sendMessage(NibiruCore.msg("<gray>/nibiru gen site <scan|paste|props>"));
+            default -> sender.sendMessage(NibiruCore.msg("<gray>/nebuniru gen site <scan|paste|props>"));
         }
     }
 
