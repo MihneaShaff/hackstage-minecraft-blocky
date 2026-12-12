@@ -93,6 +93,9 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 21:21 | `/ne stage build` (202,483 blocks, 78 models), `/ne backstage build`, `/ne arena build`, `/ne market build`, `/ne fences build`, `/ne beraria build`: all active; `/ne blocks connect` 490; life check 0; brands check 5/5 OK | panel client API |
 | 2026-12-12 21:26 | `/ne stage restore`; live `stage.yml` kept as `stage.yml.bak-0.7.6-tunnel` and replaced with the open fenced crew lane + wings; `/ne reload`; `/ne stage build` (202,468 blocks, 80 models); `/ne blocks connect` 11; life check 0 | panel client API |
 | 2026-12-12 21:40 | 13 `tramp_*` bbmodels; live `venue-staff.yml` replaced (adds `trampoline-crew`); `zones.yml` + `trampoline`; **NibiruEvents 0.7.7**; restart; `/nebuniru pack build`, sha1 `187913017ee56708249363678d9ab0836a74882e` in NibiruCore `config.yml`; restart; `/ne trampoline build` active; life check 0 | panel client API |
+| 2026-12-12 22:52 | Port **7010** allocated to the server (panel admin) and opened in the [REDACTED] firewall (by the team). **NibiruEvents 0.7.8**: prize wheel site; restart, then a full stop/start; `Roata norocului pornita pe portul 7010` | panel client API |
+| 2026-12-12 22:57 | **0.7.9**: a first visit no longer says the session expired | panel client API |
+| 2026-12-12 22:58 | **0.7.10**: site files sent with `Cache-Control: no-cache`. Checked from the team PC: `/`, `/app.js`, `/api/wheel` 200, `/api/me` 401, bad login 404, form POST 415, `../` 404, CSP header; life check 0 | panel client API |
 
 - Private access details [REDACTED]
 - Rollback: stop, then restore the tarball above into the volume.

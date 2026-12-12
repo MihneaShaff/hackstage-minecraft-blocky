@@ -254,7 +254,8 @@ public final class WheelSite {
         }
         var h = ex.getResponseHeaders();
         h.set("Content-Type", TYPES.get(ext));
-        h.set("Cache-Control", ext.equals("html") ? "no-cache" : "public, max-age=300");
+        // The site is ~45 KB: always revalidate, so a new plugin version reaches every browser at once.
+        h.set("Cache-Control", "no-cache");
         h.set("X-Content-Type-Options", "nosniff");
         h.set("Referrer-Policy", "no-referrer");
         h.set("X-Frame-Options", "DENY");

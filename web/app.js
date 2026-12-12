@@ -357,7 +357,7 @@ async function init() {
     if (e.status === 404 && token !== null)
       note = 'Linkul a expirat sau a fost deja folosit. Scrie din nou /ne site in joc.';
     else if (e.status === 401)
-      note = 'Sesiunea a expirat. Scrie /ne site in joc pentru un link nou.';
+      note = ''; // no session yet: a first visit is a guest, not an expired session
     else note = 'Conectarea a esuat. Reincarca pagina.';
   }
   wheel = await config;
