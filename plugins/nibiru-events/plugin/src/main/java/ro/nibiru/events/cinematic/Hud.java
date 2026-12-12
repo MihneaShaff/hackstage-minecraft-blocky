@@ -22,8 +22,10 @@ import ro.nibiru.events.util.Text;
 /**
  * The cinematic's on-screen layer, drawn with display entities that only the viewer sees instead of the HUD (titles,
  * boss bars, action bar). So F1 hides the game's HUD (boss bars, points, hotbar, chat) while the cinematic's own
- * black bars, framed texts and fades stay. Every element is billboarded (parallel to the screen) and moved with the
- * camera each tick, at a fixed distance in front of it, using the same teleport smoothing as the camera.
+ * black bars, framed texts and fades stay. Every element rides the camera entity as a passenger, so the client puts
+ * it exactly where the camera is on every frame (no separate interpolation, no wobble), and is billboarded
+ * ({@code CENTER}: oriented like the camera). Its place on screen is the transformation's translation in that
+ * billboard frame: +x right, +y up, -z in front of the camera.
  *
  * <p>Screen units: the visible half-height at distance 1 for the default 70 degree FOV is {@link #HALF_H}; layout
  * assumes 16:9. A larger FOV only makes the bars a bit thinner, never leaves a gap (they reach past the edges).
@@ -46,19 +48,30 @@ final class Hud {
     private Element chapter;
     private int teleportTicks;
 
-    Hud(Plugin plugin, Player viewer, Location at, int smoothing, boolean letterbox) {
+    private org.bukkit.entity.Entity vehicle;
+
+    Hud(Plugin plugin, Player viewer, org.bukkit.entity.Entity camera, boolean letterbox) {
         this.plugin = plugin;
         this.viewer = viewer;
-        this.teleportTicks = smoothing;
+        this.vehicle = camera;
+        this.teleportTicks = 0;
+        Location at = camera.getLocation();
         if (letterbox) {
             double h = 0.8;
             elements.add(bar(at, INNER + h / 2, h));
             elements.add(bar(at, -INNER - h / 2, h));
         }
-        fade = text(at, " ", 0, 0, 0.6, 60, 0xFF000000, false);
-        fade.offsetY = -18; // a 60x scaled space is about 36 blocks tall at the origin's bottom edge: centre it
+        fade = text(at, " ", 0, -18, 0.6, 60, 0xFF000000, false); // ~15 blocks tall from its bottom edge: centred
         fade.alpha = 1; // start from black
         fade.apply();
+    }
+
+    /** Moves every element onto a new camera entity (after the old one died). */
+    void mount(org.bukkit.entity.Entity camera) {
+        vehicle = camera;
+        for (Element e : elements) {
+            if (e.display.isValid()) camera.addPassenger(e.display);
+        }
     }
 
     // ------------------------------------------------------------------ content
@@ -108,32 +121,20 @@ final class Hud {
     }
 
     void teleportTicks(int ticks) {
-        teleportTicks = ticks;
-        for (Element e : elements) {
-            e.display.setTeleportDuration(ticks);
-        }
+        // Elements ride the camera: nothing to smooth.
     }
 
     // ------------------------------------------------------------------ per tick
 
     void tick(CameraTrack.Pose pose, World world, long now) {
-        double yaw = Math.toRadians(pose.yaw());
-        double pitch = Math.toRadians(pose.pitch());
-        double[] f = {-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)};
-        double[] r = {-Math.cos(yaw), 0, -Math.sin(yaw)};
-        double[] u = {r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]};
         for (Element e : List.copyOf(elements)) {
             if (e.until > 0 && now > e.until) {
                 remove(e);
                 continue;
             }
             e.animate(now);
-            double d = e.distance;
-            double x = pose.x() + f[0] * d + r[0] * e.x * d + u[0] * (e.y + e.offsetY) * d;
-            double y = pose.y() + f[1] * d + r[1] * e.x * d + u[1] * (e.y + e.offsetY) * d;
-            double z = pose.z() + f[2] * d + r[2] * e.x * d + u[2] * (e.y + e.offsetY) * d;
-            if (e.display.isValid()) {
-                e.display.teleport(new Location(world, x, y, z, pose.yaw(), pose.pitch()));
+            if (e.display.isValid() && vehicle != null && vehicle.isValid() && e.display.getVehicle() != vehicle) {
+                vehicle.addPassenger(e.display);
             }
         }
     }
@@ -164,11 +165,12 @@ final class Hud {
             b.setBrightness(new Display.Brightness(0, 0));
             prepare(b);
             double w = HALF_W * 2 + 4;
-            b.setTransformation(new Transformation(new Vector3f((float) (-w / 2), (float) (-height / 2), 0),
+            b.setTransformation(new Transformation(new Vector3f((float) (-w / 2), (float) (y - height / 2), -1f),
                     new Quaternionf(), new Vector3f((float) w, (float) height, 0.001f), new Quaternionf()));
         });
         Element e = new Element(d, 0, y, 1.0);
         elements.add(e);
+        vehicle.addPassenger(d);
         return e;
     }
 
@@ -181,13 +183,15 @@ final class Hud {
             t.setShadowed(shadow);
             t.setSeeThrough(false);
             t.setBrightness(new Display.Brightness(15, 15));
-            t.setTransformation(new Transformation(new Vector3f(), new Quaternionf(),
+            t.setTransformation(new Transformation(new Vector3f((float) (x * distance), (float) (y * distance),
+                    (float) -distance), new Quaternionf(),
                     new Vector3f((float) scale, (float) scale, (float) scale), new Quaternionf()));
             prepare(t);
         });
         Element e = new Element(d, x, y, distance);
         e.argb = argb;
         elements.add(e);
+        vehicle.addPassenger(d);
         return e;
     }
 

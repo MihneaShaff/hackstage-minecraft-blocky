@@ -18,6 +18,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 20:19 — Tour: the jump to the brand area works (0.6.2)
 - On a long jump, the game lost the camera: the picture froze and the texts slid off the screen. The tour now reconnects the camera after every long jump.
 
+### 20:28 — Tour: steady black bars and texts (0.6.3)
+- The black bars and the texts shook on screen during camera moves. They are now attached to the camera itself, so they stay perfectly still.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
