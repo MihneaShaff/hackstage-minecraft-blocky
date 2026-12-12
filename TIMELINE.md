@@ -6,6 +6,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 10:54 — Server moved to Minecraft 26.4 ✅
+- `blocky` now runs on **Paper 26.4** (the newest version). **26.3** players join through ViaBackwards; older versions are blocked.
+- FastAsyncWorldEdit doesn't support 26.4 yet, so we're temporarily using **WorldEdit** (the official build with 26.4 support). FAWE comes back as soon as it's updated.
+- Backup taken before the change. Checked: the world, the spawn block and the settings all carried over.
+
 ### 10:50 — GitHub repo connected
 - The project is now on GitHub (`hackstage-minecraft-blocky`); this timeline updates with every step.
 
