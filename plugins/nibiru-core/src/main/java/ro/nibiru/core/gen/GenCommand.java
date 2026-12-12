@@ -1,0 +1,91 @@
+package ro.nibiru.core.gen;
+
+import org.bukkit.World;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import ro.nibiru.core.NibiruCore;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+import java.util.logging.Level;
+
+/**
+ * /nibiru gen                      — list generators
+ * /nibiru gen <name>               — write plugins/WorldEdit/schematics/<schem>.schem
+ * /nibiru gen <name> paste [x y z] — also back up the target area and paste (default origin from config)
+ */
+public final class GenCommand {
+
+    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build);
+    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME);
+
+    private final NibiruCore plugin;
+
+    public GenCommand(NibiruCore plugin) {
+        this.plugin = plugin;
+    }
+
+    public static List<String> names() {
+        return List.copyOf(GENERATORS.keySet());
+    }
+
+    public void run(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage(NibiruCore.msg("<gray>Generators: <white>" + String.join(", ", names())
+                    + "</white>. <gray>/nibiru gen <name> [paste [x y z]]"));
+            return;
+        }
+        String name = args[1].toLowerCase();
+        Supplier<Canvas> generator = GENERATORS.get(name);
+        if (generator == null) {
+            sender.sendMessage(NibiruCore.msg("<red>Unknown generator " + name));
+            return;
+        }
+        long start = System.nanoTime();
+        Canvas canvas = generator.get();
+        String file = FILES.get(name);
+        String size = (canvas.maxX() - canvas.minX() + 1) + "×" + (canvas.maxD() - canvas.minD() + 1)
+                + "×" + (canvas.maxH() - canvas.minH() + 1);
+        try {
+            if (args.length >= 3 && args[2].equalsIgnoreCase("paste")) {
+                int[] origin = origin(sender, name, args);
+                if (origin == null) return;
+                World world = sender instanceof Player p ? p.getWorld()
+                        : plugin.getServer().getWorld(plugin.getConfig().getString("build-world", "world"));
+                var result = StructureService.paste(canvas, file, world, origin[0], origin[1], origin[2],
+                        sender instanceof Player p ? p : null);
+                sender.sendMessage(NibiruCore.msg("<green>Pasted <white>" + name + "</white> (" + size + ", "
+                        + result.changed() + " blocks) at " + origin[0] + " " + origin[1] + " " + origin[2]
+                        + " in " + (System.nanoTime() - start) / 1_000_000 + " ms."));
+                sender.sendMessage(NibiruCore.raw("<gray> schematic: <white>" + result.schematic().getName()
+                        + "</white>, backup: <white>" + result.backup().getName()
+                        + "</white> <dark_gray>(restore: //schem load it, then //paste -o)"));
+            } else {
+                var saved = StructureService.saveOnly(canvas, file);
+                sender.sendMessage(NibiruCore.msg("<green>Wrote <white>" + saved.getName() + "</white> (" + size + ", "
+                        + canvas.size() + " blocks). <gray>Use //schem load " + file + " then //paste (origin = centre of the stage lip, front faces north)."));
+            }
+        } catch (Exception e) {
+            plugin.getLogger().log(Level.SEVERE, "Generator " + name + " failed", e);
+            sender.sendMessage(NibiruCore.msg("<red>Generator failed: " + e.getMessage()));
+        }
+    }
+
+    private int[] origin(CommandSender sender, String name, String[] args) {
+        try {
+            if (args.length >= 6) {
+                return new int[]{Integer.parseInt(args[3]), Integer.parseInt(args[4]), Integer.parseInt(args[5])};
+            }
+        } catch (NumberFormatException e) {
+            sender.sendMessage(NibiruCore.msg("<red>Coordinates must be integers."));
+            return null;
+        }
+        List<Integer> list = plugin.getConfig().getIntegerList("structures." + name + ".origin");
+        if (list.size() != 3) {
+            sender.sendMessage(NibiruCore.msg("<red>Give x y z or set structures." + name + ".origin in config.yml"));
+            return null;
+        }
+        return new int[]{list.get(0), list.get(1), list.get(2)};
+    }
+}

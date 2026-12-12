@@ -4,6 +4,7 @@ main: ro.nibiru.core.NibiruCore
 api-version: '26.3'
 description: Build-phase helpers for the NIBIRU festival recreation (void world anchor, waypoints, blueprints).
 authors: [blocky-hackathon]
+softdepend: [WorldEdit, FastAsyncWorldEdit]
 
 commands:
   spawn:
@@ -27,7 +28,7 @@ commands:
     permission: nibiru.blueprint
   nibiru:
     description: NibiruCore info and admin.
-    usage: /nibiru [info|reload|anchor]
+    usage: /nibiru [info|reload|anchor|gen]
 
 permissions:
   nibiru.blueprint:

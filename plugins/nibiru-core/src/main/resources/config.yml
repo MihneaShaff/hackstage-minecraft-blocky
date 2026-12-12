@@ -37,6 +37,12 @@ gamerules:
 # Time of day locked when advance_time is false (6000 = noon).
 locked-time: 6000
 
+# Default paste origins for /nibiru gen <name> paste (x y z = standing level under the structure's origin).
+# Ground blocks go one below. Main stage: front faces north towards spawn, lip centre 120 blocks south of 0 0.
+structures:
+  mainstage:
+    origin: [0, 80, 120]
+
 blueprint:
   # Default Y level for blueprint layers (below the build level so you can trace over it).
   default-y: 64
