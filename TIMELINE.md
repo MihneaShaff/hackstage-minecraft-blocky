@@ -6,7 +6,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
-### 14:55 — NEBUNIRU gets its own menus: welcome window, live map, programme, passport 🪐
+### 15:15 — NEBUNIRU gets its own menus: welcome window, live map, programme, passport 🪐
 - **First join:** a "Welcome to NEBUNIRU WORLD" window with the planet mascot, and buttons for the tour, the programme, the map and the passport.
 - **Main menu** (`/menu`, or the **G** key):
   - **Programme:** what is live, what is next, "take me there", and a reminder 10 minutes before a show.
@@ -16,11 +16,27 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Event bar** at the top of the screen: what is on now, or the countdown to the next show.
 - **For organizers:** a hidden **Backstage** menu to start, stop or shift a show and to announce to everyone.
 - Everything is in **Romanian and English** and works on 26.4 without mods.
-- The 8 shows in the programme are **samples** until we get the real line-up.
-- Tested on a copy of our world: all 248 screens build and all 20 teleports land safely. It is **not on the server yet**: it needs Core 0.4.0 (PR #1) and a place to host the textures.
+- **The line-up is a caricature**, like the logos: *Wiz Cafealifa* (yoga after the third coffee), *Playboi Cărți* (giant chess), *Tigaia* (rap off the grill), *Don Tolănit* (sunset in the Ferris wheel), *Lil Auzi?* (silent disco), *A$AP Imediat*, headliner **50 de Bani**, and the after-party with *Bad Bunica*. All names are invented. **Times and stages are placeholders** until the team picks them.
+- Tested on a copy of our world: all 248 screens build and all 20 teleports land safely. It is **not on the server yet**: it goes live with Core 0.4.0 at the next restart, and the textures need a host.
 - Previews: [`references/renders/ui-v1/`](references/renders/ui-v1/). Plugin: [`plugins/nibiru-ui/`](plugins/nibiru-ui/).
 
 ![Main menu](references/renders/ui-v1/hub.en.png)
+
+### 14:40 — BetterModel installed: animated 3D models on 26.4 🧊
+- **BetterModel 3.9.0** compiled from source (commit `2f3a960`) and running on the server: Blockbench models (`.bbmodel`) with animations, shown through item displays, with no client mods.
+- Two small local fixes so it runs on 26.4 (kept in [`patches/`](patches/)): we skip the modules for old versions (1.21.4–1.21.8), and the command system uses the classic registration (the library's new Brigadier mode doesn't know 26.4 yet).
+- It generates its own resource pack (`build.zip`). Next step: host the pack, then make our own models (food stalls, the mascot, Ferris wheel gondolas).
+
+### 14:00 — Parody logos in-game, new attractions instead of parkour/spleef 🍉
+- At the team's request, the real names no longer appear in-game. Instead there are **caricatures of the logos**:
+  - **NEBUNIRU** ("nebun" = crazy): a 199 × 46 block billboard on the north meadow. It has the wide geometric wordmark with bouncing letters, a dripping "U" (melting in the heat), and a **planet mascot in sunglasses** with a huge grin. Under it: *"cel mai nebun loc de pe litoral"*.
+  - **PLAJĂ, TE ROG!**: the festival's green triangle turned into a **watermelon slice** (rind, red flesh, seeds), with white letters and a navy shadow like the original. It stands 62 blocks tall on stilts on the beach.
+  - Entrance arches: "NEBUNIRU / ORAȘUL FESTIVAL"; the arena reads "PLAJĂ, TE ROG!".
+- **Hype Play:** parkour and spleef removed. In their place:
+  - **Silent Disco**: a round light-up dance floor of colored glass over froglights, a DJ booth, speakers, and a headphone stand.
+  - **Selfie wall** with the mascot.
+- The logos are drawn as images (1 pixel = 1 block) → [`references/renders/site-v1.1/`](references/renders/site-v1.1/). Generator: [`tools/make_murals.py`](tools/make_murals.py).
+- **Core API v1** (the base for minigame modules: zones, points, brands, telemetry, resource pack) is ready for review in PR #1.
 
 ### 13:45 — NibiruCore becomes the "core" every feature plugs into 🧩
 - **Why:** shows, minigames and food will be separate **modules** (the first is NibiruEvents, by Askarion). They all need the same basics, so these now live once, in NibiruCore, for every module to use.

@@ -1,6 +1,7 @@
 package ro.nibiru.core.gen.zones;
 
 import ro.nibiru.core.gen.site.Draw;
+import ro.nibiru.core.gen.site.Mural;
 import ro.nibiru.core.gen.site.Out;
 import ro.nibiru.core.gen.site.Prop;
 import ro.nibiru.core.gen.site.Site;
@@ -9,10 +10,12 @@ import ro.nibiru.core.gen.tex.Mix;
 import ro.nibiru.core.gen.tex.Noise;
 import ro.nibiru.core.gen.tex.Palettes;
 
+import java.awt.image.BufferedImage;
+
 import static ro.nibiru.core.gen.site.Draw.GROUND;
 import static ro.nibiru.core.gen.zones.Kit.Y;
 
-/** Planets museum (G), big top, entrances + astronaut, NIBIRU letters, domes (I/V), amphitheatre (D), Central Stage (B), wreck. */
+/** Planets museum (G), big top, entrances + astronaut, parody-logo billboards, domes (I/V), amphitheatre (D), Central Stage (B), wreck. */
 public final class Landmarks {
 
     private Landmarks() {
@@ -31,7 +34,8 @@ public final class Landmarks {
         entrance(s, -318, -246, true);
         entrance(s, 214, 166, false);
         astronaut(s, -306, -270);
-        letters(s, 112, -272);
+        billboard(s, 150, -272);
+        watermelon(s, 284, -40);
         spaceTheatre(s, 74, -44);
         amphitheatre(s, 86, 14);
         centralStage(s, 192, -184, 37);
@@ -122,7 +126,9 @@ public final class Landmarks {
 
     // ------------------------------------------------------------------ entrances + astronaut + letters
 
-    /** "NIBIRU / FESTIVAL CITY" arch: two stepped pylons with glow edges and a lintel, 27 wide × 15 high. */
+    private static final String ARCH = "<bold><gradient:#ff4fd8:#a05cff>NEBUNIRU</gradient></bold>\n<white>ORAȘUL FESTIVAL</white>";
+
+    /** "NEBUNIRU / ORAȘUL FESTIVAL" arch: two stepped pylons with glow edges and a lintel, 27 wide × 15 high. */
     private static void entrance(Site s, int x, int z, boolean spansZ) {
         Out o = s.out;
         int half = 13, top = Y + 14;
@@ -144,9 +150,9 @@ public final class Landmarks {
                 }
         float yaw = spansZ ? 90 : 180;
         double tx = x + 0.5 + (spansZ ? 2.6 : 0), tz = z + 0.5 + (spansZ ? 0 : 2.6);
-        s.prop(Prop.text(tx, top - 2.6, tz, "<bold><gradient:#ff4fd8:#a05cff>NIBIRU</gradient></bold>\n<white>FESTIVAL CITY</white>", 5f, spansZ ? -90 : 0, "FIXED"));
+        s.prop(Prop.text(tx, top - 2.6, tz, ARCH, 5f, spansZ ? -90 : 0, "FIXED"));
         s.prop(Prop.text(x + 0.5 - (spansZ ? 2.6 : 0), top - 2.6, z + 0.5 - (spansZ ? 0 : 2.6),
-                "<bold><gradient:#ff4fd8:#a05cff>NIBIRU</gradient></bold>\n<white>FESTIVAL CITY</white>", 5f, yaw, "FIXED"));
+                ARCH, 5f, yaw, "FIXED"));
     }
 
     /** 13 m voxel astronaut holding a pink planet overhead (the render's mascot). */
@@ -179,37 +185,45 @@ public final class Landmarks {
         s.prop(Prop.text(cx + 0.5, b + 21, cz + 0.5, "<bold><gradient:#ff4fd8:#a05cff>DARE TO DREAM</gradient></bold>", 3f, 0, "VERTICAL"));
     }
 
-    private static final String[] GLYPHS = {
-            // N, I, B, I, R, U — 5×7 bitmaps, top row first
-            "10001,11001,10101,10101,10011,10001,10001",
-            "11111,00100,00100,00100,00100,00100,11111",
-            "11110,10001,10001,11110,10001,10001,11110",
-            "11111,00100,00100,00100,00100,00100,11111",
-            "11110,10001,10001,11110,10100,10010,10001",
-            "10001,10001,10001,10001,10001,10001,01110",
-    };
-
-    /** Giant "NIBIRU" letters on the north meadow, 2 m pixels (10 × 14 per letter), pink→purple gradient, lit base. */
-    private static void letters(Site s, int x0, int z) {
+    /**
+     * "NEBUNIRU" parody billboard on the north meadow: the 199 x 46 pixel mural (bouncing wordmark + planet mascot in
+     * sunglasses) raised on steel legs, facing south over the site, with a lit plinth.
+     */
+    private static void billboard(Site s, int cx, int z) {
         Out o = s.out;
-        int px = 2, x = x0;
-        String[] grad = {"magenta_concrete", "magenta_concrete", "pink_concrete", "purple_concrete", "purple_concrete"};
-        for (String g : GLYPHS) {
-            String[] rows = g.split(",");
-            for (int r = 0; r < 7; r++)
-                for (int c = 0; c < 5; c++) {
-                    if (rows[r].charAt(c) != '1') continue;
-                    for (int a = 0; a < px; a++)
-                        for (int bb = 0; bb < px; bb++) {
-                            int y = Y + (6 - r) * px + bb;
-                            String blk = grad[Math.min(grad.length - 1, (y - Y) * grad.length / 14)];
-                            o.set(x + c * px + a, y, z, "minecraft:" + blk);
-                            o.set(x + c * px + a, y, z - 1, "minecraft:white_concrete");
-                        }
-                }
-            x += 5 * px + 3;
+        BufferedImage img = Mural.load("nebuniru");
+        int w = img.getWidth(), x0 = cx - w / 2, y0 = Y + 5;
+        s.reserve(x0 - 3, z - 5, x0 + w + 3, z + 4);
+        for (int c = 4; c < w - 2; c += 15) {
+            int x = x0 + c, top = y0 + img.getHeight() - 8;
+            Draw.box(o, x, Y, z - 2, x + 1, top, z - 2, Palettes.STEEL_DARK);
+            Draw.box(o, x, GROUND, z - 3, x + 1, GROUND, z - 1, "minecraft:polished_blackstone");
+            for (int k = 0; k < 4; k++) o.set(x + (k % 2), Y + k, z - 3, "minecraft:iron_bars"); // brace
         }
-        for (int xx = x0 - 2; xx < x; xx++) { o.set(xx, GROUND, z + 1, "minecraft:polished_blackstone"); if (xx % 3 == 0) o.set(xx, GROUND, z + 2, "minecraft:pearlescent_froglight[axis=y]"); }
+        Mural.place(o, img, x0, y0, z, "south", "minecraft:white_concrete");
+        for (int x = x0; x < x0 + w; x++) {
+            o.set(x, GROUND, z + 1, "minecraft:polished_blackstone");
+            o.set(x, GROUND, z + 2, x % 4 == 0 ? "minecraft:pearlescent_froglight[axis=y]" : "minecraft:polished_blackstone");
+        }
+        s.prop(Prop.text(cx + 0.5, y0 - 2.2, z + 1.2, "<white>cel mai nebun loc de pe litoral</white>", 3f, 0, "FIXED"));
+    }
+
+    /**
+     * "PLAJĂ, TE ROG!" watermelon-slice logo (a parody of the festival's green triangle) standing on the beach on
+     * timber stilts, facing west so it reads from the whole site.
+     */
+    private static void watermelon(Site s, int x, int cz) {
+        Out o = s.out;
+        BufferedImage img = Mural.load("plaja");
+        int w = img.getWidth(), z0 = cz - w / 2, y0 = Y + 6;
+        s.reserve(x - 4, z0 - 2, x + 5, z0 + w + 2);
+        // Stilts under the tip and the two upper corners' quarter points.
+        for (int c : new int[]{w / 2 - 1, w / 2 + 1, w / 4, 3 * w / 4}) {
+            int top = y0 + Math.max(0, Mural.lowestOpaqueRow(img, c)) + 2;
+            Draw.box(o, x + 2, GROUND - 2, z0 + c, x + 2, top, z0 + c, "minecraft:stripped_spruce_log[axis=y]");
+        }
+        Draw.box(o, x + 2, y0 + img.getHeight() - 3, z0 + 4, x + 2, y0 + img.getHeight() - 3, z0 + w - 5, "minecraft:stripped_spruce_log[axis=z]");
+        Mural.place(o, img, x, y0, z0, "west", "minecraft:green_concrete");
     }
 
     // ------------------------------------------------------------------ domes, amphitheatre
