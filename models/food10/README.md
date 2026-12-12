@@ -25,3 +25,7 @@ Run `python3 models/food10/make.py` after exporting the layout and installing th
 | pizza_hat_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
 | food_kiosk_pizza_hat | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
 | pizza_hat_mascot | 6.00 × 4.56 × 2.06 | 20 | 1 | – | rooftop |
+| subwai_sign | 11.12 × 2.88 × 0.50 | 17 | 1 | – | fascia |
+| subwai_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
+| food_kiosk_subwai | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
+| subwai_mascot | 7.75 × 5.88 × 2.56 | 22 | 1 | – | rooftop |

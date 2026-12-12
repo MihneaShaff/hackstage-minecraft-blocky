@@ -73,5 +73,21 @@ def sculpt(key,m,c):
         for side in (-1,1):
             c(side*11-12,20,-16,24,7,5,"ink",rotation=(0,0,-side*16))
         c(-5,25,-20,10,8,10,"red")
+    elif key=="subwai":
+        # Conductor sandwich, pickle wheels and a peaked cap.
+        c(-59,14,-16,118,18,32,"biscuit")
+        c(-62,32,-18,124,7,36,"lime")
+        c(-57,39,-17,114,5,34,"red")
+        c(-61,44,-18,122,6,36,"cream")
+        c(-56,50,-16,112,22,32,"biscuit")
+        c(-47,72,-14,94,5,28,"gold")
+        for side in (-1,1):
+            c(side*39-12,0,-12,24,16,24,"main")
+            c(side*39-7,2,-14,14,10,2,"trim")
+        eyes(51,-16)
+        c(-8,53,-19,16,4,3,"ink")
+        c(-29,77,-23,58,4,32,"ink")
+        c(-24,81,-15,48,13,28,"main")
+        c(-5,83,-17,10,8,2,"gold")
     else:
         raise ValueError(key)

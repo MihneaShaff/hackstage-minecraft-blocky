@@ -46,6 +46,7 @@ final class Restaurant {
         switch(id) {
             case "minedonalds" -> arches();
             case "kmc" -> bucket();
+            case "subwai" -> train();
             case "pizza_hat" -> fedora();
             case "burger_king_kong" -> jungle();
         }
@@ -57,6 +58,7 @@ final class Restaurant {
             case "kmc" -> min(14,8+edge);
             case "burger_king_kong" -> min(15,10+edge);
             case "pizza_hat" -> min(14,8+edge);
+            case "subwai" -> d<3 || d>23 ? 13 : 14;
             default -> min(14,12+edge);
         };
     }
@@ -368,5 +370,40 @@ final class Restaurant {
             p(u,9,0,u%2==0 ? LEAF : "lantern");
         }
         model(id+"_mascot",0,7,0);
+    }
+
+    void train() {
+        // Elevated line. Rails stick out beyond the carriage, with buffer lights at the ends.
+        for(int u=-17;u<=17;u++) {
+            for(int d:new int[]{1,5}) {
+                p(u,8,d,"polished_blackstone");
+                if(u%3==0) fill(u,7,0,u,7,6,"stripped_spruce_wood");
+                if(abs(u)==17) p(u,9,d,L);
+            }
+            int a=abs(u);
+            if(a>15) continue;
+            if(a==8 || a==12) fill(u,9,0,u,9,6,DARK);
+            for(int d=0;d<=6;d++) {
+                fill(u,10,d,u,11,d,base);
+                fill(u,15,d,u,15,d,trim);
+                if(d>0 && d<6) p(u,16,d,"bamboo_mosaic");
+                if(d%6==0 || a==15)
+                    fill(u,12,d,u,14,d,(u%4==0 || d==3 && a==15) ? base : "cyan_stained_glass");
+                if(a==15 && d%4==1) p(u,11,d,L);
+                if(a%4==1 && d==3) p(u,14,d,L);
+            }
+        }
+        for(int i:new int[]{-1,1}) {
+            for(int d=1;d<26;d+=4) {
+                int u=i*15;
+                fill(u,0,d,u,6,d,"bamboo_block");
+                p(u,3,d,L);
+                p(u,6,d,trim);
+            }
+            fill(i*13,1,1,i*13,8,5,"stripped_bamboo_block");
+            fill(i*12,7,15,i*12,10,15,base);
+            fill(i*12,10,12,i*12,10,18,trim);
+        }
+        model(id+"_mascot",0,10,-1);
     }
 }
