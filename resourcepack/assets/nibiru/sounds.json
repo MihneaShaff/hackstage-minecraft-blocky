@@ -28,6 +28,12 @@
       { "name": "minecraft:item.firecharge.use", "type": "event" }
     ]
   },
+  "fx.paper": {
+    "sounds": [{ "name": "minecraft:entity.breeze.wind_burst", "type": "event" }]
+  },
+  "fx.water": {
+    "sounds": [{ "name": "minecraft:entity.generic.splash", "type": "event" }]
+  },
   "fx.co2": {
     "subtitle": "nibiru.subtitle.co2",
     "sounds": [

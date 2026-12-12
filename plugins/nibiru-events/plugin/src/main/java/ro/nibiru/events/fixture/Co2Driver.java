@@ -1,69 +1,78 @@
 package ro.nibiru.events.fixture;
 
+import java.util.ArrayDeque;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Location;
 import org.bukkit.Particle;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.util.Vector;
 import ro.nibiru.events.api.fixture.Fixture;
 import ro.nibiru.events.api.fixture.FixtureAction;
 import ro.nibiru.events.api.fixture.FixtureDriver;
+import ro.nibiru.events.fx.FxRuntime;
 
-/**
- * Jet de CO2 (cryo): coloana alba, densa, care tasneste sus cu un suierat si se risipeste ca o ceata rece.
- * Facut din sprite-uri {@code nibiru:fx/co2} care se umfla, particule CLOUD/SNOWFLAKE directionale si
- * ceata care ramane jos dupa jet.
- *
- * <p>Actiune: {@code blast}. Parametri: duration (implicit 1.2s), height (9), tilt (grade spre public),
- * yaw (grade, fata de directia ancorei), model, sound, volume.
- */
 final class Co2Driver implements FixtureDriver {
+    private final FxRuntime runtime;
 
-    private final Plugin plugin;
+    Co2Driver(FxRuntime runtime) { this.runtime = runtime; }
 
-    Co2Driver(Plugin plugin) {
-        this.plugin = plugin;
-    }
-
-    @Override
-    public Set<String> actions() {
-        return Set.of("blast");
-    }
+    @Override public Set<String> actions() { return Set.of("blast"); }
 
     @Override
     public void apply(Fixture fixture, Location at, FixtureAction action) {
         int duration = FxKit.ticks(action, "duration", "1.2s");
-        double height = action.number("height", 9);
-        double tilt = action.number("tilt", 0);
-        Vector direction = FxKit.direction(at.getYaw() + action.number("yaw", 0), -90 + tilt).normalize();
+        double height = FxKit.bounded(action, "height", 9, 0.5, 48);
+        double power = FxKit.bounded(action, "intensity", 1, 0, 2);
+        if (power == 0) return;
+        Vector axis = FxKit.direction(at.getYaw() + action.number("yaw", 0), action.number("tilt", 0) - 90);
         Location base = at.clone().add(0, 0.2, 0);
-        ItemStack cloud = FxKit.item(action.string("model", "nibiru:fx/co2"), null);
+        var run = runtime.start(fixture.id());
         var viewers = action.viewers();
-
-        FxKit.sound(plugin, viewers, base, action.string("sound", "nibiru:fx.co2"),
-                (float) action.number("volume", 4), 1f, true);
-
-        FxKit.repeat(plugin, duration, tick -> {
-            ThreadLocalRandom random = ThreadLocalRandom.current();
-            for (int i = 0; i < 4; i++) {
-                Vector jitter = direction.clone().add(new Vector(
-                        random.nextGaussian() * 0.06, 0, random.nextGaussian() * 0.06));
-                FxKit.jet(viewers, Particle.CLOUD, base, jitter, height / 9.0);
+        var cloud = FxKit.item(action.string("model", "nibiru:fx/co2"), null);
+        var mist = FxKit.item("nibiru:fx/mist", null);
+        FxKit.sound(run, viewers, base, action.string("sound", "nibiru:fx.co2"),
+                (float) action.number("volume", 5), 0.85f, true);
+        // Retire puffs into a local pool. Even a long hold needs only one flight's worth of displays.
+        var pool = new ArrayDeque<ItemDisplay>();
+        run.animate(duration, 1, frame -> {
+            FxKit.jet(viewers, Particle.CLOUD, base, axis, height / 9);
+            FxKit.jet(viewers, Particle.SNOWFLAKE, base, axis, height / 12);
+            var rng = ThreadLocalRandom.current();
+            for (int i = 0; i < Math.ceil(power); i++) {
+                boolean reuse = !pool.isEmpty();
+                ItemDisplay puff = reuse ? pool.removeFirst() : FxKit.sprite(run, base, cloud, action);
+                if (puff == null) break;
+                if (!puff.isValid()) continue;
+                if (reuse) puff.setItemStack(cloud);
+                double dx = rng.nextDouble(-1, 1), dz = rng.nextDouble(-1, 1);
+                double reach = height * rng.nextDouble(0.8, 1.1);
+                run.animate(22, 3, age -> {
+                    double u = Math.min(1, (age + 3) / 11.0);
+                    double bloom = (age + 3) / 22.0;
+                    Location point = base.clone().add(axis.clone().multiply(reach * u))
+                            .add(dx * bloom * 2, bloom, dz * bloom * 2);
+                    if (age >= 13 && age < 17) puff.setItemStack(mist);
+                    double w = (0.8 + bloom * 4.5) * Math.sqrt(power);
+                    FxKit.pose(puff, point, w, w + 0.6, dx * bloom, 0, 3);
+                });
+                run.later(22, () -> {
+                    if (puff.isValid()) {
+                        FxKit.pose(puff, base, 0.01, 0.01, 0, 0, 0);
+                        pool.addLast(puff);
+                    }
+                });
             }
-            FxKit.jet(viewers, Particle.SNOWFLAKE, base, direction, height / 12.0);
-            Location end = base.clone().add(direction.clone().multiply(height * (0.8 + random.nextDouble() * 0.3)))
-                    .add(random.nextGaussian() * 0.5, 0, random.nextGaussian() * 0.5);
-            FxKit.sprite(plugin, base, end, cloud, viewers, 0.7f, 3.4f + random.nextFloat() * 0.8f, 12);
         });
-
-        // Ceata rece care se lasa dupa jet.
-        FxKit.later(plugin, duration, () -> {
-            for (Player viewer : viewers) {
-                viewer.spawnParticle(Particle.POOF, base, 24, 1.6, 0.3, 1.6, 0.01);
-                viewer.spawnParticle(Particle.CLOUD, base.clone().add(0, 0.5, 0), 12, 2.0, 0.4, 2.0, 0.005);
+        run.later(duration + 38L, run::close);
+        run.later(duration, () -> {
+            for (int i = 0; i < 6; i++) {
+                Location end = base.clone().add(FxKit.direction(i * 60, -4).multiply(4));
+                FxKit.sprite(run, base, end, mist, viewers, 1.2f, 4, 36);
+            }
+            for (var viewer : viewers) {
+                viewer.spawnParticle(Particle.CLOUD, base, 20, 1.8, 0.25, 1.8, 0.015);
+                viewer.spawnParticle(Particle.SNOWFLAKE, base, 18, 1.5, 0.3, 1.5, 0.02);
             }
         });
     }

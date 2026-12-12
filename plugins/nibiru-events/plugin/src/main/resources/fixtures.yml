@@ -71,7 +71,39 @@ arrays:
     # model: moving_head            # BetterModel: plugins/BetterModel/models/moving_head.bbmodel
     # animations: {"on": idle, sweep: sweep, "off": park}   # "on"/"off" intre ghilimele (altfel YAML le citeste true/false)
 
+  paper:
+    type: confetti
+    anchor: stage_front
+    count: 2
+    from: [-16, 0, 2]
+    to: [16, 0, 2]
+    pieces: 64
+    height: 13
+    tilt: 27
+    spread: 10
+    groups: [celebration]
+  ribbons:
+    type: streamer
+    anchor: stage_front
+    count: 2
+    from: [-26, 0, 2]
+    to: [26, 0, 2]
+    pieces: 16
+    height: 15
+    groups: [celebration]
+  fountains:
+    type: water
+    anchor: stage_front
+    count: 4
+    from: [-27, 0, 2]
+    to: [27, 0, 2]
+    height: 8
+
 fixtures:
+  fog-left: {type: smoke, anchor: smoke_left, groups: [wings], radius: 14}
+  fog-right: {type: smoke, anchor: smoke_right, groups: [wings], radius: 14}
+  sparks-left: {type: sparkular, anchor: pyro_left, groups: [sparks], height: 8}
+  sparks-right: {type: sparkular, anchor: pyro_right, groups: [sparks], height: 8}
   # Un laser central, cu evantai, pentru momentul de drop.
   laser-center:
     model: fx_laser_head
@@ -106,3 +138,20 @@ fixtures:
     width: 12
     length: 60
     light: 0
+
+# Each preset fires the rows together. A show supplies beat length and pattern step.
+presets:
+  midnight:
+    - {target: wings, action: haze, density: 1.4, duration: 48b}
+    - {target: heads, action: "on", color: purple, gobo: true, dimmer: 0.6}
+    - {target: heads, action: sweep, from-yaw: -32, to-yaw: 32, period: 8b, duration: 48b}
+  ignition:
+    - {target: flames, action: fire, style: classic, pattern: bounce, duration: 0.8b, height: 10}
+    - {target: blinders, action: flash, pattern: alternate, time: 0.25b}
+  ice-drop:
+    - {target: co2, action: blast, intensity: 1.4, height: 14, duration: 3b}
+    - {target: laser-center, action: tunnel, beams: 16, spread: 32, period: 4b, duration: 16b}
+    - {target: heads, action: color, color: cyan, dimmer: 1}
+  parade:
+    - {target: paper, action: burst, colors: [pink, gold, white, purple]}
+    - {target: ribbons, action: fire, colors: [cyan, magenta, gold]}

@@ -9,6 +9,8 @@ public final class Colors {
 
     /** Culori "de lumini": saturate, ca gelurile si LED-urile de scena. */
     private static final Map<String, Integer> NAMED = Map.ofEntries(
+            Map.entry("classic", 0xff7629),
+            Map.entry("white-hot", 0xfffaeb),
             Map.entry("white", 0xffffff),
             Map.entry("warm", 0xffd8a0),
             Map.entry("cold", 0xd8ecff),

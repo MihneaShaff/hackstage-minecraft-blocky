@@ -4,7 +4,8 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.DyedItemColor;
 import java.util.Collection;
 import java.util.Locale;
-import java.util.function.IntConsumer;
+import java.util.ArrayList;
+import java.util.HashMap;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.Color;
@@ -16,9 +17,7 @@ import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
-import org.bukkit.scheduler.BukkitRunnable;
-import org.bukkit.scheduler.BukkitTask;
+import ro.nibiru.events.fx.FxRuntime.Run;
 import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
 import org.joml.Quaternionf;
@@ -60,39 +59,16 @@ final class FxKit {
         return Durations.toMillis(raw);
     }
 
-    static void later(Plugin plugin, long ticks, Runnable task) {
-        if (ticks <= 0) {
-            task.run();
-        } else {
-            plugin.getServer().getScheduler().runTaskLater(plugin, task, ticks);
-        }
-    }
-
-    /** Ruleaza actiunea in fiecare tick, de {@code ticks} ori (pasul curent e argumentul). */
-    static BukkitTask repeat(Plugin plugin, int ticks, IntConsumer action) {
-        return new BukkitRunnable() {
-            private int tick;
-
-            @Override
-            public void run() {
-                if (tick >= ticks) {
-                    cancel();
-                    return;
-                }
-                action.accept(tick++);
-            }
-        }.runTaskTimer(plugin, 0L, 1L);
-    }
-
     // ------------------------------------------------------------------ sunet
 
     /**
      * Sunet din resource pack, cu intarzierea data de distanta (viteza sunetului): publicul din spate
      * vede flacara si o aude o clipa mai tarziu, ca la un festival real.
      */
-    static void sound(Plugin plugin, Collection<? extends Player> viewers, Location at, String key,
+    static void sound(Run run, Collection<? extends Player> viewers, Location at, String key,
                       float volume, float pitch, boolean speedOfSound) {
         Sound sound = Sound.sound(Key.key(key), Sound.Source.BLOCK, volume, pitch);
+        var batches = new HashMap<Long, ArrayList<Player>>();
         for (Player viewer : viewers) {
             if (!viewer.isOnline() || viewer.getWorld() != at.getWorld()) {
                 continue;
@@ -100,12 +76,15 @@ final class FxKit {
             long delay = speedOfSound
                     ? Math.round(viewer.getLocation().distance(at) / SPEED_OF_SOUND * Durations.TICKS_PER_SECOND)
                     : 0;
-            later(plugin, delay, () -> {
-                if (viewer.isOnline()) {
+            batches.computeIfAbsent(delay, ignored -> new ArrayList<>()).add(viewer);
+        }
+        batches.forEach((delay, players) -> run.later(delay, () -> {
+            for (Player viewer : players) {
+                if (viewer.isOnline() && viewer.getWorld() == at.getWorld()) {
                     viewer.playSound(sound, at.getX(), at.getY(), at.getZ());
                 }
-            });
-        }
+            }
+        }));
     }
 
     // ------------------------------------------------------------------ particule
@@ -145,12 +124,12 @@ final class FxKit {
     }
 
     /** ItemDisplay vizibil doar pentru {@code viewers}, nesalvat in lume, luminat la maxim (arata "emisiv"). */
-    static ItemDisplay display(Plugin plugin, Location at, ItemStack item, Collection<? extends Player> viewers,
+    static ItemDisplay display(Run run, Location at, ItemStack item, Collection<? extends Player> viewers,
                                Display.Billboard billboard, Transformation transformation) {
         Location spawnAt = at.clone();
         spawnAt.setYaw(0);
         spawnAt.setPitch(0);
-        ItemDisplay display = at.getWorld().spawn(spawnAt, ItemDisplay.class, entity -> {
+        ItemDisplay display = run.spawn(() -> at.getWorld().spawn(spawnAt, ItemDisplay.class, entity -> {
             entity.setPersistent(false);
             entity.setVisibleByDefault(false);
             entity.setItemStack(item);
@@ -159,9 +138,10 @@ final class FxKit {
             entity.setShadowRadius(0f);
             entity.setViewRange(4f);
             entity.setTransformation(transformation);
-        });
+        }));
+        if (display == null) return null;
         for (Player viewer : viewers) {
-            viewer.showEntity(plugin, display);
+            viewer.showEntity(run.plugin(), display);
         }
         return display;
     }
@@ -171,14 +151,15 @@ final class FxKit {
      * iar clientul il muta lin spre {@code to} si il creste spre {@code endScale} pe durata vietii, apoi dispare.
      * Miscarea e o "teleportare interpolata", nu o translatie, ca sa urce corect si cand privesti de jos.
      */
-    static void sprite(Plugin plugin, Location from, Location to, ItemStack item, Collection<? extends Player> viewers,
+    static void sprite(Run run, Location from, Location to, ItemStack item, Collection<? extends Player> viewers,
                        float startScale, float endScale, int lifeTicks) {
         if (from.getWorld() == null) {
             return;
         }
-        ItemDisplay display = display(plugin, from, item, viewers, Display.Billboard.CENTER, scaled(startScale));
+        ItemDisplay display = display(run, from, item, viewers, Display.Billboard.CENTER, scaled(startScale));
+        if (display == null) return;
         int moveTicks = Math.min(59, lifeTicks);
-        later(plugin, 1, () -> {
+        run.later(1, () -> {
             if (!display.isValid()) {
                 return;
             }
@@ -191,7 +172,30 @@ final class FxKit {
             target.setPitch(0);
             display.teleport(target);
         });
-        later(plugin, lifeTicks + 1L, display::remove);
+        run.later(lifeTicks + 1L, display::remove);
+    }
+
+    static void pose(ItemDisplay display, Location point, double width, double height, double roll, double spin, int frames) {
+        if (!display.isValid()) return;
+        display.setInterpolationDelay(0);
+        display.setInterpolationDuration(frames);
+        display.setTransformation(new Transformation(new Vector3f(),
+                new Quaternionf().rotateZ((float) roll).rotateY((float) spin),
+                new Vector3f((float) width, (float) height, 0.05f), new Quaternionf()));
+        display.setTeleportDuration(Math.min(frames, 59));
+        Location target = point.clone();
+        target.setYaw(0);
+        target.setPitch(0);
+        display.teleport(target);
+    }
+
+    static ItemDisplay sprite(Run run, Location at, ItemStack item, FixtureAction action) {
+        return display(run, at, item, action.viewers(), Display.Billboard.CENTER, scaled(0.02f));
+    }
+
+    static double bounded(FixtureAction action, String key, double fallback, double min, double max) {
+        double n = action.number(key, fallback);
+        return Double.isFinite(n) ? Math.clamp(n, min, max) : fallback;
     }
 
     static Transformation scaled(float scale) {

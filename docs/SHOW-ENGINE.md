@@ -4,14 +4,15 @@ A **show** is a timeline of **cues**: "at 0:35, flash the screen, fire the pyro,
 
 Code: `SimpleShowService`, `ActivePlayback`, `ShowLoader`, `BuiltinCues`, `FixtureCues` · API: `ShowService`, `CueHandler`.
 
-Shows can also be written in bars and beats against a track: see [MUSIC-SYNC.md](MUSIC-SYNC.md). Stage gear (flames, fireworks, CO2, lasers, lights) is driven with `fixture` cues: see [STAGE-FX.md](STAGE-FX.md).
+Shows can also be written in bars and beats against a track: see [MUSIC-SYNC.md](MUSIC-SYNC.md). Use `fixture` and `preset` cues to drive stage gear. See [STAGE-FX.md](STAGE-FX.md).
 
 ## File format
 
 ```yaml
 id: artist-reveal-demo          # defaults to the file name
 name: "Artist reveal - demo"
-duration: 1:30                  # optional; never shorter than the last cue (or the track)
+loop: false                     # true repeats the timeline until stopped
+duration: 1:30                  # optional, always extends past the last cue
 music:                          # optional: sync to a track from tracks.yml (MUSIC-SYNC.md)
   track: demo-128
   at: 1s
@@ -55,6 +56,24 @@ cues:
 - When `startsAt` is in the future, the playback is **armed**: it waits, then fires cue 0 on time. Events arm their show at WARMUP.
 - **Audience** is evaluated at every cue. For events it's everyone in the venue zone. For `/ne show play` rehearsals it's everyone online.
 
+### Looping a show
+
+Set `loop: true` at the top of the file. The default is `false`. The effective duration sets the loop length. Set it explicitly for a precise musical loop and leave room for the last cue. The loader always allows at least one 50 ms interval after the last cue. With no explicit duration it also allows for the track length.
+
+Each lap starts on the original clock grid. Skipped laps after a long pause do not replay in a rush. The track stops at the boundary, then restarts at `music.at`. A metronome beat exactly at the track end belongs to the next lap. Pattern steps restart at zero. Held beams stay on across laps, so add a `blackout` near the end for a clean visual reset. `/ne show stop` ends playback. A scheduled loop remains live until stopped or cancelled. Reload stops existing playbacks.
+
+### Calling a preset
+
+Define simultaneous actions under [presets in fixtures.yml](STAGE-FX.md#presets-and-live-console). The following cue fires the bundled flame and blinder chase on eight beats.
+
+```yaml
+- beat: build 1.1
+  type: preset
+  name: ignition
+  repeat: 8
+  every-beats: 1
+```
+
 ### Catch-up rule
 
 A cue later than `show.catch-up-window` (config, default `2s`) is **skipped**. That prevents a burst of 50 effects after a lag spike or a restart mid-show. Cues with `always: true` still run. Use it for anything that changes the player's state, such as `teleport` between scenes or `time reset`. The log reports how many cues were skipped when a show ends.
@@ -72,7 +91,8 @@ A cue later than `show.catch-up-window` (config, default `2s`) is **skipped**. T
 | `teleport` | `anchor`, `spread` (3) | Moves the audience to another scene (Fortnite-style transitions). **Use `always: true`.** |
 | `time` | `value` (ticks: 6000 noon, 18000 midnight) or `reset: true` | Per-player sky time. The world and NibiruCore's locked noon stay untouched. |
 | `command` | `command` | Runs a console command. With `{player}`, it runs once per audience member. This is the integration hook for other plugins. |
-| `fixture` | `target` or `targets: [..]`, `action`, `pattern` (`all`), plus action parameters | Drives stage gear: flames, fireworks, CO2, lasers, lights. Actions, parameters and patterns: [STAGE-FX.md](STAGE-FX.md#cue). |
+| `fixture` | `target` or `targets: [..]`, `action`, `pattern` (`all`), plus action parameters | Drives any of the ten fixture types. Actions, parameters and patterns: [STAGE-FX.md](STAGE-FX.md#cue). |
+| `preset` | `name` | Runs a named list of fixture actions for the show audience. Repeat, beat length and lead apply to all rows. |
 | `blackout` | none | Switches every fixture off. Also happens automatically when a show ends (`fixtures.blackout-on-show-end`). |
 
 ### Adding a cue type (Java)
@@ -100,4 +120,5 @@ Document every new cue type in the table above.
 |---|---|---|
 | `artist-reveal-demo` | 1:30 | Night sky, intro track, smoke and sweeping lasers as the teaser, a 5-4-3-2-1 countdown, then the **reveal**: white flash, artist name title, flame jets, firework barrage, confetti and spark fountains. Ends with a chat call to action carrying a ticket link. |
 | `concert-demo` | 3:00 | Arena opening with lasers and pyro, then a fade to **space** (teleport), a fade to **ocean** (teleport), and a finale back in the crowd with fireworks and confetti. The scene anchors are placeholders until those scenes are built. |
+| `mega-demo` | 1:01 | All ten fixture types at 128 BPM. Haze and sweeps lead into a flame chase, a CO2 drop, paper and ribbons, cold sparks, water arcs and shaped fireworks. Includes strobe effects. |
 | `pyro-demo` | 1:01 | The stage rig on a 128 BPM grid with a metronome: moving heads sweeping through the intro, a strobe that speeds up in the build, then the **drop** with CO2, flames, blinders, a fan laser and fireworks bursting on beat 1, a flame bounce on every beat, and a willow, crossette and salute finale. |

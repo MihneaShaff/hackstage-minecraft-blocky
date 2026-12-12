@@ -8,7 +8,6 @@ import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Transformation;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -33,7 +32,7 @@ public final class Sprites {
      * @param rise        cat urca pe Y pe durata vietii (blocuri)
      * @param lifeTicks   cat traieste
      */
-    public static void spawn(Plugin plugin, Location at, String model, Collection<? extends Player> viewers,
+    public static void spawn(FxRuntime.Run run, Location at, String model, Collection<? extends Player> viewers,
                              float startScale, float endScale, float rise, int lifeTicks) {
         NamespacedKey modelKey = NamespacedKey.fromString(model);
         if (modelKey == null || at.getWorld() == null) {
@@ -42,7 +41,7 @@ public final class Sprites {
         ItemStack item = new ItemStack(Material.PAPER);
         item.editMeta(meta -> meta.setItemModel(modelKey));
 
-        ItemDisplay display = at.getWorld().spawn(at, ItemDisplay.class, entity -> {
+        ItemDisplay display = run.spawn(() -> at.getWorld().spawn(at, ItemDisplay.class, entity -> {
             entity.setPersistent(false);
             entity.setVisibleByDefault(false);
             entity.setItemStack(item);
@@ -50,21 +49,22 @@ public final class Sprites {
             entity.setBrightness(new Display.Brightness(15, 15));
             entity.setShadowRadius(0f);
             entity.setTransformation(transform(0f, startScale));
-        });
+        }));
+        if (display == null) return;
         for (Player viewer : viewers) {
-            viewer.showEntity(plugin, display);
+            viewer.showEntity(run.plugin(), display);
         }
 
         // Tick-ul urmator: pornim interpolarea spre starea finala; clientul o anima lin.
-        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+        run.later(1, () -> {
             if (!display.isValid()) {
                 return;
             }
             display.setInterpolationDelay(0);
             display.setInterpolationDuration(lifeTicks);
             display.setTransformation(transform(rise, endScale));
-        }, 1L);
-        plugin.getServer().getScheduler().runTaskLater(plugin, display::remove, lifeTicks + 1L);
+        });
+        run.later(lifeTicks + 1L, display::remove);
     }
 
     private static Transformation transform(float translateY, float scale) {

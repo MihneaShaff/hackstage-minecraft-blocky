@@ -44,6 +44,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "stage.yml",
             "shows/artist-reveal-demo.yml",
             "shows/concert-demo.yml",
+            "shows/mega-demo.yml",
             "shows/pyro-demo.yml");
 
     private ZoneId timezone;
@@ -89,11 +90,11 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         events = new SimpleEventService(this, shows, zones, brands, campaigns, analytics);
         resourcePack = new ResourcePackService(analytics);
 
-        BuiltinEffects.registerAll(this, effects);
+        BuiltinEffects.registerAll(fixtures.shots(), effects);
         BuiltinCues.registerAll(shows, effects, getLogger());
         FixtureCues.register(shows, fixtures);
         shows.addFinishListener(playback -> {
-            if (getConfig().getBoolean("fixtures.blackout-on-show-end", true)) {
+            if (playback.wasStopped() || getConfig().getBoolean("fixtures.blackout-on-show-end", true)) {
                 fixtures.blackout();
             }
         });

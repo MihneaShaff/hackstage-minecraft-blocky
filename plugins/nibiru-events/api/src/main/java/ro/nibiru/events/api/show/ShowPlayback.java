@@ -18,5 +18,8 @@ public interface ShowPlayback {
 
     boolean isRunning();
 
+    /** True when stopped explicitly, including during reload or shutdown. */
+    default boolean wasStopped() { return false; }
+
     void stop();
 }

@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -75,12 +76,67 @@ class ShowLoaderTest {
     @Test
     void bundledDemoShowsLoad() throws URISyntaxException {
         Map<String, Track> tracks = bundledTracks();
-        for (String name : List.of("artist-reveal-demo.yml", "concert-demo.yml", "pyro-demo.yml")) {
+        for (String name : List.of("artist-reveal-demo.yml", "concert-demo.yml", "pyro-demo.yml", "mega-demo.yml")) {
             File file = new File(Objects.requireNonNull(getClass().getResource("/shows/" + name)).toURI());
             Show show = ShowLoader.load(file, id -> Optional.ofNullable(tracks.get(id)));
             assertFalse(show.cues().isEmpty(), name + " are cue-uri");
             assertTrue(show.durationTicks() >= show.cues().getLast().atTick(), name + ": durata acopera ultimul cue");
         }
+    }
+
+    @Test
+    void megaDemoMatchesTheRigAndKeepsThePatternOnTheGrid() throws Exception {
+        var loader = getClass().getClassLoader();
+        var plugin = (org.bukkit.plugin.Plugin) java.lang.reflect.Proxy.newProxyInstance(loader,
+                new Class[]{org.bukkit.plugin.Plugin.class}, (p, m, args) -> java.util.logging.Logger.getAnonymousLogger());
+        var anchors = YamlConfiguration.loadConfiguration(new File(
+                Objects.requireNonNull(getClass().getResource("/zones.yml")).toURI())).getConfigurationSection("anchors");
+        var zones = (ro.nibiru.events.api.zone.ZoneService) java.lang.reflect.Proxy.newProxyInstance(loader,
+                new Class[]{ro.nibiru.events.api.zone.ZoneService.class}, (p, m, args) -> {
+                    assertTrue(Objects.requireNonNull(anchors).contains(args[0].toString()), args[0].toString());
+                    return Optional.of(new org.bukkit.Location(null, 0, 0, 0));
+                });
+        var rig = new ro.nibiru.events.fixture.SimpleFixtureService(plugin, zones,
+                ro.nibiru.events.fixture.model.FixtureModels.none());
+        rig.registerBuiltinDrivers(false);
+        File config = new File(Objects.requireNonNull(getClass().getResource("/fixtures.yml")).toURI());
+        rig.load(config);
+        var tracks = bundledTracks();
+        var show = ShowLoader.load(new File(Objects.requireNonNull(getClass().getResource("/shows/mega-demo.yml")).toURI()),
+                id -> Optional.ofNullable(tracks.get(id)));
+        assertEquals(1220, show.durationTicks());
+        var chase = show.cues().stream().filter(c -> "ignition".equals(c.params().get("name"))).toList();
+        assertEquals(16, chase.size());
+        for (int i = 0; i < chase.size(); i++) {
+            var cue = chase.get(i);
+            assertEquals(Math.round((16000 + i * 468.75) / 50), cue.atTick());
+            assertEquals(i, cue.number("_step", -1));
+        }
+        var rows = new ArrayList<Cue>();
+        var section = YamlConfiguration.loadConfiguration(config).getConfigurationSection("presets");
+        for (Cue cue : show.cues()) {
+            if (cue.type().equals("fixture")) rows.add(cue);
+            if (cue.type().equals("preset")) {
+                String name = cue.requireString("name");
+                assertTrue(rig.presets().names().contains(name), name);
+                for (var raw : Objects.requireNonNull(section).getMapList(name)) {
+                    var params = new java.util.HashMap<String, Object>();
+                    raw.forEach((k, v) -> params.put(k.toString(), v));
+                    rows.add(new Cue(0, "fixture", params));
+                }
+            }
+        }
+        var types = new java.util.HashSet<String>();
+        for (Cue cue : rows) {
+            var fixtures = rig.resolve(cue.requireString("target"));
+            assertFalse(fixtures.isEmpty(), cue.toString());
+            for (var fixture : fixtures) {
+                assertTrue(rig.locate(fixture).isPresent());
+                types.add(fixture.type().id());
+                assertTrue(rig.actions(fixture.type()).contains(cue.requireString("action")), cue.toString());
+            }
+        }
+        assertEquals(10, types.size());
     }
 
     @Test
