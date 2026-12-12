@@ -75,7 +75,7 @@ public final class SimpleFixtureService implements FixtureService {
 
     public void load(File file) {
         blackout();
-        fixtures.keySet().forEach(models::remove);
+        models.closeAll();
         fixtures.clear();
         groups.clear();
         warned.clear();
@@ -99,6 +99,11 @@ public final class SimpleFixtureService implements FixtureService {
                 } catch (RuntimeException e) {
                     logger.severe("Randul '" + name + "' din fixtures.yml e invalid: " + e.getMessage());
                 }
+            }
+        }
+        for (Fixture fixture : fixtures.values()) {
+            if (fixture.modelId().isPresent()) {
+                locate(fixture).ifPresent(at -> models.place(fixture, at));
             }
         }
         logger.info("Echipamente de scena: " + fixtures.size() + " (grupuri: " + groups().size() + ")");
@@ -231,7 +236,7 @@ public final class SimpleFixtureService implements FixtureService {
     }
 
     /** Ancora + [dreapta, sus, inainte], in sistemul ancorei (directia ei de privire, doar pe orizontala). */
-    static Location offset(Location anchor, double[] offset) {
+    public static Location offset(Location anchor, double[] offset) {
         double yaw = Math.toRadians(anchor.getYaw());
         Vector forward = new Vector(-Math.sin(yaw), 0, Math.cos(yaw));
         Vector right = new Vector(-Math.cos(yaw), 0, -Math.sin(yaw));

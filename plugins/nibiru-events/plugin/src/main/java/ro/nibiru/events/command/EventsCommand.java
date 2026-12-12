@@ -96,6 +96,11 @@ public final class EventsCommand {
 
         root.then(Commands.literal("zones").requires(this::isAdmin).executes(this::listZones));
 
+        root.then(Commands.literal("stage").requires(this::isAdmin)
+                .then(Commands.literal("build").executes(ctx -> stageReply(ctx, plugin.stage().build())))
+                .then(Commands.literal("restore").executes(ctx -> stageReply(ctx, plugin.stage().restore())))
+                .then(Commands.literal("status").executes(ctx -> stageReply(ctx, plugin.stage().status())))
+                .then(Commands.literal("respawn").executes(ctx -> stageReply(ctx, plugin.stage().spawnPieces()))));
         root.then(Commands.literal("fixture").requires(this::isAdmin)
                 .then(Commands.literal("list").executes(this::listFixtures))
                 .then(Commands.argument("target", StringArgumentType.word())
@@ -132,6 +137,7 @@ public final class EventsCommand {
             sender.sendMessage(Text.mm("<gray>/ne show play <id> | show stop | show list</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fx <efect> | anchor set <id> | anchor list | zones | reload</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fixture list | fixture <tinta> <actiune> [pattern] | blackout | tracks</gray>"));
+            sender.sendMessage(Text.mm("<gray>/ne stage build | restore | status | respawn</gray>"));
             sender.sendMessage(Text.mm("<dark_gray>NibiruCore: " + plugin.coreStatus().replace("<", "") + "</dark_gray>"));
         }
         return Command.SINGLE_SUCCESS;
@@ -242,6 +248,11 @@ public final class EventsCommand {
                     + zone.name() + ", " + plugin.zones().playersIn(zone.id()).size() + " jucatori)</dark_gray>"));
         }
         return Command.SINGLE_SUCCESS;
+    }
+
+    private int stageReply(CommandContext<CommandSourceStack> ctx, String message) {
+        reply(ctx, message);
+        return message.startsWith("<red>") ? 0 : Command.SINGLE_SUCCESS;
     }
 
     private List<String> fixtureTargets() {
