@@ -32,7 +32,7 @@ import ro.nibiru.events.fx.Colors;
  *
  * <p>Actiuni: {@code launch}, {@code comet} (doar dara), {@code mine} (jerba de la sol).
  * Parametri: shell (peony, chrysanthemum, willow, palm, ring, crossette, strobe, crackle, salute), shape
- * (forma vanilla, suprascrie shell-ul), height (implicit 40), flight, color / colors, fade, spread, sound.
+ * (forma vanilla, suprascrie shell-ul), height (implicit 84), diameter (20-40), flight, color / colors, fade, spread, sound.
  */
 final class FireworkDriver implements FixtureDriver {
 
@@ -66,7 +66,7 @@ final class FireworkDriver implements FixtureDriver {
 
     private void launch(Run run, Location at, FixtureAction action, boolean burst) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        double height = action.number("height", 40);
+        double height = action.number("height", burst ? 84 : 40);
         double spread = action.number("spread", 0);
         int flight = flightTicks(action);
         Location base = at.clone().add(0, 0.5, 0);
@@ -81,10 +81,19 @@ final class FireworkDriver implements FixtureDriver {
                 (float) action.number("volume", 6), 0.9f + random.nextFloat() * 0.2f, true);
 
         Vector path = top.toVector().subtract(base.toVector());
+        var comet = FxKit.sprite(run, base, FxKit.item("nibiru:fx/burst_comet", Color.fromRGB(0xffdd94)), action);
+        if (comet != null) {
+            comet.setViewRange(8);
+            run.later(flight, comet::remove);
+        }
         run.animate(flight, 1, tick -> {
             double t = (tick + 1) / (double) flight;
             double eased = 1 - (1 - t) * (1 - t); // racheta incetineste spre varf
             Location position = base.clone().add(path.clone().multiply(eased));
+            if (comet != null) {
+                double length = 4 + 12 * (1 - t);
+                FxKit.pose(comet, position.clone().subtract(0, length * .36, 0), 9, length, 0, 0, 1);
+            }
             for (Player viewer : viewers) {
                 viewer.spawnParticle(Particle.FIREWORK, position, 2, 0.03, 0.03, 0.03, 0.01);
                 viewer.spawnParticle(Particle.SMALL_FLAME, position, 1, 0.02, 0.02, 0.02, 0.0);
@@ -124,6 +133,12 @@ final class FireworkDriver implements FixtureDriver {
             vanilla(run, top, viewers, parseShape(shape), colors, fade, action.flag("trail", true), action.flag("flicker", false));
             return;
         }
+        if (!SHELLS.contains(shell)) throw new IllegalArgumentException("Shell necunoscut: " + shell);
+        Color tint = shell.equals("willow") && !action.params().containsKey("color")
+                && !action.params().containsKey("colors") ? Color.fromRGB(0xffc640) : colors.getFirst();
+        sky(run, top, Burst.of(shell, action.number("diameter", 34)), tint, action);
+        FxKit.sound(run, viewers, top, action.string("sound", "minecraft:entity.firework_rocket.large_blast_far"),
+                (float) action.number("volume", 12), 1f, true);
         switch (shell) {
             case "peony" -> vanilla(run, top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, false, false);
             case "chrysanthemum" -> vanilla(run, top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, true, false);
@@ -139,7 +154,7 @@ final class FireworkDriver implements FixtureDriver {
                         ? List.of(Color.fromRGB(0xff5fb0), Color.fromRGB(0xe03ac8), Color.WHITE) : colors;
                 if (shell.equals("heart")) {
                     heart(top, viewers, pink);
-                    FxKit.sound(run, viewers, top, "nibiru:fx.firework_salute", (float) action.number("volume", 6), 1f, true);
+                    vanilla(run, top, viewers, FireworkEffect.Type.BALL, pink, fade, true, false);
                 } else {
                     vanilla(run, top, viewers, FireworkEffect.Type.STAR, pink, Color.fromRGB(0x8a3ffc), true, true);
                     ring(top, viewers);
@@ -170,10 +185,35 @@ final class FireworkDriver implements FixtureDriver {
                 for (Player viewer : viewers) {
                     viewer.spawnParticle(Particle.EXPLOSION, top, 3, 0.5, 0.5, 0.5, 0);
                 }
-                FxKit.sound(run, viewers, top, "nibiru:fx.firework_salute", (float) action.number("volume", 10), 1f, true);
+                vanilla(run, top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, false, false);
             }
             default -> throw new IllegalArgumentException("Shell necunoscut: '" + shell + "'. Shell-uri: " + SHELLS);
         }
+    }
+
+    private void sky(Run run, Location top, Burst burst, Color tint, FixtureAction action) {
+        String model = "nibiru:fx/burst_" + burst.sprite();
+        var stars = FxKit.sprite(run, top, FxKit.item(model, tint), action);
+        if (stars == null) return;
+        stars.setViewRange(8);
+        var flash = FxKit.sprite(run, top, FxKit.item("nibiru:fx/burst_flash", Color.WHITE), action);
+        if (flash != null) {
+            flash.setViewRange(8);
+            flash.setTransformation(FxKit.scaled(12));
+            run.later(2, () -> FxKit.pose(flash, top, .1, .1, 0, 0, 6));
+            run.later(9, flash::remove);
+        }
+        run.animate(burst.ticks(), 2, tick -> {
+            if (!stars.isValid()) return;
+            var frame = burst.at(tick + 2);
+            FxKit.pose(stars, top.clone().subtract(0, frame.drop(), 0), frame.width(), frame.height(), 0, 0, 2);
+            if (tick >= burst.ticks() / 2) {
+                double k = frame.brightness();
+                stars.setItemStack(FxKit.item(model, Color.fromRGB((int) (k * tint.getRed()),
+                        (int) (k * tint.getGreen()), (int) (k * tint.getBlue()))));
+            }
+        });
+        run.later(burst.ticks(), stars::remove);
     }
 
     /** Explozie vanilla: o entitate Firework ascunsa de restul lumii, detonata imediat. Clientul simuleaza stelele. */

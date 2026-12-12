@@ -12,6 +12,8 @@
 # Fara BetterModel, efectele merg oricum (doar corpul echipamentului lipseste).
 
 arrays:
+  central-heads: {central-only: true, type: light, model: fx_moving_head, anchor: central_roof, count: 4, from: [-12, 0, 0], to: [12, 0, 0], groups: [central-rig], pitch: 32, color: cyan, length: 36, width: 3}
+  central-wash: {central-only: true, type: light, model: fx_blinder, anchor: central_front, count: 2, from: [-7, 0, 0], to: [7, 0, 0], groups: [central-rig], pitch: -24, color: pink, length: 24, width: 5}
   # 6 flame jets pe marginea din fata a scenei, de la stanga la dreapta (privind din public: invers).
   flames:
     model: fx_flame_unit
@@ -44,8 +46,9 @@ arrays:
     from: [-40, 0, 0]
     to: [40, 0, 0]
     groups: [pyro]
-    height: 45
-    spread: 6
+    height: 84
+    diameter: 34
+    spread: 2
 
   # 4 lasere pe trusa de sus.
   lasers:
@@ -160,6 +163,10 @@ fixtures:
 
 # Each preset fires the rows together. A show supplies beat length and pattern step.
 presets:
+  skyline:
+    - {target: fireworks-1, action: launch, shell: chrysanthemum, color: cyan}
+    - {target: fireworks-3, action: launch, shell: heart, color: pink, height: 94}
+    - {target: fireworks-5, action: launch, shell: chrysanthemum, color: cyan}
   midnight:
     - {target: wings, action: haze, density: 1.4, duration: 48b}
     - {target: heads, action: "on", color: purple, gobo: true, dimmer: 0.6}

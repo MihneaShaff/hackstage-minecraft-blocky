@@ -1,0 +1,151 @@
+package ro.nibiru.events.venue;
+
+import java.io.File;
+import java.util.*;
+import org.bukkit.*;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Interaction;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import ro.nibiru.events.NibiruEventsPlugin;
+import ro.nibiru.events.fixture.model.FixtureModels;
+import ro.nibiru.events.util.Props;
+import ro.nibiru.events.util.Text;
+
+public final class VenueService implements Listener {
+    public static final List<String> NAMES=List.of("central","vip","ziplines");
+    private final NibiruEventsPlugin plugin;
+    private final FixtureModels models;
+    private final Map<String,VenueOverlay> overlays=new LinkedHashMap<>();
+    private final Map<String,VenuePlan> live=new HashMap<>();
+    private final Map<VenuePlan.Stop,Interaction> hits=new HashMap<>();
+    private final Vip vip=new Vip();
+    private final ZipRides rides;
+    private World world;
+    private int ticks;
+
+    public VenueService(NibiruEventsPlugin plugin, FixtureModels models) {
+        this.plugin=plugin;
+        this.models=models;
+        rides=new ZipRides(plugin,models);
+        for (Listener listener : List.of(this,vip,rides)) Bukkit.getPluginManager().registerEvents(listener,plugin);
+        Bukkit.getScheduler().runTaskTimer(plugin,this::tick,1,1);
+    }
+
+    public void load() {
+        shutdown();
+        world=Bukkit.getWorld(plugin.getConfig().getString("venues.world","world"));
+        if (world==null) return;
+        for (var name : NAMES) {
+            var overlay=new VenueOverlay(world,plugin.getDataFolder().toPath().resolve("data/venues"),name);
+            overlays.put(name,overlay);
+            if (overlay.active) open(name);
+        }
+    }
+
+    public void shutdown() {
+        for (var name : List.copyOf(live.keySet())) close(name);
+        overlays.clear();
+        models.closeAll();
+    }
+
+    public String command(String name,String action) {
+        var overlay=overlays.get(name);
+        if (overlay==null) return "<red>Lumea lipseste - verifica venues.world in config.yml";
+        try {
+            if (!action.equals("status")) {
+                overlay.begin(name,action.equals("restore"));
+                close(name);
+            }
+            return name+" - "+overlay.status();
+        } catch (Exception ex) { return "<red>"+Text.escape(ex.getMessage()); }
+    }
+
+    private void open(String name) {
+        var plan=new VenuePlan(name);
+        live.put(name,plan);
+        if (name.equals("central")) plugin.fixtures().centralBuilt(true);
+        var config=YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(),"venue-staff.yml"));
+        for (var id : config.getKeys(false)) if (id.startsWith(name+"-"))
+            plugin.life().venue(id,config.getConfigurationSection(id));
+        for (var piece : plan.pieces) {
+            var at=new Location(world,piece.x(),piece.y(),piece.z(),piece.yaw(),0);
+            models.place(key(name,piece),piece.model(),at);
+        }
+    }
+
+    private static String key(String name,VenuePlan.Piece piece) {
+        return piece.model().equals("ride_trolley") ? "trolley-"+(int)Math.floor(piece.x()) :
+                name+"-"+piece.model()+"-"+piece.x()+"-"+piece.z();
+    }
+
+    private void close(String name) {
+        var plan=live.remove(name);
+        if (plan==null) return;
+        if (name.equals("central")) plugin.fixtures().centralBuilt(false);
+        if (name.equals("vip")) vip.close();
+        if (name.equals("ziplines")) rides.close();
+        plugin.life().closeVenue(name);
+        for (var piece : plan.pieces) models.remove(key(name,piece));
+        for (var stop : plan.stops) {
+            Interaction hit=hits.remove(stop);
+            if (hit!=null) hit.remove();
+        }
+    }
+
+    private Location at(VenuePlan.Stop stop) {
+        var p=stop.pos();
+        return new Location(world,p.x()+.5,p.y(),p.z()+.5);
+    }
+
+    private void tick() {
+        ticks++;
+        overlays.forEach((name,overlay) -> {
+            overlay.tick();
+            if (overlay.active && !live.containsKey(name)) open(name);
+        });
+        rides.tick();
+        if (ticks%5!=0) return;
+        if (live.containsKey("vip")) vip.tick(world);
+        for (var entry : live.entrySet()) for (var stop : entry.getValue().stops) {
+            var location=at(stop);
+            if (!Props.loaded(location) || !Props.anyPlayerNear(location,40)) {
+                Interaction old=hits.remove(stop);
+                if (old!=null) old.remove();
+                continue;
+            }
+            if (!hits.containsKey(stop) || !hits.get(stop).isValid()) {
+                hits.put(stop,world.spawn(location,Interaction.class,i -> {
+                    Props.tag(i,entry.getKey());
+                    i.setInteractionWidth(stop.bar() ? 3f : stop.line()!=null ? 1.5f : .96f);
+                    i.setInteractionHeight(stop.line()!=null ? 2f : 1.15f);
+                }));
+            }
+        }
+        if (hits.isEmpty()) return;
+        for (var player : world.getPlayers()) {
+            if (player.isInsideVehicle()) continue;
+            if (player.getTargetEntity(4) instanceof Interaction target) {
+                hits.forEach((stop,hit) -> {
+                    if (target.equals(hit)) player.sendActionBar(Text.mm("<gold>"+stop.label()+"</gold>"));
+                });
+            }
+        }
+    }
+
+    @EventHandler(ignoreCancelled=true)
+    public void click(PlayerInteractEntityEvent event) {
+        if (event.getHand()!=EquipmentSlot.HAND || !(event.getRightClicked() instanceof Interaction hit)) return;
+        for (var entry : hits.entrySet()) if (entry.getValue().equals(hit)) {
+            event.setCancelled(true);
+            var stop=entry.getKey();
+            var player=event.getPlayer();
+            if (player.getWorld()!=world || player.getLocation().distanceSquared(at(stop))>25) return;
+            if (stop.line()!=null) rides.board(player,stop.line());
+            else vip.click(player,stop,at(stop));
+            return;
+        }
+    }
+}

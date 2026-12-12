@@ -23,7 +23,7 @@ Code: `plugins/nibiru-events/plugin/src/main/java/ro/nibiru/events/fixture/` · 
 | Beam clipping (ray trace) | lasers, lights | A beam stops at the first solid block: on the floor, on a wall, on the crowd's ground. |
 | **Real light** from a client-side `light` block (sent only to the audience) | flames, lights | A flame jet lights the stage around it. A spot lights the floor where it lands, and the light follows the beam. The world on the server stays unchanged. |
 | Directional particles (count 0 = the client moves the particle) | flame sparks, CO2 jet, firework stars | One packet per directional particle, and the client runs the motion. |
-| Vanilla firework explosions on hidden entities | firework shells | The client simulates the stars, so a big burst costs one entity. Willow, ring and crossette add our own particles on top. |
+| Vanilla firework explosions on hidden entities | firework shells | The client simulates the stars, and each vanilla explosion uses one entity. The custom comet, flash and expanding shell also count against the existing FX limits. Willow, ring and crossette add our own particles on top. |
 | Speed of sound | flame, CO2, firework sounds | Each player hears the boom after `distance / 343 m/s`. The back of the crowd sees the burst before they hear it, like at a real festival. |
 | Custom sounds in the pack (`nibiru:fx.*`) | all | They point at vanilla sounds for now. Real recordings go in with the same keys ([RESOURCE-PACK.md](RESOURCE-PACK.md#sounds)). |
 | BetterModel (optional) | the body of the gear: moving-head yoke, flame unit, laser box | Blockbench models with animations. See [BetterModel](#bettermodel-fixture-bodies). |
@@ -73,7 +73,9 @@ The original Arena A rig has 6 flame jets and 4 CO2 jets on the stage front, 5 f
 
 ## Arena A festival rig
 
-Run `/ne show play main-stage-demo` as admin for a 30-second rehearsal for everyone online. [FOH](FOH-CORRIDOR-RUNWAY.md) offers the same rehearsal for the mainstage audience. Warn viewers about short strobe bursts. The demo flashes both IMAG screens on bar nine. Keep the existing 600 global and 150 per-burst display limits. The default configuration now has **132 fixtures**, of which 64 have BetterModel bodies.
+`fixtures.flip-beam-models: true` is the default in `config.yml` because the 26.x client renders ItemDisplay item models turned 180 degrees.
+
+Run `/ne show play main-stage-demo` as admin for a 30-second rehearsal for everyone online. [FOH](FOH-CORRIDOR-RUNWAY.md) offers the same rehearsal for the mainstage audience. Warn viewers about short strobe bursts. The demo flashes both IMAG screens on bar nine. Keep the existing 600 global and 150 per-burst display limits. The default configuration now has **138 fixtures** including six on [Central Stage](CENTRAL-STAGE.md). With both stages built, 70 have BetterModel bodies.
 
 | Group | Targets | Suggested actions |
 |---|---|---|
@@ -189,9 +191,21 @@ In an array, `count` is the number of fixtures. Use `pieces` for the default num
 | `comet` | The climb only, ending in sparks |
 | `mine` | A cone of stars thrown straight from the ground |
 
-Parameters: `shell` (`peony`, `chrysanthemum`, `willow`, `palm`, `ring`, `heart`, `nibiru` (pink star and ring), `crossette`, `strobe`, `crackle`, `salute`), `shape` (a vanilla shape, `BALL`/`BALL_LARGE`/`STAR`/`BURST`/`CREEPER`, overrides the shell), `height` (40), `flight`, `color` or `colors: [..]`, `fade`, `trail`, `flicker`, `spread` (random horizontal offset of the burst), `volume`.
+Parameters: `shell` (`peony`, `chrysanthemum`, `willow`, `palm`, `ring`, `heart`, `nibiru` (pink star and ring), `crossette`, `strobe`, `crackle`, `salute`), `shape` (a vanilla shape, `BALL`/`BALL_LARGE`/`STAR`/`BURST`/`CREEPER`, overrides the shell), `height` (84 for launches), `diameter` (34, clamped to 20 through 40), `flight`, `color` or `colors: [..]`, `fade`, `trail`, `flicker`, `spread` (random horizontal offset of the burst), `volume`.
 
 **Bursting on the beat:** add `lead: 1.4s` to the cue. The show starts the launch 1.4 s early, and the rack uses that lead as its flight time, so the shell bursts exactly on the `beat:` you wrote.
+
+### Custom sky bursts
+
+![Six burst silhouettes](img/fx/bursts.png)
+
+Run `/ne preset skyline` at night and watch from 60 and 120 blocks out. The five racks behind Arena A launch past the roof to about Y 168.5. Each rocket leaves a bright comet trail. A short white core opens into a full-bright, audience-only sprite that expands, falls and fades alongside the vanilla explosion and delayed sound. Willow falls 13 blocks over three seconds. Other shapes drop five blocks over 2.1 seconds. Display view range is 8. Check server entity tracking and client render distance if the back rows lose the effect.
+
+```yaml
+- {at: 6s, type: fixture, target: fireworks-3, action: launch, shell: heart, color: pink, diameter: 38, lead: 1.4s}
+```
+
+Use `peony`, `chrysanthemum`, `willow`, `crossette`, `ring` or `heart`. The first colour tints the custom sprite. Willow defaults to gold. An explicit `shape` selects a vanilla explosion. Rebuild the eight flipbooks with `python tools/make_bursts.py` (Pillow and NumPy), then run `packZip` and distribute the updated pack. Both `mega-demo` and `main-stage-demo` include sky bursts.
 
 ### `laser`
 

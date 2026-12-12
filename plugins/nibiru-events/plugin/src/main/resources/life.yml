@@ -27,12 +27,14 @@ areas:
         - {at: 1s, text: "<white>Bratara se scaneaza aici.</white>"}
         - {at: 4s, text: "<gray>Harta si programul: </gray><white>/nibiru</white>"}
     npcs:
-      control-1: {skin: staff_1, model: wide, offset: [-3, 0, 4], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
+      directions: {skin: staff_2, model: slim, offset: [2, 0, 0], look-at: [0, 1.6, 6], item: "minecraft:map",
+                   talk: ["Spre arena? Urmeaza aleea mare.", "Gasesti harta in /nibiru."]}
+      control-1: {skin: staff_1, model: wide, offset: [-3, 0, 18], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
                   talk: ["Bratara, te rog!", "Bine ai venit la NIBIRU!", "Fara sticla, fara umbrela. Si fara stres."]}
-      control-2: {skin: staff_2, model: slim, offset: [3, 0, 4], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
+      control-2: {skin: staff_2, model: slim, offset: [3, 0, 18], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
                   talk: ["Ai bilet de o zi sau abonament?", "Programul e pe ecranul din dreapta."]}
-      fan-1: {skin: teen_1, model: wide, offset: [-1, 0, 7], look-at: [0, 1.6, 10]}
-      fan-2: {skin: teen_2, model: slim, offset: [1, 0, 8], look-at: [0, 1.6, 10]}
+      fan-1: {skin: teen_1, model: wide, offset: [-2, 0, 16], look-at: [0, 1.6, 10]}
+      fan-2: {skin: teen_2, model: slim, offset: [-2, 0, 14], look-at: [0, 1.6, 10]}
     scene:
       every: 16s
       beats:
@@ -58,12 +60,11 @@ areas:
         - {at: 3.5s, offset: [0, 22, 30], look: [0, 6, 92]}
         - {at: 7s, offset: [20, 12, 60], look: [-3, 6, 95]}
     npcs:
-      fan-1: {skin: teen_1, model: wide, offset: [-4, 0, 40], look-at: [-3, 6, 95]}
-      fan-2: {skin: teen_2, model: slim, offset: [-1, 0, 42], look-at: [-3, 6, 95]}
-      fan-3: {skin: teen_3, model: wide, offset: [3, 0, 41], look-at: [-3, 6, 95]}
-      fan-4: {skin: teen_4, model: slim, offset: [6, 0, 44], look-at: [-3, 6, 95]}
-      fan-5: {skin: artist_1, model: wide, offset: [0, 0, 46], look-at: [-3, 6, 95]}
-      security: {skin: security_1, model: wide, offset: [-10, 0, 50], look-at: [-10, 1.6, 40], name: "<gray>Security</gray>", show-name: true,
+      fan-1: {skin: teen_1, model: wide, offset: [-15, 0, 42], look-at: [3, 6, 95]}
+      fan-2: {skin: teen_2, model: slim, offset: [-17, 0, 43], look-at: [3, 6, 95]}
+      fan-3: {skin: teen_3, model: wide, offset: [26, 0, 44], look-at: [3, 6, 95]}
+      fan-4: {skin: teen_4, model: slim, offset: [28, 0, 44], look-at: [3, 6, 95]}
+      security: {path: [[-9, 0, 50]], skin: security_1, model: wide, offset: [-9, 0, 47], look-at: [-10, 1.6, 40], name: "<gray>Security</gray>", show-name: true,
                  talk: ["Fara crowd-surfing pe palmieri.", "Apa gasesti la Food Corner."]}
     scene:
       every: 8s
@@ -92,10 +93,9 @@ areas:
       comedian: {skin: artist_1, model: wide, offset: [0, 0, 3], look-at: [0, 1.6, -3], name: "<#ffd05a>Ionut Gluma</#ffd05a>", show-name: true,
                  item: "minecraft:lightning_rod",
                  talk: ["Ai bilet de VIP? Si eu. La autobuz.", "Merci ca ai venit. Erati doi, acum sunteti trei."]}
-      audience-1: {skin: parent_1, model: wide, offset: [-2, 0, -1], look-at: [0, 1.6, 3]}
+      audience-1: {skin: parent_1, model: wide, offset: [-2, 0, -2], look-at: [0, 1.6, 3]}
       audience-2: {skin: parent_2, model: slim, offset: [0, 0, -2], look-at: [0, 1.6, 3]}
       audience-3: {skin: teen_1, model: wide, offset: [2, 0, -1], look-at: [0, 1.6, 3]}
-      audience-4: {skin: teen_2, model: slim, offset: [1, 0, -4], look-at: [0, 1.6, 3]}
     scene:
       every: 24s
       beats:
@@ -120,9 +120,9 @@ areas:
         - {at: 1s, text: "<white>Mergi spre vest la X -124, Z -167. Click pe tejghea pentru o portie gratuita!</white>"}
         - {at: 4s, text: "<gray>Nu stii ce sa mananci? Intreaba-l pe Nea Mitica.</gray>"}
     npcs:
-      chef: {skin: chef_1, model: wide, offset: [-3, 0, 5], look-at: [-3, 1.6, 0], name: "<#ff8a3d>Nea Mitica</#ff8a3d>", show-name: true, item: "minecraft:cooked_beef",
+      chef: {skin: chef_1, model: wide, offset: [-4, 0, 6], look-at: [-3, 1.6, 2], name: "<#ff8a3d>Nea Mitica</#ff8a3d>", show-name: true, item: "minecraft:cooked_beef",
              talk: ["O limonada rece?", "Mustarul e din partea casei.", "Ai mai mancat azi? Nu conteaza."]}
-      langos: {skin: waiter_2, model: slim, offset: [4, 0, 5], look-at: [4, 1.6, 0], name: "<#ffd05a>Tanti Vali</#ffd05a>", show-name: true, item: "minecraft:bread"}
+      langos: {skin: waiter_2, model: slim, offset: [4, 0, 6], look-at: [4, 1.6, 2], name: "<#ffd05a>Tanti Vali</#ffd05a>", show-name: true, item: "minecraft:bread"}
       customer-1: {skin: parent_1, model: wide, offset: [-3, 0, 2], look-at: [-3, 1.6, 5], item: "minecraft:cooked_beef"}
       customer-2: {skin: parent_2, model: slim, offset: [4, 0, 2], look-at: [4, 1.6, 5], item: "minecraft:bread"}
       customer-3: {skin: kid_1, model: wide, offset: [0, 0, 0], look-at: [2, 1.6, 4], item: "minecraft:melon_slice"}
@@ -146,11 +146,11 @@ areas:
       lines:
         - {at: 1s, text: "<white>Locul unde se fac prietenii de festival.</white>"}
     npcs:
-      friend-1: {skin: teen_1, model: wide, offset: [-1.5, 0, 4], look-at: [0, 1.4, 4.5], item: "minecraft:honey_bottle"}
-      friend-2: {skin: teen_2, model: slim, offset: [1.5, 0, 4], look-at: [0, 1.4, 4.5], item: "minecraft:honey_bottle"}
-      friend-3: {skin: bartender_1, model: slim, offset: [0, 0, 6], look-at: [0, 1.4, 4.5], item: "minecraft:honey_bottle"}
-      bartender: {skin: bartender_1, model: slim, offset: [6, 0, 3], item: "minecraft:glass_bottle", talk: ["Limonada cu menta?"]}
-      waiter: {skin: waiter_1, model: wide, offset: [4, 0, 2], look-at: [0, 1.6, 4], name: "<gray>Ospatar</gray>", show-name: true, item: "minecraft:honey_bottle",
+      friend-1: {look-at: [3, 1.5, 10], skin: teen_1, model: wide, offset: [1, 0, 10], item: "minecraft:honey_bottle"}
+      friend-2: {look-at: [1, 1.5, 10], skin: teen_2, model: slim, offset: [3, 0, 10], item: "minecraft:honey_bottle"}
+      friend-3: {look-at: [2, 1.5, 10], skin: teen_4, model: slim, offset: [2, 0, 11], item: "minecraft:honey_bottle"}
+      bartender: {look-at: [38, 1.5, 28], path: [[41, 0, 31]], skin: bartender_1, model: slim, offset: [41, 0, 28], item: "minecraft:glass_bottle", talk: ["Limonada cu menta?"]}
+      waiter: {look-at: [2, 1.6, 10], path: [[5, 0, 18]], skin: waiter_1, model: wide, offset: [5, 0, 13], name: "<gray>Ospatar</gray>", show-name: true, item: "minecraft:honey_bottle",
                talk: ["Limonada de casa? Sigur.", "Masa lunga e pentru toata lumea."]}
     scene:
       every: 12s
@@ -172,11 +172,10 @@ areas:
       lines:
         - {at: 1s, text: "<white>Joaca-te: fiecare atractie are ceva de castigat.</white>"}
     npcs:
-      dj: {skin: dj_1, model: slim, offset: [0, 0, 11], look-at: [0, 1.6, 6], talk: ["Sus mainile!"]}
-      dancer-1: {skin: dj_1, model: slim, offset: [-3, 0, 6], look-at: [0, 1.6, 6]}
-      dancer-2: {skin: teen_3, model: wide, offset: [0, 0, 8], look-at: [0, 1.6, 6]}
-      dancer-3: {skin: teen_4, model: slim, offset: [3, 0, 6], look-at: [0, 1.6, 6]}
-      host: {skin: staff_2, model: slim, offset: [5, 0, 2], look-at: [0, 1.6, 2], name: "<#b65cff>Gazda</#b65cff>", show-name: true,
+      dj: {look-at: [-37, 1.6, 44], skin: dj_1, model: slim, offset: [-37, 0, 47], talk: ["Sus mainile!"]}
+      dancer-1: {look-at: [-37, 1.6, 47], skin: teen_2, model: slim, offset: [-35, 0, 46]}
+      dancer-2: {look-at: [-37, 1.6, 47], skin: teen_3, model: wide, offset: [-38, 0, 45]}
+      host: {look-at: [-31, 1.6, 20], path: [[-32, 0, 21]], skin: staff_2, model: slim, offset: [-29, 0, 21], name: "<#b65cff>Gazda</#b65cff>", show-name: true,
              talk: ["In sala roz ai jocuri si premii!", "La labirint intri din vest. Teoretic."]}
     scene:
       every: 10s
@@ -199,6 +198,7 @@ areas:
     npcs:
       barker: {skin: staff_1, model: wide, offset: [-3, 0, 3], look-at: [0, 1.6, 0], name: "<#e8484f>Domnul Rotita</#e8484f>", show-name: true,
                talk: ["Inca o tura? Prima e gratis. Si a doua.", "Mancarea dupa roller coaster, nu inainte!"]}
+      parent: {skin: parent_2, model: slim, offset: [3, 0, 3], look-at: [1, 1.6, 3], talk: ["Stam impreuna la coada."]}
       kid-1: {skin: kid_1, model: wide, offset: [1, 0, 3], look-at: [0, 3, 10]}
       kid-2: {skin: kid_2, model: slim, offset: [2, 0, 4], look-at: [0, 3, 10]}
     scene:
@@ -220,12 +220,11 @@ areas:
       lines:
         - {at: 1s, text: "<white>Yoga dimineata, apus seara.</white>"}
     npcs:
-      sunbather-1: {skin: parent_1, model: wide, offset: [-3, 0, 6], pose: sleeping}
-      sunbather-2: {skin: parent_2, model: slim, offset: [3, 0, 7], pose: sleeping}
-      lifeguard: {skin: lifeguard_1, model: wide, offset: [0, 0, 10], look-at: [0, 1.6, 30], name: "<#ff5f5f>Salvamar</#ff5f5f>", show-name: true,
+      sunbather-1: {skin: parent_1, model: wide, offset: [-2, 0, -13], look-at: [0, 1.6, 12]}
+      lifeguard: {path: [[3, 0, -5]], skin: lifeguard_1, model: wide, offset: [0, 0, -5], look-at: [0, 1.6, 30], name: "<#ff5f5f>Salvamar</#ff5f5f>", show-name: true,
                   talk: ["Nu intra dupa steagul rosu.", "Crema de soare e la tine, nu?"]}
-      volley-1: {skin: teen_1, model: wide, offset: [-6, 0, 3], look-at: [-6, 1.6, 8]}
-      volley-2: {skin: teen_2, model: slim, offset: [-6, 0, 8], look-at: [-6, 1.6, 3]}
+      volley-1: {look-at: [-6, 1.6, -10], skin: teen_1, model: wide, offset: [-6, 0, -16]}
+      volley-2: {look-at: [-6, 1.6, -16], skin: teen_2, model: slim, offset: [-6, 0, -10]}
     scene:
       every: 10s
       beats:
@@ -246,8 +245,8 @@ areas:
     npcs:
       guide: {skin: staff_2, model: slim, offset: [2, 0, 2], look-at: [0, 1.6, 0], name: "<#43e0ff>Ghid</#43e0ff>", show-name: true,
               talk: ["Urmatoarea proiectie incepe curand.", "Pe jos e mai bine. Serios."]}
-      viewer-1: {skin: parent_1, model: wide, offset: [-2, 0, 8], pose: sleeping}
-      viewer-2: {skin: parent_2, model: slim, offset: [1, 0, 9], pose: sleeping}
+      viewer-1: {skin: parent_1, model: wide, offset: [-2, 0, 8], look-at: [0, 7, 24]}
+      viewer-2: {skin: parent_2, model: slim, offset: [1, 0, 9], look-at: [0, 7, 24]}
     scene:
       every: 15s
       beats:
@@ -394,7 +393,7 @@ areas:
         - {at: 0s, offset: [4, 2.5, 6], look: [0, 2, 0.2]}
         - {at: 5s, offset: [-4, 2, 5], look: [0, 2, 0.2]}
     npcs:
-      photographer: {skin: opa, model: slim, offset: [3.5, 0, 1], look-at: [0, 1.6, 0], name: "<#ff71b6>Fotograful OPA!</#ff71b6>", show-name: true,
+      photographer: {skin: opa, model: slim, offset: [2, 0, 1], look-at: [0, 1.6, 0], name: "<#ff71b6>Fotograful OPA!</#ff71b6>", show-name: true,
                      talk: ["Fa poza ceruta exact cand vine flash-ul!"]}
     scene:
       every: 12s

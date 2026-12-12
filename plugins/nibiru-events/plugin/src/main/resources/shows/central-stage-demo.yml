@@ -1,0 +1,9 @@
+id: central-stage-demo
+name: "Amurg la Central"
+duration: 20s
+cues:
+  - {at: 0s, type: fixture, target: central-wash, action: "on", color: pink}
+  - {at: 1s, type: fixture, target: central-heads, action: sweep, from-yaw: -24, to-yaw: 24, period: 8s, duration: 17s, color: cyan}
+  - {at: 7s, type: fixture, target: central-wash, action: color, color: gold}
+  - {at: 11s, type: fixture, target: central-heads, action: color, color: purple}
+  - {at: 19s, type: fixture, target: central-rig, action: "off", always: true}

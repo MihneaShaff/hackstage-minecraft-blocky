@@ -45,7 +45,7 @@ public final class LifeSpec {
             String offHand,
             String head,
             String pose,
-            List<String> talk) {
+            List<String> talk, List<double[]> path) {
     }
 
     public record Beat(double at, String npc, String say, String anim, String sound, String particle) {
@@ -129,7 +129,12 @@ public final class LifeSpec {
                 s.getString("offhand", ""),
                 s.getString("head", ""),
                 s.getString("pose", "standing"),
-                s.getStringList("talk"));
+                s.getStringList("talk"),
+                s.getList("path", List.of()).stream().map(point -> {
+                    if (!(point instanceof List<?> triple) || triple.size()!=3)
+                        throw new IllegalArgumentException(s.getCurrentPath() + ".path: foloseste [[x, y, z]]");
+                    return vec(point, 3);
+                }).toList());
     }
 
     static Scene scene(ConfigurationSection s) {
