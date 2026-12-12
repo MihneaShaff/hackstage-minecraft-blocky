@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The block, model and control plan of the three venue overlays, in absolute world coordinates that match ey's
+ * The block, model and control plan of the venue overlays, in absolute world coordinates that match ey's
  * pasted site ({@code plugins/nibiru-core/.../gen/zones}). Pure data, no Bukkit: {@link VenueOverlay} applies it with
  * a backup, {@link VenueService} spawns the models and controls. Docs: docs/CENTRAL-STAGE.md, docs/VIP.md,
  * docs/ZIPLINES.md.
@@ -27,6 +27,7 @@ final class VenuePlan {
 
     VenuePlan(String name) {
         switch (name) {
+            case "backstage" -> new BackstagePlan(this).build();
             case "central" -> stage();
             case "vip" -> DECKS.forEach(this::deck);
             case "ziplines" -> Cable.LINES.forEach(this::towers);
@@ -34,11 +35,11 @@ final class VenuePlan {
         }
     }
 
-    private void put(int x,int y,int z,String state) {
+    void put(int x,int y,int z,String state) {
         blocks.put(new Pos(x,y,z),state);
     }
 
-    private void box(int x,int y,int z,int x2,int y2,int z2,String state) {
+    void box(int x,int y,int z,int x2,int y2,int z2,String state) {
         for (int i=x; i<=x2; i++)
             for (int k=z; k<=z2; k++)
                 for (int j=y; j<=y2; j++) put(i,j,k,state);
