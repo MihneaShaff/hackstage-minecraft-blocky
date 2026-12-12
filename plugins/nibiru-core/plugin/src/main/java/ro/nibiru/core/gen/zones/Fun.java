@@ -200,7 +200,29 @@ public final class Fun {
         s.reserve(58, 30, 154, 156);
         // Hall: long pink-and-white two-storey block (map: pink building east side of E).
         Kit.modern(o, 116, 56, 142, 104, 2, Palettes.PINK);
-        s.prop(Prop.text(129.5, Y + 12, 55.3, "<bold><gradient:#ff4fd8:#ffe14f>HYPE PLAY</gradient></bold>", 6f, 180, "FIXED"));
+        s.prop(Prop.text(129.5, Y + 7.6, 52.95, "<bold><gradient:#ff4fd8:#ffe14f>HYPE PLAY</gradient></bold>", 6f, 180, "FIXED"));
+        // Games face a three-wide through aisle. Upstairs the same rails
+        // continue as a quieter lounge, reached by the west stair.
+        for (int x : new int[]{120,138}) for (int z = 68; z <= 96; z+=4) {
+            int side = x < 129 ? 1 : -1;
+            Draw.box(o,x,Y,z-1,x,Y+2,z+1,"minecraft:polished_blackstone");
+            Draw.box(o,x+side,Y,z-1,x+side,Y,z+1,"minecraft:purple_concrete");
+            o.set(x,Y+1,z,"minecraft:sea_lantern");
+            o.set(x+side,Y+1,z,z%8 == 0 ? "minecraft:cyan_stained_glass" : "minecraft:magenta_stained_glass");
+            o.set(x,Y+2,z,"minecraft:pearlescent_froglight");
+            if (z%8 == 0) Kit.picnicTable(o,x+side*4,z,false);
+        }
+        for (int z = 64; z < 100; z+=7) {
+            Draw.box(o,134,Y+4,z,136,Y+4,z,"minecraft:cherry_stairs[facing=south]");
+            Draw.box(o,134,Y+4,z-2,136,Y+4,z-2,"minecraft:smooth_quartz_slab[type=top]");
+            o.set(135,Y+3,z-1,"minecraft:pearlescent_froglight");
+        }
+        for (int x : new int[]{119,123,135,139}) {
+            Draw.box(o,x,Y,54,x,Y+8,54,"minecraft:purple_concrete");
+            Draw.box(o,x,Y+2,53,x,Y+6,53,"minecraft:pearlescent_froglight");
+        }
+        Draw.box(o,124,Y+7,53,134,Y+9,53,"minecraft:purple_concrete");
+        Draw.box(o,124,Y+7,54,134,Y+7,55,"minecraft:magenta_concrete");
         // Arcade dome.
         Kit.dome(o, 72, 46, 10, Mix.of("pink_concrete", 50, "magenta_concrete", 30, "pink_terracotta", 20).clump(0.5, 3), true);
         o.set(72, Y + 11, 46, "minecraft:pearlescent_froglight[axis=y]");
@@ -232,6 +254,13 @@ public final class Fun {
                 Draw.box(o, x - 2, GROUND, z - 2, x + 2, GROUND, z + 2, Draw.m("minecraft:" + frames[(i + j) % 4] + "_concrete"));
                 Draw.box(o, x - 1, GROUND, z - 1, x + 1, GROUND, z + 1, "minecraft:slime_block");
             }
+        for (int x : new int[]{x0-3,x0+18}) {
+            Draw.box(o,x,Y,z0-2,x,Y+1,z0+12,"minecraft:light_blue_stained_glass_pane");
+            for (int z = z0-2; z<=z0+12; z+=7) {
+                Draw.box(o,x,Y,z,x,Y+2,z,"minecraft:purple_concrete");
+                o.set(x,Y+3,z,"minecraft:verdant_froglight");
+            }
+        }
         s.prop(Prop.text(x0 + 7.5, Y + 4, z0 - 3, "<bold><green>TRAMPOLINE</green></bold>", 2.2f, 0, "VERTICAL"));
     }
 
@@ -239,16 +268,22 @@ public final class Fun {
     static void skateBowl(Site s, int cx, int cz) {
         Out o = s.out;
         int r = 9;
-        for (int dx = -r - 1; dx <= r + 1; dx++)
+        for (int dx = -r - 4; dx <= r + 4; dx++)
             for (int dz = -r - 1; dz <= r + 1; dz++) {
                 double d = Math.hypot(dx * 0.8, dz);
                 int x = cx + dx, z = cz + dz;
                 if (d > r + 0.8) continue;
                 if (d > r) { o.set(x, GROUND, z, "minecraft:polished_andesite"); continue; }
                 int depth = (int) Math.round(Math.min(3, (r - d) * 0.6));
+                Draw.box(o,x,GROUND-4,z,x,GROUND-depth,z,"minecraft:stone");
                 for (int y = GROUND - depth + 1; y <= GROUND; y++) o.set(x, y, z, "minecraft:air");
-                o.set(x, GROUND - depth, z, d < 3 ? "minecraft:light_gray_concrete" : "minecraft:smooth_stone");
+                o.set(x, GROUND - depth, z, d < 1.5 ? "minecraft:pearlescent_froglight" : d < 3 ? "minecraft:cyan_concrete" : d > 7 ? "minecraft:polished_andesite" : "minecraft:smooth_stone");
             }
+        for (int side : new int[]{-1,1}) {
+            int x = cx+14*side;
+            Draw.box(o,x,Y,cz-4,x,Y,cz+4,"minecraft:polished_blackstone_slab");
+            for (int z : new int[]{cz-6,cz+6}) Kit.lamp(o,x,z,false);
+        }
         s.prop(Prop.text(cx + 0.5, Y + 3, cz + 0.5, "<bold><gray>SKATE</gray></bold>", 2.2f, 0, "VERTICAL"));
     }
 
@@ -329,6 +364,14 @@ public final class Fun {
         for (int x = 0; x < 16; x++)
             for (int z = 0; z < 16; z++)
                 o.set(x0 + x, GROUND, z0 + z, ((x / 2 + z / 2) % 2 == 0) ? "minecraft:white_concrete" : "minecraft:black_concrete");
+        for (int x : new int[]{x0-2,x0+17}) {
+            for (int z : new int[]{z0-2,z0+17}) {
+                o.set(x,Y,z,"minecraft:polished_blackstone");
+                o.set(x,Y+1,z,"minecraft:sea_lantern");
+                o.set(x,Y+2,z,"minecraft:polished_blackstone_slab");
+            }
+            for (int z = z0; z < z0+16; z++) o.set(x,GROUND,z,"minecraft:cut_sandstone");
+        }
         String[] back = {"R", "N", "B", "Q", "K", "B", "N", "R"};
         for (int file = 0; file < 8; file++) {
             piece(o, x0 + file * 2, z0, back[file], true);
@@ -379,12 +422,26 @@ public final class Fun {
                     o.set(x, GROUND, z, Palettes.PAVING);
                 }
             }
-        // DJ booth on the north rim, facing the floor.
-        Draw.box(o, cx - 3, Y, cz - r - 3, cx + 3, Y, cz - r - 1, "minecraft:black_concrete");
-        Draw.box(o, cx - 3, Y + 1, cz - r - 1, cx + 3, Y + 1, cz - r - 1, "minecraft:magenta_stained_glass_pane[east=true,west=true]");
-        o.set(cx - 1, Y + 1, cz - r - 2, "minecraft:jukebox");
-        o.set(cx + 1, Y + 1, cz - r - 2, "minecraft:note_block");
-        o.set(cx, Y + 1, cz - r - 2, "minecraft:sea_lantern");
+        // Stage at the far end of the arrival sightline.
+        for (int dx = -2; dx <= 2; dx++) o.set(cx+dx,Y,cz-r-1,"minecraft:air");
+        for (int side : new int[]{-1,1}) {
+            int x = cx+side*5;
+            Draw.box(o,x,Y,cz+r+3,x,Y+6,cz+r+4,"minecraft:polished_blackstone");
+            Draw.box(o,x,Y+1,cz+r+2,x,Y+5,cz+r+2,"minecraft:pearlescent_froglight");
+        }
+        Draw.box(o,cx-5,Y+6,cz+r+2,cx+5,Y+6,cz+r+4,"minecraft:polished_blackstone");
+        for (int dx = -4; dx <= 4; dx++) {
+            int height = 2+Math.floorMod(dx*dx+dx,4);
+            Draw.box(o,cx+dx,Y,cz+r+4,cx+dx,Y+5,cz+r+4,"minecraft:black_concrete");
+            Draw.box(o,cx+dx,Y+2,cz+r+4,cx+dx,Y+height,cz+r+4,"minecraft:sea_lantern");
+            Draw.box(o,cx+dx,Y+2,cz+r+3,cx+dx,Y+height,cz+r+3,dx%2==0 ? "minecraft:magenta_stained_glass" : "minecraft:cyan_stained_glass");
+        }
+        // DJ booth
+        Draw.box(o, cx - 3, Y, cz + r + 3, cx + 3, Y, cz + r + 1, "minecraft:black_concrete");
+        Draw.box(o, cx - 3, Y + 1, cz + r + 1, cx + 3, Y + 1, cz + r + 1, "minecraft:magenta_stained_glass_pane[east=true,west=true]");
+        o.set(cx - 1, Y + 1, cz + r + 2, "minecraft:jukebox");
+        o.set(cx + 1, Y + 1, cz + r + 2, "minecraft:note_block");
+        o.set(cx, Y + 1, cz + r + 2, "minecraft:sea_lantern");
         // Speaker stacks at the four diagonals.
         for (int[] q : new int[][]{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
             int x = cx + q[0] * (r + 1), z = cz + q[1] * (r + 1);
@@ -414,7 +471,7 @@ public final class Fun {
         for (int x = x0 - 2; x <= x0 + w + 1; x++) o.set(x, Y + h + 3, z, x % 3 == 0 ? "minecraft:pearlescent_froglight[axis=y]" : "minecraft:magenta_concrete");
         for (int x = x0 + w / 2 - 4; x <= x0 + w / 2 + 4; x++)
             for (int zz = z - 8; zz <= z - 4; zz++) o.set(x, GROUND, zz, (x + zz) % 2 == 0 ? "minecraft:magenta_concrete" : "minecraft:white_concrete");
-        for (int zz = z - 14; zz <= z - 9; zz++) o.set(x0 + w / 2 + 6, Y, zz, "minecraft:iron_bars");
+        for (int zz = z - 11; zz <= z - 9; zz++) o.set(x0 + w / 2 + 6, Y, zz, "minecraft:iron_bars");
         s.prop(Prop.text(x0 + w / 2.0, Y + h + 6, z - 1.5, "<bold><gradient:#ff4fd8:#ffe14f>SELFIE CU NEBUNIRU</gradient></bold>", 3f, 180, "FIXED"));
     }
 
@@ -453,6 +510,15 @@ public final class Fun {
                         if (!open[i][j]) { o.set(x + ox, Y, z + oz, hedge); o.set(x + ox, Y + 1, z + oz, hedge); }
                     }
             }
+        Draw.box(o,x0-4,GROUND,z0,x0-1,GROUND,z0+4,"minecraft:cut_sandstone");
+        for (int side : new int[]{0,1}) {
+            int ex = x0+side*(size*2-1), ez = z0+2+side*(size-3)*2;
+            for (int z : new int[]{ez-1,ez+2}) Draw.box(o,ex,Y,z,ex,Y+2,z,"minecraft:stripped_oak_log");
+            Draw.box(o,ex,Y+3,ez-1,ex,Y+3,ez+2,"minecraft:flowering_azalea_leaves[persistent=true]");
+            for (int z = ez; z <= ez+1; z++) o.set(ex,Y+3,z,"minecraft:ochre_froglight");
+        }
+        for (int i = 1; i < size; i+=4) for (int j = 1; j < size; j+=4)
+            o.set(x0+i*2,GROUND,z0+j*2,"minecraft:ochre_froglight");
         int mid = x0 + size, midz = z0 + size;
         o.set(mid, Y, midz, "minecraft:pearlescent_froglight[axis=y]");
         s.prop(Prop.text(x0 + size, Y + 5, z0 - 1, "<bold><green>LABIRINT</green></bold>", 2.5f, 0, "VERTICAL"));
