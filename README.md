@@ -27,6 +27,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 - [Brand Quest and the five signature games](docs/BRAND-EXPERIENCES.md) · [Campaign reports per brand (`/ne report`, AI summary)](docs/BRAND-REPORTS.md)
 - [Football, basketball and padel with human or NPC opponents](docs/SPORTS.md)
 - [Food Corner stalls and free orders](docs/FOOD-COURT.md)
+- [Lunapark rides (Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride) and the roller rink](docs/RIDES.md)
 
 ## Repo layout
 | Path | What |

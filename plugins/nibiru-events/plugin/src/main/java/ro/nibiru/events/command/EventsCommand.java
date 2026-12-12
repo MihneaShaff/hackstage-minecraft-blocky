@@ -138,6 +138,7 @@ public final class EventsCommand {
         fx.attach(root);
         StageCommands.attach(plugin, root);
         CinematicCommands.attach(plugin, root, this::isAdmin);
+        RideCommands.attach(plugin, root, this::isAdmin);
         root.then(Commands.literal("blackout").requires(this::isAdmin).executes(ctx -> {
             plugin.fixtures().blackout();
             reply(ctx, "<yellow>Blackout: toate echipamentele stinse.</yellow>");
@@ -174,6 +175,7 @@ public final class EventsCommand {
             sender.sendMessage(Text.mm("<gray>/ne hypeplay build | restore | status</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne stage build | restore | status | respawn</gray>"));
             CinematicCommands.help(sender);
+            RideCommands.help(sender);
             sender.sendMessage(Text.mm("<dark_gray>NibiruCore: " + plugin.coreStatus().replace("<", "") + "</dark_gray>"));
         }
         return Command.SINGLE_SUCCESS;
