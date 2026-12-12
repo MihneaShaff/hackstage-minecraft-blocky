@@ -14,6 +14,7 @@ final class TileRenderer extends MapRenderer {
     private volatile int[] pixels = new int[128 * 128];
     private volatile int version;
     private int drawn = -1;
+    private int[] previous;
 
     TileRenderer() {
         super(false);
@@ -36,11 +37,16 @@ final class TileRenderer extends MapRenderer {
             return;
         }
         int[] p = pixels;
+        java.awt.Color ink = null;
         for (int y = 0; y < 128; y++) {
             for (int x = 0; x < 128; x++) {
-                canvas.setPixelColor(x, y, new java.awt.Color(p[y * 128 + x]));
+                int i = y * 128 + x;
+                if (previous != null && previous[i] == p[i]) continue;
+                if (ink == null || (ink.getRGB() & 0xFFFFFF) != p[i]) ink = new java.awt.Color(p[i]);
+                canvas.setPixelColor(x, y, ink);
             }
         }
+        previous = p;
         drawn = current;
     }
 }

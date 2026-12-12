@@ -72,6 +72,7 @@ final class ShowLoader {
             musicStartMs = music.contains("at") ? Durations.toMillis(music.get("at")) : 0;
             Map<String, Object> sound = new LinkedHashMap<>();
             sound.put("sound", track.sound());
+            sound.put("_music_ms", musicStartMs);
             sound.put("source", music.getString("source", "record"));
             sound.put("volume", music.getDouble("volume", 1.0));
             cues.add(new Cue(tick(musicStartMs), "sound", sound));

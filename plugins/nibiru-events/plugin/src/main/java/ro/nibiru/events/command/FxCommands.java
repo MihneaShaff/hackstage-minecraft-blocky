@@ -28,6 +28,7 @@ import ro.nibiru.events.api.fixture.FixtureAction;
 import ro.nibiru.events.api.fixture.FixtureType;
 import ro.nibiru.events.fixture.SimpleFixtureService;
 import ro.nibiru.events.util.Text;
+import ro.nibiru.events.stage.AccessZones;
 
 final class FxCommands implements Listener {
     private final NibiruEventsPlugin plugin;
@@ -42,7 +43,7 @@ final class FxCommands implements Listener {
     }
 
     void attach(LiteralArgumentBuilder<CommandSourceStack> root) {
-        root.then(Commands.literal("console").requires(s -> s.getSender().hasPermission(permission)).executes(ctx -> {
+        root.then(Commands.literal("console").requires(s -> AccessZones.operator(s.getSender())).executes(ctx -> {
             if (!(ctx.getSource().getExecutor() instanceof Player p)) {
                 ctx.getSource().getSender().sendMessage(Text.mm("<red>Open the console in game.</red>"));
                 return 0;
@@ -157,7 +158,7 @@ final class FxCommands implements Listener {
         if (!(event.getView().getTopInventory().getHolder() instanceof Desk desk)) return;
         event.setCancelled(true);
         var button = desk.slots.get(event.getRawSlot());
-        if (button == null || !(event.getWhoClicked() instanceof Player p) || !p.hasPermission(permission)) return;
+        if (button == null || !(event.getWhoClicked() instanceof Player p) || !AccessZones.operator(p)) return;
         if (!event.isLeftClick() || event.isShiftClick()) return;
         button.action().accept(p);
         p.sendActionBar(Component.text(button.name(), NamedTextColor.LIGHT_PURPLE));

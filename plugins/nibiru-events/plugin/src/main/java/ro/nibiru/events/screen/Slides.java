@@ -42,7 +42,8 @@ public final class Slides {
 
         /** Animated slides are redrawn at the screen's fps; the others once per appearance. */
         public boolean animated() {
-            return type.equals("frames") || type.equals("clock") || type.equals("pulse");
+            return type.equals("now-playing") || type.equals("next-stage") || type.equals("frames")
+                    || type.equals("clock") || type.equals("pulse");
         }
     }
 
@@ -53,6 +54,10 @@ public final class Slides {
 
         /** The next scheduled event: name and start time; empty when nothing is scheduled. */
         Optional<Map.Entry<String, Instant>> nextEvent();
+
+        default String nowPlaying() { return "NIBIRU"; }
+
+        default Optional<Map.Entry<String, Instant>> nextStage() { return nextEvent(); }
 
         Instant now();
 
@@ -84,8 +89,28 @@ public final class Slides {
         images.clear();
     }
 
-    /** Draws {@code slide} at {@code elapsedMs} into its timeline. Unknown types draw their type name. */
+    private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm");
+
+    /** Resolve once per sample so unchanged live text needs no pixel or tile work. */
+    static String liveText(Slide slide, Context ctx) {
+        return switch (slide.type()) {
+            case "clock" -> slide.string("label", "NIBIRU") + "\n" + CLOCK.format(ctx.now().atZone(ctx.zone()));
+            case "now-playing" -> ctx.nowPlaying();
+            case "next-event", "next-stage" -> {
+                var next = slide.type().equals("next-stage") ? ctx.nextStage() : ctx.nextEvent();
+                yield next.map(e -> slide.string("title", "Urmeaza") + "\n" + e.getKey() + "\n"
+                                + CLOCK.format(e.getValue().atZone(ctx.zone())))
+                        .orElse(slide.string("empty", "Ne vedem diseara"));
+            }
+            default -> null;
+        };
+    }
+
     public void draw(Slide slide, BufferedImage canvas, long elapsedMs, Context ctx) {
+        draw(slide, canvas, elapsedMs, ctx, liveText(slide, ctx));
+    }
+
+    void draw(Slide slide, BufferedImage canvas, long elapsedMs, Context ctx, String live) {
         int bg = color(slide.string("background", "#120a1f"));
         fill(canvas, bg);
         switch (slide.type()) {
@@ -97,18 +122,10 @@ public final class Slides {
                 image(slide, canvas, ctx, (int) (elapsedMs * fps / 1000));
             }
             case "brand" -> brand(slide, canvas, ctx);
-            case "clock" -> {
-                String time = DateTimeFormatter.ofPattern("HH:mm").format(ctx.now().atZone(ctx.zone()));
-                String label = slide.string("label", "NIBIRU");
-                text(canvas, label + "\n" + time, color(slide.string("color", "#ffd05a")), 8);
-            }
-            case "next-event" -> {
-                Optional<Map.Entry<String, Instant>> next = ctx.nextEvent();
-                String body = next.map(e -> slide.string("title", "Urmeaza") + "\n" + e.getKey() + "\n"
-                                + DateTimeFormatter.ofPattern("HH:mm").format(e.getValue().atZone(ctx.zone())))
-                        .orElse(slide.string("empty", "Ne vedem diseara"));
-                text(canvas, body, color(slide.string("color", "#43e0ff")), 6);
-            }
+            case "clock" -> text(canvas, live, color(slide.string("color", "#ffd05a")), 28);
+            case "now-playing" -> text(canvas, live, color(slide.string("color", "#ff5fb0")), 22);
+            case "next-stage" -> text(canvas, live, color(slide.string("color", "#43e0ff")), 20);
+            case "next-event" -> text(canvas, live, color(slide.string("color", "#43e0ff")), 6);
             case "pulse" -> {
                 // A colour that breathes: good as a stand-by picture between slides.
                 double phase = (elapsedMs % 2000) / 2000.0;
@@ -200,10 +217,10 @@ public final class Slides {
     }
 
     static void fill(BufferedImage canvas, int argb) {
+        int[] row = new int[canvas.getWidth()];
+        java.util.Arrays.fill(row, argb);
         for (int y = 0; y < canvas.getHeight(); y++) {
-            for (int x = 0; x < canvas.getWidth(); x++) {
-                canvas.setRGB(x, y, argb);
-            }
+            canvas.setRGB(0, y, row.length, 1, row, 0, row.length);
         }
     }
 

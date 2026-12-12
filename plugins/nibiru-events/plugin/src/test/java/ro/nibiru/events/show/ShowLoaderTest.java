@@ -194,6 +194,17 @@ class ShowLoaderTest {
         assertThrows(IllegalArgumentException.class, () -> ShowLoader.load(file.toFile()));
     }
 
+    @Test
+    void mainStageDemoFlashesBothScreensOnBarNine() throws Exception {
+        var file = new File(getClass().getResource("/shows/main-stage-demo.yml").toURI());
+        var tracks = bundledTracks();
+        var demo = ShowLoader.load(file, id -> Optional.ofNullable(tracks.get(id)));
+        assertEquals(600, demo.durationTicks());
+        assertEquals(List.of("imag-west", "imag-east"), demo.cues().stream()
+                .filter(c -> c.atTick() == 300 && c.type().equals("screen"))
+                .map(c -> c.requireString("screen")).toList());
+    }
+
     private Map<String, Track> bundledTracks() throws URISyntaxException {
         File file = new File(Objects.requireNonNull(getClass().getResource("/tracks.yml")).toURI());
         var root = YamlConfiguration.loadConfiguration(file).getConfigurationSection("tracks");

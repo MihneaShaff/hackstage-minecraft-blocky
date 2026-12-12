@@ -1,56 +1,45 @@
-# Arena A stage overlay
+# Arena A main stage
 
-NibiruEvents replaces the generated main stage with a walkable block platform and public BetterModel displays. The overlay is opt-in. The generator stays in NibiruCore. The [fixture bodies](STAGE-FX.md#bettermodel-fixture-bodies) load separately, so a concert can use the rig before the overlay is built.
+[Audience view](img/stage/front.png) · [Plan with crew route](img/stage/top.png) · [FOH and access](FOH-CORRIDOR-RUNWAY.md) · [Model catalogue](../models/stage2/README.md)
 
-## Deploy
+![NIBIRU stage, viewed from the crowd](img/stage/front.png)
 
-1. Build NibiruEvents with JDK 25 from `plugins/nibiru-events` using `.\gradlew.bat build --offline`. Install the plugin JAR from `plugin/build/libs/` on the server.
-2. Copy the 13 files matching `models/stage*/*.bbmodel` from the [stage](../models/stage/) and [stagefx](../models/stagefx/) packs into `plugins/BetterModel/models/`. The two screen models already contain their vertical animation strips and frame timing. The adjacent PNG and metadata files are for inspecting or reusing the textures.
-3. Run `/bm reload` and distribute the regenerated BetterModel assets through the [server resource pack](RESOURCE-PACK.md). No client mod is required. Without BetterModel, the block platform and show effects still work, but the stage pieces and fixture bodies are absent.
-4. Check the runtime anchors in `plugins/NibiruEvents/zones.yml`. On an upgrade, merge the eight `model` entries from the [default fixtures](../plugins/nibiru-events/plugin/src/main/resources/fixtures.yml) into the existing file. Run `/ne reload` and check `/ne fixture list`.
-5. Keep players off the stage during edits. Run `/ne stage build` and check `/ne stage status` until construction finishes. Check screen motion, lens direction and visibility for a second player joining after the build.
+The 149-block stage faces north. The deck starts at Z 127 with walking height 85. Four lattice towers carry screen stacks and line arrays. The tallest crowns reach Y 121, with heads above them inside the 44-block envelope. Three nested illuminated frames surround the NIBIRU wordmark. From the crowd you see the fascia, portal and upper band, then the tower panels and recessed orbital wall. The two live [map screens](SCREENS.md) face north in front of the inner towers.
 
-**After `/nibiru gen site paste`, run `/ne stage build` again.** The site generator puts the old stage blocks back. Respawning displays alone leaves those blocks in place.
+## Install and rebuild
 
-## Admin commands
+1. Build with JDK 25 from `plugins/nibiru-events` using `.\gradlew.bat build --offline` and `.\gradlew.bat packZip --offline`. Install the JAR from `plugin/build/libs/` and distribute the [base resource pack](RESOURCE-PACK.md).
+2. Copy the 27 `.bbmodel` files from [stage](../models/stage/), [stagefx](../models/stagefx/) and [stage2](../models/stage2/) into `plugins/BetterModel/models/`. They embed the artwork and timing. Run `/bm reload` and distribute the regenerated BetterModel assets separately. Without BetterModel, blocks, interactions and maps work but the scenery and equipment bodies are missing.
+3. On the existing server keep the live `stage.yml` and the entire `data/` folder. Take the arena out of use for the edit. The first **admin** `/ne stage build` recognizes the old world preset by its 97 × 29 × 27 bounds, 20 pieces, deck and truss arch. It archives the five live YAML files under `stage-v1-*`, replaces the stage layout, adds missing anchors, screens, fixture arrays and demo artist, then reloads content. This reload stops shows. Existing named rig entries win. Review the archived layout if you customized that preset.
+4. For a different custom layout, merge the [stage plan](../plugins/nibiru-events/plugin/src/main/resources/stage.yml), new anchors, arrays, screens and track metadata yourself, preserving `stage.built`. Run `/ne reload`, check `/ne anchor list` for core overrides and run `/ne stage build`. Loading YAML alone never rebuilds the blocks.
+5. Check `/ne stage status` for phase progress, footprint count, backup and model count. Wait until idle before reloading or pasting. Use `/ne stage respawn` to refresh scenery and controls. After a site paste run **build** again. Use `/ne stage restore` to recover the original blocks. This also removes the two IMAG displays, interactive controls, chase and 34 expansion fixture bodies. The original 30 bodies stay mounted.
 
-Requires `nibiru.events.admin`. The same commands are available under `/nibiru events stage` when the core module is connected.
+## Inclusive world bounds
 
-| Command | Result |
-|---|---|
-| `/ne stage build` | Saves the original box, clears it, lays the floor, records the built state and spawns the pieces. A repeat build retains the original undo point. |
-| `/ne stage status` | Reports the phase and block count during edits, the built state when idle, backup availability and the display count. |
-| `/ne stage respawn` | Recreates the public displays for a built stage without replacing blocks. Useful after a BetterModel reload. |
-| `/ne stage restore` | Removes the overlay displays, restores the saved box, resets the built flag and retires the backup after success. Fixture bodies remain managed by fixtures.yml. |
+| Area | Min X Y Z | Max X Y Z | Blocks | Added to union |
+|---|---|---|---:|---:|
+| Stage | −91 80 126 | 57 123 152 | 177,012 | 177,012 |
+| Pit | −91 80 120 | 57 86 125 | 6,258 | 6,258 |
+| Runway, B-stage and old rails | −25 80 97 | −9 87 126 | 4,080 | 3,230 |
+| Crew corridor | −30 80 87 | −26 83 120 | 680 | 660 |
+| FOH and stairs | −31 80 70 | −6 95 86 | 7,072 | 7,072 |
+| West palm crowns | −90 85 124 | −76 93 157 | 4,590 | 885 |
+| East palm crown | 43 85 116 | 54 90 125 | 720 | 576 |
 
-## Configuration
+The union contains **195,693** positions. The first upgrade restores 75,951 old positions. Subsequent rebuilds restore 195,693. Each build then samples and clears the union and makes **24,732** ordered block writes across **24,546** distinct positions, including six air openings at the FOH stairs. Batches visit up to 4,096 positions per tick and defer additional cold chunk loads.
 
-The plugin copies [stage.yml](../plugins/nibiru-events/plugin/src/main/resources/stage.yml) to `plugins/NibiruEvents/stage.yml` when missing. The following excerpt shows one fill and one piece.
+`clear` and optional `areas` define the backup and clearing volumes. Every `floor` row must fit one input box. Later fills win. `pieces` use a unique ID, model ID, anchor, right/up/forward offset and absolute yaw. At yaw 180 these axes are +X, +Y and −Z. Anchor changes move displays independently of block coordinates. Keep the 58 scenery placements aligned with the blocks. Rear cabinet risers use displays only at `fireworks_line`. The expanded wings replace sections of the side palm rows. The surface at Y 79, VIP decks and service tents are outside the edit.
 
-```yaml
-stage:
-  built: false
-clear:
-  world: world
-  min: [-65, 80, 126]
-  max: [31, 108, 152]
-floor:
-  - {min: [-41, 84, 127], max: [6, 84, 146], block: minecraft:black_concrete}
-pieces:
-  - {id: arch, model: stage_truss_arch, anchor: stage_truss, offset: [0, -19, 0], yaw: 180}
-```
+## Recovery
 
-- The service manages `stage.built`. When true, startup and `/ne reload` recreate displays without editing blocks. Wait for any running operation to finish before changing or reloading this file.
-- `clear` uses inclusive integer world coordinates. [MainStage](../plugins/nibiru-core/plugin/src/main/java/ro/nibiru/core/gen/MainStage.java) spans local x −48…48, h 0…28 and d −24…2 including the projecting fascia. [Arena](../plugins/nibiru-core/plugin/src/main/java/ro/nibiru/core/gen/zones/Arena.java) maps these to X = −17 − x, Y = 80 + h, Z = 128 − d. The resulting 97 × 29 × 27 box contains 75,951 blocks. The plaza at Y 79, barriers starting at Z 125, satellite deck, front of house and service yard remain outside. A short centre fill joins the surviving runway.
-- `floor` is an ordered list of inclusive boxes inside `clear`. Each `block` is a Bukkit block data string. Later entries cut the side stairs into the base and add wing supports. Players walk at Y 85.
-- Each piece has a unique `id`, a `model` without the extension, a named `anchor`, an `offset` in blocks and an absolute Bukkit `yaw`. The fixture transform measures right, up and forward using the anchor yaw. At yaw 180 these mean +X, +Y and −Z. Moving anchors changes displays independently of the absolute block boxes.
-- The 48-block deck uses `stage_front`, with wings for the wider pyro rows. The arch sits on plinths under `stage_truss`. Rear-mounted extensions carry the outer heads. Ten rear-facing cabinets form five risers under `fireworks_line` without changing blocks behind the stage. There are 20 stage displays and 30 fixture bodies with the shipped layout.
+- The legacy `data/stage-backup.dat` stays intact. A rebuild validates the active NBS1 data and world UUID, restores **all** old parts, then samples the disjoint union into a fresh `data/stage-<uuid>/` directory. Only after the last part succeeds does it atomically publish `data/stage-active` and begin clearing. Each gzip part holds the world UUID, bounds, palette of block data strings and indices, including air and stair orientation.
+- Restore uses saved bounds even after a plan change. Successful restore retires the pointer with the value `restored`. Old generations remain on disk. Keep the pointer, directories and original file together. A missing part, invalid checksum or missing pointer alongside generation folders needs investigation before editing.
+- If interrupted, retain all files and retry build or restore. The editing flag suppresses FOH and displays during recovery. If no first snapshot has been published, clearing has not started. Stage-only screens, fixtures and gates wait for a completed matching build.
+- The snapshot covers block data. It cannot restore entities, inventories or sign contents. Sampling rejects block entities before clearing. Keep custom objects and other edits out of the volume. Rehearse restore on a copy of the world first.
 
-## Undo and recovery
+## Rehearsal checklist
 
-The first build writes `plugins/NibiruEvents/data/stage-backup.dat` before clearing any blocks. It stores the world UUID, inclusive bounds, a palette of full block data strings and one index per block in gzip format. It preserves block states such as stair orientation. Inventories, sign text, other block entity data and entities are outside this format. Keep the edit volume free of any custom objects that require those data.
-
-The service processes up to 4,096 positions per tick and allows one operation at a time. If an edit is interrupted after the snapshot is written, keep the backup in place. Run `/ne stage restore` to return to the original blocks or repeat `/ne stage build` with the same world and bounds. Restore uses the saved world and bounds even if the configured box has changed. A different build region requires restoring the original first. A failed operation is reported in the server log and stage status.
+On a world copy, start with the live preset and its backup. Build twice, then restore and compare the block states with the original generator output or your pre-overlay copy. Check the palm crowns, satellite rails and FOH stairs as well as the stage. Confirm that the legacy backup hash stays unchanged. Build again and walk the [crew route](FOH-CORRIDOR-RUNWAY.md). Check the existing site text display near Z 121.5 against the upper band. The overlay leaves site entities alone.
 
 ## Start-up order
 

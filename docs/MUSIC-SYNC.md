@@ -10,6 +10,7 @@ Code: `ro.nibiru.events.api.music` (`BeatGrid`, `Track`, `MusicService`), `ShowL
 tracks:
   demo-128:
     name: "Demo 128 BPM"
+    artist: demo-orbit              # optional, used on the IMAG side screens
     sound: nibiru:music.demo_128     # sound key in the resource pack
     bpm: 128
     offset: 0ms                      # where bar 1, beat 1 sits in the audio file
@@ -47,6 +48,8 @@ cues:
 - **`lead`** starts a cue early, for anything with travel time. With `lead: 1.4s`, a firework launches 1.4 s before the beat and bursts on it ([STAGE-FX.md](STAGE-FX.md#firework--firework-rack)).
 - Fixture parameters can be written in beats: `duration: 2b`, `period: 1b`, `rate: 0.25b`.
 - Stopping a show (`/ne show stop`, or an event cancelled) also stops its track for the audience.
+
+With the Arena A overlay built, the [runway edges](FOH-CORRIDOR-RUNWAY.md) follow the same grid. The generated track sound cue stores `_music_ms` so the chase can account for pre-roll without relying on the metronome.
 
 ## How tight is the sync?
 

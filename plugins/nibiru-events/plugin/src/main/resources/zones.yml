@@ -58,3 +58,13 @@ anchors:
   # Ecrane LED (screens.yml). Ecranul priveste in directia yaw-ului.
   screen_entrance: {world: world, x: -286.5, y: 81, z: -252.5, yaw: -90, pitch: 0}
   screen_arena: {world: world, x: -44.5, y: 81, z: 60.5, yaw: 180, pitch: 0}
+  stage_roof: {world: world, x: -16.5, y: 116, z: 132.5, yaw: 180, pitch: 0}
+  tower_west: {world: world, x: -57.5, y: 121, z: 135.5, yaw: 180, pitch: 0}
+  tower_east: {world: world, x: 24.5, y: 121, z: 135.5, yaw: 180, pitch: 0}
+  imag_west: {world: world, x: -57.5, y: 98, z: 131.5, yaw: 180, pitch: 0}
+  imag_east: {world: world, x: 24.5, y: 98, z: 131.5, yaw: 180, pitch: 0}
+  runway: {world: world, x: -16.5, y: 85, z: 126.5, yaw: 180, pitch: 0}
+  runway_b: {world: world, x: -16.5, y: 85, z: 100.5, yaw: 180, pitch: 0}
+  pit: {world: world, x: -16.5, y: 80, z: 121.5, yaw: 180, pitch: 0}
+  foh: {world: world, x: -16.5, y: 83, z: 78.5, yaw: 180, pitch: 0}
+  crew_lane: {world: world, x: -27.5, y: 80, z: 96, yaw: 180, pitch: 0}

@@ -6,6 +6,17 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 18:14 — The big main stage: more screens, more lights, Front of House, crew corridor and runway 🎪
+- **The stage is about 1.5× bigger:** 149 blocks wide and 44 high, with 4 towers of stacked LED screens, NIBIRU portals in the middle, speaker hangs and 3 layers of depth. Preview: [front](docs/img/stage/front.png), [from above](docs/img/stage/top.png).
+- **Many more screens**, with our own animations (palms and sunset, a planet, an equaliser, stars). Two big side screens show the artist, the track and the BPM.
+- **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, unway-sparks...). New demo: `/ne show play main-stage-demo`.
+- **Front of House** in the crowd, 50 blocks from the stage:
+  - the lighting console opens the operator panel;
+  - the mixer shows what is playing, with PLAY / LOOP / STOP / BLACKOUT buttons.
+- **Crew corridor** from FOH to the stage, with gates that open only for the team, plus the **security pit** in front of the stage. Anyone not on the team who walks in is gently pushed back out.
+- **The runway** goes from the stage into the crowd, 23 blocks, and ends in a small B-stage. Its LED edges light up in time with the music.
+- Permissions: `nibiru.events.crew` and `nibiru.events.operator`. Everything is explained in [docs/FOH-CORRIDOR-RUNWAY.md](docs/FOH-CORRIDOR-RUNWAY.md).
+- **Safety:** before building, the world is put back exactly as it was (from the old copy), and the whole new area is saved first. `/ne stage restore` takes everything back.
 ### 18:03 — Points in the top-right corner show their digits again 🪙
 - The points showed up as empty squares next to the coin. The digits were drawn in the corner's special font, which only has the coin. Now they're written in the normal Minecraft font.
 - The glow shader loaded with no errors in the client at the first join after the deploy.

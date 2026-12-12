@@ -32,6 +32,11 @@ import ro.nibiru.events.util.Durations;
 public final class SimpleMusicService implements MusicService {
 
     private final Logger logger;
+    private final Map<String, String> artists = new LinkedHashMap<>();
+
+    public Optional<String> artist(String id) {
+        return Optional.ofNullable(artists.get(id));
+    }
     private final Map<String, Track> tracks = new LinkedHashMap<>();
 
     public SimpleMusicService(Logger logger) {
@@ -40,11 +45,13 @@ public final class SimpleMusicService implements MusicService {
 
     public void load(File file) {
         tracks.clear();
+        artists.clear();
         ConfigurationSection root = YamlConfiguration.loadConfiguration(file).getConfigurationSection("tracks");
         if (root != null) {
             for (String id : root.getKeys(false)) {
                 try {
                     tracks.put(id, parse(id, root.getConfigurationSection(id)));
+                    if (root.isString(id + ".artist")) artists.put(id, root.getString(id + ".artist"));
                 } catch (RuntimeException e) {
                     logger.severe("Piesa '" + id + "' din tracks.yml e invalida: " + e.getMessage());
                 }

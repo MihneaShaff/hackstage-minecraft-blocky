@@ -12,6 +12,7 @@
 
 tracks:
   demo-128:
+    artist: demo-orbit
     name: "Demo 128 BPM (PROVIZORIU)"
     # PROVIZORIU: sunetul trimite deocamdata la un disc vanilla, care NU e la 128 BPM.
     # Pune aici piesa reala (ogg in resourcepack/assets/nibiru/sounds/music/) cand o avem.

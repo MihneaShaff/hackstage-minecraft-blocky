@@ -62,6 +62,12 @@ public final class ScreenService implements Listener {
     private int maxFps = 4;
     private BukkitTask task;
     private long tick;
+    private boolean stageBuilt;
+
+    public void stageBuilt(boolean built) {
+        stageBuilt = built;
+        if (!built) screens.values().stream().filter(s -> s.stageOnly).forEach(this::despawn);
+    }
 
     /** One screen: where it is, its playlist, its map tiles and (while visible) its item frames. */
     public static final class Screen {
@@ -79,7 +85,9 @@ public final class ScreenService implements Listener {
         int index;
         Instant slideStarted = Instant.EPOCH;
         long lastDraw = -1;
+        String lastText;
         boolean dirty = true;
+        boolean stageOnly;
         Slides.Slide override;
         Instant overrideStarted;
 
@@ -179,7 +187,9 @@ public final class ScreenService implements Listener {
             playlist.add(new Slides.Slide("pulse", Map.of("text", "NIBIRU"), Duration.ofSeconds(10)));
         }
         int fps = Math.max(1, Math.min(maxFps, section.getInt("fps", 2)));
-        return new Screen(id, anchor, offset, width, height, List.copyOf(playlist), fps);
+        var screen = new Screen(id, anchor, offset, width, height, List.copyOf(playlist), fps);
+        screen.stageOnly = section.getBoolean("stage-only");
+        return screen;
     }
 
     /** A slide from a YAML map: {@code {type: text, text: ..., duration: 8s}}. */
@@ -257,6 +267,7 @@ public final class ScreenService implements Listener {
     }
 
     private void presence(Screen screen) {
+        if (screen.stageOnly && !stageBuilt) return;
         Optional<Location> base = zones.anchor(screen.anchor);
         if (base.isEmpty()) {
             return;
@@ -341,10 +352,13 @@ public final class ScreenService implements Listener {
         if (!screen.dirty && !(slide.animated() && frame != screen.lastDraw)) {
             return;
         }
-        screen.dirty = false;
         screen.lastDraw = frame;
+        String live = context == null ? null : Slides.liveText(slide, context);
+        if (!screen.dirty && live != null && live.equals(screen.lastText)) return;
+        screen.lastText = live;
+        screen.dirty = false;
         if (context != null) {
-            slides.draw(slide, screen.canvas, elapsed, context);
+            slides.draw(slide, screen.canvas, elapsed, context, live);
         }
         push(screen);
     }

@@ -11,3 +11,9 @@ permissions:
   nibiru.events.admin:
     description: Production tools (/ne) - shows, FX tests, events, anchors.
     default: op
+  nibiru.events.operator:
+    description: Live lighting console and stage crew access.
+    default: false
+  nibiru.events.crew:
+    description: Crew lanes, gates and FOH demo controls.
+    default: false

@@ -99,6 +99,25 @@ arrays:
     to: [27, 0, 2]
     height: 8
 
+  # Festival rig. The static strips share housings with the tower, grid and fascia models.
+  roof-heads: {stage-only: true, type: light, model: fx_moving_head, anchor: stage_roof, count: 10, from: [-54, 0, 0], to: [54, 0, 0], groups: [top, beams], pitch: 18, length: 68, width: 4}
+  roof-wash: {stage-only: true, type: light, anchor: stage_roof, count: 8, from: [-49, -5, 1], to: [49, -5, 1], groups: [top, wash], pitch: 58, width: 14, color: purple}
+  roof-flash: {stage-only: true, type: light, model: fx_blinder, anchor: stage_roof, count: 6, from: [-45, 0, 0], to: [45, 0, 0], groups: [top, strobes, roof-blinders], pitch: 20, color: warm, width: 11, length: 65}
+  west-crown: {stage-only: true, type: light, model: fx_moving_head, anchor: tower_west, count: 4, from: [-6, 0, 0], to: [6, 0, 0], groups: [top, towers], color: cyan, pitch: -18, length: 64}
+  east-crown: {stage-only: true, type: light, model: fx_moving_head, anchor: tower_east, count: 4, from: [-6, 0, 0], to: [6, 0, 0], groups: [top, towers], color: pink, pitch: -18, length: 64}
+  footlights: {stage-only: true, type: light, anchor: stage_front, count: 12, from: [-66, 0.3, 1.95], to: [66, 0.3, 1.95], groups: [bottom, uplights], pitch: -74, length: 23, width: 6, color: pink}
+  deck-wash: {stage-only: true, type: light, anchor: stage_front, count: 8, from: [-56, 0.6, 1.8], to: [56, 0.6, 1.8], groups: [bottom, wash], pitch: 25, width: 9, color: cyan}
+  underlip: {stage-only: true, type: light, anchor: stage_front, count: 6, from: [-60, -3.8, 2.5], to: [60, -3.8, 2.5], groups: [bottom, pit, bars], pitch: 35, length: 6, width: 4, color: purple}
+  floor-beams: {stage-only: true, type: light, model: fx_moving_head, anchor: stage_front, count: 6, from: [-52, 0, -4], to: [52, 0, -4], groups: [bottom, beams], pitch: -58, width: 3, length: 45}
+  pit-wash: {stage-only: true, type: light, anchor: pit, count: 6, from: [-55, 1.2, 0], to: [55, 1.2, 0], groups: [bottom, pit], yaw: 180, pitch: 16, length: 6, width: 4, color: cold}
+  under-west: {stage-only: true, type: light, anchor: runway, count: 5, from: [-2, -2.4, 3], to: [-2, -2.4, 21], groups: [bottom, runway, underpass], yaw: -90, pitch: 42, length: 6, color: pink}
+  under-east: {stage-only: true, type: light, anchor: runway, count: 5, from: [2, -2.4, 3], to: [2, -2.4, 21], groups: [bottom, runway, underpass], yaw: 90, pitch: 42, length: 6, color: cyan}
+  runway-sparks: {stage-only: true, type: sparkular, anchor: runway, count: 2, from: [-2, 0, 6], to: [2, 0, 6], groups: [runway], height: 4}
+  runway-ice: {stage-only: true, type: co2, model: fx_co2_jet, anchor: runway, count: 2, from: [-2, 0, 13], to: [2, 0, 13], groups: [runway], height: 6}
+  runway-fire: {stage-only: true, type: flame, model: fx_flame_unit, anchor: runway, count: 2, from: [-2, 0, 20], to: [2, 0, 20], groups: [runway], height: 3, width: 1.2}
+  b-sparks: {stage-only: true, type: sparkular, anchor: runway_b, count: 2, from: [-5, 0, 1], to: [5, 0, 1], groups: [runway], height: 5}
+  worklights: {stage-only: true, type: light, anchor: foh, count: 2, from: [-4, 5, 0], to: [4, 5, 0], groups: [foh], pitch: 88, width: 4, length: 6, color: warm}
+
 fixtures:
   fog-left: {type: smoke, anchor: smoke_left, groups: [wings], radius: 14}
   fog-right: {type: smoke, anchor: smoke_right, groups: [wings], radius: 14}

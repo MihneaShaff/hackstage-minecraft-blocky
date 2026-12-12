@@ -120,5 +120,6 @@ Document every new cue type in the table above.
 |---|---|---|
 | `artist-reveal-demo` | 1:30 | Night sky, intro track, smoke and sweeping lasers as the teaser, a 5-4-3-2-1 countdown, then the **reveal**: white flash, artist name title, flame jets, firework barrage, confetti and spark fountains. Ends with a chat call to action carrying a ticket link. |
 | `concert-demo` | 3:00 | Arena opening with lasers and pyro, then a fade to **space** (teleport), a fade to **ocean** (teleport), and a finale back in the crowd with fireworks and confetti. The scene anchors are placeholders until those scenes are built. |
+| `main-stage-demo` | 0:30 | Roof, towers, pit, runway and live IMAG flashes. Includes strobes and 64 rehearsal clicks. [FOH controls](FOH-CORRIDOR-RUNWAY.md) can loop it. |
 | `mega-demo` | 1:01 | All ten fixture types at 128 BPM. Haze and sweeps lead into a flame chase, a CO2 drop, paper and ribbons, cold sparks, water arcs and shaped fireworks. Includes strobe effects. |
 | `pyro-demo` | 1:01 | The stage rig on a 128 BPM grid with a metronome: moving heads sweeping through the intro, a strobe that speeds up in the build, then the **drop** with CO2, flames, blinders, a fan laser and fireworks bursting on beat 1, a flame bounce on every beat, and a willow, crossette and salute finale. |

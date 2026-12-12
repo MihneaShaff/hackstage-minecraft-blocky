@@ -106,7 +106,7 @@ class LivingSiteTest {
             }
         };
         BufferedImage canvas = new BufferedImage(3 * 128, 2 * 128, BufferedImage.TYPE_INT_ARGB);
-        for (String type : List.of("text", "brand", "clock", "next-event", "pulse", "color", "image")) {
+        for (String type : List.of("text", "brand", "clock", "next-event", "next-stage", "now-playing", "pulse", "color", "image")) {
             Slides.Slide slide = ScreenService.slide(Map.of("type", type, "text", "Salut NIBIRU", "brand", "demo-bulbuc"));
             slides.draw(slide, canvas, 500, ctx);
         }
@@ -149,7 +149,7 @@ class LivingSiteTest {
     @Test
     void defaultScreensUseKnownSlideTypes() throws Exception {
         ConfigurationSection root = resource("screens.yml").getConfigurationSection("screens");
-        List<String> known = List.of("text", "image", "frames", "brand", "clock", "next-event", "pulse", "color");
+        List<String> known = List.of("text", "image", "frames", "brand", "clock", "next-event", "next-stage", "now-playing", "pulse", "color");
         for (String id : root.getKeys(false)) {
             for (Map<?, ?> raw : root.getConfigurationSection(id).getMapList("playlist")) {
                 assertTrue(known.contains(ScreenService.slide(raw).type()), id + ": " + raw);

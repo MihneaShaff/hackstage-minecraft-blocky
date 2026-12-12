@@ -22,6 +22,7 @@ import ro.nibiru.events.pack.ResourcePackService;
 import ro.nibiru.events.show.BuiltinCues;
 import ro.nibiru.events.show.SimpleShowService;
 import ro.nibiru.events.stage.StageService;
+import ro.nibiru.events.stage.StagePlayback;
 import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.zone.SimpleZoneService;
 import ro.nibiru.events.activation.ActivationService;
@@ -58,6 +59,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "shows/artist-reveal-demo.yml",
             "shows/concert-demo.yml",
             "shows/mega-demo.yml",
+            "shows/main-stage-demo.yml",
             "shows/pyro-demo.yml");
 
     private ZoneId timezone;
@@ -229,7 +231,11 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
     /** What the LED screens read from the rest of the plugin: brands, the next event, the clock. */
     private Slides.Context screenContext() {
+        var playback = new StagePlayback(this);
         return new Slides.Context() {
+            @Override public String nowPlaying() { return playback.nowPlaying(); }
+            @Override public java.util.Optional<java.util.Map.Entry<String, java.time.Instant>> nextStage() { return playback.next(); }
+
             @Override
             public java.util.Optional<String[]> brand(String brandId) {
                 return brands.get(brandId).map(b -> new String[]{b.name(), b.color()});

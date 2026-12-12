@@ -34,6 +34,10 @@ screens:
 
 The anchor is the middle of the screen's bottom row.
 
+### Arena A live side screens
+
+`imag-west` and `imag-east` use `stage-only: true`, so their frames disappear during edits and after restore. Each 9 × 5 panel uses 45 maps. A complete change of both panels can cost 1,440 KB per nearby viewer. The playlist runs for 12, 8 and 6 seconds at 1 fps. Unchanged track, next act and clock text skip redraws. Updated tiles only repaint changed pixels. Long animated loops use BetterModel. See the [FOH guide](FOH-CORRIDOR-RUNWAY.md) for rehearsal controls.
+
 ### Slide types
 
 | `type` | Parameters | Shows |
@@ -43,6 +47,8 @@ The anchor is the middle of the screen's bottom row.
 | `frames` | `file` (vertical strip), `frames`, `fps` | An animation |
 | `brand` | `brand`, `tagline` | The brand's colours and name, or its logo `screens/brands/<brand>.png` |
 | `clock` | `label`, `color` | The time (server clock and timezone) |
+| `now-playing` | `color` | Current artist and track from tracks.yml. Uses the show name when artist metadata is absent and NIBIRU during standby. |
+| `next-stage` | `title`, `empty`, `color` | Next mainstage event and its local start time |
 | `next-event` | `title`, `empty`, `color` | The next scheduled event from `events.yml` and its time |
 | `pulse` | `color`, `text` | A breathing colour (stand-by) |
 | `color` | `color` | A flat colour (flash) |

@@ -57,6 +57,28 @@ public final class SimpleFixtureService implements FixtureService {
     private final Map<String, List<String>> groups = new LinkedHashMap<>();
     private final Map<FixtureType, FixtureDriver> drivers = new EnumMap<>(FixtureType.class);
     private final Set<String> warned = new HashSet<>();
+    private boolean stageBuilt;
+
+    // Keep the original rig usable independently. Only the expansion needs the new mounting points.
+    private boolean mounted(Fixture fixture) {
+        return stageBuilt || !Boolean.TRUE.equals(fixture.defaults().get("stage-only"));
+    }
+
+    public void stageBuilt(boolean built) {
+        if (stageBuilt == built) return;
+        stageBuilt = built;
+        for (Fixture fixture : fixtures.values()) {
+            if (!Boolean.TRUE.equals(fixture.defaults().get("stage-only"))) continue;
+            if (!built) {
+                runtime.stop(fixture.id());
+                var driver = drivers.get(fixture.type());
+                if (driver != null) driver.reset(fixture);
+                models.remove(fixture.id());
+            } else if (fixture.modelId().isPresent()) {
+                locate(fixture).ifPresent(at -> models.place(fixture, at));
+            }
+        }
+    }
 
     public SimpleFixtureService(Plugin plugin, ZoneService zones, FixtureModels models) {
         runtime = new FxRuntime(plugin);
@@ -85,6 +107,7 @@ public final class SimpleFixtureService implements FixtureService {
     public void load(File file) {
         blackout();
         models.closeAll();
+        stageBuilt = false;
         fixtures.clear();
         groups.clear();
         warned.clear();
@@ -112,7 +135,7 @@ public final class SimpleFixtureService implements FixtureService {
             }
         }
         for (Fixture fixture : fixtures.values()) {
-            if (fixture.modelId().isPresent()) {
+            if (mounted(fixture) && fixture.modelId().isPresent()) {
                 locate(fixture).ifPresent(at -> models.place(fixture, at));
             }
         }
@@ -262,7 +285,7 @@ public final class SimpleFixtureService implements FixtureService {
         for (String target : targets) {
             chosen.addAll(resolve(target));
         }
-        List<Fixture> ordered = fixtures.values().stream().filter(chosen::contains).toList();
+        List<Fixture> ordered = fixtures.values().stream().filter(chosen::contains).filter(this::mounted).toList();
         for (Fixture fixture : Patterns.select(ordered, pattern, action.step())) {
             FixtureDriver driver = drivers.get(fixture.type());
             if (driver == null) {
