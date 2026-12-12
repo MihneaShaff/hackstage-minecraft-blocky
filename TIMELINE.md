@@ -6,6 +6,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 14:40 — BetterModel installed: animated 3D models on 26.4 🧊
+- **BetterModel 3.9.0** compiled from source (commit `2f3a960`) and running on the server: Blockbench models (`.bbmodel`) with animations, shown through item displays, with no client mods.
+- Two small local fixes so it runs on 26.4 (kept in [`patches/`](patches/)): we skip the modules for old versions (1.21.4–1.21.8), and the command system uses the classic registration (the library's new Brigadier mode doesn't know 26.4 yet).
+- It generates its own resource pack (`build.zip`). Next step: host the pack, then make our own models (food stalls, the mascot, Ferris wheel gondolas).
+
 ### 14:00 — Parody logos in-game, new attractions instead of parkour/spleef 🍉
 - At the team's request, the real names no longer appear in-game. Instead there are **caricatures of the logos**:
   - **NEBUNIRU** ("nebun" = crazy): a 199 × 46 block billboard on the north meadow. It has the wide geometric wordmark with bouncing letters, a dripping "U" (melting in the heat), and a **planet mascot in sunglasses** with a huge grin. Under it: *"cel mai nebun loc de pe litoral"*.

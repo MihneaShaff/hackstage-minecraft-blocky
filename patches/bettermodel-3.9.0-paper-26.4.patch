@@ -1,0 +1,69 @@
+diff --git a/core/bukkit-core/src/main/kotlin/kr/toxicity/model/bukkit/BetterModelProperties.kt b/core/bukkit-core/src/main/kotlin/kr/toxicity/model/bukkit/BetterModelProperties.kt
+index 28cf81f..68e9269 100644
+--- a/core/bukkit-core/src/main/kotlin/kr/toxicity/model/bukkit/BetterModelProperties.kt
++++ b/core/bukkit-core/src/main/kotlin/kr/toxicity/model/bukkit/BetterModelProperties.kt
+@@ -47,9 +47,6 @@ internal class BetterModelProperties(
+         V26_1, V26_1_1, V26_1_2 -> kr.toxicity.model.bukkit.nms.v26_R1.NMSImpl()
+         V1_21_11 -> kr.toxicity.model.bukkit.nms.v1_21_R7.NMSImpl()
+         V1_21_9, V1_21_10 -> kr.toxicity.model.bukkit.nms.v1_21_R6.NMSImpl()
+-        V1_21_6, V1_21_7, V1_21_8 -> kr.toxicity.model.bukkit.nms.v1_21_R5.NMSImpl()
+-        V1_21_5 -> kr.toxicity.model.bukkit.nms.v1_21_R4.NMSImpl()
+-        V1_21_4 -> kr.toxicity.model.bukkit.nms.v1_21_R3.NMSImpl()
+         else -> {
+             warn(
+                 "Note: this version is officially untested.".toComponent(),
+diff --git a/core/bukkit-core/src/main/kotlin/kr/toxicity/model/bukkit/command/Commands.kt b/core/bukkit-core/src/main/kotlin/kr/toxicity/model/bukkit/command/Commands.kt
+index ea990de..d909b29 100644
+--- a/core/bukkit-core/src/main/kotlin/kr/toxicity/model/bukkit/command/Commands.kt
++++ b/core/bukkit-core/src/main/kotlin/kr/toxicity/model/bukkit/command/Commands.kt
+@@ -58,7 +58,7 @@ fun startBukkitCommand() {
+             { audience -> (audience as BukkitAudience).sender }
+         )
+     ).apply {
+-        if (hasCapability(CloudBukkitCapabilities.NATIVE_BRIGADIER)) {
++        if (false && hasCapability(CloudBukkitCapabilities.NATIVE_BRIGADIER)) { // local patch: cloud 2.0.1 brigadier mapper breaks on MC 26.4
+             registerBrigadier()
+             brigadierManager().setNativeNumberSuggestions(true)
+         } else if (hasCapability(CloudBukkitCapabilities.ASYNCHRONOUS_COMPLETION)) registerAsynchronousCompletions()
+diff --git a/platform/paper/build.gradle.kts b/platform/paper/build.gradle.kts
+index 251f183..4ffbe63 100644
+--- a/platform/paper/build.gradle.kts
++++ b/platform/paper/build.gradle.kts
+@@ -12,9 +12,6 @@ val dependenciesContent: String = libs.bundles.library.map { bundle ->
+ }.get()
+ 
+ dependencies {
+-    shade(project(":nms:v1_21_R3")) { isTransitive = false }
+-    shade(project(":nms:v1_21_R4")) { isTransitive = false }
+-    shade(project(":nms:v1_21_R5")) { isTransitive = false }
+     shade(project(":nms:v1_21_R6")) { isTransitive = false }
+     shade(project(":nms:v1_21_R7")) { isTransitive = false }
+     shade(project(":nms:v26_R1")) { isTransitive = false }
+diff --git a/platform/spigot/build.gradle.kts b/platform/spigot/build.gradle.kts
+index 7051c48..a542b1f 100644
+--- a/platform/spigot/build.gradle.kts
++++ b/platform/spigot/build.gradle.kts
+@@ -10,9 +10,6 @@ val dependenciesContent: List<String> = libs.bundles.library.map {
+ }.get()
+ 
+ dependencies {
+-    shade(project(":nms:v1_21_R3", configuration = "reobf")) { isTransitive = false }
+-    shade(project(":nms:v1_21_R4", configuration = "reobf")) { isTransitive = false }
+-    shade(project(":nms:v1_21_R5", configuration = "reobf")) { isTransitive = false }
+     shade(project(":nms:v1_21_R6", configuration = "reobf")) { isTransitive = false }
+     shade(project(":nms:v1_21_R7", configuration = "reobf")) { isTransitive = false }
+     shade(project(":nms:v26_R1")) { isTransitive = false }
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+index d290c6e..45980bc 100644
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -63,9 +63,6 @@ include(
+     "purpur",
+ 
+     //nms
+-    "nms:v1_21_R3", //1.21.4
+-    "nms:v1_21_R4", //1.21.5
+-    "nms:v1_21_R5", //1.21.6-1.21.8
+     "nms:v1_21_R6", //1.21.9-1.21.10
+     "nms:v1_21_R7", //1.21.11
+     "nms:v26_R1", //26.1
