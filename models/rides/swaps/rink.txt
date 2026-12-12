@@ -1,0 +1,1 @@
+# No blocks. Keep the floor, lamps and barrier.

@@ -36,6 +36,10 @@ D = A + (0.5, 0, 0.5). The crown includes the full mast. Place the ring at D + (
 
 Place at A + (car.x, 0, car.z), yaw car.yaw. BumperCars.place is 0.5 above the model origin. Use the same model for NPCs without mounts. Base colour coral, then ice, gold, mint, pink. The pickup is built in, beneath the Y 85 grid. The bumper list removes only the generator's overlapping parked cars and end rods. Save their floor cells as BumperPhysics.blocked if retaining those obstacles and show parked cars there, or rebuild the arena scan after clearing to use an open arena. Never leave invisible collision cells.
 
+## Rink · 1 body, no mounts
+
+Use RollerRink.disco's top location and yaw for the mirror planet. Keep the six particle beams, paving, barrier and lamps. No blocks to clear.
+
 <!-- catalogue -->
 | ID and preview | Origin | Axis / animation | Seat offsets (blocks) | X × Y × Z (blocks) | Cubes |
 |---|---|---|---|---|---:|
@@ -70,3 +74,4 @@ Place at A + (car.x, 0, car.z), yaw car.yaw. BumperCars.place is 0.5 above the m
 | [rides_bumper_car_gold](preview/rides_bumper_car_gold.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
 | [rides_bumper_car_mint](preview/rides_bumper_car_mint.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
 | [rides_bumper_car_pink](preview/rides_bumper_car_pink.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
+| [rides_rink_disco](preview/rides_rink_disco.png) | A + (0,10,0) | Y, yaw 45°/s | — | 3.655 × 2.056 × 3.255 | 39 |

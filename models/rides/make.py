@@ -540,6 +540,41 @@ def bumper():
 
 
 
+def rink():
+    b = model('rink_disco')
+    # Mirrored tiles and hard specular crosses, a tilted gold orbit and opposing satellites.
+    for i, c in enumerate(('ice', 'pink', 'violet', 'mint')):
+        for w, h in ((14, 18), (14, 10), (18, 18)):
+            t = ramp(COL[c])
+            im = Image.new('RGBA', (w, h), t[0])
+            d = ImageDraw.Draw(im)
+            for x in range(0, w, 4):
+                for y in range(0, h, 4):
+                    v = 1+((x//4+y//4+i)%3)
+                    d.rectangle((x, y, x+2, y+2), t[v])
+                    d.line((x, y, x+2, y), t[v+1])
+            star(d, 5+i, 5, 4, ramp(COL['milk'])[4])
+            b.model.material(c+str(h)+str(w), im)
+    for i in range(8):
+        a = i*45
+        c = ('ice', 'pink', 'violet', 'mint')[i%4]
+        radial(b, a, (0, i%2*.2, -15), (14, 18, 4),
+               {'north': c+'1814', '*': 'ocean'}, 15)
+        for s in SIDES:
+            radial(b, a, (0, s*11.5, -12-i%2*.2), (14, 10, 4),
+                   {'north': c+'1014', '*': 'violet'}, 15, s*45)
+    box(b, (0, 0, 0), (18, 31, 18), {'up': 'ice1818', 'down': 'pink1818', '*': 'violet'}, 15)
+    for j in range(12):
+        def orbit(k):
+            a = k*pi/6
+            return 25*cos(a), 8*cos(a), 25*sin(a)
+        beam(b, orbit(j), orbit(j+1), 2, 'gold', 2, 15, .55)
+        if j in (0, 6):
+            box(b, orbit(j), (6, 6, 6), 'pink' if j else 'ice', 15, (0, 0, 45))
+    save(b, 'A + (0,10,0)', 'Y, yaw 45°/s', limit=60)
+
+
+
 def catalogue():
     path = HERE / 'README.md'
     intro = path.read_text().split('<!-- catalogue -->')[0]
@@ -556,4 +591,5 @@ if __name__ == '__main__':
     swing()
     drop()
     bumper()
+    rink()
     catalogue()

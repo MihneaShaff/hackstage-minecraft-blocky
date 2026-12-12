@@ -117,3 +117,5 @@ The chair swing uses one rotating crown with a patterned mast and twelve pivoted
 The drop tower swap covers both the iron lattice and the parked ring. The replacement mast and beacon are one fixed body. Move the complete eight-seat ring vertically with RideMath.Drop.
 
 For bumper cars, decide whether to retain parked obstacles before constructing BumperCars. The optional car swap leaves the hall intact. Powered cars carry their own roof contact and pennant.
+
+The roller rink uses a single rotating mirror planet at the existing light source. Its swap file is intentionally comment-only. The rink gate and ice overlay remain functional without block edits.
