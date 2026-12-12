@@ -103,3 +103,7 @@ Permission `nibiru.events.admin`.
 8. Roller rink: take the skates, slide, do a lap (`Tura in ...`, points), cut through the middle (`Ai taiat prin mijloc`), and leave through the inside gate. Confirm the speed is back to normal and the floor looks orange again.
 9. Disconnect while riding the wheel near the top, then reconnect: you are on the station deck.
 10. `/ne rides close wheel` while riding: you land at the exit. `/ne reload` with riders: everyone lands.
+
+## BetterModel assets for the ride renderer
+
+The [ride catalogue](../models/rides/README.md) gives model IDs, dimensions, seat transforms, preview images and reversible swaps. These assets require a renderer in NibiruEvents. Loading the files by itself does not change any ride. The new wheel uses the ride clock, a fixed base, a separate rim and 20 level cabins with east-facing benches. Transfer swap ownership from NibiruProps before enabling it.
