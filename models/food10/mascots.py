@@ -122,5 +122,21 @@ def sculpt(key,m,c):
         c(-26,77,-12,52,6,24,"main")
         for i in (-1,0,1):
             c(i*17-6,83,-8,12,16-abs(i)*5,16,"gold")
+    elif key=="dunkin_donkey":
+        # Donkey through a doughnut, one ear cocked.
+        c(-43,0,-29,86,76,58,"steel")
+        c(-11,44,-31,22,32,2,"cream")
+        for side in (-1,1):
+            angle=side*(-22.5 if side>0 else -10)
+            c(side*27-10,72,-9,20,51,18,"steel",rotation=(0,0,angle))
+            c(side*27-6,78,-11,12,39,2,"pink",rotation=(0,0,angle))
+        eyes(41,-31,20)
+        c(-35,3,-47,70,31,18,"cream")
+        for x in (-24,12):
+            c(x,22,-49,12,6,2,"cocoa")
+        c(-16,7,-49,32,8,2,"ink")
+        c(-10,9,-50,9,6,1,"white")
+        c(1,9,-50,9,6,1,"white")
+        c(-10,76,-17,20,10,40,"cola")
     else:
         raise ValueError(key)

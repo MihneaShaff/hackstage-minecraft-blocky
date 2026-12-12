@@ -53,6 +53,7 @@ final class Restaurant {
         switch(id) {
             case "minedonalds" -> arches();
             case "kmc" -> bucket();
+            case "dunkin_donkey" -> doughnut();
             case "starbarks" -> coffee();
             case "taco_bloc" -> cantina();
             case "subwai" -> train();
@@ -70,6 +71,7 @@ final class Restaurant {
             case "subwai" -> d<3 || d>23 ? 13 : 14;
             case "taco_bloc" -> min(14,11+edge/2);
             case "starbarks" -> min(15,9+edge);
+            case "dunkin_donkey" -> min(15,9+edge);
             default -> min(14,12+edge);
         };
     }
@@ -485,5 +487,32 @@ final class Restaurant {
             }
         }
         model(id+"_mascot",0,8,-2.5);
+    }
+
+    void doughnut() {
+        // Standing glazed doughnut with sugar rods. The central hole frames the donkey.
+        for(int u=-10;u<=10;u++) for(int v=-10;v<=10;v++) {
+            double r=hypot(u,v);
+            if(r>10.4 || r<5.4) continue;
+            int k=r<6 || r>9.6 ? 1 : 2;
+            fill(u,16+v,1-k,u,16+v,1+k,"yellow_terracotta");
+            if(v> -4+2*sin(u*1.6)) {
+                p(u,16+v,-k,base);
+                if(floorMod(u*3+v*5,11)==0) p(u,16+v,-k-1,
+                        switch(floorMod(u,4)) { case 0 -> L; case 1 -> "cyan_concrete"; case 2 -> trim; default -> Q; });
+            }
+        }
+        for(int side:new int[]{-1,1}) {
+            for(int d:new int[]{6,13,20}) {
+                int u=side*14;
+                for(int h=1;h<=11;h++) p(u,h,d,h%3==0 ? Q : base);
+                for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++) if(i*i+j*j<=5)
+                    p(u+i,11+(i*i+j*j<3 ? 1 : 0),d+j,"cherry_leaves[persistent=true]");
+                p(u,11,d,P);
+            }
+            fill(side*11,7,0,side*11,10,5,"orange_terracotta");
+            for(int d=1;d<6;d+=2) p(side*11,11,d,"cake");
+        }
+        model(id+"_mascot",0,11,-1);
     }
 }
