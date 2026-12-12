@@ -5,11 +5,11 @@ from copy import deepcopy
 from pathlib import Path
 from math import sin, pi
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "tools"))
-from bbkit import Model, noise, tile, _rot
+from bbkit import Model, ramp, tile, _rot
 
 PACK = []
 PALETTE = {
@@ -46,27 +46,30 @@ def sway(b, length):
     )
 
 
-def solid(b, c):
+def solid(b, c, kind="painted"):
     if isinstance(c, str) and c.startswith("#"):
-        key = "c" + c[1:]
-        if key not in b.model.materials:
-            b.model.material(key, noise(c, 7))
+        key = kind + c[1:]
+        if key not in b.model.paints:
+            b.model.paint(key, kind, c)
         return key
     return c
 
 
 def box(b, p, d, c, r=(0, 0, 0), lit=False):
-    p = np.array(p)
+    # Snap centres to binary fractions so even one-unit faces stay exact.
+    p = np.round(np.array(p) * 1024) / 1024
+    d = np.maximum(1, np.rint(d))
     b.cube(
         p - np.array(d) / 2,
         p + np.array(d) / 2,
-        solid(b, c),
+        solid(b, c, "neon" if lit else "painted"),
         rotation=r,
         light=15 if lit else 0,
     )
 
 
 def shoot(b, p, a, e, h, w, c, depth=None):
+    h = round(h)
     r = (90 - e, a, 0)
     v = _rot(r) @ np.array([0, h, 0])
     box(b, np.array(p) + v / 2, (w, h, depth or w), c, r)
@@ -75,7 +78,7 @@ def shoot(b, p, a, e, h, w, c, depth=None):
 
 def leaf(b, p, a, e, h, w, col="jade", shape="spear"):
     # Local Y runs from petiole to tip. Mirror the cutouts on the reverse face.
-    W, H = max(3, round(w / 2) * 2 + 1), round(h)
+    W, H = max(3, 2 * int(w / 2) + 1), round(h)
     key = f"{shape}_{col}_{W}_{H}"
     if key not in b.model.materials:
         pic = tile((0, 0, 0, 0), W, H)
@@ -128,11 +131,12 @@ def leaf(b, p, a, e, h, w, col="jade", shape="spear"):
                     tuple(bytes.fromhex(tones[min(4, tone)][1:])) + (255,),
                 )
         b.model.material(key, pic)
-    p = np.array(p, dtype=float)
+    p = np.round(np.array(p, dtype=float) * 1024) / 1024
+    w, h = W, H
     r = (90 - e, a, 0)
     b.cube(
-        p - [w / 2, 0, 0.19],
-        p + [w / 2, h, 0.19],
+        p - [w / 2, 0, 0],
+        p + [w / 2, h, 0],
         {"north": key, "south": key, "*": None},
         rotation=r,
         origin=p,
@@ -157,16 +161,7 @@ def tuft(b, p, n, h, w, col, low=20, shape="blade"):
 
 def palm(name, n, lean, width, size, party=False):
     b = start(name, "Promenade lights" if party else "Beach clusters, lean toward sea")
-    bark = noise("#a36a44", 11, 20, 16)
-    pen = ImageDraw.Draw(bark)
-    for x in range(20):
-        y = 2 + abs(x % 8 - 4) // 2
-        pen.line((x, y, x, y + 1), "#694133")
-        pen.point((x, y + 2), "#e2ab6a")
-        pen.line((x, 14, x, 15), "#774835")
-        if x % 4 == 1:
-            pen.line((x, 7, x, 10), "#885039")
-    b.model.material("bark", bark)
+    b.model.paint("bark", "bark", "#a36a44")
     p = np.zeros(3)
     for i in range(5):
         shoot(
@@ -174,8 +169,8 @@ def palm(name, n, lean, width, size, party=False):
         )
     last = None
     for i in range(n):
-        r = (0, 0, -lean * (0.18 + sin(pi * i / n)))
-        w = width * (1 - 0.38 * i / n)
+        r = (0, 3 * (-1) ** i, -lean * (0.18 + sin(pi * i / n)))
+        w = round(width * (1 - 0.38 * i / n))
         mat = {"side": "bark", "*": solid(b, "#815136")}
         box(b, p + _rot(r) @ [0, 6, 0], (w, 14, w), mat, r)
         if party:
@@ -191,7 +186,7 @@ def palm(name, n, lean, width, size, party=False):
                         np.degrees(np.arctan2(dx, dz)),
                         np.degrees(np.arctan2(dy, np.hypot(dx, dz))),
                         np.linalg.norm(lamp - last) + 0.25,
-                        0.78,
+                        1,
                         "#452345",
                     )
                 last = lamp
@@ -220,10 +215,10 @@ def palm(name, n, lean, width, size, party=False):
         q = p
         for j, e in enumerate((62, 29, -17) if upper else (27, -6, -49)):
             h = size * (0.72 if upper else 1) * (1 + 0.08 * (i % 3)) * [16, 21, 19][j]
-            angle = a + j * 5
+            angle = a + j * 5 + 2 * sin(i * 1.7)
             if (not party and j < 2) or (party and j == 1 and i < 7):
                 shoot(
-                    crown, q, angle, e, h + 0.3, 1.25, "#9eb649" if upper else "#548035"
+                    crown, q, angle, e, round(h), 1, "#9eb649" if upper else "#548035"
                 )
             q = leaf(
                 crown,
@@ -246,7 +241,7 @@ b = start("dune_grass", "Dry sand ridges")
 for x, z, h in [(-5, 1, 11), (4, 3, 14), (1, -3, 9)]:
     tuft(b, (x, 0.2, z), 6, h, 3, ["olive", "lime"], 36)
     q = shoot(b, (x, 0, z), x * 22, 72, h * 1.1, 0.65, "#bc974c")
-    shoot(b, q, x * 22, 67, 4, 1.35, "#fbd991")
+    shoot(b, q, x * 22, 67, 4, 2, "#fbd991")
 
 b = start("stuf", "Lagoon margins")
 sway(b, 5.6)
@@ -254,7 +249,7 @@ for i in range(5):
     p = (i * 3 - 6, 0, (i * 5) % 9 - 4)
     a = i * 137
     q = shoot(b, p, a, 80, 24 + i * 7 % 13, 1, "#91aa49")
-    shoot(b, q, a, 80, 6, 2.4, "#9f5532")
+    shoot(b, q, a, 77, 6, 2, "#9f5532")
     for j in range(3):
         leaf(
             b,
@@ -280,7 +275,7 @@ b = start("driftwood", "High tide line, long axis east–west")
 p = (-15, 3, 2)
 for i, a in enumerate((115, 87, 68)):
     q = shoot(b, p, a, (-1, 5, 13)[i], 11, 6 - i, "#bd956d")
-    shoot(b, p, a, (-1, 5, 13)[i], 10.7, 6.3 - i, "#d4b28b", 3)
+    shoot(b, p, a + 3, (-1, 5, 13)[i], 10, 7 - i, "#d4b28b", 3)
     if i:
         shoot(b, p, a + 54, 22, 10 - i, 3, "#ae825e")
     p = q
@@ -307,23 +302,15 @@ for i, a in enumerate((65, 188, 292)):
         leaf(b, p, a + j * 17, 34 + j * 26, 8 + j, 3, "fire")
 
 b = start("lavender", "Path border, repeat every 2 blocks along X")
-for k, colors in enumerate(
-    [["#6d3896", "#9852d8", "#ce91ff"], ["#9053bf", "#b574f8", "#ecbbff"]]
-):
-    petals = tile(colors[0], 3, 7)
-    for y in range(7):
-        for x in range(3):
-            petals.putpixel(
-                (x, y), tuple(bytes.fromhex(colors[(x + y * 2) % 3][1:])) + (255,)
-            )
-    b.model.material(f"petals{k}", petals)
+for k, color in enumerate(["#9852d8", "#b574f8"]):
+    b.model.paint(f"petals{k}", "leaves", color)
 for i in range(5):
     p = (6 * i - 12, 0.2, 0)
     tuft(b, p, 3, 9, 4, ["mint", "ice"], 38)
     for j in range(2 if i in (0, 4) else 1):
-        a = i * 137 + j * 180
+        a = i * 137 + j * 173
         q = shoot(b, p, a, 70, 10 + (i * 3 + j) % 5, 0.85, "#589456")
-        shoot(b, q, a, 70, 7, 3, f"petals{j}")
+        shoot(b, q, a, 74, 7, 3, f"petals{j}")
 
 b = start("oleander", "Pink garden hedge")
 for i in range(6):
@@ -365,7 +352,7 @@ for i in range(6):
                     + (255,),
                 )
     b.model.material("floret", pic)
-    box(b, p + [0, 3, 0], (8, 8, 7), "floret", (15, a, 0))
+    box(b, p + [0, 3, 0], (8, 8, 8), "floret", (15, a, 0))
 
 b = start("vines", "Pergola underside, attach at top centre")
 sway(b, 5.2)
@@ -388,25 +375,31 @@ for i in range(4):
 
 b = start("nebun", "PLAJĂ photo spots, shades face north")
 tuft(b, (0, 0.3, 0), 8, 16, 5, ["lime", "jade"])
-skin = noise("#9ac338", 6, 16, 18)
-for y in range(18):
-    for x in range(16):
-        d = abs(x % 6 - 3) + abs(y % 6 - 3)
-        if d == 3:
-            skin.putpixel((x, y), (104, 155, 47, 255))
-        if d == 2 and y % 6 < 3:
-            skin.putpixel((x, y), (210, 229, 79, 255))
+tones = ramp("#9ac338")
+skin = tile(tones[2], 13, 17)
+for y in range(17):
+    for x in range(13):
+        # Paired scales with a light top lip and shaded lower edge.
+        u = (x + 3 * (y // 4)) % 6
+        v = y % 4
+        tone = [
+            [2, 3, 4, 4, 3, 2],
+            [2, 2, 3, 3, 2, 2],
+            [1, 2, 2, 2, 2, 1],
+            [1, 1, 0, 0, 1, 1],
+        ][v][u]
+        skin.putpixel((x, y), tones[tone] + (255,))
 b.model.material("skin", skin)
-box(b, (0, 8.5, 0), (13, 17, 11), "skin")
+box(b, (0, 8.5, 0), (13, 17, 13), {"side": "skin", "*": solid(b, "#9ac338", "leaves")})
 box(b, (0, 17, 0), (11, 5, 9), "#afd652")
 tuft(b, (0, 19, 0), 9, 12, 5, ["mint", "lime", "jade"])
 for s in (-1, 1):
-    box(b, (4 * s, 12, -6.2), (7, 5, 1.6), "#27183f", (0, 0, 6 * s))
-    box(b, (4 * s + 1, 12.4, -7.1), (1, 3, 0.4), "#43e0ff", (0, 0, -29))
-    box(b, (6.8 * s, 13, -2), (1, 1, 8), "#27183f")
-box(b, (0, 14, -6.5), (16, 1.3, 1.5), "#2a1548")
-box(b, (0, 7, -5.7), (5, 1, 0.6), "#f5f1ea", (0, 0, 9))
-box(b, (2.6, 7.8, -5.8), (1, 1, 0.55), "#f5f1ea")
+    box(b, (4 * s, 12, -7.2), (7, 5, 2), "#27183f", (0, 0, 6 * s))
+    box(b, (4 * s + 1, 12.4, -8.3), (1, 3, 1), "#43e0ff", (0, 0, -29))
+    box(b, (6.8 * s, 13, -3), (1, 1, 8), "#27183f")
+box(b, (0, 14.25, -7.625), (16, 1, 2), "#2a1548")
+box(b, (0, 7, -6.7), (5, 1, 1), "#f5f1ea", (0, 0, 9))
+box(b, (2.6, 7.8, -6.9), (1, 1, 1), "#f5f1ea")
 
 b = start("orbit_bloom", "Planets area")
 tuft(b, (0, 0.2, 0), 9, 15, 6, ["cosmos", "ice"], 18, "spear")
@@ -477,6 +470,8 @@ def build():
             f"| {m.name} | {dims} | {m.cube_count()} | {len(m.bones)} | {anim} | {site} |"
         )
         offset = np.array([x, 43 if m.name == "veg_vines" else 0, z])
+        for key, paint in m.paints.items():
+            scene.paint(m.name + key, *paint)
         for key, pic in m.materials.items():
             scene.material(m.name + key, pic)
         for bone in m.bones.values():
