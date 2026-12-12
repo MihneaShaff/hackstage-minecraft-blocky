@@ -2,13 +2,13 @@
 central-booth:
   center: central_front
   npcs:
-    dj: {skin: dj_1, model: slim, offset: [0, 1, -7], look-at: [0, 2, 8], talk: ["Cum se aude in spate?"]}
-    steward: {skin: security_1, model: wide, offset: [-8, -2, 6], look-at: [0, 0, 12], talk: ["Pastrati scarile libere, va rog."]}
+    dj: {skin: dj_1, model: slim, offset: [0, 1, -6], look-at: [0, 2, 8], talk: ["Cum se aude in spate?"]}
+    steward: {skin: security_1, model: wide, offset: [-8, -2, 7], look-at: [0, 0, 12], talk: ["Pastrati scarile libere, va rog."]}
   scene:
     every: 14s
     beats:
       - {at: 1s, npc: dj, anim: swing}
-      - {at: 7s, npc: dj, anim: wave, say: "Buna seara, Nibiru!"}
+      - {at: 7s, npc: dj, anim: wave, say: "Buna seara, NEBUNIRU!"}
 vip-west:
   center: vip_west
   npcs:

@@ -49,8 +49,9 @@ final class ZipRides implements Listener {
                 (float)Math.toDegrees(Math.atan2(line.x()-line.endX(),line.endZ()-line.z())),0);
     }
 
+    /** Spectators cannot ride; creative players can (organizers test in creative). */
     private static boolean ignored(Player p) {
-        return p.getGameMode()==GameMode.CREATIVE || p.getGameMode()==GameMode.SPECTATOR;
+        return p.getGameMode()==GameMode.SPECTATOR;
     }
 
     private final class Ride {
@@ -113,16 +114,22 @@ final class ZipRides implements Listener {
     static String key(Cable line) { return "trolley-"+line.x(); }
 
     void board(Player p,Cable line) {
-        Location at=p.getLocation();
-        if (ignored(p) || p.isInsideVehicle() || !line.startDeck(at.getBlockX(),at.getBlockZ())
-                || Math.abs(at.getY()-(81+line.height()))>.6) return;
+        // The click already requires the player within 5 blocks of the start post; the seat is put on the
+        // cable start, so the exact spot on the deck does not matter.
+        if (ignored(p)) {
+            p.sendActionBar(Text.mm("<gold>Tiroliana nu merge in modul spectator.</gold>"));
+            return;
+        }
+        if (p.isInsideVehicle()) return;
         if (rides.containsKey(line) || cooldown.getOrDefault(p.getUniqueId(),Instant.MIN).isAfter(EventClock.now())) {
             p.sendActionBar(Text.mm("<gold>Asteapta putin pana la urmatoarea cursa.</gold>"));
             return;
         }
+        p.setFlying(false);
         Ride ride=new Ride(p,line);
         if (!ride.mount.addPassenger(p)) {
             ride.mount.remove();
+            p.sendActionBar(Text.mm("<gold>Nu te-am putut prinde de cablu. Mai incearca o data.</gold>"));
             return;
         }
         p.getPersistentDataContainer().set(recovery,PersistentDataType.STRING,p.getWorld().getUID()+"/"+line.x());
