@@ -18,8 +18,7 @@ Python needs `numpy` and `pillow`.
 - Every visible thing hangs on a bone. One bone = one entity per viewer, so bones are only for parts that move, plus one for the
   rest. Props that are placed many times should have 1 bone.
 - Cube budget: small prop 5–60, big prop up to 150, landmark up to 900. Build silhouettes from fewer, better cubes.
-- Look: Minecraft-friendly pixel art. 1 texel = 1 unit on props. Shading painted into the texture (darker towards the bottom, edge
-  highlights, 3–5 tones per colour). No smooth gradients, no photo textures, no flat single-colour faces on large surfaces.
+- Look: the Minecraft texture rules below. They are not optional, and `save()` prints every rule it can measure as broken.
 - No two faces in the same plane (z-fighting): offset by at least 0.1.
 - Palette: pink `#ff5fb0`, magenta `#e03ac8`, purple `#8a3ffc`, deep purple `#2a1548`, orange `#ff8a3d`, gold `#f5b014`,
   cyan `#43e0ff`, white `#f5f1ea`, steel `#8d93a6`, wood `#b98a55`.
@@ -27,3 +26,23 @@ Python needs `numpy` and `pillow`.
   a gold ring, sunglasses and a grin (`plugins/nibiru-ui/art/mascot.png`).
 - `light=15` on cubes that glow (bulbs, neon, screens).
 - Animations: name the always-on one `idle`. Loops must end on the pose they start from.
+
+## Minecraft texture rules
+Mojang has no public guide, so these come from the [Blockbench Minecraft Style Guide](https://www.blockbench.net/wiki/guides/minecraft-style-guide)
+and from measuring 25 vanilla 26.4 textures (4-11 tones each, 10-30 % single pixels on blocks, shadows shifted in hue).
+
+1. **One pixel size.** 16 texels = 1 block everywhere, 1 texel = 1 unit. Never stretch a texture. No cube thinner than 1 unit.
+2. **Few tones.** 5 per colour, dark to light. Shadows colder and more saturated, lights warmer and paler, in even steps.
+   `ramp(color)` does this. Never shade by adding the same number to R, G and B.
+3. **No noise, no smooth gradients, no pillow shading, no banding.** Texture is clusters of 2-6 pixels that show the material:
+   boards, grain, stitches, bark. Every mark must mean something.
+4. **Light from above.** Top rows lighter, bottom rows darker, the top of an object clearly brighter than its underside.
+5. **Shape from the model, detail from the texture.** As few cubes as still read. Small details (rivets, seams, buttons, letters) are
+   painted. Leaves, grass, chains and nets are flat planes with fully transparent pixels, not many small cubes.
+6. **Slants are rotated cubes, not stairs.** Round things are one box, or as few as possible. Rotated segments only where the shape is the
+   point (the rim of the Ferris wheel, the mascot's ring).
+7. **Pixels are opaque or fully transparent.** Nothing in between.
+
+In code: `m.paint("deck", "planks", "#b98a55")`, then use `"deck"` on any cube. Every face gets its own texture at the right size. Kinds:
+`planks`, `metal`, `painted`, `fabric`, `stone`, `bark`, `leaves`, `neon`. Awnings: `m.stripes("awning", "fabric", [pink, white], 4)`.
+Signs and faces: draw a PIL image at exactly the size of the face, with `uv="fit"`.
