@@ -603,14 +603,33 @@ public final class LifeService implements Listener {
         }
     }
 
-    private static final class Route {
+    static final class Route {
         final List<Location> stops = new java.util.ArrayList<>();
         int next = 1;
         long waitUntil;
+        final String pickup;
+        boolean serving;
 
         Route(Location home, LifeSpec.Npc spec, Location center) {
+            pickup = spec.pickup();
             stops.add(home);
             spec.path().forEach(offset -> stops.add(Frames.offset(center, offset)));
+        }
+
+        /** Return true at the end of the exit lane, when the carried order should disappear. */
+        boolean arrive(long now) {
+            int stop = next;
+            next = (next + 1) % stops.size();
+            if (pickup.isBlank()) {
+                waitUntil = now + 60;
+            } else if (stop == 1) {
+                serving = true;
+                // Stagger the counters so the three lines do not all advance together.
+                waitUntil = now + 100 + Math.floorMod(pickup.hashCode(), 41);
+            } else if (stop == stops.size() - 1) {
+                return true;
+            }
+            return false;
         }
     }
 
@@ -618,10 +637,13 @@ public final class LifeService implements Listener {
         state.routes.forEach((key, route) -> {
             Mannequin npc = state.npcs.get(key);
             if (!npc.isValid() || ticks < route.waitUntil || state.bubbles.containsKey(npc.getUniqueId())) return;
+            if (route.serving) {
+                item(route.pickup).ifPresent(npc.getEquipment()::setItemInMainHand);
+                route.serving = false;
+            }
             Location here = npc.getLocation(), target = route.stops.get(route.next);
             if (here.distanceSquared(target) < .001) {
-                route.next = (route.next + 1) % route.stops.size();
-                route.waitUntil = ticks + 60;
+                if (route.arrive(ticks)) npc.getEquipment().setItemInMainHand(null);
                 return;
             }
             Vector step = target.toVector().subtract(here.toVector());
