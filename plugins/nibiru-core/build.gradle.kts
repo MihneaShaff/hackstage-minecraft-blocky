@@ -1,7 +1,7 @@
 // Shared settings for the NibiruCore subprojects (api + plugin).
 allprojects {
     group = "ro.nibiru"
-    version = "0.4.0"
+    version = "0.4.1"
 }
 
 subprojects {

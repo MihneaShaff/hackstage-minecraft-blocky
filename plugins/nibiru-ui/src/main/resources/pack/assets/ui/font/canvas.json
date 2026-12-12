@@ -1,0 +1,742 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sky.png",
+   "height": 90,
+   "ascent": 7,
+   "chars": [
+    "\ue000"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/dusk.png",
+   "height": 90,
+   "ascent": 7,
+   "chars": [
+    "\ue001"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/stars0.png",
+   "height": 130,
+   "ascent": 7,
+   "chars": [
+    "\ue002"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/stars1.png",
+   "height": 130,
+   "ascent": 7,
+   "chars": [
+    "\ue003"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/stars2.png",
+   "height": 130,
+   "ascent": 7,
+   "chars": [
+    "\ue004"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sea_00.png",
+   "height": 74,
+   "ascent": 7,
+   "chars": [
+    "\ue005"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sea_10.png",
+   "height": 74,
+   "ascent": 7,
+   "chars": [
+    "\ue006"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sea_20.png",
+   "height": 74,
+   "ascent": 7,
+   "chars": [
+    "\ue007"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/crowd_00.png",
+   "height": 44,
+   "ascent": 7,
+   "chars": [
+    "\ue008"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/crowd_10.png",
+   "height": 44,
+   "ascent": 7,
+   "chars": [
+    "\ue009"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/crowd_20.png",
+   "height": 44,
+   "ascent": 7,
+   "chars": [
+    "\ue00a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/cursor.png",
+   "height": 19,
+   "ascent": 7,
+   "chars": [
+    "\ue00b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/logo.png",
+   "height": 34,
+   "ascent": 7,
+   "chars": [
+    "\ue00c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/pixel.png",
+   "height": 1,
+   "ascent": 1,
+   "chars": [
+    "\ue00d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/site_00.png",
+   "height": 211,
+   "ascent": 7,
+   "chars": [
+    "\ue00e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/site_10.png",
+   "height": 211,
+   "ascent": 7,
+   "chars": [
+    "\ue00f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/you.png",
+   "height": 13,
+   "ascent": 7,
+   "chars": [
+    "\ue010"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/pin.png",
+   "height": 10,
+   "ascent": 7,
+   "chars": [
+    "\ue011"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/pin_hover.png",
+   "height": 10,
+   "ascent": 7,
+   "chars": [
+    "\ue012"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/toggle_on.png",
+   "height": 16,
+   "ascent": 7,
+   "chars": [
+    "\ue013"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/toggle_off.png",
+   "height": 16,
+   "ascent": 7,
+   "chars": [
+    "\ue014"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/card_map.png",
+   "height": 36,
+   "ascent": 7,
+   "chars": [
+    "\ue015"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/card_passport.png",
+   "height": 40,
+   "ascent": 7,
+   "chars": [
+    "\ue016"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/panel_page_00.png",
+   "height": 222,
+   "ascent": 7,
+   "chars": [
+    "\ue017"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/panel_page_10.png",
+   "height": 222,
+   "ascent": 7,
+   "chars": [
+    "\ue018"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/panel_side.png",
+   "height": 206,
+   "ascent": 7,
+   "chars": [
+    "\ue019"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/panel_tag.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue01a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/panel_note.png",
+   "height": 78,
+   "ascent": 7,
+   "chars": [
+    "\ue01b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_big_normal.png",
+   "height": 26,
+   "ascent": 7,
+   "chars": [
+    "\ue01c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_big_main.png",
+   "height": 26,
+   "ascent": 7,
+   "chars": [
+    "\ue01d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_big_hover.png",
+   "height": 26,
+   "ascent": 7,
+   "chars": [
+    "\ue01e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_mid_normal.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue01f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_mid_main.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue020"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_mid_hover.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue021"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_small_normal.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue022"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_small_main.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue023"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_small_hover.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue024"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_row_row.png",
+   "height": 20,
+   "ascent": 7,
+   "chars": [
+    "\ue025"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_row_hover.png",
+   "height": 20,
+   "ascent": 7,
+   "chars": [
+    "\ue026"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_wide_normal.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue027"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_wide_main.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue028"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_wide_hover.png",
+   "height": 22,
+   "ascent": 7,
+   "chars": [
+    "\ue029"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_chip_normal.png",
+   "height": 20,
+   "ascent": 7,
+   "chars": [
+    "\ue02a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_chip_main.png",
+   "height": 20,
+   "ascent": 7,
+   "chars": [
+    "\ue02b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/button_chip_hover.png",
+   "height": 20,
+   "ascent": 7,
+   "chars": [
+    "\ue02c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/card_normal.png",
+   "height": 84,
+   "ascent": 7,
+   "chars": [
+    "\ue02d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/card_hover.png",
+   "height": 84,
+   "ascent": 7,
+   "chars": [
+    "\ue02e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/slot_empty.png",
+   "height": 48,
+   "ascent": 7,
+   "chars": [
+    "\ue02f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/slot_full.png",
+   "height": 48,
+   "ascent": 7,
+   "chars": [
+    "\ue030"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/slot_hover.png",
+   "height": 48,
+   "ascent": 7,
+   "chars": [
+    "\ue031"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/eq0.png",
+   "height": 11,
+   "ascent": 7,
+   "chars": [
+    "\ue032"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/eq1.png",
+   "height": 11,
+   "ascent": 7,
+   "chars": [
+    "\ue033"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/eq2.png",
+   "height": 11,
+   "ascent": 7,
+   "chars": [
+    "\ue034"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/eq3.png",
+   "height": 11,
+   "ascent": 7,
+   "chars": [
+    "\ue035"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_arrows.png",
+   "height": 80,
+   "ascent": 7,
+   "chars": [
+    "\ue036"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_bar.png",
+   "height": 66,
+   "ascent": 7,
+   "chars": [
+    "\ue037"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_bloom.png",
+   "height": 72,
+   "ascent": 7,
+   "chars": [
+    "\ue038"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_cabinet.png",
+   "height": 76,
+   "ascent": 7,
+   "chars": [
+    "\ue039"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_card_food.png",
+   "height": 40,
+   "ascent": 7,
+   "chars": [
+    "\ue03a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_card_games.png",
+   "height": 38,
+   "ascent": 7,
+   "chars": [
+    "\ue03b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_card_programme.png",
+   "height": 30,
+   "ascent": 7,
+   "chars": [
+    "\ue03c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_card_tour.png",
+   "height": 46,
+   "ascent": 7,
+   "chars": [
+    "\ue03d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_dj.png",
+   "height": 58,
+   "ascent": 7,
+   "chars": [
+    "\ue03e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_flamingo.png",
+   "height": 52,
+   "ascent": 7,
+   "chars": [
+    "\ue03f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_gate.png",
+   "height": 194,
+   "ascent": 7,
+   "chars": [
+    "\ue040"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_gate_s.png",
+   "height": 100,
+   "ascent": 7,
+   "chars": [
+    "\ue041"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_lifeguard.png",
+   "height": 82,
+   "ascent": 7,
+   "chars": [
+    "\ue042"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_lounger.png",
+   "height": 80,
+   "ascent": 7,
+   "chars": [
+    "\ue043"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_mole.png",
+   "height": 78,
+   "ascent": 7,
+   "chars": [
+    "\ue044"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_nebun.png",
+   "height": 70,
+   "ascent": 7,
+   "chars": [
+    "\ue045"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_palm.png",
+   "height": 140,
+   "ascent": 7,
+   "chars": [
+    "\ue046"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_palmlights.png",
+   "height": 112,
+   "ascent": 7,
+   "chars": [
+    "\ue047"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_parasol.png",
+   "height": 78,
+   "ascent": 7,
+   "chars": [
+    "\ue048"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_planet.png",
+   "height": 58,
+   "ascent": 7,
+   "chars": [
+    "\ue049"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_sofa.png",
+   "height": 54,
+   "ascent": 7,
+   "chars": [
+    "\ue04a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_speakers.png",
+   "height": 80,
+   "ascent": 7,
+   "chars": [
+    "\ue04b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_stall.png",
+   "height": 76,
+   "ascent": 7,
+   "chars": [
+    "\ue04c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_wheel0.png",
+   "height": 168,
+   "ascent": 7,
+   "chars": [
+    "\ue04d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_wheel1.png",
+   "height": 168,
+   "ascent": 7,
+   "chars": [
+    "\ue04e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_wheel2.png",
+   "height": 168,
+   "ascent": 7,
+   "chars": [
+    "\ue04f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_wheel3.png",
+   "height": 168,
+   "ascent": 7,
+   "chars": [
+    "\ue050"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:canvas/sprite_wheel_s.png",
+   "height": 105,
+   "ascent": 7,
+   "chars": [
+    "\ue051"
+   ]
+  }
+ ]
+}

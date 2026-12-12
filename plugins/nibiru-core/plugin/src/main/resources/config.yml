@@ -75,6 +75,10 @@ resource-pack:
   # Public https URL of the zip built with /nibiru pack build, and its SHA-1 (printed by the build). Empty = not sent.
   url: ""
   sha1: ""
+  # Packs made by other plugins, merged into /nibiru pack build after the modules: zips or folders, relative to
+  # plugins/NibiruCore. A missing one is skipped with a warning. [] = none.
+  include:
+    - ../BetterModel/build.zip
   # Kick players who decline the pack.
   required: false
   # MiniMessage text on the client's download prompt. Empty = vanilla prompt.

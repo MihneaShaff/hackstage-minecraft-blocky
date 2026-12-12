@@ -20,7 +20,7 @@ import java.util.Properties;
 /** Characters of the {@code ui:ui} font, from glyphs.properties (generated together with the pack). */
 final class Glyphs {
 
-    private static final Key FONT = Key.key("ui", "ui");
+    static final Key FONT = Key.key("ui", "ui");
     private static final int LINE = 9;
 
     private record Glyph(String text, int advance) {
@@ -31,6 +31,7 @@ final class Glyphs {
     }
 
     private final Map<String, Glyph> glyphs = new HashMap<>();
+    private final Map<String, Integer> advances = new HashMap<>();
     private final int mapWidth, mapHeight;
     private final double minX, minZ, maxX, maxZ;
 
@@ -53,6 +54,12 @@ final class Glyphs {
             String[] parts = v.toString().split(",");
             glyphs.put(name.toString(), new Glyph(Character.toString(Integer.parseInt(parts[0], 16)), Integer.parseInt(parts[1])));
         });
+        glyphs.values().forEach(g -> advances.put(g.text, g.advance));
+    }
+
+    /** Width of one of our characters, 0 for an unknown one. */
+    int advance(String character) {
+        return advances.getOrDefault(character, 0);
     }
 
     boolean has(String name) {
@@ -107,6 +114,11 @@ final class Glyphs {
         Glyph g = glyphs.get(kind + "." + y);
         line.append(space(x - half - cursor)).append(styled(g.text, pin.color));
         return x - half + g.advance;
+    }
+
+    /** Where a world position is on a site map of w x h pixels. */
+    int[] onMap(double x, double z, int w, int h) {
+        return new int[]{clamp((x - minX) / (maxX - minX) * w, 6, w - 7), clamp((z - minZ) / (maxZ - minZ) * h, 11, h - 4)};
     }
 
     private static int clamp(double v, int lo, int hi) {

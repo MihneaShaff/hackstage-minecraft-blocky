@@ -37,7 +37,7 @@ settings.title: Setări
 settings.hud: Bara de evenimente
 settings.effects: Sunete și titluri
 settings.language: Limba
-settings.auto: Ca în Minecraft
+settings.auto: Automat
 settings.save: Salvează
 settings.saved: "<green>Salvat.</green>"
 hud.live: "<red><b>LIVE</b></red> <white><title></white> <gray>·</gray> <yellow><place></yellow> <gray>· încă <left></gray>"
@@ -60,3 +60,9 @@ backstage.reset: Înapoi la program
 backstage.changed: "<gold>Modificat față de program</gold>"
 error.travel: "<red>Nu te pot duce acolo acum.</red>"
 error.gone: "<red>Nu mai există. Încearcă din nou din meniu.</red>"
+canvas.keys: "<#b68cff><white><key:key.sneak></white> = înapoi</#b68cff>"
+canvas.stamps: ștampile
+canvas.stamp.yes: "<green>✔ Ai ștampila</green>"
+canvas.stamp.no: "<gray>Îți lipsește ștampila</gray>"
+canvas.map.tip: "<gray>Pune mouse-ul pe un pin ca să vezi ce e acolo.</gray>"
+canvas.map.go: "<yellow>Click: du-mă acolo</yellow>"
