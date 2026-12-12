@@ -32,7 +32,7 @@ Files are in `plugins/NibiruCore/modules/ui/`:
 
 | File | What |
 |---|---|
-| `festival.yml` | Places, attractions, tour, food and the programme. **The 8 daily shows are sample content: replace them with the real line-up** |
+| `festival.yml` | Places, attractions, tour, food and the programme. **The 8 acts are invented caricatures; their times and places are placeholders** |
 | `menus.yml` | Welcome, main menu, games, food, help. Add your own menu here and open it with `open/<id>` |
 | `lang/ro.yml`, `lang/en.yml` | Every other text |
 | `config.yml` | When the welcome shows, event bar, reminder time, stamp distance |
