@@ -354,7 +354,7 @@ for i in range(6):
     b.model.material("floret", pic)
     box(b, p + [0, 3, 0], (8, 8, 8), "floret", (15, a, 0))
 
-b = start("vines", "Pergola underside, attach at top centre")
+b = start("vines", "Top centre, 0.02 blocks below a solid pergola for correct lighting")
 sway(b, 5.2)
 box(b, (0, -0.7, 0), (22, 1.4, 2), "#406031")
 for i in range(4):

@@ -12,6 +12,14 @@ models/<pack>/README.md        table: id, size in blocks, cubes, animations, whe
 ```
 Python needs `numpy` and `pillow`.
 
+## In-game checks
+
+[Client screenshots](preview-ingame/) show all 41 models on Paper 26.4 build 64 with BetterModel 3.9.0. The figures beside the entrance, palms and beach furniture are player-sized mannequins. The whack shots show the models and their animations in isolation.
+
+- BetterModel's generated ZIP declares resource pack formats up to 97. The 26.4 client uses 104. For local testing, accept the compatibility warning when enabling the ZIP.
+- A BetterModel dummy tracker at Bukkit yaw 180° faces north. Use that yaw to place the models with the local offsets given here. At yaw 0° the front faces south, so both horizontal offsets reverse.
+- On the test server with seven chunks of view distance, the wheel stopped animating at 56 blocks with the default `max-sight: -1`. Setting `max-sight: 112` restored motion at 60 blocks. Check this distance from the longest approach to the ride.
+
 ## Rules
 - 16 units = 1 block. The model stands on y = 0 with its anchor at the origin. Its front faces north (−Z).
 - Ids and bone names: lowercase `a-z0-9_`, unique across packs, prefixed as the pack README says.

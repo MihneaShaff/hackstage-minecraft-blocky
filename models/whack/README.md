@@ -12,5 +12,7 @@ Run `python3 models/whack/make.py` from the checkout with Pillow and NumPy insta
 
 Target sizes exclude the animated stars. All bone names start with the model ID. In cabinet coordinates, columns sit at x = −21, 0, 21 units and the three rows at (y, z) = (14, −20), (17, −2), (20, 16). Divide by 16 for blocks. Play pop for 180 ms, switch to looping idle, then play hit for 340 ms or hide for 200 ms before closing the tracker.
 
+`hit` and `hide` hold below the well floor until the tracker closes. For a north-facing cabinet use Bukkit yaw 180° on every BetterModel tracker and add the listed offsets directly to the cabinet centre. When rotating the cabinet, rotate the offsets by the change from 180°.
+
 ![Cabinet](preview/whack_cabinet.png)
 ![Gold mole](preview/bonus.png)

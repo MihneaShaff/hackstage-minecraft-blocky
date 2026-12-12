@@ -241,8 +241,10 @@ def target(name):
     for action, length, loop in [
         ("idle", 1, "loop"),
         ("pop", 0.18, "hold"),
-        ("hit", 0.34, "once"),
-        ("hide", 0.2, "once"),
+        # Keep the target below the deck until its tracker closes. Reverting
+        # to the bind pose would also make the unscaled hit stars visible.
+        ("hit", 0.34, "hold"),
+        ("hide", 0.2, "hold"),
     ]:
         a = m.animation(action, length, loop)
         a.scale(
@@ -257,12 +259,13 @@ def target(name):
             a.rotate(b, {0: (0, 0, -4), 0.5: (0, 0, 4), 1: (0, 0, -4)})
         elif action == "hit":
             a.scale(b, {0: (1,) * 3, 0.08: (1.1, 0.45, 1.1), 0.34: (0.8, 0.3, 0.8)})
-            a.move(b, {0: (0, 0, 0), 0.12: (0, 0, 0), 0.34: (0, -10, 0)})
+            a.move(b, {0: (0, 0, 0), 0.12: (0, 0, 0), 0.34: (0, -13, 0)})
         else:
-            down, up = (0, -15, 0), (0, 0, 0)
-            a.move(
-                b, {0: down, length: up} if action == "pop" else {0: up, length: down}
-            )
+            # Fit even the 15-unit crown under the well floor (y=13) in
+            # the back row (y=20), without crossing ground in front (y=14).
+            hidden, shown = (0, length) if action == "pop" else (length, 0)
+            a.move(b, {hidden: (0, -13, 0), shown: (0, 0, 0)})
+            a.scale(b, {hidden: (1, 0.35, 1), shown: (1, 1, 1)})
     assert not m.lint(), m.name
     print(m.name, m.cube_count())
     m.save(OUT / (m.name + ".bbmodel"))
