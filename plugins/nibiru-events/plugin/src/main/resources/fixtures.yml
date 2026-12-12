@@ -46,7 +46,8 @@ arrays:
     from: [-40, 0, 0]
     to: [40, 0, 0]
     groups: [pyro]
-    height: 44   # burst ~12 blocks above the stage roof
+    height: 36   # burst just above the roof line...
+    forward: 30  # ...over the front edge of the stage, in full view of the crowd
     diameter: 34
     spread: 2
 
@@ -165,7 +166,7 @@ fixtures:
 presets:
   skyline:
     - {target: fireworks-1, action: launch, shell: chrysanthemum, color: cyan}
-    - {target: fireworks-3, action: launch, shell: heart, color: pink, height: 50}
+    - {target: fireworks-3, action: launch, shell: heart, color: pink, height: 42}
     - {target: fireworks-5, action: launch, shell: chrysanthemum, color: cyan}
   midnight:
     - {target: wings, action: haze, density: 1.4, duration: 48b}
