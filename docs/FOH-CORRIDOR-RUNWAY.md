@@ -2,9 +2,9 @@
 
 [Installation and recovery](STAGE-OVERLAY.md) · [FX groups](STAGE-FX.md) · [Commands](EVENT-COMMANDS.md)
 
-![Tunnel cutaway, wing route and private cabin](img/stage/crew.png)
+North is up. The east wing mirrors the west.
 
-North is up. The diagram omits roofs for legibility. The east wing mirrors the west.
+> **0.7.6 change:** the closed black tunnel between FOH and the runway was removed (organizers found it ugly). The crew corridor is again an **open fenced lane**, like the pit: iron bars on both sides with sea lanterns every 8 blocks and the `stage_lane` mesh pieces. The stage wings stay.
 
 ## Live upgrade
 
