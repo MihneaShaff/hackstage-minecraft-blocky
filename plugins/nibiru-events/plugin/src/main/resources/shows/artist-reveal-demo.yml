@@ -20,7 +20,7 @@ cues:
     source: record
   - at: 1
     type: title
-    title: "<gradient:#ff4fd8:#7a5cff><b>NIBIRU</b></gradient>"
+    title: "<gradient:#ff4fd8:#7a5cff><b>NEBUNIRU</b></gradient>"
     subtitle: "<gray>prezinta...</gray>"
     stay: 4s
 
@@ -93,7 +93,7 @@ cues:
   - at: 0:35.5
     type: title
     title: "<gradient:#ffd166:#ff4fd8><b>NUMELE ARTISTULUI</b></gradient>"
-    subtitle: "<white>LIVE pe NIBIRU Arena</white> <gray>• 17 iulie</gray>"
+    subtitle: "<white>LIVE pe NEBUNIRU Arena</white> <gray>• 17 iulie</gray>"
     fade-in: 0.2s
     stay: 6s
     fade-out: 1s
@@ -130,7 +130,7 @@ cues:
   # ---------------------------------------------------------------- call to action
   - at: 0:50
     type: message
-    text: "<gradient:#ff4fd8:#7a5cff><b>NIBIRU</b></gradient> <white>Biletele pentru concertul real sunt pe</white> <click:open_url:'https://example.com/bilete'><u><aqua>site</aqua></u></click><white>!</white>"
+    text: "<gradient:#ff4fd8:#7a5cff><b>NEBUNIRU</b></gradient> <white>Biletele pentru concertul real sunt pe</white> <click:open_url:'https://example.com/bilete'><u><aqua>site</aqua></u></click><white>!</white>"
   # Exemplu de integrare: un alt plugin poate da o recompensa fiecarui jucator din public.
   # - at: 0:52
   #   type: command

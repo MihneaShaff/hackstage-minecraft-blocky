@@ -72,7 +72,7 @@ final class FxCommands implements Listener {
     private record Button(Material icon, String name, Consumer<Player> action) {}
 
     private final class Desk implements InventoryHolder {
-        private final Inventory inventory = Bukkit.createInventory(this, 54, Text.mm("<dark_purple><bold>NIBIRU</bold> / Live FX"));
+        private final Inventory inventory = Bukkit.createInventory(this, 54, Text.mm("<dark_purple><bold>NEBUNIRU</bold> / Live FX"));
         private final Map<Integer, Button> slots = new HashMap<>();
 
         Desk() { home(0); }

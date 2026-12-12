@@ -56,7 +56,7 @@ public final class StagePlayback {
                     .orElse("— BPM") + " / " + Durations.clock(tick / 20) + " / Next: "
                     + next.map(c -> c.type() + " " + c.string("target").orElse(c.string("name").orElse(""))
                             + " @ " + Durations.clock(c.atTick() / 20)).orElse("—");
-        }).orElse("NIBIRU / Standby");
+        }).orElse("NEBUNIRU / Standby");
     }
 
     public String control(String action) {

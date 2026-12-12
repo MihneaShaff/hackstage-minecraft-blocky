@@ -50,7 +50,7 @@ final class PhotoBooth {
         ItemStack gift = new ItemStack(Material.FILLED_MAP);
         MapMeta meta = (MapMeta) gift.getItemMeta();
         meta.setMapView(map);
-        meta.displayName(Text.mm("<gold>NIBIRU</gold> | " + player.getName()));
+        meta.displayName(Text.mm("<gold>NEBUNIRU</gold> | " + player.getName()));
         gift.setItemMeta(meta);
         if (!player.getInventory().containsAtLeast(gift, 1) && !player.getInventory().addItem(gift).isEmpty()) {
             player.sendMessage(Text.prefixed("Fa loc in inventar si incearca din nou."));
@@ -107,7 +107,7 @@ final class PhotoBooth {
         g.fillRect(39, y + 15, 5, 15);
         g.fillRect(84, y + 15, 5, 15);
         g.dispose();
-        PixelFont.draw(image, "NIBIRU", 29, 7, 2, 0xffffe66a);
+        PixelFont.draw(image, "NEBUNIRU", 29, 7, 2, 0xffffe66a);
         PixelFont.draw(image, PixelFont.normalize(name), 64 - PixelFont.width(name) / 2, 111, 1, 0xffffffff);
         return image;
     }

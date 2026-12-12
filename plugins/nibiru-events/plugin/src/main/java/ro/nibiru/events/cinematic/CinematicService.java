@@ -403,6 +403,9 @@ public final class CinematicService implements Listener {
         if (session == null || session.ending() || !session.isCamera(event.getSpectatorTarget())) {
             return;
         }
+        if (session.recovering()) {
+            return; // the camera entity died, not a SHIFT: the session makes a new one and looks through it again
+        }
         if (!session.spec.skippable()) {
             event.setCancelled(true);
             return;

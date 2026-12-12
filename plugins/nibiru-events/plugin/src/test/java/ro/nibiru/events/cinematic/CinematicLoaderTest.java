@@ -48,7 +48,7 @@ class CinematicLoaderTest {
                       - {anchor: stage_front, offset: [0, 5, 10], look-at: stage_center, look-offset: [0, 4, 0]}
                     text:
                       - {at: 1s, title: "NIBIRU", subtitle: "hello", fade-in: 0.2s, stay: 2s, fade-out: 0.4s}
-                      - {at: 3s, lower: "line", for: 2s, style: bossbar, color: pink}
+                      - {at: 3s, lower: "line", for: 2s, side: right, color: pink}
                     actions:
                       - {at: 0s, show: mega-demo}
                       - {at: 1s, fixture: [flames, co2], action: fire, pattern: chase, height: 9}
@@ -82,7 +82,7 @@ class CinematicLoaderTest {
         var title = assertInstanceOf(CinematicSpec.Title.class, one.texts().get(0));
         assertEquals(0.2, title.fadeIn(), 1e-9);
         var lower = assertInstanceOf(CinematicSpec.Lower.class, one.texts().get(1));
-        assertTrue(lower.bossbar());
+        assertTrue(lower.right());
         assertEquals("pink", lower.color());
 
         var fixture = assertInstanceOf(CinematicSpec.Fixture.class, one.actions().get(1));

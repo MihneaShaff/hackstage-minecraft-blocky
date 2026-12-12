@@ -187,7 +187,7 @@ public final class ScreenService implements Listener {
             playlist.add(slide(raw));
         }
         if (playlist.isEmpty()) {
-            playlist.add(new Slides.Slide("pulse", Map.of("text", section.getBoolean("stage-only") ? "ARENA A" : "NIBIRU"), Duration.ofSeconds(10)));
+            playlist.add(new Slides.Slide("pulse", Map.of("text", section.getBoolean("stage-only") ? "ARENA A" : "NEBUNIRU"), Duration.ofSeconds(10)));
         }
         int fps = Math.max(1, Math.min(maxFps, section.getInt("fps", 2)));
         var screen = new Screen(id, anchor, offset, width, height, List.copyOf(playlist), fps, section.getBoolean("double-sided", id.startsWith("brand-")));

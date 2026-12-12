@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 /** Texte pentru jucatori, in format MiniMessage (https://docs.advntr.dev/minimessage/format.html). */
 public final class Text {
 
-    public static final String PREFIX = "<gradient:#ff4fd8:#7a5cff><b>NIBIRU</b></gradient> <dark_gray>»</dark_gray> ";
+    public static final String PREFIX = "<gradient:#ff4fd8:#7a5cff><b>NEBUNIRU</b></gradient> <dark_gray>»</dark_gray> ";
 
     private static final MiniMessage MINI = MiniMessage.miniMessage();
 

@@ -32,7 +32,7 @@ final class PointsPopup {
         Location at = fixed != null ? fixed : inFront(viewer, camera, 0);
         display = Actors.text(plugin, at, false, List.of(viewer), fixed != null ? 3 : teleportTicks);
         String label = spec.label().isBlank() ? "" : "\n<gray>" + spec.label() + "</gray>";
-        display.text(Text.mm("<#ffd05a><b>+" + spec.amount() + "</b></#ffd05a> <white>puncte NIBIRU</white>" + label));
+        display.text(Text.mm("<#ffd05a><b>+" + spec.amount() + "</b></#ffd05a> <white>puncte NEBUNIRU</white>" + label));
         var transform = display.getTransformation();
         transform.getScale().set(0.2f);
         display.setTransformation(transform);

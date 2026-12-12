@@ -96,7 +96,7 @@ public final class Slides {
     /** Resolve once per sample so unchanged live text needs no pixel or tile work. */
     static String liveText(Slide slide, Context ctx) {
         return switch (slide.type()) {
-            case "clock" -> slide.string("label", "NIBIRU") + "\n" + CLOCK.format(ctx.now().atZone(ctx.zone()));
+            case "clock" -> slide.string("label", "NEBUNIRU") + "\n" + CLOCK.format(ctx.now().atZone(ctx.zone()));
             case "now-playing" -> ctx.nowPlaying();
             case "next-event", "next-stage" -> {
                 var next = slide.type().equals("next-stage") ? ctx.nextStage() : ctx.nextEvent();
@@ -105,7 +105,7 @@ public final class Slides {
                         .orElseGet(() -> {
                             String empty = slide.string("empty", "Ne vedem diseara");
                             // Existing installations keep their old screens.yml on upgrade.
-                            return slide.type().equals("next-stage") && empty.equalsIgnoreCase("NIBIRU") ? "ARENA A" : empty;
+                            return slide.type().equals("next-stage") && empty.equalsIgnoreCase("NEBUNIRU") ? "ARENA A" : empty;
                         });
             }
             default -> null;
