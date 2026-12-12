@@ -1,19 +1,23 @@
-plugins { java }
+plugins {
+    java
+    // The canvas sends its own packets, so it needs the server's own classes and not just the API.
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
+}
 
 group = "ro.nibiru"
-version = "0.1.0"
+version = "0.2.0"
 
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
 }
 
-val paper = "io.papermc.paper:paper-api:26.4.build.64-alpha"
+val paper = "26.4.build.64-alpha"
 
 dependencies {
-    compileOnly(paper)
+    paperweight.paperDevBundle(paper)
     compileOnly("ro.nibiru:nibiru-core-api:0.4.0")
-    testImplementation(paper)
+    testImplementation("io.papermc.paper:paper-api:$paper")
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

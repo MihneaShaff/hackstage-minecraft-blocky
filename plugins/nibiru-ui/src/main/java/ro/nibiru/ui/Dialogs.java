@@ -31,7 +31,7 @@ final class Dialogs {
                         .pause(false)
                         // The window stays until the server answers with the next one, so menus switch without a flash.
                         .afterAction(DialogBase.DialogAfterAction.NONE)
-                        .body(s.body().stream().map(b -> DialogBody.plainMessage(b.text(), b.width())).toList())
+                        .body(s.body().stream().map(b -> DialogBody.plainMessage(b.all(), b.width())).toList())
                         .inputs(s.inputs().stream().map(Dialogs::input).toList())
                         .build())
                 .type(DialogType.multiAction(s.buttons().stream().map(Dialogs::button).toList(), button(s.exit()), s.columns()));

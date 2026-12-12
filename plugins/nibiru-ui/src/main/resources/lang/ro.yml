@@ -60,3 +60,9 @@ backstage.reset: Înapoi la program
 backstage.changed: "<gold>Modificat față de program</gold>"
 error.travel: "<red>Nu te pot duce acolo acum.</red>"
 error.gone: "<red>Nu mai există. Încearcă din nou din meniu.</red>"
+canvas.keys: "<dark_gray><aqua><key:key.sneak></aqua> înapoi</dark_gray>"
+canvas.stamps: ștampile
+canvas.stamp.yes: "<green>✔ Ai ștampila</green>"
+canvas.stamp.no: "<gray>Îți lipsește ștampila</gray>"
+canvas.map.tip: "<gray>Pune mouse-ul pe un pin ca să vezi ce e acolo.</gray>"
+canvas.map.go: "<yellow>Click: du-mă acolo</yellow>"
