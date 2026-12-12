@@ -3,8 +3,8 @@
 welcome:
   # first = only until the player has seen it once, always = every join, never
   show: first
-  # The welcome window waits for the resource pack, but never longer than this.
-  max-wait-seconds: 12
+  # The welcome window waits until the player answers the texture-pack question, but never longer than this.
+  max-wait-seconds: 90
 
 hud:
   # Event bar at the top: what is live now or what starts next.
