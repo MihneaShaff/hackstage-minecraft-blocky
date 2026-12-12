@@ -14,7 +14,7 @@ RES = ROOT / "plugins/nibiru-events/plugin/src/main/resources"
 COLORS = dict(polished_blackstone_wall="#403955", polished_blackstone="#352d47", polished_deepslate="#424458", black_concrete="#231d34",
               sea_lantern="#acffff", magenta_stained_glass="#ff5fb0", cyan_stained_glass="#43e0ff",
               black_stained_glass="#3f455f", purple_stained_glass="#622da4", iron_bars="#98a4bd",
-              ochre_froglight="#ffd88a", polished_blackstone_stairs="#766e89")
+              ochre_froglight="#ffd88a", polished_blackstone_stairs="#766e89", smooth_stone="#9c9ca3")
 SCALE = 13
 WIDTH = 2112
 
