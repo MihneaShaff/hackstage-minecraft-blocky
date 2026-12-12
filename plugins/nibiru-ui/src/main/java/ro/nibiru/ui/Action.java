@@ -16,7 +16,9 @@ public record Action(Verb verb, String arg) {
     enum Verb {
         OPEN, PLACE, GO, SHOW, REMIND, ROULETTE, TOUR, SAVE, SET, CLOSE,
         // organisers only
-        MANAGE, START, STOP, LATER, EARLIER, RESET, ANNOUNCE;
+        MANAGE, START, STOP, LATER, EARLIER, RESET, ANNOUNCE,
+        // show control
+        PICK, PLAY, HALT, BLACKOUT, PRESS, COLOR, PATTERN, SCREENS;
 
         boolean backstage() {
             return ordinal() >= MANAGE.ordinal();

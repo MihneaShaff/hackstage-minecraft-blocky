@@ -20,8 +20,11 @@ import java.util.Optional;
  */
 final class Schedule {
 
-    /** {@code daily} repeats every day, {@code once} runs a single time; exactly one is set. */
-    record Show(String id, Words title, Words about, String place, String icon, LocalTime daily, LocalDateTime once, Duration length) {
+    /**
+     * {@code daily} repeats every day, {@code once} runs a single time; exactly one is set. {@code stage} is the
+     * NibiruEvents show that starts with it, or null.
+     */
+    record Show(String id, Words title, Words about, String place, String icon, LocalTime daily, LocalDateTime once, Duration length, String stage) {
     }
 
     /** One run of a show. {@code planned} is the start from the file and stays the same when organisers move it. */

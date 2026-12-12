@@ -13,9 +13,9 @@ import java.time.Instant;
 import java.util.List;
 
 /** The module's files: copied out of the jar once, then owned by the server. */
-record Content(YamlConfiguration config, Festival festival, Lang lang) {
+record Content(YamlConfiguration config, Festival festival, Lang lang, Desk desk) {
 
-    private static final List<String> FILES = List.of("config.yml", "festival.yml", "menus.yml", "lang/ro.yml", "lang/en.yml");
+    private static final List<String> FILES = List.of("config.yml", "festival.yml", "menus.yml", "desk.yml", "lang/ro.yml", "lang/en.yml");
 
     static Content load(Path folder, Glyphs glyphs) throws IOException, Festival.Invalid {
         for (String file : FILES) {
@@ -28,7 +28,8 @@ record Content(YamlConfiguration config, Festival festival, Lang lang) {
         config.setDefaults(parse("config.yml", bundledText("config.yml")));
         ro.setDefaults(parse("ro.yml", bundledText("lang/ro.yml")));
         en.setDefaults(parse("en.yml", bundledText("lang/en.yml")));
-        return new Content(config, Festival.load(read(folder, "festival.yml"), read(folder, "menus.yml"), glyphs), new Lang(ro, en));
+        return new Content(config, Festival.load(read(folder, "festival.yml"), read(folder, "menus.yml"), glyphs), new Lang(ro, en),
+                Desk.load(read(folder, "desk.yml")));
     }
 
     private static YamlConfiguration read(Path folder, String file) throws IOException, Festival.Invalid {

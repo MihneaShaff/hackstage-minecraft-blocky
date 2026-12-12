@@ -1,0 +1,47 @@
+# The show control page (Backstage > Show control, or a right-click on the light desk). Apply changes with /nibiru ui reload.
+# A click can only reach what is listed here. Rows and actions are those of NibiruEvents: fixtures.yml, docs/SHOW-CONTROL.md.
+# Names have to fit a small button: about 9 letters.
+
+# START plays the chosen one. Shows that NibiruEvents has but this list doesn't come after these.
+shows:
+  arena-main: {name: {ro: "Plajă pe Nibiru", en: "Plajă pe Nibiru"}}
+
+# One click, one look (at most 5). They replace each other, but never a running show: that one needs STOP first.
+looks:
+  arena-opener: {name: {ro: Intrare, en: Opener}, hint: {ro: "16 s: scena se trezește, fără foc", en: "16 s: the stage wakes up, no fire"}}
+  arena-drop: {name: {ro: Drop, en: Drop}, hint: {ro: "12 s: tot ce avem, din prima secundă", en: "12 s: everything we have, from the first second"}}
+  arena-calm: {name: {ro: Calm, en: Calm}, hint: {ro: "20 s: un reflector și podeaua violet", en: "20 s: one spot and a violet floor"}}
+  arena-finale: {name: {ro: Final, en: Finale}, hint: {ro: "20 s: salve, foc, apoi întuneric", en: "20 s: salvos, fire, then dark"}}
+  arena-ambience: {name: {ro: Pauză, en: Break}, hint: {ro: "Lumini lente între concerte, până la o oră", en: "Slow lights between acts, up to an hour"}}
+
+# The current colour goes into every button below that doesn't name its own (at most 6).
+colors:
+  pink: {color: '#ff5fb0', name: {ro: Roz, en: Pink}}
+  violet: {color: '#7a3bd0', name: {ro: Violet, en: Violet}}
+  gold: {color: '#f5b014', name: {ro: Auriu, en: Gold}}
+  cyan: {color: '#43e0ff', name: {ro: Turcoaz, en: Cyan}}
+  warm: {color: '#ffe2a6', name: {ro: Cald, en: Warm}}
+  white: {color: '#ffffff', name: {ro: Alb, en: White}}
+
+# The manual desk (at most 7).
+# hit    = one pass over the row in the chosen pattern
+# toggle = on until the next click; the steps under do: run together
+# flash  = six flashes, never more than 3 a second, not for players who turned effects off
+controls:
+  flames:
+    {kind: hit, targets: [flames], do: [{action: fire, height: 9}], name: {ro: Flăcări, en: Flames}, hint: {ro: "Un rând de flăcări, în tiparul ales", en: "One row of flames, in the chosen pattern"}}
+  co2:
+    {kind: hit, targets: [co2, co2-dj], do: [{action: blast, duration: 1s, height: 10}], name: {ro: CO2, en: CO2}, hint: {ro: "Jeturi reci, în tiparul ales", en: "Cold jets, in the chosen pattern"}}
+  fireworks:
+    {kind: hit, targets: [fireworks], do: [{action: launch, shell: chrysanthemum, flight: 1.2s}], name: {ro: Artificii, en: Rockets}, hint: {ro: "O salvă în culoarea aleasă", en: "A salvo in the chosen colour"}}
+  lasers:
+    {kind: toggle, targets: [lasers, laser-center], name: {ro: Lasere, en: Lasers}, hint: {ro: "Aprinde sau stinge laserele", en: "Lasers on or off"},
+     do: [{action: "on", beams: 4, spread: 36, pitch: -4}, {action: sweep, from-yaw: -26, to-yaw: 26, from-pitch: -10, to-pitch: 2, period: 2s, duration: 30m}]}
+  heads:
+    {kind: toggle, targets: [heads, heads-side], name: {ro: Lumini, en: Lights}, hint: {ro: "Aprinde sau stinge capetele mobile", en: "Moving heads on or off"},
+     do: [{action: "on", pitch: 20}, {action: sweep, from-yaw: -24, to-yaw: 24, from-pitch: 14, to-pitch: 30, period: 3s, duration: 30m}]}
+  floor:
+    {kind: toggle, targets: [heads-floor, spots-foh], name: {ro: Podea, en: Floor}, hint: {ro: "Lumini de jos în sus și reflectoarele din FOH", en: "Up-lights and the two FOH spots"},
+     do: [{action: "on"}]}
+  strobes:
+    {kind: flash, targets: [strobes, blinders], do: [{action: flash, time: 0.1s, color: '#ffffff'}], name: {ro: Strob, en: Strobes}, hint: {ro: "Șase flash-uri, lent (sub 3 pe secundă)", en: "Six flashes, slow (under 3 a second)"}}

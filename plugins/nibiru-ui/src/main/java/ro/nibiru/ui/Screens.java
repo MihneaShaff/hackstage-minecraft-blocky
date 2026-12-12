@@ -20,9 +20,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /** Builds every window from the content and one {@link Viewer}. No Bukkit calls. */
 final class Screens {
@@ -37,13 +39,17 @@ final class Screens {
     private final Lang lang;
     private final Glyphs glyphs;
     private final ZoneId zone;
+    private final Desk desk;
+    private final Supplier<Desk.State> switches;
 
-    Screens(Festival festival, Schedule schedule, Lang lang, Glyphs glyphs, ZoneId zone) {
+    Screens(Festival festival, Schedule schedule, Lang lang, Glyphs glyphs, ZoneId zone, Desk desk, Supplier<Desk.State> switches) {
         this.festival = festival;
         this.schedule = schedule;
         this.lang = lang;
         this.glyphs = glyphs;
         this.zone = zone;
+        this.desk = desk;
+        this.switches = switches;
     }
 
     /** The screen behind {@code open/<id>}, or empty if there is none (or it's not for this viewer). */
@@ -54,6 +60,7 @@ final class Screens {
             case "passport" -> passport(v);
             case "settings" -> settings(v);
             case "backstage" -> v.organiser() ? backstage(v) : null;
+            case "control" -> v.organiser() ? control(switches.get(), v) : null;
             default -> {
                 Festival.Menu menu = festival.menus().get(id);
                 yield menu == null ? null : menu(menu, v);
@@ -276,6 +283,7 @@ final class Screens {
     private Screen backstage(Viewer v) {
         List<Button> buttons = new ArrayList<>();
         buttons.add(new Button(label(v, "mega", text(v, "backstage.announce").color(NamedTextColor.GOLD)), null, BODY, Action.of(Verb.ANNOUNCE)));
+        buttons.add(new Button(label(v, "disco", text(v, "control.title").color(NamedTextColor.GOLD)), null, BODY, Action.of(Verb.OPEN, "control")));
         // Every show once, whichever run is live or next.
         festival.shows().keySet().stream().map(id -> schedule.current(id, v.now())).flatMap(Optional::stream)
                 .sorted(Comparator.comparing(Slot::start)).forEach(s -> buttons.add(row(s, v, Verb.MANAGE)));
@@ -288,6 +296,9 @@ final class Screens {
             List<Body> body = new ArrayList<>();
             body.add(new Body(when(s, v), BODY));
             if (s.changed()) body.add(new Body(text(v, "backstage.changed"), BODY));
+            if (s.show().stage() != null) {
+                body.add(new Body(lang.get(v.romanian(), "backstage.show", Placeholder.component("title", showName(s.show().stage(), switches.get(), v))), BODY));
+            }
             List<Button> buttons = new ArrayList<>();
             boolean live = s.live(v.now());
             buttons.add(new Button(label(v, live ? "close" : "live", text(v, live ? "backstage.stop" : "backstage.start")), null, HALF, Action.of(live ? Verb.STOP : Verb.START, id)));
@@ -302,6 +313,69 @@ final class Screens {
         return new Screen("announce", title(v, "mega", text(v, "backstage.announce")), List.of(),
                 List.of(new Input.Text("message", text(v, "backstage.message"), 100)),
                 List.of(new Button(label(v, "mega", text(v, "backstage.send")), null, WIDE, Action.of(Verb.ANNOUNCE, "send"))), 1, back(v, "backstage"));
+    }
+
+    // ------------------------------------------------------------------ show control
+
+    /** The state the page was last asked to show. */
+    Desk.State switches() {
+        return switches.get();
+    }
+
+    Desk desk() {
+        return desk;
+    }
+
+    Screen control(Desk.State now, Viewer v) {
+        Stage.Running on = now.running();
+        Component line = !now.ready() ? text(v, "control.missing") : on == null ? text(v, "control.free")
+                : lang.get(v.romanian(), "control.running", Placeholder.component("title", showName(on.id(), now, v)),
+                Placeholder.unparsed("at", timer(on.at())), Placeholder.unparsed("length", timer(on.length())));
+        List<Button> buttons = new ArrayList<>();
+        buttons.add(new Button(label(v, "stage", showName(now.picked(), now, v).colorIfAbsent(NamedTextColor.WHITE)), text(v, "control.hint.pick"), THIRD,
+                Action.of(Verb.PICK, following(now))));
+        buttons.add(new Button(label(v, "play", text(v, "control.start").color(NamedTextColor.WHITE)), text(v, "control.hint.start"), THIRD, Action.of(Verb.PLAY)));
+        buttons.add(new Button(text(v, "control.stop").color(NamedTextColor.RED), text(v, "control.hint.stop"), THIRD, Action.of(Verb.HALT)));
+        buttons.add(new Button(text(v, "control.blackout").color(NamedTextColor.GRAY), text(v, "control.hint.blackout"), THIRD, Action.of(Verb.BLACKOUT)));
+        desk.looks().values().forEach(l -> buttons.add(toggle(l.name(), l.hint(), Action.of(Verb.PLAY, l.id()), on != null && on.id().equals(l.id()), v)));
+        desk.colors().values().forEach(c -> buttons.add(new Button(Lang.parse(c.name().in(v.romanian())).color(c.color()),
+                lang.get(v.romanian(), "control.hint.color", Placeholder.component("color", Lang.parse(c.name().in(v.romanian())).color(c.color()))),
+                THIRD, Action.of(Verb.COLOR, c.id()))));
+        desk.controls().values().forEach(c -> buttons.add(toggle(c.name(), c.hint(), Action.of(Verb.PRESS, c.id()), now.lit().contains(c.id()), v)));
+        for (String p : Desk.PATTERNS) {
+            buttons.add(toggle(text(v, "control.pattern." + p), text(v, "control.hint.pattern"), Action.of(Verb.PATTERN, p), p.equals(now.pattern())));
+        }
+        for (String s : Desk.SCREENS) {
+            buttons.add(toggle(text(v, "control.screen." + s), text(v, "control.hint.screen"), Action.of(Verb.SCREENS, s), s.equals(now.screens())));
+        }
+        return new Screen("control", title(v, "disco", text(v, "control.title")), List.of(new Body(line, BODY)), List.of(), buttons, 3, back(v, "backstage"));
+    }
+
+    private static Button toggle(Words name, Words hint, Action action, boolean on, Viewer v) {
+        return toggle(Lang.parse(name.in(v.romanian())), hint == null ? null : Lang.parse(hint.in(v.romanian())), action, on);
+    }
+
+    private static Button toggle(Component name, Component hint, Action action, boolean on) {
+        return new Button(name.color(on ? NamedTextColor.YELLOW : NamedTextColor.WHITE), hint, THIRD, action);
+    }
+
+    /** Our own name for a show, the engine's if it isn't in desk.yml. */
+    private Component showName(String id, Desk.State now, Viewer v) {
+        Desk.Look known = desk.shows().getOrDefault(id, desk.looks().get(id));
+        if (known != null) return Lang.parse(known.name().in(v.romanian()));
+        return Component.text(now.shows().stream().filter(s -> s.id().equals(id)).map(Stage.Show::name).findFirst().orElse(id));
+    }
+
+    /** The show after the chosen one: first those of desk.yml, then whatever else NibiruEvents has. */
+    private String following(Desk.State now) {
+        Set<String> all = new LinkedHashSet<>(desk.shows().keySet());
+        now.shows().stream().map(Stage.Show::id).filter(id -> !desk.looks().containsKey(id) && id.matches("[a-z0-9_-]{1,64}")).forEach(all::add);
+        List<String> order = List.copyOf(all);
+        return order.get((order.indexOf(now.picked()) + 1) % order.size());
+    }
+
+    private static String timer(int seconds) {
+        return seconds / 60 + ":" + (seconds % 60 < 10 ? "0" : "") + seconds % 60;
     }
 
     // ------------------------------------------------------------------ helpers
@@ -367,6 +441,9 @@ final class Screens {
                 for (int i = 0; i < festival.tour().size(); i++) all.add(tour(i, v));
                 for (int i = 0; i < festival.foods().size(); i++) all.add(roulette(i, v));
                 all.add(announce(v));
+                String show = desk.shows().keySet().iterator().next(), look = desk.looks().keySet().iterator().next();
+                all.add(control(new Desk.State(true, List.of(new Stage.Show(show, show), new Stage.Show("other", "Another show")), "other",
+                        new Stage.Running(look, look, 7, 16), desk.controls().keySet(), desk.colors().keySet().iterator().next(), "chase", "wave"), v));
             }
         }
         return all;

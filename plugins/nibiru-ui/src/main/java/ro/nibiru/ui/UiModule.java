@@ -21,14 +21,17 @@ import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.block.Block;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerResourcePackStatusEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.plugin.java.JavaPlugin;
 import ro.nibiru.core.api.NibiruCoreApi;
 import ro.nibiru.core.api.clock.WallTask;
@@ -42,9 +45,13 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -58,6 +65,10 @@ final class UiModule implements NibiruModule, Listener {
     private static final String USE = "nibiru.ui.use", TRAVEL = "nibiru.ui.travel";
     private static final Duration SECOND = Duration.ofSeconds(1), FIVE_MINUTES = Duration.ofMinutes(5);
     private static final long CLICK_GAP_MILLIS = 120, TOUR_LOOK_AROUND_TICKS = 80;
+    /** The light desk, as a core point: {@code /nibiru ui desk} sets it, {@code /wp} lists and deletes it. */
+    private static final String DESK_POINT = "showdesk";
+    private static final double DESK_REACH = 2;
+    private static final int DESK_LOOK = 6, LATE_START_SECONDS = 30;
 
     private final JavaPlugin plugin;
     private final Glyphs glyphs = new Glyphs();
@@ -66,6 +77,8 @@ final class UiModule implements NibiruModule, Listener {
     private final Map<UUID, Instant> welcomeBy = new HashMap<>();
     /** Counts travels per player, so a tour window that is still waiting is dropped once they go elsewhere. */
     private final Map<UUID, Integer> journey = new HashMap<>();
+    /** Programme runs that already had their stage show. */
+    private final Set<String> launched = new HashSet<>();
 
     private NibiruCoreApi api;
     private Path folder;
@@ -75,6 +88,7 @@ final class UiModule implements NibiruModule, Listener {
     private Screens screens;
     private Pages pages;
     private Canvas canvas;
+    private ShowControl control;
     private WallTask pulse;
     private PackHost packHost;
     private Instant lastPulse;
@@ -93,6 +107,7 @@ final class UiModule implements NibiruModule, Listener {
         this.api = api;
         folder = api.moduleDataFolder(id());
         guests = new Guests(api, id());
+        control = new ShowControl(plugin, api.clock(), p -> guests.settings(p).effects(), this::headline);
         try {
             api.resourcePack().contribute(id(), Content.extractPack(folder));
             load();
@@ -125,6 +140,7 @@ final class UiModule implements NibiruModule, Listener {
             }
         });
         for (Player p : Bukkit.getOnlinePlayers()) arrive(p);
+        control.pulse();
         lastPulse = api.clock().now();
         pulse = api.clock().every(plugin, lastPulse, SECOND, this::pulse);
     }
@@ -133,6 +149,7 @@ final class UiModule implements NibiruModule, Listener {
     public void disable() {
         HandlerList.unregisterAll(this);
         if (pulse != null) pulse.cancel();
+        if (control != null) control.close();
         if (packHost != null) packHost.close();
         if (canvas != null) canvas.shutdown();
         bars.forEach((id, bar) -> {
@@ -158,7 +175,8 @@ final class UiModule implements NibiruModule, Listener {
         fresh.forgetOld(api.clock().now());
         content = loaded;
         schedule = fresh;
-        screens = new Screens(loaded.festival(), fresh, loaded.lang(), glyphs, api.clock().zone());
+        screens = new Screens(loaded.festival(), fresh, loaded.lang(), glyphs, api.clock().zone(), loaded.desk(), control::state);
+        control.use(loaded.desk());
         pages = new Pages(loaded.festival(), loaded.lang(), glyphs, screens);
         guests.artAllowed(!loaded.config().getString("art", "auto").equals("never"));
         if (packHost != null) packHost.close();
@@ -237,8 +255,18 @@ final class UiModule implements NibiruModule, Listener {
                 show(player, screens.open("settings", guests.viewer(player)));
             }
             case MANAGE -> show(player, screens.manage(arg, v));
-            case START -> change(player, arg, schedule.startNow(arg, v.now()));
-            case STOP -> change(player, arg, schedule.stopNow(arg, v.now()));
+            case START -> {
+                boolean started = schedule.startNow(arg, v.now());
+                // The programme moves either way. If the stage was busy or has no such show, say so.
+                if (started) launch(v.now()).ifPresent(a -> player.sendActionBar(answer(a, v.romanian())));
+                change(player, arg, started);
+            }
+            case STOP -> {
+                boolean stopped = schedule.stopNow(arg, v.now());
+                Stage.Running on = control.state().running();
+                if (stopped && on != null && schedule.show(arg).filter(s -> on.id().equals(s.stage())).isPresent()) control.stop();
+                change(player, arg, stopped);
+            }
             case LATER -> change(player, arg, schedule.shift(arg, FIVE_MINUTES, v.now()));
             case EARLIER -> change(player, arg, schedule.shift(arg, FIVE_MINUTES.negated(), v.now()));
             case RESET -> change(player, arg, schedule.reset(arg));
@@ -247,7 +275,73 @@ final class UiModule implements NibiruModule, Listener {
                 if (!arg.equals("send")) show(player, Optional.of(screens.announce(v)));
                 else if (message != null && !message.isBlank()) announce(player, message.strip());
             }
+            case PICK, PLAY, HALT, BLACKOUT, PRESS, COLOR, PATTERN, SCREENS -> desk(player, v, action);
         }
+    }
+
+    // ------------------------------------------------------------------ show control
+
+    /** One press on the show control page. The argument only ever picks an entry of desk.yml or a loaded show. */
+    private void desk(Player player, Viewer v, Action action) {
+        String arg = action.arg();
+        switch (action.verb()) {
+            case PICK -> control.pick(arg);
+            case PLAY -> {
+                ShowControl.Answer answer = control.play(arg);
+                player.sendActionBar(answer(answer, v.romanian()));
+                if (answer == ShowControl.Answer.OK) plugin.getLogger().info(player.getName() + " started the show '" + control.state().running().id() + "'");
+            }
+            case HALT -> {
+                control.stop();
+                plugin.getLogger().info(player.getName() + " stopped the stage");
+            }
+            case BLACKOUT -> control.blackout();
+            case PRESS -> control.press(arg);
+            case COLOR -> control.color(arg);
+            case PATTERN -> control.pattern(arg);
+            case SCREENS -> control.screens(arg);
+            default -> { }
+        }
+        if ("control".equals(canvas.page(player))) refresh(player);
+        else show(player, screens.open("control", v));
+    }
+
+    /** A programme entry with a {@code show:} brings it along when it goes live, once, whether by the clock or by hand. */
+    private Optional<ShowControl.Answer> launch(Instant now) {
+        ShowControl.Answer answer = null;
+        for (Slot s : schedule.live(now)) {
+            String stage = s.show().stage();
+            if (stage == null || Duration.between(s.start(), now).toSeconds() > LATE_START_SECONDS || !launched.add(s.changeKey() + "/" + s.start())) continue;
+            answer = control.play(stage);
+            plugin.getLogger().info("'" + s.show().id() + "' is live, its show '" + stage + "': " + answer);
+        }
+        return Optional.ofNullable(answer);
+    }
+
+    private Component answer(ShowControl.Answer answer, boolean romanian) {
+        return content.lang().get(romanian, "control.answer." + answer.name().toLowerCase(Locale.ROOT));
+    }
+
+    private void headline(Collection<? extends Player> to, Words title, Words subtitle, double staySeconds) {
+        Title.Times times = Title.Times.times(Duration.ofMillis(400), Duration.ofMillis((long) (staySeconds * 1000)), Duration.ofMillis(700));
+        for (Player p : to) {
+            Viewer v = guests.viewer(p);
+            // Over an open menu a title would only cover the buttons.
+            if (!v.settings().effects() || canvas.isOpen(p)) continue;
+            p.showTitle(Title.title(Lang.parse(title.in(v.romanian())), Lang.parse(subtitle.in(v.romanian())), times));
+        }
+    }
+
+    /** Right-click on the light desk. Sneak to build there as usual. */
+    @EventHandler
+    public void onDesk(PlayerInteractEvent event) {
+        Player player = event.getPlayer();
+        if (!event.getAction().isRightClick() || event.getClickedBlock() == null || event.getHand() != EquipmentSlot.HAND
+                || player.isSneaking() || !player.hasPermission(BACKSTAGE)) return;
+        Location at = event.getClickedBlock().getLocation().toCenterLocation(), desk = api.points().location(DESK_POINT).orElse(null);
+        if (desk == null || desk.getWorld() != at.getWorld() || desk.distance(at) > DESK_REACH) return;
+        event.setCancelled(true);
+        show(player, screens.open("control", guests.viewer(player)));
     }
 
     private void show(Player player, Optional<Screen> screen) {
@@ -395,6 +489,8 @@ final class UiModule implements NibiruModule, Listener {
         Duration lead = Duration.ofMinutes(content.config().getInt("reminders.minutes-before"));
         List<Slot> soon = steady ? schedule.starting(since, now, lead) : List.of();
         List<Slot> starting = steady ? schedule.starting(since, now, Duration.ZERO) : List.of();
+        control.pulse();
+        launch(now);
         for (Player p : Bukkit.getOnlinePlayers()) {
             updateBar(p);
             refresh(p);
@@ -408,7 +504,7 @@ final class UiModule implements NibiruModule, Listener {
     /** Pages with a clock on them stay current while they are open. Only what changed is sent. */
     private void refresh(Player player) {
         String page = canvas.page(player);
-        if (page == null || !page.equals("hub") && !page.equals("programme")) return;
+        if (page == null || !page.equals("hub") && !page.equals("programme") && !page.equals("control")) return;
         Viewer v = guests.viewer(player);
         screens.open(page, v).ifPresent(s -> canvas.show(player, pages.page(s, v)));
     }
@@ -506,7 +602,7 @@ final class UiModule implements NibiruModule, Listener {
                 }).build();
     }
 
-    /** /nibiru ui check | reload | open &lt;player&gt; &lt;screen&gt; */
+    /** /nibiru ui check | reload | desk | show [id] | stop | screens &lt;animation&gt; | open &lt;player&gt; &lt;screen&gt; */
     private LiteralArgumentBuilder<CommandSourceStack> adminCommand() {
         return Commands.literal("ui")
                 .requires(src -> src.getSender().hasPermission(BACKSTAGE))
@@ -526,6 +622,34 @@ final class UiModule implements NibiruModule, Listener {
                     }
                     return Command.SINGLE_SUCCESS;
                 }))
+                .then(Commands.literal("desk").executes(ctx -> {
+                    CommandSender to = ctx.getSource().getSender();
+                    Block block = ctx.getSource().getExecutor() instanceof Player p ? p.getTargetBlockExact(DESK_LOOK) : null;
+                    if (block == null) to.sendMessage(Component.text("Look at the light desk (a solid block or a barrier) from close by.", NamedTextColor.RED));
+                    else {
+                        api.points().set(DESK_POINT, block.getLocation().toCenterLocation(), to.getName());
+                        to.sendMessage(Component.text("Light desk set at " + block.getX() + " " + block.getY() + " " + block.getZ() + ". Right-click it to open show control.", NamedTextColor.GREEN));
+                    }
+                    return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("show").executes(ctx -> play(ctx.getSource().getSender(), ""))
+                        .then(Commands.argument("id", StringArgumentType.word()).suggests((ctx, b) -> {
+                            control.state().shows().forEach(s -> b.suggest(s.id()));
+                            return b.buildFuture();
+                        }).executes(ctx -> play(ctx.getSource().getSender(), StringArgumentType.getString(ctx, "id")))))
+                .then(Commands.literal("stop").executes(ctx -> {
+                    control.stop();
+                    ctx.getSource().getSender().sendMessage(Component.text("The stage is off.", NamedTextColor.GREEN));
+                    return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("screens").then(Commands.argument("animation", StringArgumentType.word()).suggests((ctx, b) -> {
+                    Desk.SCREENS.forEach(b::suggest);
+                    return b.buildFuture();
+                }).executes(ctx -> {
+                    control.screens(StringArgumentType.getString(ctx, "animation"));
+                    ctx.getSource().getSender().sendMessage(Component.text(control.screenCount() + " LED screen(s) play " + control.state().screens() + ".", NamedTextColor.GRAY));
+                    return Command.SINGLE_SUCCESS;
+                })))
                 .then(Commands.literal("open").then(Commands.argument("player", StringArgumentType.word()).suggests((ctx, b) -> {
                     Bukkit.getOnlinePlayers().forEach(p -> b.suggest(p.getName()));
                     return b.buildFuture();
@@ -540,6 +664,12 @@ final class UiModule implements NibiruModule, Listener {
                     else show(p, screen);
                     return Command.SINGLE_SUCCESS;
                 }))));
+    }
+
+    private int play(CommandSender to, String id) {
+        ShowControl.Answer answer = control.play(id);
+        to.sendMessage(answer(answer, false));
+        return answer == ShowControl.Answer.OK ? Command.SINGLE_SUCCESS : 0;
     }
 
     /** Builds every screen in every variant as a page and as a real dialog and checks that each place is somewhere you can stand. */
@@ -561,6 +691,15 @@ final class UiModule implements NibiruModule, Listener {
             Location at = locate(p).orElseThrow();
             if (!at.getBlock().isPassable() || !at.clone().add(0, 1, 0).getBlock().isPassable()) notes.add("place " + p.id() + ": blocked by " + at.getBlock().getType());
             if (at.clone().add(0, -1, 0).getBlock().isPassable()) notes.add("place " + p.id() + ": no floor");
+        }
+        if (!control.state().ready()) notes.add("show control: NibiruEvents is not running");
+        else {
+            List<String> wanted = new ArrayList<>(content.desk().shows().keySet());
+            wanted.addAll(content.desk().looks().keySet());
+            content.festival().shows().values().stream().map(Schedule.Show::stage).filter(Objects::nonNull).forEach(wanted::add);
+            wanted.stream().distinct().filter(id -> !control.knows(id)).forEach(id -> notes.add("show control: NibiruEvents has no show '" + id + "'"));
+            if (control.screenCount() == 0) notes.add("show control: no LED screens (BetterModel models stage_screen_*) are up");
+            if (api.points().location(DESK_POINT).isEmpty()) notes.add("show control: no light desk yet, look at it and run /nibiru ui desk");
         }
         if (api.resourcePack().sha1().isEmpty() || api.resourcePack().url().isEmpty()) notes.add("pack: resource-pack.url/sha1 not set in NibiruCore, so everyone gets the plain text menus");
         to.sendMessage(Component.text("UI check: " + built + " screens built, " + notes.size() + " note(s)", notes.isEmpty() ? NamedTextColor.GREEN : NamedTextColor.YELLOW));

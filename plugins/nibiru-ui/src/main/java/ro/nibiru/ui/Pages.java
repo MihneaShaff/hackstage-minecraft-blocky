@@ -61,6 +61,7 @@ final class Pages {
             }
             case "passport" -> passport(p, s, v);
             case "settings" -> settings(p, s, v);
+            case "control" -> control(p, s, v);
             default -> simple(p, s, v);
         }
         return p.draw("cursor", Sheet.WIDTH / 2, Sheet.HEIGHT / 2, FRONT, Mode.CURSOR, 0, WHITE);
@@ -265,6 +266,52 @@ final class Pages {
         }
         stand(p, "lounger", 392, TOP + 130, 60, Mode.PLAIN, 0);
         stand(p, "flamingo", 392, TOP + 206, 64, Mode.FLOAT, 4);
+    }
+
+    // ------------------------------------------------------------------ show control
+
+    /**
+     * A light desk along the bottom edge and nothing behind it: an open menu looks south, and south of the FOH is the
+     * stage. Whoever runs the show sees it over the desk.
+     */
+    private void control(Sheet p, Screen s, Viewer v) {
+        Desk.State now = screens.switches();
+        p.fill(-600, 121, 1700, 1, 30, PINK).fill(-600, 122, 1700, 300, 30, NIGHT).fill(8, 137, 464, 3, 40, WELL);
+        if (now.running() != null) p.fill(8, 137, (int) Math.round(464 * now.running().part()), 3, 42, GOLD);
+        p.line(p.withoutIcons(s.title()), 8, 126, 60, 112).line(s.body().getFirst().text(), 124, 126, 60, 348);
+        int looks = 0, colors = 0, controls = 0, patterns = 0, animations = 0;
+        for (Screen.Button b : s.buttons()) {
+            String arg = b.action().arg();
+            switch (b.action().verb()) {
+                case PICK -> p.button("mid", "normal", 8, 143, 70, b.label(), b.action(), b.hint());
+                case HALT -> p.button("small", "normal", 112, 167, 70, b.label(), b.action(), b.hint());
+                case BLACKOUT -> p.button("small", "normal", 216, 167, 70, b.label(), b.action(), b.hint());
+                case PLAY -> {
+                    if (arg.isEmpty()) p.button("small", "main", 8, 167, 70, b.label(), b.action(), b.hint());
+                    else chip(p, 148 + 66 * looks++, 144, now.running() != null && now.running().id().equals(arg), b);
+                }
+                case COLOR -> {
+                    int x = 324 + 25 * colors++;
+                    if (arg.equals(now.color())) p.fill(x - 2, 168, 24, 20, 70, WHITE);
+                    p.fill(x, 170, 20, 16, 72, tint(b)).zone(x - 2, 168, 24, 20, b.action(), b.hint());
+                }
+                case PRESS -> chip(p, 8 + 66 * controls++, 191, now.lit().contains(arg), b);
+                case PATTERN -> chip(p, 8 + 66 * patterns++, 213, arg.equals(now.pattern()), b);
+                case SCREENS -> chip(p, 8 + 66 * animations++, 235, arg.equals(now.screens()), b);
+                default -> { }
+            }
+        }
+        p.button("small", "normal", 364, 234, 70, s.exit().label(), s.exit().action(), null);
+        p.hintArea = new Zone(8, 259, 464, 10, null, say(v, "control.tip"));
+        p.hintLine = 464;
+    }
+
+    private TextColor tint(Screen.Button b) {
+        return screens.desk().colors().get(b.action().arg()).color();
+    }
+
+    private static void chip(Sheet p, int x, int y, boolean on, Screen.Button b) {
+        p.button("chip", on ? "main" : "normal", x, y, 70, b.label(), b.action(), b.hint());
     }
 
     // ------------------------------------------------------------------ everything else

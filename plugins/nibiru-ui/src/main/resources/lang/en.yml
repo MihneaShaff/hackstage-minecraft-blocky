@@ -57,7 +57,37 @@ backstage.stop: Stop now
 backstage.later: "+5 minutes"
 backstage.earlier: "-5 minutes"
 backstage.reset: Back to schedule
+backstage.show: "<gray>Also starts on stage:</gray> <yellow><title></yellow>"
 backstage.changed: "<gold>Changed from the schedule</gold>"
+control.title: Show control
+control.free: "<gray>The stage is free. Pick a show and press START.</gray>"
+control.missing: "<red>NibiruEvents is not running here, so these buttons do nothing.</red>"
+control.running: "<red><b>LIVE</b></red> <white><title></white> <yellow><at></yellow> <gray>/ <length></gray>"
+control.start: START
+control.stop: STOP
+control.blackout: Blackout
+control.hint.pick: "<gray>The show that START plays. Click: the next one.</gray>"
+control.hint.start: "<gray>Starts in a second and runs by itself to the end.</gray>"
+control.hint.stop: "<gray>Ends everything: show, music, lights. The sky goes back to normal.</gray>"
+control.hint.blackout: "<gray>Everything off now. The show goes on.</gray>"
+control.hint.color: "<gray>Colour for the buttons:</gray> <color>"
+control.hint.pattern: "<gray>The order in which flames, CO2 and rockets fire</gray>"
+control.hint.screen: "<gray>What the LED screens play</gray>"
+control.tip: "<gray>Point at a button to see what it does.</gray>"
+control.pattern.all: All
+control.pattern.chase: Chase
+control.pattern.alternate: Odd-even
+control.pattern.outside-in: Inward
+control.pattern.inside-out: Outward
+control.pattern.halves: Halves
+control.screen.idle: Idle
+control.screen.bars: Bars
+control.screen.wave: Waves
+control.screen.drop: Drop
+control.screen.off: "Off"
+control.answer.ok: "<green>The show is starting.</green>"
+control.answer.busy: "<red>A show is already running. Press STOP first.</red>"
+control.answer.missing: "<red>NibiruEvents has not loaded that show.</red>"
 error.travel: "<red>I can't take you there right now.</red>"
 error.gone: "<red>That no longer exists. Try again from the menu.</red>"
 canvas.keys: "<#b68cff><white><key:key.sneak></white> = back</#b68cff>"

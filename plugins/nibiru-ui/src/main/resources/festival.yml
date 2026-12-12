@@ -82,6 +82,7 @@ foods:
 # THE LINE-UP. Every act is an invented caricature, like the logos: no real artist names in here.
 # Times and places are placeholders until the team decides them.
 # start: "HH:mm" repeats every day; "2026-12-13 21:30" runs once. Times use clock.zone from NibiruCore.
+# show: (optional) a NibiruEvents show that starts by itself when this goes live, or with "Start now" in Backstage.
 shows:
   wiz-cafealifa:
     {start: "10:00", minutes: 45, place: beach, icon: sun, title: {ro: Wiz Cafealifa, en: Wiz Cafealifa},
@@ -102,7 +103,7 @@ shows:
     {start: "20:00", minutes: 75, place: centralstage, icon: star, title: {ro: A$AP Imediat, en: A$AP Imediat},
      about: {ro: "Vine imediat. Așa zice de azi-dimineață.", en: "On stage any minute now. Same answer since morning."}}
   50-de-bani:
-    {start: "21:30", minutes: 120, place: arena, icon: stage, title: {ro: 50 de Bani, en: 50 de Bani},
+    {start: "21:30", minutes: 120, place: arena, icon: stage, show: arena-main, title: {ro: 50 de Bani, en: 50 de Bani},
      about: {ro: "Headliner la preț corect. Are rest doar la bis.", en: "A headliner at a fair price. Change only comes with the encore."}}
   bad-bunica:
     {start: "23:45", minutes: 75, place: planets, icon: planet, title: {ro: Bad Bunica, en: Bad Bunica},

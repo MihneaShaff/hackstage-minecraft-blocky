@@ -1,7 +1,7 @@
 # NibiruUI
 
 The in-game menus of NEBUNIRU WORLD: welcome window, main menu, live map, programme, passport, tour and the event bar.
-A [core API](../../docs/CORE-API.md) module (`ui`), needs NibiruCore 0.4.1.
+A [core API](../../docs/CORE-API.md) module (`ui`), needs NibiruCore 0.4.1. NibiruEvents and BetterModel are optional: they bring show control to life.
 
 ![Main menu](../../references/renders/ui-v2/hub.png)
 
@@ -20,9 +20,14 @@ you type (announce), get Minecraft's own dialog windows with the same content.
 Move the mouse, click, **Shift goes back**. Romanian or English follows the player's game language; they can change it in Settings.
 
 ## For organizers
-- **Backstage** (button in the main menu, permission `nibiru.ui.backstage`, default op): start, stop or move a show by 5 minutes,
-  and announce to everyone. This changes the programme, the bar and the reminders. **It does not run the show itself**: that is
-  the job of the events module.
+- **Backstage** (button in the main menu, permission `nibiru.ui.backstage`, default op): start, stop or move a programme entry
+  by 5 minutes, and announce to everyone. An entry with `show: <id>` in `festival.yml` also starts that show on stage, by the
+  clock or by hand.
+- **Show control** (first page of Backstage, or a right-click on the light desk): pick a show, START, STOP, BLACKOUT, short
+  looks, and a manual desk for flames, CO2, fireworks, lasers, lights, strobes and the LED screens. See
+  [SHOW-CONTROL.md](../../docs/SHOW-CONTROL.md).
+- `/nibiru ui desk` makes the block you look at the light desk.
+- `/nibiru ui show [id]`, `/nibiru ui stop` and `/nibiru ui screens <animation>` do the same from chat or console.
 - `/nibiru ui check` builds every screen and lists places with no floor to land on.
 - `/nibiru ui reload` applies edits. If a file has mistakes it lists all of them and keeps the old menus.
 - `/nibiru ui open <player> <screen>` shows a screen to someone.
@@ -34,6 +39,7 @@ Files are in `plugins/NibiruCore/modules/ui/`:
 |---|---|
 | `festival.yml` | Places, attractions, tour, food and the programme. **The 8 acts are invented caricatures; their times and places are placeholders** |
 | `menus.yml` | Welcome, main menu, games, food, help. Add your own menu here and open it with `open/<id>` |
+| `desk.yml` | Show control: which shows, looks, colours and buttons, and what each button fires |
 | `lang/ro.yml`, `lang/en.yml` | Every other text |
 | `config.yml` | When the welcome shows, event bar, reminder time, stamp distance |
 
@@ -41,7 +47,7 @@ Buttons can only do what `menus.yml` lists at the top (open, place, go, show, to
 click again, so nothing sent by a modified client runs a command or opens Backstage.
 
 ## Put it on the server
-1. `./gradlew build` (JDK 25), then copy `build/libs/NibiruUI-<version>.jar` next to NibiruCore 0.4.1 and restart.
+1. `./gradlew build` (JDK 25, and `-PbetterModelJar=<BetterModel 3.9 jar>` if it isn't where `build.gradle.kts` looks), then copy `build/libs/NibiruUI-<version>.jar` next to NibiruCore 0.4.1 and restart.
 2. `/nibiru pack build` adds our art to the server pack and prints its sha1.
 3. Host the zip. The repo is private, so either use any public file host or set `pack-host.enabled: true` in `config.yml`.
 4. Put the address and sha1 in NibiruCore's `config.yml` (`resource-pack.url`, `sha1`) and reload.

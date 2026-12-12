@@ -57,7 +57,37 @@ backstage.stop: Oprește acum
 backstage.later: "+5 minute"
 backstage.earlier: "-5 minute"
 backstage.reset: Înapoi la program
+backstage.show: "<gray>Pornește și pe scenă:</gray> <yellow><title></yellow>"
 backstage.changed: "<gold>Modificat față de program</gold>"
+control.title: Comanda show-ului
+control.free: "<gray>Scena e liberă. Alege un show și apasă START.</gray>"
+control.missing: "<red>NibiruEvents nu rulează pe server, butoanele nu fac nimic.</red>"
+control.running: "<red><b>LIVE</b></red> <white><title></white> <yellow><at></yellow> <gray>/ <length></gray>"
+control.start: START
+control.stop: STOP
+control.blackout: Blackout
+control.hint.pick: "<gray>Show-ul care pornește cu START. Click: următorul.</gray>"
+control.hint.start: "<gray>Pornește într-o secundă și merge singur până la capăt.</gray>"
+control.hint.stop: "<gray>Oprește tot: show, muzică, lumini. Cerul revine la normal.</gray>"
+control.hint.blackout: "<gray>Stinge tot acum. Show-ul merge mai departe.</gray>"
+control.hint.color: "<gray>Culoarea pentru butoane:</gray> <color>"
+control.hint.pattern: "<gray>În ce ordine trag flăcările, CO2-ul și artificiile</gray>"
+control.hint.screen: "<gray>Ce rulează pe ecranele LED</gray>"
+control.tip: "<gray>Pune mouse-ul pe un buton ca să vezi ce face.</gray>"
+control.pattern.all: Toate
+control.pattern.chase: Val
+control.pattern.alternate: Unu-doi
+control.pattern.outside-in: Înăuntru
+control.pattern.inside-out: În afară
+control.pattern.halves: Jumătăți
+control.screen.idle: Repaus
+control.screen.bars: Bare
+control.screen.wave: Valuri
+control.screen.drop: Drop
+control.screen.off: Stins
+control.answer.ok: "<green>Show-ul pornește.</green>"
+control.answer.busy: "<red>Rulează deja un show. Apasă întâi STOP.</red>"
+control.answer.missing: "<red>Show-ul nu e încărcat în NibiruEvents.</red>"
 error.travel: "<red>Nu te pot duce acolo acum.</red>"
 error.gone: "<red>Nu mai există. Încearcă din nou din meniu.</red>"
 canvas.keys: "<#b68cff><white><key:key.sneak></white> = înapoi</#b68cff>"

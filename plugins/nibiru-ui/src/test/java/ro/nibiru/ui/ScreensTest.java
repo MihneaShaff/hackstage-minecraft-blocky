@@ -33,7 +33,11 @@ class ScreensTest {
     }
 
     private Screens screens(Festival f) throws Exception {
-        return new Screens(f, new Schedule(f.shows().values(), ZONE), new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml")), glyphs, ZONE);
+        return new Screens(f, new Schedule(f.shows().values(), ZONE), new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml")), glyphs, ZONE, desk(), desk()::resting);
+    }
+
+    private static Desk desk() throws Exception {
+        return Desk.load(yaml("desk.yml"));
     }
 
     private static List<Component> texts(Screen s) {
@@ -79,6 +83,7 @@ class ScreensTest {
             Screen s = screens.open(id, plain).orElseThrow();
             texts(s).forEach(c -> assertFalse(usesArt(c), id));
         }
+        assertTrue(screens.open("control", plain).isEmpty(), "show control is for organisers");
         assertTrue(screens.open("backstage", plain).isEmpty(), "backstage is for organisers");
         assertTrue(screens.open("nope", plain).isEmpty());
     }
@@ -103,8 +108,47 @@ class ScreensTest {
     }
 
     @Test
+    void deskMistakesAreReportedTogether() throws Exception {
+        YamlConfiguration desk = yaml("desk.yml");
+        desk.set("colors.pink.color", "pink");
+        desk.set("controls.flames.kind", "burn");
+        desk.set("controls.lasers.do", List.of(java.util.Map.of("action", true)));      // what YAML makes of an unquoted on
+        desk.set("controls.heads.do", List.of(java.util.Map.of("action", "flash")));    // a flash past the gate
+        desk.set("looks.one-more.name", "x");
+        Festival.Invalid e = assertThrows(Festival.Invalid.class, () -> Desk.load(desk));
+        assertEquals(5, e.problems.size(), e.getMessage());
+    }
+
+    @Test
+    void showControlShowsWhereEverythingStands() throws Exception {
+        Desk desk = desk();
+        Viewer boss = new Viewer("Ana", false, false, true, 0, 0, Set.of(), Set.of(), Viewer.Settings.DEFAULT, EVENING);
+        Desk.State now = new Desk.State(true, List.of(new Stage.Show("arena-main", "x"), new Stage.Show("arena-drop", "x"), new Stage.Show("pyro-demo", "Pyro"),
+                new Stage.Show("Not A Key", "x")), "arena-main", new Stage.Running("arena-main", "x", 72, 204), Set.of("lasers"), "gold", "chase", "bars");
+        Screen s = screens(festival()).control(now, boss);
+        assertEquals("LIVE Plajă pe Nibiru 1:12 / 3:24", PlainTextComponentSerializer.plainText().serialize(s.body().getFirst().text()));
+        // Choosing walks through the shows: ours, then the engine's. No looks, and nothing that can't be a click.
+        assertEquals("pyro-demo", argument(s, Action.Verb.PICK));
+        Desk.State next = new Desk.State(true, now.shows(), "pyro-demo", null, Set.of(), "gold", "chase", "bars");
+        assertEquals("arena-main", argument(screens(festival()).control(next, boss), Action.Verb.PICK));
+        assertEquals(1, s.buttons().stream().filter(b -> b.action().equals(Action.of(Action.Verb.PLAY))).count());
+        assertEquals(desk.controls().size(), s.buttons().stream().filter(b -> b.action().verb() == Action.Verb.PRESS).count());
+        for (Screen.Button b : s.buttons()) assertTrue(b.action().verb().backstage(), b.action() + " is not for organisers only");
+    }
+
+    private static String argument(Screen s, Action.Verb verb) {
+        return s.buttons().stream().map(Screen.Button::action).filter(a -> a.verb() == verb).findFirst().orElseThrow().arg();
+    }
+
+    @Test
+    void onePassReachesTheWholeRow() {
+        assertEquals(List.of(1, 10, 2, 5, 5, 2), Desk.PATTERNS.stream().map(p -> Desk.steps(p, 10)).toList());
+        for (String p : Desk.PATTERNS) assertTrue(Desk.steps(p, 0) >= 1, p + " on an empty row");
+    }
+
+    @Test
     void clicksFromOutsideAreRejected() {
-        for (String bad : List.of("", "op/me", "go/../x", "go/ARENA", "open/map/extra")) assertTrue(Action.parse(bad).isEmpty(), bad);
+        for (String bad : List.of("", "op/me", "press/../x", "play/Arena Main", "go/../x", "go/ARENA", "open/map/extra")) assertTrue(Action.parse(bad).isEmpty(), bad);
     }
 
     @Test
@@ -155,6 +199,7 @@ class ScreensTest {
             all.add(screens.roulette(0, v));
             all.add(screens.open("backstage", boss).orElseThrow());
             all.add(screens.manage("asap-imediat", boss).orElseThrow());
+            all.add(screens.open("control", boss).orElseThrow());
             for (Screen s : all) out.add(json(s, ro ? "ro" : "en"));
             Component bar = Component.text().append(glyphs.icon("live"), glyphs.space(4), screens.nowLine(v).orElseThrow()).build();
             out.add("{\"id\":\"hud\",\"lang\":\"" + (ro ? "ro" : "en") + "\",\"title\":" + gson(bar) + "}");

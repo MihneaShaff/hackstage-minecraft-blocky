@@ -35,7 +35,7 @@ record Festival(Map<String, Place> places, Map<String, Schedule.Show> shows, Map
     }
 
     /** Screens built in code; {@code open/<id>} can point at these too. */
-    static final Set<String> BUILT_IN = Set.of("map", "programme", "passport", "settings", "backstage");
+    static final Set<String> BUILT_IN = Set.of("map", "programme", "passport", "settings", "backstage", "control");
 
     static final class Invalid extends Exception {
         final List<String> problems;
@@ -135,8 +135,10 @@ record Festival(Map<String, Place> places, Map<String, Schedule.Show> shows, Map
             }
             int minutes = c.getInt("minutes");
             if (minutes < 1 || minutes > 24 * 60) problems.add(where + ": minutes must be 1-1440");
+            String stage = c.getString("show");
+            if (stage != null && !stage.matches("[a-z0-9][a-z0-9_-]{0,63}")) problems.add(where + ": show must be the id of a NibiruEvents show");
             shows.put(id, new Schedule.Show(id, words(c, "title", where), words(c, "about", where),
-                    known(c.getString("place"), where), icon(c, where), daily, once, Duration.ofMinutes(minutes)));
+                    known(c.getString("place"), where), icon(c, where), daily, once, Duration.ofMinutes(minutes), stage));
         }
 
         private void menu(String id, ConfigurationSection c, String where) {

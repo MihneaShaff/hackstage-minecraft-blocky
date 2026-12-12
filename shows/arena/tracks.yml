@@ -1,0 +1,11 @@
+# Written by tools/make_show_track.py from the same table that arranges the music: change it there, not here.
+# Merge this entry into plugins/NibiruEvents/tracks.yml. Format: docs/MUSIC-SYNC.md.
+tracks:
+  nebuniru-arena:
+    name: "Plajă pe Nibiru"
+    sound: nibiru:music.nebuniru_arena
+    bpm: 128
+    offset: 0ms
+    beats-per-bar: 4
+    length: 199000ms
+    sections: {intro: 1, groove: 9, build: 17, drop: 25, break: 41, lift: 49, build2: 57, drop2: 65, finale: 81, outro: 97}

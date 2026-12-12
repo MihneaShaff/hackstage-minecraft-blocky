@@ -26,7 +26,10 @@ class PagesTest {
     void everyPageStaysOnTheCanvasAndCanBeLeft() throws Exception {
         Festival f = Festival.load(yaml("festival.yml"), yaml("menus.yml"), glyphs);
         Lang lang = new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml"));
-        Screens screens = new Screens(f, new Schedule(f.shows().values(), ZONE), lang, glyphs, ZONE);
+        Desk desk = Desk.load(yaml("desk.yml"));
+        // Everything lit and a show halfway: the most the desk ever draws.
+        Desk.State live = new Desk.State(true, java.util.List.of(), "arena-main", new Stage.Running("arena-main", "x", 100, 204), desk.controls().keySet(), "pink", "all", "idle");
+        Screens screens = new Screens(f, new Schedule(f.shows().values(), ZONE), lang, glyphs, ZONE, desk, () -> live);
         Pages pages = new Pages(f, lang, glyphs, screens);
         Viewer v = new Viewer("Tester1", true, true, true, 40, -70, Set.of("arena"), Set.of(), Viewer.Settings.DEFAULT, EVENING);
         int built = 0;

@@ -1,0 +1,23 @@
+# Look: the stage wakes up, 16 s. For "good evening" and the start of an act: no flames, no flashes.
+# Looks carry no music and no time of day, so they work over anything that is already playing.
+id: arena-opener
+name: "Opener"
+duration: 16s
+
+cues:
+  - {at: 0s, type: blackout}
+  - {at: 0s, type: screens, show: idle}
+  - {at: 0.5s, type: fixture, target: heads-floor, action: "on", pattern: inside-out, repeat: 4, every: 0.5s, color: "#7a3bd0", pitch: -62, length: 45, width: 5}
+  - {at: 2.5s, type: fixture, target: heads-side, action: "on", pattern: outside-in, repeat: 4, every: 0.5s, color: "#ff5fb0"}
+  - {at: 4.5s, type: screens, show: wave}
+  - {at: 4.5s, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: "on", color: "#43e0ff", yaw: -20, pitch: 36}
+  - {at: 4.5s, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: "on", color: "#43e0ff", yaw: 20, pitch: 36}
+  - {at: 5s, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -30, to-yaw: 10, from-pitch: 36, to-pitch: 8, period: 2.5s, duration: 10s}
+  - {at: 5s, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 30, to-yaw: -10, from-pitch: 36, to-pitch: 8, period: 2.5s, duration: 10s}
+  - {at: 5s, type: fixture, target: heads-floor, action: sweep, from-yaw: -18, to-yaw: 18, from-pitch: -60, to-pitch: -76, period: 2.5s, duration: 10s}
+  - {at: 7.5s, type: fixture, target: lasers-floor, action: "on", color: "#ff5fb0", beams: 2, spread: 16, pitch: -34}
+  - {at: 10s, type: fixture, target: co2, action: blast, pattern: outside-in, repeat: 4, every: 0.5s, duration: 0.7s}
+  - {at: 12s, type: fixture, target: heads, action: color, pattern: inside-out, repeat: 8, every: 0.15s, color: "#f5b014"}
+  - {at: 12s, type: fixture, target: fireworks, action: comet, pattern: inside-out, repeat: 5, every: 0.3s, height: 26}
+  - {at: 15.5s, type: blackout, always: true}
+  - {at: 15.5s, type: screens, show: idle, always: true}

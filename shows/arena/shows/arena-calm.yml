@@ -1,0 +1,16 @@
+# Look: a slow song, 20 s. One warm spot and a violet floor, nothing that burns or flashes.
+id: arena-calm
+name: "Calm"
+duration: 20s
+
+cues:
+  - {at: 0s, type: blackout}
+  - {at: 0s, type: screens, show: wave}
+  - {at: 0.5s, type: fixture, target: spots-foh, action: "on", color: "#ffe2a6"}
+  - {at: 1.5s, type: fixture, target: heads-floor, action: "on", pattern: outside-in, repeat: 4, every: 0.8s, color: "#7a3bd0", pitch: -72, length: 50, width: 4}
+  - {at: 5s, type: fixture, target: heads-floor, action: sweep, from-yaw: -12, to-yaw: 12, from-pitch: -72, to-pitch: -80, period: 5s, duration: 15s}
+  - {at: 8s, type: fixture, target: heads-side, action: "on", color: "#7a3bd0"}
+  - {at: 12s, type: fixture, target: heads-side, action: color, pattern: inside-out, repeat: 4, every: 0.6s, color: "#ff5fb0"}
+  - {at: 14s, type: fixture, target: fireworks, action: comet, pattern: outside-in, repeat: 3, every: 1s, height: 22, flight: 1.8s}
+  - {at: 19.5s, type: blackout, always: true}
+  - {at: 19.5s, type: screens, show: idle, always: true}

@@ -1,0 +1,234 @@
+# The main show of Arena A: 3 min 24 s, starts with one click and ends with everything off and the daylight back.
+# Written on the bars of tools/make_show_track.py ("drop 2.1" = second bar of the drop, beat 1). Rows: shows/arena/fixtures.yml.
+#
+# Shape: night falls, one spot -> groove -> build -> a beat of black -> DROP -> calm -> build -> black -> DROP -> FINALE -> one spot.
+# The flames and the blinders stay shut until the first drop, the whole rig only plays together on the two drops and the finale.
+#
+# screens, headline and flash are cues of NibiruUI (docs/SHOW-CONTROL.md): LED screens, RO/EN titles, and the only way to fire
+# strobes and blinders here. flash skips players who turned effects off and never goes above 3 per second; a beat is 2.1.
+# Heads fan out in four blocks of four: 1-4 stage right, 13-16 stage left.
+
+id: arena-main
+name: "Plajă pe Nibiru"
+duration: 3:24
+music: {track: nebuniru-arena, at: 4s}
+
+cues:
+  # ------------------------------------------------------------------ the sun goes down (4 s without music)
+  - {at: 0s, type: blackout}
+  - {at: 0s, type: screens, show: "off"}
+  - {at: 0.0s, type: time, value: 11800}
+  - {at: 0.5s, type: time, value: 12300}
+  - {at: 1.0s, type: time, value: 12700}
+  - {at: 1.5s, type: time, value: 13000}
+  - {at: 2.0s, type: time, value: 13400}
+  - {at: 2.5s, type: time, value: 14000}
+  - {at: 3.0s, type: time, value: 15500}
+  - {at: 3.5s, type: time, value: 18000, always: true}
+
+  # ------------------------------------------------------------------ INTRO, bars 1-8: darkness and one spot
+  - {beat: intro 1.1, type: fixture, target: spots-foh-1, action: "on", color: "#ffe2a6"}
+  - {beat: intro 3.1, type: headline, title: {ro: "<gradient:#ff5fb0:#f5b014><b>NEBUNIRU</b></gradient>", en: "<gradient:#ff5fb0:#f5b014><b>NEBUNIRU</b></gradient>"}, subtitle: {ro: "Plajă, te rog!", en: "Plajă, te rog!"}, stay: 3.5}
+  - {beat: intro 5.1, type: fixture, target: heads-floor, action: "on", pattern: inside-out, repeat: 4, every-beats: 2, color: "#7a3bd0", pitch: -62, length: 45, width: 5}
+  - {beat: intro 5.1, type: screens, show: idle}
+  # NE - BU - NI - RU, one beat each
+  - {beat: intro 7.1, type: fixture, target: heads-floor, action: color, pattern: outside-in, repeat: 4, every-beats: 1, color: "#ff5fb0"}
+  - {beat: intro 8.1, type: fixture, target: spots-foh-1, action: "off"}
+
+  # ------------------------------------------------------------------ GROOVE, bars 9-16: the truss wakes up, violet and cyan
+  - {beat: groove 1.1, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4], action: "on", color: "#7a3bd0", yaw: -26, pitch: 34}
+  - {beat: groove 1.1, type: fixture, targets: [heads-13, heads-14, heads-15, heads-16], action: "on", color: "#7a3bd0", yaw: 26, pitch: 34}
+  - {beat: groove 2.1, type: fixture, targets: [heads-5, heads-6, heads-7, heads-8], action: "on", color: "#43e0ff", yaw: -9, pitch: 38}
+  - {beat: groove 2.1, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12], action: "on", color: "#43e0ff", yaw: 9, pitch: 38}
+  - {beat: groove 1.1, type: screens, show: wave}
+  - {beat: groove 1.1, type: fixture, target: heads-floor, action: sweep, from-yaw: -18, to-yaw: 18, from-pitch: -62, to-pitch: -78, period: 8b, duration: 32b}
+  - {beat: groove 3.1, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4], action: sweep, from-yaw: -30, to-yaw: -6, from-pitch: 34, to-pitch: 26, period: 8b, duration: 48b}
+  - {beat: groove 3.1, type: fixture, targets: [heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 30, to-yaw: 6, from-pitch: 34, to-pitch: 26, period: 8b, duration: 48b}
+  - {beat: groove 3.1, type: fixture, targets: [heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -12, to-yaw: 10, from-pitch: 40, to-pitch: 30, period: 8b, duration: 48b}
+  - {beat: groove 3.1, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12], action: sweep, from-yaw: 12, to-yaw: -10, from-pitch: 40, to-pitch: 30, period: 8b, duration: 48b}
+  - {beat: groove 5.1, type: fixture, target: co2-dj, action: blast, duration: 1b, height: 6}
+  - {beat: groove 5.1, type: fixture, target: lasers-floor, action: "on", pattern: inside-out, repeat: 3, every-beats: 2, color: "#43e0ff", beams: 1, pitch: -38}
+  - {beat: groove 7.1, type: fixture, target: heads-floor, action: color, color: "#43e0ff"}
+
+  # ------------------------------------------------------------------ BUILD, bars 17-24: everything lifts, gold takes over
+  - {beat: build 1.1, type: screens, show: bars}
+  - {beat: build 1.1, type: fixture, target: lasers-floor, action: "off"}
+  - {beat: build 1.1, type: fixture, target: heads, action: color, pattern: outside-in, repeat: 8, every-beats: 2, color: "#f5b014"}
+  - {beat: build 1.1, type: fixture, target: co2, action: blast, pattern: outside-in, repeat: 3, every-beats: 8, duration: 0.4s, height: 6}
+  - {beat: build 1.1, type: fixture, target: heads-floor, action: sweep, from-yaw: -22, to-yaw: 22, from-pitch: -60, to-pitch: -75, period: 4b, duration: 16b}
+  - {beat: build 3.1, type: fixture, target: heads-side, action: "on", pattern: bounce, repeat: 8, every-beats: 1, color: "#ff5fb0"}
+  - {beat: build 5.1, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -20, to-yaw: 20, from-pitch: 30, to-pitch: 4, period: 2b, duration: 8b}
+  - {beat: build 5.1, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 20, to-yaw: -20, from-pitch: 30, to-pitch: 4, period: 2b, duration: 8b}
+  - {beat: build 5.1, type: fixture, target: heads-floor, action: sweep, from-yaw: -22, to-yaw: 22, from-pitch: -60, to-pitch: -75, period: 2b, duration: 8b}
+  - {beat: build 7.1, type: fixture, target: heads, action: move, yaw: 0, pitch: -38, time: 6b}
+  - {beat: build 7.1, type: fixture, target: heads-floor, action: move, yaw: 0, pitch: -86, time: 6b}
+  - {beat: build 7.1, type: flash, target: strobes, pattern: outside-in, repeat: 6, every-beats: 1, time: 0.2b, color: "#ffffff"}
+  # a beat of nothing
+  - {beat: build 8.4, type: blackout}
+  - {beat: build 8.4, type: screens, show: "off"}
+
+  # ------------------------------------------------------------------ DROP, bars 25-40
+  - {beat: drop 1.1, type: screens, show: drop}
+  - {beat: drop 1.1, type: flash, targets: [blinders, strobes], time: 1b, color: "#fff0d0"}
+  - {beat: drop 1.1, type: fixture, target: co2, action: blast, height: 11}
+  - {beat: drop 1.1, type: fixture, target: flames, action: fire, height: 11, duration: 0.8s}
+  - {beat: drop 1.1, type: fixture, target: fireworks, action: launch, pattern: alternate, shell: chrysanthemum, colors: ["#ff5fb0", "#7a3bd0"], lead: 1.4s}
+  - {beat: drop 1.1, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4], action: "on", color: "#ff5fb0", yaw: -34, pitch: 12}
+  - {beat: drop 1.1, type: fixture, targets: [heads-5, heads-6, heads-7, heads-8], action: "on", color: "#ff5fb0", yaw: -12, pitch: 18}
+  - {beat: drop 1.1, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12], action: "on", color: "#ff5fb0", yaw: 12, pitch: 18}
+  - {beat: drop 1.1, type: fixture, targets: [heads-13, heads-14, heads-15, heads-16], action: "on", color: "#ff5fb0", yaw: 34, pitch: 12}
+  - {beat: drop 1.1, type: fixture, target: heads-floor, action: "on", color: "#7a3bd0", pitch: -55, length: 45, width: 5}
+  - {beat: drop 1.1, type: fixture, target: lasers, action: "on", color: "#43e0ff", beams: 3, spread: 24, pitch: -2}
+  - {beat: drop 1.1, type: fixture, target: laser-center, action: "on", color: "#ff5fb0", beams: 10, spread: 70, pitch: -4}
+  # hits: two beats of movement, the colour swaps on every second bar
+  - {beat: drop 1.1.2, type: fixture, target: lasers, action: sweep, from-yaw: -32, to-yaw: 32, from-pitch: -8, to-pitch: 2, period: 4b, duration: 64b}
+  - {beat: drop 1.1.2, type: fixture, target: laser-center, action: sweep, from-yaw: 0, to-yaw: 0, from-pitch: -14, to-pitch: 4, period: 4b, duration: 64b}
+  - {beat: drop 1.2, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -38, to-yaw: 6, from-pitch: 10, to-pitch: 30, period: 2b, duration: 60b}
+  - {beat: drop 1.2, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 38, to-yaw: -6, from-pitch: 10, to-pitch: 30, period: 2b, duration: 60b}
+  - {beat: drop 2.1, type: screens, show: bars}
+  - {beat: drop 2.1, type: fixture, target: flames, action: fire, pattern: outside-in, repeat: 11, every-beats: 1, height: 7}
+  - {beat: drop 3.1, type: fixture, target: heads, action: color, color: "#43e0ff", repeat: 4, every-beats: 16}
+  - {beat: drop 5.1, type: fixture, target: heads, action: color, color: "#ff5fb0", repeat: 3, every-beats: 16}
+  - {beat: drop 5.1, type: fixture, target: heads-side, action: "on", color: "#f5b014"}
+  - {beat: drop 5.1, type: fixture, target: flames, action: fire, pattern: bounce, repeat: 26, every-beats: 0.5, duration: 0.3s, height: 6}
+  - {beat: drop 8.4, type: fixture, target: co2-dj, action: blast, duration: 1b}
+  # second half: gold fire on the wings
+  - {beat: drop 9.1, type: screens, show: drop}
+  - {beat: drop 9.1, type: flash, target: blinders, time: 1b, color: "#fff0d0"}
+  - {beat: drop 9.1, type: fixture, targets: [flames-wings, flames], action: fire, height: 10}
+  - {beat: drop 9.1, type: fixture, target: co2, action: blast, pattern: alternate, repeat: 2, every-beats: 2, duration: 0.8s}
+  - {beat: drop 9.1, type: fixture, target: fireworks, action: launch, pattern: outside-in, repeat: 4, every-beats: 8, shell: palm, colors: ["#f5b014", "#ff5fb0"], lead: 1.4s}
+  - {beat: drop 10.1, type: screens, show: wave}
+  - {beat: drop 10.1, type: fixture, target: flames-wings, action: fire, pattern: alternate, repeat: 14, every-beats: 2, height: 8}
+  - {beat: drop 13.1, type: fixture, target: flames, action: fire, pattern: inside-out, repeat: 12, every-beats: 1, height: 8}
+  - {beat: drop 13.1, type: flash, target: strobes, pattern: bounce, repeat: 12, every-beats: 1, time: 0.2b, color: "#ffffff"}
+  - {beat: drop 13.1, type: fixture, target: lasers-floor, action: "on", color: "#f5b014", beams: 2, spread: 18, pitch: -30}
+
+  # ------------------------------------------------------------------ BREAK, bars 41-48: one spot, violet, slow
+  - {beat: break 1.1, type: blackout}
+  - {beat: break 1.1, type: screens, show: wave}
+  - {beat: break 1.1, type: fixture, target: spots-foh, action: "on", color: "#ffe2a6"}
+  - {beat: break 3.1, type: fixture, target: heads-floor, action: "on", pattern: inside-out, repeat: 4, every-beats: 4, color: "#7a3bd0", pitch: -70, length: 50, width: 4}
+  - {beat: break 3.1, type: screens, show: idle}
+  # the chant returns on bars 4 and 8
+  - {beat: break 4.1, type: fixture, target: spots-foh, action: color, color: "#ff5fb0", repeat: 2, every-beats: 16}
+  - {beat: break 5.1, type: fixture, target: spots-foh, action: color, color: "#ffe2a6", repeat: 2, every-beats: 16}
+  - {beat: break 7.1, type: fixture, target: heads-floor, action: sweep, from-yaw: -14, to-yaw: 14, from-pitch: -70, to-pitch: -80, period: 16b, duration: 48b}
+
+  # ------------------------------------------------------------------ LIFT, bars 49-56: thin lasers open like a fan, comets
+  - {beat: lift 1.1, type: fixture, target: lasers, action: "on", color: "#43e0ff", beams: 2, spread: 2, pitch: -10}
+  - {beat: lift 1.1.2, type: fixture, target: lasers, action: move, spread: 50, pitch: -4, time: 28b}
+  - {beat: lift 2.1, type: fixture, target: fireworks, action: comet, pattern: inside-out, repeat: 4, every-beats: 4, height: 24, flight: 1.8s}
+  - {beat: lift 3.1, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4], action: "on", color: "#7a3bd0", yaw: -30, pitch: 22, time: 4b}
+  - {beat: lift 3.1, type: fixture, targets: [heads-13, heads-14, heads-15, heads-16], action: "on", color: "#7a3bd0", yaw: 30, pitch: 22, time: 4b}
+  - {beat: lift 4.1, type: fixture, target: heads-floor, action: color, pattern: outside-in, repeat: 4, every-beats: 1, color: "#ff5fb0"}
+  - {beat: lift 5.1, type: fixture, targets: [heads-5, heads-6, heads-7, heads-8], action: "on", color: "#43e0ff", yaw: -8, pitch: 26, time: 4b}
+  - {beat: lift 5.1, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12], action: "on", color: "#43e0ff", yaw: 8, pitch: 26, time: 4b}
+  - {beat: lift 8.1, type: fixture, target: heads, action: color, pattern: outside-in, repeat: 8, every-beats: 0.5, color: "#ff5fb0"}
+
+  # ------------------------------------------------------------------ BUILD 2, bars 57-64: the same climb, now with fire
+  - {beat: build2 1.1, type: screens, show: bars}
+  - {beat: build2 1.1, type: fixture, targets: [lasers, spots-foh], action: "off"}
+  - {beat: build2 1.1, type: fixture, target: heads, action: color, pattern: inside-out, repeat: 8, every-beats: 2, color: "#f5b014"}
+  - {beat: build2 1.1, type: fixture, target: heads, action: sweep, from-yaw: -24, to-yaw: 24, from-pitch: 30, to-pitch: 18, period: 4b, duration: 16b}
+  - {beat: build2 1.1, type: fixture, target: co2, action: blast, pattern: inside-out, repeat: 4, every-beats: 4, duration: 0.4s, height: 6}
+  - {beat: build2 3.1, type: fixture, target: heads-side, action: "on", pattern: alternate, repeat: 2, every-beats: 4, color: "#ff5fb0"}
+  - {beat: build2 5.1, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -24, to-yaw: 14, from-pitch: 26, to-pitch: 0, period: 2b, duration: 8b}
+  - {beat: build2 5.1, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 24, to-yaw: -14, from-pitch: 26, to-pitch: 0, period: 2b, duration: 8b}
+  - {beat: build2 5.1, type: fixture, target: flames-wings, action: fire, pattern: outside-in, repeat: 3, every-beats: 4, height: 6}
+  - {beat: build2 7.1, type: fixture, target: heads, action: move, yaw: 0, pitch: -38, time: 6b}
+  - {beat: build2 7.1, type: fixture, target: heads-floor, action: move, yaw: 0, pitch: -86, time: 6b}
+  - {beat: build2 7.1, type: fixture, target: flames, action: fire, pattern: outside-in, repeat: 5, every-beats: 1, height: 5, duration: 0.3s}
+  - {beat: build2 7.1, type: flash, target: strobes, pattern: outside-in, repeat: 6, every-beats: 1, time: 0.2b, color: "#ffffff"}
+  - {beat: build2 8.4, type: blackout}
+  - {beat: build2 8.4, type: screens, show: "off"}
+
+  # ------------------------------------------------------------------ DROP 2, bars 65-80: gold and cyan, all eight CO2 jets, the floor joins
+  - {beat: drop2 1.1, type: screens, show: drop}
+  - {beat: drop2 1.1, type: flash, targets: [blinders, strobes], time: 1b, color: "#ffffff"}
+  - {beat: drop2 1.1, type: fixture, targets: [co2, co2-dj], action: blast, height: 12}
+  - {beat: drop2 1.1, type: fixture, targets: [flames, flames-wings], action: fire, height: 13, duration: 0.8s}
+  - {beat: drop2 1.1, type: fixture, target: fireworks, action: launch, shell: chrysanthemum, colors: ["#f5b014", "#43e0ff"], lead: 1.4s}
+  - {beat: drop2 1.1, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4], action: "on", color: "#f5b014", yaw: -36, pitch: 8}
+  - {beat: drop2 1.1, type: fixture, targets: [heads-5, heads-6, heads-7, heads-8], action: "on", color: "#43e0ff", yaw: -12, pitch: 16}
+  - {beat: drop2 1.1, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12], action: "on", color: "#43e0ff", yaw: 12, pitch: 16}
+  - {beat: drop2 1.1, type: fixture, targets: [heads-13, heads-14, heads-15, heads-16], action: "on", color: "#f5b014", yaw: 36, pitch: 8}
+  - {beat: drop2 1.1, type: fixture, target: heads-side, action: "on", color: "#ff5fb0"}
+  - {beat: drop2 1.1, type: fixture, target: heads-floor, action: "on", color: "#ff5fb0", pitch: -50, length: 45, width: 5}
+  - {beat: drop2 1.1, type: fixture, target: lasers, action: "on", color: "#ff5fb0", beams: 3, spread: 30, pitch: -2}
+  - {beat: drop2 1.1, type: fixture, target: lasers-floor, action: "on", color: "#43e0ff", beams: 2, spread: 16, pitch: -32}
+  - {beat: drop2 1.1, type: fixture, target: laser-center, action: "on", color: "#f5b014", beams: 12, spread: 80, pitch: -4}
+  - {beat: drop2 1.1.2, type: fixture, target: lasers, action: sweep, from-yaw: 34, to-yaw: -34, from-pitch: -10, to-pitch: 2, period: 2b, duration: 64b}
+  - {beat: drop2 1.1.2, type: fixture, target: laser-center, action: sweep, from-yaw: -12, to-yaw: 12, from-pitch: -16, to-pitch: 4, period: 4b, duration: 64b}
+  - {beat: drop2 1.1.2, type: fixture, target: lasers-floor, action: sweep, from-yaw: -24, to-yaw: 24, from-pitch: -24, to-pitch: -44, period: 4b, duration: 64b}
+  - {beat: drop2 1.2, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -42, to-yaw: 10, from-pitch: 6, to-pitch: 28, period: 2b, duration: 60b}
+  - {beat: drop2 1.2, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 42, to-yaw: -10, from-pitch: 6, to-pitch: 28, period: 2b, duration: 60b}
+  - {beat: drop2 1.2, type: fixture, target: heads-floor, action: sweep, from-yaw: -20, to-yaw: 20, from-pitch: -48, to-pitch: -70, period: 4b, duration: 60b}
+  - {beat: drop2 2.1, type: screens, show: bars}
+  - {beat: drop2 2.1, type: fixture, target: flames, action: fire, pattern: alternate, repeat: 12, every-beats: 2, height: 8}
+  - {beat: drop2 3.1, type: fixture, target: fireworks, action: launch, pattern: bounce, repeat: 3, every-beats: 8, shell: crossette, colors: ["#43e0ff", "#ffffff"], lead: 1.4s}
+  - {beat: drop2 5.1, type: fixture, target: heads, action: color, pattern: alternate, repeat: 2, every-beats: 8, color: "#ff5fb0"}
+  - {beat: drop2 8.1, type: fixture, target: flames, action: fire, pattern: chase, repeat: 6, every-beats: 0.5, duration: 0.3s, height: 7}
+  - {beat: drop2 9.1, type: screens, show: drop}
+  - {beat: drop2 9.1, type: flash, target: blinders, time: 1b, color: "#fff0d0"}
+  - {beat: drop2 9.1, type: fixture, target: co2, action: blast, pattern: halves, repeat: 2, every-beats: 2, duration: 0.8s}
+  - {beat: drop2 9.1, type: fixture, targets: [flames, flames-wings], action: fire, height: 11}
+  - {beat: drop2 9.1, type: fixture, target: fireworks, action: launch, pattern: alternate, repeat: 4, every-beats: 8, shell: ring, colors: ["#ff5fb0", "#f5b014"], lead: 1.4s}
+  - {beat: drop2 10.1, type: screens, show: wave}
+  - {beat: drop2 10.1, type: fixture, target: flames, action: fire, pattern: bounce, repeat: 27, every-beats: 1, height: 8}
+  - {beat: drop2 13.1, type: flash, target: strobes, pattern: alternate, repeat: 15, every-beats: 1, time: 0.2b, color: "#ffffff"}
+
+  # ------------------------------------------------------------------ FINALE, bars 81-96: the song goes up a tone, the sky opens
+  - {beat: finale 1.1, type: headline, title: {ro: "", en: ""}, subtitle: {ro: "<gradient:#ff5fb0:#f5b014><b>Nimeni nu pleacă normal acasă</b></gradient>", en: "<gradient:#ff5fb0:#f5b014><b>Nobody goes home normal</b></gradient>"}, stay: 3}
+  - {beat: finale 1.1, type: screens, show: drop}
+  - {beat: finale 1.1, type: flash, targets: [blinders, strobes], time: 1b, color: "#fff0d0"}
+  - {beat: finale 1.1, type: fixture, targets: [co2, co2-dj], action: blast, height: 12}
+  - {beat: finale 1.1, type: fixture, targets: [flames, flames-wings], action: fire, height: 13, duration: 0.8s}
+  - {beat: finale 1.1, type: fixture, target: fireworks, action: launch, shell: peony, colors: ["#ff5fb0", "#f5b014", "#43e0ff"], lead: 1.4s}
+  - {beat: finale 1.1, type: fixture, target: heads, action: "on", color: "#ff5fb0", pitch: 4, time: 1b}
+  - {beat: finale 1.2, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -42, to-yaw: 14, from-pitch: 2, to-pitch: 28, period: 2b, duration: 60b}
+  - {beat: finale 1.2, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 42, to-yaw: -14, from-pitch: 2, to-pitch: 28, period: 2b, duration: 60b}
+  - {beat: finale 1.1, type: fixture, target: heads-floor, action: sweep, from-yaw: -24, to-yaw: 24, from-pitch: -50, to-pitch: -74, period: 4b, duration: 64b}
+  - {beat: finale 1.1, type: fixture, target: lasers, action: sweep, from-yaw: -36, to-yaw: 36, from-pitch: -12, to-pitch: 2, period: 2b, duration: 64b}
+  - {beat: finale 1.1, type: fixture, target: laser-center, action: sweep, from-yaw: 12, to-yaw: -12, from-pitch: -18, to-pitch: 4, period: 4b, duration: 64b}
+  - {beat: finale 1.1, type: fixture, target: lasers-floor, action: sweep, from-yaw: 24, to-yaw: -24, from-pitch: -24, to-pitch: -44, period: 4b, duration: 64b}
+  - {beat: finale 2.1, type: screens, show: bars}
+  - {beat: finale 2.1, type: fixture, target: fireworks, action: launch, pattern: chase, repeat: 14, every-beats: 2, shell: chrysanthemum, colors: ["#ff5fb0", "#7a3bd0"], lead: 1.4s}
+  - {beat: finale 2.1, type: fixture, target: flames, action: fire, pattern: outside-in, repeat: 26, every-beats: 1, height: 9}
+  # NE-BU-NI-RU answers the hook on every second bar: the colours walk with it
+  - {beat: finale 2.3, type: fixture, target: heads, action: color, pattern: outside-in, repeat: 8, every-beats: 0.5, color: "#43e0ff"}
+  - {beat: finale 4.3, type: fixture, target: heads, action: color, pattern: inside-out, repeat: 8, every-beats: 0.5, color: "#f5b014"}
+  - {beat: finale 6.3, type: fixture, target: heads, action: color, pattern: outside-in, repeat: 8, every-beats: 0.5, color: "#ff5fb0"}
+  - {beat: finale 5.1, type: fixture, target: fireworks, action: launch, pattern: alternate, repeat: 2, every-beats: 8, shell: crackle, colors: ["#f5b014", "#ffffff"], lead: 1.4s}
+  - {beat: finale 8.1, type: fixture, target: fireworks, action: mine, pattern: outside-in, repeat: 4, every-beats: 0.5, colors: ["#f5b014", "#ff5fb0"]}
+  - {beat: finale 9.1, type: screens, show: drop}
+  - {beat: finale 9.1, type: flash, targets: [blinders, strobes], time: 1b, color: "#fff0d0"}
+  - {beat: finale 9.1, type: fixture, target: co2, action: blast, height: 12}
+  - {beat: finale 9.1, type: fixture, target: flames-wings, action: hold, duration: 4b, height: 12}
+  - {beat: finale 9.1, type: fixture, target: flames, action: fire, height: 12}
+  - {beat: finale 9.1, type: fixture, target: fireworks, action: launch, pattern: alternate, repeat: 4, every-beats: 4, shell: palm, colors: ["#f5b014", "#ff5fb0"], lead: 1.4s}
+  - {beat: finale 9.1, type: fixture, target: heads, action: color, color: "#f5b014"}
+  - {beat: finale 10.1, type: screens, show: wave}
+  - {beat: finale 10.1, type: fixture, target: flames, action: fire, pattern: alternate, repeat: 22, every-beats: 1, height: 10}
+  - {beat: finale 12.1, type: flash, target: strobes, pattern: bounce, repeat: 16, every-beats: 1, time: 0.2b, color: "#ffffff"}
+  - {beat: finale 13.1, type: fixture, target: fireworks, action: launch, pattern: random, repeat: 15, every-beats: 1, shell: peony, colors: ["#ff5fb0", "#43e0ff", "#f5b014"], spread: 10, lead: 1.4s}
+  - {beat: finale 15.1, type: fixture, target: fireworks, action: launch, pattern: halves, repeat: 2, every-beats: 2, shell: crossette, colors: ["#43e0ff", "#ffffff"], lead: 1.4s}
+  - {beat: finale 16.1, type: fixture, targets: [co2, co2-dj], action: blast, duration: 1.4s, height: 12}
+
+  # ------------------------------------------------------------------ OUTRO, bars 97-104: golden rain, one spot, daylight
+  - {beat: outro 1.1, type: blackout}
+  - {beat: outro 1.1, type: screens, show: idle}
+  - {beat: outro 1.1, type: fixture, target: fireworks, action: launch, shell: willow, height: 48, lead: 1.4s}
+  - {beat: outro 1.1, type: fixture, target: flames, action: fire, height: 13, duration: 1s}
+  - {beat: outro 2.1, type: fixture, target: spots-foh, action: "on", color: "#ffe2a6"}
+  - {beat: outro 3.1, type: headline, title: {ro: "<#f5b014><b>Mulțumim!</b></#f5b014>", en: "<#f5b014><b>Thank you!</b></#f5b014>"}, subtitle: {ro: "Beți apă și uitați-vă după papuci.", en: "Drink water and find your flip-flops."}, stay: 4}
+  - {beat: outro 5.1, type: fixture, target: spots-foh, action: "on", color: "#ff5fb0"}
+  - {beat: outro 5.1, type: fixture, target: fireworks, action: launch, pattern: outside-in, shell: willow, height: 44, lead: 1.4s}
+  - {beat: outro 7.1, type: fixture, target: spots-foh, action: "off"}
+  - {at: 3:19.5, type: time, value: 23000}
+  - {at: 3:20.5, type: time, value: 23600}
+  - {at: 3:21.5, type: time, value: 600}
+  - {at: 3:22.5, type: time, value: 2500}
+  - {at: 3:23.5, type: blackout, always: true}
+  - {at: 3:23.5, type: screens, show: idle, always: true}
+  - {at: 3:23.5, type: time, reset: true, always: true}

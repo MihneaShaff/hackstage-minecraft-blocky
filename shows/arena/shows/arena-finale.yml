@@ -1,0 +1,32 @@
+# Look: the last 20 s of an act. A salvo, a climb from the outside in, all the gold at once, then dark.
+id: arena-finale
+name: "Finale"
+duration: 20s
+
+cues:
+  - {at: 0s, type: screens, show: drop}
+  - {at: 0s, type: flash, target: blinders, time: 0.45s, color: "#fff0d0"}
+  - {at: 0s, type: fixture, targets: [flames, flames-wings], action: fire, height: 12, duration: 0.8s}
+  - {at: 0s, type: fixture, target: co2, action: blast, height: 12}
+  - {at: 0s, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: "on", color: "#f5b014", yaw: -20, pitch: 10}
+  - {at: 0s, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: "on", color: "#f5b014", yaw: 20, pitch: 10}
+  - {at: 0s, type: fixture, target: heads-side, action: "on", color: "#ff5fb0"}
+  - {at: 0s, type: fixture, target: heads-floor, action: "on", color: "#ff5fb0", pitch: -60, length: 45, width: 5}
+  - {at: 0s, type: fixture, target: lasers, action: "on", color: "#43e0ff", beams: 3, spread: 30, pitch: -2}
+  - {at: 0.5s, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -40, to-yaw: 12, from-pitch: 4, to-pitch: 26, period: 1.2s, duration: 17s}
+  - {at: 0.5s, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 40, to-yaw: -12, from-pitch: 4, to-pitch: 26, period: 1.2s, duration: 17s}
+  - {at: 0.5s, type: fixture, target: lasers, action: sweep, from-yaw: -34, to-yaw: 34, from-pitch: -10, to-pitch: 2, period: 1.2s, duration: 17s}
+  - {at: 1s, type: fixture, target: fireworks, action: launch, pattern: chase, repeat: 9, every: 0.7s, shell: chrysanthemum, colors: ["#ff5fb0", "#7a3bd0"], flight: 1.4s}
+  - {at: 2s, type: screens, show: bars}
+  - {at: 2s, type: fixture, target: flames, action: fire, pattern: outside-in, repeat: 20, every: 0.5s, height: 8}
+  - {at: 7.5s, type: fixture, target: fireworks, action: launch, pattern: outside-in, repeat: 5, every: 0.6s, shell: palm, colors: ["#f5b014", "#ff5fb0"], flight: 1.4s}
+  - {at: 11s, type: fixture, target: fireworks, action: launch, pattern: random, repeat: 8, every: 0.35s, shell: peony, colors: ["#ff5fb0", "#43e0ff", "#f5b014"], spread: 10, flight: 1.4s}
+  - {at: 13.8s, type: fixture, target: fireworks, action: launch, shell: willow, height: 48, flight: 1.4s}
+  - {at: 15.2s, type: screens, show: drop}
+  - {at: 15.2s, type: flash, targets: [blinders, strobes], time: 0.45s, color: "#fff0d0"}
+  - {at: 15.2s, type: fixture, targets: [co2, co2-dj], action: blast, duration: 1.4s, height: 12}
+  - {at: 15.2s, type: fixture, targets: [flames, flames-wings], action: hold, duration: 1.8s, height: 13}
+  - {at: 18s, type: blackout}
+  - {at: 18s, type: screens, show: idle}
+  - {at: 18.3s, type: fixture, target: spots-foh, action: "on", color: "#ffe2a6"}
+  - {at: 19.6s, type: blackout, always: true}

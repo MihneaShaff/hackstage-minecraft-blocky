@@ -19,7 +19,7 @@ class ScheduleTest {
     private static final Words W = new Words("x", "x");
 
     private static Show daily(String id, String at, int minutes) {
-        return new Show(id, W, W, "arena", "stage", LocalTime.parse(at), null, Duration.ofMinutes(minutes));
+        return new Show(id, W, W, "arena", "stage", LocalTime.parse(at), null, Duration.ofMinutes(minutes), null);
     }
 
     private static Instant at(String local) {
@@ -31,7 +31,7 @@ class ScheduleTest {
     }
 
     private final Schedule schedule = new Schedule(List.of(daily("late", "23:45", 75), daily("main", "21:30", 120),
-            new Show("once", W, W, "arena", "stage", null, LocalDateTime.parse("2026-12-13T12:00"), Duration.ofMinutes(30))), ZONE);
+            new Show("once", W, W, "arena", "stage", null, LocalDateTime.parse("2026-12-13T12:00"), Duration.ofMinutes(30), null)), ZONE);
 
     @Test
     void showPastMidnightIsStillLive() {

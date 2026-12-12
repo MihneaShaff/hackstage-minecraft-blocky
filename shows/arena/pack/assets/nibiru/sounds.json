@@ -1,0 +1,10 @@
+{
+  "music.nebuniru_arena": {
+    "sounds": [
+      {
+        "name": "nibiru:music/nebuniru_arena",
+        "stream": true
+      }
+    ]
+  }
+}

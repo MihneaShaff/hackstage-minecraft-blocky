@@ -1,0 +1,20 @@
+# Between acts: one breath every 16 s, violet to pink to cyan to gold, repeated for an hour by the cues themselves.
+# Nothing hot, nothing that flashes, 16 slow lights. Any other show started from the desk takes its place.
+id: arena-ambience
+name: "Ambience"
+duration: 60m
+
+cues:
+  - {at: 0s, type: blackout}
+  - {at: 0s, type: screens, show: idle}
+  - {at: 0.5s, type: fixture, target: heads-floor, action: "on", pattern: inside-out, repeat: 4, every: 0.8s, color: "#7a3bd0", pitch: -70, length: 45, width: 4}
+  - {at: 2s, type: fixture, target: heads-side, action: "on", pattern: outside-in, repeat: 4, every: 0.8s, color: "#7a3bd0"}
+  - {at: 6s, type: fixture, target: heads-floor, action: sweep, repeat: 224, every: 16s, from-yaw: -14, to-yaw: 14, from-pitch: -68, to-pitch: -78, period: 8s, duration: 16s}
+  - {at: 16s, type: fixture, targets: [heads-floor, heads-side], action: color, pattern: alternate, repeat: 112, every: 32s, color: "#ff5fb0"}
+  - {at: 24s, type: fixture, targets: [heads-floor, heads-side], action: color, pattern: alternate, repeat: 112, every: 32s, color: "#43e0ff"}
+  - {at: 32s, type: fixture, targets: [heads-floor, heads-side], action: color, pattern: halves, repeat: 112, every: 32s, color: "#7a3bd0"}
+  - {at: 40s, type: fixture, targets: [heads-floor, heads-side], action: color, pattern: halves, repeat: 111, every: 32s, color: "#f5b014"}
+  - {at: 30s, type: screens, show: wave, repeat: 59, every: 60s}
+  - {at: 60s, type: screens, show: idle, repeat: 59, every: 60s}
+  - {at: 59m58s, type: blackout, always: true}
+  - {at: 59m58s, type: screens, show: idle, always: true}

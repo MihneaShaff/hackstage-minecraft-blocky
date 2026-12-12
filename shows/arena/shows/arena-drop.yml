@@ -1,0 +1,29 @@
+# Look: a drop for a DJ who is not on our track, 12 s. Press it on the beat: everything fires in the first tick.
+id: arena-drop
+name: "Drop"
+duration: 12s
+
+cues:
+  - {at: 0s, type: screens, show: drop}
+  - {at: 0s, type: flash, targets: [blinders, strobes], time: 0.45s, color: "#fff0d0"}
+  - {at: 0s, type: fixture, targets: [flames, flames-wings], action: fire, height: 12, duration: 0.8s}
+  - {at: 0s, type: fixture, targets: [co2, co2-dj], action: blast, height: 12}
+  - {at: 0s, type: fixture, target: fireworks, action: launch, pattern: alternate, shell: chrysanthemum, colors: ["#ff5fb0", "#f5b014"], flight: 1.2s}
+  - {at: 0s, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: "on", color: "#ff5fb0", yaw: -24, pitch: 14}
+  - {at: 0s, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: "on", color: "#ff5fb0", yaw: 24, pitch: 14}
+  - {at: 0s, type: fixture, target: heads-floor, action: "on", color: "#7a3bd0", pitch: -55, length: 45, width: 5}
+  - {at: 0s, type: fixture, target: lasers, action: "on", color: "#43e0ff", beams: 3, spread: 28, pitch: -2}
+  - {at: 0s, type: fixture, target: laser-center, action: "on", color: "#f5b014", beams: 10, spread: 70, pitch: -4}
+  - {at: 0.1s, type: fixture, target: lasers, action: sweep, from-yaw: -32, to-yaw: 32, from-pitch: -8, to-pitch: 2, period: 1s, duration: 11s}
+  - {at: 0.1s, type: fixture, target: laser-center, action: sweep, from-yaw: -10, to-yaw: 10, from-pitch: -14, to-pitch: 4, period: 2s, duration: 11s}
+  - {at: 0.5s, type: fixture, targets: [heads-1, heads-2, heads-3, heads-4, heads-5, heads-6, heads-7, heads-8], action: sweep, from-yaw: -38, to-yaw: 10, from-pitch: 8, to-pitch: 30, period: 1s, duration: 11s}
+  - {at: 0.5s, type: fixture, targets: [heads-9, heads-10, heads-11, heads-12, heads-13, heads-14, heads-15, heads-16], action: sweep, from-yaw: 38, to-yaw: -10, from-pitch: 8, to-pitch: 30, period: 1s, duration: 11s}
+  - {at: 2s, type: screens, show: bars}
+  - {at: 2s, type: fixture, target: flames, action: fire, pattern: outside-in, repeat: 10, every: 0.5s, height: 8}
+  - {at: 2s, type: flash, target: strobes, pattern: alternate, repeat: 16, every: 0.5s, time: 0.1s, color: "#ffffff"}
+  - {at: 4s, type: fixture, target: heads, action: color, color: "#43e0ff"}
+  - {at: 7s, type: fixture, target: flames, action: fire, pattern: bounce, repeat: 12, every: 0.3s, height: 7, duration: 0.3s}
+  - {at: 8s, type: fixture, target: heads, action: color, color: "#f5b014"}
+  - {at: 11s, type: fixture, targets: [flames, flames-wings], action: fire, height: 12}
+  - {at: 11.6s, type: blackout, always: true}
+  - {at: 11.6s, type: screens, show: idle, always: true}
