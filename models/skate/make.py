@@ -168,6 +168,11 @@ def course():
                    "skate.spawn.1":[110.5,80,143.5,-90],"skate.spawn.2":[162.5,80,165.5,90],
                    "skate.spawn.3":[105.5,93,219.5,180],"skate.spawn.4":[150,80,178,0],
                    "skate.spawn.5":[128.5,80,188.5,0]})
+    from art import signage, decks, gear
+    writer = save if BUILD else lambda m: None
+    signage(writer,place,points)
+    decks(writer,place)
+    gear(writer,place)
     # Paths are ordered control points. Height is sampled again along each segment by the rider.
     return [[(120,141),(125,138),(135,142),(133,151),(131,157),(124,162),(121,169),(128,172),
              (124,165),(123,159),(132,153),(133,145)],

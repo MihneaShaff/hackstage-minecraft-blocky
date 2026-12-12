@@ -133,7 +133,93 @@ public final class SkatePark {
     }
 
     private void architecture() {
+        // Deck rails leave the east staircase open. Stacked chevrons on the back of the start tower.
+        box(101,93,221,112,93,221,"iron_bars[east=true,west=true]");
+        box(101,93,216,101,93,220,"iron_bars[north=true,south=true]");
+        set(101,93,221,"iron_bars[north=true,east=true]");
+        for (int x=101;x<=109;x++) for (int y=80;y<92;y++) {
+            int band=(y+Math.abs(x-105))%6;
+            set(x,y,221,switch (band) {
+                case 0 -> WHITE;
+                case 1,2 -> HOT;
+                case 3 -> VIOLET;
+                default -> INK;
+            });
+        }
+        for (int x : new int[]{101,109}) {
+            box(x,93,220,x,98,220,STEEL);
+            box(x,96,219,x,97,219,GLOW);
+        }
+        box(101,98,220,109,98,220,VIOLET);
+        box(102,97,220,108,97,220,INK);
+        // North ends of the jump and landing need a solid return right up to each lip.
+        box(101,80,184,109,82,184,TEAL);
+        box(101,80,187,109,82,187,HOT);
+        // Painted returns, platform steps and high-intensity mast lights.
+        for (int x : new int[]{146,178}) for (int z=159;z<=171;z++)
+            set(x,81,z,z%3==0 ? GOLD : WHITE);
+        for (int i=0;i<5;i++) {
+            box(146,80,176-i,148,80+i,176-i,TEAL);
+            box(146,80+i,176-i,148,80+i,176-i,"smooth_quartz_stairs[facing=north]");
+        }
+        for (int[] p : new int[][]{{100,145},{100,173},{114,198},{120,222},{143,150},{143,175},
+                {179,157},{180,175},{180,216},{138,219},{117,129}}) {
+            int x=p[0],z=p[1];
+            box(x,80,z,x,86,z,"polished_blackstone_wall[up=true]");
+            box(x-1,87,z,x+1,87,z,"sea_lantern");
+            box(x-1,88,z,x+1,88,z,"warped_slab[type=bottom]");
+            set(x,80,z,INK);
+            set(x,81,z,GOLD);
+        }
+        // East stand. The centre aisle climbs in half steps. Three sailcloth panels dip to a common seam.
+        for (int i=0;i<8;i++) {
+            int x=174+i, y=80+i/2;
+            box(x,80,181,x,y,207,INK);
+            box(x,y,181,x,y,207,"birch_planks");
+            if (i%2==1) {
+                for (int z=181;z<=207;z++) if (Math.abs(z-194)>1)
+                    set(x,y+1,z,(z/4)%2==0 ? "warped_stairs[facing=east]" : "cherry_stairs[facing=east]");
+            }
+        }
+        for (int z : new int[]{181,190,199,207}) {
+            box(181,84,z,181,91,z,STEEL);
+            box(174,81,z,174,88,z,STEEL);
+            set(174,87,z,GLOW);
+            set(181,90,z,GLOW);
+            box(174,89,z,181,89,z,"iron_chain[axis=x]");
+        }
+        for (int z=181;z<=207;z++) for (int x=174;x<=181;x++) {
+            int t=(z-181)%9;
+            int y=89+(x-174)/3-Math.min(t,9-t)/3;
+            set(x,y,z,t==0 ? "white_wool" : z<190 || z>=199 ? "orange_wool" : "magenta_wool");
+        }
+        // Mural panels on the deck and the west fence, leaving an exit at each end.
+        box(122,82,206,134,85,206,INK);
+        box(122,86,206,134,86,206,TEAL);
+        box(99,80,150,99,83,165,VIOLET);
+        box(99,84,150,99,84,165,HOT);
+        for (int z : new int[]{150,155,160,165}) set(99,84,z,GLOW);
+        // Two-window board hut with recessed shelving and a striped cantilevered awning.
+        box(100,79,132,109,79,139,"bamboo_mosaic");
+        box(101,80,132,108,83,132,TEAL);
+        for (int x : new int[]{101,108}) {
+            box(x,80,133,x,82,137,"cyan_stained_glass");
+            for (int z : new int[]{132,137}) box(x,80,z,x,84,z,"stripped_mangrove_log");
+        }
+        for (int x=102;x<=107;x++) {
+            set(x,80,138,"cherry_planks");
+            set(x,81,133,"warped_slab[type=bottom]");
+            set(x,83,137,(x%2==0 ? "ochre_froglight" : "bamboo_mosaic"));
+        }
+        box(100,84,131,109,84,138,INK);
+        box(101,85,132,108,85,137,TEAL);
+        for (int x=100;x<=109;x++) {
+            box(x,84,139,x,84,140,(x/2)%2==0 ? "pink_wool" : "yellow_wool");
+            set(x,83,140,(x/2)%2==0 ? "cherry_slab[type=top]" : "bamboo_slab[type=top]");
+        }
+        box(102,85,138,107,86,138,VIOLET);
     }
+
 
     /** Offline geometry audit, including explicit air. No server or Bukkit needed. */
     public static void main(String[] args) throws IOException {

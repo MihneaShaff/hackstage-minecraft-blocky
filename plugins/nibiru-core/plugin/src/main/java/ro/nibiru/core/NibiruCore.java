@@ -18,6 +18,7 @@ import ro.nibiru.core.command.FlySpeedCommand;
 import ro.nibiru.core.command.NightVisionCommand;
 import ro.nibiru.core.command.SpawnCommand;
 import ro.nibiru.core.service.CoreApi;
+import ro.nibiru.core.gen.SkateDisplays;
 import ro.nibiru.core.waypoint.WaypointCommand;
 
 import java.util.List;
@@ -34,6 +35,11 @@ public final class NibiruCore extends JavaPlugin {
     private WorldSetup worldSetup;
     private BlueprintService blueprints;
     private CoreApi core;
+    private SkateDisplays skate;
+
+    public SkateDisplays skate() {
+        return skate;
+    }
 
     @Override
     public void onEnable() {
@@ -43,6 +49,7 @@ public final class NibiruCore extends JavaPlugin {
 
         core = new CoreApi(this);
         core.start();
+        if (getServer().getPluginManager().isPluginEnabled("BetterModel")) skate = new SkateDisplays(this);
         getServer().getServicesManager().register(NibiruCoreApi.class, core, this, ServicePriority.Normal);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
@@ -65,6 +72,7 @@ public final class NibiruCore extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (skate != null) skate.close();
         if (blueprints != null) blueprints.cancelAll();
         if (core != null) {
             core.stop();

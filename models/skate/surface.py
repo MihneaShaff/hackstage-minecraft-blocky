@@ -18,7 +18,8 @@ def blocks(source):
         i,j=(z-124)*4,(x-95)*4
         tile=top[i:i+4,j:j+4]
         if "stairs[" in block:
-            assert "facing=south" in block
+            if "facing=north" in block: tile=tile[::-1]
+            if "facing=east" in block: tile=tile.T
             tile[:2]=np.maximum(tile[:2],y+.5)
             tile[2:]=np.maximum(tile[2:],y+1)
         else:

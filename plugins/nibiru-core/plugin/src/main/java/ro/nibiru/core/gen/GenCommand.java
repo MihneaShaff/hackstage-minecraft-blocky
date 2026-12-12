@@ -4,6 +4,7 @@ import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ro.nibiru.core.NibiruCore;
+import ro.nibiru.core.gen.resort.skate.SkatePark;
 
 import java.util.List;
 import java.util.Map;
@@ -30,6 +31,7 @@ public final class GenCommand {
     public static List<String> names() {
         List<String> all = new java.util.ArrayList<>(GENERATORS.keySet());
         all.add("site");
+        all.add("skate");
         return all;
     }
 
@@ -40,6 +42,10 @@ public final class GenCommand {
             return;
         }
         String name = args[1].toLowerCase();
+        if (name.equals("skate")) {
+            skate(sender, args);
+            return;
+        }
         if (name.equals("site")) {
             new SiteGen(plugin).run(sender, args.length >= 3 ? args[2].toLowerCase() : "");
             return;
@@ -76,6 +82,44 @@ public final class GenCommand {
         } catch (Exception e) {
             plugin.getLogger().log(Level.SEVERE, "Generator " + name + " failed", e);
             sender.sendMessage(NibiruCore.msg("<red>Generator failed: " + e.getMessage()));
+        }
+    }
+
+    private void skate(CommandSender sender, String[] args) {
+        try {
+            var displays = plugin.skate();
+            if (args.length == 2) {
+                var saved = StructureService.saveOnly(SkatePark.build(), "skate");
+                sender.sendMessage(NibiruCore.msg("<green>Salvat " + saved.getName() + ". /nebuniru gen skate paste"));
+                return;
+            }
+            if (displays == null) {
+                sender.sendMessage(NibiruCore.msg("<red>Lipseste BetterModel."));
+                return;
+            }
+            if (args.length == 3 && args[2].equalsIgnoreCase("hide")) {
+                displays.remove();
+                sender.sendMessage(NibiruCore.msg("<green>Modelele au fost ascunse. Blocurile raman pe loc."));
+                return;
+            }
+            if (args.length != 3 || !args[2].equalsIgnoreCase("paste")) {
+                sender.sendMessage(NibiruCore.msg("<gray>/nebuniru gen skate paste|hide"));
+                return;
+            }
+            World world = plugin.getServer().getWorld(plugin.getConfig().getString("build-world", "world"));
+            if (world == null) throw new IllegalStateException("build-world");
+            var missing = displays.missing();
+            if (!missing.isEmpty()) {
+                sender.sendMessage(NibiruCore.msg("<red>Lipsesc modele BetterModel " + missing));
+                return;
+            }
+            var result = StructureService.pasteExplicit(SkatePark.build(), "skate", world,
+                    sender instanceof Player p && p.getWorld() == world ? p : null);
+            sender.sendMessage(NibiruCore.msg("<green>Skatepark construit. Backup " + result.backup().getName()));
+            displays.pasted(world);
+        } catch (Exception e) {
+            plugin.getLogger().log(Level.SEVERE, "Skatepark", e);
+            sender.sendMessage(NibiruCore.msg("<red>Eroare la skatepark. Verifica jurnalul."));
         }
     }
 
