@@ -191,7 +191,7 @@ In an array, `count` is the number of fixtures. Use `pieces` for the default num
 | `comet` | The climb only, ending in sparks |
 | `mine` | A cone of stars thrown straight from the ground |
 
-Parameters: `shell` (`peony`, `chrysanthemum`, `willow`, `palm`, `ring`, `heart`, `nibiru` (pink star and ring), `crossette`, `strobe`, `crackle`, `salute`), `shape` (a vanilla shape, `BALL`/`BALL_LARGE`/`STAR`/`BURST`/`CREEPER`, overrides the shell), `height` (44 for launches: bursts about 12 blocks above the main stage roof), `diameter` (34, clamped to 20 through 40), `flight`, `color` or `colors: [..]`, `fade`, `trail`, `flicker`, `spread` (random horizontal offset of the burst), `volume`.
+Parameters: `shell` (`peony`, `chrysanthemum`, `willow`, `palm`, `ring`, `heart`, `nibiru` (pink star and ring), `crossette`, `strobe`, `crackle`, `salute`), `shape` (a vanilla shape, `BALL`/`BALL_LARGE`/`STAR`/`BURST`/`CREEPER`, overrides the shell), `height` (40 for launches; the main stage rack uses 36), `forward` (blocks toward the anchor's facing, default 0; the main stage rack uses 30, so bursts hang over the front edge of the stage instead of behind the roof), `diameter` (34, clamped to 20 through 40), `flight`, `color` or `colors: [..]`, `fade`, `trail`, `flicker`, `spread` (random horizontal offset of the burst), `volume`.
 
 **Bursting on the beat:** add `lead: 1.4s` to the cue. The show starts the launch 1.4 s early, and the rack uses that lead as its flight time, so the shell bursts exactly on the `beat:` you wrote.
 

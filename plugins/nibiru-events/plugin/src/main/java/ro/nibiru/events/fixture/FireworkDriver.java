@@ -32,7 +32,7 @@ import ro.nibiru.events.fx.Colors;
  *
  * <p>Actiuni: {@code launch}, {@code comet} (doar dara), {@code mine} (jerba de la sol).
  * Parametri: shell (peony, chrysanthemum, willow, palm, ring, crossette, strobe, crackle, salute), shape
- * (forma vanilla, suprascrie shell-ul), height (implicit 44), diameter (20-40), flight, color / colors, fade, spread, sound.
+ * (forma vanilla, suprascrie shell-ul), height (implicit 44), forward (blocuri spre directia ancorei, implicit 0), diameter (20-40), flight, color / colors, fade, spread, sound.
  */
 final class FireworkDriver implements FixtureDriver {
 
@@ -68,12 +68,14 @@ final class FireworkDriver implements FixtureDriver {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         double height = action.number("height", burst ? 44 : 40);
         double spread = action.number("spread", 0);
+        double forward = action.number("forward", 0); // burst moved toward where the anchor faces (the audience)
         int flight = flightTicks(action);
         Location base = at.clone().add(0, 0.5, 0);
+        double yaw = Math.toRadians(at.getYaw());
         Location top = base.clone().add(
-                spread > 0 ? random.nextDouble(-spread, spread) : 0,
+                (spread > 0 ? random.nextDouble(-spread, spread) : 0) - Math.sin(yaw) * forward,
                 height,
-                spread > 0 ? random.nextDouble(-spread, spread) : 0);
+                (spread > 0 ? random.nextDouble(-spread, spread) : 0) + Math.cos(yaw) * forward);
         var viewers = action.viewers();
         List<Color> colors = colors(action);
 
