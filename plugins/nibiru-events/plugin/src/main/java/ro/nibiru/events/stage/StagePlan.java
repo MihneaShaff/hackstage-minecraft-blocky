@@ -50,7 +50,7 @@ record StagePlan(String world, StageBox clear, List<Fill> floor, List<Piece> pie
             StageBox bounds = box(entry);
             total += bounds.size();
             if (areas.stream().noneMatch(a -> a.contains(bounds)) || total > 2L * size) {
-                throw new IllegalArgumentException("floor depășește limitele zonei salvate");
+                throw new IllegalArgumentException("floor depaseste limitele zonei salvate");
             }
             floor.add(new Fill(bounds, name(entry, "block")));
         }
@@ -77,7 +77,7 @@ record StagePlan(String world, StageBox clear, List<Fill> floor, List<Piece> pie
     private static List<Map<?, ?>> rows(YamlConfiguration yaml, String key) {
         var rows = yaml.getMapList(key);
         if (rows.isEmpty() || rows.size() != yaml.getList(key, List.of()).size()) {
-            throw new IllegalArgumentException("Listă invalidă: " + key);
+            throw new IllegalArgumentException("Lista invalida: " + key);
         }
         return rows;
     }
@@ -85,7 +85,7 @@ record StagePlan(String world, StageBox clear, List<Fill> floor, List<Piece> pie
     private static String name(Map<?, ?> entry, String key) {
         String value = Objects.toString(entry.get(key), "");
         if (value.isBlank()) {
-            throw new IllegalArgumentException("Lipsește " + key);
+            throw new IllegalArgumentException("Lipseste " + key);
         }
         return value;
     }
@@ -98,7 +98,7 @@ record StagePlan(String world, StageBox clear, List<Fill> floor, List<Piece> pie
         for (int i = 0; i < 3; i++) {
             xyz[i] = Double.parseDouble(list.get(i).toString());
             if (!Double.isFinite(xyz[i])) {
-                throw new IllegalArgumentException("Coordonată invalidă: " + key);
+                throw new IllegalArgumentException("Coordonata invalida: " + key);
             }
         }
         return xyz;
@@ -108,7 +108,7 @@ record StagePlan(String world, StageBox clear, List<Fill> floor, List<Piece> pie
         double[] a = vector(entry, "min"), b = vector(entry, "max");
         for (int i = 0; i < 3; i++) {
             if (a[i] != (int) a[i] || b[i] != (int) b[i]) {
-                throw new IllegalArgumentException("Blocurile trebuie să aibă coordonate întregi");
+                throw new IllegalArgumentException("Blocurile trebuie sa aiba coordonate intregi");
             }
         }
         return new StageBox((int) a[0], (int) a[1], (int) a[2], (int) b[0], (int) b[1], (int) b[2]);

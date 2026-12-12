@@ -126,9 +126,9 @@ public final class Landmarks {
 
     // ------------------------------------------------------------------ entrances + astronaut + letters
 
-    private static final String ARCH = "<bold><gradient:#ff4fd8:#a05cff>NEBUNIRU</gradient></bold>\n<white>ORAȘUL FESTIVAL</white>";
+    private static final String ARCH = "<bold><gradient:#ff4fd8:#a05cff>NEBUNIRU</gradient></bold>\n<white>ORASUL FESTIVAL</white>";
 
-    /** "NEBUNIRU / ORAȘUL FESTIVAL" arch: two stepped pylons with glow edges and a lintel, 27 wide × 15 high. */
+    /** "NEBUNIRU / ORASUL FESTIVAL" arch: two stepped pylons with glow edges and a lintel, 27 wide × 15 high. */
     private static void entrance(Site s, int x, int z, boolean spansZ) {
         Out o = s.out;
         int half = 13, top = Y + 14;
@@ -209,7 +209,7 @@ public final class Landmarks {
     }
 
     /**
-     * "PLAJĂ, TE ROG!" watermelon-slice logo (a parody of the festival's green triangle) standing on the beach on
+     * "PLAJA, TE ROG!" watermelon-slice logo (a parody of the festival's green triangle) standing on the beach on
      * timber stilts, facing west so it reads from the whole site.
      */
     private static void watermelon(Site s, int x, int cz) {
@@ -228,7 +228,7 @@ public final class Landmarks {
 
     // ------------------------------------------------------------------ domes, amphitheatre
 
-    /** Space Theatre (I) + Piațeta (V): silver ribbed dome on a radial plaza. */
+    /** Space Theatre (I) + Piateta (V): silver ribbed dome on a radial plaza. */
     private static void spaceTheatre(Site s, int cx, int cz) {
         Out o = s.out;
         for (int dx = -22; dx <= 22; dx++)
@@ -296,7 +296,7 @@ public final class Landmarks {
 
     // ------------------------------------------------------------------ wreck
 
-    /** Rusty shipwreck off the beach (Costinești's landmark), broken amidships and listing, partly submerged. */
+    /** Rusty shipwreck off the beach (Costinesti's landmark), broken amidships and listing, partly submerged. */
     private static void wreck(Site s, int cx, int cz, double angle) {
         VoxelBuffer l = new VoxelBuffer();
         Mix rust = Mix.of("brown_terracotta", 30, "red_terracotta", 15, "exposed_copper", 15, "weathered_copper", 15,

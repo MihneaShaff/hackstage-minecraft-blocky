@@ -28,6 +28,15 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 21:14 — Main stage fireworks lower and in front (0.6.5)
 - The fireworks now burst just above the roof line, over the front edge of the main stage, so the whole crowd sees them (before, they burst high up behind the stage).
 
+### 21:30 — Big update on the server: stage, stands, disco, reports, no diacritics
+- **Main stage:** the block speaker towers and the loose iron bars are gone, replaced by truss towers with hanging speakers and subs, on pads with proper barriers.
+- **Brand stands** moved to open, easy-to-reach spots; `/ne brands check` confirms all five are clear.
+- **Silent disco:** a DJ at the booth, dancers with headphones, a host and a few lights.
+- **Campaign reports:** `/ne report <brand|all>` writes a report per brand (players, plays, time spent, peak hours, trend) with an AI summary.
+- **Texts:** no more "nebun" wording and no diacritics in any menu, message or sign text.
+- **Custom models** no longer disappear when you stand next to them (BetterModel line-of-sight culling turned off).
+- Food court drinks work again.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.

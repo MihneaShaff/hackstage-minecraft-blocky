@@ -406,12 +406,12 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
         p.sendMessage(
             tr(
                 p,
-                "Dă-i la cap! Cârtiță +1, aur +5, crab −3. La fiecare 5 la rând primești +2!",
+                "Da-i la cap! Cartita +1, aur +5, crab −3. La fiecare 5 la rand primesti +2!",
                 "Bonk away! Mole +1, gold +5, crab −3. Every 5 in a row earns +2!"));
         update(now());
       } else if (player != p) {
         p.sendActionBar(
-            Component.text(tr(p, "Joacă acum • ", "Now playing • ") + player.getName()));
+            Component.text(tr(p, "Joaca acum • ", "Now playing • ") + player.getName()));
       } else
         for (Target t : targets)
           if (t.box == e && now() - start < t.pop.end()) {
@@ -489,12 +489,12 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
         save();
         effect(center(), "entity.player.levelup", Particle.FIREWORK);
         p.sendMessage(
-            tr(p, "Concediu pentru cârtițe! Scor • ", "Moles on vacation! Score • ")
+            tr(p, "Concediu pentru cartite! Scor • ", "Moles on vacation! Score • ")
                 + rules.score
                 + "\n♛ Top 10");
         int i = 0;
         for (Result r : board) p.sendMessage(++i + ". " + r.name() + " • " + r.score());
-      } else if (p.isOnline()) p.sendMessage(tr(p, "Ai ieșit din joc.", "You left the game."));
+      } else if (p.isOnline()) p.sendMessage(tr(p, "Ai iesit din joc.", "You left the game."));
       display();
     }
 

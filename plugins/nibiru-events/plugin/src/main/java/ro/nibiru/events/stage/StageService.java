@@ -52,7 +52,7 @@ public final class StageService {
 
     public void load() {
         if (task != null) {
-            plugin.getLogger().warning("Scena este în lucru. Reîncarcă stage.yml după terminare.");
+            plugin.getLogger().warning("Scena este in lucru. Reincarca stage.yml dupa terminare.");
             return;
         }
         try {
@@ -85,7 +85,7 @@ public final class StageService {
         var yaml = new YamlConfiguration();
         yaml.load(config.toFile());
         if (!yaml.isBoolean("stage.built")) {
-            throw new IllegalArgumentException("stage.built trebuie să fie true sau false");
+            throw new IllegalArgumentException("stage.built trebuie sa fie true sau false");
         }
         return yaml;
     }
@@ -108,15 +108,15 @@ public final class StageService {
 
     public String status() {
         Step step = steps.peek();
-        String phase = step == null ? (editing ? "necesită build / restore" : built ? "construită" : "neconstruită")
+        String phase = step == null ? (editing ? "necesita build / restore" : built ? "construita" : "neconstruita")
                 : step.name + " " + cursor + "/" + step.box.size();
         String copy;
         try {
-            copy = snapshots.available() ? "disponibilă" : "absentă";
+            copy = snapshots.available() ? "disponibila" : "absenta";
         } catch (IOException e) {
             copy = "eroare";
         }
-        return "<aqua>Scenă</aqua> " + phase + " · " + positions + " blocuri · copie " + copy
+        return "<aqua>Scena</aqua> " + phase + " · " + positions + " blocuri · copie " + copy
                 + " · " + models.describe() + (lastError == null ? "" : " <red>" + lastError + "</red>");
     }
 
@@ -125,7 +125,7 @@ public final class StageService {
             return status();
         }
         if (plan == null) {
-            return "<red>Verifică stage.yml și rulează /ne reload.</red>";
+            return "<red>Verifica stage.yml si ruleaza /ne reload.</red>";
         }
         try {
             var previous = snapshots.read();
@@ -139,12 +139,12 @@ public final class StageService {
             for (var box : plan.footprint()) checkWorld(world, box);
             for (var piece : plan.pieces()) {
                 if (position(piece).getWorld() != world) {
-                    throw new IllegalArgumentException("Ancora este în altă lume: " + piece.anchor());
+                    throw new IllegalArgumentException("Ancora este in alta lume: " + piece.anchor());
                 }
             }
             positions = plan.footprint().stream().mapToInt(StageBox::size).sum();
             if (previous.isEmpty() && built) {
-                return "<red>Lipsește copia scenei originale. Reconstrucția a fost oprită.</red>";
+                return "<red>Lipseste copia scenei originale. Reconstructia a fost oprita.</red>";
             }
             Path dir = snapshots.begin();
             BlockData air = Bukkit.createBlockData("minecraft:air");
@@ -152,12 +152,12 @@ public final class StageService {
                 switch (work.phase()) {
                     case RESTORE -> queueRestore(world, previous.get(work.index()));
                     case SNAPSHOT -> queueSnapshot(world, work.box(), dir, work.index());
-                    case CLEAR -> steps.add(new Step("curățare", work.box(), (block, i) -> {
+                    case CLEAR -> steps.add(new Step("curatare", work.box(), (block, i) -> {
                         if (!block.getType().isAir()) block.setBlockData(air, false);
                     }, () -> {}));
                     case FILL -> {
                         BlockData data = Bukkit.createBlockData(plan.floor().get(work.index()).block());
-                        steps.add(new Step("platformă", work.box(), (block, i) -> block.setBlockData(data, false), () -> {}));
+                        steps.add(new Step("platforma", work.box(), (block, i) -> block.setBlockData(data, false), () -> {}));
                     }
                 }
             }
@@ -178,7 +178,7 @@ public final class StageService {
         }
         try {
             var saved = snapshots.read();
-            if (saved.isEmpty()) return "<red>Nu există o copie de restaurat.</red>";
+            if (saved.isEmpty()) return "<red>Nu exista o copie de restaurat.</red>";
             World world = Bukkit.getWorld(saved.getFirst().world());
             for (var part : saved) queueRestore(world, part);
             positions = saved.stream().mapToInt(p -> p.box().size()).sum();
@@ -210,7 +210,7 @@ public final class StageService {
 
     private void queueRestore(World world, StageBackup saved) {
         checkWorld(world, saved.box());
-        if (!saved.world().equals(world.getUID())) throw new IllegalArgumentException("Altă lume");
+        if (!saved.world().equals(world.getUID())) throw new IllegalArgumentException("Alta lume");
         var palette = saved.palette().stream().map(Bukkit::createBlockData).toList();
         steps.add(new Step("restaurare", saved.box(), (block, i) -> {
             BlockData original = palette.get(saved.indices()[i]);
@@ -220,13 +220,13 @@ public final class StageService {
 
     private static void checkWorld(World world, StageBox box) {
         if (world == null || box.y0() < world.getMinHeight() || box.y1() >= world.getMaxHeight()) {
-            throw new IllegalArgumentException("Lume indisponibilă sau înălțime invalidă");
+            throw new IllegalArgumentException("Lume indisponibila sau inaltime invalida");
         }
     }
 
     private Location position(StagePlan.Piece piece) {
         Location anchor = zones.anchor(piece.anchor()).orElseThrow(() ->
-                new IllegalArgumentException("Lipsește ancora " + piece.anchor()));
+                new IllegalArgumentException("Lipseste ancora " + piece.anchor()));
         Location at = SimpleFixtureService.offset(anchor, piece.offset());
         at.setYaw(piece.yaw());
         at.setPitch(0);
@@ -248,7 +248,7 @@ public final class StageService {
                 try {
                     models.place(piece.id(), piece.model(), position(piece));
                 } catch (RuntimeException e) {
-                    plugin.getLogger().warning("Scenă " + piece.id() + ": " + e.getMessage());
+                    plugin.getLogger().warning("Scena " + piece.id() + ": " + e.getMessage());
                 }
             }
         } else removePieces();
@@ -319,8 +319,8 @@ public final class StageService {
 
     private String fail(Exception e) {
         stop();
-        plugin.getLogger().log(Level.SEVERE, "Operația pentru scenă a eșuat", e);
-        lastError = "Operație eșuată. Verifică jurnalul serverului.";
+        plugin.getLogger().log(Level.SEVERE, "Operatia pentru scena a esuat", e);
+        lastError = "Operatie esuata. Verifica jurnalul serverului.";
         return "<red>" + lastError + "</red>";
     }
 

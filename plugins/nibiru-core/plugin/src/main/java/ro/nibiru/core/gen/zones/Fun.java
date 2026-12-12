@@ -83,7 +83,7 @@ public final class Fun {
         // Boarding station.
         Draw.box(o, cx - 5, GROUND, cz - 4, cx + 5, GROUND, cz + 4, Palettes.STAGE_DECK);
         Draw.box(o, cx - 3, Y, cz - 3, cx + 3, Y, cz - 3, "minecraft:iron_bars");
-        s.prop(Prop.text(cx + 0.5, hubY + r + 3, cz + 0.5, "<bold><gradient:#ff4fd8:#43e0ff>ROATA PANORAMICĂ</gradient></bold>", 3f, 0, "VERTICAL"));
+        s.prop(Prop.text(cx + 0.5, hubY + r + 3, cz + 0.5, "<bold><gradient:#ff4fd8:#43e0ff>ROATA PANORAMICA</gradient></bold>", 3f, 0, "VERTICAL"));
     }
 
     /** Carousel: round deck, centre column, striped cone canopy, "horses" on poles. */
@@ -251,7 +251,7 @@ public final class Fun {
             piece(o, x0 + file * 2, z0 + 12, "P", false);
             piece(o, x0 + file * 2, z0 + 14, back[file], false);
         }
-        s.prop(Prop.text(x0 + 8, Y + 6, z0 - 2, "<bold><white>ȘAH GIGANT</white></bold>", 2f, 0, "VERTICAL"));
+        s.prop(Prop.text(x0 + 8, Y + 6, z0 - 2, "<bold><white>SAH GIGANT</white></bold>", 2f, 0, "VERTICAL"));
     }
 
     private static void piece(Out o, int x, int z, String kind, boolean white) {
@@ -313,7 +313,7 @@ public final class Fun {
         for (int k = -2; k <= 2; k++) o.set(cx + r + 3, Y + 2, cz + k, k % 2 == 0 ? "minecraft:wither_skeleton_skull" : "minecraft:skeleton_skull");
         Kit.stringLights(s, cx - r, cz - r, cx + r, cz + r, 7, Kit.FESTIVAL_BULBS);
         Kit.stringLights(s, cx + r, cz - r, cx - r, cz + r, 7, Kit.FESTIVAL_BULBS);
-        s.prop(Prop.text(cx + 0.5, Y + 9, cz + 0.5, "<bold><gradient:#ff4fd8:#43e0ff>SILENT DISCO</gradient></bold>\n<gray>pune-ți căștile</gray>", 3f, 0, "VERTICAL"));
+        s.prop(Prop.text(cx + 0.5, Y + 9, cz + 0.5, "<bold><gradient:#ff4fd8:#43e0ff>SILENT DISCO</gradient></bold>\n<gray>pune-ti castile</gray>", 3f, 0, "VERTICAL"));
     }
 
     /** Selfie wall: the planet mascot mural on a pink frame, a lit photo spot and a little queue rail. */

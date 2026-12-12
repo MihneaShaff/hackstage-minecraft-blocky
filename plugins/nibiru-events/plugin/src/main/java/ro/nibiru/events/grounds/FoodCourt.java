@@ -94,8 +94,13 @@ public final class FoodCourt extends Venue {
         var stack = new ItemStack(Material.BREAD);
         stack.setData(DataComponentTypes.FOOD, FoodProperties.food().nutrition(4).saturation(2).canAlwaysEat(true).build());
         if (item.drink()) {
-            stack.setData(DataComponentTypes.CONSUMABLE, Consumable.consumable().consumeSeconds(1.6f)
-                    .animation(ItemUseAnimation.DRINK).sound(Key.key("minecraft:entity.generic.drink")).build());
+            Consumable.Builder drink = Consumable.consumable().consumeSeconds(1.6f).animation(ItemUseAnimation.DRINK);
+            try {
+                drink.sound(Key.key("minecraft:entity.generic.drink"));
+            } catch (LinkageError e) {
+                // Paper 26.4 changed Consumable.Builder#sound; the drink animation still plays with the default sound.
+            }
+            stack.setData(DataComponentTypes.CONSUMABLE, drink.build());
         }
         stack.editMeta(meta -> {
             meta.itemName(Text.mm("<gold>" + item.name()));

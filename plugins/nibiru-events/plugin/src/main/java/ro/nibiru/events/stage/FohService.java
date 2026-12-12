@@ -116,7 +116,7 @@ final class FohService implements Listener {
             event.setCancelled(true);
             var p = event.getPlayer();
             if (!AccessZones.crew(p) || (c.id.equals("lighting") && !AccessZones.operator(p))) {
-                p.sendMessage(Text.prefixed("<gold>Crew only. Mulțumim pentru înțelegere!</gold>"));
+                p.sendMessage(Text.prefixed("<gold>Crew only. Multumim pentru intelegere!</gold>"));
             } else if (c.gate != null) {
                 c.setOpen(true);
             } else if (c.id.equals("lighting")) {
