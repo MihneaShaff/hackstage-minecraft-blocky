@@ -91,6 +91,7 @@ Code: `ro.nibiru.events.core` (`CoreBridge`, `EventsModule`). It is the only pac
 | Effects: single-shot effects and their parameters, how to add one | [EFFECTS.md](EFFECTS.md) |
 | Brands, campaigns, rewards, analytics | [BRANDS-CAMPAIGNS.md](BRANDS-CAMPAIGNS.md) |
 | Resource pack: structure, placeholders, sounds, fonts, hosting | [RESOURCE-PACK.md](RESOURCE-PACK.md) |
+| Cinematic tours for the presentation video: shots, camera, crowd, host, recording | [CINEMATIC.md](CINEMATIC.md) |
 | `/ne` commands | [EVENT-COMMANDS.md](EVENT-COMMANDS.md) |
 | Building and running the plugin | [../plugins/nibiru-events/README.md](../plugins/nibiru-events/README.md) |
 
