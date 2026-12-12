@@ -37,6 +37,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Custom models** no longer disappear when you stand next to them (BetterModel line-of-sight culling turned off).
 - Food court drinks work again.
 
+### 21:59 — Backstage with artist village, new food court (0.6.8-0.6.9)
+- **Backstage** behind the main stage: guarded gate (crew or artist pass), stairs up to both stage wings, production and catering corners, staff NPCs.
+- **Artist village:** seven decorated cabins (Luma, Rivo, Aura, Kito, Vela, Nori, Sola), each with sofa, lit mirror, rug, plants and rider table.
+- **Partner fence:** 44 printed fence banners with the partner brands, readable from the crowd.
+- **Food court:** open stalls with awnings, lit menu boards with prices, string lights, people queuing and eating at tables.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
