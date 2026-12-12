@@ -24,6 +24,8 @@ import ro.nibiru.events.show.SimpleShowService;
 import ro.nibiru.events.stage.StageService;
 import ro.nibiru.events.grounds.FoodCourt;
 import ro.nibiru.events.grounds.Sports;
+import ro.nibiru.events.grounds.Chess;
+import ro.nibiru.events.grounds.Maze;
 import ro.nibiru.events.stage.StagePlayback;
 import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.zone.SimpleZoneService;
@@ -98,6 +100,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
     public Sports sports() { return sports; }
     public FoodCourt food() { return food; }
+    private Chess chess;
+    private Maze maze;
+    public Chess chess() { return chess; }
+    public Maze maze() { return maze; }
     private ActivationService activations;
     private BrandReports reports;
 
@@ -184,6 +190,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         life = new LifeService(this, zones, analytics, timezone);
         sports = new Sports(this, createModels(), timezone);
         food = new FoodCourt(this, createModels(), timezone);
+        chess = new Chess(this, FixtureModels.none(), timezone);
+        maze = new Maze(this, FixtureModels.none(), timezone);
         venues = new VenueService(this, createModels());
         hypePlay = new HypePlayService(this, createModels(), timezone);
         activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
@@ -378,6 +386,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         }
         if (sports != null) sports.shutdown();
         if (food != null) food.shutdown();
+        if (chess != null) chess.shutdown();
+        if (maze != null) maze.shutdown();
         if (venues != null) venues.shutdown();
         if (hypePlay != null) {
             hypePlay.shutdown();
@@ -422,6 +432,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         hypePlay.load();
         sports.load();
         food.load();
+        chess.load();
+        maze.load();
         venues.load();
     }
 

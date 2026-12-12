@@ -138,6 +138,7 @@ public final class EventsCommand {
         fx.attach(root);
         StageCommands.attach(plugin, root);
         CinematicCommands.attach(plugin, root, this::isAdmin);
+        GameCommands.attach(plugin, root, this::isAdmin);
         root.then(Commands.literal("blackout").requires(this::isAdmin).executes(ctx -> {
             plugin.fixtures().blackout();
             reply(ctx, "<yellow>Blackout: toate echipamentele stinse.</yellow>");
@@ -163,6 +164,7 @@ public final class EventsCommand {
         sender.sendMessage(Text.mm("<gray>/ne progress</gray> <dark_gray>-</dark_gray> progresul tau in campanii"));
         world.help(sender);
         StageCommands.help(sender);
+        GameCommands.help(sender, sender.hasPermission(ADMIN));
         sender.sendMessage(Text.mm("<gold>/ne brands <gray>• Brand Quest"));
         if (sender.hasPermission(ADMIN)) {
             sender.sendMessage(Text.mm("<gray>/ne brands stats • /ne sports|food build|restore|status"));
