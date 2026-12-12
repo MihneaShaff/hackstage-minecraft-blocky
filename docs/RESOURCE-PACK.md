@@ -23,7 +23,7 @@ NibiruCore owns the one server pack ([CORE-API.md → Resource pack](CORE-API.md
 2. Run `/nibiru pack build`, host the zip, then set `resource-pack.url` and `sha1` in NibiruCore's `config.yml`.
 3. While the core's `resource-pack.mode` is `core` or `external`, NibiruEvents never sends its own pack, whatever its own `resource-pack.mode` says.
 
-`pack.mcmeta` is the core's (from the repo). Other modules use their own namespace (NibiruUI uses `ui`), so nothing clashes with `nibiru`.
+On blocky this was done on 2026-12-12 at 16:00 (see [SERVER.md](SERVER.md#deploy-log)). Repeat steps 1–2 and update the sha1 after every asset change. `pack.mcmeta` is the core's (from the repo). Other modules use their own namespace (NibiruUI uses `ui`), so nothing clashes with `nibiru`.
 
 ## With ItemsAdder (one pack for the whole server)
 
