@@ -10,8 +10,9 @@ Pterodactyl server `blocky`, short id `[REDACTED]` (UUID `[REDACTED]`), host `[R
 | 26.3 clients | ViaBackwards **5.13.0** (+ ViaVersion 5.13.0) | lets 26.3 players join the 26.4 server |
 | Blocked clients | everything below 26.3 (`block-versions: ["<26.3"]`) | only 26.3 and 26.4 are supported, and old protocols are exploitable |
 | Building | FastAsyncWorldEdit **2.16.4-SNAPSHOT+5c61522**, the official CI build of 26.4 PR [#3761](https://github.com/IntellectualSites/FastAsyncWorldEdit/pull/3761) (`d956425`) | the team chose FAWE. No FAWE release supports 26.4 yet; swap in the official release once #3761 ships |
-| Helpers | NibiruCore **0.3.2** (this repo, `plugins/nibiru-core`), compiled against the 26.4 API and the WorldEdit 7.4.6 API | anchor, waypoints, blueprints, structure generators |
+| Helpers | NibiruCore **0.4.0** (this repo, `plugins/nibiru-core`), compiled against the 26.4 API and the WorldEdit 7.4.6 API | anchor, waypoints, blueprints, structure generators |
 | Models | BetterModel **3.9.0** built from source + `patches/bettermodel-3.9.0-paper-26.4.patch` | animated Blockbench models via item displays; generates `plugins/BetterModel/build.zip` |
+| Menus | NibiruUI **0.1.0** (this repo, `plugins/nibiru-ui`) | welcome window, menus, map, programme, passport, event bar. Also serves the server pack at `http://[REDACTED]:[REDACTED]/nibiru-pack.zip` ([REDACTED], like the game port) |
 
 The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`. Only bump the build on purpose, after testing it.
 
@@ -49,6 +50,7 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 11:29–11:40 | ItemsAdder 5.0.0-beta-9 (`c9e1d8be…`): needs NativePackets; NativePackets 0.1.16 (sha256 verified, also with a local 26.4 descriptor) refuses the runtime ("NOT SUPPORTED"); IA 5 hits the same `legacyHoverEventSerializer` error. Both archived; the server shut down after the failure, then restarted clean. World checks 7/7 + props present | console via Wings |
 | 2026-12-12 11:57 | World backup `[REDACTED]` (after save-all flush); NibiruCore 0.3.2 (`4a87d051…a033`): parody murals, silent disco, selfie wall, air clears for the removed 0.3.1 letters/parkour/spleef. Re-paste: 1,799,051 blocks in 8.5 s; props removed 1,297 / spawned 1,366. 6/6 checks (billboard, old letters gone, watermelon, disco, old parkour gone, anchor) | console via Wings |
 | 2026-12-12 12:35–12:37 | Plugins backup `[REDACTED]`. **BetterModel 3.9.0** built from source in Docker (temurin 25) on the host, with `patches/bettermodel-3.9.0-paper-26.4.patch` (drop nms v1_21_R3–R5; skip cloud's native Brigadier, which fails on 26.4 with `ClassNotFoundException ArgumentTypeInfos`). Jar `ebd94cd1…0cb0a9`. NibiruCore 0.3.2 rebuilt (`fd5a72f1…1538`, chat prefix NEBUNIRU). Log: "Minecraft version: 26.4.0, NMS version: V26_R3", `/bm` OK, pack at `plugins/BetterModel/build.zip` (not hosted yet) | console via Wings |
+| 2026-12-12 13:12–13:13 | Restarted without an in-game notice (team's call). Stopped; full backup `[REDACTED]` (sha256 `b16adc0f…1f75`). NibiruCore 0.3.2 → **0.4.0** (`af32c8a3…b71d`), **NibiruUI 0.1.0** (`1d176824…f57e`); 0.3.2 archived. Core config: added the 0.4.0 sections, pack url and sha1 `3b4d589a…fcc3` (zip bytes differ per machine, so always use the sha1 the server prints). Log: 12 waypoints migrated, module `ui` enabled, `/nibiru ui check` 248 screens / 0 notes, pack downloads with the right sha1, BetterModel still loads. Not yet seen in a real client | console via Wings |
 
 ## Access notes
 
