@@ -2,7 +2,7 @@ name: NibiruCore
 version: '${version}'
 main: ro.nibiru.core.NibiruCore
 api-version: '26.3'
-description: Build-phase helpers for the NIBIRU festival recreation (void world anchor, waypoints, blueprints).
+description: NIBIRU core - build helpers, world setup and the core API (points, zones, brands, telemetry, player data, resource pack) for NIBIRU modules.
 authors: [blocky-hackathon]
 softdepend: [WorldEdit, FastAsyncWorldEdit]
 
@@ -26,9 +26,7 @@ commands:
     usage: /blueprint <files|place|list|clear> ...
     aliases: [bp]
     permission: nibiru.blueprint
-  nibiru:
-    description: NibiruCore info and admin.
-    usage: /nibiru [info|reload|anchor|gen]
+  # /nibiru is registered with Paper's Brigadier API in NibiruCore#onEnable (modules add subcommands to it).
 
 permissions:
   nibiru.blueprint:

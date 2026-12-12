@@ -1,4 +1,4 @@
-# NibiruCore — build-phase helpers for the NIBIRU recreation.
+# NibiruCore: build helpers + the core API for NIBIRU modules (docs/CORE-API.md).
 
 # World that gets the anchor block, spawn and build gamerules.
 build-world: world
@@ -48,3 +48,34 @@ blueprint:
   default-y: 64
   # Blocks written per tick while placing/clearing.
   blocks-per-tick: 40000
+
+# --- Core API (v1) -------------------------------------------------------------------------------
+
+clock:
+  # Festival time zone: daily telemetry files and WallClock#localNow use it.
+  zone: Europe/Bucharest
+  # Shifts WallClock#now() for rehearsals, ISO-8601 duration: PT-3H runs a 21:00 show at 18:00. PT0S = real time.
+  offset: PT0S
+
+telemetry:
+  # Daily JSONL files in plugins/NibiruCore/telemetry/<yyyy-MM-dd>.jsonl
+  enabled: true
+  # Also log core.zone_enter / core.zone_exit for every zone change.
+  zone-events: true
+
+player-data:
+  # How often changed player data (plugins/NibiruCore/playerdata/<uuid>.yml) is written.
+  autosave-seconds: 60
+
+resource-pack:
+  # core     = NibiruCore sends the pack below to every player on join.
+  # external = another plugin (e.g. ItemsAdder) builds, hosts and sends the pack; NibiruCore never sends one.
+  # off      = no server resource pack.
+  mode: core
+  # Public https URL of the zip built with /nibiru pack build, and its SHA-1 (printed by the build). Empty = not sent.
+  url: ""
+  sha1: ""
+  # Kick players who decline the pack.
+  required: false
+  # MiniMessage text on the client's download prompt. Empty = vanilla prompt.
+  prompt: "<light_purple>NIBIRU</light_purple> uses a small resource pack for signs, logos and sounds."

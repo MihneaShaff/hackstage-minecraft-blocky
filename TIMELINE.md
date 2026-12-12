@@ -6,6 +6,20 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 13:45 — NibiruCore becomes the "core" every feature plugs into 🧩
+- **Why:** shows, minigames and food will be separate **modules** (the first is NibiruEvents, by Askarion). They all need the same basics, so these now live once, in NibiruCore, for every module to use.
+- **What modules get:**
+  - **Places:** named points (the `/wp` teleports) and **zones**, the festival areas as boxes on the map. The core knows who is in which zone and tells modules when someone walks in or out.
+  - **Brands:** each brand's name, colour and logo, shared by everyone.
+  - **Statistics:** a log of what happens (joins, zone visits, show starts) into one file per day, for the organizers.
+  - **Player progress:** saved per player, for example shows seen or food tokens.
+  - **One resource pack** for the whole server. Modules add their own textures and sounds to it. If ItemsAdder is installed later, it can take over the pack with one setting.
+  - **Commands:** modules add their own under `/nibiru` (for example `/nibiru events …`).
+  - **Show rules:** effects only reach the players they are meant for (for example, everyone in the arena), never the whole server. Shows run on the real clock, so a slow server never makes them drift.
+- **For builders, nothing changes:** `/spawn`, `/wp`, `/fs`, `/nv`, `/bp` and `/nibiru gen` work as before. The 12 zone teleports (arena, foodcourt, lunapark…) move over automatically on the next restart.
+- **New for admins:** `/nibiru zone define <name>` turns a WorldEdit selection into a zone. `/nibiru modules` shows which modules are running.
+- How to write a module: [`docs/CORE-API.md`](docs/CORE-API.md). It is built and tested (54 automatic tests) but **not on the server yet**: it goes live with the next deploy.
+
 ### 12:35 — The whole festival site is built: food court, minigame area, lunapark, planets, arena 🗺️
 - **New generator:** `/nibiru gen site paste` builds the entire Nibiru site from the **official 2026 map**, 1 block ≈ 1 m. It covers **764 × 516 blocks** with **1.75 million blocks placed in 8 s**. It replaces stage v1, which now sits inside Arena A.
 - **Food court (Food Corner, stands 1–48):**

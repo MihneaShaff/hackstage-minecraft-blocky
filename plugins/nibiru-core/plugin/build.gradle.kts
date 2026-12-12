@@ -22,3 +22,8 @@ tasks.jar {
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
+
+// Default base pack.mcmeta shipped in the jar, copied from the repo's resourcepack/ (single source of truth).
+tasks.processResources {
+    from(rootProject.file("../../resourcepack/pack.mcmeta")) { into("resourcepack-default") }
+}
