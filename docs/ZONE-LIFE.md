@@ -25,7 +25,8 @@ Notes:
 - **NPCs** are *mannequins*: player-shaped entities from Minecraft 26.x, with no AI and no entry in the player list.
   - They are invulnerable, they don't collide, and they are never saved with the world.
   - They exist only while a player is within `view-distance` (64 blocks) of the zone, so zones nobody is in cost nothing.
-- **Skins:** without `skin:`, each NPC gets one of the default Minecraft skins, picked from its id (so it is always the same one). With `skin: nibiru:entity/npc/comedian`, the skin comes from our resource pack (`assets/nibiru/textures/entity/npc/comedian.png`, a 64×64 player skin). No real person's skin is ever fetched.
+- **Skins** come from 25 original 64×64 textures. Each bundled NPC has a `skin` and a `model` in `life.yml`. If omitted, the role (or NPC id) and id select a consistent outfit and arm width. Full texture keys and the old `slim` flag still work.
+- **Speech** uses one text display per speaker. A new line updates it and renews its lifetime. The first row clears the name tag at 2.62 blocks above the feet. Other active speakers within six blocks in the same scene reserve separate height bands. The scale is 0.62, with a 124-pixel line width and up to three short rows. Opacity and the background fade over eight ticks. The display is removed at 76 ticks or when the area unloads. Keep each line within three rows of 20 characters to avoid an ellipsis.
 - **Intro triggers:**
   - `trigger.zone`: entering a zone of ours (`zones.yml`) or of NibiruCore (for example `arena`, `foodcourt`);
   - `trigger.radius`: coming within that many blocks of the zone's centre.
@@ -60,8 +61,8 @@ areas:
         look-at: [0, 1.6, -3]       # point the NPC faces (default: the centre)
         name: "<#ffd05a>Ionuț Glumă</#ffd05a>"
         show-name: true
-        skin: ""                    # resource pack texture, e.g. nibiru:entity/npc/comedian
-        slim: false                 # slim (Alex) arms
+        skin: artist_1              # short id under nibiru:entity/npc/
+        model: wide                 # wide or slim
         item: "minecraft:lightning_rod"   # main hand; "minecraft:paper@nibiru:prop/ticket" = custom item model
         offhand: ""
         head: ""                    # helmet slot, e.g. minecraft:leather_helmet
@@ -105,3 +106,16 @@ The entrance, Arena A, stand-up, Food Corner, Beer Garden, Hype Play, Lunapark, 
 |---|---|
 | `zona.intro` | `zona`, `camera` |
 | `npc.vorbit` | `zona`, `npc` (a player talked to an NPC) |
+
+## Cast and pack installation
+
+![The festival cast](img/npc/cast.png)
+
+| Arms | Skin IDs |
+|---|---|
+| Wide | `staff_1`, `waiter_1`, `security_1`, `chef_1`, `lifeguard_1`, `coach_1`, `artist_1`, `parent_1`, `kid_1`, `teen_1`, `teen_3`, `transilvampira`, `emagie` |
+| Slim | `staff_2`, `waiter_2`, `bartender_1`, `dj_1`, `artist_2`, `parent_2`, `kid_2`, `teen_2`, `teen_4`, `bulbuc`, `ladita`, `opa` |
+
+Run `python tools/make_npc_skins.py` with Pillow and NumPy to regenerate the sheet and `resourcepack/assets/nibiru/textures/entity/npc/`. Build and serve the updated pack or merge it with ItemsAdder. Paper 26.3 applies the body texture and arm model through a resolvable profile skin patch. No skin uploads are needed. An unavailable API leaves the default profile and logs a warning once. Clients need the current pack to see the cast.
+
+Merge existing server-side edits to `life.yml` before reloading. The supplied Romanian dialogue uses plain letters. The shared formatter also converts older Romanian messages, including stage command replies. The [Core and UI handoff](EY-DIACRITICS.md) lists text owned by ey.

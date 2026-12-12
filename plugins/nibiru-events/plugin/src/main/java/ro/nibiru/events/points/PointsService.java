@@ -140,7 +140,7 @@ public final class PointsService {
                     + " · total <white>" + ledger.balance(player.getUniqueId()) + "</white></gray>"));
         } else if (amount > 0) {
             player.sendMessage(Text.prefixed("<gray>Ai atins limita de azi (" + ledger.dailyCap() + " " + unit
-                    + "). Mâine poți strânge din nou.</gray>"));
+                    + "). Maine poti strange din nou.</gray>"));
         }
         analytics.track("puncte.castig", player.getUniqueId(), Map.of("sursa", source, "cerut", amount, "primit", given));
         return given;

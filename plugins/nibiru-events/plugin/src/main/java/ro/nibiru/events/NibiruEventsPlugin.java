@@ -26,6 +26,7 @@ import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.zone.SimpleZoneService;
 import ro.nibiru.events.activation.ActivationService;
 import ro.nibiru.events.life.LifeService;
+import ro.nibiru.events.hypeplay.HypePlayService;
 import ro.nibiru.events.points.PointsApi;
 import ro.nibiru.events.points.PointsHud;
 import ro.nibiru.events.points.PointsService;
@@ -52,6 +53,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "tracks.yml",
             "fixtures.yml",
             "life.yml",
+            "hypeplay.yml",
             "screens.yml",
             "activations.yml",
             "stage.yml",
@@ -77,6 +79,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private PointsApi pointsApi;
     private ScreenService screens;
     private LifeService life;
+    private HypePlayService hypePlay;
     private ActivationService activations;
     private EventsCommand command;
     private String coreStatus = "independent (fara NibiruCore)";
@@ -92,6 +95,14 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         }
         reloadConfig();
         ro.nibiru.events.fx.ShaderMarker.setEnabled(getConfig().getBoolean("fixtures.shader-marker", true));
+        for (String brand : List.of("bulbuc", "transilvampira", "emagie", "ladita", "opa")) {
+            for (String file : List.of("demo-" + brand, brand + "-0", brand + "-1", brand + "-2", brand + "-3")) {
+                String path = "screens/brands/" + file + ".png";
+                if (!new File(getDataFolder(), path).exists()) {
+                    saveResource(path, false);
+                }
+            }
+        }
         timezone = ZoneId.of(getConfig().getString("timezone", "Europe/Bucharest"));
 
         analytics = new JsonlAnalyticsService(new File(getDataFolder(), "analytics").toPath(), timezone,
@@ -116,7 +127,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         screens = new ScreenService(this, zones);
         screens.setContext(screenContext());
         life = new LifeService(this, zones, analytics, timezone);
-        activations = new ActivationService(this, zones, points, campaigns, analytics, timezone);
+        hypePlay = new HypePlayService(this, createModels(), timezone);
+        activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
         activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
         ScreenCue.register(shows, screens);
 
@@ -219,6 +231,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         return screens;
     }
 
+    public HypePlayService hypePlay() {
+        return hypePlay;
+    }
+
     public LifeService life() {
         return life;
     }
@@ -281,6 +297,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (activations != null) {
             activations.shutdown();
         }
+        if (hypePlay != null) {
+            hypePlay.shutdown();
+        }
         if (life != null) {
             life.shutdown();
         }
@@ -318,6 +337,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private void loadStage() {
         fixtures.load(new File(getDataFolder(), "fixtures.yml"));
         stage.load();
+        hypePlay.load();
     }
 
     private void loadContent() {

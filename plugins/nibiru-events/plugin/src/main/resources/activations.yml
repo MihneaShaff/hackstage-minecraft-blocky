@@ -28,22 +28,22 @@ settings:
 activations:
   bulbuc-shake:
     type: clicker
-    name: "Agită sticla!"
+    name: "Agita sticla!"
     brand: demo-bulbuc
     anchor: brand_bulbuc
     prop: "minecraft:honey_bottle"
     clicks: 20
     time: 8s
-    verb: "<#e8484f><b>AGITĂ!</b></#e8484f>"
+    verb: "<#24dbbe><b>AGITA!</b></#24dbbe>"
     points: 30
     cooldown: 10m
     daily-limit: 3
     how-to:
-      - "<white>Agită sticla Bulbuc Cola:</white> <gray>click pe stand de 20 de ori în 8 secunde.</gray>"
+      - "<white>Agita sticla Bulbuc Cola:</white> <gray>click pe stand de 20 de ori in 8 secunde.</gray>"
 
   transilvampira-safe:
     type: safe
-    name: "Seiful cu colți"
+    name: "Seiful cu colti"
     brand: demo-transilvampira
     anchor: brand_transilvampira
     prop: "minecraft:iron_block"
@@ -53,8 +53,8 @@ activations:
     cooldown: 15m
     daily-limit: 2
     how-to:
-      - "<white>Sparge seiful:</white> <gray>click dreapta +1, click stânga −1 pe fiecare cifră, apoi DESCHIDE.</gray>"
-      - "<gray>▲ = cifra e mai mare, ▼ = mai mică, ✔ = corect.</gray>"
+      - "<white>Sparge seiful:</white> <gray>click dreapta +1, click stanga −1 pe fiecare cifra, apoi DESCHIDE.</gray>"
+      - "<gray>▲ = cifra e mai mare, ▼ = mai mica, ✔ = corect.</gray>"
 
   emagie-flash-deals:
     type: catch
@@ -69,11 +69,11 @@ activations:
     cooldown: 10m
     daily-limit: 3
     how-to:
-      - "<white>Prinde coletele:</white> <gray>click pe ele înainte să dispară. Cele aurii valorează triplu.</gray>"
+      - "<white>Prinde coletele:</white> <gray>click pe ele inainte sa dispara. Cele aurii valoreaza triplu.</gray>"
 
   ladita-shopping-list:
     type: memory
-    name: "Lista de cumpărături"
+    name: "Lista de cumparaturi"
     brand: demo-ladita
     anchor: brand_ladita
     prop: "minecraft:chest"
@@ -84,7 +84,7 @@ activations:
     cooldown: 10m
     daily-limit: 3
     how-to:
-      - "<white>Ține minte lista:</white> <gray>produsele se aprind pe rând; apoi dă click pe ele în aceeași ordine.</gray>"
+      - "<white>Tine minte lista:</white> <gray>produsele se aprind pe rand; apoi da click pe ele in aceeasi ordine.</gray>"
 
   opa-selfie:
     type: reaction
@@ -99,4 +99,4 @@ activations:
     cooldown: 10m
     daily-limit: 3
     how-to:
-      - "<white>Selfie fulger:</white> <gray>dă click pe stand exact când ecranul arată ACUM! Nu mai devreme.</gray>"
+      - "<white>Selfie fulger:</white> <gray>da click pe stand exact cand ecranul arata ACUM! Nu mai devreme.</gray>"

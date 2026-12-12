@@ -74,7 +74,7 @@ final class Games {
             }
             double left = time - (t - 3);
             counter.text(Text.mm("<white><b>" + clicks + "</b>/" + target + "</white> <gray>" + String.format("%.1f", Math.max(0, left)) + "s</gray>"));
-            actionbar(activation.string("verb", "AGITĂ!") + " " + bar(clicks, target, 20));
+            actionbar(activation.string("verb", "AGITA!") + " " + bar(clicks, target, 20));
             if (left <= 0) {
                 end(0.3 * clicks / target, clicks + "/" + target);
             }
@@ -131,7 +131,7 @@ final class Games {
 
         @Override
         void begin() {
-            screen = label(at(0, 2.2, 0.2), "<gray>Pregătește-te...</gray>", 2.4f);
+            screen = label(at(0, 2.2, 0.2), "<gray>Pregateste-te...</gray>", 2.4f);
             nextRound();
         }
 
@@ -141,7 +141,7 @@ final class Games {
             answered = false;
             flashAt = seconds() + ThreadLocalRandom.current().nextDouble(1.5, 3.5);
             screen.setBackgroundColor(Color.fromARGB(200, 18, 10, 31));
-            screen.text(Text.mm("<gray>Runda " + round + "/" + rounds + "\nPregătește-te...</gray>"));
+            screen.text(Text.mm("<gray>Runda " + round + "/" + rounds + "\nPregateste-te...</gray>"));
         }
 
         @Override
@@ -156,7 +156,7 @@ final class Games {
             if (flashing && !answered && t > flashAt + window) {
                 answered = true;
                 screen.setBackgroundColor(Color.fromARGB(200, 120, 20, 20));
-                screen.text(Text.mm("<white>Prea târziu</white>"));
+                screen.text(Text.mm("<white>Prea tarziu</white>"));
                 after(t);
             }
             if (answered && t >= pause) {
@@ -229,7 +229,7 @@ final class Games {
                 shelf.add(item(at, stack(products.get(i), Material.APPLE), 0.7f));
                 button("slot-" + i, at.clone().subtract(0, 0.35, 0), 0.8f, 0.8f);
             }
-            header = label(at(0, 2.8, 1.2), "<yellow>Ține minte lista!</yellow>", 1.6f);
+            header = label(at(0, 2.8, 1.2), "<yellow>Tine minte lista!</yellow>", 1.6f);
             for (int i = 0; i < start; i++) {
                 list.add(ThreadLocalRandom.current().nextInt(shelf.size()));
             }
@@ -240,7 +240,7 @@ final class Games {
             showing = true;
             showStarted = seconds();
             position = 0;
-            header.text(Text.mm("<yellow>Ține minte lista! (" + list.size() + ")</yellow>"));
+            header.text(Text.mm("<yellow>Tine minte lista! (" + list.size() + ")</yellow>"));
         }
 
         @Override
@@ -262,7 +262,7 @@ final class Games {
             if (step >= list.size()) {
                 showing = false;
                 shelf.forEach(d -> d.setGlowing(false));
-                header.text(Text.mm("<aqua>Acum tu: în aceeași ordine</aqua>"));
+                header.text(Text.mm("<aqua>Acum tu: in aceeasi ordine</aqua>"));
             }
         }
 
@@ -276,7 +276,7 @@ final class Games {
             d.setTransformation(scaled(0.95f));
             if (list.get(position) != slot) {
                 sound("minecraft:entity.villager.no", 1f);
-                end(completed / (double) (max - start + 1), "lista de " + list.size() + " greșită");
+                end(completed / (double) (max - start + 1), "lista de " + list.size() + " gresita");
                 return;
             }
             sound("minecraft:block.note_block.bell", 0.6f + slot * 0.15f);
@@ -324,7 +324,7 @@ final class Games {
             Location handle = at(2.0, 1.4, 0.2);
             label(handle.clone().add(0, 0.5, 0), "<gold><b>DESCHIDE</b></gold>", 1.2f);
             button("open", handle.clone().subtract(0, 0.3, 0), 0.9f, 0.9f);
-            actionbar("<gray>Click dreapta +1 · click stânga −1 · apoi DESCHIDE</gray>");
+            actionbar("<gray>Click dreapta +1 · click stanga −1 · apoi DESCHIDE</gray>");
         }
 
         @Override
@@ -362,13 +362,13 @@ final class Games {
             if (all) {
                 sound("minecraft:block.iron_door.open", 0.8f);
                 sound("minecraft:entity.player.levelup", 1f);
-                end(1 - 0.7 * (tries - 1) / Math.max(1, attempts - 1), "cod găsit din " + tries + " încercări");
+                end(1 - 0.7 * (tries - 1) / Math.max(1, attempts - 1), "cod gasit din " + tries + " incercari");
             } else if (tries >= attempts) {
                 sound("minecraft:block.iron_door.close", 0.6f);
                 end(0, "codul era " + code[0] + code[1] + code[2]);
             } else {
                 sound("minecraft:block.chain.place", 1f);
-                actionbar("<gray>Încercări rămase: <white>" + (attempts - tries) + "</white></gray>");
+                actionbar("<gray>Incercari ramase: <white>" + (attempts - tries) + "</white></gray>");
             }
         }
     }

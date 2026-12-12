@@ -61,7 +61,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
             if (created == null) {
                 pending.put(id, Map.entry(model, at.clone()));
                 if (missing.add(model)) {
-                    logger.info("BetterModel: modelul " + model + " (" + id + ") nu e încă încărcat; reîncerc după pornire.");
+                    logger.info("BetterModel: modelul " + model + " (" + id + ") nu e inca incarcat; reincerc dupa pornire.");
                 }
                 return;
             }
@@ -72,7 +72,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
             at.getWorld().getPlayers().forEach(player -> show(created, player));
         } catch (RuntimeException | LinkageError e) {
             remove(id);
-            logger.warning("BetterModel: nu pot afișa " + id + " (" + e + ")");
+            logger.warning("BetterModel: nu pot afisa " + id + " (" + e + ")");
         }
     }
 
@@ -90,7 +90,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         org.bukkit.Bukkit.getScheduler().runTaskTimer(plugin, task -> {
             retryPending();
             if (pending.isEmpty() || ++tries[0] >= 15) {
-                pending.forEach((id, entry) -> logger.warning("BetterModel: lipsește modelul " + entry.getKey() + " pentru " + id));
+                pending.forEach((id, entry) -> logger.warning("BetterModel: lipseste modelul " + entry.getKey() + " pentru " + id));
                 task.cancel();
             }
         }, 40L, 40L);
