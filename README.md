@@ -1,11 +1,111 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center"><img src="assets/icon.svg" width="72" height="72" alt=""></p>
 
-# NIBIRU in Minecraft — blocky
+<h1 align="center">NIBIRU in Minecraft</h1>
 
-Hackathon project: recreating the **NIBIRU** festival resort (Costinești, home of *Beach, Please!*) in Minecraft, starting with the Beach, Please! main stage, then the full site map, minigames, food and activities.
+<p align="center"><b>The festival that never closes.</b><br>
+The NIBIRU resort, rebuilt block by block inside the game young people already play every day,<br>
+where brands, artists and creators meet next summer's festival crowd all year round.</p>
 
-On top of the build, NIBIRU becomes an **event platform**. Brands run campaigns inside it, and artists get live moments there: announcements and concerts in the style of Fortnite and Roblox, with pyro, smoke, lasers and scene transitions.
+<p align="center"><img src="docs/img/stage/front.png" width="860" alt="The main stage of Arena A, rebuilt in Minecraft"></p>
 
+---
+
+## In one minute (no gaming knowledge needed)
+
+**Minecraft** is one of the most played games in the world, and its core audience is teenagers and young adults: the people who will buy NIBIRU tickets this year and in the years to come. Players walk around a 3D world with friends, build, play mini-games and watch their favourite creators stream it live on YouTube and Twitch.
+
+We rebuilt the **NIBIRU festival resort** in it, from the official site map: the stages, the beach, the lunapark, the food court, the backstage, the domes and the paths between them. Then we made it **alive**. People walk, eat and dance in it. There are concerts with real stage effects, and there are games where players earn points. Those points turn into **real prizes from NIBIRU**.
+
+It runs on a server anyone can join, any day of the year. Every visit puts a young person inside NIBIRU long before they buy a ticket.
+
+## Why it matters for NIBIRU
+
+```mermaid
+flowchart LR
+    A["Brand activations<br/>& artist moments"] --> B["Creators go live<br/>on the map"]
+    B --> C["Young players join,<br/>explore, play"]
+    C --> D["They earn points<br/>in mini-games"]
+    D --> E["Spin the wheel<br/>on the NIBIRU website"]
+    E --> F["Ticket discounts,<br/>free tickets, VIP access"]
+    F --> G["They come to NIBIRU<br/>in person"]
+```
+
+1. **Brands run activations on the map.** These are their own stands, quests and mini-games, built into the festival.
+2. **YouTubers and content creators stream live from it.** They walk the festival, try every activity and show their audience how much there is to do at NIBIRU.
+3. **Viewers join the server themselves.** They see the NIBIRU experience in-game and want even more to be there in real life.
+4. **Every game pays out NIBIRU points.** Players link their account on the website and spin a prize wheel there: **discount codes for NIBIRU tickets, free tickets, free entry to events inside NIBIRU**, partner rewards and more.
+5. **The next step is the real festival.** The game builds the habit and the desire; the ticket completes it.
+
+It is a marketing channel NIBIRU owns. It works between editions, it speaks the language of 14 to 25 year olds, and every action in it is **measurable**.
+
+## What is already built and running
+
+### A festival you can walk through
+
+The whole resort, at real scale, on a live server. A built-in **menu, live map, programme and festival passport** help a first-time visitor find their way. Click a place on the map and you are there.
+
+<p align="center">
+<img src="docs/img/readme/ui-menu.jpg" width="49%" alt="In-game festival menu">
+<img src="docs/img/readme/ui-map.jpg" width="49%" alt="In-game live map of the resort">
+</p>
+
+### Real stages, real shows
+
+- **Concerts and artist announcements**, in the spirit of the big virtual concerts in Fortnite and Roblox. The stages work: an artist character performs on stage while every player on the server watches together.
+- **Stage effects synced to the music:** flames, CO2 jets, lasers, moving lights, smoke, sparklers, confetti and fireworks (hearts, rings, willows), all run by an operator console with beat-synced presets.
+- **LED screens** for visuals, sponsor loops and announcements.
+- **A cinematic tour mode** films the festival with smooth camera moves, titles and a dancing crowd, ready for trailers and social media.
+- **A backstage with an artist village**: private cabins, a production office, catering and side-stage wings with the next act's gear waiting. Crew and artists get their own access.
+
+<p align="center"><img src="docs/img/fx/bursts.png" width="720" alt="Firework shapes used in the stage shows"></p>
+
+### Dozens of things to do
+
+| | |
+|---|---|
+| **Lunapark** | Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride: all rideable |
+| **Sports** | Football, basketball and padel, against friends or against computer players when you are alone |
+| **Games** | Giant chess with real rules, a timed hedge maze, a roller rink with lap times, an arcade hall (Hype Play) with tournaments |
+| **Venues** | Central Stage, Silent Disco with headphones, a planetarium show in the Space Theatre, a comedy club at The Fool, VIP lounges, the Beraria garden with live acoustic sets |
+| **Around the site** | Ziplines over the park, a food court where you actually order (burgers, pizza, langos, kurtos, gelato, lemonade...), a photo booth |
+
+<p align="center"><img src="docs/img/food/lineup.png" width="720" alt="Food court stalls"></p>
+
+### A festival full of people
+
+More than 25 kinds of characters (staff, bartenders, chefs, lifeguards, security, DJs, families, teenagers) walk, queue, cheer, dance and talk across the site, so the festival feels busy even when you play alone.
+
+<p align="center"><img src="docs/img/npc/cast.png" width="520" alt="Festival characters"></p>
+
+## For brands
+
+Every brand gets **its own place in the festival**, and its own way to play:
+
+- **A branded stand or zone** on the map: its look, its colours, its product moments.
+- **Brand mini-games and quests**, such as "find the 5 hidden cans", a skill challenge or a daily brand day. Players earn points for the brand's games.
+- **Partner fences, screens and loops** across the site, like at the real festival.
+- **Creator campaigns:** a streamer plays the brand's activation live in front of their audience.
+- **Measured results:** every campaign has a report with visits, players, plays, points and completions, plus an AI-written summary (`/ne report`).
+
+> The brands shown inside the repository are fictional placeholders (`demo-*`). Real partners are added once agreements are signed.
+
+## For artists and labels
+
+- **Artist reveals** with a countdown, a cinematic camera, titles and fireworks: the line-up announcement becomes an event players attend.
+- **Live in-game concerts** on the main stage, with lights, flames, CO2 and lasers timed to the track.
+- **Backstage stories:** artist cabins, the stage wings and the crew routes, for exclusive content.
+
+For a label with the reach of **Global Records** (50+ artists on the main roster, more than 6 billion streams and views in 2024 alone, per [globalrecords.com](https://globalrecords.com/about/)), it is a stage that is open 365 days a year.
+
+## Who builds it
+
+**[Blocky Studios](https://blockystudios.com)** is a gaming production studio from Bucharest that builds Minecraft and Roblox worlds for brands: *"We build the worlds. Brands get the story."* Since 2022 it has delivered **20 campaigns for 13 brands, with 700K+ YouTube views** across its case studies, for brands such as **LEGO, NVIDIA, eMAG, Carrefour, PepsiCo / Mountain Dew, OMEN and Rețele Electrice**. Its work includes creator contests, branded maps, minigame servers, a seven-city mall tour and an award-winning educational campaign. Figures are from [blockystudios.com](https://blockystudios.com).
+
+NIBIRU in Minecraft was built at **Hackstage** as a platform aimed at young people, to bring them to NIBIRU through these activations.
+
+---
+
+## For the team: documentation
 - **Timeline for organizers:** [TIMELINE.md](TIMELINE.md)
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Server state and deploy log:** [docs/SERVER.md](docs/SERVER.md)

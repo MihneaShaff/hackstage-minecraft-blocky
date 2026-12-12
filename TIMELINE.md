@@ -68,6 +68,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Grass and trees are a much lighter, brighter green.
 - Glass panes, iron bars, fences and walls now join up across the resort (padel, basketball and everywhere else): 3,184 blocks fixed. After building an overlay that adds such blocks, run `/ne blocks connect` again.
 
+### 23:12 — New README: the project pitch
+- The GitHub README now opens with a presentation for people who don't play Minecraft: what the project is, why it matters for NIBIRU (brand activations → creators streaming → young players → points → prizes on the website → tickets), what is already built, what brands and artists get, and who builds it (Blocky Studios). The technical docs follow below it.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
