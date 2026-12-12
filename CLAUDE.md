@@ -24,3 +24,8 @@ The team asked for this. **Every addition or change ships with `.md` documentati
 - NibiruEvents: shows reference **anchors**, never coordinates. Time comes from the clock (`Instant`), not tick counts. Effects reach only the audience (per-player particles, `setVisibleByDefault(false)` entities).
 - Don't change another teammate's plugin to fit yours. Integrate through APIs, events or config.
 - Brand examples are fictional (`demo-*`). Real brands or artists need their agreement first.
+
+## Words players see (organizers' request, 2026-12-13)
+- The place is NEBUNIRU, a **resort** (`statiune`): never "festival", "NIBIRU" or "Beach, Please!" in chat, signs, menus, screens, models, NPC lines or the website.
+- No diacritics in any text a player sees. Code names (`ro.nibiru`, `/ne`) stay.
+- Plan, land and interfaces of the current update: [docs/RESORT-PLAN.md](docs/RESORT-PLAN.md).

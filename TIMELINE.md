@@ -4,6 +4,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ---
 
+## 2026-12-13
+
+### 02:05 — The big resort update starts: a plan everyone builds from
+- **What is on the server stays.** New things are added on top: a street with 10 caricature fast-food restaurants, the NEBUNIRU Shop, a brand plaza, a big skatepark, beach on all sides, better rides, a working eMagie delivery game and more.
+- [The plan](docs/RESORT-PLAN.md) says where each part goes and which plugin does what, so several AI agents can work at once without getting in each other's way.
+- Points, menus and the player's inventory now have one shared interface that every game and shop uses.
+- **Words:** NEBUNIRU is a resort, not a festival, and no text has diacritics.
+
 ## 2026-12-12
 
 ### 20:09 — Presentation tour fixed (0.6.1)

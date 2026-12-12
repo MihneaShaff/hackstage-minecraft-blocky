@@ -518,6 +518,20 @@ show.cancel();
 
 ---
 
+### Menus, points bank, rewards (0.4.4)
+
+Interfaces that another module implements, so you can use them without depending on that plugin:
+
+```java
+Menus.find().ifPresent(m -> m.open(player, new MenuPage("shop-hats", title, text, cards, buttons, back)));   // NibiruUI
+boolean paid = PointsBank.find().map(b -> b.spend(player, 30, UUID.randomUUID().toString(), "Sapca")).orElse(false); // NibiruEvents
+Rewards.find().ifPresent(r -> r.grant(player, reward));                                                             // NibiruShop, /inventar
+```
+
+Ask `find()` when you need it, not at start-up: the other plugin may load later.
+
+---
+
 ## 4. Rules for modules
 
 1. **Never make an effect global.** Send particles, sounds, titles and entities to an audience (`Audiences`), never
