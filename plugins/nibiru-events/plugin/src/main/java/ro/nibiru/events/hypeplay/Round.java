@@ -47,6 +47,10 @@ final class Round {
         return error == 0 ? 100 : error == 1 ? 30 : 0;
     }
 
+    static boolean goal(boolean left, boolean opponentLeft) {
+        return left != opponentLeft;
+    }
+
     static int shot(int error, boolean aimed) {
         return aimed && error <= 1 ? error == 0 ? 3 : 2 : 0;
     }

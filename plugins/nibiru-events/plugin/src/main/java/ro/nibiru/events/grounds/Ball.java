@@ -3,11 +3,16 @@ package ro.nibiru.events.grounds;
 /**
  * Football physics on the pitch, relative to its centre: block units, seconds. Goal lines at x = +-12, side boards at
  * z = +-7. Gravity, a bounce that loses energy, rolling friction on the ground and light drag in the air.
- * A swept crossing test stops a fast chip scoring through the crossbar. The court drills use the static helpers.
+ * A swept crossing test stops a fast chip scoring through the crossbar. The basketball matches use the static helpers.
  */
 final class Ball {
     static final double LINE = 12, SIDE = 7, RADIUS = .25;
     double x, y = RADIUS, z, vx, vy, vz;
+
+    static int missingSide(boolean west, boolean east) {
+        if (west == east) return 0;
+        return west ? 1 : -1;
+    }
 
     void kick(double yawDegrees, boolean chip, boolean tap) {
         double yaw = Math.toRadians(yawDegrees);
@@ -67,7 +72,4 @@ final class Ball {
         return aim >= .985 && error <= .12 ? distance >= 7 ? 3 : 2 : 0;
     }
 
-    static boolean returnable(long phase) {
-        return phase >= 1550 && phase <= 2020;
-    }
 }
