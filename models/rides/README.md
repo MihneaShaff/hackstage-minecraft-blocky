@@ -20,6 +20,10 @@ For a custom layout, resample after changing TrackPoints or place track_segment 
 
 P = A + track.point(track.distanceAt(t) − 2i). Use the front car only at i = 0. For exact upright seats on slopes use a display matrix with columns (−cos yaw, 0, −sin yaw), world up, and the negative unit track tangent, angles converted to radians. This shears the car on grades, keeping its wheels at local Y 0 on the tangent and hips exactly 0.55 vertically above P. If restricted to rigid rotation, rotate about the seat midpoint (translate by 0.55 up before rotation and −0.55 local Y after). This keeps riders aligned but wheel contact will be approximate on grades. The guards sit below eye level. Use the same two-tick interpolation as Seat.
 
+## Carousel · 14 bodies + up to 12 mounts
+
+Keep the ride floor at A (replace the block disc above paving). Rotate top and floor by −spinAngle around Y. Let a = 2πi/12 + π/12 + spinAngle. Place each mount model at A + (7 cos a, bob, 7 sin a), facing (−sin a, 0, cos a), Bukkit yaw degrees(a). Use the same non-negative bob as Carousel.seatAt, including its speed envelope. Local saddle top and idle pivot are both (0, 1.75, 0). The short rocking loop adds no passenger displacement. The pole slides behind the rider. Cycle through rose, sea crest, sun crown, winged unicorn and flamingo.
+
 <!-- catalogue -->
 | ID and preview | Origin | Axis / animation | Seat offsets (blocks) | X × Y × Z (blocks) | Cubes |
 |---|---|---|---|---|---:|
@@ -38,3 +42,10 @@ P = A + track.point(track.distanceAt(t) − 2i). Use the front car only at i = 0
 | [rides_track_arc_2](preview/rides_track_arc_2.png) | A | fixed, yaw 180 | — | 23.714 × 10.001 × 16.009 | 296 |
 | [rides_track_arc_3](preview/rides_track_arc_3.png) | A | fixed, yaw 180 | — | 29.982 × 5.879 × 11.868 | 296 |
 | [rides_coaster_station](preview/rides_coaster_station.png) | A + (26,0,0) | fixed | — | 3.844 × 6.000 × 9.375 | 33 |
+| [rides_carousel_top](preview/rides_carousel_top.png) | A | −Y spin | — | 18.189 × 7.688 × 18.189 | 132 |
+| [rides_carousel_floor](preview/rides_carousel_floor.png) | A | −Y spin | — | 17.562 × 7.953 × 17.562 | 82 |
+| [rides_carousel_horse](preview/rides_carousel_horse.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.617 | 34 |
+| [rides_carousel_horse_wave](preview/rides_carousel_horse_wave.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.617 | 37 |
+| [rides_carousel_horse_sun](preview/rides_carousel_horse_sun.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.617 | 36 |
+| [rides_carousel_horse_star](preview/rides_carousel_horse_star.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.617 | 37 |
+| [rides_carousel_flamingo](preview/rides_carousel_flamingo.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.252 | 24 |

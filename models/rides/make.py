@@ -253,6 +253,174 @@ def coaster():
 
 
 
+def radial(b, a, p, size, mat, glow=0, tilt=0):
+    # Local -Z points out. Y rotation around the ride axis follows the local X slope.
+    box(b, _rot((0, a, 0)) @ p, size, mat, glow, (tilt, a, 0))
+
+
+def star(draw, x, y, r, color):
+    draw.polygon([(x, y-r), (x+2, y-2), (x+r, y), (x+2, y+2),
+                  (x, y+r), (x-2, y+2), (x-r, y), (x-2, y-2)], color)
+
+
+def panel(b, key, w, h, color, theme):
+    bg, trim, shine = [ramp(COL[c]) for c in (color, 'gold', 'milk')]
+    im = texture('painted', COL[color], w, h)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, w-1, h-1), outline=trim[3], width=2)
+    d.line((2, h-3, w-3, h-3), fill=bg[0])
+    x, y = w//2, h//2
+    for s in SIDES:
+        star(d, x+s*(x-9), y, 5, shine[3])
+    if theme == 'sun':
+        d.ellipse((x-8, y-8, x+8, y+8), trim[1])
+        d.ellipse((x-7, y-8, x+7, y+5), trim[3])
+        for j in range(3):
+            d.line((4, y+2+2*j, w-5, y+2+2*j), bg[3-j])
+        d.line((x-5, y+2, x+5, y+2), shine[3])
+    elif theme == 'moon':
+        d.ellipse((x-8, y-8, x+8, y+8), trim[3])
+        d.ellipse((x-3, y-8, x+9, y+4), bg[2])
+        star(d, x+6, y-2, 4, shine[3])
+    else:
+        for s in SIDES:
+            d.arc((x-27, -10, x+27, h-5), 20, 160, trim[2], 2)
+            d.line((x+s*14, 5, x+s*20, 5), shine[3], 2)
+        star(d, x, y, 9, trim[2])
+        star(d, x, y, 5, shine[4])
+    return b.model.material(key, im)
+
+
+def roof(b, n, radius, y, rise, colors):
+    # Taper the woven gores in the texture. Underfaces use the opposite V direction.
+    length = round(hypot(radius, rise))
+    w = round(2*radius*tan(pi/n))+2
+    for c in colors:
+        im = texture('fabric', COL[c], w, length)
+        d = ImageDraw.Draw(im)
+        for v in range(length):
+            edge = int((w-2)*v/(2*length))
+            if edge:
+                for x in (0, w-edge):
+                    d.line((x, v, x+edge-1, v), (0, 0, 0, 0))
+            if v < length-10:
+                for x in (edge, w-edge-2):
+                    d.line((x, v, x+1, v), ramp(COL['gold'])[3])
+        b.model.material('gore_'+c, im)
+        b.model.material('lining_'+c, im.transpose(Image.Transpose.FLIP_TOP_BOTTOM))
+    for i in range(n):
+        c = colors[i % len(colors)]
+        radial(b, 360*i/n, (0, y+rise/2+(i%2)*.16, -radius/2), (w, 2, length),
+               {'up': 'gore_'+c, 'down': 'lining_'+c}, tilt=-degrees(atan2(rise, radius)))
+
+
+def horse(index):
+    coat, mane, saddle = [('milk', 'pink', 'violet'), ('ocean', 'ice', 'gold'),
+                          ('orange', 'coral', 'ocean'), ('violet', 'mint', 'pink'),
+                          ('pink', 'coral', 'ice')][index]
+    names = ('horse', 'horse_wave', 'horse_sun', 'horse_star', 'flamingo')
+    b = model('carousel_' + names[index])
+    b.pivot = (0, 28, 0)
+    # Rear sliding brass pole. A clear forward sight line for the seated player.
+    box(b, (0, 57, 9), (2, 124, 2), 'gold')
+    for y in (16, 36, 90):
+        box(b, (0, y, 9), (4, 3, 4), 'gold')
+    box(b, (0, 21, 0), (10, 10, 21), coat)
+    box(b, (0, 24, 0), (12, 6, 12), saddle)
+    box(b, (0, 27, 0), (11, 2, 10), 'ink')
+    for s in SIDES:
+        box(b, (s*6, 22, 0), (2, 4, 4), 'gold', rot=(45, 0, 0))
+        box(b, (s*7, 17, 0), (2, 2, 5), 'gold')
+    if index == 4:
+        box(b, (0, 28, -10), (4, 14, 4), coat, rot=(-22.5, 0, 0))
+        box(b, (0, 35, -11), (4, 10, 4), coat, rot=(22.5, 0, 0))
+        box(b, (0, 39, -11), (7, 6, 8), coat)
+        box(b, (0, 38, -16), (5, 4, 5), 'milk')
+        box(b, (0, 36, -19), (4, 5, 3), 'ink', rot=(-22.5, 0, 0))
+        for s in SIDES:
+            box(b, (s*4, 40, -12), (1, 2, 2), 'ink')
+            box(b, (s*5, 21, 8), (3, 6, 12), mane, rot=(-22.5, 0, 0))
+            box(b, (s*3, 11, 3), (2, 13, 2), 'orange')
+            box(b, (s*3, 5, 1), (3, 2, 5), 'coral')
+    else:
+        box(b, (0, 28, -10), (7, 14, 8), coat, rot=(-22.5, 0, 0))
+        box(b, (0, 31, -7), (4, 14, 4), mane, rot=(-22.5, 0, 0))
+        box(b, (0, 35, -14), (9, 9, 10), coat)
+        box(b, (0, 33, -19), (8, 6, 6), 'milk')
+        box(b, (0, 33, -18), (9, 7, 2), saddle)
+        box(b, (0, 18, 14), (5, 16, 5), mane, rot=(-22.5, 0, 0))
+        box(b, (0, 11, 17), (4, 5, 4), 'gold')
+        for s in SIDES:
+            box(b, (s*3, 40, -12), (2, 5, 3), coat, rot=(12, 0, -s*10))
+            box(b, (s*4.5, 36, -15), (2, 3, 3), 'ink')
+            box(b, (s*5.5, 37, -16), (1, 1, 2), 'milk')
+            box(b, (s*2, 34, -22), (2, 1, 1), 'ink')
+            for end in SIDES:
+                z = end*7
+                lean = 22.5*end if s > 0 else -12*end
+                box(b, (s*3, 13, z), (3, 12, 4), coat, rot=(lean, 0, 0))
+                box(b, (s*3, 7, z-6*sin(radians(lean))), (4, 3, 5), 'ink')
+        if index == 1:  # seahorse crest
+            for j in range(3):
+                box(b, (0, 37-j*3, -8+j), (3, 4, 5), 'ice', rot=(-30, 0, 0))
+        if index == 2:
+            box(b, (0, 39, -14), (5, 2, 6), 'gold')
+            box(b, (0, 42, -15), (3, 4, 3), 'coral', 15)
+        if index == 3:
+            box(b, (0, 42, -17), (2, 9, 2), 'gold', rot=(-22.5, 0, 0))
+            for s in SIDES:
+                box(b, (s*6, 25, 7), (3, 4, 10), 'mint', rot=(-30, 0, 0))
+    b.model.animation('idle', 1.2).rotate(b, {0: (0, 0, 0), .3: (2, 0, 0),
+                                               .9: (-2, 0, 0), 1.2: (0, 0, 0)})
+    save(b, 'foot + bob', 'tangent yaw, idle X 1.2 s', '(0, 1.75, 0)', 60, (-52, 9))
+
+
+def carousel():
+    b = model('carousel_top')
+    roof(b, 16, 142, 100, 72, ['pink', 'milk', 'berry', 'milk'])
+    for j, c in enumerate(('violet', 'coral')):
+        panel(b, 'jewel'+str(j), 56, 23, c, 'star')
+    for j in range(16):
+        a = 22.5*j
+        radial(b, a, (0, 96+j%2*.2, -142), (56, 23, 5),
+               {'north': 'jewel'+str(j % 2), '*': 'violet'})
+        radial(b, a, (0, 108, -142-j%2*.2), (57, 3, 7), 'gold')
+        radial(b, a, (0, 83, -142-j%2*.2), (57, 3, 6), 'pink', 15)
+        for x in (-19, 0, 19):
+            radial(b, a, (x, 81 if x else 78, -142), (5, 6, 5), 'gold', 15)
+        radial(b, a, (0, 111, -71), (3, 5, 145), 'gold', tilt=-12)
+    box(b, (0, 171, 0), (25, 8, 25), 'gold')
+    box(b, (0, 181, 0), (13, 14, 13), 'pink', 15, (0, 0, 45))
+    box(b, (0, 191, 0), (3, 11, 3), 'gold')
+    box(b, (10, 194, 0), (18, 8, 2), 'ice')
+    save(b, 'A', '−Y spin', view=(14, 13))
+    b = model('carousel_floor')
+    disc = texture('planks', COL['oak'], 278, 278)
+    d = ImageDraw.Draw(disc)
+    for k, c, w in [(0, 'violet', 12), (10, 'gold', 3), (34, 'pink', 6), (40, 'milk', 2)]:
+        d.ellipse((k, k, 277-k, 277-k), outline=ramp(COL[c])[2], width=w)
+    for j in range(24):
+        star(d, round(139+87*cos(j*pi/12)), round(139+87*sin(j*pi/12)), 7, ramp(COL['milk'])[2])
+    mask = Image.new('L', disc.size)
+    ImageDraw.Draw(mask).ellipse((0, 0, 277, 277), 255)
+    disc.putalpha(mask)
+    b.model.material('parquet', disc)
+    box(b, (0, 2, 0), (278, 4, 278), {'up': 'parquet'})
+    for j in range(24):
+        radial(b, 15*j, (0, 2, -137-j%2*.2), (37, 4.5, 4), 'violet')
+        radial(b, 15*j, (0, 2, -139.5), (25, 2, 2), 'gold', 15)
+    box(b, (0, 65, 0), (30, 124, 30), 'violet')
+    for j in range(8):
+        radial(b, j*45, (0, 60, -21-j%2*.2), (18, 100, 3), 'pink' if j%2 else 'ocean')
+        radial(b, j*45, (0, 60, -23), (3, 84, 2), 'gold', 15)
+        for y in (10, 107):
+            radial(b, j*45, (0, y, -21), (20, 9+j%2*.4, 6), 'gold')
+    save(b, 'A', '−Y spin', view=(30, 25))
+    for i in range(5):
+        horse(i)
+
+
+
 def catalogue():
     path = HERE / 'README.md'
     intro = path.read_text().split('<!-- catalogue -->')[0]
@@ -265,4 +433,5 @@ def catalogue():
 if __name__ == '__main__':
     wheel()
     coaster()
+    carousel()
     catalogue()

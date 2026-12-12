@@ -109,3 +109,5 @@ Permission `nibiru.events.admin`.
 The [ride catalogue](../models/rides/README.md) gives model IDs, dimensions, seat transforms, preview images and reversible swaps. These assets require a renderer in NibiruEvents. Loading the files by itself does not change any ride. The new wheel uses the ride clock, a fixed base, a separate rim and 20 level cabins with east-facing benches. Transfer swap ownership from NibiruProps before enabling it.
 
 The coaster pack includes the default spline baked into four fixed bodies, a station, two car types and alternate modular track parts. Re-export the path and regenerate the arcs when the layout changes. The coaster swap removes the old pavilion as well as rails, supports and parked cars.
+
+The carousel replacement includes the raised block deck in its swap. The new disc is a visual surface 0.25 blocks above paving, with the original 1.75 block seat height and 0 to 0.45 block lift. Remove the old wool and end rod displays when showing the mounts.
