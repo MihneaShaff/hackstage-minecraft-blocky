@@ -56,7 +56,7 @@ The defaults are copied on first start and never overwritten after that. After a
 
 ## First test on blocky
 
-Not done yet. When we deploy:
+Deployed on 2026-12-12 (see [SERVER.md](../../docs/SERVER.md)): steps 1–2 passed (clean start, `events` module enabled, 30 fixtures). Steps 3–5 still need someone in-game. The checklist:
 
 1. Take a server backup, as with every deploy in [SERVER.md](../../docs/SERVER.md). Then drop `NibiruEvents-0.2.0.jar` into `plugins/` and restart.
 2. The console should show `NibiruEvents pornit. Efecte: 7, tipuri de cue: 11. NibiruCore: Modulul 'events' e activ in NibiruCore 0.4.0.` and no errors, plus `Echipamente de scena: 30 (...)` and `Piese incarcate: 1`. `/nibiru modules` should list `events` as enabled, and `/nibiru events` should answer like `/ne`.

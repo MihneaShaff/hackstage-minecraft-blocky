@@ -93,6 +93,6 @@ Code: `ro.nibiru.events.core` (`CoreBridge`, `EventsModule`). It is the only pac
 ## Status
 
 - **0.2.0** adds the stage fixtures, music sync and the connection to NibiruCore 0.4.0 as the module `events`. It builds against Paper API 26.3 (build 273), since the server is back on 26.3 for ItemsAdder, and its 23 unit tests pass (time parsing, show loading, beat grid, patterns, fixture placement, core telemetry names, show clock).
-- **Not deployed yet and not tested on a running server.** The first live test should be the deploy checklist in [`plugins/nibiru-events/README.md`](../plugins/nibiru-events/README.md#first-test-on-blocky).
+- **Deployed on blocky (2026-12-12, 15:49 Romania time):** clean start on Paper 26.4, module `events` enabled in NibiruCore, all fixtures placed ([SERVER.md](SERVER.md#deploy-log)). The in-game checks (beam direction, light on the floor, pyro-demo timing) are still to do, following the checklist in [`plugins/nibiru-events/README.md`](../plugins/nibiru-events/README.md#first-test-on-blocky).
 - The demo anchors sit on the main stage in Arena A (front lip centred at -17 80 128, from the site generator). The scene anchors `scene_space` and `scene_ocean` are placeholders in the void.
 - Next steps: [ROADMAP.md](ROADMAP.md#events-module-nibiruevents).
