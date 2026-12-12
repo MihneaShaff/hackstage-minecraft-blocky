@@ -72,6 +72,8 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 18:13 | **NibiruCore 0.4.2** (`/nebuniru` is the main command, `/nibiru` kept as an alias) uploaded; 0.4.1 renamed to `.jar.disabled`. Server `config.yml` kept. Restart: clean log, `nebuniru info` and `nibiru info` both answer | panel client API |
 | 2026-12-12 18:19 | **NibiruEvents 0.6.2** (tour: after a cut longer than 16 blocks the viewer is put back on the camera; the client lost it at the jump to the brand area). 0.6.1 renamed to `.jar.disabled`. Restart: clean log | panel client API |
 | 2026-12-12 18:28 | **NibiruEvents 0.6.3** (tour: bars and texts ride the camera entity, no more wobble; the stage cleanup code ships in the jar but the server `stage.yml` is not changed yet). 0.6.2 renamed to `.jar.disabled`. Restart: clean log | panel client API |
+| 2026-12-12 18:49 | **NibiruEvents 0.6.4** (tour HUD drawn in the game HUD with the `nibiru:cine*` fonts: no more shaking). Uploaded `font/cine*.json` and `textures/font/cine/*.png` to the pack base, `/nebuniru pack build` (3,263 files), `resource-pack.sha1` = `cde565caa6abe76c24fe925eca3eb79b560b9b33` (served pack verified). Restart: clean start | panel client API |
+| 2026-12-12 18:54 | Live `fixtures.yml`: firework bursts lowered (`height` 84 to 44, heart cue 94 to 50), `/ne reload` | panel client API |
 
 - macOS privacy blocks reading the panel client key on the Desktop, so power and console go through the **Wings API on the host** (`127.0.0.1:81`, node token from `/etc/pterodactyl/config.yml`, read on the host and never copied).
 - Rollback: stop, then restore the tarball above into the volume.

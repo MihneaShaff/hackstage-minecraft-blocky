@@ -421,7 +421,7 @@ final class CinematicSession {
         }
         String chapter = plans.get(shot).shot().chapter();
         if (chapter != null && hud != null) {
-            hud.chapter(chapter.isBlank() ? null : Text.mm(chapter, viewer), EventClock.now().toEpochMilli());
+            hud.chapter(chapter.isBlank() ? null : chapter, EventClock.now().toEpochMilli());
         }
     }
 
@@ -429,7 +429,7 @@ final class CinematicSession {
         pose = p;
         Location at = location(p);
         if (camera != null) {
-            camera.teleport(at, io.papermc.paper.entity.TeleportFlag.EntityState.RETAIN_PASSENGERS);
+            camera.teleport(at);
             if (restoreSmoothingIn > 0 && --restoreSmoothingIn == 0) {
                 camera.setTeleportDuration(spec.smoothing());
                 if (hud != null) hud.teleportTicks(spec.smoothing());
@@ -448,11 +448,11 @@ final class CinematicSession {
     private void run(Timeline.Entry<Object> entry, long now) {
         switch (entry.item()) {
             case CinematicSpec.Title t -> {
-                if (hud != null) hud.title(Text.mm(t.title(), viewer), Text.mm(t.subtitle(), viewer), now,
+                if (hud != null) hud.title(t.title(), t.subtitle(), now,
                         t.fadeIn(), t.stay(), t.fadeOut());
             }
             case CinematicSpec.Lower l -> {
-                if (hud != null) hud.panel(Text.mm(l.text(), viewer), now, l.seconds(), l.right());
+                if (hud != null) hud.panel(l.text(), now, l.seconds(), l.right());
             }
             case CinematicSpec.Action a -> action(a, entry.shot(), now);
             default -> {
