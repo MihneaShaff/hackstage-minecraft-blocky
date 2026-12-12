@@ -83,20 +83,24 @@ final class Vip implements Listener {
         return !owners.containsValue(player) && owners.putIfAbsent(pos,player)==null;
     }
 
-    void click(Player player, VenuePlan.Stop stop, Location at) {
-        if (!allowed(player) || player.isInsideVehicle()) return;
+    void click(Player player, VenuePlan.Stop stop, Location at, String venue, org.bukkit.plugin.Plugin plugin) {
+        boolean vip = venue.equals("vip");
+        if ((vip && !allowed(player)) || player.isInsideVehicle()) return;
         if (stop.bar()) {
             player.openInventory(new Menu(at).inventory);
         } else if (reserve(owners,stop.pos(),player.getUniqueId())) {
             ArmorStand seat=at.getWorld().spawn(at.clone().add(0,.35,0),ArmorStand.class,a -> {
-                Props.tag(a,"vip");
+                Props.tag(a,venue);
+                if (!vip) a.setVisibleByDefault(false);
                 a.setVisible(false);
                 a.setMarker(true);
                 a.setGravity(false);
                 a.setInvulnerable(true);
             });
             seats.put(stop.pos(),seat);
+            if (!vip) player.showEntity(plugin,seat);
             if (!seat.addPassenger(player)) free(stop.pos());
+            else if (!vip) player.setRotation(at.getYaw(),at.getPitch());
         }
     }
 
@@ -125,17 +129,20 @@ final class Vip implements Listener {
         if (seat!=null) seat.remove();
     }
 
-    void close() {
-        for (var pos : java.util.List.copyOf(seats.keySet())) free(pos);
+    void close(VenuePlan plan, boolean vip) {
+        for (var stop : plan.stops) free(stop.pos());
+        if (!vip) return;
         for (var p : Bukkit.getOnlinePlayers())
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof Menu) p.closeInventory();
     }
 
-    void tick(World w) {
+    void tick(World w, boolean vip, org.bukkit.plugin.Plugin plugin) {
         for (var pos : java.util.List.copyOf(seats.keySet())) {
             var seat=seats.get(pos);
             if (!seat.isValid() || seat.isEmpty()) free(pos);
+            else if (!seat.isVisibleByDefault()) Props.audience(plugin,seat,Props.playersNear(seat.getLocation(),26));
         }
+        if (!vip) return;
         for (Player p : w.getPlayers()) {
             if (allowed(p)) continue;
             Location at=p.getLocation();
