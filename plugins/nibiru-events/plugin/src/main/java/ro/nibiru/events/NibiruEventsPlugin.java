@@ -67,6 +67,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "screens.yml",
             "activations.yml",
             "stage.yml",
+            "rides.yml",
             "shows/artist-reveal-demo.yml",
             "shows/concert-demo.yml",
             "shows/mega-demo.yml",
@@ -94,6 +95,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private VenueService venues;
 
     public VenueService venues() { return venues; }
+    private ro.nibiru.events.rides.RidesService rides;
+
+    public ro.nibiru.events.rides.RidesService rides() { return rides; }
     private HypePlayService hypePlay;
     private Sports sports;
     private FoodCourt food;
@@ -193,6 +197,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         chess = new Chess(this, FixtureModels.none(), timezone);
         maze = new Maze(this, FixtureModels.none(), timezone);
         venues = new VenueService(this, createModels());
+        rides = new ro.nibiru.events.rides.RidesService(this, timezone);
         hypePlay = new HypePlayService(this, createModels(), timezone);
         activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
         activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
@@ -389,6 +394,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (chess != null) chess.shutdown();
         if (maze != null) maze.shutdown();
         if (venues != null) venues.shutdown();
+        if (rides != null) rides.shutdown();
         if (hypePlay != null) {
             hypePlay.shutdown();
         }
@@ -435,6 +441,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         chess.load();
         maze.load();
         venues.load();
+        rides.load();
     }
 
     private void loadContent() {
