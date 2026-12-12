@@ -38,6 +38,10 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 09:26 | Archived FAWE 2.16.2 to `[REDACTED]`; installed FAWE 2.16.4-SNAPSHOT PR #3761 build (`ba3bdeb1…`). Clean start, FAWE uses the `v26_4` adapter | |
 | 2026-12-12 09:27 | NibiruCore 0.2.1 (`bf9dc6f5…`; 0.2.0 used the removed `minecraft:chain` id, now `iron_chain`; all ids checked against the 26.4 `Material` list) | |
 | 2026-12-12 09:28 | `nibiru gen mainstage paste` → 191×229×30, 76,806 blocks at 0 80 120 in 1.4 s; area backed up as `[REDACTED]`. 10/10 `execute if block` spot checks passed | console via Wings |
+| 2026-12-12 10:29 | Backup before the site build: `[REDACTED]` (sha256 `c7fed6a7…44b0`), taken after save-all flush + save-off | |
+| 2026-12-12 10:30 | NibiruCore 0.3.0 (`12d15b8d…7a59`); 0.2.1 archived. `nibiru gen site scan`: 76,807 blocks in the site volume = stage v1 only (no teammate builds) | console via Wings |
+| 2026-12-12 10:30 | `nibiru gen site paste`: v1 stage box cleared, 1,486,024 blocks in 3.7 s, 1,297 display props. 7/7 `execute if block` checks passed (anchor, Ferris hub, chess, spleef, big top, sea, swirl). Zone waypoints added to `waypoints.yml` | console via Wings |
+| 2026-12-12 10:34 | NibiruCore 0.3.1 (`c9cfc8d8…2b05`): beach/sea fix. Re-paste: 1,750,530 blocks in 8.3 s; props removed 1,297 / spawned 1,297 (regeneration is idempotent) | console via Wings |
 
 ## Access notes
 

@@ -14,6 +14,7 @@ import java.util.logging.Level;
  * /nibiru gen                      — list generators
  * /nibiru gen <name>               — write plugins/WorldEdit/schematics/<schem>.schem
  * /nibiru gen <name> paste [x y z] — also back up the target area and paste (default origin from config)
+ * /nibiru gen site <scan|paste|props> — the whole festival site from the official map (see SiteGen)
  */
 public final class GenCommand {
 
@@ -27,7 +28,9 @@ public final class GenCommand {
     }
 
     public static List<String> names() {
-        return List.copyOf(GENERATORS.keySet());
+        List<String> all = new java.util.ArrayList<>(GENERATORS.keySet());
+        all.add("site");
+        return all;
     }
 
     public void run(CommandSender sender, String[] args) {
@@ -37,6 +40,10 @@ public final class GenCommand {
             return;
         }
         String name = args[1].toLowerCase();
+        if (name.equals("site")) {
+            new SiteGen(plugin).run(sender, args.length >= 3 ? args[2].toLowerCase() : "");
+            return;
+        }
         Supplier<Canvas> generator = GENERATORS.get(name);
         if (generator == null) {
             sender.sendMessage(NibiruCore.msg("<red>Unknown generator " + name));
