@@ -6,6 +6,22 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 15:15 — NEBUNIRU gets its own menus: welcome window, live map, programme, passport 🪐
+- **First join:** a "Welcome to NEBUNIRU WORLD" window with the planet mascot, and buttons for the tour, the programme, the map and the passport.
+- **Main menu** (`/menu`, or the **G** key):
+  - **Programme:** what is live, what is next, "take me there", and a reminder 10 minutes before a show.
+  - **Map:** our site map with your face on it and a dot for each area. Click a place to go there.
+  - **Passport:** 12 stamps, collected by walking around the festival.
+  - **Guided tour** (7 stops), games, food with a "What do I eat today?" roulette, settings, help.
+- **Event bar** at the top of the screen: what is on now, or the countdown to the next show.
+- **For organizers:** a hidden **Backstage** menu to start, stop or shift a show and to announce to everyone.
+- Everything is in **Romanian and English** and works on 26.4 without mods.
+- **The line-up is a caricature**, like the logos: *Wiz Cafealifa* (yoga after the third coffee), *Playboi Cărți* (giant chess), *Tigaia* (rap off the grill), *Don Tolănit* (sunset in the Ferris wheel), *Lil Auzi?* (silent disco), *A$AP Imediat*, headliner **50 de Bani**, and the after-party with *Bad Bunica*. All names are invented. **Times and stages are placeholders** until the team picks them.
+- Tested on a copy of our world: all 248 screens build and all 20 teleports land safely. It is **not on the server yet**: it goes live with Core 0.4.0 at the next restart, and the textures need a host.
+- Previews: [`references/renders/ui-v1/`](references/renders/ui-v1/). Plugin: [`plugins/nibiru-ui/`](plugins/nibiru-ui/).
+
+![Main menu](references/renders/ui-v1/hub.en.png)
+
 ### 14:40 — BetterModel installed: animated 3D models on 26.4 🧊
 - **BetterModel 3.9.0** compiled from source (commit `2f3a960`) and running on the server: Blockbench models (`.bbmodel`) with animations, shown through item displays, with no client mods.
 - Two small local fixes so it runs on 26.4 (kept in [`patches/`](patches/)): we skip the modules for old versions (1.21.4–1.21.8), and the command system uses the classic registration (the library's new Brigadier mode doesn't know 26.4 yet).
@@ -21,6 +37,20 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
   - **Selfie wall** with the mascot.
 - The logos are drawn as images (1 pixel = 1 block) → [`references/renders/site-v1.1/`](references/renders/site-v1.1/). Generator: [`tools/make_murals.py`](tools/make_murals.py).
 - **Core API v1** (the base for minigame modules: zones, points, brands, telemetry, resource pack) is ready for review in PR #1.
+
+### 13:45 — NibiruCore becomes the "core" every feature plugs into 🧩
+- **Why:** shows, minigames and food will be separate **modules** (the first is NibiruEvents, by Askarion). They all need the same basics, so these now live once, in NibiruCore, for every module to use.
+- **What modules get:**
+  - **Places:** named points (the `/wp` teleports) and **zones**, the festival areas as boxes on the map. The core knows who is in which zone and tells modules when someone walks in or out.
+  - **Brands:** each brand's name, colour and logo, shared by everyone.
+  - **Statistics:** a log of what happens (joins, zone visits, show starts) into one file per day, for the organizers.
+  - **Player progress:** saved per player, for example shows seen or food tokens.
+  - **One resource pack** for the whole server. Modules add their own textures and sounds to it. If ItemsAdder (or BetterModel) takes over textures later, the core can hand the pack over to it with one setting.
+  - **Commands:** modules add their own under `/nibiru` (for example `/nibiru events …`).
+  - **Show rules:** effects only reach the players they are meant for (for example, everyone in the arena), never the whole server. Shows run on the real clock, so a slow server never makes them drift.
+- **For builders, nothing changes:** `/spawn`, `/wp`, `/fs`, `/nv`, `/bp` and `/nibiru gen` work as before. The 12 zone teleports (arena, foodcourt, lunapark…) move over automatically on the next restart.
+- **New for admins:** `/nibiru zone define <name>` turns a WorldEdit selection into a zone. `/nibiru modules` shows which modules are running.
+- How to write a module: [`docs/CORE-API.md`](docs/CORE-API.md). It is built and tested (54 automatic tests) but **not on the server yet**: it goes live with the next deploy.
 
 ### 13:40 — ItemsAdder tested: it doesn't run on 26.4 yet; the server stays on 26.4 ⚙️
 - Goal: real custom textures and models (custom blocks, furniture, food items, logo murals).

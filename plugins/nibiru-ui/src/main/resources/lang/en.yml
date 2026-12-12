@@ -1,0 +1,62 @@
+# Texts of the built-in screens. Edit plugins/NibiruCore/modules/ui/lang/en.yml, then /nibiru ui reload.
+back: Back
+close: Close
+map.title: Map
+map.here: "<white>You are near <yellow><place></yellow></white>"
+map.tip: "<gray>Pick a place below ↓</gray>"
+place.go: Take me there
+place.next: "<gray>Next here:</gray> <white><title></white> <gray>at <time></gray>"
+place.live: "<red><b>LIVE</b></red> <white><title></white> <gray>until <time></gray>"
+place.travel: "<gray>You've arrived</gray>"
+programme.title: Programme
+programme.none: "<gray>Nothing scheduled. Improvise.</gray>"
+programme.tip: "<gray>Click a show for details and a reminder.</gray>"
+programme.sooner: "in <left>"
+programme.tomorrow: tomorrow
+programme.live: LIVE
+show.when: "<white><start> – <end></white> <gray>at</gray> <yellow><place></yellow>"
+show.remind: Remind me
+show.unremind: Cancel reminder
+show.starts: "<gray>Starts in</gray> <white><left></white>"
+passport.title: Passport
+passport.progress: "<white><stamps> of <total> stamps</white>"
+passport.hint: "<gray>Walk up to a place and the stamp comes by itself.</gray>"
+passport.missing: "<gray>Still missing:</gray>"
+passport.done: "<gradient:#ff5fb0:#f5b014><b>CERTIFIED CRAZY</b></gradient>\n<gray>You've been everywhere. Respect.</gray>"
+passport.new: "<yellow>New stamp:</yellow> <white><place></white> <gray>(<stamps>/<total>)</gray>"
+passport.complete: "<gradient:#ff5fb0:#f5b014><b>Passport complete!</b></gradient> <white>You are certified crazy.</white>"
+roulette.title: Today you eat
+roulette.again: Something else
+tour.title: "Tour <n>/<total>"
+tour.next: Next stop
+tour.finish: Done, I'm crazy now
+tour.stop: Stop the tour
+tour.hint: "<gray>Look around, the tour continues in a moment.</gray>"
+tour.done: "<yellow>Tour finished!</yellow> <white>The rest is yours to find. The menu is</white> <aqua>/menu</aqua>"
+settings.title: Settings
+settings.hud: Event bar
+settings.effects: Sounds and titles
+settings.language: Language
+settings.auto: Same as Minecraft
+settings.save: Save
+settings.saved: "<green>Saved.</green>"
+hud.live: "<red><b>LIVE</b></red> <white><title></white> <gray>·</gray> <yellow><place></yellow> <gray>· <left> left</gray>"
+hud.next: "<yellow>Next</yellow> <white><title></white> <gray>·</gray> <yellow><place></yellow> <gray>· in <left></gray>"
+hub.quiet: "<gray>It's quiet right now. Suspiciously quiet.</gray>"
+remind.on: "<green>I'll tell you <minutes> min before</green> <white><title></white>"
+remind.off: "<gray>No more reminders for</gray> <white><title></white>"
+remind.soon: "<yellow><title></yellow> <white>starts in <minutes> min at <place>.</white> <aqua><u>See details</u></aqua>"
+remind.now: "<yellow><title></yellow> <white>just started at <place>!</white> <aqua><u>See details</u></aqua>"
+backstage.title: Backstage
+backstage.body: "<gray>Pick a show to start, stop or move it.</gray>"
+backstage.announce: Announce to everyone
+backstage.message: Message
+backstage.send: Send
+backstage.start: Start now
+backstage.stop: Stop now
+backstage.later: "+5 minutes"
+backstage.earlier: "-5 minutes"
+backstage.reset: Back to schedule
+backstage.changed: "<gold>Changed from the schedule</gold>"
+error.travel: "<red>I can't take you there right now.</red>"
+error.gone: "<red>That no longer exists. Try again from the menu.</red>"

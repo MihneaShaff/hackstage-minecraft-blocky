@@ -1,0 +1,62 @@
+# Texts of the built-in screens. Edit plugins/NibiruCore/modules/ui/lang/ro.yml, then /nibiru ui reload.
+back: Înapoi
+close: Închide
+map.title: Harta
+map.here: "<white>Ești lângă <yellow><place></yellow></white>"
+map.tip: "<gray>Alege un loc de mai jos ↓</gray>"
+place.go: Du-mă acolo
+place.next: "<gray>Urmează aici:</gray> <white><title></white> <gray>la <time></gray>"
+place.live: "<red><b>LIVE</b></red> <white><title></white> <gray>până la <time></gray>"
+place.travel: "<gray>Ai ajuns</gray>"
+programme.title: Program
+programme.none: "<gray>Nimic programat. Improvizează.</gray>"
+programme.tip: "<gray>Apasă pe un eveniment pentru detalii și memento.</gray>"
+programme.sooner: "în <left>"
+programme.tomorrow: mâine
+programme.live: LIVE
+show.when: "<white><start> – <end></white> <gray>la</gray> <yellow><place></yellow>"
+show.remind: Anunță-mă
+show.unremind: Nu mă mai anunța
+show.starts: "<gray>Începe în</gray> <white><left></white>"
+passport.title: Pașaport
+passport.progress: "<white><stamps> din <total> ștampile</white>"
+passport.hint: "<gray>Mergi la un loc și ștampila vine singură.</gray>"
+passport.missing: "<gray>Îți mai lipsesc:</gray>"
+passport.done: "<gradient:#ff5fb0:#f5b014><b>NEBUN CU ACTE ÎN REGULĂ</b></gradient>\n<gray>Ai fost peste tot. Respect.</gray>"
+passport.new: "<yellow>Ștampilă nouă:</yellow> <white><place></white> <gray>(<stamps>/<total>)</gray>"
+passport.complete: "<gradient:#ff5fb0:#f5b014><b>Pașaport complet!</b></gradient> <white>Ești nebun cu acte în regulă.</white>"
+roulette.title: Azi mănânci
+roulette.again: Altceva
+tour.title: "Tur <n>/<total>"
+tour.next: Următoarea oprire
+tour.finish: Gata, sunt nebun
+tour.stop: Opresc turul
+tour.hint: "<gray>Uită-te în jur, turul continuă imediat.</gray>"
+tour.done: "<yellow>Gata turul!</yellow> <white>Restul descoperi tu. Meniul e la</white> <aqua>/menu</aqua>"
+settings.title: Setări
+settings.hud: Bara de evenimente
+settings.effects: Sunete și titluri
+settings.language: Limba
+settings.auto: Ca în Minecraft
+settings.save: Salvează
+settings.saved: "<green>Salvat.</green>"
+hud.live: "<red><b>LIVE</b></red> <white><title></white> <gray>·</gray> <yellow><place></yellow> <gray>· încă <left></gray>"
+hud.next: "<yellow>Urmează</yellow> <white><title></white> <gray>·</gray> <yellow><place></yellow> <gray>· în <left></gray>"
+hub.quiet: "<gray>Acum e liniște. Suspect de liniște.</gray>"
+remind.on: "<green>Te anunț cu <minutes> min înainte de</green> <white><title></white>"
+remind.off: "<gray>Nu te mai anunț pentru</gray> <white><title></white>"
+remind.soon: "<yellow><title></yellow> <white>începe în <minutes> min la <place>.</white> <aqua><u>Vezi detalii</u></aqua>"
+remind.now: "<yellow><title></yellow> <white>a început la <place>!</white> <aqua><u>Vezi detalii</u></aqua>"
+backstage.title: Backstage
+backstage.body: "<gray>Alege un eveniment ca să-l pornești, oprești sau muți.</gray>"
+backstage.announce: Anunț pentru toți
+backstage.message: Mesajul
+backstage.send: Trimite
+backstage.start: Pornește acum
+backstage.stop: Oprește acum
+backstage.later: "+5 minute"
+backstage.earlier: "-5 minute"
+backstage.reset: Înapoi la program
+backstage.changed: "<gold>Modificat față de program</gold>"
+error.travel: "<red>Nu te pot duce acolo acum.</red>"
+error.gone: "<red>Nu mai există. Încearcă din nou din meniu.</red>"

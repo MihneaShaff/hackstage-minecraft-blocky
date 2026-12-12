@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the parody-logo pixel murals (1 px = 1 block) used by NibiruCore's site generator.
 
-Output: plugins/nibiru-core/src/main/resources/murals/*.png. Every opaque pixel uses one exact colour
+Output: plugins/nibiru-core/plugin/src/main/resources/murals/*.png. Every opaque pixel uses one exact colour
 from PALETTE so Java can map it 1:1 to a block (Mural.java keeps the same table).
 
   nebuniru.png  - "NEBUNIRU" (nebun = crazy): bouncing geometric wordmark + a planet mascot in sunglasses
@@ -17,7 +17,7 @@ import random
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "plugins/nibiru-core/src/main/resources/murals")
+OUT = os.path.join(ROOT, "plugins/nibiru-core/plugin/src/main/resources/murals")
 SS = 8  # supersampling factor for smooth shapes before snapping to blocks
 
 PALETTE = {  # name -> (block, rgb); rgb roughly the block's average texture colour

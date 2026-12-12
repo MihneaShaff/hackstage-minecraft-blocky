@@ -1,0 +1,61 @@
+package ro.nibiru.core.api.pack;
+
+import org.bukkit.entity.Player;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Optional;
+
+/**
+ * The ONE server resource pack. The base is the repo's {@code resourcepack/} folder (deployed to
+ * {@code plugins/NibiruCore/resourcepack/base/}); modules add asset folders with {@link #contribute}.
+ * {@code /nibiru pack build} merges everything into one zip and prints its SHA-1; upload it, then put the url and
+ * sha1 in config. In {@link ResourcePackMode#CORE} mode the core sends it on join; in {@code EXTERNAL} mode another
+ * plugin (e.g. ItemsAdder) owns sending and hosting; in {@code OFF} nothing is sent.
+ */
+public interface ResourcePackService {
+
+    ResourcePackMode mode();
+
+    /**
+     * Adds (or replaces) a module's asset folder.
+     *
+     * @throws IllegalArgumentException if the id is invalid or the folder does not exist
+     */
+    void contribute(String moduleId, Path folder);
+
+    /** Removes a module's contribution. */
+    boolean withdraw(String moduleId);
+
+    /** Contributions in registration order (base folder not included). */
+    List<PackContribution> contributions();
+
+    /** Configured pack url, if any. */
+    Optional<String> url();
+
+    /** Configured pack SHA-1 (40 hex chars), if any. */
+    Optional<String> sha1();
+
+    /**
+     * Sends the configured pack to a player. Does nothing (returns false) unless the mode is {@code CORE} and url
+     * and sha1 are set.
+     */
+    boolean send(Player player);
+
+    /**
+     * Merges the base folder and every contribution into {@code plugins/NibiruCore/resourcepack/build/nibiru-pack.zip}.
+     * Blocking file I/O: call it off the main thread. Earlier sources win on path clashes (base first, then
+     * contributions in order); clashes are reported in the result.
+     */
+    BuildResult build() throws IOException;
+
+    /**
+     * @param zip       the written zip
+     * @param sha1      its SHA-1, lower-case hex
+     * @param files     number of files in it
+     * @param conflicts paths provided by more than one source (first one kept)
+     */
+    record BuildResult(Path zip, String sha1, int files, List<String> conflicts) {
+    }
+}
