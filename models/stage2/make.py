@@ -407,9 +407,24 @@ def canopy():
     return m
 
 
+def delay():
+    """Plaza delay tower: two truss legs and a header on a 7 x 5 ballast plate.
+    The stage plan hangs a stage_line_array under the header and stands a stage_sub_stack between the legs."""
+    m, b = start("delay")
+    top = 240
+    box(b, (-56, 0, -40), (56, 4, 40), "boot")
+    for x in (-56, 24):
+        truss(b, x, 4, -16, top-4, True)
+        box(b, (x-1, 4, -17), (x+33, 12, 17), "panel")
+        box(b, (x+12, 16, -19), (x+20, top-8, -17), "pink", lit=True)
+    truss(b, -56, top, -16, 112)
+    box(b, (-24, top+10, -18), (24, top+22, -17), {"north": "ice"}, lit=True)
+    return m
+
+
 if __name__ == "__main__":
     desks = (lambda: desk(False), lambda: desk(True))
-    factories = (portal, grid, lambda: tower(False), lambda: tower(True), imag, *desks, lane, canopy)
+    factories = (portal, grid, lambda: tower(False), lambda: tower(True), imag, *desks, lane, canopy, delay)
     for factory in desks if "--screens" in sys.argv else factories:
         model = factory()
         export(model, HERE)

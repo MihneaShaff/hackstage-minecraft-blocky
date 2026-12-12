@@ -14,6 +14,16 @@ areas:
   # Crown overhangs from the removed Arena palms at (-86,128), (-86,150) and (52,122).
   - {min: [-90, 85, 124], max: [-76, 93, 157]}
   - {min: [43, 85, 116], max: [54, 90, 125]}
+  # Plaza PA from the site generator (MainStage.delayTower and barrierRun): four block delay towers,
+  # pads included, and the loose iron-bar funnel rows. Replaced by stage_delay towers below.
+  - {min: [-74, 79, 79], max: [-66, 94, 85]} # delay tower, west outer
+  - {min: [-39, 79, 79], max: [-31, 94, 85]} # delay tower, west inner
+  - {min: [-3, 79, 79], max: [5, 94, 85]} # delay tower, east inner
+  - {min: [32, 79, 79], max: [40, 94, 85]} # delay tower, east outer
+  - {min: [-62, 80, 83], max: [-41, 80, 119]} # bar rows, west, stage corner to FOH
+  - {min: [-77, 80, 66], max: [-40, 80, 82]} # bar rows, west, FOH to plaza
+  - {min: [7, 80, 83], max: [28, 80, 119]} # bar rows, east, stage corner to FOH
+  - {min: [6, 80, 66], max: [43, 80, 82]} # bar rows, east, FOH to plaza
 restricted:
   - {min: [-91, 80, 120], max: [57, 89, 126]}
   - {min: [-19, 80, 104], max: [-15, 89, 126]}
@@ -141,6 +151,43 @@ floor:
   - {min: [-9, 80, 72], max: [-9, 93, 72], block: "minecraft:polished_deepslate"}
   - {min: [-10, 94, 70], max: [-8, 94, 73], block: "minecraft:polished_blackstone"}
   - {min: [-9, 95, 72], max: [-9, 95, 72], block: "minecraft:ochre_froglight"}
+  # Delay tower plinths, west outer to east outer: a smooth stone pad and a closed ring of connected bars.
+  - {min: [-74, 79, 79], max: [-66, 79, 85], block: "minecraft:smooth_stone"}
+  - {min: [-73, 80, 79], max: [-67, 80, 79], block: "minecraft:iron_bars[east=true,west=true]"}
+  - {min: [-73, 80, 85], max: [-67, 80, 85], block: "minecraft:iron_bars[east=true,west=true]"}
+  - {min: [-74, 80, 80], max: [-74, 80, 84], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [-66, 80, 80], max: [-66, 80, 84], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [-74, 80, 79], max: [-74, 80, 79], block: "minecraft:iron_bars[east=true,south=true]"}
+  - {min: [-74, 80, 85], max: [-74, 80, 85], block: "minecraft:iron_bars[east=true,north=true]"}
+  - {min: [-66, 80, 79], max: [-66, 80, 79], block: "minecraft:iron_bars[west=true,south=true]"}
+  - {min: [-66, 80, 85], max: [-66, 80, 85], block: "minecraft:iron_bars[west=true,north=true]"}
+  - {min: [-39, 79, 79], max: [-31, 79, 85], block: "minecraft:smooth_stone"}
+  - {min: [-38, 80, 79], max: [-32, 80, 79], block: "minecraft:iron_bars[east=true,west=true]"}
+  - {min: [-38, 80, 85], max: [-32, 80, 85], block: "minecraft:iron_bars[east=true,west=true]"}
+  - {min: [-39, 80, 80], max: [-39, 80, 84], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [-31, 80, 80], max: [-31, 80, 84], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [-39, 80, 79], max: [-39, 80, 79], block: "minecraft:iron_bars[east=true,south=true]"}
+  - {min: [-39, 80, 85], max: [-39, 80, 85], block: "minecraft:iron_bars[east=true,north=true]"}
+  - {min: [-31, 80, 79], max: [-31, 80, 79], block: "minecraft:iron_bars[west=true,south=true]"}
+  - {min: [-31, 80, 85], max: [-31, 80, 85], block: "minecraft:iron_bars[west=true,north=true]"}
+  - {min: [-3, 79, 79], max: [5, 79, 85], block: "minecraft:smooth_stone"}
+  - {min: [-2, 80, 79], max: [4, 80, 79], block: "minecraft:iron_bars[east=true,west=true]"}
+  - {min: [-2, 80, 85], max: [4, 80, 85], block: "minecraft:iron_bars[east=true,west=true]"}
+  - {min: [-3, 80, 80], max: [-3, 80, 84], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [5, 80, 80], max: [5, 80, 84], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [-3, 80, 79], max: [-3, 80, 79], block: "minecraft:iron_bars[east=true,south=true]"}
+  - {min: [-3, 80, 85], max: [-3, 80, 85], block: "minecraft:iron_bars[east=true,north=true]"}
+  - {min: [5, 80, 79], max: [5, 80, 79], block: "minecraft:iron_bars[west=true,south=true]"}
+  - {min: [5, 80, 85], max: [5, 80, 85], block: "minecraft:iron_bars[west=true,north=true]"}
+  - {min: [32, 79, 79], max: [40, 79, 85], block: "minecraft:smooth_stone"}
+  - {min: [33, 80, 79], max: [39, 80, 79], block: "minecraft:iron_bars[east=true,west=true]"}
+  - {min: [33, 80, 85], max: [39, 80, 85], block: "minecraft:iron_bars[east=true,west=true]"}
+  - {min: [32, 80, 80], max: [32, 80, 84], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [40, 80, 80], max: [40, 80, 84], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [32, 80, 79], max: [32, 80, 79], block: "minecraft:iron_bars[east=true,south=true]"}
+  - {min: [32, 80, 85], max: [32, 80, 85], block: "minecraft:iron_bars[east=true,north=true]"}
+  - {min: [40, 80, 79], max: [40, 80, 79], block: "minecraft:iron_bars[west=true,south=true]"}
+  - {min: [40, 80, 85], max: [40, 80, 85], block: "minecraft:iron_bars[west=true,north=true]"}
 
 pieces:
   - {id: booth, model: stage_dj_booth, anchor: stage_front, offset: [0, 0, -10], yaw: 180}
@@ -202,3 +249,16 @@ pieces:
   - {id: delay, model: stage_line_array, anchor: foh, offset: [8, 0.8, 7], yaw: 180}
   - {id: race0, model: stage_lane, anchor: crew_lane, offset: [0, 0, 0], yaw: 180}
   - {id: race1, model: stage_lane, anchor: crew_lane, offset: [0, 0, -16], yaw: 180}
+  # Plaza delay towers on the plinths: a goalpost truss, a hang under its header, subs between its legs.
+  - {id: delayw53, model: stage_delay, anchor: stage_front, offset: [-53, -5, 46], yaw: 180}
+  - {id: delayhangw53, model: stage_line_array, anchor: stage_front, offset: [-53, -0.22, 46.375], yaw: 180}
+  - {id: delaysubw53, model: stage_sub_stack, anchor: stage_front, offset: [-53, -4.75, 46], yaw: 180}
+  - {id: delayw18, model: stage_delay, anchor: stage_front, offset: [-18, -5, 46], yaw: 180}
+  - {id: delayhangw18, model: stage_line_array, anchor: stage_front, offset: [-18, -0.22, 46.375], yaw: 180}
+  - {id: delaysubw18, model: stage_sub_stack, anchor: stage_front, offset: [-18, -4.75, 46], yaw: 180}
+  - {id: delay18, model: stage_delay, anchor: stage_front, offset: [18, -5, 46], yaw: 180}
+  - {id: delayhang18, model: stage_line_array, anchor: stage_front, offset: [18, -0.22, 46.375], yaw: 180}
+  - {id: delaysub18, model: stage_sub_stack, anchor: stage_front, offset: [18, -4.75, 46], yaw: 180}
+  - {id: delay53, model: stage_delay, anchor: stage_front, offset: [53, -5, 46], yaw: 180}
+  - {id: delayhang53, model: stage_line_array, anchor: stage_front, offset: [53, -0.22, 46.375], yaw: 180}
+  - {id: delaysub53, model: stage_sub_stack, anchor: stage_front, offset: [53, -4.75, 46], yaw: 180}
