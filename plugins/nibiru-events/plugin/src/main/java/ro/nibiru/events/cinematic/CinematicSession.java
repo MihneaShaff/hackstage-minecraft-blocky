@@ -70,6 +70,9 @@ final class CinematicSession {
     private final java.util.Set<Long> ticketed = new java.util.HashSet<>();
     private final java.util.Map<Integer, java.util.Set<Long>> shotChunks = new java.util.HashMap<>();
     private long recreateAt;
+    private final boolean[] jumpCut;
+    private final java.util.ArrayDeque<Long> reattachAt = new java.util.ArrayDeque<>();
+    private boolean reattaching;
     private boolean timeSet;
     private boolean weatherSet;
 
@@ -99,11 +102,13 @@ final class CinematicSession {
         // Far cuts (another part of the site) dip to black: the client needs a moment to get the new chunks.
         this.fadeBefore = new double[plans.size()];
         this.fadeAfter = new double[plans.size()];
+        this.jumpCut = new boolean[plans.size()];
         for (int i = 1; i < plans.size(); i++) {
             if (plans.get(i).shot().glide()) continue;
             CameraTrack.Pose a = plans.get(i - 1).track().end();
             CameraTrack.Pose b = plans.get(i).track().start();
             double d = Math.sqrt(Math.pow(a.x() - b.x(), 2) + Math.pow(a.y() - b.y(), 2) + Math.pow(a.z() - b.z(), 2));
+            jumpCut[i] = d > JUMP_CUT;
             if (d > FAR_CUT) {
                 fadeBefore[i] = 0.4;
                 fadeAfter[i] = 1.2;
@@ -112,6 +117,17 @@ final class CinematicSession {
     }
 
     private static final double FAR_CUT = 40;
+    /**
+     * A cut longer than this takes the camera out of the client's entity tracking range for a moment (display
+     * entities use the "misc" range, 32 blocks by default): the client forgets the camera entity, gets it again,
+     * but keeps looking from the old one. After such a cut the viewer is put back on the camera a few times.
+     */
+    private static final double JUMP_CUT = 16;
+
+    /** True while the session itself switches the spectator target: not a SHIFT. */
+    boolean reattaching() {
+        return reattaching;
+    }
 
     /** 0..1 black for the dips: fade in at the start, out at the end, and around far cuts. */
     private double blackAt(double elapsed) {
@@ -331,6 +347,10 @@ final class CinematicSession {
             if (hud != null) hud.teleportTicks(0);
             cutArmed = true;
         }
+        while (!reattachAt.isEmpty() && now >= reattachAt.peekFirst()) {
+            reattachAt.pollFirst();
+            forceAttach(now);
+        }
         if (camera != null && !camera.isValid()) {
             recreateCamera(now);
         } else if (camera != null && !skipping && !camera.equals(viewer.getSpectatorTarget())
@@ -347,6 +367,19 @@ final class CinematicSession {
         return true;
     }
 
+    /** Re-sends the camera to the client even when the server thinks the viewer already looks through it. */
+    private void forceAttach(long now) {
+        if (camera == null || !camera.isValid() || !viewer.isOnline() || skipping) return;
+        reattaching = true;
+        try {
+            viewer.setSpectatorTarget(null);
+            viewer.setSpectatorTarget(camera);
+        } finally {
+            reattaching = false;
+        }
+        lastAttach = now;
+    }
+
     private void attach(long now) {
         lastAttach = now;
         if (camera != null && camera.isValid() && viewer.isOnline()) {
@@ -358,6 +391,11 @@ final class CinematicSession {
         boolean cut = current >= 0 && !plans.get(shot).shot().glide();
         current = shot;
         preload(shot);
+        if (cut && jumpCut[shot]) {
+            long t0 = EventClock.now().toEpochMilli();
+            reattachAt.clear();
+            for (long delay : new long[]{100, 350, 700, 1100}) reattachAt.add(t0 + delay);
+        }
         for (DancingCrowd c : List.copyOf(crowds)) {
             if (shot > c.lastShot) {
                 c.remove();
