@@ -1,0 +1,4 @@
+# Landmark models that replace block-built ones. The blocks of each one are listed in swap/<id>.txt.
+wheel: {model: ferris_wheel, x: -159.5, y: 80, z: -235.5, yaw: 0}
+gate1: {model: nebuniru_entrance, x: -317.5, y: 80, z: -245.5, yaw: 90}
+gate2: {model: nebuniru_entrance, x: 214.5, y: 80, z: 166.5, yaw: 0}
