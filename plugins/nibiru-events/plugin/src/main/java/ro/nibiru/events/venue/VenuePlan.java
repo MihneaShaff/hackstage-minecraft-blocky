@@ -9,7 +9,7 @@ import java.util.Map;
  * The block, model and control plan of the venue overlays, in absolute world coordinates that match ey's
  * pasted site ({@code plugins/nibiru-core/.../gen/zones}). Pure data, no Bukkit: {@link VenueOverlay} applies it with
  * a backup, {@link VenueService} spawns the models and controls. Docs: docs/CENTRAL-STAGE.md, docs/VIP.md,
- * docs/ZIPLINES.md.
+ * docs/ZIPLINES.md, docs/BERARIA.md.
  */
 final class VenuePlan {
     record Pos(int x, int y, int z) {}
@@ -40,6 +40,7 @@ final class VenuePlan {
             case "arena" -> arenaFloor();
             case "vip" -> DECKS.forEach(this::deck);
             case "ziplines" -> Cable.LINES.forEach(this::towers);
+            case "beraria" -> new BerariaPlan(this).build();
             default -> throw new IllegalArgumentException(name);
         }
     }

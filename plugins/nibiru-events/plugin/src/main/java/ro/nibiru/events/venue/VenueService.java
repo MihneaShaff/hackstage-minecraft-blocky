@@ -15,7 +15,7 @@ import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 public final class VenueService implements Listener {
-    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool","arena","market","fences");
+    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool","arena","market","fences","beraria");
     private final Map<String, LandmarkShow> shows=new HashMap<>();
     private final NibiruEventsPlugin plugin;
     private final FixtureModels models;
@@ -24,6 +24,7 @@ public final class VenueService implements Listener {
     private final Map<VenuePlan.Stop,Interaction> hits=new HashMap<>();
     private final Vip vip=new Vip();
     private final ZipRides rides;
+    private final Beraria beraria;
     private World world;
     private int ticks;
 
@@ -31,7 +32,8 @@ public final class VenueService implements Listener {
         this.plugin=plugin;
         this.models=models;
         rides=new ZipRides(plugin,models);
-        for (Listener listener : List.of(this,vip,rides)) Bukkit.getPluginManager().registerEvents(listener,plugin);
+        beraria=new Beraria(plugin);
+        for (Listener listener : List.of(this,vip,rides,beraria)) Bukkit.getPluginManager().registerEvents(listener,plugin);
         Bukkit.getScheduler().runTaskTimer(plugin,this::tick,1,1);
     }
 
@@ -87,7 +89,15 @@ public final class VenueService implements Listener {
         }
         if (name.equals("market") || name.equals("fences")) return;
         if (name.equals("central")) plugin.fixtures().centralBuilt(true);
+        if (name.equals("beraria")) beraria.open(world);
         var config=YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(),"venue-staff.yml"));
+        // An older server copy without this venue's crew falls back to the sections shipped in the jar.
+        if (config.getKeys(false).stream().noneMatch(id -> id.startsWith(name+"-"))) {
+            var shipped=plugin.getResource("venue-staff.yml");
+            if (shipped!=null) try (var in=new java.io.InputStreamReader(shipped,java.nio.charset.StandardCharsets.UTF_8)) {
+                config=YamlConfiguration.loadConfiguration(in);
+            } catch (java.io.IOException ignored) {}
+        }
         for (var id : config.getKeys(false)) if (id.startsWith(name+"-"))
             plugin.life().venue(id,config.getConfigurationSection(id));
         for (var piece : plan.pieces) {
@@ -110,6 +120,7 @@ public final class VenueService implements Listener {
         var show=shows.remove(name);
         if (show!=null) show.close();
         if (name.equals("ziplines")) rides.close();
+        if (name.equals("beraria")) beraria.close();
         plugin.life().closeVenue(name);
         for (var piece : plan.pieces) models.remove(key(name,piece));
         for (var stop : plan.stops) {
@@ -130,6 +141,7 @@ public final class VenueService implements Listener {
             if (overlay.active && !live.containsKey(name)) open(name);
         });
         rides.tick();
+        if (live.containsKey("beraria")) beraria.tick();
         if (ticks%5!=0) return;
         for (String name : List.of("market","fences")) {
             var layout=live.get(name);
@@ -197,8 +209,9 @@ public final class VenueService implements Listener {
             if (stop.line()!=null) rides.board(player,stop.line());
             else {
                 var location=at(stop);
-                String venue=shows.keySet().stream().filter(id -> live.get(id).stops.contains(stop))
-                        .findFirst().orElse("vip");
+                String venue=live.entrySet().stream().filter(e -> e.getValue().stops.contains(stop))
+                        .map(Map.Entry::getKey).findFirst().orElse("vip");
+                if (venue.equals("beraria") && beraria.click(player,stop,location,live.get(venue))) return;
                 var show=shows.get(venue);
                 if (show!=null) show.face(location);
                 vip.click(player,stop,location,venue,plugin);
