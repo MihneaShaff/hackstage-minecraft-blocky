@@ -37,6 +37,9 @@ public final class Landmarks {
         entrance(s, -318, -246, true);
         s.object("south entrance");
         entrance(s, 214, 166, false);
+        s.object("arrival walks");
+        approach(s,-318,-246,true);
+        approach(s,214,166,false);
         s.object("astronaut");
         astronaut(s, -306, -270);
         s.object("billboard");
@@ -206,9 +209,32 @@ public final class Landmarks {
                 ARCH, 5f, yaw, "FIXED"));
     }
 
+    /** Two paved arrival carpets, leaving the full centre span for the gateway models. */
+    private static void approach(Site s, int cx, int cz, boolean west) {
+        Out o = s.out;
+        for (int u = -12; u <= 12; u++) for (int v = -14; v <= 19; v++) {
+            int x = cx+(west ? v : u), z = cz+(west ? u : -v);
+            int lateral = Math.abs(u);
+            String material = lateral >= 10 ? "polished_tuff" : lateral == 9 ? "magenta_concrete"
+                    : lateral == 8 ? (v%4 == 0 ? "pearlescent_froglight" : "smooth_quartz")
+                    : (Math.floorMod(v-lateral,9)==0 ? "polished_diorite" : "smooth_stone");
+            o.set(x,GROUND,z,"minecraft:"+material);
+            if (lateral == 11 && Math.abs(v)>=7 && Math.abs(v)<=14) {
+                o.set(x,Y,z,"minecraft:cut_sandstone");
+                o.set(x,Y+1,z,Math.abs(v)%3 == 0 ? "minecraft:flowering_azalea_leaves[persistent=true]" : "minecraft:azalea_leaves[persistent=true]");
+            }
+            if (lateral == 10 && Math.abs(v)==16) Kit.lamp(o,x,z,false);
+        }
+    }
+
     /** 13 m voxel astronaut holding a pink planet overhead (the render's mascot). */
     private static void astronaut(Site s, int cx, int cz) {
         Out o = s.out;
+        Draw.band(o,cx,cz+3,cx,-256,GROUND,4,Palettes.PLAZA);
+        Draw.disc(o,cx,GROUND,cz,9,Palettes.PLAZA);
+        Draw.ring(o,cx,GROUND,cz,7,8,Draw.m("minecraft:purple_concrete"));
+        Draw.ring(o,cx,GROUND,cz,5,6,Draw.m("minecraft:pearlescent_froglight"));
+        Draw.ring(o,cx,Y,cz,3,4.6,Draw.m("minecraft:polished_blackstone_slab"));
         Mix suit = Mix.of("white_concrete", 70, "calcite", 20, "light_gray_concrete", 10).clump(0.4, 2);
         Draw.box(o, cx - 4, GROUND, cz - 4, cx + 4, GROUND, cz + 4, Palettes.STAGE_DECK);
         Draw.box(o, cx - 3, Y, cz - 3, cx + 3, Y, cz + 3, "minecraft:polished_blackstone");
@@ -232,6 +258,17 @@ public final class Landmarks {
         Draw.box(o, cx - 1, b + 10, cz + 2, cx + 1, b + 11, cz + 3, "minecraft:black_stained_glass");
         o.set(cx - 2, b + 10, cz + 2, "minecraft:gold_block");
         o.set(cx + 2, b + 10, cz + 2, "minecraft:gold_block");
+        Draw.box(o,cx-1,b+9,cz+2,cx+1,b+9,cz+2,"minecraft:gold_block");
+        Draw.box(o,cx-1,b+12,cz+2,cx+1,b+12,cz+2,"minecraft:gold_block");
+        Draw.box(o,cx-1,b+10,cz+1,cx+1,b+11,cz+1,"minecraft:black_concrete");
+        o.set(cx-1,b+11,cz+2,"minecraft:sea_lantern");
+        for (int side : new int[]{-1,1}) {
+            Draw.box(o,cx+side,b+2,cz,cx+side*2,b+2,cz,"minecraft:light_blue_concrete");
+            Draw.box(o,cx+side*2,b+5,cz-3,cx+side*2,b+8,cz-3,"minecraft:iron_block");
+            o.set(cx+side*2,b+4,cz-3,"minecraft:sea_lantern");
+            o.set(cx+side*3,b+7,cz,"minecraft:magenta_concrete");
+            Draw.box(o,cx+side*3,b+5,cz,cx+side*3,b+6,cz,"minecraft:smooth_quartz");
+        }
         Kit.planet(o, cx + 4, b + 15.5, cz, 3.2, 999, "magenta_concrete", "pink_concrete", "pink_glazed_terracotta", "magenta_concrete");
         s.prop(Prop.text(cx + 0.5, b + 21, cz + 0.5, "<bold><gradient:#ff4fd8:#a05cff>DARE TO DREAM</gradient></bold>", 3f, 0, "VERTICAL"));
     }
@@ -249,8 +286,13 @@ public final class Landmarks {
             int x = x0 + c, top = y0 + img.getHeight() - 8;
             Draw.box(o, x, Y, z - 2, x + 1, top, z - 2, Palettes.STEEL_DARK);
             Draw.box(o, x, GROUND, z - 3, x + 1, GROUND, z - 1, "minecraft:polished_blackstone");
-            for (int k = 0; k < 4; k++) o.set(x + (k % 2), Y + k, z - 3, "minecraft:iron_bars"); // brace
+            Draw.box(o,x-1,Y,z-3,x+2,Y+1,z-1,"minecraft:polished_tuff");
+            Draw.box(o,x,Y+2,z-3,x+1,Y+4,z-3,"minecraft:iron_bars");
+            o.set(x,Y+2,z-1,"minecraft:pearlescent_froglight");
         }
+        for (int h : new int[]{y0+5,y0+22})
+            Draw.box(o,x0+2,h,z-2,x0+w-3,h+1,z-2,"minecraft:deepslate_tiles");
+        Draw.box(o,x0,GROUND,z+3,x0+w-1,GROUND,z+5,"minecraft:cut_sandstone");
         Mural.place(o, img, x0, y0, z, "south", "minecraft:white_concrete");
         for (int x = x0; x < x0 + w; x++) {
             o.set(x, GROUND, z + 1, "minecraft:polished_blackstone");
@@ -272,6 +314,13 @@ public final class Landmarks {
         for (int c : new int[]{w / 2 - 1, w / 2 + 1, w / 4, 3 * w / 4}) {
             int top = y0 + Math.max(0, Mural.lowestOpaqueRow(img, c)) + 2;
             Draw.box(o, x + 2, GROUND - 2, z0 + c, x + 2, top, z0 + c, "minecraft:stripped_spruce_log[axis=y]");
+        }
+        for (int c : new int[]{w/4,3*w/4}) {
+            Draw.box(o,x-2,GROUND,z0+c-2,x+4,GROUND,z0+c+2,"minecraft:spruce_planks");
+            for (int side : new int[]{-1,1}) {
+                o.set(x-1,Y,z0+c+side,"minecraft:barrel");
+                o.set(x-1,Y+1,z0+c+side,"minecraft:lantern");
+            }
         }
         Draw.box(o, x + 2, y0 + img.getHeight() - 3, z0 + 4, x + 2, y0 + img.getHeight() - 3, z0 + w - 5, "minecraft:stripped_spruce_log[axis=z]");
         Mural.place(o, img, x, y0, z0, "west", "minecraft:green_concrete");
