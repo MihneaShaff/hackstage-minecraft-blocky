@@ -86,6 +86,8 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 20:38 | `/ne central restore` with 0.7.1; datapack `world/datapacks/nibiru-resort` uploaded; NibiruCore `config.yml` sha1 set to `c3885b2b…`; live `venue-staff.yml` DJ offset `[0, 1, -7]`; **NibiruEvents 0.7.2**; restart (datapack loaded); `/ne central build` (DJ booth), `/ne arena build`, `/ne biome paint` (1785 chunks, checked `nibiru:resort` at the Ferris wheel); life check 0 | panel client API |
 | 2026-12-12 20:57 | **NibiruEvents 0.7.3** (giant chess and maze games); live `zones.yml` + `chess` (94, 80, 72), `maze` (60, 80, 100); restart; `/ne chess build` (128 blocks), `/ne maze build` (9 dead ends); life check 0 | panel client API |
 | 2026-12-12 21:00 | **NibiruEvents 0.7.4** (Lunapark rides and roller rink); live `zones.yml` + `ride_wheel`, `ride_carousel`, `ride_drop`, `ride_bumper`, `ride_coaster`, `ride_swing`, `ride_rink`; `rides.yml` written on start; restart; `/ne rides status`: all 7 open; life check 0 | panel client API |
+| 2026-12-12 21:04 | `world/datapacks/nibiru-resort/.../resort.json`: grass `#b4ff5e`, leaves `#9cff48`; restart; checked `nibiru:resort` at 0 80 0 | panel client API |
+| 2026-12-12 21:07 | **NibiruEvents 0.7.5** (`/ne blocks connect`); restart; `/ne blocks connect`: 3,184 panes, bars, fences and walls connected | panel client API |
 
 - macOS privacy blocks reading the panel client key on the Desktop, so power and console go through the **Wings API on the host** (`127.0.0.1:81`, node token from `/etc/pterodactyl/config.yml`, read on the host and never copied).
 - Rollback: stop, then restore the tarball above into the volume.

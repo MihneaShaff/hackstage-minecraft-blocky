@@ -93,3 +93,5 @@ Every new command goes in this table, in the same commit.
 | `/ne biome paint [biome]` | admin | Paints a biome over the whole site; the default is `nibiru:resort`, from the `nibiru-resort` datapack ([BIOME.md](BIOME.md)) |
 | `/ne biome status` | admin | Progress of a paint |
 | `/ne arena build\|status\|restore` | admin | Repaves the sand-coloured main stage arena floor ([STAGE-OVERLAY.md](STAGE-OVERLAY.md#arena-floor-ne-arena-072)) |
+
+| `/ne blocks connect`, `/ne blocks status` | Admin | Connects glass panes, iron bars, fences and walls across the site ([BLOCK-CONNECTIONS.md](BLOCK-CONNECTIONS.md)) |

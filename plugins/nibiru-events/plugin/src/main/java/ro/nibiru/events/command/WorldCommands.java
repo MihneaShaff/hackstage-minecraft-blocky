@@ -44,7 +44,10 @@ final class WorldCommands {
     WorldCommands(NibiruEventsPlugin plugin) {
         this.plugin = plugin;
         this.biomes = new ro.nibiru.events.world.BiomePainter(plugin);
+        this.connections = new ro.nibiru.events.world.Connections(plugin);
     }
+
+    private final ro.nibiru.events.world.Connections connections;
 
     void attach(LiteralArgumentBuilder<CommandSourceStack> root) {
         root.then(Commands.literal("brands")
@@ -85,6 +88,21 @@ final class WorldCommands {
                         .then(Commands.argument("biome", StringArgumentType.greedyString())
                                 .suggests(suggest(() -> List.of("nibiru:resort", "minecraft:the_void", "minecraft:plains")))
                                 .executes(ctx -> paintBiome(ctx, StringArgumentType.getString(ctx, "biome").trim())))));
+        root.then(Commands.literal("blocks").requires(this::isAdmin)
+                .then(Commands.literal("status").executes(ctx -> {
+                    ctx.getSource().getSender().sendMessage(Text.mm("<gray>" + connections.status() + "</gray>"));
+                    return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("connect").executes(ctx -> {
+                    CommandSender sender = ctx.getSource().getSender();
+                    var world = sender instanceof Player p ? p.getWorld() : Bukkit.getWorlds().getFirst();
+                    if (!connections.run(world, sender)) {
+                        sender.sendMessage(Text.mm("<gold>Deja lucrez: " + connections.status() + "</gold>"));
+                        return 0;
+                    }
+                    sender.sendMessage(Text.mm("<gray>Conectez geamurile, barele, gardurile si zidurile din toata statiunea...</gray>"));
+                    return Command.SINGLE_SUCCESS;
+                })));
         root.then(Commands.literal("cont").executes(this::link));
         root.then(Commands.literal("site").executes(this::link));
         root.then(Commands.literal("hud")

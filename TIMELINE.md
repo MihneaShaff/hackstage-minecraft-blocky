@@ -64,6 +64,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Right click the sign at the entrance of each ride: **Ferris wheel** (one 90-second turn), **carousel** (bobbing horses, waltz), **drop tower** (lift, 3-2-1, free fall, soft brake), **bumper cars** (drive with W/A/S/D, SPACE honks, NPC cars join when few people are there), **roller coaster** (2 laps), **swing ride**. SHIFT gets you off safely at the exit.
 - **Roller rink:** walking through the gate gives you skates (faster, slippery). Laps are timed: 3 points a lap, up to 10 laps a day, a 10-point bonus for the day's record. Disco lights and music while someone skates.
 
+### 23:08 — Livelier green, connected glass and bars (0.7.5)
+- Grass and trees are a much lighter, brighter green.
+- Glass panes, iron bars, fences and walls now join up across the resort (padel, basketball and everywhere else): 3,184 blocks fixed. After building an overlay that adds such blocks, run `/ne blocks connect` again.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
