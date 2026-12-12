@@ -4,6 +4,7 @@ import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Location;
 import org.bukkit.Particle;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.util.Vector;
 import ro.nibiru.events.api.fixture.Fixture;
@@ -52,29 +53,30 @@ final class FlameDriver implements FixtureDriver {
             run.later(Math.min(duration, 7), () -> lights.clear(key));
         }
 
-        int layers = Math.clamp((int) Math.ceil(height / 1.6), 4, 12);
+        // A few big flipbook sprites, not a stack of small ones: the 64 px texture carries the tongues and the
+        // white-hot core, so it has to be large enough to read. Billboard VERTICAL keeps the flame upright from
+        // every side; the middle sprite is mirrored and the three move out of step so they never look copied.
         String model = action.string("model", "nibiru:fx/flame");
-        var outer = FxKit.item(model, tint);
-        var inner = FxKit.item(model, core);
+        var body = FxKit.item(model, tint);
+        double[] widths = {1.0, 0.74, 1.3};
+        double[] heights = {1.0, 0.82, 0.42};
         List<ItemDisplay> column = new ArrayList<>();
-        for (int i = 0; i < layers * 2 && run.remaining() > 0; i++) {
-            column.add(FxKit.sprite(run, base, i % 2 == 0 ? outer : inner, action));
+        for (int i = 0; i < widths.length && run.remaining() > 0; i++) {
+            var part = FxKit.display(run, base, body, viewers, Display.Billboard.VERTICAL, FxKit.scaled(0.02f));
+            if (part != null) column.add(part);
         }
         run.animate(duration, 2, frame -> {
-            double rise = Math.min(1, (frame + 1.0) / Math.min(4, duration));
+            double rise = Math.min(1, (frame + 1.0) / Math.min(3, duration));
             double envelope = rise * Math.min(1, (duration - frame + 1) / 3.0);
             for (int i = 0; i < column.size(); i++) {
-                boolean hot = i % 2 == 1;
-                double u = (i / 2 + 0.5) / layers;
-                double sway = Math.sin(i * 1.63 - frame * 0.68);
-                double scale = width * Math.sqrt(power) * (1.2 - 0.86 * u) * (1 + sway * 0.13);
-                Location point = base.clone().add(axis.clone().multiply(height * envelope * u * (hot ? 0.78 : 1)))
-                        .add(side.clone().multiply(sway * scale * u * 0.32));
-                if (hot) point.add(towardCrowd);
-                FxKit.pose(column.get(i), point, scale * (hot ? 0.52 : 1) * envelope,
-                        height / layers * envelope * (hot ? 1.6 : 2.15), sway * 0.18, 0, 2);
-            }
-            Location tip = base.clone().add(axis.clone().multiply(height * envelope * 0.85));
+                double sway = Math.sin(frame * 0.55 + i * 2.1);
+                double w = width * Math.sqrt(power) * widths[i] * (1 + sway * 0.08) * (i == 1 ? -1 : 1);
+                double h = height * heights[i] * envelope * (1 + 0.07 * Math.sin(frame * 0.9 + i * 1.7));
+                Location point = base.clone().add(axis.clone().multiply(h / 2))
+                        .add(side.clone().multiply(sway * width * 0.06));
+                if (i == 1) point.add(towardCrowd);
+                FxKit.pose(column.get(i), point, w, h, sway * 0.05, 0, 2);
+            }            Location tip = base.clone().add(axis.clone().multiply(height * envelope * 0.85));
             var ember = new Particle.DustTransition(core, tint, 1f);
             for (var player : viewers) {
                 player.spawnParticle(Particle.DUST_COLOR_TRANSITION, tip, (int) Math.ceil(5 * power),

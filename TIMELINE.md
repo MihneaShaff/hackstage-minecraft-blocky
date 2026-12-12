@@ -6,6 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 17:42 — Fire and CO2 look different now; the glow shader is in the server pack ✨
+- **Why the new fire couldn't be seen:** the new texture was in the pack, but each flame was drawn from up to 24 small stacked pieces, so the animation got lost. Now each flame is **3 large pieces** that stay upright from every side. You can see the tongues and the white-hot core.
+- **CO2:** bigger, denser clouds made from our textures, with far fewer vanilla particles (those hid the clouds).
+- **The glow shader is in the server pack** (26.4 and 26.3). Only our effects shimmer and glow; everything else in the game looks as before.
+  - Before it went in, we compiled it on a real graphics card in every mode the game uses: no errors.
+  - If anyone's screen turns pink or black, tell the team right away.
+- Fixed a few missing line breaks in the shader that would have broken it.
 ### 17:23 — More natural fire, CO2 and smoke on the server; a glow shader to test 🔥
 - **New flame textures**, 4× sharper (64 px) and moving like real fire: tongues that curl and flicker, with a **white-hot core** that stays white whatever the flame colour (blue, purple, pink...). CO2 and smoke are now churning clouds lit from above. Preview: [docs/img/fx/natural.png](docs/img/fx/natural.png).
 - All the art is our own, generated from scratch. We can't use the textures from the StageExperience mod: they belong to its author.

@@ -22,7 +22,8 @@ layout(location = 3) in vec4 lightMapColor;
 layout(location = 4) in vec4 overlayColor;
 #endif
 layout(location = 5) in vec2 texCoord0;
-layout(location = 7) flat in int nibiruFx;#ifdef GLINT
+layout(location = 7) flat in int nibiruFx;
+#ifdef GLINT
 layout(location = 6) in vec2 texCoordGlint;
 #endif
 
@@ -43,13 +44,14 @@ vec4 calculateFinalColor(vec4 color) {
     color.rgb += glintColor.rgb * glintColor.rgb;
     #endif
 
-    color = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
-
     #ifdef OIT_ACCUMULATE
     color = sampleColorForAccumulation(color);
+    vec4 fogColor = vec4(FogColor.rgb * color.a, FogColor.a);
+    #else
+    vec4 fogColor = FogColor;
     #endif
 
-    return color;
+    return apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, fogColor);
 }
 #endif
 
@@ -65,7 +67,8 @@ void main() {
         float nibiruLuma = dot(color.rgb, vec3(0.299, 0.587, 0.114));
         color.rgb *= 0.94 + 0.06 * sin(nibiruT * 23.0 + texCoord0.y * 900.0);
         color.rgb = mix(color.rgb, vec3(1.0), smoothstep(0.82, 1.0, nibiruLuma) * 0.35);
-    }    #ifdef ALPHA_CUTOUT
+    }
+    #ifdef ALPHA_CUTOUT
     if (color.a < ALPHA_CUTOUT) {
         discard;
     }

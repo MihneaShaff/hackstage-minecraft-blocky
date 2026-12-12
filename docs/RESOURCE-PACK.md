@@ -112,4 +112,4 @@ Minecraft 26.x replaced `pack_format` with a `min_format`–`max_format` range. 
 ## Natural FX flipbooks and the experimental shader
 
 - `tools/make_fx_hires.py` writes the 64 px flame (body + `flame_core`), CO2, smoke and mist flipbooks and their flat models. Run it after `make_fx_textures.py`.
-- `resourcepack-experimental/nibiru-fx-glow/` is a separate test pack with a core shader for FX glow. It is **not** part of the server pack until it has been tested in real clients ([STAGE-FX.md](STAGE-FX.md#natural-fx-textures-and-the-glow-shader)).
+- `resourcepack/nibiru_fx_glow_104/` and `nibiru_fx_glow_97/` are **overlays**: a core `item` shader that makes only our FX glow, for 26.4 and 26.3. They are declared in `resourcepack/pack.mcmeta`. Check every change with `tools/validate_shaders.py` before it ships ([STAGE-FX.md](STAGE-FX.md#glow-shader-in-the-server-pack)).
