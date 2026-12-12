@@ -40,7 +40,17 @@ class BackstageTest {
         }
         for (int i=0;i<7;i++) {
             int x=-47+10*i;
-            clear(x,80,166);
+            for (int h=0;h<2;h++) {
+                String half=h==0?"lower":"upper";
+                assertEquals("dark_oak_door[facing=south,half="+half+"]",yard.blocks.get(new Pos(x,80+h,166)));
+                for (int dx=-4;dx<=4;dx++) {
+                    String face=yard.blocks.get(new Pos(x+dx,80+h,166));
+                    assertFalse(face.equals("air") || face.contains("glass"));
+                    if (Math.abs(dx)<=1) assertTrue(yard.blocks.get(new Pos(x+dx,80+h,168)).endsWith("_concrete"));
+                }
+            }
+            for (int dx=-2;dx<=2;dx++) clear(x+dx,80,167);
+            assertTrue(yard.blocks.get(new Pos(x+2,80,168)).endsWith("_carpet"));
             String model="bs_"+BackstagePlan.ARTISTS.get(i);
             assertTrue(yard.pieces.stream().anyMatch(p -> p.model().equals(model) && p.x()==x+.5));
         }

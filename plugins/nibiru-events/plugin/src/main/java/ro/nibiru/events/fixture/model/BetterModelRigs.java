@@ -39,6 +39,8 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     private final Logger logger;
     private final Map<String, DummyTracker> trackers = new HashMap<>();
     private final Map<String, World> worlds = new HashMap<>();
+    private final Map<String, Location> local = new HashMap<>();
+    private org.bukkit.scheduler.BukkitTask visibility;
     private final Set<String> missing = new HashSet<>();
     /** Placements whose model BetterModel hadn't loaded yet (it loads models after our plugin starts). */
     private final Map<String, Map.Entry<String, Location>> pending = new HashMap<>();
@@ -69,7 +71,15 @@ public final class BetterModelRigs implements FixtureModels, Listener {
             trackers.put(id, created);
             worlds.put(id, at.getWorld());
             created.animate("idle", LOOP);
-            at.getWorld().getPlayers().forEach(player -> show(created, player));
+            if (id.startsWith("wing-") || id.startsWith("backstage-")) {
+                local.put(id, at.clone());
+                if (visibility == null) {
+                    var plugin = org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(getClass());
+                    visibility = org.bukkit.Bukkit.getScheduler().runTaskTimer(plugin, () ->
+                        local.forEach((key, origin) -> origin.getWorld().getPlayers().forEach(player ->
+                            updateLocal(trackers.get(key), origin, player))), 1L, 10L);
+                }
+            } else at.getWorld().getPlayers().forEach(player -> show(created, player));
         } catch (RuntimeException | LinkageError e) {
             remove(id);
             logger.warning("BetterModel: nu pot afisa " + id + " (" + e + ")");
@@ -132,10 +142,16 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         }
     }
 
+    private static void updateLocal(DummyTracker tracker, Location origin, Player player) {
+        if (origin.distanceSquared(player.getLocation()) <= 48 * 48) show(tracker, player);
+        else hide(tracker, player);
+    }
+
     private void refresh(Player player) {
         trackers.forEach((id, tracker) -> {
             if (worlds.get(id) == player.getWorld()) {
-                show(tracker, player);
+                if (local.containsKey(id)) updateLocal(tracker, local.get(id), player);
+                else show(tracker, player);
             } else {
                 hide(tracker, player);
             }
@@ -188,6 +204,8 @@ public final class BetterModelRigs implements FixtureModels, Listener {
 
     @Override
     public void remove(String fixtureId) {
+        local.remove(fixtureId);
+        if (local.isEmpty()) stopVisibility();
         worlds.remove(fixtureId);
         pending.remove(fixtureId);
         DummyTracker tracker = trackers.remove(fixtureId);
@@ -196,8 +214,15 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         }
     }
 
+    private void stopVisibility() {
+        if (visibility != null) visibility.cancel();
+        visibility = null;
+        local.clear();
+    }
+
     @Override
     public void closeAll() {
+        stopVisibility();
         trackers.values().forEach(DummyTracker::close);
         trackers.clear();
         worlds.clear();
