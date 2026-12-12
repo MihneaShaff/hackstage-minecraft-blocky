@@ -277,24 +277,24 @@ start("menu", food)
 img = surface("coal", 37, 34)
 pen = ImageDraw.Draw(img)
 letters = dict(
-    S="74317",
-    H="55755",
-    A="25755",
-    O="75557",
-    R="65765",
-    M="57755",
-    I="72227",
-    C="74447",
-    L="44447",
-    N="57575",
-    G="74557",
-    P="75744",
-    U="55557",
-    B="65656",
+    S=(7, 4, 3, 1, 7),
+    H=(5, 5, 7, 5, 5),
+    A=(2, 5, 7, 5, 5),
+    O=(7, 5, 5, 5, 7),
+    R=(6, 5, 7, 6, 5),
+    M=(17, 27, 21, 17, 17),
+    I=(7, 2, 2, 2, 7),
+    C=(7, 4, 4, 4, 7),
+    L=(4, 4, 4, 4, 7),
+    N=(17, 25, 21, 19, 17),
+    G=(15, 8, 11, 9, 15),
+    P=(7, 5, 7, 4, 4),
+    U=(5, 5, 5, 5, 7),
+    B=(6, 5, 6, 5, 6),
 )
-# Six-pixel chalk drawings, authored at the final face resolution.
+# Chalk drawings, authored at the final face resolution.
 icons = [
-    ("ggrrgg", "yyyyyy", ".wwyy.", ".yyww.", "..yy..", "..yy.."),
+    ("ggrrg", "yyyyy", ".wwyy", ".yyw.", "..y..", "..y.."),
     ("bbbbbb", ".b..b.", "bbbbbb", "......", "bbbbbb", "...yy."),
     (".oooo.", "oyyyyo", "oywwyo", "oyywyo", "oyyyyo", ".oooo."),
     ("....yy", "...ywy", "..yyy.", ".yyyg.", "gygg..", "gg...."),
@@ -302,13 +302,19 @@ icons = [
 chalk = dict(g="8ccd54", r="fb4a47", y="ffd058", w="fff3cf", o="ef973a", b="b75d3e")
 for i, name in enumerate(["SHAORMA", "MICI", "LANGOȘ", "PORUMB"]):
     y = i * 8 + 1
-    for j, ch in enumerate(name):
-        for row, n in enumerate(letters["S" if ch == "Ș" else ch]):
-            for k in range(3):
-                if int(n) & (4 >> k):
-                    pen.point((9 + j * 4 + k, y + row + 1), "#fff3cf")
+    # Leave a gap after the icon and allow room for the diagonals of M and N.
+    x = len(icons[i][0]) + 2
+    for ch in name:
+        glyph = letters["S" if ch == "Ș" else ch]
+        width = max(glyph).bit_length()
+        for row, bits in enumerate(glyph):
+            for k in range(width):
+                if bits & (1 << (width - k - 1)):
+                    pen.point((x + k, y + row + 1), "#fff3cf")
         if ch == "Ș":
-            pen.point((10 + j * 4, y + 6), "#fff3cf")
+            pen.point((x + 1, y + 6), "#fff3cf")
+        x += width + 1
+    assert x <= img.width
     if i < 3:
         pen.line((9, y + 7, 35, y + 7), "#534063")
     for row, line in enumerate(icons[i]):
