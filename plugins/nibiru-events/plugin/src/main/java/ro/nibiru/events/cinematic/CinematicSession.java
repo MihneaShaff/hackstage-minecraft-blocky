@@ -268,7 +268,7 @@ final class CinematicSession {
             Props.tag(d, Actors.OWNER);
         });
         viewer.showEntity(plugin, camera);
-        hud = new Hud(plugin, viewer, start, spec.smoothing(), true);
+        hud = new Hud(plugin, viewer, camera, true);
         pose = first;
         preparedAt = now;
     }
@@ -288,6 +288,7 @@ final class CinematicSession {
             Props.tag(d, Actors.OWNER);
         });
         viewer.showEntity(plugin, camera);
+        if (hud != null) hud.mount(camera);
         restoreSmoothingIn = 3;
         recreateAt = now;
     }
@@ -428,7 +429,7 @@ final class CinematicSession {
         pose = p;
         Location at = location(p);
         if (camera != null) {
-            camera.teleport(at);
+            camera.teleport(at, io.papermc.paper.entity.TeleportFlag.EntityState.RETAIN_PASSENGERS);
             if (restoreSmoothingIn > 0 && --restoreSmoothingIn == 0) {
                 camera.setTeleportDuration(spec.smoothing());
                 if (hud != null) hud.teleportTicks(spec.smoothing());
