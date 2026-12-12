@@ -2,7 +2,7 @@
 
 [Audience view](../../docs/img/stage/front.png) · [Plan](../../docs/img/stage/top.png) · [Deployment](../../docs/STAGE-OVERLAY.md)
 
-Run `python models/stage2/make.py` from the repository root with Pillow and NumPy. Keep the stage and stagefx packs alongside this one. The script uses bbkit and the shared face painter. It saves fourteen self-contained models, scale previews and seven animated PNGs with metadata. Each strip has eight frames at fourteen ticks per frame (5.6 seconds per loop). The two fader banks on each desk move independently in a two-second idle loop.
+Run `python models/stage2/make.py` from the repository root with Pillow and NumPy. Keep the stage and stagefx packs alongside this one. The script uses bbkit and the shared face painter. It saves fifteen self-contained models, scale previews and seven animated PNGs with metadata. Each strip has eight frames at fourteen ticks per frame (5.6 seconds per loop). The two fader banks on each desk move independently in a two-second idle loop.
 
 ## Screen motion
 
@@ -28,5 +28,6 @@ All models sit at Y 0, face north, use 16 units per block and carry a looping `i
 | [stage_console](preview/stage_console.png) | 3.25 × 1.56 × 1.69 | 31 | Four submasters and pink cue pads, foh offset [3, 0, −1] |
 | [stage_lane](preview/stage_lane.png) | 4.38 × 1.5 × 16 | 18 | Paired mesh, trays and crossovers centred on crew_lane, repeated 16 blocks south |
 | [stage_canopy](preview/stage_canopy.png) | 20 × 7 × 10 | 26 | Truss and lamps under the FOH glass roof |
+| [stage_delay](preview/stage_delay.png) | 7 × 17 × 5 | 9 | Plaza delay tower: two truss legs and a header on a ballast plate, stage_front [±18 and ±53, −5, 46]. A stage_line_array hangs under the header at up −0.22, forward 46.375, and a stage_sub_stack stands between the legs at up −4.75 |
 
 `overview.py` reads the shipped flow-style placement rows and north-facing anchors, projects the baked faces with a depth buffer and uses simplified block colours. Keep the flow rows when editing the source layout. The plan hides canopy glass and uses sample map text. Check the real pack at night, particularly panel joints, map depth and desk interactions.
