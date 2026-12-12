@@ -98,17 +98,21 @@ final class BackstagePlan {
         p.box(x-4,79,166,x+4,79,174,i%2==0?"birch_planks":"spruce_planks");
         for (int side : new int[]{-4,4}) {
             p.box(x+side,80,166,x+side,83,174,STEEL);
-            p.box(x+side,81,168,x+side,82,172,color+"_stained_glass");
+            p.box(x+side,83,168,x+side,83,172,trim);
             p.box(x+side,80,166,x+side,83,166,trim);
         }
         p.box(x-3,80,174,x+3,83,174,"stripped_birch_log");
-        p.box(x-3,80,166,x+3,82,166,"light_gray_stained_glass");
-        p.box(x-1,80,166,x+1,82,166,"air");
+        p.box(x-3,80,166,x+3,82,166,"stripped_spruce_log");
+        p.put(x,80,166,"dark_oak_door[facing=south,half=lower]");
+        p.put(x,81,166,"dark_oak_door[facing=south,half=upper]");
+        // A return behind the door keeps the room private even when left open.
+        p.box(x-1,80,168,x+1,82,168,trim);
         p.box(x-4,83,166,x+4,83,166,trim);
         p.box(x-4,84,165,x+4,84,174,STEEL);
         p.box(x-2,84,165,x+2,84,165,"ochre_froglight");
         p.put(x,84,170,"pearlescent_froglight");
-        p.box(x-2,80,168,x+2,80,170,color+"_carpet");
+        p.box(x-2,80,169,x+2,80,170,color+"_carpet");
+        for (int dx : new int[]{-2,2}) p.put(x+dx,80,168,color+"_carpet");
         for (int dx=-2;dx<=2;dx++) for (int dz=-1;dz<=1;dz++) {
             boolean pattern=switch (i) {
                 case 0 -> Math.abs(dx)+Math.abs(dz)==1;
@@ -119,7 +123,8 @@ final class BackstagePlan {
                 case 5 -> dz==0;
                 default -> Math.abs(dx)==Math.abs(dz);
             };
-            if (pattern) p.put(x+dx,80,169+dz,i%2==0?"white_carpet":"black_carpet");
+            if (pattern && (dz!=-1 || Math.abs(dx)==2))
+                p.put(x+dx,80,169+dz,i%2==0?"white_carpet":"black_carpet");
         }
         for (int side : new int[]{-3,3}) {
             p.put(x+side,80,167,"terracotta");

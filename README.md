@@ -16,7 +16,7 @@ On top of the build, NIBIRU becomes an **event platform**. Brands run campaigns 
 - [Working ziplines](docs/ZIPLINES.md) / [Central Stage](docs/CENTRAL-STAGE.md) / [Arena A VIP lounges](docs/VIP.md)
 - **Living site (NPCs and zone intros, LED screens, brand activations, NIBIRU points):** [docs/ZONE-LIFE.md](docs/ZONE-LIFE.md) · [Hype Play hall](docs/HYPE-PLAY.md) · [docs/SCREENS.md](docs/SCREENS.md) · [docs/ACTIVATIONS.md](docs/ACTIVATIONS.md) · [docs/POINTS.md](docs/POINTS.md)
 - **Cinematic tour for the presentation video (camera shots, titles, dancing crowd, stage host, OBS recording guide):** [docs/CINEMATIC.md](docs/CINEMATIC.md)
-- **[Arena A stage overlay](docs/STAGE-OVERLAY.md)** · [FOH, corridor and runway](docs/FOH-CORRIDOR-RUNWAY.md) · [Festival models](models/stage2/README.md) · [Stage pieces](models/stage/README.md) · [Fixture bodies](models/stagefx/README.md) · [Texture style rules](docs/TEXTURE-STYLE.md)
+- **[Arena A stage overlay](docs/STAGE-OVERLAY.md)** · [Stage wings, closed FOH tunnel and runway](docs/FOH-CORRIDOR-RUNWAY.md) · [Festival models](models/stage2/README.md) · [Stage pieces](models/stage/README.md) · [Fixture bodies](models/stagefx/README.md) · [Texture style rules](docs/TEXTURE-STYLE.md)
 
 ## Server
 Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0`.
