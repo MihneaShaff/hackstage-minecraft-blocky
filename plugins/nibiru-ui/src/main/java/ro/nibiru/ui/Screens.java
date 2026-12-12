@@ -266,7 +266,7 @@ final class Screens {
                 new Input.Toggle("hud", text(v, "settings.hud"), v.settings().hud()),
                 new Input.Toggle("effects", text(v, "settings.effects"), v.settings().effects()),
                 new Input.Choice("language", text(v, "settings.language"), List.of(new Input.Option("auto", text(v, "settings.auto")),
-                        new Input.Option("ro", Component.text("Română")), new Input.Option("en", Component.text("English"))), v.settings().language()));
+                        new Input.Option("ro", Component.text("Romana")), new Input.Option("en", Component.text("English"))), v.settings().language()));
         Button save = new Button(label(v, "check", text(v, "settings.save")), null, WIDE, Action.of(Verb.SAVE));
         return new Screen("settings", title(v, "gear", text(v, "settings.title")), List.of(), inputs, List.of(save), 1, back(v, "hub"));
     }

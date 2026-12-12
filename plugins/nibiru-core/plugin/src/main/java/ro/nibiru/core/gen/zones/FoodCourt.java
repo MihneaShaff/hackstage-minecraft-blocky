@@ -9,7 +9,7 @@ import static ro.nibiru.core.gen.site.Draw.GROUND;
 import static ro.nibiru.core.gen.zones.Kit.Y;
 
 /**
- * Food Corner (official map stalls 1–48) and Berăria beer garden (zone C).
+ * Food Corner (official map stalls 1–48) and Beraria beer garden (zone C).
  * Zone accent per STYLE.md: pink + purple, warm lighting.
  */
 public final class FoodCourt {
@@ -83,7 +83,7 @@ public final class FoodCourt {
         Kit.lamp(s.out, 124, -8, true);
     }
 
-    /** Berăria (C): reed-roof beer hall with bar, 1,000-seat garden of picnic tables, parasols and warm lights. */
+    /** Beraria (C): reed-roof beer hall with bar, 1,000-seat garden of picnic tables, parasols and warm lights. */
     private static void beerGarden(Site s) {
         Out o = s.out;
         int x1 = -286, x2 = -228, z1 = -176, z2 = -114;
@@ -103,7 +103,7 @@ public final class FoodCourt {
             if (x % 3 == 0) o.set(x, Y + 1, -194, "minecraft:barrel[facing=south]");
         }
         for (int x = -280; x <= -252; x += 6) o.set(x, Y + 4, -189, "minecraft:lantern[hanging=true]");
-        s.prop(Prop.text(-266, Y + 10.5, -179.4, "<bold><gradient:#ffcf4f:#ff8a3d>BERĂRIA</gradient></bold>\n<white>beer garden</white>", 3.5f, 0, "FIXED"));
+        s.prop(Prop.text(-266, Y + 10.5, -179.4, "<bold><gradient:#ffcf4f:#ff8a3d>BERARIA</gradient></bold>\n<white>beer garden</white>", 3.5f, 0, "FIXED"));
         // Tables: rows of picnic tables with 3-wide aisles; parasols every second table.
         String[] colors = {"magenta", "white", "purple", "white"};
         int k = 0;
@@ -115,6 +115,6 @@ public final class FoodCourt {
         // Festoon lights criss-crossing the garden.
         for (int x = x1; x < x2; x += 12) Kit.stringLights(s, x, z1, x + 12, z2, 6, Kit.WARM_BULBS);
         for (int x = x1; x < x2; x += 12) Kit.stringLights(s, x + 12, z1, x, z2, 6, Kit.WARM_BULBS);
-        Kit.totem(s, x2 + 3, z1 - 3, "BERĂRIA", "zona C", -90);
+        Kit.totem(s, x2 + 3, z1 - 3, "BERARIA", "zona C", -90);
     }
 }

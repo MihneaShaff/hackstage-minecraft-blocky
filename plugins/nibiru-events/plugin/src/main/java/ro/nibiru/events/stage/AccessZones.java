@@ -58,7 +58,7 @@ public final class AccessZones {
             Location at = p.getLocation();
             int x = at.getBlockX(), y = at.getBlockY(), z = at.getBlockZ();
             if (!inside(zones, x, y, z) || crew(p)) continue;
-            p.sendActionBar(Text.mm("<gold>Zona echipei. Te rugăm să rămâi în public.</gold>"));
+            p.sendActionBar(Text.mm("<gold>Zona echipei. Te rugam sa ramai in public.</gold>"));
             for (Exit exit : exits(zones, x, y, z)) {
                 if (!world.isChunkLoaded(exit.x >> 4, exit.z >> 4)) continue;
                 // Return to the plaza, never drop somebody off the deck or push through iron bars.

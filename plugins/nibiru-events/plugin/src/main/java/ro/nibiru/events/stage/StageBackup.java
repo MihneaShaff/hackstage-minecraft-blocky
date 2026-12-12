@@ -55,7 +55,7 @@ record StageBackup(UUID world, StageBox box, List<String> palette, int[] indices
             StageBox box = new StageBox(in.readInt(), in.readInt(), in.readInt(), in.readInt(), in.readInt(), in.readInt());
             int count = in.readInt();
             if (count < 1 || count > box.size()) {
-                throw new IOException("Paletă invalidă");
+                throw new IOException("Paleta invalida");
             }
             var palette = new ArrayList<String>(count);
             for (int i = 0; i < count; i++) {
