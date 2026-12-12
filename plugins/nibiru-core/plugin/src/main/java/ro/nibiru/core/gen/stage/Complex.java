@@ -29,6 +29,7 @@ public final class Complex {
     public void build() {
         new House(this).build();
         new Sunrise(this).build();
+        new Service(this).build();
     }
 
     void set(int x, int h, int z, String block) {
