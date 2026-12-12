@@ -73,7 +73,7 @@ final class Pages {
     // ------------------------------------------------------------------ scenery
 
     private static void sky(Sheet p, String picture) {
-        p.draw(picture, 0, 0, 0, Mode.COVER, 0, WHITE);
+        p.cover(picture, 0);
         p.draw("stars0", -6, 2, 2, Mode.PARALLAX, 2, WHITE).draw("stars1", 238, -8, 2, Mode.PARALLAX, 2, WHITE);
         p.draw("stars2", 120, 30, 3, Mode.BLINK, 3, WHITE);
     }

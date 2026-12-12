@@ -2,9 +2,9 @@
 // Marker: text opacity 253. The block light of the display is a parameter, its sky light the mode.
 // One font pixel = one canvas unit, the canvas is 480 x 270 with (0,0) in the middle and y up.
 #define NB_PLAIN 0
-#define NB_COVER 1      // stretched over the whole window, also outside the canvas
+#define NB_COVER 1      // stretched over the whole window, also outside the canvas; must be centred on the canvas
 #define NB_CURSOR 2     // moves with the mouse
-#define NB_HOVER 3      // only drawn while the mouse is inside its own rectangle
+#define NB_HOVER 3      // only drawn while the mouse is inside its own rectangle; red = its width, green = its height, no tint
 #define NB_PULSE 4      // NB_HOVER with a breathing glow
 #define NB_FLOAT 5      // slowly up and down, param = phase
 #define NB_PARALLAX 6   // moves against the mouse, param = strength

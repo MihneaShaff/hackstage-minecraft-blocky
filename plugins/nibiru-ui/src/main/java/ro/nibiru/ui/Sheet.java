@@ -99,9 +99,24 @@ final class Sheet {
     }
 
     Sheet draw(String picture, int x, int y, int z, Mode mode, int param, TextColor tint) {
-        for (Tile t : picture(picture).tiles) {
+        Picture p = picture(picture);
+        if (mode == Mode.HOVER || mode == Mode.PULSE) {
+            // The shader needs to know how big the picture is, and the text colour is the only thing left to say it with.
+            if (p.tiles.size() != 1) throw new IllegalArgumentException(picture + " is too big for a hover picture");
+            tint = TextColor.color(p.width, p.height, 255);
+        }
+        for (Tile t : p.tiles) {
             items.add(glyph(Component.text(t.text, tint).font(FONT).shadowColor(ShadowColor.none()), x + t.x, y + t.y, z, 1, 1, t.ascent, t.advance, mode, param));
         }
+        return this;
+    }
+
+    /** Stretched over the whole window, also outside the canvas. One tile only. */
+    Sheet cover(String picture, int z) {
+        Picture p = picture(picture);
+        Tile t = p.tiles.getFirst();
+        items.add(glyph(Component.text(t.text, NamedTextColor.WHITE).font(FONT).shadowColor(ShadowColor.none()), 0, 0, z,
+                (float) WIDTH / p.width, (float) HEIGHT / p.height, t.ascent, t.advance, Mode.COVER, 0));
         return this;
     }
 

@@ -67,5 +67,12 @@ The pack also restyles every vanilla button and the pink boss bar while it is lo
    real game mode, position and input, and ignores movement from the menu.
 5. Teleports, damage, death, a game mode change or quitting close the page and put everything back.
 
+**Nothing in the shader may depend on `gl_VertexIndex`.** The game puts every quad of a frame in one shared buffer, so the first
+corner of a quad can have any number, depending on what else is in view. Until 0.2.2 the shader took the corner from
+`gl_VertexIndex & 3`: near the text displays of Hype Play the sky turned by 90 or 180 degrees and every tile lit up
+([before](../../docs/img/menus/sky-bug-before.jpg), [after](../../docs/img/menus/sky-bug-after.jpg), the same 24 head positions).
+Now a picture that covers the window is centred on the canvas, so the sign of the position is the corner, and a hover picture
+carries its width and height in the red and green of its text colour (`Sheet.draw`, `Sheet.cover`).
+
 `Pages` lays the screens out, `Sheet` is the drawing board, `Text` measures text like the client. The shaders replace the
 vanilla `core/text` of 26.4 and, through a pack overlay, of 26.3: **a new Minecraft version needs them checked again.**

@@ -14,8 +14,9 @@ uniform sampler2D Sampler0;
 #if @WORLD@
 layout(location = 0) in float sphericalVertexDistance;
 layout(location = 1) in float cylindricalVertexDistance;
-layout(location = 4) in vec4 nbPlace;
+layout(location = 4) in vec2 nbPlace;
 layout(location = 5) flat in vec4 nbState;
+layout(location = 6) flat in vec4 nbQuad;
 #endif
 
 layout(location = 2) in vec4 vertexColor;
@@ -41,11 +42,11 @@ void main() {
     int mode = int(nbState.z + 0.5) - 1;
     if (mode >= 0) {
         if (mode == NB_HOVER || mode == NB_PULSE) {
-            // The quad is an upright rectangle: rebuild its edges from how fast both coordinates change.
-            vec2 size = vec2(dFdx(nbPlace.x) / dFdx(nbPlace.z), dFdy(nbPlace.y) / dFdy(nbPlace.w));
-            vec2 low = nbPlace.xy - nbPlace.zw * size;
-            vec2 inside = (nbState.xy - low) / size;
-            if (any(lessThan(inside, vec2(0.0))) || any(greaterThanEqual(inside, vec2(1.0)))) discard;
+            // nbQuad.xy is a corner, no matter which: the quad lies on the side of it where this pixel is.
+            vec2 side = vec2(nbPlace.x < nbQuad.x ? -1.0 : 0.0, nbPlace.y > nbQuad.y ? 0.0 : -1.0);
+            vec2 low = nbQuad.xy + side * nbQuad.zw;
+            vec2 inside = nbState.xy - low;
+            if (any(lessThan(inside, vec2(0.0))) || any(greaterThanEqual(inside, nbQuad.zw))) discard;
         }
         color.rgb += color.rgb * nbState.w;
     }

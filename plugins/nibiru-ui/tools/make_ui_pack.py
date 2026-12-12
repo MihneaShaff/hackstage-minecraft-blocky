@@ -292,7 +292,7 @@ def main():
     font.write_text(json.dumps({"providers": [{"type": "space", "advances": spaces}] + providers}, indent=1) + "\n")
     tiles = canvas()
     shaders()
-    quick = {"ro_ro": ("Meniul principal", "Program", "Harta", "Pașaport", "Închide"), "en_us": ("Main menu", "Programme", "Map", "Passport", "Close")}
+    quick = {"ro_ro": ("Meniul principal", "Program", "Harta", "Pasaport", "Inchide"), "en_us": ("Main menu", "Programme", "Map", "Passport", "Close")}
     for code, words in quick.items():       # the launcher on the Quick Actions key (UiBootstrap)
         f = PACK / f"assets/ui/lang/{code}.json"; f.parent.mkdir(exist_ok=True)
         f.write_text(json.dumps(dict(zip([f"ui.quick.{k}" for k in ("menu", "programme", "map", "passport", "close")], words)), ensure_ascii=False, indent=2) + "\n")
