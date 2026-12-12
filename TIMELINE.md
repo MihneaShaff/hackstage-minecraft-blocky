@@ -6,6 +6,17 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 16:38 — New stage gear and a modern main stage, made with Codex (GPT-6.3-Astra) 🏗️
+- **New style rules for textures:** [docs/TEXTURE-STYLE.md](docs/TEXTURE-STYLE.md). They are built from the Blockbench and Faithful guides and the Minecraft look: 16 pixels per block, 3–5 shades per colour, light from above, no noise or gradients.
+- **6 models for the stage gear** ([models/stagefx/](models/stagefx/README.md)), each with its animations:
+  - flame unit, CO2 jet, firework rack, laser box, moving head and blinder.
+  - The gear now has a visible body on stage from the start, not only when it fires.
+- **7 pieces for a modern main stage** ([models/stage/](models/stage/README.md)): black deck with an LED edge, aluminium truss arch, animated LED wall, side screens, hanging speakers, subwoofers and a DJ booth.
+- **The new stage goes on top of the old one; ey's generator is not changed** ([docs/STAGE-OVERLAY.md](docs/STAGE-OVERLAY.md)):
+  - `/ne stage build` saves the old stage blocks, clears them and puts up the new stage.
+  - `/ne stage restore` brings the old stage back exactly.
+- Not yet on the server: the models still have to be copied into BetterModel and the stage built in-game.
+
 ### 16:00 — The stage FX textures are in the server texture pack 🎨
 - The server's texture pack now also has our effects: laser beams, light cones, light lenses, the CO2 cloud, the flame and smoke sprites, and the stage sounds. Players get the new pack the next time they join (or with `/nibiru pack send`).
 - Before the change: a backup of the core and events settings (`backup-pre-pack-…tar.gz` in the server folder). The server was restarted afterwards and started cleanly.

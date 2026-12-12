@@ -14,6 +14,7 @@
 arrays:
   # 6 flame jets pe marginea din fata a scenei, de la stanga la dreapta (privind din public: invers).
   flames:
+    model: fx_flame_unit
     type: flame
     anchor: stage_front
     count: 6
@@ -24,6 +25,7 @@ arrays:
 
   # 4 jeturi de CO2, intre flacari.
   co2:
+    model: fx_co2_jet
     type: co2
     anchor: stage_front
     count: 4
@@ -35,6 +37,7 @@ arrays:
 
   # 5 rampe de artificii in spatele scenei.
   fireworks:
+    model: fx_firework_rack
     type: firework
     anchor: fireworks_line
     count: 5
@@ -46,6 +49,7 @@ arrays:
 
   # 4 lasere pe trusa de sus.
   lasers:
+    model: fx_laser_head
     type: laser
     anchor: stage_truss
     count: 4
@@ -56,6 +60,7 @@ arrays:
 
   # 8 moving heads pe trusa, putin sub lasere.
   heads:
+    model: fx_moving_head
     type: light
     anchor: stage_truss
     count: 8
@@ -69,6 +74,7 @@ arrays:
 fixtures:
   # Un laser central, cu evantai, pentru momentul de drop.
   laser-center:
+    model: fx_laser_head
     type: laser
     anchor: stage_truss
     offset: [0, 2, 0]
@@ -79,6 +85,7 @@ fixtures:
 
   # Doua "blindere" orientate spre public, pentru flash-uri pe drop.
   blinder-left:
+    model: fx_blinder
     type: light
     anchor: stage_front
     offset: [-12, 3, 0]
@@ -89,6 +96,7 @@ fixtures:
     length: 60
     light: 0
   blinder-right:
+    model: fx_blinder
     type: light
     anchor: stage_front
     offset: [12, 3, 0]
