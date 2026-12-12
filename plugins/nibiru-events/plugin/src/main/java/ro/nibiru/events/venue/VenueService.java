@@ -15,7 +15,8 @@ import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 public final class VenueService implements Listener {
-    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage");
+    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool");
+    private final Map<String, LandmarkShow> shows=new HashMap<>();
     private final NibiruEventsPlugin plugin;
     private final FixtureModels models;
     private final Map<String,VenueOverlay> overlays=new LinkedHashMap<>();
@@ -66,6 +67,12 @@ public final class VenueService implements Listener {
     private void open(String name) {
         var plan=new VenuePlan(name);
         live.put(name,plan);
+        if (name.equals("spacetheatre") || name.equals("fool")) {
+            String id=name.equals("fool") ? "fool_mic" : "dome_sky";
+            plugin.zones().anchor(id).filter(a -> a.getWorld()==world).ifPresentOrElse(
+                    at -> shows.put(name,new LandmarkShow(plugin,at,plan)),
+                    () -> plugin.getLogger().warning("Missing venue anchor in venues.world: "+id));
+        }
         if (name.equals("central")) plugin.fixtures().centralBuilt(true);
         var config=YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(),"venue-staff.yml"));
         for (var id : config.getKeys(false)) if (id.startsWith(name+"-"))
@@ -85,7 +92,9 @@ public final class VenueService implements Listener {
         var plan=live.remove(name);
         if (plan==null) return;
         if (name.equals("central")) plugin.fixtures().centralBuilt(false);
-        if (name.equals("vip")) vip.close();
+        vip.close(plan,name.equals("vip"));
+        var show=shows.remove(name);
+        if (show!=null) show.close();
         if (name.equals("ziplines")) rides.close();
         plugin.life().closeVenue(name);
         for (var piece : plan.pieces) models.remove(key(name,piece));
@@ -109,10 +118,13 @@ public final class VenueService implements Listener {
         rides.tick();
         if (ticks%5!=0) return;
         if (live.containsKey("backstage")) BackstageGate.check(world);
-        if (live.containsKey("vip")) vip.tick(world);
+        if (world==null) return;
+        vip.tick(world,live.containsKey("vip"),plugin);
+        shows.values().forEach(LandmarkShow::tick);
         for (var entry : live.entrySet()) for (var stop : entry.getValue().stops) {
             var location=at(stop);
-            if (!Props.loaded(location) || !Props.anyPlayerNear(location,40)) {
+            boolean local=shows.containsKey(entry.getKey());
+            if (!Props.loaded(location) || !Props.anyPlayerNear(location,local ? 8 : 40)) {
                 Interaction old=hits.remove(stop);
                 if (old!=null) old.remove();
                 continue;
@@ -120,10 +132,13 @@ public final class VenueService implements Listener {
             if (!hits.containsKey(stop) || !hits.get(stop).isValid()) {
                 hits.put(stop,world.spawn(location,Interaction.class,i -> {
                     Props.tag(i,entry.getKey());
+                    if (local) i.setVisibleByDefault(false);
                     i.setInteractionWidth(stop.bar() ? 3f : stop.line()!=null ? 1.5f : .96f);
                     i.setInteractionHeight(stop.line()!=null ? 2f : 1.15f);
                 }));
             }
+            if (local)
+                Props.audience(plugin,hits.get(stop),Props.playersNear(location,8));
         }
         if (hits.isEmpty()) return;
         for (var player : world.getPlayers()) {
@@ -153,7 +168,14 @@ public final class VenueService implements Listener {
                 return;
             }
             if (stop.line()!=null) rides.board(player,stop.line());
-            else vip.click(player,stop,at(stop));
+            else {
+                var location=at(stop);
+                String venue=shows.keySet().stream().filter(id -> live.get(id).stops.contains(stop))
+                        .findFirst().orElse("vip");
+                var show=shows.get(venue);
+                if (show!=null) show.face(location);
+                vip.click(player,stop,location,venue,plugin);
+            }
             return;
         }
     }

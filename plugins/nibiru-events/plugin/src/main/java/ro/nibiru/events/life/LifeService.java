@@ -88,6 +88,8 @@ public final class LifeService implements Listener {
     /** Runtime state of an area while players are near. */
     private static final class Live {
         final Map<String, Mannequin> npcs = new LinkedHashMap<>();
+        final Map<String, Entity> chairs = new HashMap<>();
+        boolean local;
         final Set<UUID> inside = new HashSet<>();
         final Map<UUID, Bubble> bubbles = new HashMap<>();
         final Map<String, Route> routes = new HashMap<>();
@@ -251,7 +253,7 @@ public final class LifeService implements Listener {
 
     private void tick() {
         ticks += TICK;
-        double now = ticks / 20.0;
+        double now = EventClock.now().toEpochMilli() / 1000.0;
         for (LifeSpec.Area area : areas.values()) {
             Live state = live.get(area.id());
             if (ticks % 20 == 0) {
@@ -260,6 +262,12 @@ public final class LifeService implements Listener {
             if (state.spawned) {
                 walk(state);
                 scene(area, state, now);
+                if (state.local) {
+                    var viewers = Props.playersNear(state.center, area.viewDistance());
+                    state.chairs.values().forEach(e -> Props.audience(plugin, e, viewers));
+                    state.npcs.values().forEach(e -> Props.audience(plugin, e, viewers));
+                    state.bubbles.values().forEach(b -> Props.audience(plugin, b.display, viewers));
+                }
                 groove(area, state);
                 lights(area, state);
                 if (ticks % 10 == 0) {
@@ -295,6 +303,7 @@ public final class LifeService implements Listener {
         if (wanted) {
             if (!state.spawned) {
                 state.center = center.get();
+                state.local = area.id().equals("fool-club") || area.id().equals("spacetheatre-door");
                 state.spawned = true;
                 state.sceneStart = now;
                 state.lastSceneTime = -1;
@@ -304,15 +313,33 @@ public final class LifeService implements Listener {
                 if (current != null && current.isValid()) {
                     if (!current.isOnGround() && Math.abs(current.getVelocity().getY()) > .001
                             && current.getVelocity().getY() > -.65) continue;
-                    if (Walkable.valid(current.getLocation())) continue;
+                    if (validPosition(state, spec, current)) continue;
                     current.remove();
                 }
                 state.npcs.remove(spec.id());
+                Entity oldSeat = state.chairs.remove(spec.id());
+                if (oldSeat != null) oldSeat.remove();
                 state.routes.remove(spec.id());
                 try {
                     Walkable.near(Frames.offset(state.center, spec.offset()), at -> state.npcs.values().stream()
                             .noneMatch(other -> other.getLocation().distanceSquared(at) < .81)).ifPresent(at -> {
-                        Mannequin npc = spawn(spec, state.center, at);
+                        Mannequin npc = spawn(spec, state.center, at, state.local);
+                        if ("seated".equals(spec.pose())) {
+                            var chair = at.getWorld().spawn(npc.getLocation(), org.bukkit.entity.ArmorStand.class, a -> {
+                                Props.tag(a, OWNER);
+                                a.setMarker(true);
+                                a.setVisible(false);
+                                a.setVisibleByDefault(!state.local);
+                                a.setGravity(false);
+                                a.setInvulnerable(true);
+                            });
+                            if (!chair.addPassenger(npc)) {
+                                chair.remove();
+                                npc.remove();
+                                return;
+                            }
+                            state.chairs.put(spec.id(), chair);
+                        }
                         state.npcs.put(spec.id(), npc);
                         state.facing.put(spec.id(), npc.getLocation().getYaw());
                         if (!spec.path().isEmpty()) state.routes.put(spec.id(), new Route(at, spec, state.center));
@@ -390,13 +417,20 @@ public final class LifeService implements Listener {
                 new ro.nibiru.events.api.fixture.FixtureAction("off", Map.of(), List.of(), 500, 0));
     }
 
-    private Mannequin spawn(LifeSpec.Npc spec, Location center, Location at) {
+    private static boolean validPosition(Live state, LifeSpec.Npc spec, Mannequin npc) {
+        if (!"seated".equals(spec.pose())) return Walkable.valid(npc.getLocation());
+        Entity chair = state.chairs.get(spec.id());
+        return chair != null && chair.isValid() && chair.equals(npc.getVehicle()) && Walkable.valid(chair.getLocation());
+    }
+
+    private Mannequin spawn(LifeSpec.Npc spec, Location center, Location at, boolean local) {
         Location look = spec.lookAt() != null ? Frames.offset(center, spec.lookAt())
                 : Frames.offset(center, 0, at.getY() - center.getY() + 1.6, 0);
         at = Frames.lookingAt(at, look);
         at.setPitch(0);
         return at.getWorld().spawn(at, Mannequin.class, m -> {
             NpcSkins.apply(m, spec, logger);
+            m.setVisibleByDefault(!local);
             m.setDescription(null);
             m.setMainHand(MainHand.RIGHT);
             if (!spec.name().isEmpty()) {
@@ -451,6 +485,8 @@ public final class LifeService implements Listener {
     private void despawn(Live state) {
         state.npcs.values().forEach(Entity::remove);
         state.npcs.clear();
+        state.chairs.values().forEach(Entity::remove);
+        state.chairs.clear();
         state.facing.clear();
         state.lastBeat = Double.NaN;
         state.routes.clear();
@@ -487,7 +523,7 @@ public final class LifeService implements Listener {
     public void restartScene(String areaId) {
         Live state = live.get(areaId);
         if (state != null) {
-            state.sceneStart = ticks / 20.0;
+            state.sceneStart = EventClock.now().toEpochMilli() / 1000.0;
             state.lastSceneTime = -1;
         }
     }
@@ -501,10 +537,12 @@ public final class LifeService implements Listener {
                 Animations.play(plugin, npc, beat.anim());
             }
             if (!beat.particle().isEmpty()) {
-                particle(npc, beat.particle());
+                particle(npc, beat.particle(), state.local ? Props.playersNear(state.center, area.viewDistance())
+                        : Props.playersNear(npc.getLocation(), 32));
             }
             if (!beat.sound().isEmpty()) {
-                sound(npc.getLocation(), beat.sound());
+                sound(npc.getLocation(), beat.sound(), state.local ? Props.playersNear(state.center, area.viewDistance())
+                        : Props.playersNear(npc.getLocation(), 24));
             }
         }
     }
@@ -549,7 +587,7 @@ public final class LifeService implements Listener {
         String wrapped = BubbleLayout.wrap(plain);
         var line = Text.mm(plain.equals(wrapped) ? text : Text.escape(wrapped));
         if (old != null && old.display.isValid()) {
-            for (Player viewer : Props.playersNear(npc.getLocation(), 32)) viewer.showEntity(plugin, old.display);
+            if (!state.local) for (Player viewer : Props.playersNear(npc.getLocation(), 32)) viewer.showEntity(plugin, old.display);
             old.display.text(line);
             Bubble.fade(old.display, true);
             state.bubbles.put(id, new Bubble(npc, old.display, old.spot, ticks));
@@ -572,19 +610,19 @@ public final class LifeService implements Listener {
             d.setViewRange(0.4f);
             Props.tag(d, OWNER);
         });
-        for (Player viewer : Props.playersNear(at, 32)) viewer.showEntity(plugin, bubble);
+        if (!state.local) for (Player viewer : Props.playersNear(at, 32)) viewer.showEntity(plugin, bubble);
         state.bubbles.put(id, new Bubble(npc, bubble,
                 new BubbleLayout.Spot(at.getX(), at.getY(), at.getZ()), ticks));
     }
 
-    private static void particle(Mannequin npc, String name) {
+    private static void particle(Mannequin npc, String name, List<Player> viewers) {
         try {
             Particle particle = Particle.valueOf(name.toUpperCase(Locale.ROOT));
             if (particle.getDataType() != Void.class) {
                 return;
             }
             Location at = npc.getLocation().add(0, npc.getHeight() + 0.3, 0);
-            for (Player p : Props.playersNear(at, 32)) {
+            for (Player p : viewers) {
                 p.spawnParticle(particle, at, 6, 0.3, 0.2, 0.3, 0.02);
             }
         } catch (IllegalArgumentException ignored) {
@@ -592,10 +630,10 @@ public final class LifeService implements Listener {
         }
     }
 
-    private static void sound(Location at, String key) {
+    private static void sound(Location at, String key, List<Player> viewers) {
         try {
             Sound sound = Sound.sound(Key.key(key), Sound.Source.NEUTRAL, 1f, 1f);
-            for (Player p : Props.playersNear(at, 24)) {
+            for (Player p : viewers) {
                 p.playSound(sound, at.getX(), at.getY(), at.getZ());
             }
         } catch (RuntimeException ignored) {
@@ -669,7 +707,7 @@ public final class LifeService implements Listener {
                 if (!Walkable.valid(home)) issues.add(id + " - bloc invalid " + home.toVector());
                 var npc = live.get(area.id()).npcs.get(spec.id());
                 if (npc != null && npc.isValid() && (npc.isOnGround() || Math.abs(npc.getVelocity().getY()) < .001)
-                        && !Walkable.valid(npc.getLocation()))
+                        && !validPosition(live.get(area.id()), spec, npc))
                     issues.add(id + " - pozitie activa invalida " + npc.getLocation().toVector());
                 var stops = new Route(home, spec, center).stops;
                 for (int i=1; i<=spec.path().size()+1 && stops.size()>1; i++) {
