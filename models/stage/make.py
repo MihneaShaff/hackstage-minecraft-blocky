@@ -12,6 +12,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'tools'))
 from bbkit import Model, texture, ramp, load
+from check import geometry
 from art import (BLACK, INK, PLUM, VIOLET, LILAC, PINK, BERRY, GOLD, SUN, ORANGE,
                  SEA, BLUE, CYAN, WHITE, DARK, SLATE, STEEL, CLEAR, canvas, star,
                  label, planet, wordmark, frame, MODES, coast)
@@ -139,7 +140,7 @@ def logo():
         tilt = 4 if i%2 else -4
         for j,(u,v,w,h,*angle) in enumerate(glyph[ch]):
             a = math.radians(tilt)
-            xx, yy = x-u*math.cos(a)-v*math.sin(a), y+v*math.cos(a)-u*math.sin(a)
+            xx, yy = x-(u+j*.18)*math.cos(a)-(v+j*.18)*math.sin(a), y+(v+j*.18)*math.cos(a)-(u+j*.18)*math.sin(a)
             for pad,z,k in [(5,-2,'berry'),(0,-6,'white')]:
                 box(b,xx,yy-(h+pad)/2-pad*.2,z-.2*j,w+pad,h+pad,6 if pad else 2,k,
                     lit=not pad,rot=(0,0,tilt-(angle or [0])[0]))
@@ -199,7 +200,7 @@ def mascot():
         box(ring,x,y-5,z,math.ceil(length+2),10,8,'gold',rot=rot,up='sun')
         if i%5==2:
             box(ring,x,y-3,z,5,6,9,'sun',lit=True,rot=rot)
-    for x,y,r in [(-84,151,9),(80,161,11),(64,20,6),(-70,11,8),(-89,32,4),(87,75,4)]:
+    for x,y,r in [(-84,151,9),(80,161,11),(64,20,6),(-70,11,8),(-89,32,4),(91.5,75,4)]:
         im,p = canvas(2*r+1,2*r+1,CLEAR)
         star(p,r,r,r)
         box(b,x,y-r,-24,2*r+1,2*r+1,1,None,north=im,south=im,lit=True)
@@ -246,30 +247,30 @@ def cloth():
     a = m.animation('idle',2)
     for i in range(3):
         part = b.bone(m.name+'_fold'+str(i),(-14+i*10,66,0))
-        img = im.crop((i*10,0,i*10+10,21))
+        img = im.crop((20-i*10,0,30-i*10,21))
         box(part,-9+i*10,55,0,10,21,1,None,north=img,south=img.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
         a.rotate(part,cycle(2,1,13,i*1.6))
         b = part
 
 
 def signs():
-    texts = [('MAMA,','SUNT','BINE!'),('UNDE-I','BAIA?'),('ÎNCĂ','UNA!'),('N-AM','VOCE!'),
+    texts = [('MAMĂ,','SUNT','BINE!'),('UNDE-I','BAIA?'),('ÎNCĂ','UNA!'),('N-AM','VOCE!'),
              ('DĂ-I','BAS!'),('MI-E','FOAME!'),('CÂNT','PE MUT'),('ȘI EU','SUNT','DJ!')]
     for i,lines in enumerate(texts):
         m,b = start('placard_'+str(i+1),(1.5,2,.25),'Crowd · '+' '.join(lines))
         paper,color,trim = [(SUN,INK,BERRY),(CYAN,INK,BLUE),(INK,WHITE,PINK),(PINK,INK,SUN)][i%4]
-        im,p = canvas(24,22,paper)
+        im,p = canvas(24,24,paper)
         p.line((0,0,23,0),trim)
-        p.line((0,21,23,21),trim)
+        p.line((0,23,23,23),trim)
         if len(lines)==2:
             for x in (3,20):
-                star(p,x,18,1,trim)
-            p.line((8,18,16,18),trim)
+                star(p,x,20,1,trim)
+            p.line((8,20,16,20),trim)
         for n,line in enumerate(lines):
-            y = ([1,9,15] if len(lines)==3 else [4,11])[n]
+            y = ([4,11,17] if i==0 else [2,11,17] if len(lines)==3 else [5,12])[n]
             label(p,line,12,y,color)
         box(b,0,0,1,3,24,2,'wood')
-        box(b,0,10,-1,24,22,2,'plum',north=im,south=im)
+        box(b,0,8,-1,24,24,2,'plum',north=im,south=im)
 
 
 def speaker(w,h,cones=1):
@@ -301,7 +302,7 @@ def sound():
             pivot = (0,y,z)
             rot = (angle,0,0)
             depth = d-12
-            box(b,0,y-7,z,w-4,14,depth,'black',north=speaker(w-4,14,2),rot=rot)
+            box(b,.15*(i%2),y-7,z,w-4,14,depth,'black',north=speaker(w-4,14,2),rot=rot)
             for s in (-1,1):
                 box(b,s*(w/2-2),y-6,z,3,12,depth-2,'slate',rot=rot,pivot=pivot)
                 box(b,s*(w/2-2),y+1,z-1,4,2,depth-3,'ink',rot=rot,pivot=pivot)
@@ -314,7 +315,7 @@ def sound():
         box(b,0,y+1.25,-15,40,2,1,'black')
     for s in (-1,1):
         for y in (4,24):
-            box(b,s*22,y,0,4,4,29,'dark')
+            box(b,s*22,y,0,4,4,28,'dark')
         box(b,s*22.5,12,0,2,8,13,'ink')
         box(b,s*23,15,0,2,2,10,'steel')
     box(b,0,2,-15.5,7,1,1,'pink',lit=True)
@@ -407,7 +408,7 @@ def desks():
     for i in range(5):
         box(b,-9+i*4,29,12+i*4%7,3,1,2,'steel')
     box(b,0,25,-15,5,8,5,'steel')
-    box(b,0,33,-12,24,1,13,'slate',up=grille(24,13))
+    box(b,0,33,-12,25,1,13,'slate',up=grille(25,13))
     lid,p = canvas(24,13,DARK)
     planet(p,12,6,5)
     box(b,0,34,-18,24,13,2,'steel',rot=(-10,0,0),north=lid,south=display(24,13,False))
@@ -433,8 +434,8 @@ def fixtures():
         box(yoke,s*6,6,-3,1,4,1,'pink',lit=True)
     head = yoke.bone(m.name+'_tilt',(0,13,0))
     box(head,0,9,1,9,8,9,'black',south=grille(9,8))
-    box(head,0,8,-2,8,10,5,'dark')
-    box(head,0,9,-5,9,8,3,'slate')
+    box(head,0,8,-2,7,10,5,'dark')
+    box(head,0,9,-5,8,8,3,'slate')
     box(head,0,10,-6.5,6,6,1,'black',north=optics(6,CYAN),lit=True)
     for name,length,pan,tilt in [('idle',8,20,7),('sweep',4,65,21)]:
         a = m.animation(name,length)
@@ -602,7 +603,7 @@ def cart():
         box(b,10*s,11,26,4,2,2,'orange',lit=True)
     box(b,0,10,5,22,4,12,'plum')
     box(b,0,14,5,23,3,13,'white')
-    box(b,0,16,11,23,7,3,'white',rot=(8,0,0))
+    box(b,0,16,11,22,7,3,'white',rot=(8,0,0))
     box(b,0,10,21,25,5,10,'violet')
     box(b,0,15,21,22,1,8,'dark')
     box(b,7,11,-9,2,8,2,'black',rot=(35,0,0))
@@ -671,6 +672,7 @@ def build():
             animate_sheet(m,path)
         saved = load(path)
         assert not saved.lint()
+        geometry(saved,dim)
         render(name,saved)
     sheet('fixtures',GEAR,3,410)
     sheet('crowd',['placard_'+str(i) for i in range(1,9)],4,330)

@@ -35,7 +35,7 @@ FONT = dict(A='25755', B='65656', C='34443', D='65556', E='74647', F='74644',
 
 def label(p, text, cx, y, color=WHITE, s=1):
     wide = {'M':[17,27,21,17,17], 'N':[9,13,15,11,9]}
-    widths = [5 if ch=='M' else 4 if ch=='N' else 1 if ch in '!, ' else 3 for ch in text]
+    widths = [5 if ch=='M' else 4 if ch=='N' else 1 if ch in '!, ' or (ch=='I' and text=='UNDE-I') else 3 for ch in text]
     x = cx - (sum(widths)+len(text)-1)*s//2
     for ch,w in zip(text,widths):
         base = ch.translate(str.maketrans('ÎĂÂȘȚ', 'IAAST'))
