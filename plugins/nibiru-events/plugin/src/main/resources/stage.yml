@@ -7,8 +7,6 @@ clear:
   min: [-91, 80, 126]
   max: [57, 123, 152]
 areas:
-  - {min: [-25, 80, 87], max: [-22, 82, 87]} # FOH turn
-  - {min: [-26, 84, 99], max: [-26, 84, 101]} # stair headroom
   - {min: [-91, 80, 120], max: [57, 86, 125]} # pit
   - {min: [-25, 80, 97], max: [-9, 87, 126]} # thrust, B and old satellite railings
   - {min: [-30, 80, 87], max: [-26, 83, 120]} # lane
@@ -27,7 +25,6 @@ areas:
   - {min: [7, 80, 83], max: [28, 80, 119]} # bar rows, east, stage corner to FOH
   - {min: [6, 80, 66], max: [43, 80, 82]} # bar rows, east, FOH to plaza
 restricted:
-  - {min: [-25, 80, 98], max: [-23, 89, 102]}
   - {min: [-91, 80, 120], max: [57, 89, 126]}
   - {min: [-19, 80, 104], max: [-15, 89, 126]}
   - {min: [-22, 80, 97], max: [-12, 89, 103]}
@@ -112,101 +109,21 @@ floor:
   - {min: [-21, 80, 102], max: [-21, 82, 102], block: "minecraft:polished_deepslate"}
   - {min: [-13, 80, 98], max: [-13, 82, 98], block: "minecraft:polished_deepslate"}
   - {min: [-13, 80, 102], max: [-13, 82, 102], block: "minecraft:polished_deepslate"}
-  # Covered turn at the foot of the FOH stairs and the original two gate spans.
-  - {min: [-30, 80, 85], max: [-26, 82, 85], block: "minecraft:black_concrete"}
-  - {min: [-30, 80, 86], max: [-30, 82, 86], block: "minecraft:black_concrete"}
-  - {min: [-22, 80, 83], max: [-22, 82, 86], block: "minecraft:black_concrete"}
-  - {min: [-26, 80, 83], max: [-26, 82, 84], block: "minecraft:black_concrete"}
-  - {min: [-30, 82, 86], max: [-26, 82, 86], block: "minecraft:black_concrete"}
-  - {min: [-25, 80, 87], max: [-22, 82, 87], block: "minecraft:black_concrete"}
-  - {min: [-25, 83, 86], max: [-23, 83, 86], block: "minecraft:black_concrete"}
-  - {min: [-25, 84, 85], max: [-23, 84, 85], block: "minecraft:black_concrete"}
-  - {min: [-25, 85, 83], max: [-23, 85, 84], block: "minecraft:black_concrete"}
-  - {min: [-26, 83, 83], max: [-26, 84, 84], block: "minecraft:black_concrete"}
-  - {min: [-22, 83, 83], max: [-22, 84, 84], block: "minecraft:black_concrete"}
-  - {min: [-26, 83, 85], max: [-26, 83, 85], block: "minecraft:black_concrete"}
-  - {min: [-22, 83, 85], max: [-22, 83, 85], block: "minecraft:black_concrete"}
-  - {min: [-25, 80, 83], max: [-23, 81, 83], block: "minecraft:black_concrete"}
-  - {min: [-25, 80, 84], max: [-23, 80, 84], block: "minecraft:black_concrete"}
-  - {min: [-24, 83, 86], max: [-24, 83, 86], block: "minecraft:sea_lantern"}
-  - {min: [-30, 80, 87], max: [-30, 82, 120], block: "minecraft:black_concrete"}
-  - {min: [-26, 80, 87], max: [-26, 82, 98], block: "minecraft:black_concrete"}
-  - {min: [-26, 80, 102], max: [-26, 82, 120], block: "minecraft:black_concrete"}
-  - {min: [-29, 82, 87], max: [-27, 82, 98], block: "minecraft:black_concrete"}
-  - {min: [-29, 82, 102], max: [-27, 82, 120], block: "minecraft:black_concrete"}
-  - {min: [-29, 83, 99], max: [-27, 83, 101], block: "minecraft:black_concrete"}
-  - {min: [-26, 84, 99], max: [-26, 84, 101], block: "minecraft:black_concrete"}
-  - {min: [-26, 83, 98], max: [-26, 83, 98], block: "minecraft:black_concrete"}
-  - {min: [-26, 83, 102], max: [-26, 83, 102], block: "minecraft:black_concrete"}
-  - {min: [-30, 81, 88], max: [-30, 81, 88], block: "minecraft:sea_lantern"}
-  - {min: [-30, 81, 94], max: [-30, 81, 94], block: "minecraft:sea_lantern"}
-  - {min: [-30, 81, 100], max: [-30, 81, 100], block: "minecraft:sea_lantern"}
-  - {min: [-30, 81, 106], max: [-30, 81, 106], block: "minecraft:sea_lantern"}
-  - {min: [-30, 81, 112], max: [-30, 81, 112], block: "minecraft:sea_lantern"}
-  - {min: [-30, 81, 118], max: [-30, 81, 118], block: "minecraft:sea_lantern"}
+  # Lane. Mesh panels and crossovers sit on the block rails.
+  - {min: [-30, 80, 87], max: [-30, 80, 119], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [-30, 80, 88], max: [-30, 80, 88], block: "minecraft:sea_lantern"}
+  - {min: [-30, 80, 96], max: [-30, 80, 96], block: "minecraft:sea_lantern"}
+  - {min: [-30, 80, 104], max: [-30, 80, 104], block: "minecraft:sea_lantern"}
+  - {min: [-30, 80, 112], max: [-30, 80, 112], block: "minecraft:sea_lantern"}
+  - {min: [-30, 80, 119], max: [-30, 80, 119], block: "minecraft:sea_lantern"}
+  - {min: [-26, 80, 87], max: [-26, 80, 119], block: "minecraft:iron_bars[north=true,south=true]"}
+  - {min: [-26, 80, 88], max: [-26, 80, 88], block: "minecraft:sea_lantern"}
+  - {min: [-26, 80, 96], max: [-26, 80, 96], block: "minecraft:sea_lantern"}
+  - {min: [-26, 80, 104], max: [-26, 80, 104], block: "minecraft:sea_lantern"}
+  - {min: [-26, 80, 112], max: [-26, 80, 112], block: "minecraft:sea_lantern"}
+  - {min: [-26, 80, 119], max: [-26, 80, 119], block: "minecraft:sea_lantern"}
   - {min: [-29, 80, 87], max: [-27, 80, 87], block: "minecraft:iron_bars[east=true,west=true]"}
   - {min: [-29, 80, 120], max: [-27, 80, 120], block: "minecraft:iron_bars[east=true,west=true]"}
-  # Covered east stair. Split at the lane/thrust backup boundary.
-  - {min: [-26, 80, 99], max: [-26, 80, 101], block: "minecraft:polished_blackstone_stairs[facing=east]"}
-  - {min: [-25, 80, 98], max: [-25, 80, 102], block: "minecraft:black_concrete"}
-  - {min: [-25, 81, 99], max: [-25, 81, 101], block: "minecraft:polished_blackstone_stairs[facing=east]"}
-  - {min: [-25, 81, 98], max: [-25, 84, 98], block: "minecraft:black_concrete"}
-  - {min: [-25, 81, 102], max: [-25, 84, 102], block: "minecraft:black_concrete"}
-  - {min: [-25, 85, 98], max: [-25, 85, 102], block: "minecraft:black_concrete"}
-  - {min: [-24, 80, 98], max: [-24, 81, 102], block: "minecraft:black_concrete"}
-  - {min: [-24, 82, 99], max: [-24, 82, 101], block: "minecraft:polished_blackstone_stairs[facing=east]"}
-  - {min: [-24, 82, 98], max: [-24, 85, 98], block: "minecraft:black_concrete"}
-  - {min: [-24, 82, 102], max: [-24, 85, 102], block: "minecraft:black_concrete"}
-  - {min: [-24, 86, 98], max: [-24, 86, 102], block: "minecraft:black_concrete"}
-  - {min: [-23, 80, 98], max: [-23, 82, 102], block: "minecraft:black_concrete"}
-  - {min: [-23, 83, 99], max: [-23, 83, 101], block: "minecraft:polished_blackstone_stairs[facing=east]"}
-  - {min: [-23, 83, 98], max: [-23, 86, 98], block: "minecraft:black_concrete"}
-  - {min: [-23, 83, 102], max: [-23, 86, 102], block: "minecraft:black_concrete"}
-  - {min: [-23, 87, 98], max: [-23, 87, 102], block: "minecraft:black_concrete"}
-  - {min: [-22, 80, 98], max: [-22, 83, 102], block: "minecraft:black_concrete"}
-  - {min: [-22, 84, 99], max: [-22, 84, 101], block: "minecraft:polished_blackstone_stairs[facing=east]"}
-  - {min: [-22, 84, 98], max: [-22, 86, 98], block: "minecraft:black_concrete"}
-  - {min: [-22, 84, 102], max: [-22, 86, 102], block: "minecraft:black_concrete"}
-  - {min: [-22, 87, 98], max: [-22, 87, 102], block: "minecraft:polished_blackstone_slab[type=bottom]"}
-  - {min: [-24, 83, 98], max: [-24, 83, 98], block: "minecraft:sea_lantern"}
-  # Wing flats, side returns and flush guide lights.
-  - {min: [-91, 85, 143], max: [-41, 89, 143], block: "minecraft:black_concrete"}
-  - {min: [-41, 85, 144], max: [-41, 89, 147], block: "minecraft:black_concrete"}
-  - {min: [-91, 85, 144], max: [-91, 89, 147], block: "minecraft:black_concrete"}
-  - {min: [-91, 84, 149], max: [-39, 84, 149], block: "minecraft:cyan_concrete"}
-  - {min: [-39, 84, 142], max: [-39, 84, 148], block: "minecraft:cyan_concrete"}
-  - {min: [-39, 84, 142], max: [-17, 84, 142], block: "minecraft:cyan_concrete"}
-  - {min: [-39, 84, 149], max: [-39, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-47, 84, 149], max: [-47, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-55, 84, 149], max: [-55, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-63, 84, 149], max: [-63, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-71, 84, 149], max: [-71, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-79, 84, 149], max: [-79, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-87, 84, 149], max: [-87, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-91, 84, 149], max: [-91, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-23, 84, 142], max: [-23, 84, 142], block: "minecraft:sea_lantern"}
-  - {min: [-31, 84, 142], max: [-31, 84, 142], block: "minecraft:sea_lantern"}
-  - {min: [-39, 84, 142], max: [-39, 84, 142], block: "minecraft:sea_lantern"}
-  - {min: [-39, 84, 146], max: [-39, 84, 146], block: "minecraft:sea_lantern"}
-  - {min: [7, 85, 143], max: [57, 89, 143], block: "minecraft:black_concrete"}
-  - {min: [7, 85, 144], max: [7, 89, 147], block: "minecraft:black_concrete"}
-  - {min: [57, 85, 144], max: [57, 89, 147], block: "minecraft:black_concrete"}
-  - {min: [5, 84, 149], max: [57, 84, 149], block: "minecraft:cyan_concrete"}
-  - {min: [5, 84, 142], max: [5, 84, 148], block: "minecraft:cyan_concrete"}
-  - {min: [-17, 84, 142], max: [5, 84, 142], block: "minecraft:cyan_concrete"}
-  - {min: [5, 84, 149], max: [5, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [13, 84, 149], max: [13, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [21, 84, 149], max: [21, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [29, 84, 149], max: [29, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [37, 84, 149], max: [37, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [45, 84, 149], max: [45, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [53, 84, 149], max: [53, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [57, 84, 149], max: [57, 84, 149], block: "minecraft:sea_lantern"}
-  - {min: [-11, 84, 142], max: [-11, 84, 142], block: "minecraft:sea_lantern"}
-  - {min: [-3, 84, 142], max: [-3, 84, 142], block: "minecraft:sea_lantern"}
-  - {min: [5, 84, 142], max: [5, 84, 142], block: "minecraft:sea_lantern"}
-  - {min: [5, 84, 146], max: [5, 84, 146], block: "minecraft:sea_lantern"}
-  - {min: [-17, 84, 140], max: [-17, 84, 142], block: "minecraft:sea_lantern"}
   # Riser, canopy, guard rails, staircases and delay mast.
   - {min: [-26, 80, 74], max: [-8, 81, 82], block: "minecraft:polished_deepslate"}
   - {min: [-26, 82, 74], max: [-8, 82, 82], block: "minecraft:black_concrete"}
@@ -271,6 +188,44 @@ floor:
   - {min: [32, 80, 85], max: [32, 80, 85], block: "minecraft:iron_bars[east=true,north=true]"}
   - {min: [40, 80, 79], max: [40, 80, 79], block: "minecraft:iron_bars[west=true,south=true]"}
   - {min: [40, 80, 85], max: [40, 80, 85], block: "minecraft:iron_bars[west=true,north=true]"}
+  # Wing flats, side returns and flush guide lights.
+  - {min: [-91, 85, 143], max: [-41, 89, 143], block: "minecraft:black_concrete"}
+  - {min: [-41, 85, 144], max: [-41, 89, 147], block: "minecraft:black_concrete"}
+  - {min: [-91, 85, 144], max: [-91, 89, 147], block: "minecraft:black_concrete"}
+  - {min: [-91, 84, 149], max: [-39, 84, 149], block: "minecraft:cyan_concrete"}
+  - {min: [-39, 84, 142], max: [-39, 84, 148], block: "minecraft:cyan_concrete"}
+  - {min: [-39, 84, 142], max: [-17, 84, 142], block: "minecraft:cyan_concrete"}
+  - {min: [-39, 84, 149], max: [-39, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-47, 84, 149], max: [-47, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-55, 84, 149], max: [-55, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-63, 84, 149], max: [-63, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-71, 84, 149], max: [-71, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-79, 84, 149], max: [-79, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-87, 84, 149], max: [-87, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-91, 84, 149], max: [-91, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-23, 84, 142], max: [-23, 84, 142], block: "minecraft:sea_lantern"}
+  - {min: [-31, 84, 142], max: [-31, 84, 142], block: "minecraft:sea_lantern"}
+  - {min: [-39, 84, 142], max: [-39, 84, 142], block: "minecraft:sea_lantern"}
+  - {min: [-39, 84, 146], max: [-39, 84, 146], block: "minecraft:sea_lantern"}
+  - {min: [7, 85, 143], max: [57, 89, 143], block: "minecraft:black_concrete"}
+  - {min: [7, 85, 144], max: [7, 89, 147], block: "minecraft:black_concrete"}
+  - {min: [57, 85, 144], max: [57, 89, 147], block: "minecraft:black_concrete"}
+  - {min: [5, 84, 149], max: [57, 84, 149], block: "minecraft:cyan_concrete"}
+  - {min: [5, 84, 142], max: [5, 84, 148], block: "minecraft:cyan_concrete"}
+  - {min: [-17, 84, 142], max: [5, 84, 142], block: "minecraft:cyan_concrete"}
+  - {min: [5, 84, 149], max: [5, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [13, 84, 149], max: [13, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [21, 84, 149], max: [21, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [29, 84, 149], max: [29, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [37, 84, 149], max: [37, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [45, 84, 149], max: [45, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [53, 84, 149], max: [53, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [57, 84, 149], max: [57, 84, 149], block: "minecraft:sea_lantern"}
+  - {min: [-11, 84, 142], max: [-11, 84, 142], block: "minecraft:sea_lantern"}
+  - {min: [-3, 84, 142], max: [-3, 84, 142], block: "minecraft:sea_lantern"}
+  - {min: [5, 84, 142], max: [5, 84, 142], block: "minecraft:sea_lantern"}
+  - {min: [5, 84, 146], max: [5, 84, 146], block: "minecraft:sea_lantern"}
+  - {min: [-17, 84, 140], max: [-17, 84, 142], block: "minecraft:sea_lantern"}
 
 pieces:
   - {id: booth, model: stage_dj_booth, anchor: stage_front, offset: [0, 0, -10], yaw: 180}
@@ -330,6 +285,8 @@ pieces:
   - {id: lighting, model: stage_console, anchor: foh, offset: [3, 0, -1], yaw: 180}
   - {id: canopy, model: stage_canopy, anchor: foh, offset: [0, 0, 0], yaw: 180}
   - {id: delay, model: stage_line_array, anchor: foh, offset: [8, 0.8, 7], yaw: 180}
+  - {id: race0, model: stage_lane, anchor: crew_lane, offset: [0, 0, 0], yaw: 180}
+  - {id: race1, model: stage_lane, anchor: crew_lane, offset: [0, 0, -16], yaw: 180}
   - {id: wing-w68, model: stage_road, anchor: stage_front, offset: [-68, 0, -18], yaw: 0}
   - {id: wing-w57, model: stage_decks, anchor: stage_front, offset: [-57, 0, -18], yaw: 0}
   - {id: wing-w48, model: stage_backline, anchor: stage_front, offset: [-48, 0, -18], yaw: 0}

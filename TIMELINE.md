@@ -80,6 +80,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Beraria:** three alcohol-free bars (Halba, Limonaderie, Fresh) with free drinks and a point for the first drink each day. A small stage with a house band (singer, guitarist, drummer) plays a 36-second tune on loop, with dancers and fans. 26 picnic tables you can sit at, lounges, lights and an entrance arch. 44 people in total.
 - **README:** now includes the declarations the Hackstage rules ask for (AI tools, which parts are AI-generated, libraries and references).
 
+### 23:27 — Black crew tunnel removed
+- The black tunnel from FOH to the runway is gone. The technical corridor is open again and fenced like the pit: iron bars on both sides, lights every 8 blocks, a gate at FOH and one at the pit. The stage wings stay.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
