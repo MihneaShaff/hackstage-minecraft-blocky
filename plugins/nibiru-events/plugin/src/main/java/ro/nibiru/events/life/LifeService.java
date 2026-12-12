@@ -1,13 +1,11 @@
 package ro.nibiru.events.life;
 
-import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -24,7 +22,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
-import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.GameMode;
@@ -48,7 +46,6 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MainHand;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.profile.PlayerTextures;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 import ro.nibiru.events.api.analytics.AnalyticsService;
@@ -92,7 +89,7 @@ public final class LifeService implements Listener {
     private static final class Live {
         final Map<String, Mannequin> npcs = new LinkedHashMap<>();
         final Set<UUID> inside = new HashSet<>();
-        final List<TextDisplay> bubbles = new ArrayList<>();
+        final Map<UUID, Bubble> bubbles = new HashMap<>();
         Location center;
         double sceneStart;
         double lastSceneTime = -1;
@@ -191,6 +188,23 @@ public final class LifeService implements Listener {
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, TICK);
     }
 
+    /** Reuse intro recovery (including SHIFT, logout and crash handling) for the lounge simulator. */
+    public void simulator(Player player, Location seat) {
+        var intro = new LifeSpec.Intro(true, LifeSpec.Repeat.ALWAYS, "<aqua>HYPE VR</aqua>",
+                "Zbor peste festival", List.of(new LifeSpec.Line(3, "Tine-te bine!")),
+                List.of(new LifeSpec.CameraKey(0, new double[]{0, 10, 0}, new double[]{-6, 9, 15}),
+                        new LifeSpec.CameraKey(2, new double[]{-6, 12, 8}, new double[]{-14, 8, 22}),
+                        new LifeSpec.CameraKey(4, new double[]{-18, 15, 23}, new double[]{-32, 1, 36}),
+                        new LifeSpec.CameraKey(7, new double[]{-42, 18, 35}, new double[]{-52, 0, 42})),
+                "minecraft:entity.firework_rocket.launch");
+        var ride = new LifeSpec.Area("hp_vr", "VR", "", null, "", 0, 0, intro, Map.of(), LifeSpec.Scene.EMPTY);
+        intros.play(player, ride, seat, true);
+    }
+
+    public void stopSimulators() {
+        intros.stopArea("hp_vr");
+    }
+
     public void shutdown() {
         if (task != null) {
             task.cancel();
@@ -215,9 +229,7 @@ public final class LifeService implements Listener {
                     lookAround(state);
                 }
             }
-            if (ticks % 20 == 0) {
-                state.bubbles.removeIf(b -> !b.isValid());
-            }
+            state.bubbles.values().removeIf(b -> b.update(ticks));
         }
     }
 
@@ -268,13 +280,7 @@ public final class LifeService implements Listener {
         at = Frames.lookingAt(at, look);
         at.setPitch(0);
         return at.getWorld().spawn(at, Mannequin.class, m -> {
-            ResolvableProfile.Builder profile = ResolvableProfile.resolvableProfile()
-                    .uuid(UUID.nameUUIDFromBytes(("nibiru-npc:" + spec.id()).getBytes()));
-            if (!spec.skin().isEmpty()) {
-                profile.skinPatch(patch -> patch.body(Key.key(spec.skin()))
-                        .model(spec.slim() ? PlayerTextures.SkinModel.SLIM : PlayerTextures.SkinModel.CLASSIC));
-            }
-            m.setProfile(profile.build());
+            NpcSkins.apply(m, spec, logger);
             m.setDescription(null);
             m.setMainHand(MainHand.RIGHT);
             if (!spec.name().isEmpty()) {
@@ -329,7 +335,7 @@ public final class LifeService implements Listener {
     private void despawn(Live state) {
         state.npcs.values().forEach(Entity::remove);
         state.npcs.clear();
-        state.bubbles.forEach(Entity::remove);
+        state.bubbles.values().forEach(b -> b.display.remove());
         state.bubbles.clear();
         state.spawned = false;
     }
@@ -395,21 +401,57 @@ public final class LifeService implements Listener {
         return npc == null ? List.of() : List.of(npc);
     }
 
-    /** A speech bubble over an NPC's head for a few seconds. */
+    private record Bubble(Mannequin speaker, TextDisplay display, BubbleLayout.Spot spot, long start) {
+        boolean update(long now) {
+            long age = now - start;
+            if (age >= 76 || !speaker.isValid() || !display.isValid()) {
+                display.remove();
+                return true;
+            }
+            if (age == 2 || age == 66) {
+                fade(display, age == 2);
+            }
+            return false;
+        }
+
+        static void fade(TextDisplay display, boolean visible) {
+            display.setInterpolationDelay(0);
+            display.setTextOpacity((byte) (visible ? 255 : 4));
+            display.setBackgroundColor(Color.fromARGB(visible ? 180 : 0, 18, 10, 31));
+        }
+    }
+
     private void say(Live state, Mannequin npc, String text) {
-        Location at = npc.getLocation().add(0, npc.getHeight() + 0.45, 0);
+        // Reuse the entity and renew its lifetime. No delayed task can remove a newer line.
+        UUID id = npc.getUniqueId();
+        Bubble old = state.bubbles.get(id);
+        String plain = MiniMessage.miniMessage().stripTags(text);
+        String wrapped = BubbleLayout.wrap(plain);
+        var line = Text.mm(plain.equals(wrapped) ? text : Text.escape(wrapped));
+        if (old != null && old.display.isValid()) {
+            old.display.text(line);
+            Bubble.fade(old.display, true);
+            state.bubbles.put(id, new Bubble(npc, old.display, old.spot, ticks));
+            return;
+        }
+        Location at = npc.getLocation();
+        at.setY(BubbleLayout.bottom(at.getX(), at.getY(), at.getZ(),
+                state.bubbles.values().stream().map(Bubble::spot).toList()));
         TextDisplay bubble = at.getWorld().spawn(at, TextDisplay.class, d -> {
-            d.text(Text.mm(text));
+            d.text(line);
             d.setBillboard(Display.Billboard.CENTER);
-            d.setBackgroundColor(Color.fromARGB(150, 18, 10, 31));
-            d.setLineWidth(170);
-            d.setSeeThrough(false);
+            var transform = d.getTransformation();
+            transform.getScale().set(BubbleLayout.SCALE);
+            d.setTransformation(transform);
+            d.setLineWidth(BubbleLayout.WIDTH);
+            d.setInterpolationDuration(8);
+            Bubble.fade(d, false);
             d.setShadowed(true);
             d.setViewRange(0.4f);
             Props.tag(d, OWNER);
         });
-        state.bubbles.add(bubble);
-        Bukkit.getScheduler().runTaskLater(plugin, bubble::remove, 70L);
+        state.bubbles.put(id, new Bubble(npc, bubble,
+                new BubbleLayout.Spot(at.getX(), at.getY(), at.getZ()), ticks));
     }
 
     private static void particle(Mannequin npc, String name) {
@@ -554,6 +596,7 @@ public final class LifeService implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onTalk(PlayerInteractEntityEvent event) {
+        if (event.getHand() != org.bukkit.inventory.EquipmentSlot.HAND) return;
         Entity clicked = event.getRightClicked();
         if (!(clicked instanceof Mannequin npc) || !Props.isOurs(npc, OWNER)) {
             return;

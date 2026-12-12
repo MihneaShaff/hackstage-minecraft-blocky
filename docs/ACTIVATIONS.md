@@ -10,24 +10,44 @@ The real festival has corners for partner brands. We may not use their names or 
 
 | Corner | Parody brand | Game |
 |---|---|---|
-| soft drink | **Bulbuc Cola** (`demo-bulbuc`) | *Agită sticla!* (`clicker`) |
-| bank | **Banca Transilvampira** (`demo-transilvampira`) | *Seiful cu colți* (`safe`) |
+| soft drink | **Bulbuc Cola** (`demo-bulbuc`) | *Agita sticla!* (`clicker`) |
+| bank | **Banca Transilvampira** (`demo-transilvampira`) | *Seiful cu colti* (`safe`) |
 | online shop | **eMagie** (`demo-emagie`) | *Oferte fulger* (`catch`) |
-| supermarket | **Lădița** (`demo-ladita`) | *Lista de cumpărături* (`memory`) |
+| supermarket | **Ladita** (`demo-ladita`) | *Lista de cumparaturi* (`memory`) |
 | phones | **OPA!** (`demo-opa`) | *Selfie fulger* (`reaction`) |
 
-The names are proposals and the organizers decide the final ones. Change them in `brands.yml`: the screens, signs and messages follow. Logos are our own drawings (`screens/brands/<id>.png`), never the real ones.
+The names are proposals and the organizers decide the final ones. Change live labels in `brands.yml`. To rename printed artwork, edit the generator below and rebuild the art and models. Logos are our own drawings (`screens/brands/<id>.png`), never the real ones.
 
 Each corner has:
 - the stand: a prop, a sign, and the click area;
 - a promoter NPC ([ZONE-LIFE.md](ZONE-LIFE.md));
 - a small LED screen ([SCREENS.md](SCREENS.md)).
 
+## Booths and screens
+
+![Logo, game, points and win artwork for the five booths](img/brand-loops.png)
+
+| Booth | Original emblem | Dressing |
+|---|---|---|
+| Bulbuc | Mint soda flask and bubbles | Twin bottles under a striped shade |
+| Transilvampira | Lavender winged vault and fangs | Safe and twin lit towers |
+| eMagie | Apricot parcel with a spark | Stacks of taped parcels |
+| Ladita | Lime fruit in a wooden crate | Market canopy and produce boxes |
+| OPA! | Pink camera with a star flash | Camera and twin studio light strips |
+
+Each counter has a logo wall, roof sign, flags and illuminated side boxes. Copy the [festival models](../models/festival/README.md) into BetterModel and regenerate the merged resource pack. Without BetterModel the click areas, item props, signs, map screens and games still work.
+
+The 3×2 screens loop through three illustrated slides, eight seconds each. The decorative pixel tile carries no link. Both faces use the same maps with reversed rear column order. A perfect result or opening the safe on any try shows the win artwork for three seconds, including during points cooldowns. The entrance screen also shows the brands on both sides.
+
+For an existing server, merge `screens.yml`, `activations.yml`, `brands.yml` and `life.yml` and check the five anchors. Keep the centre of the bottom row one block above and one behind the stand. Leave room for the wall two blocks behind the anchor and the rear frames three blocks behind it. Use a cardinal yaw. The plugin extracts missing images to `screens/brands/` without overwriting local edits. Run `/ne reload` after replacing art.
+
+To regenerate, run `python tools/make_brand_art.py` and then `python models/festival/make.py`. Each logo starts as a 24-pixel badge, exported at 192 pixels. The screens double each 192×128 slide to 384×256 without smoothing.
+
 ## How a play goes
 
 1. The stand appears when a player is within 48 blocks: a sign with the brand, the game and the points, plus the prop.
 2. **Clicking the stand** starts the game for that player. Others can watch; anyone else who clicks is told who is playing.
-3. The game reports a score from 0 to 1 and the player gets `points × score`, at least 1 point for any result.
+3. The game reports a score from 0 to 1 and the player gets `points × score`, at least 1 point for a positive result.
 4. Moving more than 12 blocks away, or leaving the server, ends the game with 0.
 5. A finished game with a score above 0 also counts for campaigns: `INTERACT`, target = activation id ([BRANDS-CAMPAIGNS.md](BRANDS-CAMPAIGNS.md)).
 
@@ -63,7 +83,7 @@ settings:
 activations:
   bulbuc-shake:
     type: clicker
-    name: "Agită sticla!"
+    name: "Agita sticla!"
     brand: demo-bulbuc
     anchor: brand_bulbuc          # zones.yml; the anchor faces the visitors
     offset: [0, 0, 0]             # [right, up, forward]
@@ -72,7 +92,7 @@ activations:
     cooldown: 10m
     daily-limit: 3
     how-to:                       # sent to the player at the start (MiniMessage)
-      - "<white>Agită sticla:</white> <gray>click pe stand de 20 de ori în 8 secunde.</gray>"
+      - "<white>Agita sticla:</white> <gray>click pe stand de 20 de ori in 8 secunde.</gray>"
     clicks: 20                    # game parameters
     time: 8s
 ```

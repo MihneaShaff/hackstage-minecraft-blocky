@@ -32,7 +32,9 @@ screens:
       - {type: brand, brand: demo-bulbuc, tagline: "Agita sticla!", duration: 6s}
 ```
 
-The anchor is the middle of the screen's bottom row.
+The anchor is the middle of the screen's bottom row. Use a block centre and a cardinal yaw. Set `double-sided: true` to hang a second face two blocks behind the first, around a one-block core. The rear columns run in reverse order so text reads normally. The two sides share map IDs and renderers. Leave the frame positions clear on both sides. The five booth screens and the entrance board use this setting.
+
+The [brand screens](ACTIVATIONS.md) use three illustrated image slides with eight seconds per slide. A win overrides both sides for three seconds. The plugin installs the bundled art in `screens/brands/` on first use.
 
 ### Slide types
 

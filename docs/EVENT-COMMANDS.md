@@ -50,6 +50,9 @@ Every new command goes in this table, in the same commit.
 | `/ne screen next <screen>` | admin | Next slide |
 | `/ne screen flash <screen\|all> <#color>` | admin | One-second colour flash |
 | `/ne screen text <screen\|all> <text>` | admin | A text for 10 seconds |
+| `/ne hypeplay build` | admin | Save the original blocks and open the [Hype Play hall](HYPE-PLAY.md). |
+| `/ne hypeplay status` | admin | Show the overlay, backup, model and game status. |
+| `/ne hypeplay restore` | admin | Stop play and restore the saved blocks before moving anchors. |
 | `/ne activation list` | admin | Brand activations ([ACTIVATIONS.md](ACTIVATIONS.md)) |
 | `/ne activation test <id>` | admin | Start an activation game for yourself |
 | `/ne activation reset <player>` | admin | Clear a player's cooldowns and daily counts |

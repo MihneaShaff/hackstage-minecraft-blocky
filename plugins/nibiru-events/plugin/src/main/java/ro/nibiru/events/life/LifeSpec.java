@@ -113,13 +113,18 @@ public final class LifeSpec {
             throw new IllegalArgumentException("NPC '" + id + "' fara setari");
         }
         List<Double> look = s.getDoubleList("look-at");
+        String skin = s.getString("skin", "");
+        if (skin.isBlank()) {
+            skin = NpcSkins.choose(s.getString("role", id), id);
+        }
+        boolean slim = s.contains("model") ? "slim".equalsIgnoreCase(s.getString("model"))
+                : s.getBoolean("slim", NpcSkins.slim(skin));
         return new Npc(id,
                 vec(s.getDoubleList("offset"), 3),
                 look.size() == 3 ? vec(look, 3) : null,
                 s.getString("name", ""),
                 s.getBoolean("show-name", false),
-                s.getString("skin", ""),
-                s.getBoolean("slim", false),
+                skin, slim,
                 s.getString("item", ""),
                 s.getString("offhand", ""),
                 s.getString("head", ""),

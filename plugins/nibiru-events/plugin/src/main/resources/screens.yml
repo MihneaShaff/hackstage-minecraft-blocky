@@ -16,6 +16,7 @@ settings:
 
 screens:
   entrance-board:
+    double-sided: true
     anchor: screen_entrance
     width: 6
     height: 3
@@ -41,39 +42,54 @@ screens:
       - {type: next-event, title: "Pe scena", duration: 10s}
       - {type: text, text: "Plaja, te rog!", color: "#43e0ff", duration: 8s}
 
-  # Ecrane mici in spatele standurilor de brand (offset [dreapta, sus, inainte]: -1.5 = in spatele standului).
+  # Ecrane mici in spatele standurilor de brand (offset [dreapta, sus, inainte]: -1 = in spatele standului).
   brand-bulbuc:
     anchor: brand_bulbuc
-    offset: [0, 1, -1.5]
+    offset: [0, 1, -1]
+    double-sided: true
     width: 3
     height: 2
     playlist:
-      - {type: brand, brand: demo-bulbuc, tagline: "Agita sticla!", duration: 30s}
+      - {type: image, file: "brands/bulbuc-0.png", duration: 8s}
+      - {type: image, file: "brands/bulbuc-1.png", duration: 8s}
+      - {type: image, file: "brands/bulbuc-2.png", duration: 8s}
   brand-transilvampira:
     anchor: brand_transilvampira
-    offset: [0, 1, -1.5]
+    offset: [0, 1, -1]
+    double-sided: true
     width: 3
     height: 2
     playlist:
-      - {type: brand, brand: demo-transilvampira, tagline: "Seiful cu colti", duration: 30s}
+      - {type: image, file: "brands/transilvampira-0.png", duration: 8s}
+      - {type: image, file: "brands/transilvampira-1.png", duration: 8s}
+      - {type: image, file: "brands/transilvampira-2.png", duration: 8s}
   brand-emagie:
     anchor: brand_emagie
-    offset: [0, 1, -1.5]
+    offset: [0, 1, -1]
+    double-sided: true
     width: 3
     height: 2
     playlist:
-      - {type: brand, brand: demo-emagie, tagline: "Oferte fulger", duration: 30s}
+      - {type: image, file: "brands/emagie-0.png", duration: 8s}
+      - {type: image, file: "brands/emagie-1.png", duration: 8s}
+      - {type: image, file: "brands/emagie-2.png", duration: 8s}
   brand-ladita:
     anchor: brand_ladita
-    offset: [0, 1, -1.5]
+    offset: [0, 1, -1]
+    double-sided: true
     width: 3
     height: 2
     playlist:
-      - {type: brand, brand: demo-ladita, tagline: "Lista de cumparaturi", duration: 30s}
+      - {type: image, file: "brands/ladita-0.png", duration: 8s}
+      - {type: image, file: "brands/ladita-1.png", duration: 8s}
+      - {type: image, file: "brands/ladita-2.png", duration: 8s}
   brand-opa:
     anchor: brand_opa
-    offset: [0, 1, -1.5]
+    offset: [0, 1, -1]
+    double-sided: true
     width: 3
     height: 2
     playlist:
-      - {type: brand, brand: demo-opa, tagline: "Selfie fulger", duration: 30s}
+      - {type: image, file: "brands/opa-0.png", duration: 8s}
+      - {type: image, file: "brands/opa-1.png", duration: 8s}
+      - {type: image, file: "brands/opa-2.png", duration: 8s}
