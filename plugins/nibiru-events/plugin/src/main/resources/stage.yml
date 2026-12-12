@@ -1,0 +1,73 @@
+# Arena A. Inclusive world blocks. See docs/STAGE-OVERLAY.md before moving the bounds.
+stage:
+  built: false
+clear:
+  world: world
+  min: [-65, 80, 126]
+  max: [31, 108, 152]
+
+# Later fills override earlier ones. Walking height 85, plaza surface 79.
+floor:
+  - {min: [-41, 80, 127], max: [6, 83, 146], block: minecraft:polished_blackstone}
+  - {min: [-41, 84, 127], max: [6, 84, 146], block: minecraft:black_concrete}
+  - {min: [-19, 80, 126], max: [-15, 84, 126], block: minecraft:black_concrete}
+  # Four-wide stair wells in the two side cut-outs.
+  - {min: [-41, 80, 135], max: [-34, 84, 138], block: minecraft:air}
+  - {min: [-1, 80, 135], max: [6, 84, 138], block: minecraft:air}
+  - {min: [-39, 80, 135], max: [-39, 80, 138], block: minecraft:polished_blackstone}
+  - {min: [4, 80, 135], max: [4, 80, 138], block: minecraft:polished_blackstone}
+  - {min: [-39, 80, 135], max: [-39, 80, 138], block: "minecraft:polished_blackstone_stairs[facing=east]"}
+  - {min: [4, 80, 135], max: [4, 80, 138], block: "minecraft:polished_blackstone_stairs[facing=west]"}
+  - {min: [-38, 80, 135], max: [-38, 81, 138], block: minecraft:polished_blackstone}
+  - {min: [3, 80, 135], max: [3, 81, 138], block: minecraft:polished_blackstone}
+  - {min: [-38, 81, 135], max: [-38, 81, 138], block: "minecraft:polished_blackstone_stairs[facing=east]"}
+  - {min: [3, 81, 135], max: [3, 81, 138], block: "minecraft:polished_blackstone_stairs[facing=west]"}
+  - {min: [-37, 80, 135], max: [-37, 82, 138], block: minecraft:polished_blackstone}
+  - {min: [2, 80, 135], max: [2, 82, 138], block: minecraft:polished_blackstone}
+  - {min: [-37, 82, 135], max: [-37, 82, 138], block: "minecraft:polished_blackstone_stairs[facing=east]"}
+  - {min: [2, 82, 135], max: [2, 82, 138], block: "minecraft:polished_blackstone_stairs[facing=west]"}
+  - {min: [-36, 80, 135], max: [-36, 83, 138], block: minecraft:polished_blackstone}
+  - {min: [1, 80, 135], max: [1, 83, 138], block: minecraft:polished_blackstone}
+  - {min: [-36, 83, 135], max: [-36, 83, 138], block: "minecraft:polished_blackstone_stairs[facing=east]"}
+  - {min: [1, 83, 135], max: [1, 83, 138], block: "minecraft:polished_blackstone_stairs[facing=west]"}
+  - {min: [-35, 80, 135], max: [-35, 84, 138], block: minecraft:polished_blackstone}
+  - {min: [0, 80, 135], max: [0, 84, 138], block: minecraft:polished_blackstone}
+  - {min: [-35, 84, 135], max: [-35, 84, 138], block: "minecraft:polished_blackstone_stairs[facing=east]"}
+  - {min: [0, 84, 135], max: [0, 84, 138], block: "minecraft:polished_blackstone_stairs[facing=west]"}
+  - {min: [-34, 80, 135], max: [-34, 84, 138], block: minecraft:black_concrete}
+  - {min: [-1, 80, 135], max: [-1, 84, 138], block: minecraft:black_concrete}
+  # Wings for the outer flame and CO2 fixtures, arch plinths and back-mounted light rails.
+  - {min: [-48, 80, 127], max: [-42, 84, 134], block: minecraft:black_concrete}
+  - {min: [7, 80, 127], max: [14, 84, 134], block: minecraft:black_concrete}
+  - {min: [-44, 80, 142], max: [-42, 84, 143], block: minecraft:black_concrete}
+  - {min: [7, 80, 142], max: [10, 84, 143], block: minecraft:black_concrete}
+  - {min: [-43, 80, 133], max: [-41, 86, 135], block: minecraft:polished_blackstone}
+  - {min: [7, 80, 133], max: [9, 86, 135], block: minecraft:polished_blackstone}
+  - {min: [-53, 104, 135], max: [-43, 104, 135], block: minecraft:polished_blackstone}
+  - {min: [9, 104, 135], max: [19, 104, 135], block: minecraft:polished_blackstone}
+  - {min: [-29, 85, 129], max: [-29, 88, 129], block: minecraft:polished_blackstone_wall}
+  - {min: [-5, 85, 129], max: [-5, 88, 129], block: minecraft:polished_blackstone_wall}
+
+# Offsets in anchor space [right, up, forward]. Absolute Bukkit yaw, north = 180.
+pieces:
+  - {id: deck, model: stage_deck, anchor: stage_front, offset: [-0.515625, -1.984375, -8.421875], yaw: 180}
+  - {id: arch, model: stage_truss_arch, anchor: stage_truss, offset: [0, -19, 0], yaw: 180}
+  - {id: wall, model: stage_led_wall, anchor: stage_front, offset: [0, 0, -17.5], yaw: 180}
+  - {id: screen-left, model: stage_side_screen, anchor: stage_front, offset: [-21.5, 0, -14.5], yaw: 180}
+  - {id: screen-right, model: stage_side_screen, anchor: stage_front, offset: [21.5, 0, -14.5], yaw: 180}
+  - {id: array-left, model: stage_line_array, anchor: stage_truss, offset: [-22, -13.25, 0.375], yaw: 180}
+  - {id: array-right, model: stage_line_array, anchor: stage_truss, offset: [22, -13.25, 0.375], yaw: 180}
+  - {id: subs-left, model: stage_sub_stack, anchor: stage_front, offset: [-22, -5, 2.5625], yaw: 180}
+  - {id: subs-right, model: stage_sub_stack, anchor: stage_front, offset: [22, -5, 2.5625], yaw: 180}
+  - {id: booth, model: stage_dj_booth, anchor: stage_front, offset: [0, 0, -10], yaw: 180}
+  # Rear risers use the backs of stacked cabinets. No block edits in the service yard.
+  - {id: riser-1-lower, model: stage_sub_stack, anchor: fireworks_line, offset: [-40, -4, 0], yaw: 0}
+  - {id: riser-1-upper, model: stage_sub_stack, anchor: fireworks_line, offset: [-40, -2, 0], yaw: 0}
+  - {id: riser-2-lower, model: stage_sub_stack, anchor: fireworks_line, offset: [-20, -4, 0], yaw: 0}
+  - {id: riser-2-upper, model: stage_sub_stack, anchor: fireworks_line, offset: [-20, -2, 0], yaw: 0}
+  - {id: riser-3-lower, model: stage_sub_stack, anchor: fireworks_line, offset: [0, -4, 0], yaw: 0}
+  - {id: riser-3-upper, model: stage_sub_stack, anchor: fireworks_line, offset: [0, -2, 0], yaw: 0}
+  - {id: riser-4-lower, model: stage_sub_stack, anchor: fireworks_line, offset: [20, -4, 0], yaw: 0}
+  - {id: riser-4-upper, model: stage_sub_stack, anchor: fireworks_line, offset: [20, -2, 0], yaw: 0}
+  - {id: riser-5-lower, model: stage_sub_stack, anchor: fireworks_line, offset: [40, -4, 0], yaw: 0}
+  - {id: riser-5-upper, model: stage_sub_stack, anchor: fireworks_line, offset: [40, -2, 0], yaw: 0}

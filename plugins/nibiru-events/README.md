@@ -31,7 +31,8 @@ api/      ro.nibiru.events.api   public interfaces + records (other plugins depe
           ...music               BeatGrid, Track, MusicService
 plugin/   ro.nibiru.events       Paper plugin (services, /ne, default YAML, demo shows)
           ...fixture             drivers: flame, co2, firework, laser, light; patterns; real light blocks
-          ...fixture.model       BetterModel adapter
+          ...fixture.model       shared BetterModel adapter for fixture and stage displays
+          ...stage               Arena A layout, batched edits and block backups
           ...core                NibiruCore module "events" (the only code that touches the core API)
           ...music               tracks.yml
 ```
@@ -46,6 +47,8 @@ The plugin jar bundles the `api` classes, so there is a single jar to deploy.
 | `events.yml` | [EVENTS.md](../../docs/EVENTS.md) |
 | `shows/*.yml` | [SHOW-ENGINE.md](../../docs/SHOW-ENGINE.md) |
 | `fixtures.yml` | [STAGE-FX.md](../../docs/STAGE-FX.md) |
+| `stage.yml` | [Arena A overlay](../../docs/STAGE-OVERLAY.md), built flag, clear box, floor and anchored pieces |
+| `data/stage-backup.dat` | Compressed original block states for `/ne stage restore`, created by the first build |
 | `tracks.yml` | [MUSIC-SYNC.md](../../docs/MUSIC-SYNC.md) |
 | `zones.yml` | zones + anchors (the stage rig sits on `stage_front`, `stage_truss`, `fireworks_line` in Arena A) |
 | `brands.yml`, `campaigns.yml` | [BRANDS-CAMPAIGNS.md](../../docs/BRANDS-CAMPAIGNS.md) |

@@ -2,22 +2,22 @@ package ro.nibiru.events.fixture.model;
 
 import org.bukkit.Location;
 import ro.nibiru.events.api.fixture.Fixture;
+import ro.nibiru.events.stage.StageModels;
 
 /**
  * Corpul vizibil al unui echipament (capul unui moving head, rampa de flacari...), animat din Blockbench.
  * Implementarea reala foloseste BetterModel daca e pe server; altfel nu face nimic, iar efectele merg oricum.
  */
-public interface FixtureModels {
+public interface FixtureModels extends StageModels {
+
+    default void place(Fixture fixture, Location at) {
+    }
 
     /** Reda animatia potrivita actiunii (vezi {@link Fixture#animations()}). */
     void animate(Fixture fixture, Location at, String action);
 
     /** Sterge modelul unui echipament (la reload). */
     void remove(String fixtureId);
-
-    void closeAll();
-
-    String describe();
 
     static FixtureModels none() {
         return new FixtureModels() {

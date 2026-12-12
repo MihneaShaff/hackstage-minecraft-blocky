@@ -23,12 +23,15 @@ flowchart LR
         BR[brands.yml] --> BS
         CA[campaigns.yml] --> CS
         FI[fixtures.yml] --> FS
+        ST[stage.yml] --> OS
         TR[tracks.yml] --> SS
     end
     ES[Event service<br/>schedule + lifecycle] -->|LIVE at startsAt| SS[Show engine<br/>clock-synced cues]
     SS -->|fx cue| FX[Effect registry<br/>single-shot effects]
     SS -->|fixture cue, on the beat| FS[Stage fixtures<br/>flames, fireworks, CO2,<br/>lasers, lights]
     FS -.bodies.-> BM[[BetterModel<br/>optional]]
+    OS[Arena A stage overlay] -.pieces.-> BM
+    OS -->|anchors| ZS
     FS -.models, textures, sounds.-> RP
     SS -->|anchors, audience| ZS[Zone service<br/>zones + anchors]
     ES -->|attendance| CS[Campaign service<br/>objectives + rewards]
@@ -83,6 +86,7 @@ Code: `ro.nibiru.events.core` (`CoreBridge`, `EventsModule`). It is the only pac
 | Show engine: YAML format, time formats, every cue type | [SHOW-ENGINE.md](SHOW-ENGINE.md) |
 | NibiruCore API (the core every module plugs into) | [CORE-API.md](CORE-API.md) |
 | Stage fixtures: flames, fireworks, CO2, lasers, lights, patterns, BetterModel | [STAGE-FX.md](STAGE-FX.md) |
+| Arena A stage overlay, model deployment, block backup and restore | [STAGE-OVERLAY.md](STAGE-OVERLAY.md) |
 | Music sync: tracks, bars and beats, sections, `lead`, metronome | [MUSIC-SYNC.md](MUSIC-SYNC.md) |
 | Effects: single-shot effects and their parameters, how to add one | [EFFECTS.md](EFFECTS.md) |
 | Brands, campaigns, rewards, analytics | [BRANDS-CAMPAIGNS.md](BRANDS-CAMPAIGNS.md) |

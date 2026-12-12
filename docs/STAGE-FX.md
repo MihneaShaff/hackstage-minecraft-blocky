@@ -37,6 +37,7 @@ The server can't force a shader pack on players. What we do instead:
 ```yaml
 arrays:                       # a row of identical fixtures between two points
   flames:
+    model: fx_flame_unit
     type: flame
     anchor: stage_front
     count: 6                  # -> flames-1 ... flames-6, and a group "flames"
@@ -54,7 +55,7 @@ fixtures:                     # single fixtures
     color: cyan
     beams: 12
     spread: 70
-    # model: laser_box                     # optional BetterModel body
+    model: fx_laser_head                  # optional BetterModel body
     # animations: {"on": spin, "off": park}
 ```
 
@@ -156,9 +157,20 @@ The same actions as the laser, plus `flash` (a short full blast for `time`, 0.25
 
 [BetterModel](https://github.com/toxicity188/BetterModel) shows Blockbench models (`.bbmodel`) with animations, using display entities and its own generated resource pack. We use it for the **bodies** of the gear. The effects themselves (beams, flames) stay ours.
 
-1. Put the model in `plugins/BetterModel/models/<name>.bbmodel` (for example `moving_head.bbmodel` with the animations `idle`, `sweep`, `park`).
-2. In `fixtures.yml`: `model: moving_head` and, when the names differ from the actions, `animations: {"on": idle, sweep: sweep, "off": park}`.
-3. Each action plays the animation of the same name, or the mapped one. `on`, `sweep`, `strobe` and `hold` loop. Other actions play once. `off` stops the looping ones.
+Copy the [six fixture models](../models/stagefx/README.md) into `plugins/BetterModel/models/` and run `/bm reload`. Follow [Stage overlay deployment](STAGE-OVERLAY.md#deploy) for pack delivery and upgrades. Merge the model keys into any existing `fixtures.yml`, then run `/ne reload`.
+
+| Fixture array or ID | Model | Action clips in addition to idle |
+|---|---|---|
+| flames | `fx_flame_unit` | fire, hold |
+| co2 | `fx_co2_jet` | blast |
+| fireworks | `fx_firework_rack` | launch |
+| lasers, laser-center | `fx_laser_head` | on, strobe |
+| heads | `fx_moving_head` | on, sweep, strobe |
+| blinder-left, blinder-right | `fx_blinder` | on, flash |
+
+Every model with a resolvable anchor appears as soon as the fixtures load and loops `idle`. Reload closes the previous trackers before creating replacements. Players joining the world also see the bodies. The stage overlay can be off.
+
+Actions play the clip with the same name unless remapped with a fixture's `animations` map. For example, a custom model can specify `animations: {"on": spin, "off": park}`. The clips for `on`, `sweep`, `strobe` and `hold` loop until replaced or stopped by `off`. Other action clips play once.
 
 The integration loads only when BetterModel is enabled (`softdepend`). Compiled against `bettermodel-bukkit-api` 3.8.0 (`DummyTracker` at the fixture's position). Without BetterModel, or with a missing model, the effects still work: the log warns once and the body is simply absent.
 
