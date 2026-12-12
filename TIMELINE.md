@@ -6,7 +6,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
-### 16:35 — The menus become a real full-screen UI, and five packs of 3D models arrive 🎡
+### 16:20 — The menus become a real full-screen UI, and five packs of 3D models arrive 🎡
 - **New menus, built from zero:** full-screen pages with our own mouse pointer, glowing buttons, a night beach, a crowd and a
   turning Ferris wheel behind them. No Minecraft windows, no extra mod, and not based on MeridianUI.
 - **Same content as before**, now easier: hover a show to see when and where, hover a pin on the map to read about the place,
