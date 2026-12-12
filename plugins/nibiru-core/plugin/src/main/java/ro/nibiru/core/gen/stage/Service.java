@@ -111,6 +111,17 @@ final class Service {
         a.box(x - w + 1, 4, z - dir, x + w - 1, 4, rear + dir, "birch_planks");
         a.box(x - 1, 4, z - 2 * dir, x + 1, 4, rear + 2 * dir, "light_blue_stained_glass");
         a.set(x, 3, z - dir * 3, GOLD);
+        // Hedge beds at the eaves and deep timber fins break up the repeating cabin fronts.
+        for (int s : SIDES) {
+            int edge = x + w * s;
+            a.box(edge, 4, z, edge, 4, rear, TIMBER);
+            a.box(edge, 5, z, edge, 5, z - 2 * dir, HEDGE);
+            a.set(edge - s, 5, z, "flowering_azalea_leaves[persistent=true]");
+            a.set(edge, 3, z + dir, HEDGE);
+            a.set(edge, 2, z + dir, "flowering_azalea_leaves[persistent=true]");
+            a.box(x + s, 0, z + dir, x + 2 * s, 0, z + dir, "spruce_trapdoor[half=top,facing=" + face + "]");
+            a.set(x + s * 2, 1, z + dir, "potted_azalea_bush");
+        }
         for (int h = 0; h <= 1; h++) a.set(x, h, z, "birch_door[facing=" + face + ",half="
                 + (h == 0 ? "lower" : "upper") + ",hinge=left,open=false]");
         a.box(x - 1, 0, rear + dir, x + 1, 0, rear + dir,

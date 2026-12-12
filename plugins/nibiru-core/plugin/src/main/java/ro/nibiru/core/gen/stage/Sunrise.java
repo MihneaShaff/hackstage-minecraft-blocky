@@ -103,6 +103,8 @@ final class Sunrise {
         }
         // Upstage floor lights are on an elevated shelf to clear the DJ and booth.
         a.box(-14, 10, 140, 14, 10, 140, DARK);
+        for (int x = -12; x <= 12; x += 3)
+            a.set(x, 10, 140, x % 6 == 0 ? "purple_stained_glass" : PEARL);
         for (int s : SIDES) a.box(14 * s, 5, 140, 14 * s, 9, 140, RAIL);
     }
 
@@ -115,13 +117,25 @@ final class Sunrise {
             a.box(edge, bottom - 1, z - 1, edge, bottom + height, z - 1, TEAL);
             for (int h = bottom; h < bottom + height; h += 4) a.set(edge, h, z - 1, COLD);
         }
-        // Midnight-on-black eclipse graphic remains visible when the display pack is absent.
-        for (int i = -half; i <= half; i++)
+        // A pixel-art eclipse on the dark fallback wall. The optional LED skin sits one metre forward.
+        for (int i = -half; i <= half; i++) {
             for (int j = 0; j < height; j++) {
-                double r = Math.hypot(i * 6.0 / half, j - height * .48);
-                if (r > 3.4 && r < 4.65 || j < 3 && (j + i) % 4 == 0)
-                    a.set(x + i, bottom + j, z, j < 5 ? "blue_terracotta" : "purple_terracotta");
+                double v = j - height * .5;
+                double r = Math.hypot(i, v);
+                int y = bottom + j;
+                if (r < 4.65 && r > 3.35)
+                    a.set(x + i, y, z, v < -1 ? PLUM : v < 1 ? PINK : v < 3 ? "pink_concrete" : PEARL);
+                if (Math.abs(v - i * .30 + 1) < .6 && Math.abs(i) < 10)
+                    a.set(x + i, y, z, Math.abs(i) == 5 ? COLD : BLUE);
+                if (Math.abs(i) > 5 && Math.floorMod(i * 19 + j * 7, 37) == 0)
+                    a.set(x + i, y, z, "purple_terracotta");
+                if (i % 6 == 0 || j == 0 || j == height - 1)
+                    a.set(x + i, y, z + 1, (j == 0 || j == height - 1) && i % 6 == 0 ? STEEL : INK);
+                else if (Math.abs(i + j) % 6 == 0)
+                    a.set(x + i, y, z + 1, "polished_basalt[axis=y]");
             }
+            if (i % 4 == 0) a.set(x + i, bottom - 1, z - 1, i % 8 == 0 ? PEARL : TEAL);
+        }
     }
 
     private void corona() {
@@ -153,7 +167,7 @@ final class Sunrise {
         a.box(-10, 30, 131, 10, 30, 131, PLUM);
         a.box(-6, 30, 128, 6, 30, 135, DARK);
         a.label(0, 27, 130.45, "<gradient:#47ecff:#ff62b9>NEBUNIRU</gradient>", 6, 180);
-        a.label(0, 3.45, 127.42, "PLAJĂ, TE ROG!", 2, 180);
+        a.label(0, 21.95, 128.43, "PLAJĂ, TE ROG!", 3.4f, 180);
     }
 
     private void wing(int s) {
@@ -177,7 +191,6 @@ final class Sunrise {
             a.box(x * s, 17, 135, x * s, 17, 142, DARK);
         }
         a.box(20 * s, 17, 141, 48 * s, 17, 142, DARK);
-        a.box(20 * s, 18, 141, 48 * s, 18, 141, RAIL);
         a.box(20 * s, 18, 142, 48 * s, 18, 142, RAIL);
         for (int x : new int[]{27, 40, 46}) {
             a.box(x * s - 1, 16, 141, x * s + 1, 16, 141, PLUM);
@@ -187,7 +200,6 @@ final class Sunrise {
         a.box(20 * s, 17, 140, 48 * s, 17, 140, SLAB);
         for (int x : new int[]{27, 40, 46}) a.box(x * s - 1, 17, 140, x * s + 1, 17, 140, DARK);
         a.box(20 * s, 18, 140, 48 * s, 18, 140, RAIL);
-        a.box(20 * s, 18, 141, 48 * s, 18, 141, "air");
         a.box(42 * s, 5, 142, 42 * s, 17, 142, DARK);
         a.box(42 * s, 5, 143, 42 * s, 17, 143, "ladder[facing=south]");
         a.set(42 * s, 18, 142, "air");
@@ -203,6 +215,11 @@ final class Sunrise {
         a.label(21 * s, 8, 146.56, s < 0 ? "CULISE · VEST" : "CULISE · EST", 1.25f, 0);
         a.box(32 * s, 9, 146, 48 * s, 9, 146, PLUM);
         a.box(49 * s, 5, 130, 49 * s, 5, 144, RAIL);
+        for (int x = 25; x <= 49; x += 4) {
+            a.box(x * s, 5, 146, x * s, 8, 146, DARK);
+            a.set(x * s, 8, 146, x % 8 == 1 ? GOLD : STEEL);
+            a.set(x * s, 9, 146, TEAL);
+        }
     }
 
     private void sail(int s, int start, int w, int top, int z) {

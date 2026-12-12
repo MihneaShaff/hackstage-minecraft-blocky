@@ -140,6 +140,21 @@ final class House {
             a.set(5 * s, 7, 80, GOLD);
             a.box(6 * s, 6, 75, 7 * s, 6, 75, PINK);
         }
+        // The weather hood wraps the two sides. Leave the entire stage-facing bay open.
+        for (int s : SIDES) {
+            a.box(s * 8, 4, 79, s * 8, 5, 82, "cyan_stained_glass");
+            a.box(s * 8, 6, 79, s * 8, 6, 84, TEAL);
+            a.box(s * 8, 1, 75, s * 3, 1, 75, PLUM);
+            a.box(s * 7, 3, 75, s * 4, 5, 75, "purple_stained_glass");
+            a.box(s * 3, 3, 75, s * 3, 6, 75, DARK);
+            a.set(3 * s, 5, 75, PEARL);
+            for (int i = 0; i < 3; i++) {
+                a.box(3 * s, 0, 72 + i, 3 * s, i, 72 + i, i == 0 ? PEARL : DARK);
+                a.set(3 * s, i + 1, 72 + i, RAIL);
+            }
+            a.box(8 * s, 8, 80, 8 * s, 10, 80, "polished_blackstone_wall");
+            a.set(8 * s, 11, 80, "end_rod[facing=up]");
+        }
         a.label(0, 6.1, 74.4, "<gradient:#56ffff:#ff6bea>FOH  /  ECHIPĂ</gradient>", 2.25f, 180);
         a.label(0, 1.5, 67.45, "ACCES TEHNIC", 1.1f, 180);
         // Flush armoured cable crossing to the underside of B-stage.
