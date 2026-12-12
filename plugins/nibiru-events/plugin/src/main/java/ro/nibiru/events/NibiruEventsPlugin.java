@@ -91,6 +91,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             }
         }
         reloadConfig();
+        ro.nibiru.events.fx.ShaderMarker.setEnabled(getConfig().getBoolean("fixtures.shader-marker", true));
         timezone = ZoneId.of(getConfig().getString("timezone", "Europe/Bucharest"));
 
         analytics = new JsonlAnalyticsService(new File(getDataFolder(), "analytics").toPath(), timezone,
@@ -321,6 +322,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
     private void loadContent() {
         reloadConfig();
+        ro.nibiru.events.fx.ShaderMarker.setEnabled(getConfig().getBoolean("fixtures.shader-marker", true));
         File data = getDataFolder();
         shows.setCatchUpTicks(Durations.toTicks(getConfig().getString("show.catch-up-window", "2s")));
         events.setAnnounceWarmup(getConfig().getBoolean("events.announce-warmup", true));

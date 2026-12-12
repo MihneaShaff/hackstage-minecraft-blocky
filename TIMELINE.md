@@ -6,6 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 17:23 — More natural fire, CO2 and smoke on the server; a glow shader to test 🔥
+- **New flame textures**, 4× sharper (64 px) and moving like real fire: tongues that curl and flicker, with a **white-hot core** that stays white whatever the flame colour (blue, purple, pink...). CO2 and smoke are now churning clouds lit from above. Preview: [docs/img/fx/natural.png](docs/img/fx/natural.png).
+- All the art is our own, generated from scratch. We can't use the textures from the StageExperience mod: they belong to its author.
+- **Glow shader (experimental):** makes only our effects shimmer and glow, without touching anything else in the game.
+  - It is not in the server pack yet: one shader error would break the texture pack for everyone.
+  - It needs a test in the game first. How to test it: [docs/STAGE-FX.md](docs/STAGE-FX.md#natural-fx-textures-and-the-glow-shader).
+- The stage models now appear by themselves after a restart.
 ### 17:12 — Everything is live on the server: new stage, big effects, living zones, points 🚀
 - **The new Arena A stage is built in the world:**
   - deck with an LED edge, truss arch, animated LED wall, side screens, speakers and a DJ booth;

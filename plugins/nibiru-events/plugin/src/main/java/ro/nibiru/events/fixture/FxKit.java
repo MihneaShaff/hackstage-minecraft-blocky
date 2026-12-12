@@ -117,8 +117,13 @@ final class FxKit {
         if (key != null) {
             item.editMeta(meta -> meta.setItemModel(key));
         }
-        if (tint != null) {
-            item.setData(DataComponentTypes.DYED_COLOR, DyedItemColor.dyedItemColor(tint));
+        // The optional glow shader recognises FX by marker bits in the tint (fx/ShaderMarker).
+        Color dye = tint == null && ro.nibiru.events.fx.ShaderMarker.enabled() ? Color.WHITE : tint;
+        if (dye != null) {
+            if (ro.nibiru.events.fx.ShaderMarker.enabled()) {
+                dye = Color.fromRGB(ro.nibiru.events.fx.ShaderMarker.mark(dye.asRGB()));
+            }
+            item.setData(DataComponentTypes.DYED_COLOR, DyedItemColor.dyedItemColor(dye));
         }
         return item;
     }
