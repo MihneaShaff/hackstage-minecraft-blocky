@@ -33,6 +33,21 @@ public final class Preview {
         new Preview(s.out, tex, 2).top(new File(out, "site-top.png"));
         Preview p8 = new Preview(s.out, tex, 8);
         String[][] views = {
+                {"food", "-57", "-204", "-5", "-170"},
+                {"crescent", "-34", "-124", "46", "-76"},
+                {"hall", "-291", "-201", "-225", "-147"},
+                {"coaster", "-236", "-273", "-174", "-239"},
+                {"rides", "-218", "-227", "-172", "-192"},
+                {"rink", "-292", "-94", "-245", "-49"},
+                {"court", "-117", "-147", "-51", "-107"},
+                {"zipline", "-152", "-93", "-71", "-16"},
+                {"disco", "60", "28", "149", "99"},
+                {"maze", "57", "98", "149", "157"},
+                {"theatre", "48", "-69", "103", "-10"},
+                {"tent", "-291", "100", "-224", "166"},
+                {"wreck", "284", "106", "360", "177"},
+                {"south-gate", "185", "141", "245", "189"},
+                {"stage-b", "146", "-222", "236", "-136"},
                 {"arena", "-100", "30", "70", "175"},
                 {"foodcourt-north", "-150", "-215", "80", "-160"},
                 {"foodcourt-crescent", "-60", "-125", "140", "-20"},
@@ -47,6 +62,8 @@ public final class Preview {
                 {"watermelon-beach", "230", "-100", "330", "20"},
         };
         for (String[] w : views) {
+            boolean reverse = java.util.Set.of("maze", "disco", "stage-b").contains(w[0]);
+            p8.reverse = reverse;
             p8.oblique(new File(out, "zone-" + w[0] + ".png"), Integer.parseInt(w[1]), Integer.parseInt(w[2]), Integer.parseInt(w[3]), Integer.parseInt(w[4]));
             System.out.println("rendered " + w[0]);
         }
@@ -87,6 +104,8 @@ public final class Preview {
     private static String[] candidates(String n, boolean top, String state) {
         String m = n;
         if (m.equals("water")) return new String[]{"water_still"};
+        if (m.equals("skeleton_skull")) return new String[]{"bone_block_side"};
+        if (m.equals("wither_skeleton_skull")) return new String[]{"blackstone"};
         if (m.equals("snow_block")) return new String[]{"snow"};
         if (m.equals("dried_kelp_block")) return new String[]{top ? "dried_kelp_top" : "dried_kelp_side"};
         if (m.equals("hay_block")) return new String[]{top ? "hay_block_top" : "hay_block_side"};
@@ -231,40 +250,93 @@ public final class Preview {
         ImageIO.write(img, "png", file);
     }
 
-    /**
-     * 3/4 oblique (cabinet) view from the south: a block at (x,y,z) draws its top face at row z−y and its south
-     * face at row z−y+1, painted north→south and bottom→top so nearer/higher blocks overwrite.
-     */
+    private boolean reverse;
+    private record Box(double left, double bottom, double back, double right, double top, double front) {}
+    private final Map<String, java.util.List<Box>> shapes = new HashMap<>();
+
+    private java.util.List<Box> model(String raw) {
+        Connect.State b = new Connect.State(raw);
+        String n = b.name;
+        var boxes = new java.util.ArrayList<Box>();
+        if (b.pane || b.fence || b.wall) {
+            double r = b.pane ? .07 : b.fence ? .13 : .25;
+            if (!b.wall || b.get("up").equals("true"))
+                boxes.add(new Box(.5-r, 0, .5-r, .5+r, 1, .5+r));
+            for (int d = 0; d < 4; d++) {
+                String arm = b.get(Connect.DIR[d]);
+                if (arm.equals("none") || arm.equals("false")) continue;
+                int dx = Connect.DX[d], dz = Connect.DZ[d];
+                double t = b.wall ? .19 : .065;
+                double x = .5 + dx*.25, z = .5 + dz*.25;
+                double w = dx == 0 ? t : .25, l = dz == 0 ? t : .25;
+                if (b.fence) for (double y : new double[]{.4, .78})
+                    boxes.add(new Box(x-w, y, z-l, x+w, y+.16, z+l));
+                else boxes.add(new Box(x-w, 0, z-l, x+w, arm.equals("low") ? .875 : 1, z+l));
+            }
+        } else if (b.stairs) {
+            boolean top = b.get("half").equals("top");
+            boxes.add(new Box(0, top ? .5 : 0, 0, 1, top ? 1 : .5, 1));
+            String shape = b.get("shape");
+            int f = b.facing(), side = (f + (shape.endsWith("left") ? 3 : 1)) % 4;
+            for (int i = 0; i < 4; i++) {
+                int x = i % 2, z = i / 2;
+                boolean high = Connect.DX[f]*(2*x-1) + Connect.DZ[f]*(2*z-1) > 0;
+                boolean turn = Connect.DX[side]*(2*x-1) + Connect.DZ[side]*(2*z-1) > 0;
+                if (shape.startsWith("inner")) high |= turn;
+                if (shape.startsWith("outer")) high &= turn;
+                if (high) boxes.add(new Box(x*.5, top ? 0 : .5, z*.5, x*.5+.5, top ? .5 : 1, z*.5+.5));
+            }
+        } else if (n.endsWith("_slab") && !b.get("type").equals("double")) {
+            double y = b.get("type").equals("top") ? .5 : 0;
+            boxes.add(new Box(0, y, 0, 1, y+.5, 1));
+        } else if (n.endsWith("_carpet")) boxes.add(new Box(0,0,0,1,.065,1));
+        else if (b.chain || b.rod) {
+            boolean x = b.chain ? b.get("axis").equals("x") : b.facing() < 4 && b.facing()%2 == 1;
+            boolean z = b.chain ? b.get("axis").equals("z") : b.facing() < 4 && b.facing()%2 == 0;
+            boxes.add(new Box(x ? 0 : .4, x || z ? .4 : 0, z ? 0 : .4, x ? 1 : .6, x || z ? .6 : 1, z ? 1 : .6));
+        } else boxes.add(new Box(0,0,0,1,1,1));
+        return boxes;
+    }
+
+    /** Cabinet projection. Draw from the north or south, cropping sky to the local skyline. */
     void oblique(File file, int x1, int z1, int x2, int z2) throws Exception {
-        int yMin = Math.max(v.minY(), Draw.GROUND - 10), yMax = v.maxY();
-        int w = (x2 - x1 + 1), rows = (z2 - z1 + 1) + (yMax - yMin) + 2;
+        int yMin = Math.max(v.minY(), Draw.GROUND - 10), yMax = Draw.GROUND;
+        for (int z = z1; z <= z2; z++) for (int x = x1; x <= x2; x++) yMax = Math.max(yMax, v.top(x,z));
+        int w = x2 - x1 + 1, rows = z2 - z1 + yMax - yMin + 5;
+        int scale = reverse ? -1 : 1;
         BufferedImage img = new BufferedImage(w * tile, rows * tile, BufferedImage.TYPE_INT_ARGB);
-        int sky = 0xFFBFD9F2;
-        for (int y = 0; y < img.getHeight(); y++) for (int x = 0; x < img.getWidth(); x++) img.setRGB(x, y, sky);
-        for (int z = z1; z <= z2; z++)
+        for (int y = 0; y < img.getHeight(); y++) for (int x = 0; x < img.getWidth(); x++) img.setRGB(x, y, 0xFFBFD9F2);
+        for (int i = 0; i <= z2-z1; i++) {
+            int z = reverse ? z2-i : z1+i;
             for (int y = yMin; y <= yMax; y++)
                 for (int x = x1; x <= x2; x++) {
                     String b = v.get(x, y, z);
                     if (b == null || b.equals(VoxelBuffer.AIR)) continue;
-                    int row = (z - z1) - (y - yMin) + (yMax - yMin);
-                    int[] t = tile(b, true);
-                    if (t != null) paint(img, (x - x1) * tile, row * tile, t, 1.0);
-                    String south = v.get(x, y, z + 1);
-                    if (south == null || south.equals(VoxelBuffer.AIR) || transparent(south)) {
-                        int[] sdt = tile(b, false);
-                        if (sdt != null) paint(img, (x - x1) * tile, (row + 1) * tile, sdt, 0.72);
+                    int py = (i + yMax - y + 2) * tile, px = (reverse ? x2-x : x-x1) * tile;
+                    String front = v.get(x, y, z + scale);
+                    boolean visible = front == null || front.equals(VoxelBuffer.AIR) || transparent(front) || front.contains("_stairs");
+                    var parts = shapes.computeIfAbsent(b, this::model);
+                    for (Box q : parts) {
+                        double left = reverse ? 1-q.right : q.left, right = reverse ? 1-q.left : q.right;
+                        double back = reverse ? 1-q.front : q.back, near = reverse ? 1-q.back : q.front;
+                        paint(img, px, py, tile(b,true), left, right, 1-q.top+back, 1-q.top+near, 1);
+                        if (visible || near < 1)
+                            paint(img, px, py, tile(b,false), left, right, 1-q.top+near, 1-q.bottom+near, .70);
                     }
                 }
+        }
         ImageIO.write(img, "png", file);
     }
 
-    private void paint(BufferedImage img, int px, int py, int[] t, double f) {
-        for (int k = 0; k < t.length; k++) {
-            int x = px + k % tile, y = py + k / tile;
-            if (x < 0 || y < 0 || x >= img.getWidth() || y >= img.getHeight()) continue;
-            int c = t[k];
-            if ((c >>> 24) < 5) continue;
-            img.setRGB(x, y, blend(img.getRGB(x, y), shade(c, f)));
+    private void paint(BufferedImage img, int px, int py, int[] t, double left, double right, double top, double bottom, double f) {
+        if (t == null) return;
+        int x0 = (int)Math.round(left*tile), y0 = (int)Math.round(top*tile);
+        int x1 = Math.min(tile, Math.max(x0+1, (int)Math.round(right*tile)));
+        int y1 = Math.max(y0+1, (int)Math.round(bottom*tile));
+        for (int dy = y0; dy < y1; dy++) for (int dx = x0; dx < x1; dx++) {
+            int x = px + dx, y = py + dy;
+            int c = t[(dy-y0)*tile/(y1-y0)*tile + (dx-x0)*tile/(x1-x0)];
+            if ((c >>> 24) > 5) img.setRGB(x, y, blend(img.getRGB(x,y), shade(c,f)));
         }
     }
 }
