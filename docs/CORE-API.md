@@ -6,7 +6,7 @@ use the core's shared services instead of each re-inventing waypoints, zones, da
 - API package: `ro.nibiru.core.api` (subproject `plugins/nibiru-core/api`)
 - Implementation: `plugins/nibiru-core/plugin` → one server jar, `NibiruCore-<version>.jar`, which already contains
   the API classes
-- API version: `NibiruCoreApi.API_VERSION = 1` (plugin 0.4.0)
+- API version: `NibiruCoreApi.API_VERSION = 1` (plugin 0.4.1)
 
 Contents: [1. Make a module](#1-make-a-module-step-by-step) · [2. Build against the API](#2-build-against-the-api) ·
 [3. Services](#3-services) · [4. Rules for modules](#4-rules-for-modules) · [5. Files on the server](#5-files-on-the-server)
@@ -58,7 +58,7 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.4.build.64-alpha")
-    compileOnly("ro.nibiru:nibiru-core-api:0.4.0")   // compileOnly: NibiruCore provides it at runtime
+    compileOnly("ro.nibiru:nibiru-core-api:0.4.1")   // compileOnly: NibiruCore provides it at runtime
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }
@@ -198,12 +198,12 @@ choice for modules in this repo.
 
 ```bash
 cd plugins/nibiru-core
-./gradlew :api:publishToMavenLocal      # ~/.m2/repository/ro/nibiru/nibiru-core-api/0.4.0/
+./gradlew :api:publishToMavenLocal      # ~/.m2/repository/ro/nibiru/nibiru-core-api/0.4.1/
 ```
 
 ```kotlin
 repositories { mavenLocal() }
-dependencies { compileOnly("ro.nibiru:nibiru-core-api:0.4.0") }
+dependencies { compileOnly("ro.nibiru:nibiru-core-api:0.4.1") }
 ```
 
 Re-run the publish after every API change.
@@ -406,14 +406,41 @@ Workflow:
 
 1. Copy the repo's `resourcepack/` to `plugins/NibiruCore/resourcepack/base/`. The core creates a minimal base if
    it's missing.
-2. Run `/nibiru pack build`. It merges the base and every contribution into
+2. Run `/nibiru pack build`. It merges the base, every contribution and the included packs (below) into
    `plugins/NibiruCore/resourcepack/build/nibiru-pack.zip` and prints the SHA-1.
-   - On a path clash, the earlier source wins: the base first, then modules in registration order. Clashes are
-     logged.
-   - Only the base may provide root files such as `pack.mcmeta`.
+   - On a path clash, the earlier source wins: the base first, then modules in registration order, then includes.
+     Clashes and skipped sources are logged.
+   - JSON that the client stacks across packs is merged instead: `atlases/*.json`, `font/*.json`, `sounds.json` and
+     `lang/*.json`. For a language key set twice, the earlier source wins.
+   - Only the base may provide root files such as `pack.png`. Its `pack.mcmeta` keeps its description and formats.
 3. Upload the zip to a public https host. Set `resource-pack.url` and `resource-pack.sha1` in `config.yml`, then run
    `/nibiru reload`.
 4. Players get the pack on join. `/nibiru pack` shows the status, and `/nibiru pack send [players]` re-sends it.
+
+**Overlays** (files for some client versions only). Put a `pack.mcmeta` in your folder that declares them; only its
+`overlays.entries` are used, and only `assets/` inside each directory:
+
+```json
+{ "overlays": { "entries": [ { "directory": "overlay_26_3", "min_format": 97, "max_format": 98 } ] } }
+```
+
+- Resource formats: 26.3 clients are 97.1, 26.4 clients are 104.0. `"max_format": 98` includes every 98.x.
+- The entries are added to the base's `pack.mcmeta`. Its supported range only grows, and only if an overlay reaches
+  outside it.
+- If two sources use the same directory name, the later one is renamed (`overlay_26_3_2`) and logged.
+- Names may only contain `A-Z a-z 0-9 . _ -`. Anything else, `.`, `..` and `assets` are refused and logged.
+- Formats up to 64 are cut off: an entry that covers them would need legacy keys in every other entry too.
+
+**Packs from other plugins.** `resource-pack.include` in `config.yml` lists zips or folders, relative to
+`plugins/NibiruCore`. They are merged last, overlays included. The default is BetterModel's generated pack:
+
+```yaml
+resource-pack:
+  include:
+    - ../BetterModel/build.zip     # or ../BetterModel/build with BetterModel's pack-type: folder
+```
+
+A missing one is skipped with a warning. Build again after the other plugin regenerates its pack.
 
 `resource-pack.mode`:
 

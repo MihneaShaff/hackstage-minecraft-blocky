@@ -445,8 +445,8 @@ public final class NibiruCommands implements CommandService {
                             ResourcePackService.BuildResult r = api.resourcePack().build();
                             reply = "<green>Built <white>" + r.files() + "</white> files → <white>" + esc(r.zip().getFileName().toString())
                                     + "</white>\n<gray>sha1: <white><click:copy_to_clipboard:" + r.sha1() + ">" + r.sha1() + "</click></white>"
-                                    + (r.conflicts().isEmpty() ? "" : "\n<yellow>" + r.conflicts().size() + " path clash(es), see console");
-                            r.conflicts().forEach(c -> plugin.getLogger().warning("Pack clash: " + c));
+                                    + (r.conflicts().isEmpty() ? "" : "\n<yellow>" + r.conflicts().size() + " clash(es) or warning(s), see console");
+                            r.conflicts().forEach(c -> plugin.getLogger().warning("Pack build: " + c));
                         } catch (Exception e) {
                             reply = "<red>Pack build failed: " + esc(String.valueOf(e.getMessage()));
                         }

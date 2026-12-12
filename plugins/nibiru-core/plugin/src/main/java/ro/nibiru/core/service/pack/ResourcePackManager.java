@@ -39,6 +39,7 @@ public final class ResourcePackManager implements ResourcePackService, Listener 
     private String sha1 = "";
     private boolean required;
     private String prompt = "";
+    private List<String> include = List.of();
     private boolean warnedIncomplete;
 
     public ResourcePackManager(Plugin plugin) {
@@ -66,6 +67,7 @@ public final class ResourcePackManager implements ResourcePackService, Listener 
         sha1 = c == null ? "" : c.getString("sha1", "").trim().toLowerCase(Locale.ROOT);
         required = c != null && c.getBoolean("required", false);
         prompt = c == null ? "" : c.getString("prompt", "");
+        include = c == null ? List.of() : List.copyOf(c.getStringList("include"));
         warnedIncomplete = false;
         if (!sha1.isEmpty() && !PackBuilder.isSha1(sha1)) {
             plugin.getLogger().warning("resource-pack.sha1 is not a 40-char hex SHA-1; the pack will not be sent");
@@ -89,7 +91,7 @@ public final class ResourcePackManager implements ResourcePackService, Listener 
         try (var in = plugin.getResource("resourcepack-default/pack.mcmeta")) {
             Files.createDirectories(baseFolder());
             if (in != null) Files.copy(in, meta);
-            else Files.writeString(meta, "{\"pack\":{\"description\":\"NIBIRU\",\"pack_format\":75}}\n", StandardCharsets.UTF_8);
+            else Files.writeString(meta, "{\"pack\":{\"description\":\"NIBIRU\",\"min_format\":69,\"max_format\":999}}\n", StandardCharsets.UTF_8);
         } catch (IOException e) {
             plugin.getLogger().warning("Could not create " + meta + ": " + e.getMessage());
         }
@@ -156,6 +158,8 @@ public final class ResourcePackManager implements ResourcePackService, Listener 
         List<PackBuilder.Source> sources = new ArrayList<>();
         sources.add(new PackBuilder.Source("base", baseFolder()));
         for (PackContribution c : contributions()) sources.add(new PackBuilder.Source(c.moduleId(), c.folder()));
+        Path data = plugin.getDataFolder().toPath();
+        for (String s : include) sources.add(new PackBuilder.Source(s, data.resolve(s).normalize()));
         return PackBuilder.build(sources, buildZip());
     }
 
