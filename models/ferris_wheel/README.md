@@ -2,7 +2,7 @@
 
 | Model | Approx. size X × Y × Z (blocks) | Cubes | Bones | Loops |
 |---|---|---:|---:|---|
-| ferris_wheel | 40.7 × 41.4 × 14.6 | 885 | 22 | idle 60 s, fast 20 s |
+| ferris_wheel | 40.7 × 41.4 × 14.6 | 721 | 22 | idle 60 s, fast 20 s |
 
 Place at the old Fun zone wheel centre at ground level, facing north (−Z). The hub is 22 blocks up. The static `fw_base` includes the axle and both mascot faces. The single rotating `fw_wheel` carries all 20 cabins as direct children. Both loops use eight linear 45° segments with equal and opposite cabin rotations.
 
