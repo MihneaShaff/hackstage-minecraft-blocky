@@ -10,7 +10,7 @@ North is up. The diagram omits roofs for legibility. The east wing mirrors the w
 
 Close the arena and finish pending edits. Back up the YAML and data directory. Restore the yard with `/ne backstage restore` and wait for completion. Install the Events JAR and four new [wing models](../models/stage2/README.md#changeover-kit). Reload BetterModel and distribute its regenerated pack. Keep the existing cabin models and lit signs.
 
-On an expanded stage merge `areas`, `floor`, `pieces` and `restricted` from the shipped `stage.yml`. Preserve the live stage flags and snapshots. No new anchors, commands or permissions are required. The backup grows by 15 blocks, twelve at the FOH turn and three above the first runway step. Run `/ne reload`, then `/ne stage build` to restore the previous footprint before capturing the new one. Wait for completion before `/ne backstage build`. Check both status commands. Rehearse restore on a copy, yard first and stage second.
+On an expanded stage merge `areas`, `floor`, `pieces` and `restricted` from the shipped `stage.yml`. Preserve the live stage flags and snapshots. No new anchors, commands or permissions are required. The footprint is the same 202,468 blocks as before the wings. Run `/ne reload`, then `/ne stage build` to restore the previous footprint before capturing the new one. Wait for completion before `/ne backstage build`. Check both status commands. Rehearse restore on a copy, yard first and stage second.
 
 ## Stage wings
 
@@ -24,7 +24,7 @@ Turn north at X -39 or 5, then inward at Z 142 behind the booth. Turn north agai
 
 Enter the riser from the north via the stairs at X −18…−16, Z 71…73. The floor is at Y 83, 50 blocks from the front anchor. Look south between the roof posts. The pink desk on the left controls lighting. The cyan desk on the right controls playback. The delay hang faces north, behind the desks. Work lights under the roof are supplemented by the `worklights` group.
 
-Descend the southwest stairs at X −25…−23, Z 83…85. Turn west to the gate at X −29…−27, Z 87. Right-click the bars. Follow the three-wide, lantern-lit tunnel between X -30 and -26. Its low black roof starts at Y 82 and rises over the junction. At Z 99 to 101 turn east up five covered steps at X -26 to -22 directly onto the B-stage. The stair mouth opens at Y 85 inside the existing crew area. Alternatively continue south to the pit gate at Z 120. Gates close after three seconds on the event clock once the crossing is clear.
+Descend the southwest stairs at X −25…−23, Z 83…85. Turn west to the gate at X −29…−27, Z 87. Right-click the bars. Follow the open three-wide lane between the iron-bar fences at X -30 and -26, lit by sea lanterns, south to the pit gate at Z 120. Gates close after three seconds on the event clock once the crossing is clear.
 
 The pit barrier runs along Z 120. Walk behind it at Y 80. The runway has clearance underneath for crossing the pit. Climb the five steps at X −31…−29, Z 122…126 onto the stage. From the centre walk north on the 5 × 23 runway at X −19…−15, Z 104…126, Y 85. It ends on the 11 × 7 B-stage at X −22…−12, Z 97…103.
 

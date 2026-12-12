@@ -91,6 +91,7 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 21:15 | With 0.7.5: `/ne arena restore`, `/ne backstage restore`, `/ne stage restore` (202,468 blocks) before the plans changed | panel client API |
 | 2026-12-12 21:18 | 15 bbmodels uploaded (`stage_road`, `stage_decks`, `stage_backline`, `stage_call`, `bs_bank`, `bs_energy`, 9 `beraria_*`); 39 drink and prop pack files into `resourcepack/base`; live `stage.yml` and `venue-staff.yml` replaced (old ones kept as `.bak-0.7.5`); `zones.yml` + `fence_*` (6), `beraria_stage`, `beraria_bars`; **NibiruEvents 0.7.6**; restart; `/nebuniru pack build`: 3,431 files, sha1 `146673a0dda993b32d579ba9309cfc7c24ab9fa9` set in NibiruCore `config.yml`; restart | panel client API |
 | 2026-12-12 21:21 | `/ne stage build` (202,483 blocks, 78 models), `/ne backstage build`, `/ne arena build`, `/ne market build`, `/ne fences build`, `/ne beraria build`: all active; `/ne blocks connect` 490; life check 0; brands check 5/5 OK | panel client API |
+| 2026-12-12 21:26 | `/ne stage restore`; live `stage.yml` kept as `stage.yml.bak-0.7.6-tunnel` and replaced with the open fenced crew lane + wings; `/ne reload`; `/ne stage build` (202,468 blocks, 80 models); `/ne blocks connect` 11; life check 0 | panel client API |
 
 - Private access details [REDACTED]
 - Rollback: stop, then restore the tarball above into the volume.
