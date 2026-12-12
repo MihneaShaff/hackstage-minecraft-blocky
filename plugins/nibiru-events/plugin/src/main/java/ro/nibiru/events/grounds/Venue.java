@@ -159,6 +159,7 @@ public abstract class Venue implements Listener {
 
     void button(Location l, float width, float height, String name) {
         target(world.spawn(l, Interaction.class, i -> {
+            if (id.equals("sports")) i.setVisibleByDefault(false);
             i.setInteractionWidth(width);
             i.setInteractionHeight(height);
             i.setResponsive(true);
@@ -167,6 +168,7 @@ public abstract class Venue implements Listener {
 
     TextDisplay label(Location l, String message) {
         var sign = world.spawn(l, TextDisplay.class, d -> {
+            if (id.equals("sports")) d.setVisibleByDefault(false);
             d.text(Text.mm(message));
             d.setBillboard(Display.Billboard.VERTICAL);
             d.setBrightness(new Display.Brightness(15, 15));
