@@ -203,3 +203,210 @@ def mascot():
         im,p = canvas(2*r+1,2*r+1,CLEAR)
         star(p,r,r,r)
         box(b,x,y-r,-24,2*r+1,2*r+1,1,None,north=im,south=im,lit=True)
+
+
+def cloth():
+    for i,k in enumerate('abc'):
+        m,b = start('banner_'+k,(3,9,.25),'Hang from truss')
+        box(b,0,-4,0,48,4,4,'gold')
+        for s in (-1,1):
+            box(b,s*17,-9,0,5,8,3,'ink')
+        im = coast(44,138) if i==1 else texture('fabric',[PLUM,PINK,BLUE][i],44,138)
+        p = ImageDraw.Draw(im)
+        if i!=1:
+            for n in range(7):
+                y = 10+n*19
+                p.polygon([(0,y-9),(22,y+3),(44,y-9),(44,y+2),(22,y+14),(0,y+2)],
+                          [VIOLET,BERRY,PINK,ORANGE,GOLD,SUN,WHITE][n] if i==0 else [CYAN,SEA][n%2])
+            p.ellipse((2,43,41,83),INK)
+            if i==0:
+                planet(p,22,63,12)
+            else:
+                star(p,22,63,16)
+                star(p,22,26,6,WHITE)
+        else:
+            star(p,22,22,12)
+        for x in (1,42):
+            p.line((x,0,x,137),GOLD)
+            for y in range(4,137,6):
+                p.line((x,y,x,y+2),WHITE)
+        p.polygon([(0,123),(0,137),(21,137)],CLEAR)
+        p.polygon([(43,123),(43,137),(23,137)],CLEAR)
+        sail = b.bone(m.name+'_sail',(0,-6,0))
+        box(sail,0,-144,0,44,138,1,None,north=im,south=im)
+        m.animation('idle',6).rotate(sail,cycle(6,0,3,i*2))
+    m,b = start('flag',(2,5,.25),'Base of pole')
+    box(b,-14,0,0,3,78,3,'steel')
+    box(b,-14,76,0,4,4,4,'gold')
+    box(b,-14,0,0,4,8,4,'plum')
+    im,p = canvas(30,21,BERRY)
+    for i,k in enumerate((PINK,ORANGE,SUN)):
+        p.polygon([(0,7*i),(30,7*i-6),(30,7*i+2),(0,7*i+7)],k)
+    planet(p,15,10,7)
+    a = m.animation('idle',2)
+    for i in range(3):
+        part = b.bone(m.name+'_fold'+str(i),(-14+i*10,66,0))
+        img = im.crop((i*10,0,i*10+10,21))
+        box(part,-9+i*10,55,0,10,21,1,None,north=img,south=img.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
+        a.rotate(part,cycle(2,1,13,i*1.6))
+        b = part
+
+
+def signs():
+    texts = [('MAMA,','SUNT','BINE!'),('UNDE-I','BAIA?'),('ÎNCĂ','UNA!'),('N-AM','VOCE!'),
+             ('DĂ-I','BAS!'),('MI-E','FOAME!'),('CÂNT','PE MUT'),('ȘI EU','SUNT','DJ!')]
+    for i,lines in enumerate(texts):
+        m,b = start('placard_'+str(i+1),(1.5,2,.25),'Crowd · '+' '.join(lines))
+        paper,color,trim = [(SUN,INK,BERRY),(CYAN,INK,BLUE),(INK,WHITE,PINK),(PINK,INK,SUN)][i%4]
+        im,p = canvas(24,22,paper)
+        p.line((0,0,23,0),trim)
+        p.line((0,21,23,21),trim)
+        if len(lines)==2:
+            for x in (3,20):
+                star(p,x,18,2,trim)
+            p.line((8,18,16,18),trim)
+        for n,line in enumerate(lines):
+            y = ([1,8,15] if len(lines)==3 else [4,11])[n]
+            label(p,line,12,y,color)
+        box(b,0,0,1,3,24,2,'wood')
+        box(b,0,10,-1,24,22,2,'plum',north=im,south=im)
+
+
+def speaker(w,h,cones=1):
+    im = grille(w,h)
+    p = ImageDraw.Draw(im)
+    r = min((w//cones-2)//2,h//2-1)
+    for i in range(cones):
+        x,y = int(w*(i+.5)/cones),h//2
+        for radius,k in [(r,BLACK),(r-1,SLATE),(r-2,INK),(r*2//3,DARK),(r//3,BLACK)]:
+            p.ellipse((x-radius,y-radius,x+radius-1,y+radius-1),k)
+        p.line((x-r//2,y-r+2,x+1,y-r+2),STEEL)
+        p.line((x-1,y-1,x+1,y-1),VIOLET)
+    return im
+
+
+def sound():
+    for name,w,h,d,n in [('linearray',32,128,32,8),('delay_array',24,64,24,4)]:
+        m,b = start(name,(w/16,h/16,d/16),'Hang above audience')
+        box(b,0,-4,0,w,4,d,'slate')
+        for x in (-w//2+2,w//2-2):
+            box(b,x,-7,0,3,5,d-4,'black')
+        # Bottom enclosures toe down progressively. Continuous rear spine.
+        box(b,0,-h+6,d//2-6,w-10,h-10,5,'ink')
+        for i in range(n):
+            angle = -round(21*(i/(n-1))**2)
+            y = -12-i*(h-27)/(n-1)
+            z = -4+round(8*(i/(n-1))**3)
+            pivot = (0,y,z)
+            rot = (angle,0,0)
+            depth = d-12
+            box(b,0,y-7,z,w-4,14,depth,'black',north=speaker(w-4,14,2),rot=rot)
+            for s in (-1,1):
+                box(b,s*(w/2-2),y-6,z,3,12,depth-2,'slate',rot=rot,pivot=pivot)
+                box(b,s*(w/2-2),y+1,z-1,4,2,depth-3,'ink',rot=rot,pivot=pivot)
+            box(b,0,y-5,z-depth/2,4,2,1,'cyan' if i%4==0 else 'violet',lit=True,rot=rot,pivot=pivot)
+    m,b = start('sub',(3,2,2),'Dual front-loaded sub')
+    box(b,0,1,0,46,30,30,'black',east=grille(30,30),west=grille(30,30))
+    box(b,0,5,-15,44,22,2,'ink',north=speaker(44,22,2))
+    for y in (0,28):
+        box(b,0,y,0,48,4,31,'slate')
+        box(b,0,y+1,-15,40,2,2,'black')
+    for s in (-1,1):
+        for y in (3,25):
+            box(b,s*22,y,0,4,4,29,'dark')
+        box(b,s*23,12,0,2,8,13,'ink')
+        box(b,s*23,15,0,2,2,10,'steel')
+    box(b,0,2,-15.5,7,2,1,'pink',lit=True)
+    m,b = start('monitor',(1.5,1,1),'Stage lip · aim at DJ')
+    box(b,0,0,0,24,4,16,'black')
+    box(b,0,4,0,22,11,11,'dark',rot=(38,0,0),north=speaker(22,11,2))
+    for s in (-1,1):
+        box(b,s*11,2,3,2,10,8,'slate')
+    box(b,0,1,-7,9,1,2,'cyan',lit=True)
+
+
+def console(w,d,lighting):
+    im,p = canvas(w,d,DARK)
+    for i,x in enumerate(range(1,w-2,4)):
+        hue = ([PINK,ORANGE,SUN,CYAN] if lighting else [CYAN,BLUE,VIOLET,WHITE])[i//3%4]
+        p.rectangle((x,1,x+2,3),hue)
+        p.line((x+1,5,x+1,d-3),BLACK)
+        y = 5+i*7%(d-7)
+        p.line((x,y,x+2,y),WHITE)
+        p.line((x,d-2,x+2,d-2),hue)
+    return im
+
+
+def display(w,h,lighting):
+    im,p = canvas(w,h,BLACK)
+    if lighting:
+        for i,k in enumerate((PINK,ORANGE,CYAN,VIOLET)):
+            x = 1+i*(w-1)//4
+            p.rectangle((x,1,x+2,h-2),PLUM)
+            p.rectangle((x,1+i%(h-2),x+2,h-2),k)
+    else:
+        for i in range(w-2):
+            a = (i*3+i//2)%(h//2)
+            p.line((i+1,h//2-a,i+1,h//2+a),CYAN if i<w//2 else PINK)
+    return im
+
+
+def desks():
+    for lighting in (True,False):
+        m,b = start('desk_'+('light' if lighting else 'sound'),(4,1.5,1.5),'Front of house · operator at −Z')
+        for s in (-1,1):
+            box(b,24*s,0,0,10,12,19,'dark',north=grille(10,12))
+            box(b,24*s,0,0,12,2,21,'slate')
+            box(b,30*s,10,0,4,6,24,'violet' if lighting else 'blue')
+        box(b,0,10,0,60,4,23,'black')
+        box(b,0,14,-3,56,1,16,'slate',up=console(56,16,lighting))
+        box(b,0,13,9,55,4,5,'dark')
+        n = 3 if lighting else 2
+        for j in range(n):
+            x = (j-(n-1)/2)*18
+            box(b,x,16,9,17,8,2,'slate',rot=(10,0,0))
+            box(b,x,17,8,15,6,1,'black',north=display(15,6,lighting),lit=True,rot=(10,0,0))
+        for i in range(14):
+            box(b,-26+4*i,15,-9+i*3%7,3,1,2,'white' if i%4 else 'pink')
+        for x in (-26,26):
+            box(b,x,15,2,3,2,3,'gold')
+        box(b,0,11,-11.5,48,1,1,'pink' if lighting else 'cyan',lit=True)
+    m,b = start('dj_booth',(7,3,3),'Decks · DJ at +Z')
+    box(b,0,1,0,106,22,42,'ink',south=grille(106,22))
+    for y in (0,22):
+        box(b,0,y,0,112,3,48,'slate')
+    im,p = canvas(104,18,BLACK)
+    for x in range(2,104,4):
+        h = 3+int(5+5*math.sin(x*.45))
+        p.rectangle((x,16-h,x+1,16),VIOLET)
+        p.line((x,16-h,x+1,16-h),PINK)
+    wordmark(p,52,8,2)
+    box(b,0,3,-23,104,18,2,'black',north=im,lit=True)
+    for s in (-1,1):
+        box(b,s*54,3,-21,3,19,3,'cyan',lit=True)
+        box(b,s*46,25,-9,14,5,12,'dark')
+        box(b,s*46,30,-9,15,18,14,'black',south=speaker(15,18),north=grille(15,18))
+        box(b,s*46,31,-16,6,1,1,'pink',lit=True)
+        x = s*25
+        box(b,x,25,8,22,3,25,'black',up=console(22,25,True))
+        jog,p = canvas(16,16,DARK)
+        for r,k in [(8,SLATE),(7,BLACK),(5,PINK),(4,INK),(2,WHITE)]:
+            p.ellipse((8-r,8-r,7+r,7+r),k)
+        p.line((9,4,12,1),CYAN)
+        box(b,x,28,8,16,2,16,'slate',up=jog)
+        for j in range(4):
+            box(b,x-8+5*j,28,18,3,1,2,['pink','gold','blue','cyan'][j],lit=True)
+        # Routed patch leads along the back of each player.
+        for j in range(2):
+            z = -8-3*j
+            box(b,s*(25+j*3),25,z/2-1,1,1,abs(z),'black')
+            box(b,s*17,25,z,17+6*j,1,1,'black')
+            box(b,s*(9-3*j),25,z/2-1,1,1,abs(z),'black')
+    box(b,0,25,9,23,4,24,'dark',up=console(23,24,False))
+    for i in range(5):
+        box(b,-9+i*4,29,12+i*4%7,3,1,2,'steel')
+    box(b,0,25,-15,5,9,5,'steel')
+    box(b,0,33,-12,24,1,13,'slate',up=grille(24,13))
+    lid,p = canvas(24,13,DARK)
+    planet(p,12,6,5)
+    box(b,0,34,-18,24,13,2,'steel',rot=(-10,0,0),north=lid,south=display(24,13,False))
