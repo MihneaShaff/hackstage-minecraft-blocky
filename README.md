@@ -161,6 +161,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 - [Food Corner stalls and free orders](docs/FOOD-COURT.md)
 - [Lunapark rides (Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride) and the roller rink](docs/RIDES.md)
 - [Resort food counters and partner fences](docs/RESORT.md)
+- [Beraria: alcohol-free bars, a small concert stage with a house band, tables and guests](docs/BERARIA.md)
 
 ## Repo layout
 | Path | What |

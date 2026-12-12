@@ -8,7 +8,7 @@ import java.time.ZoneId;
 import java.util.UUID;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-/** Cooldowns cross midnight, daily allowances do not. */
+/** Cooldowns cross midnight, daily allowances do not. Shared by the grounds venues and the Beraria bars. */
 public final class Limit {
     private final YamlConfiguration data = new YamlConfiguration();
     private final File file;
