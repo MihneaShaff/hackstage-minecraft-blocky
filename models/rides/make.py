@@ -511,6 +511,35 @@ def drop():
 
 
 
+def bumper():
+    for i, c in enumerate(('coral', 'ice', 'gold', 'mint', 'pink')):
+        b = model('bumper_car'+('_'+c if i else ''))
+        # Rubber skirt centred on the collision circle. Round off all four corners.
+        for j in range(8):
+            radial(b, j*45, (0, 3+j%2*.2, -9.5), (9, 5, 3), 'ink')
+            radial(b, j*45, (0, 3, -11), (8, 1, 1), c, 15)
+        box(b, (0, 3, 0), (15, 6, 15), c)
+        box(b, (0, 7, 0), (11, 2, 10), 'ink')
+        box(b, (0, 12, 6), (12, 11, 3), c)
+        box(b, (0, 15, 5), (10, 5, 3), 'violet')
+        box(b, (0, 7, -7), (15, 5, 6), c, rot=(-12, 0, 0))
+        box(b, (0, 11, -7), (2, 6, 2), 'gold', rot=(22.5, 0, 0))
+        box(b, (0, 14, -6), (8, 2, 3), 'ink')
+        box(b, (0, 14.5, -6), (3, 2, 4), c)
+        for s in SIDES:
+            box(b, (s*7, 7, 0), (4, 6, 12), c)
+            box(b, (s*7, 10, 0), (3, 2, 11), 'milk')
+            box(b, (s*5, 7, -10), (4, 2, 2), 'milk', 15)
+            box(b, (s*4, 9, 8), (3, 3, 2), 'coral', 15)
+        box(b, (0, 42, 9), (1, 74, 1), 'gold')
+        box(b, (0, 17, 9), (3, 13, 3), 'ink')
+        box(b, (0, 76, 9), (3, 7, 3), 'gold')
+        box(b, (0, 70, 9), (4, 4, 4), c, 15)
+        box(b, (4, 65, 9), (8, 5, 2), c)
+        save(b, 'car floor', 'driver yaw', '(0, 0.5, 0)', 60, (28, 12))
+
+
+
 def catalogue():
     path = HERE / 'README.md'
     intro = path.read_text().split('<!-- catalogue -->')[0]
@@ -526,4 +555,5 @@ if __name__ == '__main__':
     carousel()
     swing()
     drop()
+    bumper()
     catalogue()

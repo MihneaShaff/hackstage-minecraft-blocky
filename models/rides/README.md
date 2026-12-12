@@ -32,6 +32,10 @@ Rotate the crown by −spinAngle about Y. For a = 2πi/12 + spinAngle, the pivot
 
 D = A + (0.5, 0, 0.5). The crown includes the full mast. Place the ring at D + (0, drop.at(t), 0). For i = 0…7, a = 2πi/8. Riders face radially outward. Ring seat tops rise from Y 80.6 to 116.6. Both models retain yaw 180.
 
+## Bumpers · up to 8 bodies + 8 mounts
+
+Place at A + (car.x, 0, car.z), yaw car.yaw. BumperCars.place is 0.5 above the model origin. Use the same model for NPCs without mounts. Base colour coral, then ice, gold, mint, pink. The pickup is built in, beneath the Y 85 grid. The bumper list removes only the generator's overlapping parked cars and end rods. Save their floor cells as BumperPhysics.blocked if retaining those obstacles and show parked cars there, or rebuild the arena scan after clearing to use an open arena. Never leave invisible collision cells.
+
 <!-- catalogue -->
 | ID and preview | Origin | Axis / animation | Seat offsets (blocks) | X × Y × Z (blocks) | Cubes |
 |---|---|---|---|---|---:|
@@ -61,3 +65,8 @@ D = A + (0.5, 0, 0.5). The crown includes the full mast. Place the ring at D + (
 | [rides_swing_chair](preview/rides_swing_chair.png) | pivotAt | local −Z roll, tangent yaw | (0, −√53, 0) + 0.05 world Y | 1.125 × 7.624 × 1.000 | 14 |
 | [rides_drop_tower_gondola](preview/rides_drop_tower_gondola.png) | D + lift | +Y, no yaw change | 8 × (4.3 cos a, 0.6, 4.3 sin a) | 9.600 × 1.938 × 9.600 | 104 |
 | [rides_drop_tower_crown](preview/rides_drop_tower_crown.png) | D | fixed | — | 5.000 × 43.469 × 5.000 | 71 |
+| [rides_bumper_car](preview/rides_bumper_car.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
+| [rides_bumper_car_ice](preview/rides_bumper_car_ice.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
+| [rides_bumper_car_gold](preview/rides_bumper_car_gold.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
+| [rides_bumper_car_mint](preview/rides_bumper_car_mint.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
+| [rides_bumper_car_pink](preview/rides_bumper_car_pink.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |

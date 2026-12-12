@@ -115,3 +115,5 @@ The carousel replacement includes the raised block deck in its swap. The new dis
 The chair swing uses one rotating crown with a patterned mast and twelve pivoted chair models. SwingRide controls the outward tilt. Each chair contains its own pair of cutout chains.
 
 The drop tower swap covers both the iron lattice and the parked ring. The replacement mast and beacon are one fixed body. Move the complete eight-seat ring vertically with RideMath.Drop.
+
+For bumper cars, decide whether to retain parked obstacles before constructing BumperCars. The optional car swap leaves the hall intact. Powered cars carry their own roof contact and pennant.
