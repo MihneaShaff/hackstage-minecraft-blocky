@@ -10,7 +10,7 @@ Pterodactyl server `blocky`, short id `f99886a5` (UUID `f99886a5-5b9b-4e36-86ff-
 | 26.3 clients | ViaBackwards **5.13.0** (+ ViaVersion 5.13.0) | lets 26.3 players join the 26.4 server |
 | Blocked clients | everything below 26.3 (`block-versions: ["<26.3"]`) | only 26.3 and 26.4 are supported, and old protocols are exploitable |
 | Building | FastAsyncWorldEdit **2.16.4-SNAPSHOT+5c61522**, the official CI build of 26.4 PR [#3761](https://github.com/IntellectualSites/FastAsyncWorldEdit/pull/3761) (`d956425`) | the team chose FAWE. No FAWE release supports 26.4 yet; swap in the official release once #3761 ships |
-| Helpers | NibiruCore **0.2.1** (this repo, `plugins/nibiru-core`), compiled against the 26.4 API and the WorldEdit 7.4.6 API | anchor, waypoints, blueprints, structure generators |
+| Helpers | NibiruCore **0.3.1** (this repo, `plugins/nibiru-core`), compiled against the 26.4 API and the WorldEdit 7.4.6 API | anchor, waypoints, blueprints, structure generators |
 
 The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`. Only bump the build on purpose, after testing it.
 
@@ -42,6 +42,10 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 10:30 | NibiruCore 0.3.0 (`12d15b8d…7a59`); 0.2.1 archived. `nibiru gen site scan`: 76,807 blocks in the site volume = stage v1 only (no teammate builds) | console via Wings |
 | 2026-12-12 10:30 | `nibiru gen site paste`: v1 stage box cleared, 1,486,024 blocks in 3.7 s, 1,297 display props. 7/7 `execute if block` checks passed (anchor, Ferris hub, chess, spleef, big top, sea, swirl). Zone waypoints added to `waypoints.yml` | console via Wings |
 | 2026-12-12 10:34 | NibiruCore 0.3.1 (`c9cfc8d8…2b05`): beach/sea fix. Re-paste: 1,750,530 blocks in 8.3 s; props removed 1,297 / spawned 1,297 (regeneration is idempotent) | console via Wings |
+| 2026-12-12 11:17 | ItemsAdder 4.0.18 (Garden build) + ProtocolLib 5.5.0-SNAPSHOT on 26.4 → IA fails (`NoSuchMethodError GsonComponentSerializer$Builder.legacyHoverEventSerializer`; its FastNbt NMS table stops at 26.3). Plugins backup `blocky-plugins-pre-ia-20261212T111730Z.tar.gz`. Allocation 100.86.240.33:**7009** added to blocky for pack hosting | console via Wings |
+| 2026-12-12 11:22–11:24 | Test boots on Paper 26.3-273 (IA: "server version not supported") and 26.2-135 (NibiruCore: api-version 26.3 unsupported). Backups: `blocky-pre-263-20261212T112220Z.tar.gz`, `blocky-world-264-20261212T112220Z/`, `blocky-configs-264-20261212T112402Z/`; the 26.2 tree is in `blocky-discarded-262-*` | |
+| 2026-12-12 11:25 | Team decision: stay on 26.4. Back to Paper **26.4-64** (fill API sha256 verified), 26.4 configs + world restored from backup, FAWE PR3761 restored, panel vars 26.4/64 + Wings sync | |
+| 2026-12-12 11:29–11:40 | ItemsAdder 5.0.0-beta-9 (`c9e1d8be…`): needs NativePackets; NativePackets 0.1.16 (sha256 verified, also with a local 26.4 descriptor) refuses the runtime ("NOT SUPPORTED"); IA 5 hits the same `legacyHoverEventSerializer` error. Both archived; the server shut down after the failure, then restarted clean. World checks 7/7 + props present | console via Wings |
 
 ## Access notes
 
