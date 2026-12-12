@@ -66,4 +66,13 @@ class LinkTokensTest {
         assertEquals(321, total);
         assertEquals(3, s.length()); // 256 + 64 + 1
     }
-}
+
+    @Test
+    void hudDigitsUseTheDefaultFont() {
+        var amount = net.kyori.adventure.text.Component.text("1.250");
+        var hud = PointsHud.hud(PointsHud.spaces(40), amount);
+        // The coin part carries nibiru:hud; the amount must not inherit it (nibiru:hud has no digits).
+        assertEquals(net.kyori.adventure.key.Key.key("nibiru", "hud"), hud.children().get(0).font());
+        assertEquals(net.kyori.adventure.key.Key.key("minecraft", "default"), hud.children().get(1).font());
+        assertEquals(null, hud.font());
+    }}
