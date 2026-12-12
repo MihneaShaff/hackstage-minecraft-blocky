@@ -45,6 +45,9 @@ import ro.nibiru.events.api.campaign.ObjectiveType;
 import ro.nibiru.events.api.zone.ZoneService;
 import ro.nibiru.events.campaign.SimpleCampaignService;
 import ro.nibiru.events.life.LifeService;
+import ro.nibiru.events.fixture.model.FixtureModels;
+import ro.nibiru.events.screen.ScreenService;
+import ro.nibiru.events.screen.Slides;
 import ro.nibiru.events.points.PointsService;
 import ro.nibiru.events.util.EventClock;
 import ro.nibiru.events.util.Frames;
@@ -61,6 +64,10 @@ public final class ActivationService implements Listener {
 
     static final String OWNER = "activation";
 
+    private static final java.util.Set<String> BOOTHS = java.util.Set.of(
+            "demo-bulbuc", "demo-transilvampira", "demo-emagie", "demo-ladita", "demo-opa");
+    private final FixtureModels booths;
+    private final ScreenService screens;
     private final Plugin plugin;
     private final Logger logger;
     private final ZoneService zones;
@@ -70,6 +77,7 @@ public final class ActivationService implements Listener {
     private final ZoneId timezone;
     private final Map<String, Activation> activations = new LinkedHashMap<>();
     private final Map<String, Stand> stands = new HashMap<>();
+    private final List<Game> results = new ArrayList<>();
     private final Map<String, Game> running = new HashMap<>();
     private final Map<UUID, Route> routes = new HashMap<>();
     private final Map<String, Map<UUID, Plays>> plays = new HashMap<>();
@@ -98,7 +106,9 @@ public final class ActivationService implements Listener {
     }
 
     public ActivationService(Plugin plugin, ZoneService zones, PointsService points, SimpleCampaignService campaigns,
-                             AnalyticsService analytics, ZoneId timezone) {
+                             AnalyticsService analytics, ZoneId timezone, FixtureModels booths, ScreenService screens) {
+        this.booths = booths;
+        this.screens = screens;
         this.plugin = plugin;
         this.logger = plugin.getLogger();
         this.zones = zones;
@@ -214,6 +224,8 @@ public final class ActivationService implements Listener {
             game.cleanup();
         }
         running.clear();
+        results.forEach(Game::cleanup);
+        results.clear();
         for (Stand stand : stands.values()) {
             stand.entities.forEach(e -> {
                 forget(e);
@@ -221,6 +233,7 @@ public final class ActivationService implements Listener {
             });
         }
         stands.clear();
+        booths.closeAll();
     }
 
     private void tick() {
@@ -268,29 +281,33 @@ public final class ActivationService implements Listener {
     private Stand spawnStand(Activation a, Location base) {
         Stand stand = new Stand();
         stand.base = base;
+        if (BOOTHS.contains(a.brand())) {
+            booths.place(a.id(), "stand_" + a.brand().substring(5), base);
+        }
         String brandName = brands.apply(a.brand()).map(b -> b[0]).orElse("");
         String color = brands.apply(a.brand()).map(b -> b[1]).orElse("#ff5fb0");
         StringBuilder text = new StringBuilder();
         if (!brandName.isEmpty()) {
             text.append("<color:").append(color).append("><b>").append(Text.escape(brandName)).append("</b></color>\n");
         }
-        text.append("<white>").append(a.name()).append("</white>\n<gray>Click pe stand ca să joci</gray>");
+        text.append("<white>").append(a.name()).append("</white>\n<gray>Click pe stand ca sa joci</gray>");
         if (a.points() > 0) {
-            text.append("\n<gold>până la ").append(a.points()).append(" ").append(points.unit()).append("</gold>");
+            text.append("\n<gold>pana la ").append(a.points()).append(" ").append(points.unit()).append("</gold>");
         }
-        stand.sign = base.getWorld().spawn(base.clone().add(0, 3.1, 0), TextDisplay.class, d -> {
+        stand.sign = base.getWorld().spawn(Frames.offset(base, 0, 0.19, 0.56), TextDisplay.class, d -> {
             d.text(Text.mm(text.toString()));
             d.setBillboard(Display.Billboard.VERTICAL);
             d.setBackgroundColor(Color.fromARGB(180, 18, 10, 31));
             d.setShadowed(true);
             d.setLineWidth(200);
+            d.setTransformation(Game.scaled(0.65f));
             Props.tag(d, OWNER);
         });
         stand.entities.add(stand.sign);
         ItemStack propItem = LifeService.item(a.prop()).orElse(new ItemStack(Material.JUKEBOX));
-        ItemDisplay prop = base.getWorld().spawn(base.clone().add(0, 1.0, 0), ItemDisplay.class, d -> {
+        ItemDisplay prop = base.getWorld().spawn(base.clone().add(0, 1.41, 0), ItemDisplay.class, d -> {
             d.setItemStack(propItem);
-            d.setTransformation(Game.scaled(1.2f));
+            d.setTransformation(Game.scaled(0.75f));
             d.setBrightness(new Display.Brightness(15, 15));
             Props.tag(d, OWNER);
         });
@@ -307,6 +324,7 @@ public final class ActivationService implements Listener {
     }
 
     private void despawn(String activationId) {
+        booths.remove(activationId);
         Stand stand = stands.remove(activationId);
         if (stand != null) {
             stand.entities.forEach(e -> {
@@ -360,7 +378,7 @@ public final class ActivationService implements Listener {
         Game game = running.get(route.activation());
         if (game != null) {
             if (!game.player.equals(player)) {
-                player.sendActionBar(Text.mm("<gray>Ocupat: joacă <white>" + game.player.getName() + "</white>. Urmezi tu!</gray>"));
+                player.sendActionBar(Text.mm("<gray>Ocupat: joaca <white>" + game.player.getName() + "</white>. Urmezi tu!</gray>"));
                 return true;
             }
             game.click(route.target(), left);
@@ -395,13 +413,24 @@ public final class ActivationService implements Listener {
         if (game == null) {
             return Optional.of("tip necunoscut");
         }
+        results.removeIf(previous -> {
+            if (!previous.activation.id().equals(a.id())) return false;
+            previous.cleanup();
+            return true;
+        });
         running.put(a.id(), game);
+        // Keep the large start target out of the way of the dials and products.
+        if (stand != null && !a.type().equals("clicker") && !a.type().equals("reaction")) {
+            for (Entity entity : stand.entities) {
+                if (entity instanceof Interaction || entity instanceof ItemDisplay) player.hideEntity(plugin, entity);
+            }
+        }
         if (!a.howTo().isEmpty()) {
             a.howTo().forEach(line -> player.sendMessage(Text.prefixed(line)));
         }
         String paid = paidStatus(player.getUniqueId(), a).orElse(null);
         if (paid != null) {
-            player.sendMessage(Text.prefixed("<gray>" + paid + " Poți juca, dar fără puncte.</gray>"));
+            player.sendMessage(Text.prefixed("<gray>" + paid + " Poti juca, dar fara puncte.</gray>"));
         }
         game.begin();
         analytics.track("activare.start", player.getUniqueId(), Map.of("activare", a.id(), "brand", a.brand()));
@@ -421,7 +450,7 @@ public final class ActivationService implements Listener {
         if (p.lastPaid != null) {
             Duration left = Duration.between(EventClock.now(), p.lastPaid.plus(a.cooldown()));
             if (!left.isNegative() && !left.isZero()) {
-                return Optional.of("Mai ai de așteptat " + Math.max(1, left.toMinutes()) + " min pentru puncte aici.");
+                return Optional.of("Mai ai de asteptat " + Math.max(1, left.toMinutes()) + " min pentru puncte aici.");
             }
         }
         return Optional.empty();
@@ -433,6 +462,8 @@ public final class ActivationService implements Listener {
         Player player = game.player;
         int earned = 0;
         if (player.isOnline()) {
+            Stand stand = stands.get(a.id());
+            if (stand != null) stand.entities.forEach(entity -> player.showEntity(plugin, entity));
             boolean paid = paidStatus(player.getUniqueId(), a).isEmpty();
             int worth = a.pointsFor(score);
             player.showTitle(net.kyori.adventure.title.Title.title(
@@ -452,12 +483,20 @@ public final class ActivationService implements Listener {
             }
             if (score > 0) {
                 campaigns.progress(player, ObjectiveType.INTERACT, a.id());
+                if ((score >= 1 || a.type().equals("safe")) && BOOTHS.contains(a.brand())) {
+                    String key = a.brand().substring(5);
+                    screens.takeOver("brand-" + key, new Slides.Slide("image",
+                            Map.of("file", "brands/" + key + "-3.png"), Duration.ofSeconds(3)));
+                }
             }
         }
         analytics.track("activare.final", player.getUniqueId(), Map.of("activare", a.id(), "brand", a.brand(),
                 "scor", Math.round(score * 100) / 100.0, "puncte", earned));
         // Leave the result on screen for a moment, then clear the game's props.
-        Bukkit.getScheduler().runTaskLater(plugin, game::cleanup, 40L);
+        results.add(game);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (results.remove(game)) game.cleanup();
+        }, 40L);
     }
 
     Color brandColor(String brandId) {

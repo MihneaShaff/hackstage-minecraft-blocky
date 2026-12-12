@@ -186,6 +186,12 @@ final class IntroPlayer implements Listener {
         player.teleport((Location) back[0]);
     }
 
+    void stopArea(String id) {
+        for (Run run : List.copyOf(running.values())) {
+            if (run.area.id().equals(id)) finish(run, false);
+        }
+    }
+
     void stopAll() {
         for (Run run : List.copyOf(running.values())) {
             finish(run, false);

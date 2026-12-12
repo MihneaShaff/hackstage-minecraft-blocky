@@ -78,6 +78,7 @@ public final class ScreenService implements Listener {
         final int height;
         final List<Slides.Slide> playlist;
         final int fps;
+        final boolean doubleSided;
         final TileRenderer[] tiles;
         final MapView[] views;
         final List<ItemFrame> frames = new ArrayList<>();
@@ -91,7 +92,7 @@ public final class ScreenService implements Listener {
         Slides.Slide override;
         Instant overrideStarted;
 
-        Screen(String id, String anchor, double[] offset, int width, int height, List<Slides.Slide> playlist, int fps) {
+        Screen(String id, String anchor, double[] offset, int width, int height, List<Slides.Slide> playlist, int fps, boolean doubleSided) {
             this.id = id;
             this.anchor = anchor;
             this.offset = offset;
@@ -99,6 +100,7 @@ public final class ScreenService implements Listener {
             this.height = height;
             this.playlist = playlist;
             this.fps = fps;
+            this.doubleSided = doubleSided;
             this.tiles = new TileRenderer[width * height];
             this.views = new MapView[width * height];
             this.canvas = new BufferedImage(width * 128, height * 128, BufferedImage.TYPE_INT_ARGB);
@@ -187,7 +189,7 @@ public final class ScreenService implements Listener {
             playlist.add(new Slides.Slide("pulse", Map.of("text", "NIBIRU"), Duration.ofSeconds(10)));
         }
         int fps = Math.max(1, Math.min(maxFps, section.getInt("fps", 2)));
-        var screen = new Screen(id, anchor, offset, width, height, List.copyOf(playlist), fps);
+        var screen = new Screen(id, anchor, offset, width, height, List.copyOf(playlist), fps, section.getBoolean("double-sided", id.startsWith("brand-")));
         screen.stageOnly = section.getBoolean("stage-only");
         return screen;
     }
@@ -275,7 +277,7 @@ public final class ScreenService implements Listener {
         Location at = Frames.offset(base.get(), screen.offset);
         boolean wanted = Props.anyPlayerNear(at, viewDistance) && Props.loaded(at);
         screen.frames.removeIf(frame -> !frame.isValid());
-        if (wanted && screen.frames.size() < screen.tiles.length) {
+        if (wanted && screen.frames.size() < screen.tiles.length * (screen.doubleSided ? 2 : 1)) {
             despawn(screen);
             spawn(screen, at);
             screen.dirty = true;
@@ -285,14 +287,26 @@ public final class ScreenService implements Listener {
     }
 
     private void spawn(Screen screen, Location base) {
-        float yaw = base.getYaw();
-        BlockFace face = Frames.face(yaw);
-        Vector viewerRight = Frames.right(yaw).multiply(-1);
+        BlockFace face = Frames.face(base.getYaw());
+        // Both faces share the same maps. Reverse tile positions, never the pixels in a tile.
+        Vector right = new Vector(face.getModZ(), 0, -face.getModX());
+        spawnFace(screen, base, face, right, false);
+        if (screen.doubleSided) {
+            spawnFace(screen, base.clone().subtract(face.getDirection().multiply(2)),
+                    face.getOppositeFace(), right, true);
+        }
+    }
+
+    static int column(int col, int width, boolean rear) {
+        return (rear ? width - 1 - col : col) - width / 2;
+    }
+
+    private void spawnFace(Screen screen, Location base, BlockFace face, Vector viewerRight, boolean rear) {
         for (int row = 0; row < screen.height; row++) {
             for (int col = 0; col < screen.width; col++) {
                 int index = row * screen.width + col;
                 Location at = base.clone()
-                        .add(viewerRight.clone().multiply(col - screen.width / 2))
+                        .add(viewerRight.clone().multiply(column(col, screen.width, rear)))
                         .add(0, screen.height - 1 - row, 0);
                 Location block = at.getBlock().getLocation();
                 ItemStack map = new ItemStack(Material.FILLED_MAP);

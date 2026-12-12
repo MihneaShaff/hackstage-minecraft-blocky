@@ -159,11 +159,24 @@ public final class Slides {
         BufferedImage logoImage = logo.isFile() ? cached(logo) : null;
         String tagline = slide.string("tagline", "");
         if (logoImage != null) {
-            int half = canvas.getHeight() * 3 / 5;
-            BufferedImage top = canvas.getSubimage(border, border, canvas.getWidth() - 2 * border, half - border);
-            blitFit(top, logoImage);
-            BufferedImage bottom = canvas.getSubimage(border, half, canvas.getWidth() - 2 * border, canvas.getHeight() - half - border);
-            PixelFont.drawCentered(bottom, tagline.isEmpty() ? name : tagline, 0xFFF5F1EA, scale(accent, 0.1), 5);
+            int w = canvas.getWidth() - 2 * border;
+            int h = canvas.getHeight() - 2 * border;
+            BufferedImage panel = canvas.getSubimage(border, border, w, h);
+            int[] inks = {scale(accent, 0.12), scale(accent, 0.17), scale(accent, 0.22), scale(accent, 0.27)};
+            for (int y = 0; y < h; y++) {
+                for (int x = 0; x < w; x++) {
+                    panel.setRGB(x, y, inks[((x + y / 2) / 32) % inks.length]);
+                }
+            }
+            int badge = w * 2 / 5;
+            blitFit(panel.getSubimage(0, 0, badge, h), logoImage);
+            int split = tagline.isEmpty() ? h : h * 3 / 5;
+            PixelFont.drawCentered(panel.getSubimage(badge, 0, w - badge, split), name, accent, 0xFF211637, 10);
+            if (!tagline.isEmpty()) {
+                BufferedImage strip = panel.getSubimage(badge, split, w - badge, h - split);
+                fill(strip, 0xFF211637);
+                PixelFont.drawCentered(strip, tagline, 0xFFF5F1EA, 0, 6);
+            }
         } else {
             String body = tagline.isEmpty() ? name : name + "\n" + tagline;
             BufferedImage inner = canvas.getSubimage(border, border, canvas.getWidth() - 2 * border, canvas.getHeight() - 2 * border);
