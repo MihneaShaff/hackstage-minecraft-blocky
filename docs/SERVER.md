@@ -88,6 +88,9 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 21:00 | **NibiruEvents 0.7.4** (Lunapark rides and roller rink); live `zones.yml` + `ride_wheel`, `ride_carousel`, `ride_drop`, `ride_bumper`, `ride_coaster`, `ride_swing`, `ride_rink`; `rides.yml` written on start; restart; `/ne rides status`: all 7 open; life check 0 | panel client API |
 | 2026-12-12 21:04 | `world/datapacks/nibiru-resort/.../resort.json`: grass `#b4ff5e`, leaves `#9cff48`; restart; checked `nibiru:resort` at 0 80 0 | panel client API |
 | 2026-12-12 21:07 | **NibiruEvents 0.7.5** (`/ne blocks connect`); restart; `/ne blocks connect`: 3,184 panes, bars, fences and walls connected | panel client API |
+| 2026-12-12 21:15 | With 0.7.5: `/ne arena restore`, `/ne backstage restore`, `/ne stage restore` (202,468 blocks) before the plans changed | panel client API |
+| 2026-12-12 21:18 | 15 bbmodels uploaded (`stage_road`, `stage_decks`, `stage_backline`, `stage_call`, `bs_bank`, `bs_energy`, 9 `beraria_*`); 39 drink and prop pack files into `resourcepack/base`; live `stage.yml` and `venue-staff.yml` replaced (old ones kept as `.bak-0.7.5`); `zones.yml` + `fence_*` (6), `beraria_stage`, `beraria_bars`; **NibiruEvents 0.7.6**; restart; `/nebuniru pack build`: 3,431 files, sha1 `146673a0dda993b32d579ba9309cfc7c24ab9fa9` set in NibiruCore `config.yml`; restart | panel client API |
+| 2026-12-12 21:21 | `/ne stage build` (202,483 blocks, 78 models), `/ne backstage build`, `/ne arena build`, `/ne market build`, `/ne fences build`, `/ne beraria build`: all active; `/ne blocks connect` 490; life check 0; brands check 5/5 OK | panel client API |
 
 - macOS privacy blocks reading the panel client key on the Desktop, so power and console go through the **Wings API on the host** (`127.0.0.1:81`, node token from `/etc/pterodactyl/config.yml`, read on the host and never copied).
 - Rollback: stop, then restore the tarball above into the volume.
