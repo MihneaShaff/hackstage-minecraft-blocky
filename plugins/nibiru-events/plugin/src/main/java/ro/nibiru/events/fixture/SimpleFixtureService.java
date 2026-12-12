@@ -27,6 +27,7 @@ import ro.nibiru.events.api.fixture.FixtureService;
 import ro.nibiru.events.api.fixture.FixtureType;
 import ro.nibiru.events.api.zone.ZoneService;
 import ro.nibiru.events.fixture.model.FixtureModels;
+import ro.nibiru.events.fx.FxRuntime;
 
 /**
  * Echipamentele din {@code fixtures.yml} si driverele lor. Format (docs/STAGE-FX.md):
@@ -45,7 +46,9 @@ public final class SimpleFixtureService implements FixtureService {
     private static final Set<String> RESERVED = Set.of(
             "type", "anchor", "offset", "groups", "group", "model", "animations", "count", "from", "to");
 
-    private final Plugin plugin;
+    private final FxRuntime runtime;
+    private boolean flip;
+    private final Presets presets = new Presets();
     private final Logger logger;
     private final ZoneService zones;
     private final FixtureModels models;
@@ -56,7 +59,7 @@ public final class SimpleFixtureService implements FixtureService {
     private final Set<String> warned = new HashSet<>();
 
     public SimpleFixtureService(Plugin plugin, ZoneService zones, FixtureModels models) {
-        this.plugin = plugin;
+        runtime = new FxRuntime(plugin);
         this.logger = plugin.getLogger();
         this.zones = zones;
         this.models = models;
@@ -64,11 +67,17 @@ public final class SimpleFixtureService implements FixtureService {
 
     /** Driverele de baza. {@code flipModels}: vezi {@code fixtures.flip-beam-models} din config.yml. */
     public void registerBuiltinDrivers(boolean flipModels) {
-        registerDriver(FixtureType.FLAME, new FlameDriver(plugin, lights));
-        registerDriver(FixtureType.CO2, new Co2Driver(plugin));
-        registerDriver(FixtureType.FIREWORK, new FireworkDriver(plugin));
-        registerDriver(FixtureType.LASER, new LaserDriver(plugin, flipModels));
-        registerDriver(FixtureType.LIGHT, new LightDriver(plugin, lights, flipModels));
+        flip = flipModels;
+        registerDriver(FixtureType.CONFETTI, new PaperDriver(runtime, false));
+        registerDriver(FixtureType.STREAMER, new PaperDriver(runtime, true));
+        registerDriver(FixtureType.SMOKE, new SmokeDriver(runtime));
+        registerDriver(FixtureType.WATER, new WaterDriver(runtime));
+        registerDriver(FixtureType.SPARKULAR, new SparkularDriver(runtime));
+        registerDriver(FixtureType.FLAME, new FlameDriver(runtime, lights));
+        registerDriver(FixtureType.CO2, new Co2Driver(runtime));
+        registerDriver(FixtureType.FIREWORK, new FireworkDriver(runtime));
+        registerDriver(FixtureType.LASER, new LaserDriver(runtime, flipModels));
+        registerDriver(FixtureType.LIGHT, new LightDriver(runtime, lights, flipModels));
     }
 
     // ------------------------------------------------------------------ incarcare
@@ -81,6 +90,7 @@ public final class SimpleFixtureService implements FixtureService {
         warned.clear();
 
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
+        presets.load(yaml.getConfigurationSection("presets"), logger::warning);
         ConfigurationSection single = yaml.getConfigurationSection("fixtures");
         if (single != null) {
             for (String id : single.getKeys(false)) {
@@ -147,7 +157,7 @@ public final class SimpleFixtureService implements FixtureService {
         }
         Map<String, Object> defaults = new LinkedHashMap<>();
         for (String key : section.getKeys(false)) {
-            if (!RESERVED.contains(key)) {
+            if (!RESERVED.contains(key) || (offsetOverride == null && key.equals("count"))) {
                 Object value = section.get(key);
                 defaults.put(key, value instanceof ConfigurationSection nested ? nested.getValues(false) : value);
             }
@@ -265,6 +275,12 @@ public final class SimpleFixtureService implements FixtureService {
                 }
                 continue;
             }
+            if (action.action().equals("off")) {
+                runtime.stop(fixture.id());
+                driver.reset(fixture);
+                locate(fixture).ifPresent(at -> models.animate(fixture, at, "off"));
+                continue;
+            }
             Optional<Location> at = locate(fixture);
             if (at.isEmpty()) {
                 if (warned.add("anchor:" + fixture.anchor())) {
@@ -275,7 +291,13 @@ public final class SimpleFixtureService implements FixtureService {
             Map<String, Object> params = new LinkedHashMap<>(fixture.defaults());
             params.putAll(action.params());
             try {
-                driver.apply(fixture, at.get(), action.withParams(params));
+                var viewers = action.viewers().stream()
+                        .filter(p -> p.isOnline() && p.getWorld() == at.get().getWorld()).toList();
+                if (viewers.isEmpty()) {
+                    if (driver instanceof BeamDriver) driver.reset(fixture);
+                    continue;
+                }
+                driver.apply(fixture, at.get(), new FixtureAction(action.action(), params, viewers, action.beatMillis(), action.step()));
                 models.animate(fixture, at.get(), action.action());
             } catch (RuntimeException e) {
                 logger.log(Level.WARNING, "Fixture " + fixture.id() + ", actiunea " + action.action() + ": " + e.getMessage(), e);
@@ -295,6 +317,7 @@ public final class SimpleFixtureService implements FixtureService {
                 at.ifPresent(location -> models.animate(fixture, location, "off"));
             }
         }
+        runtime.clear();
         lights.clearAll();
     }
 
@@ -314,6 +337,14 @@ public final class SimpleFixtureService implements FixtureService {
         all.add("off");
         return all;
     }
+
+    public Presets presets() { return presets; }
+
+    public Set<String> actions(FixtureType type) {
+        return drivers.containsKey(type) ? drivers.get(type).actions() : Set.of();
+    }
+
+    public OneShots shots() { return new OneShots(runtime, lights, flip); }
 
     public String modelsInfo() {
         return models.describe();

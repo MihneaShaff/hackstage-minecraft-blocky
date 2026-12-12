@@ -1,57 +1,169 @@
 {
   "textures": {
-    "cone": "nibiru:item/fx/light_cone",
+    "fx": "nibiru:item/fx/light_cone",
     "particle": "nibiru:item/fx/light_cone"
   },
   "elements": [
     {
-      "from": [8, 0, 8],
-      "to": [8, 16, 16],
+      "from": [
+        8,
+        0,
+        8
+      ],
+      "to": [
+        8,
+        16,
+        16
+      ],
       "shade": false,
-      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": -45 },
       "faces": {
-        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
-        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+        "east": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ]
+        }
       }
     },
     {
-      "from": [8, 0, 8],
-      "to": [8, 16, 16],
+      "from": [
+        8,
+        0,
+        8
+      ],
+      "to": [
+        8,
+        16,
+        16
+      ],
       "shade": false,
-      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": -22.5 },
       "faces": {
-        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
-        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+        "east": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          8,
+          8
+        ]
       }
     },
     {
-      "from": [8, 0, 8],
-      "to": [8, 16, 16],
+      "from": [
+        0,
+        8,
+        8
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
       "shade": false,
-      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": 0 },
       "faces": {
-        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
-        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+        "up": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ],
+          "rotation": 90
+        }
       }
     },
     {
-      "from": [8, 0, 8],
-      "to": [8, 16, 16],
+      "from": [
+        0,
+        8,
+        8
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
       "shade": false,
-      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": 22.5 },
       "faces": {
-        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
-        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
-      }
-    },
-    {
-      "from": [8, 0, 8],
-      "to": [8, 16, 16],
-      "shade": false,
-      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": 45 },
-      "faces": {
-        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
-        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+        "up": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ],
+          "rotation": 90
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          8,
+          8
+        ]
       }
     }
   ]

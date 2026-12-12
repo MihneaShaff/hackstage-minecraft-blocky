@@ -13,7 +13,8 @@ import org.bukkit.Particle;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
-import org.bukkit.plugin.Plugin;
+import ro.nibiru.events.fx.FxRuntime;
+import ro.nibiru.events.fx.FxRuntime.Run;
 import org.bukkit.util.Vector;
 import ro.nibiru.events.api.fixture.Fixture;
 import ro.nibiru.events.api.fixture.FixtureAction;
@@ -37,12 +38,12 @@ final class FireworkDriver implements FixtureDriver {
 
     private static final int DEFAULT_FLIGHT_TICKS = 28;
     private static final List<String> SHELLS = List.of(
-            "peony", "chrysanthemum", "willow", "palm", "ring", "crossette", "strobe", "crackle", "salute");
+            "peony", "chrysanthemum", "willow", "palm", "ring", "heart", "nibiru", "crossette", "strobe", "crackle", "salute");
 
-    private final Plugin plugin;
+    private final FxRuntime runtime;
 
-    FireworkDriver(Plugin plugin) {
-        this.plugin = plugin;
+    FireworkDriver(FxRuntime runtime) {
+        this.runtime = runtime;
     }
 
     @Override
@@ -52,17 +53,18 @@ final class FireworkDriver implements FixtureDriver {
 
     @Override
     public void apply(Fixture fixture, Location at, FixtureAction action) {
+        Run run = runtime.start(fixture.id());
         switch (action.action()) {
-            case "launch" -> launch(at, action, true);
-            case "comet" -> launch(at, action, false);
-            case "mine" -> mine(at, action);
+            case "launch" -> launch(run, at, action, true);
+            case "comet" -> launch(run, at, action, false);
+            case "mine" -> mine(run, at, action);
             default -> throw new IllegalArgumentException("Actiune necunoscuta pentru artificii: " + action.action());
         }
     }
 
     // ------------------------------------------------------------------ lansare
 
-    private void launch(Location at, FixtureAction action, boolean burst) {
+    private void launch(Run run, Location at, FixtureAction action, boolean burst) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         double height = action.number("height", 40);
         double spread = action.number("spread", 0);
@@ -75,11 +77,11 @@ final class FireworkDriver implements FixtureDriver {
         var viewers = action.viewers();
         List<Color> colors = colors(action);
 
-        FxKit.sound(plugin, viewers, base, action.string("launch-sound", "nibiru:fx.firework_launch"),
+        FxKit.sound(run, viewers, base, action.string("launch-sound", "nibiru:fx.firework_launch"),
                 (float) action.number("volume", 6), 0.9f + random.nextFloat() * 0.2f, true);
 
         Vector path = top.toVector().subtract(base.toVector());
-        FxKit.repeat(plugin, flight, tick -> {
+        run.animate(flight, 1, tick -> {
             double t = (tick + 1) / (double) flight;
             double eased = 1 - (1 - t) * (1 - t); // racheta incetineste spre varf
             Location position = base.clone().add(path.clone().multiply(eased));
@@ -91,9 +93,9 @@ final class FireworkDriver implements FixtureDriver {
 
         if (burst) {
             String shell = action.string("shell", "peony").toLowerCase(Locale.ROOT);
-            FxKit.later(plugin, flight, () -> burst(shell, top, colors, action));
+            run.later(flight, () -> burst(run, shell, top, colors, action));
         } else {
-            FxKit.later(plugin, flight, () -> {
+            run.later(flight, () -> {
                 for (Player viewer : viewers) {
                     viewer.spawnParticle(Particle.ELECTRIC_SPARK, top, 30, 0.8, 0.8, 0.8, 0.05);
                 }
@@ -112,59 +114,70 @@ final class FireworkDriver implements FixtureDriver {
 
     // ------------------------------------------------------------------ explozii
 
-    private void burst(String shell, Location top, List<Color> colors, FixtureAction action) {
+    private void burst(Run run, String shell, Location top, List<Color> colors, FixtureAction action) {
         var viewers = action.viewers();
         Color fade = action.params().containsKey("fade") ? Colors.parse(action.string("fade", null), null) : null;
         String shape = action.string("shape", "");
         FxKit.flash(viewers, top, colors.getFirst());
 
         if (!shape.isBlank()) {
-            vanilla(top, viewers, parseShape(shape), colors, fade, action.flag("trail", true), action.flag("flicker", false));
+            vanilla(run, top, viewers, parseShape(shape), colors, fade, action.flag("trail", true), action.flag("flicker", false));
             return;
         }
         switch (shell) {
-            case "peony" -> vanilla(top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, false, false);
-            case "chrysanthemum" -> vanilla(top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, true, false);
+            case "peony" -> vanilla(run, top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, false, false);
+            case "chrysanthemum" -> vanilla(run, top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, true, false);
             case "willow" -> {
                 List<Color> gold = action.params().containsKey("color") || action.params().containsKey("colors")
                         ? colors : List.of(Color.fromRGB(0xffc640), Color.fromRGB(0xff9a1f));
-                vanilla(top, viewers, FireworkEffect.Type.BALL_LARGE, gold, Color.fromRGB(0x7a3d00), true, false);
-                willowTrails(top, viewers, gold.getFirst());
+                vanilla(run, top, viewers, FireworkEffect.Type.BALL_LARGE, gold, Color.fromRGB(0x7a3d00), true, false);
+                willowTrails(run, top, viewers, gold.getFirst());
             }
-            case "palm" -> vanilla(top, viewers, FireworkEffect.Type.BURST, colors, fade, true, false);
+            case "palm" -> vanilla(run, top, viewers, FireworkEffect.Type.BURST, colors, fade, true, false);
+            case "heart", "nibiru" -> {
+                List<Color> pink = action.strings("colors").isEmpty() && action.strings("color").isEmpty()
+                        ? List.of(Color.fromRGB(0xff5fb0), Color.fromRGB(0xe03ac8), Color.WHITE) : colors;
+                if (shell.equals("heart")) {
+                    heart(top, viewers, pink);
+                    FxKit.sound(run, viewers, top, "nibiru:fx.firework_salute", (float) action.number("volume", 6), 1f, true);
+                } else {
+                    vanilla(run, top, viewers, FireworkEffect.Type.STAR, pink, Color.fromRGB(0x8a3ffc), true, true);
+                    ring(top, viewers);
+                }
+            }
             case "ring" -> {
-                vanilla(top, viewers, FireworkEffect.Type.BALL, colors, fade, false, false);
+                vanilla(run, top, viewers, FireworkEffect.Type.BALL, colors, fade, false, false);
                 ring(top, viewers);
             }
             case "crossette" -> {
-                vanilla(top, viewers, FireworkEffect.Type.BALL, colors, fade, true, false);
-                FxKit.later(plugin, 7, () -> {
+                vanilla(run, top, viewers, FireworkEffect.Type.BALL, colors, fade, true, false);
+                run.later(7, () -> {
                     double angle = ThreadLocalRandom.current().nextDouble(Math.PI);
                     for (int i = 0; i < 4; i++) {
                         double a = angle + i * Math.PI / 2;
                         Location split = top.clone().add(Math.cos(a) * 7, -1.5, Math.sin(a) * 7);
-                        vanilla(split, viewers, FireworkEffect.Type.BALL, colors, fade, true, true);
+                        vanilla(run, split, viewers, FireworkEffect.Type.BALL, colors, fade, true, true);
                     }
                 });
             }
-            case "strobe" -> vanilla(top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, false, true);
+            case "strobe" -> vanilla(run, top, viewers, FireworkEffect.Type.BALL_LARGE, colors, fade, false, true);
             case "crackle" -> {
-                vanilla(top, viewers, FireworkEffect.Type.BURST, colors, fade, true, true);
-                FxKit.later(plugin, 12, () -> FxKit.sound(plugin, viewers, top, "nibiru:fx.firework_crackle",
+                vanilla(run, top, viewers, FireworkEffect.Type.BURST, colors, fade, true, true);
+                run.later(12, () -> FxKit.sound(run, viewers, top, "nibiru:fx.firework_crackle",
                         (float) action.number("volume", 6), 1f, true));
             }
             case "salute" -> {
                 for (Player viewer : viewers) {
                     viewer.spawnParticle(Particle.EXPLOSION, top, 3, 0.5, 0.5, 0.5, 0);
                 }
-                FxKit.sound(plugin, viewers, top, "nibiru:fx.firework_salute", (float) action.number("volume", 10), 1f, true);
+                FxKit.sound(run, viewers, top, "nibiru:fx.firework_salute", (float) action.number("volume", 10), 1f, true);
             }
             default -> throw new IllegalArgumentException("Shell necunoscut: '" + shell + "'. Shell-uri: " + SHELLS);
         }
     }
 
     /** Explozie vanilla: o entitate Firework ascunsa de restul lumii, detonata imediat. Clientul simuleaza stelele. */
-    private void vanilla(Location at, Collection<? extends Player> viewers, FireworkEffect.Type type,
+    private void vanilla(Run run, Location at, Collection<? extends Player> viewers, FireworkEffect.Type type,
                          List<Color> colors, Color fade, boolean trail, boolean flicker) {
         if (at.getWorld() == null) {
             return;
@@ -174,18 +187,19 @@ final class FireworkDriver implements FixtureDriver {
             effect.withFade(fade);
         }
         FireworkEffect built = effect.build();
-        Firework firework = at.getWorld().spawn(at, Firework.class, entity -> {
+        Firework firework = run.spawn(() -> at.getWorld().spawn(at, Firework.class, entity -> {
             entity.setPersistent(false);
             entity.setVisibleByDefault(false);
             FireworkMeta meta = entity.getFireworkMeta();
             meta.addEffect(built);
             meta.setPower(0);
             entity.setFireworkMeta(meta);
-        });
+        }));
+        if (firework == null) return;
         for (Player viewer : viewers) {
-            viewer.showEntity(plugin, firework);
+            viewer.showEntity(run.plugin(), firework);
         }
-        FxKit.later(plugin, 1, () -> {
+        run.later(1, () -> {
             if (firework.isValid()) {
                 firework.detonate();
             }
@@ -193,12 +207,9 @@ final class FireworkDriver implements FixtureDriver {
     }
 
     /** Salcie: dupa explozie, scantei aurii care cad incet, ca ramurile unei salcii. */
-    private void willowTrails(Location top, Collection<? extends Player> viewers, Color color) {
+    private void willowTrails(Run run, Location top, Collection<? extends Player> viewers, Color color) {
         Particle.DustTransition dust = new Particle.DustTransition(color, Color.fromRGB(0x5a2a00), 1.3f);
-        FxKit.repeat(plugin, 50, tick -> {
-            if (tick % 2 != 0) {
-                return;
-            }
+        run.animate(50, 2, tick -> {
             ThreadLocalRandom random = ThreadLocalRandom.current();
             double radius = 4 + tick * 0.18;
             for (int i = 0; i < 8; i++) {
@@ -209,6 +220,18 @@ final class FireworkDriver implements FixtureDriver {
                 }
             }
         });
+    }
+
+    private void heart(Location top, Collection<? extends Player> viewers, List<Color> palette) {
+        Vector across = FxKit.direction(top.getYaw() + 90, 0);
+        for (int i = 0; i < 48; i++) {
+            double a = i * Math.PI / 24;
+            double x = 16 * Math.pow(Math.sin(a), 3);
+            double y = 13 * Math.cos(a) - 5 * Math.cos(2*a) - 2 * Math.cos(3*a) - Math.cos(4*a);
+            Location point = top.clone().add(across.clone().multiply(x * 0.55)).add(0, y * 0.55, 0);
+            var dust = new Particle.DustOptions(palette.get(i % palette.size()), 2.4f);
+            for (Player viewer : viewers) viewer.spawnParticle(Particle.DUST, point, 3, 0.16, 0.16, 0.16, 0, dust);
+        }
     }
 
     /** Inel: scantei care pleaca in cerc, intr-un plan putin inclinat. */
@@ -225,19 +248,19 @@ final class FireworkDriver implements FixtureDriver {
     // ------------------------------------------------------------------ jerba de la sol
 
     /** "Mine": o jerba de stele aruncata direct de la sol, in con. */
-    private void mine(Location at, FixtureAction action) {
+    private void mine(Run run, Location at, FixtureAction action) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
         Location base = at.clone().add(0, 0.5, 0);
         double height = action.number("height", 18);
         var viewers = action.viewers();
-        FxKit.sound(plugin, viewers, base, action.string("sound", "nibiru:fx.firework_launch"),
+        FxKit.sound(run, viewers, base, action.string("sound", "nibiru:fx.firework_launch"),
                 (float) action.number("volume", 6), 0.7f, true);
         for (int i = 0; i < 36; i++) {
             Vector dir = new Vector(random.nextGaussian() * 0.25, 1, random.nextGaussian() * 0.25).normalize();
             FxKit.jet(viewers, Particle.FIREWORK, base, dir, height / 22.0 * (0.7 + random.nextDouble() * 0.5));
         }
         List<Color> colors = colors(action);
-        FxKit.later(plugin, 10, () -> vanilla(base.clone().add(0, height * 0.6, 0), viewers,
+        run.later(10, () -> vanilla(run, base.clone().add(0, height * 0.6, 0), viewers,
                 FireworkEffect.Type.BURST, colors, null, true, true));
     }
 

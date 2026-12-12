@@ -4,84 +4,93 @@ import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Location;
 import org.bukkit.Particle;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.util.Vector;
 import ro.nibiru.events.api.fixture.Fixture;
 import ro.nibiru.events.api.fixture.FixtureAction;
 import ro.nibiru.events.api.fixture.FixtureDriver;
+import ro.nibiru.events.fx.FxRuntime;
+import java.util.ArrayList;
+import java.util.List;
+import org.bukkit.Color;
+import ro.nibiru.events.fx.Colors;
 
-/**
- * Aruncator de flacari (ca unitatile "flame jet" de la festivaluri). Un jet este facut din:
- * <ul>
- *   <li>sprite-uri animate din pack ({@code nibiru:fx/flame}) care urca si se umfla - corpul flacarii;</li>
- *   <li>particule FLAME directionale - miezul;</li>
- *   <li>o lumina reala (bloc {@code light} trimis doar publicului) - flacara lumineaza scena;</li>
- *   <li>sunetul {@code nibiru:fx.flame_burst}, intarziat cu distanta (viteza sunetului);</li>
- *   <li>un nor de fum la final.</li>
- * </ul>
- *
- * <p>Actiuni: {@code fire} (rafala scurta, 0.6s) si {@code hold} (flacara tinuta, 3s).
- * Parametri: height, duration, tilt (grade spre public), model, smoke-model, sound, volume, light.
- */
 final class FlameDriver implements FixtureDriver {
-
-    private final Plugin plugin;
+    private final FxRuntime runtime;
     private final FakeLights lights;
 
-    FlameDriver(Plugin plugin, FakeLights lights) {
-        this.plugin = plugin;
+    FlameDriver(FxRuntime runtime, FakeLights lights) {
+        this.runtime = runtime;
         this.lights = lights;
     }
 
-    @Override
-    public Set<String> actions() {
-        return Set.of("fire", "hold");
-    }
+    @Override public Set<String> actions() { return Set.of("fire", "hold"); }
 
     @Override
     public void apply(Fixture fixture, Location at, FixtureAction action) {
-        boolean hold = action.action().equals("hold");
-        int duration = FxKit.ticks(action, "duration", hold ? "3s" : "0.6s");
-        double height = action.number("height", 7);
-        double tilt = action.number("tilt", 0);
-        Vector direction = FxKit.direction(at.getYaw(), -90 + tilt).normalize();
+        int duration = FxKit.ticks(action, "duration", action.action().equals("hold") ? "3s" : "0.6s");
+        double height = FxKit.bounded(action, "height", 7, 0.5, 48);
+        double width = FxKit.bounded(action, "width", 2.5, 0.2, 12);
+        double power = FxKit.bounded(action, "intensity", 1, 0, 2);
+        if (power == 0) return;
+        String style = action.string("style", "classic");
+        Color tint = Colors.parse(action.string("color", style), Color.fromRGB(0xff7629));
+        Color core = tint.mixColors(Color.WHITE, Color.WHITE);
+        double yaw = at.getYaw() + action.number("yaw", 0);
+        Vector axis = FxKit.direction(yaw, action.number("tilt", 0) - 90);
+        Vector towardCrowd = FxKit.direction(at.getYaw(), 0).multiply(0.06);
+        Vector side = FxKit.direction(yaw + 90, 0);
         Location base = at.clone().add(0, 0.3, 0);
-        Location top = base.clone().add(direction.clone().multiply(height));
-        ItemStack flame = FxKit.item(action.string("model", "nibiru:fx/flame"), null);
-        ItemStack smoke = FxKit.item(action.string("smoke-model", "nibiru:fx/smoke"), null);
+        var run = runtime.start(fixture.id());
         var viewers = action.viewers();
+        FxKit.sound(run, viewers, base, action.string("sound", "nibiru:fx.flame_burst"),
+                (float) action.number("volume", 4), ThreadLocalRandom.current().nextFloat(0.9f, 1.1f), true);
+        String key = fixture.id() + "#flame" + System.identityHashCode(run);
+        int level = (int) action.number("light", 15);
+        if (level > 0) {
+            lights.set(key, base.clone().add(0, 1.5, 0), level, viewers);
+            run.later(Math.min(duration, 7), () -> lights.clear(key));
+        }
 
-        FxKit.sound(plugin, viewers, base, action.string("sound", "nibiru:fx.flame_burst"),
-                (float) action.number("volume", 4), 0.9f + ThreadLocalRandom.current().nextFloat() * 0.2f, true);
-        String lightKey = fixture.id() + "#flame";
-        lights.set(lightKey, base.clone().add(0, 1.5, 0), (int) action.number("light", 15), viewers);
-
-        FxKit.repeat(plugin, duration, tick -> {
-            ThreadLocalRandom random = ThreadLocalRandom.current();
-            for (int i = 0; i < 5; i++) {
-                Vector jitter = direction.clone().add(new Vector(
-                        random.nextGaussian() * 0.04, 0, random.nextGaussian() * 0.04));
-                FxKit.jet(viewers, Particle.FLAME, base, jitter, height / 11.0);
+        int layers = Math.clamp((int) Math.ceil(height / 1.6), 4, 12);
+        String model = action.string("model", "nibiru:fx/flame");
+        var outer = FxKit.item(model, tint);
+        var inner = FxKit.item(model, core);
+        List<ItemDisplay> column = new ArrayList<>();
+        for (int i = 0; i < layers * 2 && run.remaining() > 0; i++) {
+            column.add(FxKit.sprite(run, base, i % 2 == 0 ? outer : inner, action));
+        }
+        run.animate(duration, 2, frame -> {
+            double rise = Math.min(1, (frame + 1.0) / Math.min(4, duration));
+            double envelope = rise * Math.min(1, (duration - frame + 1) / 3.0);
+            for (int i = 0; i < column.size(); i++) {
+                boolean hot = i % 2 == 1;
+                double u = (i / 2 + 0.5) / layers;
+                double sway = Math.sin(i * 1.63 - frame * 0.68);
+                double scale = width * Math.sqrt(power) * (1.2 - 0.86 * u) * (1 + sway * 0.13);
+                Location point = base.clone().add(axis.clone().multiply(height * envelope * u * (hot ? 0.78 : 1)))
+                        .add(side.clone().multiply(sway * scale * u * 0.32));
+                if (hot) point.add(towardCrowd);
+                FxKit.pose(column.get(i), point, scale * (hot ? 0.52 : 1) * envelope,
+                        height / layers * envelope * (hot ? 1.6 : 2.15), sway * 0.18, 0, 2);
             }
-            // Corpul flacarii: un sprite nou la fiecare tick, care urca si se umfla in ~0.45s.
-            Location end = base.clone().add(direction.clone().multiply(height * (0.75 + random.nextDouble() * 0.25)))
-                    .add(random.nextGaussian() * 0.3, 0, random.nextGaussian() * 0.3);
-            FxKit.sprite(plugin, base, end, flame, viewers, 0.9f, 2.6f + random.nextFloat(), 9);
-        });
-
-        FxKit.later(plugin, duration, () -> {
-            FxKit.sprite(plugin, top, top.clone().add(0, 3, 0), smoke, viewers, 2f, 5f, 30);
-            for (Player viewer : viewers) {
-                viewer.spawnParticle(Particle.LARGE_SMOKE, top, 6, 0.6, 0.6, 0.6, 0.02);
+            Location tip = base.clone().add(axis.clone().multiply(height * envelope * 0.85));
+            var ember = new Particle.DustTransition(core, tint, 1f);
+            for (var player : viewers) {
+                player.spawnParticle(Particle.DUST_COLOR_TRANSITION, tip, (int) Math.ceil(5 * power),
+                        width * 0.18, 0.65, width * 0.18, 0, ember);
+                player.spawnParticle(Particle.ELECTRIC_SPARK, tip, (int) Math.ceil(3 * power), 0.2, 0.4, 0.2, 0.08);
             }
+            FxKit.jet(viewers, Particle.FIREWORK, base, axis, height / 12);
         });
-        FxKit.later(plugin, duration + 4L, () -> lights.clear(lightKey));
+        run.later(duration, () -> {
+            column.forEach(ItemDisplay::remove);
+            Location top = base.clone().add(axis.clone().multiply(height * 0.86));
+            FxKit.sprite(run, top, top.clone().add(0, 3, 0),
+                    FxKit.item(action.string("smoke-model", "nibiru:fx/smoke"), null), viewers, 1.6f, 4f, 24);
+            for (var player : viewers) player.spawnParticle(Particle.LARGE_SMOKE, top, 5, 0.5, 0.5, 0.5, 0.02);
+        });
     }
 
-    @Override
-    public void reset(Fixture fixture) {
-        lights.clearPrefix(fixture.id() + "#");
-    }
+    @Override public void reset(Fixture fixture) { lights.clearPrefix(fixture.id() + "#"); }
 }

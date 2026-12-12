@@ -39,6 +39,11 @@ public final class FixtureCues {
             }
             fixtures.trigger(targets, cue.string("pattern").orElse("all"), action(cue, List.copyOf(ctx.audience().players())));
         });
+        if (fixtures instanceof SimpleFixtureService rig) {
+            shows.registerCueHandler("preset", (cue, ctx) -> rig.presets().play(rig,
+                    cue.string("name").orElseGet(() -> cue.requireString("preset")), ctx.audience().players(),
+                    cue.number("_beat_ms", 0), (int) cue.number("_step", 0), cue.number("_lead_ms", 0)));
+        }
         shows.registerCueHandler("blackout", (cue, ctx) -> fixtures.blackout());
     }
 

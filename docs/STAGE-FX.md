@@ -1,6 +1,12 @@
-# Stage FX: flames, fireworks, CO2, lasers, lights
+# Stage FX for vanilla clients
 
-The festival rig in Minecraft. Every piece of stage gear is a **fixture**: a flame jet, a firework rack, a CO2 jet, a laser, a moving-head light. Fixtures sit on the stage through anchors. Shows fire them on the beat of the music ([MUSIC-SYNC.md](MUSIC-SYNC.md)) with patterns, the way a lighting desk does.
+Run `/ne show play mega-demo` for a 61-second tour of the rig. The first second sets the sky and haze. The metronome then marks 32 bars at 128 BPM. The drop is at 31 seconds. The demo disc is a placeholder, so judge the timing against the clicks. The show includes strobes and bright flashes.
+
+On an existing server, merge the new arrays, fixtures and presets from [fixtures.yml](../plugins/nibiru-events/plugin/src/main/resources/fixtures.yml) into `plugins/NibiruEvents/fixtures.yml`. Install the [updated pack](RESOURCE-PACK.md), check the anchors with `/ne fixture list` and run `/ne reload`. The plugin copies missing demo files on startup. It keeps existing YAML edits.
+
+[Animated frame samples](img/fx/flipbooks.png) · [Dye swatches](img/fx/tints.png) · [Beam and gobo masks](img/fx/optics.png)
+
+A fixture is one piece of stage gear. It sits at a named anchor, belongs to groups and takes actions from a show, a preset or the operator console. Shows use the [music grid](MUSIC-SYNC.md). All ten types work without client mods.
 
 Code: `plugins/nibiru-events/plugin/src/main/java/ro/nibiru/events/fixture/` · API: `ro.nibiru.events.api.fixture` (`FixtureService`, `FixtureDriver`) · Config: `plugins/NibiruEvents/fixtures.yml`.
 
@@ -10,13 +16,13 @@ Code: `plugins/nibiru-events/plugin/src/main/java/ro/nibiru/events/fixture/` · 
 
 | Technique | Used for | Why |
 |---|---|---|
-| Animated sprites from our pack (`ItemDisplay` that always faces the camera, client-side movement and growth) | flame body, CO2 cloud, smoke | Artist-drawn textures instead of vanilla particles. The client animates them at 60+ FPS. |
-| Display models tinted with `dyed_color` and lit at full brightness (15/15) | laser beams, light cones, lens glow | One white texture works in any color. Full brightness makes the beam look emissive at night. |
-| Volumetric cone: 5 crossed planes with a soft gradient texture | moving-head beams | Looks like a light beam in haze from most angles. |
+| Animated sprites from our pack (`ItemDisplay` that always faces the camera, client-side movement and growth) | flame body, CO2 cloud, smoke | The client interpolates motion and plays the flipbooks. |
+| Display models tinted with `dyed_color` and lit at full brightness (15/15) | laser beams, light cones, lens glow | Near-white pixel ramps take dye tints. Full brightness makes the beam look emissive at night. |
+| Volumetric cone: four crossed planes in each of two layers | moving-head beams | Looks like a light beam in haze from most angles. |
 | Rotation-only interpolation (beam models start at their source) | `move`, `sweep` | Beams turn smoothly around the fixture, the way a moving head does, and never "slide". |
 | Beam clipping (ray trace) | lasers, lights | A beam stops at the first solid block: on the floor, on a wall, on the crowd's ground. |
 | **Real light** from a client-side `light` block (sent only to the audience) | flames, lights | A flame jet lights the stage around it. A spot lights the floor where it lands, and the light follows the beam. The world on the server stays unchanged. |
-| Directional particles (count 0 = the client moves the particle) | flame core, CO2 jet, firework stars | One packet per particle, and the client runs the motion. |
+| Directional particles (count 0 = the client moves the particle) | flame sparks, CO2 jet, firework stars | One packet per directional particle, and the client runs the motion. |
 | Vanilla firework explosions on hidden entities | firework shells | The client simulates the stars, so a big burst costs one entity. Willow, ring and crossette add our own particles on top. |
 | Speed of sound | flame, CO2, firework sounds | Each player hears the boom after `distance / 343 m/s`. The back of the crowd sees the burst before they hear it, like at a real festival. |
 | Custom sounds in the pack (`nibiru:fx.*`) | all | They point at vanilla sounds for now. Real recordings go in with the same keys ([RESOURCE-PACK.md](RESOURCE-PACK.md#sounds)). |
@@ -28,7 +34,7 @@ Everything visual goes to the **audience only**: per-player particles, entities 
 
 The server can't force a shader pack on players. What we do instead:
 
-- **Now:** full-bright display entities, translucent gradient textures and real light blocks. That covers most of the "glow at night" look without any client mod.
+- **Now:** full-bright display entities, translucent pixel ramps and real light blocks. That covers most of the "glow at night" look without any client mod.
 - **Players with Iris + a shader pack** (Complementary, BSL...) get bloom and volumetric fog on top for free, since our beams are ordinary translucent geometry.
 - **Later (open):** core shader overrides inside the resource pack, for example an emissive or additive blend for `nibiru:fx/*` textures. Core shaders change between Minecraft versions and a broken one breaks rendering for everyone, so this needs a test on both 26.3 and 26.4 clients first.
 
@@ -63,7 +69,30 @@ fixtures:                     # single fixtures
 - **Targets** in shows and commands: a fixture id (`flames-3`), a row or group (`flames`, `front`, `truss`), a type (`flame`, `laser`...) or `all`. Order = order in the file, which is what `chase` and `bounce` follow.
 - Write `"on"` and `"off"` in quotes in YAML. Unquoted, YAML reads them as `true` and `false`.
 
-The default rig (anchors in `zones.yml`, Arena A): 6 flame jets and 4 CO2 jets on the stage front, 5 firework racks behind the stage, 4 lasers + 1 fan laser + 8 moving heads on the top truss, and 2 blinders facing the crowd.
+The default rig in Arena A has 6 flame jets and 4 CO2 jets on the stage front, 5 firework racks behind the stage, 4 lasers + 1 fan laser + 8 moving heads on the top truss, and 2 blinders facing the crowd. It also has two paper cannons (`paper`), two ribbon cannons (`ribbons`), two smoke machines (`wings`), two spark fountains (`sparks`) and four water jets (`fountains`).
+
+## Presets and live console
+
+Add a top-level `presets` section to `fixtures.yml`. Each name contains a list of simultaneous fixture actions. Use letters, digits, hyphens and underscores for names.
+
+```yaml
+presets:
+  rose:
+    - {target: flames, action: fire, pattern: bounce, style: pink, duration: 0.75b}
+    - {targets: [paper, ribbons], action: burst, colors: [pink, gold], count: 18}
+```
+
+Run `/ne preset rose` once or add a cue to a show.
+
+```yaml
+- {beat: drop, type: preset, name: rose, repeat: 4, every-beats: 2}
+```
+
+Each row gets the same audience, beat length, lead and pattern step. Presets start all their rows together. Use separate cues for a delay between rows. The bundled presets are `midnight`, `ignition`, `ice-drop` and `parade`.
+
+`/ne console` opens a chest menu for players with `nibiru.events.admin`. Left-click a star for a preset or a gear icon for an immediate action. Open a chest icon for the actions of each type in a group. Use the compass to go back and the arrows to change pages. The red block blacks out the rig immediately. The timeline keeps running, so later cues can relight it. Use `/ne show stop` to stop playback.
+
+Live commands use the operator’s world as the audience. A server-console preset uses online players in the fixtures’ worlds. For a venue audience, use a scheduled show.
 
 ## Cue
 
@@ -101,6 +130,8 @@ At step N of a repeated cue (`repeat` + `every-beats`), the pattern picks which 
 
 Durations accept every show time format, plus **beats**: `2b` = two beats of the show's track, `0.5b` = an eighth note. Without a track, 1 beat = 0.5 s (120 BPM). Colors are hex (`#ff4fd8`) or stage names: `white`, `warm`, `cold`, `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `cyan`, `blue`, `uv`, `purple`, `magenta`, `pink`, `nibiru`, `gold`.
 
+Use blocks for distances and degrees for angles. On a cannon, `tilt: 0` points up and positive tilt leans forward. `yaw` turns that direction relative to the anchor. Beams use `pitch` instead, with positive values aimed down. Set defaults on the fixture and override them in a cue or preset. `off` cancels a fixture’s running effects.
+
 ### `flame` — flame jet
 
 | Action | What |
@@ -108,7 +139,9 @@ Durations accept every show time format, plus **beats**: `2b` = two beats of the
 | `fire` | A burst, 0.6 s by default |
 | `hold` | A held flame, 3 s by default |
 
-Parameters: `height` (7), `duration`, `tilt` (degrees toward the audience, 0), `model` (`nibiru:fx/flame`), `smoke-model` (`nibiru:fx/smoke`), `sound` (`nibiru:fx.flame_burst`), `volume` (4), `light` (15, the real light level at the jet).
+Choose `style` from `classic` (orange), `orange`, `blue`, `green`, `purple`, `pink` or `white-hot`. An explicit `color` overrides the style. A tapered outer column surrounds a pale core, with a short light flash, sparks and a closing puff.
+
+Adjust `height` (7), `width` (2.5), `duration`, `tilt` (0), `yaw` (0), `intensity` (1, range 0–2), `model` (`nibiru:fx/flame`), `smoke-model` (`nibiru:fx/smoke`), `sound` (`nibiru:fx.flame_burst`), `volume` (4), `light` (15, the real light level at the jet).
 
 ### `co2` — CO2 jet
 
@@ -116,7 +149,19 @@ Parameters: `height` (7), `duration`, `tilt` (degrees toward the audience, 0), `
 |---|---|
 | `blast` | A white, hissing column that leaves a cold fog at the base |
 
-Parameters: `duration` (1.2s), `height` (9), `tilt` (0), `yaw` (0, sideways turn), `model` (`nibiru:fx/co2`), `sound` (`nibiru:fx.co2`), `volume` (4).
+Parameters: `duration` (1.2s), `height` (9), `intensity` (1, range 0–2), `tilt` (0), `yaw` (0, sideways turn), `model` (`nibiru:fx/co2`), `sound` (`nibiru:fx.co2`), `volume` (5).
+
+### Cannons, fog, water and sparks
+
+| Type | Actions | Controls and defaults |
+|---|---|---|
+| `confetti` | `burst` or `fire` | `colors: [pink, cyan, purple, gold, white]`, `count` 72, `spread` 7 blocks, `height` 10, `tilt` 14, `yaw` 0, `duration` 6s. Paper tumbles and falls at slightly different speeds. |
+| `streamer` | `fire` or `burst` | Same controls as confetti, with `count` 18 and `duration` 7s. Ribbons unroll during launch. |
+| `smoke` | `fog`, `haze` or `puff` | `density` 1 (0–2), `duration` 10s, `radius` 9. `low: true` spreads a thick bank along the ground. `haze` defaults to `low: false` for lighter clouds that drift up through the lights. |
+| `water` | `jet` or `arc` | `height` 7, `tilt` 0 for a column or 24 for an arc, `yaw` 0, `width` 0.65, `duration` 3s, optional `color` tint. The arc lands at nozzle height. Allow room for the splash and up to 0.8s for the last water to land. |
+| `sparkular` | `fountain` or `fire` | `height` 5, `duration` 3s, `tilt` and `yaw` 0, `intensity` 1 (0–2). Cold sparks rise and fall with a repeating crackle. |
+
+In an array, `count` is the number of fixtures. Use `pieces` for the default number of confetti pieces or ribbons per cannon. A cue’s `count` always controls pieces per cannon. Cannons, water and sparks also accept `sound` and `volume`.
 
 ### `firework` — firework rack
 
@@ -126,15 +171,22 @@ Parameters: `duration` (1.2s), `height` (9), `tilt` (0), `yaw` (0, sideways turn
 | `comet` | The climb only, ending in sparks |
 | `mine` | A cone of stars thrown straight from the ground |
 
-Parameters: `shell` (`peony`, `chrysanthemum`, `willow`, `palm`, `ring`, `crossette`, `strobe`, `crackle`, `salute`), `shape` (a vanilla shape, `BALL`/`BALL_LARGE`/`STAR`/`BURST`/`CREEPER`, overrides the shell), `height` (40), `flight`, `color` or `colors: [..]`, `fade`, `trail`, `flicker`, `spread` (random horizontal offset of the burst), `volume`.
+Parameters: `shell` (`peony`, `chrysanthemum`, `willow`, `palm`, `ring`, `heart`, `nibiru` (pink star and ring), `crossette`, `strobe`, `crackle`, `salute`), `shape` (a vanilla shape, `BALL`/`BALL_LARGE`/`STAR`/`BURST`/`CREEPER`, overrides the shell), `height` (40), `flight`, `color` or `colors: [..]`, `fade`, `trail`, `flicker`, `spread` (random horizontal offset of the burst), `volume`.
 
 **Bursting on the beat:** add `lead: 1.4s` to the cue. The show starts the launch 1.4 s early, and the rack uses that lead as its flight time, so the shell bursts exactly on the `beat:` you wrote.
 
 ### `laser`
 
+Each ray has a bright core, a wider halo and a spot at the first solid block. A look stays on after its motion finishes. Use `off` to extinguish it. Angles, beam count and colour can be set on the look itself.
+
+
 | Action | What |
 |---|---|
 | `on` | Turn on. `color` (green), `beams` (1–32), `spread` (fan width in degrees; 50 when beams > 1), `yaw` (0 = straight at the audience), `pitch` (3, positive = down), `length` (90), `width` (0.07), `glow` (outline, off), `time` (move into position over this time) |
+| `fan` | Spread `beams` (10) across `spread` (50 degrees). |
+| `sheet` | Dense flat fan. Defaults to 24 beams, 90 degrees wide and `pitch: 1`. Aim it just over the crowd. |
+| `tunnel` or `cone` | Rotate a ring around the aim axis. `spread` is the full opening angle (24), `period` one turn (4b), `duration` 8b. |
+| `scan` | Start a new sweeping look. Accepts the same motion settings as `sweep`. |
 | `off` | Turn off |
 | `move` | Move smoothly to `yaw` / `pitch` / `spread` in `time` (1b) |
 | `sweep` | Swing between `from-yaw`/`to-yaw` and `from-pitch`/`to-pitch`; one pass = `period` (2b), for `duration` (8b) |
@@ -143,7 +195,7 @@ Parameters: `shell` (`peony`, `chrysanthemum`, `willow`, `palm`, `ring`, `crosse
 
 ### `light` — moving head / spot / blinder
 
-The same actions as the laser, plus `flash` (a short full blast for `time`, 0.25b; on a light that is off, it switches back off afterwards). Defaults: `color` cold white, `pitch` 40, `length` 40, `width` 7 (cone diameter at the end), `lens` (1.2, size of the glowing lens). `light` (12) is the real light level where the beam lands; `0` turns it off, as for blinders aimed at the crowd.
+Use `on`, `off`, `move`, `sweep`, `color` and `strobe` as above. Set `gobo: true` on `on` to break the outer cone into stripes. Use `action: dimmer` with `dimmer` between 0 and 1 to change brightness, or set it alongside `color` or `on`. Use `flash` (a short full blast for `time`, 0.25b; on a light that is off, it switches back off afterwards). Defaults: `color` cold white, `pitch` 40, `length` 40, `width` 7 (cone diameter at the end), `lens` (1.2, size of the glowing lens). `light` (12) sets the light level on a block hit and `0` turns it off, as for blinders aimed at the crowd.
 
 ## Commands
 
@@ -151,7 +203,9 @@ The same actions as the laser, plus `flash` (a short full blast for `time`, 0.25
 |---|---|
 | `/ne fixture list` | All fixtures, their anchor (red if missing) and model, plus the groups |
 | `/ne fixture <target> <action> [pattern]` | Test a fixture live, for everyone in your world: `/ne fixture flames fire`, `/ne fixture heads on`, `/ne fixture lasers sweep` |
-| `/ne blackout` | Everything off |
+| `/ne preset <name>` | Fire a named preset. |
+| `/ne console` | Open the admin controls in game. |
+| `/ne blackout` | Stop active FX and clear the client lights. |
 
 ## BetterModel: fixture bodies
 
@@ -174,11 +228,12 @@ Actions play the clip with the same name unless remapped with a fixture's `anima
 
 The integration loads only when BetterModel is enabled (`softdepend`). Compiled against `bettermodel-bukkit-api` 3.8.0 (`DummyTracker` at the fixture's position). Without BetterModel, or with a missing model, the effects still work: the log warns once and the body is simply absent.
 
-## Performance
+## Performance and cleanup
 
-- Particles: about 5–7 packets per tick per viewer while a flame or CO2 jet runs. Six flames firing together for 0.6 s with 200 players is about 50k small packets. Prefer `chase` over `all` for long sequences.
-- Beams are entities that stay alive while on: 1 per beam, plus 1 lens per light. The demo rig at full power is about 40 entities.
-- Real light blocks: one block change per fixture per move, per viewer. Strobes don't touch light blocks.
+- All built-in fixtures and single shots share **600 live FX entities**. Each fixture action can own at most **150**. At the limit the rig omits extra pieces or whole rays. Existing displays keep their slots until removed. Stage scenery and optional BetterModel bodies are separate.
+- A laser uses three displays per ray, including a reserved hit dot. A moving head uses two per ray plus one lens. Both allow 1–32 rays. A flame uses 4–12 pairs of segments, then a smoke puff. CO2 recycles cloud displays during long blasts. A fog bank uses up to 28 sprites and a water arc up to 32. Sparks use per-player particles.
+- Client interpolation fills in motion between clock samples. The cost of particles and tracking still grows with the audience. Rehearse with the intended crowd size, and favour chases over repeated full rows.
+- Blackout, explicit show stop, content reload and plugin disable clear running animations, delayed launches, displays and client light blocks. Natural show completion also clears the rig unless `fixtures.blackout-on-show-end` is false. Already emitted particles and short sound samples finish on the client.
 
 ## Adding a fixture type (Java)
 

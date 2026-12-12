@@ -1,7 +1,7 @@
 package ro.nibiru.events.fixture;
 
 import org.bukkit.Color;
-import org.bukkit.plugin.Plugin;
+import ro.nibiru.events.fx.FxRuntime;
 
 /**
  * Laser de scena: unul sau mai multe fascicule subtiri ({@code nibiru:fx/beam}), luminate la maxim,
@@ -12,8 +12,8 @@ import org.bukkit.plugin.Plugin;
  */
 final class LaserDriver extends BeamDriver {
 
-    LaserDriver(Plugin plugin, boolean flipModel) {
-        super(plugin, "nibiru:fx/beam", flipModel);
+    LaserDriver(FxRuntime runtime, boolean flipModel) {
+        super(runtime, flipModel, null);
     }
 
     @Override

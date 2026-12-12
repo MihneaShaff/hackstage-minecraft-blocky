@@ -193,6 +193,12 @@ public final class SimpleEventService implements EventService {
         if (now.isBefore(start)) {
             return EventState.WARMUP;
         }
+        ShowPlayback current = playbacks.get(key(event.id(), run.runId()));
+        if (current != null && current.show().loop()) {
+            return current.isRunning() ? EventState.LIVE : EventState.ENDED;
+        }
+        if (lastState.get(key(event.id(), run.runId())) == EventState.ENDED
+                && shows.get(event.showId()).map(show -> show.loop()).orElse(false)) return EventState.ENDED;
         if (now.isBefore(start.plus(showDuration(event)))) {
             return EventState.LIVE;
         }
@@ -229,7 +235,7 @@ public final class SimpleEventService implements EventService {
             case ENDED, CANCELLED -> {
                 removeCountdown(key);
                 ShowPlayback playback = playbacks.remove(key);
-                if (playback != null && to == EventState.CANCELLED) {
+                if (playback != null && (to == EventState.CANCELLED || playback.show().loop())) {
                     playback.stop();
                 }
                 Set<UUID> present = attendees.remove(key);

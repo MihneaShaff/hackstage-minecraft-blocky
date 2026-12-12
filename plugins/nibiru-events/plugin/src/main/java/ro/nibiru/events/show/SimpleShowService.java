@@ -75,6 +75,7 @@ public final class SimpleShowService implements ShowService {
 
     /** Incarca toate fisierele .yml din folder (si subfoldere). Un show stricat nu le strica pe celelalte. */
     public void loadDirectory(File directory) {
+        List.copyOf(active).forEach(ShowPlayback::stop);
         shows.clear();
         if (!directory.isDirectory()) {
             return;
@@ -134,13 +135,17 @@ public final class SimpleShowService implements ShowService {
         }
     }
 
-    void onFinished(ActivePlayback playback) {
-        active.remove(playback);
+    void stopTrack(ActivePlayback playback) {
         // Piesa show-ului se opreste odata cu el (important la "/ne show stop" in mijlocul piesei).
         playback.show().track().flatMap(id -> music == null ? java.util.Optional.empty() : music.track(id)).ifPresent(track -> {
             SoundStop stop = SoundStop.named(Key.key(track.sound()));
             playback.audience().players().forEach(player -> player.stopSound(stop));
         });
+    }
+
+    void onFinished(ActivePlayback playback) {
+        active.remove(playback);
+        stopTrack(playback);
         for (Consumer<ShowPlayback> listener : finishListeners) {
             try {
                 listener.accept(playback);

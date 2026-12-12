@@ -49,22 +49,12 @@ resourcepack/
   pack.mcmeta                      min_format 97 (26.3) .. max_format 110 (26.4 = 98-101+)
   pack.png                         icon
   assets/nibiru/
-    items/fx/flame.json            item model definitions (26.x "items/" format) -> models
-    items/fx/smoke.json
-    items/fx/co2.json              CO2 cloud sprite
-    items/fx/beam.json             laser beam   } tinted: "tints": [{"type": "minecraft:dye"}],
-    items/fx/light_cone.json       light cone   } the plugin sets the color with the
-    items/fx/glow.json             light lens   } dyed_color component
+    items/fx/*.json                dye-tinted item definitions
+    models/item/fx/*.json          sprites, crossed planes and the laser core
+    textures/item/fx/*.png         16 px sprites and vertical animation strips
+    textures/item/fx/*.png.mcmeta  frame timing
     items/cosmetic/demo_cap.json
-    models/item/...                item/generated models -> textures
-    models/item/fx/beam.json       half cube from the centre to +Z (the beam starts at its source)
-    models/item/fx/light_cone.json 5 crossed planes around the Z axis (volumetric cone)
-    textures/item/fx/flame.png     4 frames, 32x32 each, animated (flame.png.mcmeta)
-    textures/item/fx/smoke.png     4 frames, animated
-    textures/item/fx/beam.png      white                       } white on purpose:
-    textures/item/fx/light_cone.png  narrow at the left, wide  } the color comes from the
-    textures/item/fx/glow.png      radial disc                 } dye tint
-    textures/item/fx/co2.png       white cloud
+    models/item/cosmetic/demo_cap.json
     textures/item/cosmetic/demo_cap.png
     textures/font/flash.png        white 64x16, the full-screen flash glyph
     textures/font/logos/*.png      brand logo glyphs
@@ -74,27 +64,34 @@ resourcepack/
     lang/ro_ro.json, en_us.json    sound subtitles
 ```
 
-## Placeholders: replace before launch
+## Stage assets
 
-Every texture is a **placeholder** made by [`tools/generate-placeholder-textures.ps1`](../tools/generate-placeholder-textures.ps1). Artists replace the PNGs **with the same file names**, and everything keeps working. Re-running the script **overwrites** the PNGs, so don't run it after the real art is in.
+Run `python tools/make_fx_textures.py` from the repository root with Pillow installed. It rebuilds the FX textures, item definitions, models and contact sheets. The older placeholder PowerShell generators overwrite production assets. Keep them out of the stage build.
+
+[Flipbook contact sheet](img/fx/flipbooks.png) · [Dye examples](img/fx/tints.png) · [Optical masks](img/fx/optics.png)
+
+| Keys under `nibiru:fx/` | Purpose |
+|---|---|
+| `flame` | Eight 16×16 frames. A cool-to-ivory ramp takes separate outer and core colours. |
+| `co2`, `smoke`, `mist` | Eight frames each, with different opacity steps for a dense jet, low bank and haze. |
+| `confetti`, `streamer` | A folded chip of paper and an eight-frame curling ribbon. Both take palette tints. |
+| `water` | Eight frames of moving highlights on crossed vertical planes. |
+| `beam`, `beam_glow` | A half cube and crossed halo planes running from the pivot along local +Z. |
+| `light_cone`, `gobo`, `glow` | Solid and broken cone masks plus a lens disc used at sources and laser impacts. |
+
+The plugin supplies `dyed_color` for the `minecraft:dye` tint. Test partial alpha, tint and orientation from the crowd on each client version. If all beams face backward, check `fixtures.flip-beam-models`. Run both packaging tasks after regeneration. Publish the new hash with the pack.
+
+## Other assets
 
 | Asset | Used by | Spec |
 |---|---|---|
-| `item/fx/flame.png` | `nibiru:flame_jet` | Vertical strip of square frames, transparent background, bright core. `frametime` in `.mcmeta`. |
-| `item/fx/smoke.png` | `nibiru:smoke_column`, flame smoke | Soft, semi-transparent puffs. Same strip format. |
-| `item/fx/co2.png` | CO2 fixtures | White, dense cloud with a soft edge. Can become an animated strip (add a `.mcmeta`). |
-| `item/fx/beam.png` | lasers | **White.** Alpha sets how solid the beam looks. |
-| `item/fx/light_cone.png` | moving heads, blinders | **White.** Left edge = at the light, right edge = far end. Fade the alpha toward the right and toward the top/bottom edges. |
-| `item/fx/glow.png` | light lens | **White** radial glow. |
-
-The fixture textures come from [`tools/generate-fixture-textures.ps1`](../tools/generate-fixture-textures.ps1), which only overwrites those four files.
 | `font/flash.png` | `nibiru:screen_flash` | Must stay **pure white**. The color comes from the text color. |
 | `font/logos/<brand>.png` | brand names in chat and boss bars | About 32×32, rendered at text height. Add a char to `font/logos.json` and set `logo-glyph` in `brands.yml`. |
 | `item/cosmetic/*.png` | `COSMETIC` rewards | Add matching `items/` + `models/` JSON. |
 
 ## Sounds
 
-`sounds.json` defines our sound events: the show sounds `nibiru:show.reveal_intro`, `show.reveal_drop`, `show.concert_track`; the demo track `music.demo_128`; and the stage FX `fx.flame_burst`, `fx.co2`, `fx.firework_launch`, `fx.firework_crackle`, `fx.firework_salute`. For now they **point at vanilla sounds** (`"type": "event"`), so shows make noise without any audio files. To use real audio:
+`sounds.json` defines our sound events: the show sounds `nibiru:show.reveal_intro`, `show.reveal_drop`, `show.concert_track`; the demo track `music.demo_128`; and the stage FX `fx.flame_burst`, `fx.co2`, `fx.paper` (wind burst), `fx.water` (splash), `fx.firework_launch`, `fx.firework_crackle`, `fx.firework_salute`. For now they **point at vanilla sounds** (`"type": "event"`), so shows make noise without any audio files. To use real audio:
 
 1. Add the `.ogg` (Vorbis) file under `assets/nibiru/sounds/show/<name>.ogg` (or `sounds/fx/`, `sounds/music/`).
 2. Replace the entry: `{ "name": "nibiru:show/<name>", "stream": true }`. Use `stream: true` for long tracks.

@@ -19,12 +19,14 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nibiru` because Nibir
 | `/nibiru events ...` | as `/ne` | With NibiruCore on the server, every `/ne` command is also there under `/nibiru events` (same permissions). |
 | `/ne fixture list` | admin | Lists the stage fixtures, their anchors (missing ones in red), BetterModel bodies and groups. |
 | `/ne fixture <target> <action> [pattern]` | admin | Tests stage gear live for everyone in your world, for example `/ne fixture flames fire chase` or `/ne fixture heads sweep`. See [STAGE-FX.md](STAGE-FX.md). |
-| `/ne blackout` | admin | Switches every fixture off. |
+| `/ne console` | admin | In-game chest menu. Left-click a preset, quick action or group. Use the compass to go back. The red block blacks out all FX. |
+| `/ne preset <name>` | admin | Fire a [named preset](STAGE-FX.md#presets-and-live-console), e.g. `/ne preset ice-drop`. Uses players in your world or online players in the fixtures’ worlds from the server console. |
+| `/ne blackout` | admin | Cancels current FX, pending bursts and client lights. Later cues can fire again. Use `/ne show stop` to stop the timeline, including loops. |
 | `/ne stage build` | admin | Backs up the original stage, clears the configured box and installs the [Arena A overlay](STAGE-OVERLAY.md). Repeat after a site paste. |
 | `/ne stage restore` | admin | Removes the overlay and restores the saved blocks. |
 | `/ne stage status` | admin | Shows progress, backup availability and active stage models. |
 | `/ne stage respawn` | admin | Recreates the built stage's displays without editing blocks. |
 | `/ne tracks` | admin | Lists the tracks in `tracks.yml` with BPM and sections ([MUSIC-SYNC.md](MUSIC-SYNC.md)). |
-| `/ne reload` | admin | Reloads `config.yml`, brands, zones, fixtures, stage layout, tracks, shows, campaigns and events. Recreates fixture bodies and built stage displays. |
+| `/ne reload` | admin | Stops active shows and FX. Reloads `config.yml`, brands, zones, fixtures, presets, stage layout, tracks, shows, campaigns and events. Recreates fixture bodies and built stage displays. |
 
 Every new command goes in this table, in the same commit.

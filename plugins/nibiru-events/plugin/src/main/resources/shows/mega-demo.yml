@@ -1,0 +1,42 @@
+# 32 bars at 128 BPM, plus one second of pre-roll. The hat is the rehearsal reference.
+id: mega-demo
+name: "Midnight to sunrise"
+duration: 61s
+music: {track: demo-128, at: 1s, metronome: true}
+
+cues:
+  - {at: 0s, type: time, value: 18000}
+  - {at: 0s, type: preset, name: midnight}
+  - {beat: intro 2.1, type: fixture, target: lasers, action: fan, beams: 5, spread: 22, color: blue}
+  - {beat: intro 2.1, type: fixture, target: lasers, action: sweep, from-yaw: -36, to-yaw: 36, period: 4b, duration: 28b}
+  - {beat: intro 5.1, type: fixture, target: laser-center, action: sheet, pitch: 12, spread: 84, beams: 24}
+  - {beat: intro 6.1, type: fixture, target: heads, action: dimmer, dimmer: 1}
+  - {beat: intro 7.1, type: fixture, target: flames, action: fire, style: blue, pattern: inside-out, repeat: 3, every-beats: 2}
+
+  - {beat: build, type: fixture, target: lasers, action: scan, color: pink, beams: 3, period: 2b, duration: 24b}
+  - {beat: build, type: preset, name: ignition, repeat: 16, every-beats: 1}
+  - {beat: build 5.1, type: fixture, target: wings, action: fog, low: true, duration: 24b}
+  - {beat: build 5.1, type: fixture, target: flames, action: fire, style: purple, pattern: chase, repeat: 12, every-beats: 0.5}
+  - {beat: build 6.3, type: fixture, target: flames, action: fire, style: green, pattern: chase-back, repeat: 12, every-beats: 0.5}
+  - {beat: build 7.1, type: fixture, target: heads, action: strobe, rate: 1b, duration: 7b}
+  - {beat: build 8.4, type: blackout}
+
+  - {beat: drop, type: preset, name: ice-drop}
+  - {beat: drop, type: fixture, target: flames, action: hold, style: white-hot, height: 12, duration: 2b}
+  - {beat: drop 2.1, type: preset, name: parade}
+  - {beat: drop 3.1, type: fixture, target: lasers, action: fan, color: pink, beams: 4, spread: 18}
+  - {beat: drop 3.1, type: fixture, target: lasers, action: move, pitch: 16, time: 6b}
+  - {beat: drop 5.1, type: fixture, target: sparks, action: fountain, duration: 12b}
+  - {beat: drop 5.1, type: fixture, target: laser-center, action: cone, color: gold, spread: 40, duration: 16b}
+  - {beat: drop 6.1, type: fixture, target: fountains, action: jet, pattern: alternate, repeat: 2, every-beats: 2, duration: 2b}
+  - {beat: drop 7.1, type: fixture, target: fountains, action: arc, tilt: 22, height: 9, duration: 7b}
+
+  - {beat: outro, type: fixture, target: laser, action: "off"}
+  - {beat: outro, type: fixture, target: heads, action: color, color: warm}
+  - {beat: outro, type: fixture, target: fireworks, action: launch, shell: ring, pattern: outside-in, repeat: 3, every-beats: 2, lead: 1.4s}
+  - {beat: outro 3.1, type: fixture, target: fireworks-3, action: launch, shell: heart, spread: 0, lead: 1.4s}
+  - {beat: outro 4.1, type: fixture, target: flames, action: hold, style: pink, tilt: 15, width: 3.5, duration: 4b}
+  - {beat: outro 5.1, type: fixture, target: fireworks, action: launch, shell: willow, pattern: alternate, repeat: 2, every-beats: 2, lead: 1.4s}
+  - {beat: outro 7.1, type: fixture, target: fireworks, action: launch, shell: nibiru, lead: 1.4s}
+  - {beat: outro 8.4, type: blackout, always: true}
+  - {beat: outro 8.4, type: time, reset: true, always: true}

@@ -31,8 +31,10 @@ final class ActivePlayback implements ShowPlayback, ShowContext {
     private final Instant startsAt;
     private final int catchUpTicks;
 
+    private long cycle;
     private int nextCue;
     private int skipped;
+    private boolean stopped;
     private boolean running = true;
 
     ActivePlayback(SimpleShowService service, Show show, ShowAudience audience, Instant startsAt, int catchUpTicks) {
@@ -48,12 +50,30 @@ final class ActivePlayback implements ShowPlayback, ShowContext {
         if (!running) {
             return;
         }
-        int current = tickAt(now);
+        long current = tickAt(now);
         if (current < 0) {
             return; // armat, asteapta startul
         }
+        if (show.loop()) {
+            long lap = current / show.durationTicks();
+            if (lap < cycle) return;
+            if (lap > cycle) {
+                // Finish the previous lap within the catch-up window. Never replay entire missed laps.
+                dispatch(current - cycle * show.durationTicks());
+                if (!running) return;
+                service.stopTrack(this);
+                cycle = lap;
+                nextCue = 0;
+            }
+            current %= show.durationTicks();
+        }
+        dispatch(current);
+        if (running && !show.loop() && current >= show.durationTicks()) finish();
+    }
+
+    private void dispatch(long current) {
         List<Cue> cues = show.cues();
-        while (nextCue < cues.size() && cues.get(nextCue).atTick() <= current) {
+        while (running && nextCue < cues.size() && cues.get(nextCue).atTick() <= current) {
             Cue cue = cues.get(nextCue++);
             boolean late = current - cue.atTick() > catchUpTicks;
             boolean always = Boolean.parseBoolean(cue.string("always").orElse("false"));
@@ -63,14 +83,11 @@ final class ActivePlayback implements ShowPlayback, ShowContext {
             }
             service.runCue(this, cue);
         }
-        if (current >= show.durationTicks()) {
-            finish();
-        }
     }
 
-    private int tickAt(Instant now) {
+    private long tickAt(Instant now) {
         long millis = Duration.between(startsAt, now).toMillis();
-        return (int) Math.floorDiv(millis, Durations.MILLIS_PER_TICK);
+        return Math.floorDiv(millis, Durations.MILLIS_PER_TICK);
     }
 
     private void finish() {
@@ -101,7 +118,9 @@ final class ActivePlayback implements ShowPlayback, ShowContext {
 
     @Override
     public int currentTick() {
-        return tickAt(EventClock.now());
+        long elapsed = tickAt(EventClock.now());
+        return show.loop() && elapsed >= 0 ? (int) (elapsed % show.durationTicks())
+                : Math.clamp(elapsed, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     @Override
@@ -110,8 +129,12 @@ final class ActivePlayback implements ShowPlayback, ShowContext {
     }
 
     @Override
+    public boolean wasStopped() { return stopped; }
+
+    @Override
     public void stop() {
         if (running) {
+            stopped = true;
             finish();
         }
     }

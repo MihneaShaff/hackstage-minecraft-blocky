@@ -13,7 +13,8 @@ public enum FixtureType {
     /** Laser cu unul sau mai multe fascicule. Actiuni: on, off, move, sweep, color, strobe. */
     LASER,
     /** Lumina (moving head / spot). Actiuni: on, off, move, sweep, color, strobe, flash. */
-    LIGHT;
+    LIGHT,
+    CONFETTI, STREAMER, SMOKE, WATER, SPARKULAR;
 
     public String id() {
         return name().toLowerCase(Locale.ROOT);
@@ -23,7 +24,7 @@ public enum FixtureType {
         try {
             return valueOf(raw.trim().toUpperCase(Locale.ROOT).replace('-', '_'));
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("Tip de fixture necunoscut: '" + raw + "'. Tipuri: flame, firework, co2, laser, light");
+            throw new IllegalArgumentException("Tip de fixture necunoscut: '" + raw + "'. Tipuri: flame, firework, co2, laser, light, confetti, streamer, smoke, water, sparkular");
         }
     }
 }

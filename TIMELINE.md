@@ -6,6 +6,25 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 17:02 — Much bigger stage effects: real flames, layered lasers, CO2, confetti, streamers, haze, water, sparks 🔥
+- **The effects now look like a real festival stage**, inspired by what stage-effect mods do, but built for normal Minecraft (no mods needed):
+  - **Flames:** tall animated columns in 6 colours (orange, blue, green, purple, pink, white-hot) that flicker and end in a smoke puff.
+  - **Lasers:** a bright core plus a soft glow. New looks: fan, tunnel, a low "liquid sky" layer over the crowd, scan and strobe.
+  - **Moving heads:** soft light cones with gobo patterns.
+  - **CO2:** dense white jets that billow out, with cold fog rolling on the floor.
+  - **Fireworks:** ring, heart and NIBIRU-pink bursts.
+- **5 new effects:**
+  - **confetti** (coloured paper that flutters down);
+  - **streamers** (long ribbons);
+  - **haze and ground fog**;
+  - **water jets**;
+  - **cold-spark fountains**.
+- **Easier to run live:**
+  - /ne console is a button panel for the operator: fire flames, confetti, CO2, blackout...
+  - **presets** (/ne preset <name>) and looping shows.
+- **New 60-second demo show** with everything synced to 128 BPM: /ne show play mega-demo.
+- **Performance cap:** at most 150 effect pieces per burst and 600 at once, so the server stays smooth.
+- Details: [docs/STAGE-FX.md](docs/STAGE-FX.md). Still to check in-game: how it looks on players' screens and performance with a full crowd.
 ### 16:38 — New stage gear and a modern main stage, made with Codex (GPT-6.3-Astra) 🏗️
 - **New style rules for textures:** [docs/TEXTURE-STYLE.md](docs/TEXTURE-STYLE.md). They are built from the Blockbench and Faithful guides and the Minecraft look: 16 pixels per block, 3–5 shades per colour, light from above, no noise or gradients.
 - **6 models for the stage gear** ([models/stagefx/](models/stagefx/README.md)), each with its animations:

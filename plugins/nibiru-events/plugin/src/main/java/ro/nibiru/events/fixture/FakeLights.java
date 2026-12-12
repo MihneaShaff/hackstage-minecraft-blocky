@@ -24,7 +24,7 @@ import org.bukkit.entity.Player;
  */
 final class FakeLights {
 
-    private record Spot(Location block, Set<UUID> viewers) {
+    private record Spot(Location block, int level, Set<UUID> viewers) {
     }
 
     private final Map<String, Spot> spots = new HashMap<>();
@@ -37,7 +37,7 @@ final class FakeLights {
         Block block = at.getBlock();
         Location blockLocation = block.getLocation();
         Spot current = spots.get(key);
-        if (current != null && current.block().equals(blockLocation)) {
+        if (current != null && current.level() == level && current.block().equals(blockLocation)) {
             return;
         }
         clear(key);
@@ -53,7 +53,7 @@ final class FakeLights {
                 sentTo.add(viewer.getUniqueId());
             }
         }
-        spots.put(key, new Spot(blockLocation, sentTo));
+        spots.put(key, new Spot(blockLocation, level, sentTo));
     }
 
     void clear(String key) {

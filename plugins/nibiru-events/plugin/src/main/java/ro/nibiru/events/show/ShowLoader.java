@@ -144,7 +144,7 @@ final class ShowLoader {
         if (track != null && track.lengthMillis() > 0 && !yaml.contains("duration")) {
             duration = Math.max(duration, tick(musicStartMs + track.lengthMillis()));
         }
-        return new Show(id, name, Math.max(duration, lastCue + 1), cues, track == null ? null : track.id());
+        return new Show(id, name, Math.max(duration, lastCue + 1), cues, track == null ? null : track.id(), yaml.getBoolean("loop"));
     }
 
     /** Un "tic" pe fiecare beat (mai ascutit pe primul beat din bara), ca sa verifici sincronizarea fara piesa finala. */
@@ -153,7 +153,8 @@ final class ShowLoader {
         double length = track.lengthMillis() > 0 ? track.lengthMillis() : grid.barMillis() * 32;
         for (int beat = 0; ; beat++) {
             double ms = grid.offsetMillis() + grid.beatsToMillis(beat);
-            if (ms > length) {
+            // The downbeat at the exact end belongs to the next lap.
+            if (ms >= length) {
                 break;
             }
             Map<String, Object> params = new LinkedHashMap<>();
