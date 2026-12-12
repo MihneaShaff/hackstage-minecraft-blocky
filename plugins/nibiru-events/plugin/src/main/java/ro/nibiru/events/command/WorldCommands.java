@@ -44,6 +44,10 @@ final class WorldCommands {
     }
 
     void attach(LiteralArgumentBuilder<CommandSourceStack> root) {
+        root.then(Commands.literal("brands")
+                .executes(ctx -> plugin.activations().menu(ctx.getSource().getSender(), false))
+                .then(Commands.literal("stats").requires(this::isAdmin)
+                        .executes(ctx -> plugin.activations().menu(ctx.getSource().getSender(), true))));
         root.then(Commands.literal("puncte")
                 .executes(this::balance)
                 .then(Commands.literal("top").executes(this::top))

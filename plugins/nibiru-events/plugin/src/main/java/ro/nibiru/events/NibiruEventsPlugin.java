@@ -22,6 +22,8 @@ import ro.nibiru.events.pack.ResourcePackService;
 import ro.nibiru.events.show.BuiltinCues;
 import ro.nibiru.events.show.SimpleShowService;
 import ro.nibiru.events.stage.StageService;
+import ro.nibiru.events.grounds.FoodCourt;
+import ro.nibiru.events.grounds.Sports;
 import ro.nibiru.events.stage.StagePlayback;
 import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.zone.SimpleZoneService;
@@ -55,6 +57,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "fixtures.yml",
             "life.yml",
             "hypeplay.yml",
+            "food.yml",
             "screens.yml",
             "activations.yml",
             "stage.yml",
@@ -82,6 +85,11 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private ScreenService screens;
     private LifeService life;
     private HypePlayService hypePlay;
+    private Sports sports;
+    private FoodCourt food;
+
+    public Sports sports() { return sports; }
+    public FoodCourt food() { return food; }
     private ActivationService activations;
     private EventsCommand command;
     private String coreStatus = "independent (fara NibiruCore)";
@@ -129,6 +137,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         screens = new ScreenService(this, zones);
         screens.setContext(screenContext());
         life = new LifeService(this, zones, analytics, timezone);
+        sports = new Sports(this, createModels(), timezone);
+        food = new FoodCourt(this, createModels(), timezone);
         hypePlay = new HypePlayService(this, createModels(), timezone);
         activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
         activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
@@ -249,6 +259,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private Slides.Context screenContext() {
         var playback = new StagePlayback(this);
         return new Slides.Context() {
+            @Override public boolean betweenSets() { return playback.betweenSets(); }
             @Override public String nowPlaying() { return playback.nowPlaying(); }
             @Override public java.util.Optional<java.util.Map.Entry<String, java.time.Instant>> nextStage() { return playback.next(); }
 
@@ -303,6 +314,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (activations != null) {
             activations.shutdown();
         }
+        if (sports != null) sports.shutdown();
+        if (food != null) food.shutdown();
         if (hypePlay != null) {
             hypePlay.shutdown();
         }
@@ -344,6 +357,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         fixtures.load(new File(getDataFolder(), "fixtures.yml"));
         stage.load();
         hypePlay.load();
+        sports.load();
+        food.load();
     }
 
     private void loadContent() {

@@ -64,7 +64,7 @@ public final class ActivationService implements Listener {
 
     static final String OWNER = "activation";
 
-    private static final java.util.Set<String> BOOTHS = java.util.Set.of(
+    static final java.util.Set<String> BOOTHS = java.util.Set.of(
             "demo-bulbuc", "demo-transilvampira", "demo-emagie", "demo-ladita", "demo-opa");
     private final FixtureModels booths;
     private final ScreenService screens;
@@ -88,6 +88,44 @@ public final class ActivationService implements Listener {
     private boolean dirty;
     private BukkitTask task;
     private long ticks;
+    private final BrandQuest quest;
+    private final Map<String, TextDisplay> signs = new HashMap<>();
+
+    void privateView(Player player, Entity entity) {
+        entity.setVisibleByDefault(false);
+        player.showEntity(plugin, entity);
+    }
+
+    String name(String id) { return brands.apply(id).map(b -> b[0]).orElse(id); }
+
+    public int menu(org.bukkit.command.CommandSender sender, boolean stats) {
+        return quest.menu(sender, stats, all(), zones, this);
+    }
+
+    private void wayfinder(Activation a, Location base) {
+        String anchor = a.string("sign", "");
+        if (anchor.isBlank()) return;
+        Location at = zones.anchor(anchor).orElse(null);
+        TextDisplay old = signs.get(a.id());
+        if (at == null || at.getWorld() != base.getWorld() || !Props.loaded(at) || !Props.anyPlayerNear(at, viewDistance)) {
+            if (old != null) {
+                signs.remove(a.id()).remove();
+                booths.remove(anchor);
+            }
+            return;
+        }
+        if (old != null && old.isValid()) return;
+        booths.place(anchor, "route_" + a.brand().substring(5), at);
+        int dx = base.getBlockX() - at.getBlockX(), dz = base.getBlockZ() - at.getBlockZ();
+        String route = (dx == 0 ? "" : Math.abs(dx) + (dx > 0 ? " E " : " V "))
+                + (dz == 0 ? "" : Math.abs(dz) + (dz > 0 ? " S" : " N"));
+        signs.put(a.id(), at.getWorld().spawn(at.clone().add(0, 3.15, 0), TextDisplay.class, d -> {
+            d.text(Text.mm("<gold>" + name(a.brand()) + " <white>" + route + "\n<aqua>" + a.name() + " • /ne brands"));
+            d.setBillboard(Display.Billboard.VERTICAL);
+            d.setTransformation(Game.scaled(.7f));
+            Props.tag(d, OWNER);
+        }));
+    }
 
     private record Route(Game game, String target, String activation) {
     }
@@ -107,6 +145,7 @@ public final class ActivationService implements Listener {
 
     public ActivationService(Plugin plugin, ZoneService zones, PointsService points, SimpleCampaignService campaigns,
                              AnalyticsService analytics, ZoneId timezone, FixtureModels booths, ScreenService screens) {
+        quest = new BrandQuest(new File(plugin.getDataFolder(), "data/brands"), timezone);
         this.booths = booths;
         this.screens = screens;
         this.plugin = plugin;
@@ -233,6 +272,8 @@ public final class ActivationService implements Listener {
             });
         }
         stands.clear();
+        signs.values().forEach(Entity::remove);
+        signs.clear();
         booths.closeAll();
     }
 
@@ -264,6 +305,7 @@ public final class ActivationService implements Listener {
             return;
         }
         Location base = Frames.offset(anchor.get(), a.offset());
+        if (BOOTHS.contains(a.brand())) wayfinder(a, base);
         boolean wanted = Props.anyPlayerNear(base, viewDistance) && Props.loaded(base);
         if (stand != null) {
             stand.entities.removeIf(e -> !e.isValid());
@@ -422,7 +464,8 @@ public final class ActivationService implements Listener {
         // Keep the large start target out of the way of the dials and products.
         if (stand != null && !a.type().equals("clicker") && !a.type().equals("reaction")) {
             for (Entity entity : stand.entities) {
-                if (entity instanceof Interaction || entity instanceof ItemDisplay) player.hideEntity(plugin, entity);
+                if (game instanceof Signature || entity instanceof Interaction || entity instanceof ItemDisplay)
+                    player.hideEntity(plugin, entity);
             }
         }
         if (!a.howTo().isEmpty()) {
@@ -431,6 +474,12 @@ public final class ActivationService implements Listener {
         String paid = paidStatus(player.getUniqueId(), a).orElse(null);
         if (paid != null) {
             player.sendMessage(Text.prefixed("<gray>" + paid + " Poti juca, dar fara puncte.</gray>"));
+        }
+        if (game instanceof Signature && BOOTHS.contains(a.brand())) {
+            screens.takeOver("brand-" + a.brand().substring(5), new Slides.Slide("color",
+                    Map.of("color", brands.apply(a.brand()).map(b -> b[1]).orElse("#ff5fb0")), Duration.ofSeconds(1)));
+            game.sound("minecraft:ui.toast.in", 1.15f);
+            spark(game);
         }
         game.begin();
         analytics.track("activare.start", player.getUniqueId(), Map.of("activare", a.id(), "brand", a.brand()));
@@ -471,23 +520,37 @@ public final class ActivationService implements Listener {
                     Text.mm("<gray>" + Text.escape(summary) + "</gray>")));
             if (paid && worth > 0) {
                 earned = points.award(player, worth, "activare:" + a.id(), a.name());
-                Plays p = plays.computeIfAbsent(a.id(), k -> new HashMap<>()).computeIfAbsent(player.getUniqueId(), k -> new Plays());
-                LocalDate today = EventClock.now().atZone(timezone).toLocalDate();
-                if (!today.equals(p.day)) {
-                    p.day = today;
-                    p.today = 0;
+                if (earned > 0) {
+                    Plays p = plays.computeIfAbsent(a.id(), k -> new HashMap<>()).computeIfAbsent(player.getUniqueId(), k -> new Plays());
+                    LocalDate today = EventClock.now().atZone(timezone).toLocalDate();
+                    if (!today.equals(p.day)) {
+                        p.day = today;
+                        p.today = 0;
+                    }
+                    p.today++;
+                    p.lastPaid = EventClock.now();
+                    dirty = true;
+                    save();
                 }
-                p.today++;
-                p.lastPaid = EventClock.now();
-                dirty = true;
             }
             if (score > 0) {
                 campaigns.progress(player, ObjectiveType.INTERACT, a.id());
-                if ((score >= 1 || a.type().equals("safe")) && BOOTHS.contains(a.brand())) {
+                if (!(game instanceof Signature) && (score >= 1 || a.type().equals("safe")) && BOOTHS.contains(a.brand())) {
                     String key = a.brand().substring(5);
                     screens.takeOver("brand-" + key, new Slides.Slide("image",
                             Map.of("file", "brands/" + key + "-3.png"), Duration.ofSeconds(3)));
                 }
+            }
+        }
+        if (game instanceof Signature round && round.completed && player.isOnline() && BOOTHS.contains(a.brand())) {
+            spark(game);
+            game.sound("minecraft:ui.toast.challenge_complete", 1.3f);
+            screens.takeOver("brand-" + a.brand().substring(5), new Slides.Slide("image",
+                    Map.of("file", "brands/" + a.brand().substring(5) + (score > 0 ? "-3.png" : "-0.png")), Duration.ofSeconds(3)));
+            try {
+                quest.report(game, score, earned, points);
+            } catch (Exception ex) {
+                logger.log(Level.SEVERE, "Brand report", ex);
             }
         }
         analytics.track("activare.final", player.getUniqueId(), Map.of("activare", a.id(), "brand", a.brand(),
@@ -497,6 +560,14 @@ public final class ActivationService implements Listener {
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (results.remove(game)) game.cleanup();
         }, 40L);
+    }
+
+    private void spark(Game g) {
+        var dust = new org.bukkit.Particle.DustOptions(brandColor(g.activation.brand()), 1.6f);
+        for (Player p : Props.playersNear(g.base, 18)) {
+            for (int side : new int[]{-1, 1})
+                p.spawnParticle(org.bukkit.Particle.DUST, g.at(side*1.65, 2, .6), 70, .28, 1, .32, 0, dust);
+        }
     }
 
     Color brandColor(String brandId) {

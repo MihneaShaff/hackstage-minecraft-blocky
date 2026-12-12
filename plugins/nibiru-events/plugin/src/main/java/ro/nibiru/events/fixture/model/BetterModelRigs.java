@@ -179,6 +179,14 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     }
 
     @Override
+    public boolean move(String id, Location at) {
+        var tracker = trackers.get(id);
+        if (tracker == null || tracker.isClosed() || worlds.get(id) != at.getWorld()) return false;
+        tracker.location(BukkitAdapter.adapt(at));
+        return true;
+    }
+
+    @Override
     public void remove(String fixtureId) {
         worlds.remove(fixtureId);
         pending.remove(fixtureId);

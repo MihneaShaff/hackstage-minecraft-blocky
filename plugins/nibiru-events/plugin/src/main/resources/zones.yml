@@ -26,6 +26,11 @@ zones:
 # Se pot muta din joc cu: /ne anchor set <id>   (yaw 180 = cu fata spre public / nord)
 # Echipamentele din fixtures.yml stau pe ancore + offset [dreapta, sus, inainte].
 anchors:
+  food_row: {world: world, x: -123.5, y: 80, z: -166.5, yaw: 180, pitch: 0}
+  football: {world: world, x: -95.5, y: 80, z: -150.5, yaw: 0, pitch: 0}
+  basketball: {world: world, x: -97.5, y: 80, z: -126.5, yaw: 0, pitch: 0}
+  padel_north: {world: world, x: -69.5, y: 80, z: -130.5, yaw: 0, pitch: 0}
+  padel_south: {world: world, x: -69.5, y: 80, z: -118.5, yaw: 0, pitch: 0}
   hp_hall: {world: world, x: 129.5, y: 80, z: 80.5, yaw: 0, pitch: 0}
   hp_lounge: {world: world, x: 129.5, y: 84, z: 80.5, yaw: 0, pitch: 0}
   hp_court: {world: world, x: 111.5, y: 80, z: 72.5, yaw: 180, pitch: 0}
@@ -50,13 +55,18 @@ anchors:
   scene_space: {world: world, x: 1000.5, y: 200, z: 0.5, yaw: 180, pitch: 0}
   scene_ocean: {world: world, x: 2000.5, y: 81, z: 0.5, yaw: 180, pitch: 0}
 
-  # Colturile de brand si scena de stand-up. PROVIZORII: pozitii estimate langa zonele din festival.yml.
+  # Colturile de brand si scena de stand-up. Verificate pe harta generata.
   # Mutati-le in joc: stati in fata standului, cu fata spre vizitatori, si scrieti /ne anchor set <id>.
-  brand_bulbuc: {world: world, x: -17.5, y: 80, z: -170.5, yaw: 0, pitch: 0}           # langa Food Corner
-  brand_transilvampira: {world: world, x: -290.5, y: 80, z: -236.5, yaw: -90, pitch: 0} # langa Intrare
-  brand_emagie: {world: world, x: 110.5, y: 80, z: 40.5, yaw: 180, pitch: 0}            # in Hype Play
-  brand_ladita: {world: world, x: 18.5, y: 80, z: -92.5, yaw: 0, pitch: 0}              # langa Semiluna
-  brand_opa: {world: world, x: 112.5, y: 80, z: 100.5, yaw: 180, pitch: 0}              # langa Zidul de selfie
+  brand_bulbuc: {world: world, x: -32.5, y: 80, z: -165.5, yaw: 180, pitch: 0}
+  route_bulbuc: {world: world, x: -46.5, y: 80, z: -172.5, yaw: 0, pitch: 0}
+  brand_transilvampira: {world: world, x: -294.5, y: 80, z: -256.5, yaw: 0, pitch: 0}
+  route_transilvampira: {world: world, x: -295.5, y: 80, z: -247.5, yaw: -90, pitch: 0}
+  brand_emagie: {world: world, x: 116.5, y: 80, z: 40.5, yaw: 180, pitch: 0}
+  route_emagie: {world: world, x: 111.5, y: 80, z: 34.5, yaw: -90, pitch: 0}
+  brand_ladita: {world: world, x: 24.5, y: 80, z: -120.5, yaw: 180, pitch: 0}
+  route_ladita: {world: world, x: 11.5, y: 80, z: -120.5, yaw: 0, pitch: 0}
+  brand_opa: {world: world, x: 107.5, y: 80, z: 99.5, yaw: 180, pitch: 0}
+  route_opa: {world: world, x: 109.5, y: 80, z: 89.5, yaw: 0, pitch: 0}
   standup_stage: {world: world, x: -212.5, y: 80, z: -152.5, yaw: -90, pitch: 0}       # langa Beraria
   # Ecrane LED (screens.yml). Ecranul priveste in directia yaw-ului.
   screen_entrance: {world: world, x: -286.5, y: 81, z: -252.5, yaw: -90, pitch: 0}

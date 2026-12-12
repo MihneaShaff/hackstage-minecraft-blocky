@@ -3,7 +3,9 @@
 #
 # Brandurile sunt PARODII (brands.yml): numele si logo-urile reale nu au voie fara acordul brandului.
 # anchor = ancora din zones.yml (mutati-o in joc cu /ne anchor set <id>); offset = [dreapta, sus, inainte].
-# Tipuri: clicker, reaction, memory, safe, catch.
+# Tipuri: conveyor, vault, dispatch, stack, studio (jocurile semnatura de 40s, docs/BRAND-EXPERIENCES.md)
+#         si cele vechi, scurte: clicker, reaction, memory, safe, catch.
+# sign = ancora indicatorului de la cea mai apropiata intersectie; slogan = linia de share de la final.
 
 points:
   unit: "puncte"
@@ -27,76 +29,71 @@ settings:
 
 activations:
   bulbuc-shake:
-    type: clicker
-    name: "Agita sticla!"
+    type: conveyor
+    name: "Banda cu bule"
+    sign: route_bulbuc
+    slogan: "Bulbuc Cola • Bule la fiecare pas!"
     brand: demo-bulbuc
     anchor: brand_bulbuc
     prop: "minecraft:honey_bottle"
-    clicks: 20
-    time: 8s
-    verb: "<#24dbbe><b>AGITA!</b></#24dbbe>"
     points: 30
     cooldown: 10m
     daily-limit: 3
     how-to:
-      - "<white>Agita sticla Bulbuc Cola:</white> <gray>click pe stand de 20 de ori in 8 secunde.</gray>"
+      - "<white>Prinde sticla plina la mijloc. Evita sticla goala!</white> <gold>40s</gold>"
 
   transilvampira-safe:
-    type: safe
-    name: "Seiful cu colti"
+    type: vault
+    name: "Aur la miezul noptii"
+    sign: route_transilvampira
+    slogan: "Transilvampira • Dobanda mica, colti mari."
     brand: demo-transilvampira
     anchor: brand_transilvampira
     prop: "minecraft:iron_block"
-    attempts: 6
-    time: 90s
     points: 40
     cooldown: 15m
     daily-limit: 2
     how-to:
-      - "<white>Sparge seiful:</white> <gray>click dreapta +1, click stanga −1 pe fiecare cifra, apoi DESCHIDE.</gray>"
-      - "<gray>▲ = cifra e mai mare, ▼ = mai mica, ✔ = corect.</gray>"
+      - "<white>Ia aur. Depune-l cand apar coltii sau il pierzi!</white> <gold>40s</gold>"
 
   emagie-flash-deals:
-    type: catch
-    name: "Oferte fulger"
+    type: dispatch
+    name: "Curierul magic"
+    sign: route_emagie
+    slogan: "eMagie • Livrare cat ai clipi."
     brand: demo-emagie
     anchor: brand_emagie
     prop: "minecraft:barrel"
-    time: 20s
-    window: 1.2s
-    goal: 12
     points: 35
     cooldown: 10m
     daily-limit: 3
     how-to:
-      - "<white>Prinde coletele:</white> <gray>click pe ele inainte sa dispara. Cele aurii valoreaza triplu.</gray>"
+      - "<white>Click pe cutia de culoarea coletului. Patru la rand dau bonus!</white> <gold>40s</gold>"
 
   ladita-shopping-list:
-    type: memory
-    name: "Lista de cumparaturi"
+    type: stack
+    name: "Turnul pietei"
+    sign: route_ladita
+    slogan: "Ladita • Piata pana la cer!"
     brand: demo-ladita
     anchor: brand_ladita
     prop: "minecraft:chest"
-    start: 3
-    max: 6
-    products: ["minecraft:apple", "minecraft:bread", "minecraft:carrot", "minecraft:milk_bucket", "minecraft:cookie", "minecraft:melon_slice"]
     points: 35
     cooldown: 10m
     daily-limit: 3
     how-to:
-      - "<white>Tine minte lista:</white> <gray>produsele se aprind pe rand; apoi da click pe ele in aceeasi ordine.</gray>"
+      - "<white>Click cand lada este deasupra turnului. Cinci la rand dau bonus!</white> <gold>40s</gold>"
 
   opa-selfie:
-    type: reaction
-    name: "Selfie fulger"
+    type: studio
+    name: "Studio OPA!"
+    sign: route_opa
+    slogan: "OPA! • Prinde clipa in cadru."
     brand: demo-opa
     anchor: brand_opa
     prop: "minecraft:spyglass"
-    rounds: 5
-    window: 0.8s
-    cue: "ACUM!"
     points: 25
     cooldown: 10m
     daily-limit: 3
     how-to:
-      - "<white>Selfie fulger:</white> <gray>da click pe stand exact cand ecranul arata ACUM! Nu mai devreme.</gray>"
+      - "<white>La fiecare flash fa poza ceruta: stai drept, tine Shift sau priveste cerul.</white> <gold>40s</gold>"

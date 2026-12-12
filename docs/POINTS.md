@@ -40,7 +40,7 @@ Players are told in chat: "don't give the link to anyone; whoever has it gets in
 
 ## Rules
 
-- `daily-cap` (300) points per player per day, from all activations together. Above it, players can keep playing for fun.
+- `daily-cap` (300) points per player per day, across activations, Brand Quest, sports, first tastes and other earned rewards. Above it, players can keep playing for fun.
 - Each activation also has its own `cooldown` and `daily-limit`.
 - Admins can correct balances (`/ne puncte give <player> <±points>`). Corrections ignore the cap and are written to the ledger.
 - The website can only **spend** points, and only with a unique order id (no double spending). It can never add points.

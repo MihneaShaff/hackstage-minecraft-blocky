@@ -4,6 +4,10 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nibiru` because Nibir
 
 | Command | Who | What |
 |---|---|---|
+| `/ne brands` | Everyone | [Brand Quest](BRAND-EXPERIENCES.md) progress, distances, rules and daily records |
+| `/ne brands stats` | Admin | Daily aggregate plays, visitors, average score and payouts |
+| `/ne sports build`, `/ne sports status`, `/ne sports restore` | Admin | Open, inspect or restore the [sports courts](SPORTS.md) |
+| `/ne food build`, `/ne food status`, `/ne food restore` | Admin | Open, inspect or restore [Food Corner](FOOD-COURT.md) |
 | `/ne` | everyone | Help. |
 | `/ne progress` | everyone | Your progress in the active campaigns. |
 | `/ne events` | admin | Lists every event, run and current state, with a countdown. |
