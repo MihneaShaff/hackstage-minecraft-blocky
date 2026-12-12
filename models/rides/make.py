@@ -421,6 +421,57 @@ def carousel():
 
 
 
+def swing():
+    b = model('swing_top')
+    # Centre column, crown and cap are one body. Tie eyes index the chair pivots.
+    box(b, (0, 105, 0), (19, 210, 19), 'violet')
+    for j in range(8):
+        radial(b, 45*j, (0, 104, -14-j%2*.2), (12, 193, 5), 'ice' if j%2 else 'ocean')
+        radial(b, 45*j, (0, 104, -17), (3, 172, 2), 'milk', 15)
+    for y, w, h, c in [(6, 48, 12, 'violet'), (15, 41, 6, 'gold'), (21, 37, 6, 'pink'),
+                       (194, 40, 8, 'gold'), (203, 54, 10, 'violet')]:
+        box(b, (0, y, 0), (w, h, w), c)
+    roof(b, 12, 72, 235, 21, ['ice', 'violet'])
+    for j, (theme, color) in enumerate([('sun', 'coral'), ('moon', 'ocean')]):
+        panel(b, 'sky'+str(j), 39, 25, color, theme)
+    for j in range(12):
+        a = j*30
+        radial(b, a, (0, 223+j%2*.2, -72), (39, 25, 4), {'north': 'sky'+str(j%2), '*': 'violet'})
+        radial(b, a, (0, 236, -72-j%2*.2), (40, 3, 6), 'gold')
+        radial(b, a, (0, 209, -72-j%2*.2), (39, 3, 6), 'pink', 15)
+        radial(b, a, (0, 215+j%2*.2, -44), (6, 8, 56), 'violet')
+        radial(b, a, (0, 210, -64), (7, 7, 7), 'gold')
+        radial(b, a, (0, 242, -72), (6, 9, 6), 'ice' if j%2 else 'gold', 15)
+    box(b, (0, 256, 0), (21, 8, 21), 'gold')
+    box(b, (0, 267, 0), (16, 16, 16), 'pink', 15, (0, 0, 45))
+    save(b, 'A', '−Y spin', view=(25, 10))
+
+    b = model('swing_chair')
+    length = sqrt(53)*16
+    img = Image.new('RGBA', (4, 113))
+    d = ImageDraw.Draw(img)
+    shades = ramp(COL['gold'])
+    for y in range(0, 113, 8):
+        d.rectangle((0, y, 3, y+5), outline=shades[1])
+        d.line((0, y, 2, y), shades[4])
+        d.line((1, y+4, 1, y+9), shades[3])
+        d.line((2, y+4, 2, y+9), shades[2])
+    b.model.material('links', img)
+    box(b, (0, -2, 0), (16, 3, 4), 'gold')
+    for s in SIDES:
+        for a in (0, 90):
+            box(b, (s*7, -58, 0), (4, 113, 1), {'north': 'links', 'south': 'links'}, rot=(0, a, 0))
+        box(b, (s*7, -length+4, 0), (3, 12, 3), 'gold')
+        box(b, (s*7, -length+6, 0), (3, 3, 14), 'pink')
+    box(b, (0, -length-2, 0), (16, 4, 14), 'ice')
+    box(b, (0, -length-5, 0), (13, 2, 11), 'violet')
+    box(b, (0, -length+5, 6), (14, 14, 3), 'ocean')
+    box(b, (0, -length+12, 6), (16, 3, 4), 'ice', 15)
+    box(b, (0, -length+6, -7), (15, 2, 2), 'gold')
+    save(b, 'pivotAt', 'local −Z roll, tangent yaw', '(0, −√53, 0) + 0.05 world Y', 60, (17, 7))
+
+
+
 def catalogue():
     path = HERE / 'README.md'
     intro = path.read_text().split('<!-- catalogue -->')[0]
@@ -434,4 +485,5 @@ if __name__ == '__main__':
     wheel()
     coaster()
     carousel()
+    swing()
     catalogue()

@@ -24,6 +24,10 @@ P = A + track.point(track.distanceAt(t) − 2i). Use the front car only at i = 0
 
 Keep the ride floor at A (replace the block disc above paving). Rotate top and floor by −spinAngle around Y. Let a = 2πi/12 + π/12 + spinAngle. Place each mount model at A + (7 cos a, bob, 7 sin a), facing (−sin a, 0, cos a), Bukkit yaw degrees(a). Use the same non-negative bob as Carousel.seatAt, including its speed envelope. Local saddle top and idle pivot are both (0, 1.75, 0). The short rocking loop adds no passenger displacement. The pole slides behind the rider. Cycle through rose, sea crest, sun crown, winged unicorn and flamingo.
 
+## Swing · 13 bodies + up to 12 mounts
+
+Rotate the crown by −spinAngle about Y. For a = 2πi/12 + spinAngle, the pivot is A + (4 cos a, 13, 4 sin a). Start the chair vertical at that pivot. Roll locally around Z by −phi, then apply tangent yaw degrees(a) so local −X points out. Equivalently use Ry(π − a) Rz(−phi) on authored coordinates. phi = SwingRide.tilt(t), including atan2(2, 7) at rest. The cushion centre lands at radius 6, Y +6 at rest. Keep SwingRide's +0.05 world Y for hips. Its mount yaw currently stays 0, so set the initial rider heading along the tangent for the open side of the seat. No separate pole display.
+
 <!-- catalogue -->
 | ID and preview | Origin | Axis / animation | Seat offsets (blocks) | X × Y × Z (blocks) | Cubes |
 |---|---|---|---|---|---:|
@@ -49,3 +53,5 @@ Keep the ride floor at A (replace the block disc above paving). Rotate top and f
 | [rides_carousel_horse_sun](preview/rides_carousel_horse_sun.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.617 | 36 |
 | [rides_carousel_horse_star](preview/rides_carousel_horse_star.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.617 | 37 |
 | [rides_carousel_flamingo](preview/rides_carousel_flamingo.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.252 | 24 |
+| [rides_swing_top](preview/rides_swing_top.png) | A | −Y spin | — | 9.400 × 17.395 × 9.391 | 108 |
+| [rides_swing_chair](preview/rides_swing_chair.png) | pivotAt | local −Z roll, tangent yaw | (0, −√53, 0) + 0.05 world Y | 1.125 × 7.624 × 1.000 | 14 |
