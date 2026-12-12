@@ -45,7 +45,7 @@ def art(kind, w, h, t):
             d.rectangle((81, y, 167, y+2), ROSE)
         for row, col in enumerate([DEEP, SKY, INK, DEEP, SKY]):
             for x in range(w):
-                y = 90 + row*11 + round(5*math.sin(math.tau*x/56 + phase + row))
+                y = 90 + row*11 + round(5*math.sin(math.tau*x/56 + .5*math.sin(phase) + row))
                 d.line((x, y, x, h), col)
                 d.line((x, y, x, y+2), ICE1 if row % 2 == 0 else DEEP)
         for x, y, sign in [(53, 38, 1), (187, 56, -1)]:
@@ -60,33 +60,38 @@ def art(kind, w, h, t):
                     d.polygon([(a, b), (a+dx//6, b+dy//6), (a+dx//8, b+12)], INK)
     elif kind == "stars":
         for i in range(38):
-            x = ((i*67 + t*(w//8)) % w)
+            x = (i*67 + round(4*math.sin(phase+i))) % w
             y = (17*i*i + 41*i + 9) % h
             d.rectangle((x, y, x+3, y+1), VIOLET)
         for x, y, k in [(29, 22, 0), (173, 99, 2), (191, 33, 5), (50, 109, 3)]:
-            star(d, x, y, 15-abs((t+k) % 8-4)*2, ICE1)
+            star(d, x, y, 12+round(2*math.sin(phase+k)), ICE1)
         # Comet with an angled wake.
-        x = w//2 + round(11*math.sin(phase))
+        x = w//2 + round(4*math.sin(phase))
         for i, col in enumerate([UV, VIOLET, PINK1, ROSE]):
             y = 68 + i*6
             d.polygon([(x-11, y), (x+93-i*16, y-60+i*7), (x+12, y+8)], col)
         star(d, x, 82, 31, ROSE)
     elif kind in ("ribbon", "lip"):
-        # Integer repeats across each panel and an exact wrap after eight frames.
-        pitch = 56 if kind == "ribbon" else 64
-        for dx in range(-3*pitch, w, pitch):
-            x = dx + (pitch//8)*t
-            for i, col in enumerate([UV, VIOLET, PINK1, ROSE]):
-                l = x+i*9
-                d.polygon([(l, 0), (l+9, 0), (l+h//2+9, h//2), (l+9, h),
-                           (l, h), (l+h//2, h//2)], col)
-            d.line([(x+42, 1), (x+42+h//2, h//2), (x+42, h-2)], ICE1, 4)
-            d.line([(x+42, 1), (x+42+h//2, h//2), (x+42, h-2)], HOT)
+        # Seamless tide. The ridges breathe vertically, with no travelling edge.
+        d.rectangle((0, 0, w, h), DARK)
+        for x in range(w):
+            a = math.tau*x/w
+            y = h*(.47 + .14*math.sin(2*a) + .08*math.cos(phase)*math.cos(a))
+            for i, color in enumerate([UV, VIOLET, PINK1, ROSE, PINK1, VIOLET, UV]):
+                dy = round((i-3)*h*.07 + y)
+                d.line((x, dy, x, h), color)
+        for x in (w//4, 3*w//4):
+            y = h//2
+            d.ellipse((x-19, y-15, x+19, y+15), DARK)
+            d.ellipse((x-10, y-10, x+10, y+10), VIOLET)
+            tilt = round(4+2*math.cos(phase))
+            d.polygon([(x-24,y+tilt),(x+18,y-tilt-2),(x+24,y-tilt),(x-18,y+tilt+2)], ROSE)
+            star(d, x+10, y-8, 5, ICE1)
     else:
         step = 14 if w > 100 else 4
         cell = 6 if h > 40 else 3
         for x in range(1, w-1, step):
-            peak = int((.48 + .26*math.sin(phase+x*.07) + .18*math.cos(phase*2-x*.26))*h)
+            peak = int((.48 + .16*math.sin(x*.07) + .045*math.cos(phase)*math.cos(x*.26))*h)
             for y in range(2, peak, cell):
                 col = [DEEP, SKY, ICE1, VIOLET, PINK1, ROSE][min(5, y*6//h)]
                 d.rectangle((x, h-y-cell+1, x+step-3, h-y-1), col)
@@ -111,11 +116,11 @@ def animate(m, kind):
     strip.save(buf, "PNG")
     path = HERE / (m.name + ".bbmodel")
     doc = json.loads(path.read_text())
-    doc["textures"][0].update(height=strip.height, frame_time=3,
+    doc["textures"][0].update(height=strip.height, frame_time=14,
                               source="data:image/png;base64," + base64.b64encode(buf.getvalue()).decode())
     path.write_text(json.dumps(doc, separators=(",", ":")))
     (HERE / (m.name + ".png")).write_bytes(buf.getvalue())
-    (HERE / (m.name + ".png.mcmeta")).write_text('{"animation":{"frametime":3,"interpolate":false}}\n')
+    (HERE / (m.name + ".png.mcmeta")).write_text('{"animation":{"frametime":14,"interpolate":false}}\n')
 
 
 def led(kind, w, h):
@@ -330,8 +335,9 @@ def canopy():
 
 
 if __name__ == "__main__":
-    for factory in (portal, grid, lambda: tower(False), lambda: tower(True), imag,
-                    lambda: desk(False), lambda: desk(True), lane, canopy):
+    desks = (lambda: desk(False), lambda: desk(True))
+    factories = (portal, grid, lambda: tower(False), lambda: tower(True), imag, *desks, lane, canopy)
+    for factory in desks if "--screens" in sys.argv else factories:
         model = factory()
         export(model, HERE)
         if "pixels" in model.materials:

@@ -76,7 +76,7 @@ class ShowLoaderTest {
     @Test
     void bundledDemoShowsLoad() throws URISyntaxException {
         Map<String, Track> tracks = bundledTracks();
-        for (String name : List.of("artist-reveal-demo.yml", "concert-demo.yml", "pyro-demo.yml", "mega-demo.yml")) {
+        for (String name : List.of("artist-reveal-demo.yml", "concert-demo.yml", "pyro-demo.yml", "mega-demo.yml", "central-stage-demo.yml")) {
             File file = new File(Objects.requireNonNull(getClass().getResource("/shows/" + name)).toURI());
             Show show = ShowLoader.load(file, id -> Optional.ofNullable(tracks.get(id)));
             assertFalse(show.cues().isEmpty(), name + " are cue-uri");

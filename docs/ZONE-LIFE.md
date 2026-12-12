@@ -40,7 +40,7 @@ settings:
 
 areas:
   standup:
-    name: "Colțul de Stand-up"
+    name: "Coltul de Stand-up"
     center: standup_stage           # anchor (zones.yml) or NibiruCore point (/wp)
     at: [-212.5, 80, -152.5, -90]   # fallback [x, y, z, yaw] when the anchor/point doesn't exist
     trigger: {radius: 12}           # and/or {zone: arena}
@@ -51,7 +51,7 @@ areas:
       subtitle: "<gray>Glume proaste, aplauze sincere</gray>"
       sound: "minecraft:ui.toast.in"
       lines:
-        - {at: 1s, text: "<white>Open mic în fiecare seară.</white>"}
+        - {at: 1s, text: "<white>Open mic in fiecare seara.</white>"}
       camera:                       # keyframes; offsets [right, up, forward] from the centre
         - {at: 0s, offset: [5, 3, -6], look: [0, 1.5, 3]}
         - {at: 6s, offset: [-4, 2.5, -4], look: [0, 1.8, 3]}
@@ -59,7 +59,7 @@ areas:
       comedian:
         offset: [0, 0, 3]           # [right, up, forward] from the centre, in the centre's yaw
         look-at: [0, 1.6, -3]       # point the NPC faces (default: the centre)
-        name: "<#ffd05a>Ionuț Glumă</#ffd05a>"
+        name: "<#ffd05a>Ionut Gluma</#ffd05a>"
         show-name: true
         skin: artist_1              # short id under nibiru:entity/npc/
         model: wide                 # wide or slim
@@ -67,11 +67,11 @@ areas:
         offhand: ""
         head: ""                    # helmet slot, e.g. minecraft:leather_helmet
         pose: standing              # standing | sneaking | sleeping | swimming ...
-        talk: ["Ai bilet de VIP? Și eu. La autobuz."]
+        talk: ["Ai bilet de VIP? Si eu. La autobuz."]
     scene:
       every: 24s                    # loop length
       beats:
-        - {at: 0s, npc: comedian, say: "Știți de ce n-am cort?", anim: swing}
+        - {at: 0s, npc: comedian, say: "Stiti de ce n-am cort?", anim: swing}
         - {at: 5s, npc: "audience*", say: "HAHAHA", anim: clap, sound: "minecraft:entity.villager.celebrate"}
 ```
 
@@ -87,7 +87,31 @@ areas:
 
 The entrance, Arena A, stand-up, Food Corner, Beer Garden, Hype Play, Lunapark, the beach, Space Theatre, the Planets and the sports courts. It also has the five brand corners (a promoter NPC each, see [ACTIVATIONS.md](ACTIVATIONS.md)).
 
-> **Provisional:** the NPC positions are estimates from the site map, and the stand-up corner is not on the map yet: its anchor `standup_stage` sits next to the Beer Garden. Check them in-game and move them (below).
+## Placement and movement
+
+Run `/ne life check` after a site paste, an overlay build or a change to an anchor. It lists missing centres, invalid configured homes, bad active positions and blocked route segments, including the return home. It can load chunks. A flagged home still needs attention even when the actor found a safe nearby position.
+
+Each actor needs a solid top surface with dry, unobstructed feet and head space across its width. A blocked spawn tries the nearest available block centre within four blocks along each horizontal axis and one level vertically. If none works, the actor stays absent and retries. The live world takes precedence over the planned positions.
+
+Write `path: [[5, 0, 18]]` for a single waypoint. Each triple is right, up and forward from the area centre, like `offset`. Keep each leg level and at most eight blocks long. Staff pause at stops and return home. Each short movement checks the intervening blocks and nearby cast members. A blocked actor waits. Omit `path` for a fixed role. Actors turn to visible guests within four blocks. Those with `talk` lines can greet guests every 30 seconds. A new line replaces the existing bubble and renews its lifetime.
+
+## Cast audit
+
+The audit compared all 51 original homes against the generated site using the shipped anchors and fallback coordinates. The original scenes used gestures and jumps without walking routes. The revised file has 49 actors and five short patrols. Six more staff appear with the [central](CENTRAL-STAGE.md) and [VIP](VIP.md) overlays, including two walking bartenders. Run the live check for local anchor overrides and subsequent builds.
+
+| Area | Finding and change |
+|---|---|
+| Entrance | Both controllers and fans stood short of the gate. Moved them into a check and queue, with a separate directions attendant. |
+| Arena | Fan 4 occupied iron bars. The loose group also used the control booth footprint. Removed fan 5, formed two pairs clear of FOH and gave security a short patrol. |
+| Stand-up | Audience 1 stood in a fern. Moved the listener, removed the fourth extra and kept the comedian and two other listeners. The corner uses `standup_stage` beside the Beer Garden. |
+| Food Corner | The chef intersected a fence and the bread seller stood on litter. Moved both back a row and kept the three customers. |
+| Beer Garden | Friends were scattered and one wore the bartender skin. Grouped all three, moved the bartender to the counter and gave the waiter a table route. |
+| Hype Play | The DJ, host and three dancers were away from the hall. Placed the DJ and a pair near the dance pad and the host on the entrance approach. |
+| Lunapark | The barker and children had clear homes. Added a parent to the queue. |
+| Beach | Both sunbathers, the lifeguard and volley player 2 lacked support at the configured height. Moved inland, kept one beach spectator, paired the two players and set a shoreline watch route. |
+| Space Theatre | Both viewers were sleeping. They now look up at the show. The guide stays in place. |
+| Planets and sports | The astronomer and photographer, two players and coach had clear positions and relevant partners. Kept their homes. |
+| Brand corners | The OPA photographer straddled a polished tuff and glass wall. Moved the actor clear. The Bulbuc promoter, Transilvampira banker, eMagie courier and Ladita cashier had clear footprints, including across block seams. |
 
 ## Placing things in-game (admin)
 
@@ -95,7 +119,7 @@ The entrance, Arena A, stand-up, Food Corner, Beer Garden, Hype Play, Lunapark, 
 |---|---|
 | `/ne life list` | Zones, NPC count, whether they are active, and zones without a position |
 | `/ne life intro <zone>` | Play a zone's intro for yourself (`… text` = without the camera) |
-| `/ne life place <zone> <npc>` | Move an NPC to where you stand, facing where you look; saved to `life.yml` |
+| `/ne life place <zone> <npc>` | Move an NPC to where you stand, facing where you look; saved to `life.yml` or `venue-staff.yml` for overlay staff. Recheck the route after moving |
 | `/ne life respawn <zone>` | Respawn a zone's NPCs |
 | `/ne anchor set <anchor>` | Move a zone centre (for example `standup_stage`) |
 | `/ne intro on\|off` | Players: zone intros on or off for yourself |

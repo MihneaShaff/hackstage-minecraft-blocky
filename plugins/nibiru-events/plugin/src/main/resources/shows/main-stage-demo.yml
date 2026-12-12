@@ -26,4 +26,8 @@ cues:
   - {beat: 13, type: fixture, target: footlights, action: "on"}
   - {beat: 14, type: fixture, target: roof-heads, action: color, color: gold}
   - {beat: 15, type: fixture, target: runway-fire, action: fire, repeat: 3, every-beats: 2}
+  - {beat: 6, type: fixture, target: fireworks-2, action: launch, shell: peony, color: pink, lead: 1.4s}
+  - {beat: 6, type: fixture, target: fireworks-4, action: launch, shell: crossette, color: cyan, lead: 1.4s}
+  - {beat: 11, type: preset, name: skyline, lead: 1.4s}
+  - {beat: 14, type: fixture, target: fireworks, action: launch, shell: willow, pattern: alternate, color: gold, lead: 1.4s}
   - {beat: 16.4, type: blackout, always: true}

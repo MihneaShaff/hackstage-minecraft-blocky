@@ -101,6 +101,14 @@ public final class EventsCommand {
 
         root.then(Commands.literal("zones").requires(this::isAdmin).executes(this::listZones));
 
+        for (String venue : ro.nibiru.events.venue.VenueService.NAMES) {
+            var branch = Commands.literal(venue).requires(this::isAdmin);
+            for (String action : List.of("build", "restore", "status")) {
+                branch.then(Commands.literal(action).executes(ctx ->
+                        stageReply(ctx, plugin.venues().command(venue, action))));
+            }
+            root.then(branch);
+        }
         root.then(Commands.literal("hypeplay").requires(this::isAdmin)
                 .then(Commands.literal("build").executes(ctx -> stageReply(ctx, plugin.hypePlay().build())))
                 .then(Commands.literal("restore").executes(ctx -> stageReply(ctx, plugin.hypePlay().restore())))
@@ -152,6 +160,7 @@ public final class EventsCommand {
             sender.sendMessage(Text.mm("<gray>/ne show play <id> | show stop | show list</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fx <efect> | anchor set <id> | anchor list | zones | reload</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fixture list | fixture <tinta> <actiune> [pattern] | console | preset <nume> | blackout | tracks</gray>"));
+            sender.sendMessage(Text.mm("<gray>/ne central|vip|ziplines build | restore | status</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne hypeplay build | restore | status</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne stage build | restore | status | respawn</gray>"));
             sender.sendMessage(Text.mm("<dark_gray>NibiruCore: " + plugin.coreStatus().replace("<", "") + "</dark_gray>"));

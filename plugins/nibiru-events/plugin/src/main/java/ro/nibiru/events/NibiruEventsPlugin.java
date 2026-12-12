@@ -27,6 +27,7 @@ import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.zone.SimpleZoneService;
 import ro.nibiru.events.activation.ActivationService;
 import ro.nibiru.events.life.LifeService;
+import ro.nibiru.events.venue.VenueService;
 import ro.nibiru.events.hypeplay.HypePlayService;
 import ro.nibiru.events.points.PointsApi;
 import ro.nibiru.events.points.PointsHud;
@@ -54,6 +55,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "tracks.yml",
             "fixtures.yml",
             "life.yml",
+            "venue-staff.yml",
+            "shows/central-stage-demo.yml",
             "hypeplay.yml",
             "screens.yml",
             "activations.yml",
@@ -81,6 +84,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private PointsApi pointsApi;
     private ScreenService screens;
     private LifeService life;
+    private VenueService venues;
+
+    public VenueService venues() { return venues; }
     private HypePlayService hypePlay;
     private ActivationService activations;
     private EventsCommand command;
@@ -117,7 +123,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         shows.setMusic(music);
         fixtures = new SimpleFixtureService(this, zones, createModels());
         stage = new StageService(this, zones, createModels());
-        fixtures.registerBuiltinDrivers(getConfig().getBoolean("fixtures.flip-beam-models", false));
+        fixtures.registerBuiltinDrivers(getConfig().getBoolean("fixtures.flip-beam-models", true));
         campaigns = new SimpleCampaignService(getLogger(), analytics,
                 new File(getDataFolder(), "data/campaign-progress.yml"));
         events = new SimpleEventService(this, shows, zones, brands, campaigns, analytics);
@@ -129,6 +135,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         screens = new ScreenService(this, zones);
         screens.setContext(screenContext());
         life = new LifeService(this, zones, analytics, timezone);
+        venues = new VenueService(this, createModels());
         hypePlay = new HypePlayService(this, createModels(), timezone);
         activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
         activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
@@ -303,6 +310,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (activations != null) {
             activations.shutdown();
         }
+        if (venues != null) venues.shutdown();
         if (hypePlay != null) {
             hypePlay.shutdown();
         }
@@ -344,6 +352,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         fixtures.load(new File(getDataFolder(), "fixtures.yml"));
         stage.load();
         hypePlay.load();
+        venues.load();
     }
 
     private void loadContent() {
