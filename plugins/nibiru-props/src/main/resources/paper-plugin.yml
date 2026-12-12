@@ -1,0 +1,9 @@
+name: NibiruProps
+version: '${version}'
+main: ro.nibiru.props.PropsPlugin
+api-version: '26.3'
+authors: [blocky-hackathon]
+dependencies:
+  server:
+    NibiruCore: {load: BEFORE, required: true, join-classpath: true}
+    BetterModel: {load: BEFORE, required: false, join-classpath: true}

@@ -1,0 +1,132 @@
+# The shipped layout. /nibiru props plan compares it with the world, /nibiru props plan apply [group] places it.
+# yaw is where the front looks: 0 south, 90 west, 180 north, -90 east. The group is the first word of the id.
+# LayoutTest checks every line against the ground the world generator builds.
+props:
+  # beach: two rows of sunbeds look at the sea (east), with the walkway at x < 243 and the waterline at x > 279 left free
+  - {id: beach-parasol-1, model: fur_parasol, x: 270.5, y: 80, z: 6.5, yaw: 0}
+  - {id: beach-lounger-1, model: fur_lounger, x: 270.5, y: 80, z: 5, yaw: -90}
+  - {id: beach-lounger-2, model: fur_lounger, x: 270.5, y: 80, z: 8, yaw: -90}
+  - {id: beach-parasol-2, model: fur_parasol, x: 270.5, y: 80, z: 13.5, yaw: 0}
+  - {id: beach-lounger-3, model: fur_lounger, x: 270.5, y: 80, z: 12, yaw: -90}
+  - {id: beach-lounger-4, model: fur_lounger, x: 270.5, y: 80, z: 15, yaw: -90}
+  - {id: beach-parasol-3, model: fur_parasol, x: 270.5, y: 80, z: 20.5, yaw: 0}
+  - {id: beach-lounger-5, model: fur_lounger, x: 270.5, y: 80, z: 19, yaw: -90}
+  - {id: beach-lounger-6, model: fur_lounger, x: 270.5, y: 80, z: 22, yaw: -90}
+  - {id: beach-parasol-4, model: fur_parasol, x: 270.5, y: 80, z: 27.5, yaw: 0}
+  - {id: beach-lounger-7, model: fur_lounger, x: 270.5, y: 80, z: 26, yaw: -90}
+  - {id: beach-lounger-8, model: fur_lounger, x: 270.5, y: 80, z: 29, yaw: -90}
+  - {id: beach-parasol-5, model: fur_parasol, x: 262.5, y: 80, z: 10.5, yaw: 0}
+  - {id: beach-folding-chair-1, model: fur_folding_chair, x: 262.5, y: 80, z: 9, yaw: -90}
+  - {id: beach-folding-chair-2, model: fur_folding_chair, x: 262.5, y: 80, z: 12, yaw: -90}
+  - {id: beach-parasol-6, model: fur_parasol, x: 262.5, y: 80, z: 20.5, yaw: 0}
+  - {id: beach-folding-chair-3, model: fur_folding_chair, x: 262.5, y: 80, z: 19, yaw: -90}
+  - {id: beach-folding-chair-4, model: fur_folding_chair, x: 262.5, y: 80, z: 22, yaw: -90}
+  - {id: beach-lifeguard-1, model: fur_lifeguard, x: 277.5, y: 80, z: 1.5, yaw: -90}
+  - {id: beach-lifeguard-2, model: fur_lifeguard, x: 273.5, y: 80, z: 41.5, yaw: -90}
+  - {id: beach-flamingo-1, model: fur_flamingo, x: 276.5, y: 80, z: 9.5, yaw: 60}
+  - {id: beach-flamingo-2, model: fur_flamingo, x: 276, y: 80, z: 18.5, yaw: 110}
+  - {id: beach-flamingo-3, model: fur_flamingo, x: 275, y: 80, z: 26.5, yaw: 75}
+  - {id: beach-flamingo-4, model: fur_flamingo, x: 274.5, y: 80, z: 35.5, yaw: 20}
+  - {id: beach-palm-tall-1, model: veg_palm_tall, x: 249.5, y: 80, z: 1.5, yaw: 0, solid: true}
+  - {id: beach-palm-medium-1, model: veg_palm_medium, x: 250.5, y: 80, z: 14.5, yaw: 180, solid: true}
+  - {id: beach-palm-short-1, model: veg_palm_short, x: 249.5, y: 80, z: 24.5, yaw: 30, solid: true}
+  - {id: beach-palm-tall-2, model: veg_palm_tall, x: 250.5, y: 80, z: 41.5, yaw: 160, solid: true}
+  - {id: beach-palm-medium-2, model: veg_palm_medium, x: 249.5, y: 80, z: 50.5, yaw: 0, solid: true}
+  - {id: beach-dune-grass-1, model: veg_dune_grass, x: 256.5, y: 80, z: 1.5, yaw: 0}
+  - {id: beach-dune-grass-2, model: veg_dune_grass, x: 255.5, y: 80, z: 33.5, yaw: 40}
+  - {id: beach-dune-grass-3, model: veg_dune_grass, x: 258.5, y: 80, z: 45.5, yaw: 90}
+  - {id: beach-sea-holly-1, model: veg_sea_holly, x: 254.5, y: 80, z: 7.5, yaw: 0}
+  - {id: beach-sea-holly-2, model: veg_sea_holly, x: 261.5, y: 80, z: 37.5, yaw: 0}
+  - {id: beach-driftwood-1, model: veg_driftwood, x: 268.5, y: 80, z: 46.5, yaw: 25}
+  # the two mascots by the PLAJA logo are photo spots
+  - {id: beach-nebun-1, model: veg_nebun, x: 276.5, y: 80, z: -30.5, yaw: 90}
+  - {id: beach-nebun-2, model: veg_nebun, x: 276.5, y: 80, z: -48.5, yaw: 90}
+  # food: the plaza inside the Crescent, with a free lane in front of every block-built stall
+  - {id: food-stall-1, model: fur_stall, x: -9.5, y: 80, z: -82.5, yaw: -90, solid: true}
+  - {id: food-stall-2, model: fur_stall, x: 25.5, y: 80, z: -82.5, yaw: 90, solid: true}
+  - {id: food-menu-1, model: fur_menu, x: -8.5, y: 80, z: -78.5, yaw: -45, solid: true}
+  - {id: food-menu-2, model: fur_menu, x: 24.5, y: 80, z: -78.5, yaw: 45, solid: true}
+  - {id: food-bins-1, model: fur_bins, x: -9, y: 80, z: -86.5, yaw: -90, solid: true}
+  - {id: food-bins-2, model: fur_bins, x: 25, y: 80, z: -86.5, yaw: 90, solid: true}
+  - {id: food-picnic-1, model: fur_picnic, x: 2.5, y: 80, z: -84.5, yaw: 0}
+  - {id: food-picnic-2, model: fur_picnic, x: 2.5, y: 80, z: -80.5, yaw: 0}
+  - {id: food-picnic-3, model: fur_picnic, x: 8.5, y: 80, z: -84.5, yaw: 0}
+  - {id: food-picnic-4, model: fur_picnic, x: 8.5, y: 80, z: -80.5, yaw: 0}
+  - {id: food-picnic-5, model: fur_picnic, x: 14.5, y: 80, z: -84.5, yaw: 0}
+  - {id: food-picnic-6, model: fur_picnic, x: 14.5, y: 80, z: -80.5, yaw: 0}
+  # food: along the far side of the northern stall street
+  - {id: food-picnic-7, model: fur_picnic, x: -120.5, y: 80, z: -170.5, yaw: 0}
+  - {id: food-picnic-8, model: fur_picnic, x: -90.5, y: 80, z: -170.5, yaw: 0}
+  - {id: food-picnic-9, model: fur_picnic, x: -60.5, y: 80, z: -170.5, yaw: 0}
+  - {id: food-menu-3, model: fur_menu, x: -105.5, y: 80, z: -170.5, yaw: 180, solid: true}
+  - {id: food-bins-3, model: fur_bins, x: -75, y: 80, z: -170.5, yaw: 180, solid: true}
+  - {id: food-bins-4, model: fur_bins, x: -45, y: 80, z: -170.5, yaw: 180, solid: true}
+  # bar: high tables across the lane from the eastern stall row
+  - {id: bar-bar-table-1, model: fur_bar_table, x: 119.5, y: 80, z: -86.5, yaw: 0, solid: true}
+  - {id: bar-bar-stool-1, model: fur_bar_stool, x: 118.5, y: 80, z: -86.5, yaw: -90}
+  - {id: bar-bar-stool-2, model: fur_bar_stool, x: 120.5, y: 80, z: -86.5, yaw: 90}
+  - {id: bar-bar-stool-3, model: fur_bar_stool, x: 119.5, y: 80, z: -85.5, yaw: 180}
+  - {id: bar-bar-table-2, model: fur_bar_table, x: 119.5, y: 80, z: -80.5, yaw: 0, solid: true}
+  - {id: bar-bar-stool-4, model: fur_bar_stool, x: 118.5, y: 80, z: -80.5, yaw: -90}
+  - {id: bar-bar-stool-5, model: fur_bar_stool, x: 120.5, y: 80, z: -80.5, yaw: 90}
+  - {id: bar-bar-stool-6, model: fur_bar_stool, x: 119.5, y: 80, z: -79.5, yaw: 180}
+  - {id: bar-bar-table-3, model: fur_bar_table, x: 119.5, y: 80, z: -74.5, yaw: 0, solid: true}
+  - {id: bar-bar-stool-7, model: fur_bar_stool, x: 118.5, y: 80, z: -74.5, yaw: -90}
+  - {id: bar-bar-stool-8, model: fur_bar_stool, x: 120.5, y: 80, z: -74.5, yaw: 90}
+  - {id: bar-bar-stool-9, model: fur_bar_stool, x: 119.5, y: 80, z: -73.5, yaw: 180}
+  # chill: the empty lawn between the park and the arena
+  - {id: chill-dj-1, model: fur_dj, x: 2.5, y: 80, z: 22.5, yaw: 180, solid: true}
+  - {id: chill-speakers-1, model: fur_speakers, x: -1.5, y: 80, z: 22.5, yaw: 180, solid: true}
+  - {id: chill-speakers-2, model: fur_speakers, x: 6.5, y: 80, z: 22.5, yaw: 180, solid: true}
+  - {id: chill-sofa-1, model: fur_sofa, x: -5.5, y: 80, z: 14.5, yaw: 0}
+  - {id: chill-sofa-2, model: fur_sofa, x: 2.5, y: 80, z: 13.5, yaw: 0}
+  - {id: chill-sofa-3, model: fur_sofa, x: 10.5, y: 80, z: 14.5, yaw: 0}
+  - {id: chill-beanbag-1, model: fur_beanbag, x: -2, y: 80, z: 16.5, yaw: 10}
+  - {id: chill-beanbag-2, model: fur_beanbag, x: 0.5, y: 80, z: 17.5, yaw: -5}
+  - {id: chill-beanbag-3, model: fur_beanbag, x: 4.5, y: 80, z: 17.5, yaw: 5}
+  - {id: chill-beanbag-4, model: fur_beanbag, x: 7, y: 80, z: 16.5, yaw: -10}
+  - {id: chill-beanbag-5, model: fur_beanbag, x: 2.5, y: 80, z: 10.5, yaw: 0}
+  - {id: chill-planet-1, model: fur_planet, x: -11.5, y: 80, z: 16.5, yaw: -60}
+  - {id: chill-festoon-1, model: fur_festoon, x: -3.5, y: 80, z: 24.5, yaw: 180}
+  - {id: chill-festoon-2, model: fur_festoon, x: -0.5, y: 80, z: 24.5, yaw: 180}
+  - {id: chill-festoon-3, model: fur_festoon, x: 2.5, y: 80, z: 24.5, yaw: 180}
+  - {id: chill-festoon-4, model: fur_festoon, x: 5.5, y: 80, z: 24.5, yaw: 180}
+  - {id: chill-palm-festival-1, model: veg_palm_festival, x: 8.95, y: 80, z: 24.5, yaw: 180, solid: true}
+  # arrows: junctions on the way between the zones
+  - {id: arrows-arrows-1, model: fur_arrows, x: -303.5, y: 80, z: -249.5, yaw: 90, solid: true}
+  - {id: arrows-arrows-2, model: fur_arrows, x: -160.5, y: 80, z: -196.5, yaw: 0, solid: true}
+  - {id: arrows-arrows-3, model: fur_arrows, x: 19.5, y: 80, z: -9.5, yaw: 0, solid: true}
+  - {id: arrows-arrows-4, model: fur_arrows, x: 55.5, y: 80, z: 32.5, yaw: 0, solid: true}
+  - {id: arrows-arrows-5, model: fur_arrows, x: 150.5, y: 80, z: -120.5, yaw: -45, solid: true}
+  - {id: arrows-arrows-6, model: fur_arrows, x: 240.5, y: 80, z: 0.5, yaw: 90, solid: true}
+  - {id: arrows-arrows-7, model: fur_arrows, x: 214.5, y: 80, z: 157.5, yaw: 180, solid: true}
+  # green: flower edges on the lawns, palms by the beach walkway
+  - {id: green-lavender-1, model: veg_lavender, x: -21.5, y: 80, z: 26.5, yaw: 0}
+  - {id: green-lavender-2, model: veg_lavender, x: -17.5, y: 80, z: 26.5, yaw: 0}
+  - {id: green-lavender-3, model: veg_lavender, x: -13.5, y: 80, z: 26.5, yaw: 0}
+  - {id: green-lavender-4, model: veg_lavender, x: 18.5, y: 80, z: 26.5, yaw: 0}
+  - {id: green-lavender-5, model: veg_lavender, x: 22.5, y: 80, z: 26.5, yaw: 0}
+  - {id: green-lavender-6, model: veg_lavender, x: 26.5, y: 80, z: 26.5, yaw: 0}
+  - {id: green-oleander-1, model: veg_oleander, x: -24.5, y: 80, z: -16.5, yaw: 0}
+  - {id: green-oleander-2, model: veg_oleander, x: -12.5, y: 80, z: -29.5, yaw: 0}
+  - {id: green-oleander-3, model: veg_oleander, x: 5.5, y: 80, z: -24.5, yaw: 0}
+  - {id: green-oleander-4, model: veg_oleander, x: 28.5, y: 80, z: -19.5, yaw: 0}
+  - {id: green-orbit-bloom-1, model: veg_orbit_bloom, x: -212.5, y: 80, z: -60.5, yaw: 0}
+  - {id: green-orbit-bloom-2, model: veg_orbit_bloom, x: -211.5, y: 80, z: -40.5, yaw: 0}
+  - {id: green-orbit-bloom-3, model: veg_orbit_bloom, x: -187.5, y: 80, z: -40.5, yaw: 0}
+  - {id: green-orbit-bloom-4, model: veg_orbit_bloom, x: -184.5, y: 80, z: -62.5, yaw: 0}
+  - {id: green-orbit-bloom-5, model: veg_orbit_bloom, x: -175.5, y: 80, z: -44.5, yaw: 0}
+  - {id: green-agave-1, model: veg_agave, x: 220.5, y: 80, z: -97.5, yaw: 0}
+  - {id: green-agave-2, model: veg_agave, x: 224.5, y: 80, z: -100.5, yaw: 0}
+  - {id: green-agave-3, model: veg_agave, x: 229.5, y: 80, z: -97.5, yaw: 0}
+  - {id: green-monstera-1, model: veg_monstera, x: 168.5, y: 80, z: -73.5, yaw: 0}
+  - {id: green-monstera-2, model: veg_monstera, x: 183.5, y: 80, z: -22.5, yaw: 0}
+  - {id: green-paradise-1, model: veg_paradise, x: 178.5, y: 80, z: -3.5, yaw: 0}
+  - {id: green-paradise-2, model: veg_paradise, x: 184.5, y: 80, z: -20, yaw: 0}
+  - {id: green-vines-1, model: veg_vines, x: -279.5, y: 85, z: -179.5, yaw: 0}
+  - {id: green-vines-2, model: veg_vines, x: -263.5, y: 85, z: -179.5, yaw: 0}
+  - {id: green-vines-3, model: veg_vines, x: -247.5, y: 85, z: -179.5, yaw: 0}
+  - {id: green-palm-festival-1, model: veg_palm_festival, x: 245.5, y: 80, z: -30.5, yaw: 180, solid: true}
+  - {id: green-palm-festival-2, model: veg_palm_festival, x: 245.5, y: 80, z: -20.5, yaw: 180, solid: true}
+  - {id: green-palm-festival-3, model: veg_palm_festival, x: 245.5, y: 80, z: 33.5, yaw: 180, solid: true}
+  - {id: green-palm-festival-4, model: veg_palm_festival, x: 245.5, y: 80, z: 62.5, yaw: 180, solid: true}

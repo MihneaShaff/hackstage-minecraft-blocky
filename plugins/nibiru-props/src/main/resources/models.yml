@@ -1,0 +1,36 @@
+# What the plugin needs to know about each model. Numbers come from the tables in models/*/README.md.
+# seats: [x, y, z, turn] in blocks in the model's own axes (front = -Z). turn 0 looks out of the front, 180 to the back.
+# solid: [width, height, depth] in blocks, the barrier footprint used by `solid: true` in props.yml.
+# view: distance in blocks at which players see the model (default 64). hang: anchored at its top.
+# ride: seats on moving bones. Right-click the foot of the model to board the lowest free one.
+
+# furniture
+fur_lounger: {seats: [[0, .49, 0, 0]]}
+fur_folding_chair: {seats: [[0, .48, -.06, 0]]}
+fur_lifeguard: {view: 96, seats: [[0, 1.5, 0, 0]]}
+fur_picnic: {seats: [[-.5625, .47, -.75, 180], [.5625, .47, -.75, 180], [-.5625, .47, .75, 0], [.5625, .47, .75, 0]]}
+fur_bar_stool: {seats: [[0, .75, 0, 0]]}
+fur_sofa: {seats: [[-.5, .475, -.125, 0], [.5, .475, -.125, 0]]}
+fur_beanbag: {seats: [[0, .475, -.125, 0]]}
+fur_planet: {seats: [[0, .48, -.125, 0]]}
+fur_bar_table: {solid: [1, 1, 1]}
+fur_stall: {solid: [3, 2, 1]}
+fur_bins: {solid: [2, 1, 1]}
+fur_menu: {solid: [3, 2, 1]}
+fur_dj: {solid: [2, 1, 1]}
+fur_speakers: {solid: [1, 2, 1]}
+fur_arrows: {view: 96, solid: [1, 2, 1]}
+fur_festoon: {view: 96}
+
+# vegetation
+veg_palm_tall: {view: 128, solid: [1, 3, 1]}
+veg_palm_medium: {view: 128, solid: [1, 3, 1]}
+veg_palm_short: {view: 128, solid: [1, 2, 1]}
+veg_palm_festival: {view: 128, solid: [1, 3, 1]}
+veg_vines: {hang: true}
+
+# landmarks
+nebuniru_entrance: {view: 192}
+ferris_wheel:
+  view: 192
+  ride: {bone: fw_car_, count: 20, seats: [[-.5, -1.875, .625, 0], [.5, -1.875, .625, 0]]}
