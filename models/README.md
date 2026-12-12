@@ -3,6 +3,8 @@
 Blockbench models for NEBUNIRU, shown in-game by BetterModel 3.9.0 (Paper 26.4) through item displays. No client mods.
 Every model is written in Python with [`tools/bbkit.py`](../tools/bbkit.py): change the script, run it, get a new `.bbmodel`.
 
+- [Festival booths and Hype Play furniture](festival/README.md) include 14 BetterModel models and previews.
+
 ## Layout
 ```
 models/<pack>/make.py          builds every model of the pack and its previews

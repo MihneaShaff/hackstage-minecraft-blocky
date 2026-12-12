@@ -1,0 +1,165 @@
+# Living zones: NPCs, scenes and zone intros
+
+Every zone of the site has something going on. When a player arrives, they get a short intro showing what happens there. After it, NPCs keep the place busy. At the stand-up corner a comedian tells jokes and the audience laughs. At the Food Corner the grill man shouts about his mici. At the Arena the crowd jumps.
+
+Code: `ro.nibiru.events.life` (`LifeService`, `LifeSpec`, `IntroPlayer`, `CameraPath`, `Animations`) · Config: `plugins/NibiruEvents/life.yml`.
+
+## What a player sees
+
+1. **The intro.** It plays on the first visit, or on the first visit each day (`repeat`), and lasts about 7 seconds:
+   - a title and subtitle with the zone's name;
+   - narration lines in the action bar;
+   - a camera flight around the place.
+
+   During the flight the player is in spectator mode and looks through an invisible camera that glides along a smooth curve. **SHIFT skips the flight.** Afterwards they get their position and game mode back.
+2. **The scene.** The zone's NPCs play a short scene in a loop: lines in speech bubbles, gestures (jump, clap, dance, eat, bow…), sounds and particles. When an intro starts, the zone's scene restarts from the beginning, so the newcomer sees it whole.
+3. **Talking to NPCs.** Right-click an NPC that has `talk:` lines and it answers with one of them. NPCs also turn their head toward a player standing close by.
+
+Notes:
+- `/ne intro off` turns intros off for that player; `/ne intro on` turns them back on.
+- Players in creative or spectator (builders) never get intros.
+- The way back is also saved on the player. A crash or a disconnect in the middle of a flight can't leave anyone stuck in spectator: they are put back the next time they join.
+
+## How it works
+
+- **NPCs** are *mannequins*: player-shaped entities from Minecraft 26.x, with no AI and no entry in the player list.
+  - They are invulnerable, they don't collide, and they are never saved with the world.
+  - They exist only while a player is within `view-distance` (64 blocks) of the zone, so zones nobody is in cost nothing.
+- **Skins** come from 25 original 64×64 textures. Each bundled NPC has a `skin` and a `model` in `life.yml`. If omitted, the role (or NPC id) and id select a consistent outfit and arm width. Full texture keys and the old `slim` flag still work.
+- **Speech** uses one text display per speaker. A new line updates it and renews its lifetime. The first row clears the name tag at 2.62 blocks above the feet. Other active speakers within six blocks in the same scene reserve separate height bands. The scale is 0.62, with a 124-pixel line width and up to three short rows. Opacity and the background fade over eight ticks. The display is removed at 76 ticks or when the area unloads. Keep each line within three rows of 20 characters to avoid an ellipsis.
+- **Intro triggers:**
+  - `trigger.zone`: entering a zone of ours (`zones.yml`) or of NibiruCore (for example `arena`, `foodcourt`);
+  - `trigger.radius`: coming within that many blocks of the zone's centre.
+
+## `life.yml`
+
+```yaml
+settings:
+  intros: true          # zone intros on/off for everyone
+  intro-camera: true    # false = only the title and the narration, no camera flight
+
+areas:
+  standup:
+    name: "Coltul de Stand-up"
+    center: standup_stage           # anchor (zones.yml) or NibiruCore point (/wp)
+    at: [-212.5, 80, -152.5, -90]   # fallback [x, y, z, yaw] when the anchor/point doesn't exist
+    trigger: {radius: 12}           # and/or {zone: arena}
+    view-distance: 64
+    intro:
+      repeat: daily                 # once | daily | always (always = at most every 10 min)
+      title: "<#ffd05a><b>Stand-up</b></#ffd05a>"
+      subtitle: "<gray>Glume de buzunar, aplauze sincere</gray>"
+      sound: "minecraft:ui.toast.in"
+      lines:
+        - {at: 1s, text: "<white>Open mic in fiecare seara.</white>"}
+      camera:                       # keyframes; offsets [right, up, forward] from the centre
+        - {at: 0s, offset: [5, 3, -6], look: [0, 1.5, 3]}
+        - {at: 6s, offset: [-4, 2.5, -4], look: [0, 1.8, 3]}
+    npcs:
+      comedian:
+        offset: [0, 0, 3]           # [right, up, forward] from the centre, in the centre's yaw
+        look-at: [0, 1.6, -3]       # point the NPC faces (default: the centre)
+        name: "<#ffd05a>Ionut Gluma</#ffd05a>"
+        show-name: true
+        skin: artist_1              # short id under nibiru:entity/npc/
+        model: wide                 # wide or slim
+        item: "minecraft:lightning_rod"   # main hand; "minecraft:paper@nibiru:prop/ticket" = custom item model
+        offhand: ""
+        head: ""                    # helmet slot, e.g. minecraft:leather_helmet
+        pose: standing              # standing | sneaking | sleeping | swimming ...
+        talk: ["Ai bilet de VIP? Si eu. La autobuz."]
+    scene:
+      every: 24s                    # loop length
+      beats:
+        - {at: 0s, npc: comedian, say: "Stiti de ce n-am cort?", anim: swing}
+        - {at: 5s, npc: "audience*", say: "HAHAHA", anim: clap, sound: "minecraft:entity.villager.celebrate"}
+```
+
+- **Directions.** "Forward" is the centre's yaw. For zones that use a festival point, that is the way a player faces after teleporting there, into the attraction. For brand corners the anchor faces the visitors, so forward is in front of the stand.
+- **`npc` in a beat:**
+  - one id;
+  - `prefix*` for a group (`fan*`, `audience*`);
+  - `*` for every NPC of the zone.
+- **`anim`:** `swing`, `wave`, `jump`, `cheer`, `clap`, `dance`, `sneak`, `spin`, `eat`, `nod`, `bow`.
+- **`particle`:** a Bukkit particle without extra data (`NOTE`, `HEART`, `END_ROD`, `HAPPY_VILLAGER`…).
+
+### Dancing on the beat (`groove`) and zone lights (`lights`)
+
+```yaml
+    groove: {bpm: 124, npcs: [dj, "dancer*"]}       # who dances, and how fast
+    lights: {targets: [disco], colors: [blue, green, red], radius: 22, every: 8s, swing: 25}
+```
+
+- **`groove`:** the selected NPCs (`*`, an id, or `prefix*`) dance continuously while the zone is spawned. The beat comes from the clock (`bpm`, 40 to 200, default 120), so every dancer stays in time without a music track. Each dancer gets one of four styles from its id (hop and arm swing, knee bounce, fist pump, side sway); an id starting with `dj` nods and works the decks. A dancer that is talking pauses; grooving NPCs don't turn to look at guests. Scene beats still work on them (`say`, `particle`), but keep `anim` for the others.
+- **`lights`:** fixture ids or groups from `fixtures.yml`, lit only for non-spectator players within `radius` blocks of the centre (the fixture's own viewer list, nobody else sees the beam). Every `every` (at least 2s) the colours rotate one step across the fixtures and each head sweeps `swing` degrees left and right around the yaw it has in `fixtures.yml`. With no one near, the lights go off. Colours are the [stage colour names](STAGE-FX.md) or `#rrggbb`.
+
+### Silent disco
+
+The `silentdisco` zone sits on NibiruCore's silent disco floor (glass ring of radius 10 around 78, 82; DJ booth at z 69..71), with the anchor `silent_disco` (78.5, 80, 82.5, yaw 180, facing the booth):
+
+- **DJ Nibi** behind the decks at offset [0, 1, 13] (on the booth floor), red headphones, nodding on the beat.
+- **Six dancers** on the glass, each wearing headphones in the colour of the channel they listen to: blue, green or red. They dance at 124 BPM in four styles, so the floor is never in sync, which is the joke of a silent disco.
+- **The host** by the rack at offset [12, 0, 0], holding green headphones, inviting guests to pick a channel.
+- **Four moving heads** (`disco-ne`, `disco-nw`, `disco-se`, `disco-sw`, group `disco`, model `fx_moving_head`) on the four corner speaker stacks, 4.1 blocks up, aimed at the centre. Only players within 22 blocks see them; they cycle blue, green and red and sweep every 8 seconds.
+- **Headphones** are item models `nibiru:cosmetic/headphones_blue|green|red` (`minecraft:paper@nibiru:cosmetic/headphones_<colour>` in `life.yml`): a graphite band over two glowing cups, 16x16 textures in `resourcepack/assets/nibiru/textures/item/cosmetic/`. Worn on the head they sit over the ears; any plugin can give them as items.
+
+## Zones in the default file
+
+The entrance, Arena A, stand-up, Food Corner, Beer Garden, Hype Play, Lunapark, the beach, Space Theatre, the Planets and the sports courts. It also has the five brand corners (a promoter NPC each, see [ACTIVATIONS.md](ACTIVATIONS.md)) and the silent disco (below).
+
+## Placement and movement
+
+Run `/ne life check` after a site paste, an overlay build or a change to an anchor. It lists missing centres, invalid configured homes, bad active positions and blocked route segments, including the return home. It can load chunks. A flagged home still needs attention even when the actor found a safe nearby position.
+
+Each actor needs a solid top surface with dry, unobstructed feet and head space across its width. A blocked spawn tries the nearest available block centre within four blocks along each horizontal axis and one level vertically. If none works, the actor stays absent and retries. The live world takes precedence over the planned positions.
+
+Write `path: [[5, 0, 18]]` for a single waypoint. Each triple is right, up and forward from the area centre, like `offset`. Keep each leg level and at most eight blocks long. Staff pause at stops and return home. Each short movement checks the intervening blocks and nearby cast members. A blocked actor waits. Omit `path` for a fixed role. Actors turn to visible guests within four blocks. Those with `talk` lines can greet guests every 30 seconds. A new line replaces the existing bubble and renews its lifetime.
+
+## Cast audit
+
+The audit compared all 51 original homes against the generated site using the shipped anchors and fallback coordinates. The original scenes used gestures and jumps without walking routes. The revised file has 49 actors and five short patrols. Six more staff appear with the [central](CENTRAL-STAGE.md) and [VIP](VIP.md) overlays, including two walking bartenders. Run the live check for local anchor overrides and subsequent builds.
+
+| Area | Finding and change |
+|---|---|
+| Entrance | Both controllers and fans stood short of the gate. Moved them into a check and queue, with a separate directions attendant. |
+| Arena | Fan 4 occupied iron bars. The loose group also used the control booth footprint. Removed fan 5, formed two pairs clear of FOH and gave security a short patrol. |
+| Stand-up | Audience 1 stood in a fern. Moved the listener, removed the fourth extra and kept the comedian and two other listeners. The corner uses `standup_stage` beside the Beer Garden. |
+| Food Corner | The chef intersected a fence and the bread seller stood on litter. Moved both back a row and kept the three customers. |
+| Beer Garden | Friends were scattered and one wore the bartender skin. Grouped all three, moved the bartender to the counter and gave the waiter a table route. |
+| Hype Play | The DJ, host and three dancers were away from the hall. Placed the DJ and a pair near the dance pad and the host on the entrance approach. |
+| Lunapark | The barker and children had clear homes. Added a parent to the queue. |
+| Beach | Both sunbathers, the lifeguard and volley player 2 lacked support at the configured height. Moved inland, kept one beach spectator, paired the two players and set a shoreline watch route. |
+| Space Theatre | Both viewers were sleeping. They now look up at the show. The guide stays in place. |
+| Planets and sports | The astronomer and photographer, two players and coach had clear positions and relevant partners. Kept their homes. |
+| Brand corners | The OPA photographer straddled a polished tuff and glass wall. Moved the actor clear. The Bulbuc promoter, Transilvampira banker, eMagie courier and Ladita cashier had clear footprints, including across block seams. |
+
+## Placing things in-game (admin)
+
+| Command | What it does |
+|---|---|
+| `/ne life list` | Zones, NPC count, whether they are active, and zones without a position |
+| `/ne life intro <zone>` | Play a zone's intro for yourself (`… text` = without the camera) |
+| `/ne life place <zone> <npc>` | Move an NPC to where you stand, facing where you look; saved to `life.yml` or `venue-staff.yml` for overlay staff. Recheck the route after moving |
+| `/ne life respawn <zone>` | Respawn a zone's NPCs |
+| `/ne anchor set <anchor>` | Move a zone centre (for example `standup_stage`) |
+| `/ne intro on\|off` | Players: zone intros on or off for yourself |
+
+## Analytics
+
+| `event` | `props` |
+|---|---|
+| `zona.intro` | `zona`, `camera` |
+| `npc.vorbit` | `zona`, `npc` (a player talked to an NPC) |
+
+## Cast and pack installation
+
+![The festival cast](img/npc/cast.png)
+
+| Arms | Skin IDs |
+|---|---|
+| Wide | `staff_1`, `waiter_1`, `security_1`, `chef_1`, `lifeguard_1`, `coach_1`, `artist_1`, `parent_1`, `kid_1`, `teen_1`, `teen_3`, `transilvampira`, `emagie` |
+| Slim | `staff_2`, `waiter_2`, `bartender_1`, `dj_1`, `artist_2`, `parent_2`, `kid_2`, `teen_2`, `teen_4`, `bulbuc`, `ladita`, `opa` |
+
+Run `python tools/make_npc_skins.py` with Pillow and NumPy to regenerate the sheet and `resourcepack/assets/nibiru/textures/entity/npc/`. Build and serve the updated pack or merge it with ItemsAdder. Paper 26.3 applies the body texture and arm model through a resolvable profile skin patch. No skin uploads are needed. An unavailable API leaves the default profile and logs a warning once. Clients need the current pack to see the cast.
+
+Merge existing server-side edits to `life.yml` before reloading. The supplied Romanian dialogue uses plain letters. The shared formatter also converts older Romanian messages, including stage command replies. The [Core and UI handoff](EY-DIACRITICS.md) lists text owned by ey.

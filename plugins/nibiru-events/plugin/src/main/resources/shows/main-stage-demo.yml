@@ -1,0 +1,33 @@
+# 16 bars at 128 BPM. Flashing lights and a short strobe.
+id: main-stage-demo
+name: "First Light"
+duration: 30s
+music: {track: demo-128, at: 0s}
+cues:
+  # Only the first 16 bars of demo-128. The track-wide metronome would extend the show.
+  - {beat: 1, type: sound, sound: minecraft:block.note_block.hat, source: master, volume: 0.6, repeat: 64, every-beats: 1}
+  - {beat: 1, type: fixture, target: roof-heads, action: sweep, period: 4b, duration: 64b, color: purple}
+  - {beat: 1, type: fixture, target: underpass, action: "on"}
+  - {beat: 1, type: fixture, target: underlip, action: flash, pattern: inside-out, repeat: 12, every-beats: 1}
+  - {beat: 2, type: fixture, target: towers, action: sweep, from-yaw: -45, to-yaw: 45, period: 4b, duration: 52b}
+  - {beat: 3, type: fixture, target: pit-wash, action: "on"}
+  - {beat: 4, type: fixture, target: footlights, action: flash, pattern: alternate, repeat: 8, every-beats: 0.5}
+  - {beat: 5, type: fixture, target: wash, action: "on"}
+  - {beat: 6, type: fixture, target: floor-beams, action: sweep, period: 2b, duration: 36b}
+  - {beat: 7, type: fixture, target: runway-sparks, action: fountain, duration: 5b}
+  - {beat: 8, type: fixture, target: strobes, action: strobe, rate: 0.5b, duration: 3b}
+  - {beat: 8.4, type: fixture, target: strobes, action: "off"}
+  - {beat: 9, type: screen, screen: imag-west, show: color, color: "#43e0ff", duration: 1s}
+  - {beat: 9, type: screen, screen: imag-east, show: color, color: "#ff5fb0", duration: 1s}
+  - {beat: 9, type: fixture, target: runway-ice, action: blast, duration: 2b}
+  - {beat: 9, type: fixture, target: roof-blinders, action: flash, pattern: alternate, repeat: 4, every-beats: 1}
+  - {beat: 10, type: fixture, target: runway-fire, action: fire, pattern: bounce, repeat: 8, every-beats: 1}
+  - {beat: 12, type: fixture, target: b-sparks, action: fountain, duration: 8b}
+  - {beat: 13, type: fixture, target: footlights, action: "on"}
+  - {beat: 14, type: fixture, target: roof-heads, action: color, color: gold}
+  - {beat: 15, type: fixture, target: runway-fire, action: fire, repeat: 3, every-beats: 2}
+  - {beat: 6, type: fixture, target: fireworks-2, action: launch, shell: peony, color: pink, lead: 1.4s}
+  - {beat: 6, type: fixture, target: fireworks-4, action: launch, shell: crossette, color: cyan, lead: 1.4s}
+  - {beat: 11, type: preset, name: skyline, lead: 1.4s}
+  - {beat: 14, type: fixture, target: fireworks, action: launch, shell: willow, pattern: alternate, color: gold, lead: 1.4s}
+  - {beat: 16.4, type: blackout, always: true}

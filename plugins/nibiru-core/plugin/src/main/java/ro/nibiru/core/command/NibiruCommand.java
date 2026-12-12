@@ -10,7 +10,7 @@ import ro.nibiru.core.api.module.ModuleInfo;
 import java.util.List;
 
 /**
- * The original /nibiru subcommands (info, reload, anchor, gen) with string arguments. /nibiru itself is now a
+ * The original /nebuniru subcommands (info, reload, anchor, gen) with string arguments. /nebuniru itself is now a
  * Brigadier command (see {@code service.command.NibiruCommands}) that forwards these subcommands here unchanged.
  */
 public final class NibiruCommand implements TabExecutor {
@@ -30,7 +30,7 @@ public final class NibiruCommand implements TabExecutor {
                 List<ModuleInfo> modules = plugin.reload();
                 long failed = modules.stream().filter(m -> m.state() == ModuleInfo.State.FAILED).count();
                 sender.sendMessage(NibiruCore.msg("<green>Config, points, zones and brands reloaded, world setup re-applied, "
-                        + modules.size() + " module(s) reloaded" + (failed > 0 ? " <red>(" + failed + " failed, /nibiru modules)" : ".")));
+                        + modules.size() + " module(s) reloaded" + (failed > 0 ? " <red>(" + failed + " failed, /nebuniru modules)" : ".")));
             }
             case "gen" -> {
                 if (!sender.hasPermission("nibiru.admin")) return deny(sender);
@@ -56,11 +56,11 @@ public final class NibiruCommand implements TabExecutor {
                 sender.sendMessage(NibiruCore.raw("<gray> /wp list|tp|set|del <name> <dark_gray>-</dark_gray> shared build waypoints"));
                 sender.sendMessage(NibiruCore.raw("<gray> /fs <1-10> <dark_gray>-</dark_gray> fly speed, <gray>/nv</gray> night vision"));
                 sender.sendMessage(NibiruCore.raw("<gray> /bp files|place|list|clear <dark_gray>-</dark_gray> reference-image ground layers"));
-                sender.sendMessage(NibiruCore.raw("<gray> /nibiru gen <name> [paste] <dark_gray>-</dark_gray> generate structures (mainstage)"));
-                sender.sendMessage(NibiruCore.raw("<gray> /nibiru zone|brand|modules|pack <dark_gray>-</dark_gray> core registries (zones, brands, modules, resource pack)"));
+                sender.sendMessage(NibiruCore.raw("<gray> /nebuniru gen <name> [paste] <dark_gray>-</dark_gray> generate structures (mainstage)"));
+                sender.sendMessage(NibiruCore.raw("<gray> /nebuniru zone|brand|modules|pack <dark_gray>-</dark_gray> core registries (zones, brands, modules, resource pack)"));
                 var extra = plugin.api().commands().registered();
                 if (!extra.isEmpty()) {
-                    sender.sendMessage(NibiruCore.raw("<gray> /nibiru " + String.join("|", extra.stream().sorted().toList())
+                    sender.sendMessage(NibiruCore.raw("<gray> /nebuniru " + String.join("|", extra.stream().sorted().toList())
                             + " <dark_gray>-</dark_gray> module commands"));
                 }
                 sender.sendMessage(NibiruCore.raw("<gray> //wand, //set, //schem ... <dark_gray>-</dark_gray> WorldEdit"));

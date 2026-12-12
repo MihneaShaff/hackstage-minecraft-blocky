@@ -1,0 +1,60 @@
+{
+  "show.reveal_intro": {
+    "subtitle": "nibiru.subtitle.reveal_intro",
+    "sounds": [
+      { "name": "minecraft:music_disc.otherside", "type": "event" }
+    ]
+  },
+  "show.reveal_drop": {
+    "sounds": [
+      { "name": "minecraft:entity.generic.explode", "type": "event" },
+      { "name": "minecraft:entity.firework_rocket.large_blast", "type": "event" }
+    ]
+  },
+  "show.concert_track": {
+    "sounds": [
+      { "name": "minecraft:music_disc.pigstep", "type": "event" }
+    ]
+  },
+  "music.demo_128": {
+    "sounds": [
+      { "name": "minecraft:music_disc.otherside", "type": "event" }
+    ]
+  },
+  "fx.flame_burst": {
+    "subtitle": "nibiru.subtitle.flame",
+    "sounds": [
+      { "name": "minecraft:entity.blaze.shoot", "type": "event" },
+      { "name": "minecraft:item.firecharge.use", "type": "event" }
+    ]
+  },
+  "fx.paper": {
+    "sounds": [{ "name": "minecraft:entity.breeze.wind_burst", "type": "event" }]
+  },
+  "fx.water": {
+    "sounds": [{ "name": "minecraft:entity.generic.splash", "type": "event" }]
+  },
+  "fx.co2": {
+    "subtitle": "nibiru.subtitle.co2",
+    "sounds": [
+      { "name": "minecraft:block.fire.extinguish", "type": "event" },
+      { "name": "minecraft:entity.breeze.wind_burst", "type": "event" }
+    ]
+  },
+  "fx.firework_launch": {
+    "sounds": [
+      { "name": "minecraft:entity.firework_rocket.launch", "type": "event" }
+    ]
+  },
+  "fx.firework_crackle": {
+    "sounds": [
+      { "name": "minecraft:entity.firework_rocket.twinkle_far", "type": "event" }
+    ]
+  },
+  "fx.firework_salute": {
+    "sounds": [
+      { "name": "minecraft:entity.firework_rocket.large_blast_far", "type": "event" },
+      { "name": "minecraft:entity.generic.explode", "type": "event" }
+    ]
+  }
+}

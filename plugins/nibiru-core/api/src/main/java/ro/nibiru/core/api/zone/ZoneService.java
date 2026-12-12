@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * The registry of cuboid zones ({@code plugins/NibiruCore/zones.yml}, editable with {@code /nibiru zone}) and who is
+ * The registry of cuboid zones ({@code plugins/NibiruCore/zones.yml}, editable with {@code /nebuniru zone}) and who is
  * in them. The core fires {@link ZoneEnterEvent} and {@link ZoneExitEvent} on the main thread when a player's zone
  * set changes: block move, teleport, join, quit, respawn, or a zone being edited. Main thread only.
  */

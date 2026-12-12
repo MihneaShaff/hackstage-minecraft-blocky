@@ -6,6 +6,220 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 20:09 — Presentation tour fixed (0.6.1)
+- The tour no longer freezes on the jump to the brand area: the next place is loaded in advance, and far jumps fade through black for a second.
+- Cinema black bars; every text now appears in the picture in a framed box at the bottom left, with titles in the middle and a small chapter tag at the top. Nothing in the boss bar or above the health bar, and no points popups. Record with **F1**: it hides the game HUD and keeps the tour's own picture.
+- The festival's name no longer appears in the tour; in-game texts that said NIBIRU now say NEBUNIRU.
+- New shot: real brands that already ran Minecraft activations with the team (LEGO, NVIDIA, Carrefour, Retele Electrice), as text. The tour now lasts 3:01.
+
+### 20:13 — The main command is now /nebuniru
+- `/nebuniru` replaces `/nibiru` (for example `/nebuniru pack build`, `/nebuniru events`). `/nibiru` still works, so nothing breaks. Help texts and docs use `/nebuniru`.
+
+### 20:19 — Tour: the jump to the brand area works (0.6.2)
+- On a long jump, the game lost the camera: the picture froze and the texts slid off the screen. The tour now reconnects the camera after every long jump.
+
+### 20:28 — Tour: steady black bars and texts (0.6.3)
+- The black bars and the texts shook on screen during camera moves. They are now attached to the camera itself, so they stay perfectly still.
+
+### 20:55 — Tour texts glued to the screen, fireworks lower (0.6.4)
+- The tour's black bars, texts and fades are now drawn directly on the screen through the resource pack, so they can't shake. Record **without F1** and with chat hidden.
+- Main stage fireworks now burst just above the stage instead of very high, so they fit in the picture.
+
+### 21:14 — Main stage fireworks lower and in front (0.6.5)
+- The fireworks now burst just above the roof line, over the front edge of the main stage, so the whole crowd sees them (before, they burst high up behind the stage).
+
+### 21:30 — Big update on the server: stage, stands, disco, reports, no diacritics
+- **Main stage:** the block speaker towers and the loose iron bars are gone, replaced by truss towers with hanging speakers and subs, on pads with proper barriers.
+- **Brand stands** moved to open, easy-to-reach spots; `/ne brands check` confirms all five are clear.
+- **Silent disco:** a DJ at the booth, dancers with headphones, a host and a few lights.
+- **Campaign reports:** `/ne report <brand|all>` writes a report per brand (players, plays, time spent, peak hours, trend) with an AI summary.
+- **Texts:** no more "nebun" wording and no diacritics in any menu, message or sign text.
+- **Custom models** no longer disappear when you stand next to them (BetterModel line-of-sight culling turned off).
+- Food court drinks work again.
+
+### 21:59 — Backstage with artist village, new food court (0.6.8-0.6.9)
+- **Backstage** behind the main stage: guarded gate (crew or artist pass), stairs up to both stage wings, production and catering corners, staff NPCs.
+- **Artist village:** seven decorated cabins (Luma, Rivo, Aura, Kito, Vela, Nori, Sola), each with sofa, lit mirror, rug, plants and rider table.
+- **Partner fence:** 44 printed fence banners with the partner brands, readable from the crowd.
+- **Food court:** open stalls with awnings, lit menu boards with prices, string lights, people queuing and eating at tables.
+
+### 22:05 — Zipline fixed, central stage turned around (0.7.0)
+- **Zipline:** right click on the start post now works in creative too and from anywhere near the post; if a ride can't start, a message says why.
+- **Central stage** now faces south, toward the crowd; lights, DJ and steward turned with it.
+
+### 22:40 — Brighter green, no sand at the main stage, real DJ booth on the central stage, new venues (0.7.1–0.7.2)
+- **Space Theatre:** reclining seats under the dome and a 2-minute space show (galaxy, Saturn, Earth, comet, nebula); the lights dim while it plays.
+- **The Fool:** a comedy club with 30 seats, tables, an NPC audience that laughs and claps, and a comedian on stage with a mic and spotlight.
+- **Padel** plays like a real match now (serves, glass walls, net, scoring). Football, padel, basketball and Hype Play table football start against an **NPC opponent** if nobody else joins within 5 seconds.
+- **Greener resort:** grass and trees are a brighter, livelier green (new resort biome). If you still see the old colours, rejoin.
+- **Main stage arena:** the sand-coloured floor is paved like the other plazas.
+- **Central stage:** the DJ now has a real DJ booth instead of the FOH desk.
+- Flight case lids in the backstage no longer flicker.
+
+### 22:59 — Giant chess and the maze are playable (0.7.3)
+- **Giant chess:** right click the white or black podium to play, with real rules and big pieces. If nobody joins in 10 seconds you play against an NPC. Points: 40 for beating a player, 30 for beating the NPC, 3 times a day.
+- **Maze:** step on the start mat; a timer starts. Collect 3 crystals only you can see, reach the lit centre, get points and a place on the best-times board. The guide at the entrance explains it; SHIFT + click him for lantern mode (dark, +10 points).
+
+### 23:01 — Lunapark rides and roller rink work (0.7.4)
+- Right click the sign at the entrance of each ride: **Ferris wheel** (one 90-second turn), **carousel** (bobbing horses, waltz), **drop tower** (lift, 3-2-1, free fall, soft brake), **bumper cars** (drive with W/A/S/D, SPACE honks, NPC cars join when few people are there), **roller coaster** (2 laps), **swing ride**. SHIFT gets you off safely at the exit.
+- **Roller rink:** walking through the gate gives you skates (faster, slippery). Laps are timed: 3 points a lap, up to 10 laps a day, a 10-point bonus for the day's record. Disco lights and music while someone skates.
+
+### 23:08 — Livelier green, connected glass and bars (0.7.5)
+- Grass and trees are a much lighter, brighter green.
+- Glass panes, iron bars, fences and walls now join up across the resort (padel, basketball and everywhere else): 3,184 blocks fixed. After building an overlay that adds such blocks, run `/ne blocks connect` again.
+
+### 23:12 — New README: the project pitch
+- The GitHub README now opens with a presentation for people who don't play Minecraft: what the project is, why it matters for NIBIRU (brand activations → creators streaming → young players → points → prizes on the website → tickets), what is already built, what brands and artists get, and who builds it (Blocky Studios). The technical docs follow below it.
+
+### 23:22 — Stage wings, crew tunnel, private artist rooms, new food counters, partner fences, Beraria (0.7.6)
+- **Stage wings:** both sides of the main stage now have a real side-stage hidden behind black flats: road cases, spare decks and mixers, the next artist's gear waiting and a stage manager desk. A lit walkway leads straight to the DJ booth.
+- **Crew tunnel:** a closed, roofed and lit corridor runs from FOH to the runway, with covered stairs onto the B-stage. Crew only.
+- **Artist rooms:** the cabins have solid walls, doors with the artist's name and privacy screens. Nobody can see inside from the lane anymore.
+- **Food:** 77 old block stalls are gone. 14 open food counters with vendors are spread along the main paths, and you can order at all of them.
+- **Partner fences:** 39 printed fence panels for all the brands around the resort (entrance, sports courts, Hype Play, zipline landings, technical areas).
+- **Beraria:** three alcohol-free bars (Halba, Limonaderie, Fresh) with free drinks and a point for the first drink each day. A small stage with a house band (singer, guitarist, drummer) plays a 36-second tune on loop, with dancers and fans. 26 picnic tables you can sit at, lounges, lights and an entrance arch. 44 people in total.
+- **README:** now includes the declarations the Hackstage rules ask for (AI tools, which parts are AI-generated, libraries and references).
+
+### 23:27 — Black crew tunnel removed
+- The black tunnel from FOH to the runway is gone. The technical corridor is open again and fenced like the pit: iron bars on both sides, lights every 8 blocks, a gate at FOH and one at the pit. The stage wings stay.
+
+### 23:44 — New trampoline park in Hype Play (0.7.7)
+- The old slime squares are gone. There are now **6 real round trampolines** in 6 colours, with a black mat, padded rim and legs.
+- **You bounce higher with every jump** (6 levels, up to about 11 blocks). SHIFT when you land stops you. No fall damage.
+- **A glowing ring floats over each trampoline**, each one higher. Go up through all 6 within 2 minutes for 3 points (once a day). The first ring of the day gives 1 point.
+- A soft-play floor, a padded wall with two entrances, lights, a rules board, an instructor who explains the game and a kid cheering.
+- `main` on GitHub now has everything from the feature branch, including the new README.
+
+### 00:34 — Prize wheel website (Roata norocului)
+- **New website** where players spend their in-game points on a prize wheel. You sign in with no password: type `/ne site` in the game and click the link.
+- A spin costs 50 points, at most 5 a day. Prizes: 4 free tickets for Promenada NEBUNIRU, a free NIBIRU ticket, 30% / 20% (concerts) / 10% off, free after party entry, a VIP day, a NEBUNIRU T-shirt, 25 points back, or try again. Each prize shows its odds, and the rare ones have a daily stock.
+- Voucher prizes get a code (`NBR-XXXX-XXXX`), shown on the site and in the game chat. "Premiile mele" keeps them all.
+- Built with Codex (the page) and Claude (the server part, checks). It looks like a festival app, works on phones, and has a demo mode (`?demo`).
+- Prize wheel test address [REDACTED]. The codes are for demonstration only.
+
+### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
+- **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
+- **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
+- **Food court:** menus with prices; click and you get the food or drink, free and non-alcoholic.
+- **Main stage:** the NIBIRU lettering is replaced by a textless planet emblem; the fast arrows on the screens are replaced by slow orbit, wave, starfield and sunset loops.
+- **NPCs:** all 51 checked; the ones standing in walls, fences or in the air were moved, and each has a role in its zone. `/ne life check` finds 0 problems.
+- **Ziplines** work: board the trolley and ride; **central stage** rebuilt as a real small stage; **VIP decks** rebuilt with ramps, shade, 34 seats and a soft-drinks bar (`nibiru.events.vip`).
+- **Fireworks:** six custom shapes, 20–40 blocks wide, visible from far away.
+- **Presentation tour** for the video: `/ne cinematic play presentation` flies the camera through every zone (2:46) with titles and narration, the full stage show, a hype-man on stage and dancing NPCs. Recording guide: [docs/CINEMATIC.md](docs/CINEMATIC.md).
+
+### 18:40 — Gentler descriptions in the site menu
+- Three texts in the festival menu (NibiruUI) read as too harsh. Now:
+  - **Silent Disco:** "Pune-ti castile si alege-ti canalul. Trei DJ, o singura petrecere."
+  - **Giant Chess:** "Piese cat tine de mari. Fiecare mutare se face cu tot corpul."
+  - **Roller Coaster:** "Loopinguri, viteza si cea mai buna priveliste peste plaja."
+- The change is in ey's plugin (NibiruUI 0.2.1), made at the organizers' request; ey has been told.
+
+### 18:31 — Lights face the crowd; the 'PLAJA, TE ROG!' text is gone
+- **Lights and lasers were shining toward the back of the stage.** The game turns these models by 180°; the setting that corrects it is now on by default and on the server.
+- The floating text **PLAJA, TE ROG!** above the stage was removed. A NIBIRU logo hung from the truss will take its place.
+- Everything from the entry above (skins, logos, Hype Play, no diacritics) is now on the server.
+
+### 18:23 — Real-looking NPCs, brands with logos, Hype Play with games inside, no diacritics 🎮
+- **Speech bubbles fixed:** one bubble per NPC (the new line replaces the old one), short lines over 2–3 rows, and bubbles of NPCs that stand close together no longer overlap.
+- **All NPCs have human skins:** 25 original skins for 51 characters (staff, waiters, bartender, security, DJ, artists, families, teens; promoters in t-shirts in their brand's colours). Preview: [docs/img/npc/cast.png](docs/img/npc/cast.png).
+- **Brands:**
+  - an original logo for each of the 5 fictional brands;
+  - animated screens that can be seen from both sides (logo, the game, "play for points", BRAVO! on a win);
+  - each brand has its own booth model. Preview: [docs/img/brand-loops.png](docs/img/brand-loops.png).
+- **Hype Play has games inside, like at a real festival:**
+  - arcade (reflex, memory, high score), a claw machine, table football for 2, a dance pad on the beat, a photo booth, VR seats, a console corner, basketball and a prize counter;
+  - points with daily limits and a daily top 3. Layout: [docs/HYPE-PLAY.md](docs/HYPE-PLAY.md).
+- **No more diacritics** in the texts players see in our plugin. The strings with diacritics from ey's plugins are listed for ey in [docs/EY-DIACRITICS.md](docs/EY-DIACRITICS.md).
+### 18:14 — The big main stage: more screens, more lights, Front of House, crew corridor and runway 🎪
+- **The stage is about 1.5× bigger:** 149 blocks wide and 44 high, with 4 towers of stacked LED screens, NIBIRU portals in the middle, speaker hangs and 3 layers of depth. Preview: [front](docs/img/stage/front.png), [from above](docs/img/stage/top.png).
+- **Many more screens**, with our own animations (palms and sunset, a planet, an equaliser, stars). Two big side screens show the artist, the track and the BPM.
+- **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, unway-sparks...). New demo: `/ne show play main-stage-demo`.
+- **Front of House** in the crowd, 50 blocks from the stage:
+  - the lighting console opens the operator panel;
+  - the mixer shows what is playing, with PLAY / LOOP / STOP / BLACKOUT buttons.
+- **Crew corridor** from FOH to the stage, with gates that open only for the team, plus the **security pit** in front of the stage. Anyone not on the team who walks in is gently pushed back out.
+- **The runway** goes from the stage into the crowd, 23 blocks, and ends in a small B-stage. Its LED edges light up in time with the music.
+- Permissions: `nibiru.events.crew` and `nibiru.events.operator`. Everything is explained in [docs/FOH-CORRIDOR-RUNWAY.md](docs/FOH-CORRIDOR-RUNWAY.md).
+- **Safety:** before building, the world is put back exactly as it was (from the old copy), and the whole new area is saved first. `/ne stage restore` takes everything back.
+### 18:03 — Points in the top-right corner show their digits again 🪙
+- The points showed up as empty squares next to the coin. The digits were drawn in the corner's special font, which only has the coin. Now they're written in the normal Minecraft font.
+- The glow shader loaded with no errors in the client at the first join after the deploy.
+
+### 17:42 — Fire and CO2 look different now; the glow shader is in the server pack ✨
+- **Why the new fire couldn't be seen:** the new texture was in the pack, but each flame was drawn from up to 24 small stacked pieces, so the animation got lost. Now each flame is **3 large pieces** that stay upright from every side. You can see the tongues and the white-hot core.
+- **CO2:** bigger, denser clouds made from our textures, with far fewer vanilla particles (those hid the clouds).
+- **The glow shader is in the server pack** (26.4 and 26.3). Only our effects shimmer and glow; everything else in the game looks as before.
+  - Before it went in, we compiled it on a real graphics card in every mode the game uses: no errors.
+  - If anyone's screen turns pink or black, tell the team right away.
+- Fixed a few missing line breaks in the shader that would have broken it.
+### 17:23 — More natural fire, CO2 and smoke on the server; a glow shader to test 🔥
+- **New flame textures**, 4× sharper (64 px) and moving like real fire: tongues that curl and flicker, with a **white-hot core** that stays white whatever the flame colour (blue, purple, pink...). CO2 and smoke are now churning clouds lit from above. Preview: [docs/img/fx/natural.png](docs/img/fx/natural.png).
+- All the art is our own, generated from scratch. We can't use the textures from the StageExperience mod: they belong to its author.
+- **Glow shader (experimental):** makes only our effects shimmer and glow, without touching anything else in the game.
+  - It is not in the server pack yet: one shader error would break the texture pack for everyone.
+  - It needs a test in the game first. How to test it: [docs/STAGE-FX.md](docs/STAGE-FX.md#natural-fx-textures-and-the-glow-shader).
+- The stage models now appear by themselves after a restart.
+### 17:12 — Everything is live on the server: new stage, big effects, living zones, points 🚀
+- **The new Arena A stage is built in the world:**
+  - deck with an LED edge, truss arch, animated LED wall, side screens, speakers and a DJ booth;
+  - the old blocks are saved, and /ne stage restore puts them back.
+- **The new effects are on**, with all the new textures in the server pack: flames, lasers, CO2, confetti, streamers, haze, water and sparks. Try /ne show play mega-demo or /ne console.
+- **Living zones, LED screens, brand stands with games, NIBIRU points** and the points counter are all live.
+  - **Rejoin the server** to download the new texture pack. Without it, the effects and the stage look wrong.
+- A full server backup was taken first (see [docs/SERVER.md](docs/SERVER.md)).
+### 17:02 — Much bigger stage effects: real flames, layered lasers, CO2, confetti, streamers, haze, water, sparks 🔥
+- **The effects now look like a real festival stage**, inspired by what stage-effect mods do, but built for normal Minecraft (no mods needed):
+  - **Flames:** tall animated columns in 6 colours (orange, blue, green, purple, pink, white-hot) that flicker and end in a smoke puff.
+  - **Lasers:** a bright core plus a soft glow. New looks: fan, tunnel, a low "liquid sky" layer over the crowd, scan and strobe.
+  - **Moving heads:** soft light cones with gobo patterns.
+  - **CO2:** dense white jets that billow out, with cold fog rolling on the floor.
+  - **Fireworks:** ring, heart and NIBIRU-pink bursts.
+- **5 new effects:**
+  - **confetti** (coloured paper that flutters down);
+  - **streamers** (long ribbons);
+  - **haze and ground fog**;
+  - **water jets**;
+  - **cold-spark fountains**.
+- **Easier to run live:**
+  - /ne console is a button panel for the operator: fire flames, confetti, CO2, blackout...
+  - **presets** (/ne preset <name>) and looping shows.
+- **New 60-second demo show** with everything synced to 128 BPM: /ne show play mega-demo.
+- **Performance cap:** at most 150 effect pieces per burst and 600 at once, so the server stays smooth.
+- Details: [docs/STAGE-FX.md](docs/STAGE-FX.md). Still to check in-game: how it looks on players' screens and performance with a full crowd.
+
+### 16:52 — NIBIRU points on screen and a personal link to the website 🪙
+- **Points counter at the top right:** a gold coin with your points, always visible, updated live. Players can hide it with `/ne hud off`.
+- **`/ne site`** gives every player a link in their own chat that opens the NIBIRU website already signed in to *their* Minecraft account. Rewards there: ticket discount codes and free tickets.
+  - Nobody else can get into your account. The link is only in your chat, works only once, expires in 10 minutes, and a new link cancels the old one.
+  - The server never stores the link itself, only an unreadable fingerprint of it.
+- **Ready for the website:** a small private API lets the website check a link, read your points and spend them on a reward, never twice for the same order. It is off until the website exists. Details: [docs/POINTS.md](docs/POINTS.md).
+
+### 16:50 — The site comes alive: characters in every zone, LED screens, brand stands with games 🎭
+- **Every zone has something going on** ([docs/ZONE-LIFE.md](docs/ZONE-LIFE.md)):
+  - when you arrive, a short intro flies the camera around the place and tells you what happens there (SHIFT skips it);
+  - then characters keep the place alive: a comedian tells jokes at the stand-up corner, the grill man shouts at Food Corner, fans jump at the Arena, and more;
+  - right-click a character to talk to it.
+- **LED screens** ([docs/SCREENS.md](docs/SCREENS.md)) at the entrance, the Arena and every brand stand: welcome texts, what's next on stage, the clock, brand ads. Shows can flash them in sync with the music.
+- **5 brand corners with games** ([docs/ACTIVATIONS.md](docs/ACTIVATIONS.md)), with parody brands, because we can't use the real names:
+  - **Bulbuc Cola**: shake the bottle;
+  - **Banca Transilvampira**: crack the safe;
+  - **eMagie**: catch the flash deals;
+  - **Lădița**: remember the shopping list;
+  - **OPA!**: lightning selfie.
+  - Each game gives points, with a daily limit.
+- **To check in-game:** the positions of the brand corners, the stand-up corner and the screens are estimates. Move them with `/ne anchor set <id>`.
+
+### 16:38 — New stage gear and a modern main stage, made with Codex (GPT-6.3-Astra) 🏗️
+- **New style rules for textures:** [docs/TEXTURE-STYLE.md](docs/TEXTURE-STYLE.md). They are built from the Blockbench and Faithful guides and the Minecraft look: 16 pixels per block, 3–5 shades per colour, light from above, no noise or gradients.
+- **6 models for the stage gear** ([models/stagefx/](models/stagefx/README.md)), each with its animations:
+  - flame unit, CO2 jet, firework rack, laser box, moving head and blinder.
+  - The gear now has a visible body on stage from the start, not only when it fires.
+- **7 pieces for a modern main stage** ([models/stage/](models/stage/README.md)): black deck with an LED edge, aluminium truss arch, animated LED wall, side screens, hanging speakers, subwoofers and a DJ booth.
+- **The new stage goes on top of the old one; ey's generator is not changed** ([docs/STAGE-OVERLAY.md](docs/STAGE-OVERLAY.md)):
+  - `/ne stage build` saves the old stage blocks, clears them and puts up the new stage.
+  - `/ne stage restore` brings the old stage back exactly.
+- Not yet on the server: the models still have to be copied into BetterModel and the stage built in-game.
+
 ### 16:20 — The menus become a real full-screen UI, and five packs of 3D models arrive 🎡
 - **New menus, built from zero:** full-screen pages with our own mouse pointer, glowing buttons, a night beach, a crowd and a
   turning Ferris wheel behind them. No Minecraft windows, no extra mod, and not based on MeridianUI.
@@ -18,6 +232,49 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Previews: [`references/renders/ui-v2/`](references/renders/ui-v2/) and [`models/`](models/).
 
 ![Welcome page](references/renders/ui-v2/welcome.png)
+
+### 16:00 — The stage FX textures are in the server texture pack 🎨
+- The server's texture pack now also has our effects: laser beams, light cones, light lenses, the CO2 cloud, the flame and smoke sprites, and the stage sounds. Players get the new pack the next time they join (or with `/nibiru pack send`).
+- Before the change: a backup of the core and events settings. The server was restarted afterwards and started cleanly.
+- All three plugins were rebuilt from the repo. The server already had the latest versions, so no plugin needed replacing.
+
+### 15:49 — Stage FX and the events module are live on the server 🚀
+- **NibiruEvents 0.2.0 is on blocky.** The server was restarted with two testers online and started cleanly: the core lists it as the module `events`, all 30 stage fixtures found their place on the main stage, and the demo shows loaded.
+- A full backup of the world and plugins was taken right before.
+- Try it in-game (op): `/ne fixture flames fire chase`, `/ne fixture heads sweep`, `/ne show play pyro-demo`, `/ne blackout`.
+- Our textures (laser beams, light cones, CO2 cloud) were added to the server texture pack at 16:00.
+- The server really runs **Paper 26.4** (checked in the log). The module is built for 26.3 and runs fine on 26.4.
+
+### 15:30 — The events module is plugged into the core (NibiruCore 0.4.0) 🔌
+- NibiruEvents now **registers itself as the `events` module** of ey's core. `/nibiru modules` lists it, and every `/ne` command also works as `/nibiru events …`.
+- What it shares with the core:
+  - **Stage points:** the core's teleport points (`/wp`). A builder can move a stage point with `/wp set events-stage_front`.
+  - **Areas:** a show can play for everyone in the core's `arena`.
+  - **Clock:** the rehearsal time shift applies to shows too.
+  - **Statistics:** they go into the core's daily log.
+  - **Shows seen per player:** ready for the passport in the menus.
+  - **One texture pack:** sent by the core, so there is never a second pack.
+- Without the core on the server, NibiruEvents works on its own exactly as before.
+- Note: this module builds against Paper 26.3; the server runs 26.4 (confirmed at the 15:49 deploy), where it works too.
+- 23 automatic tests pass. **Not yet tested on the server.** Details: [EVENTS-MODULE.md](docs/EVENTS-MODULE.md#with-nibirucore-the-events-module).
+### 15:22 — Stage FX on the music: flames, fireworks, CO2, lasers, lights (written, not deployed yet) 🔥🎆
+- The main stage now has a festival rig on the stage itself. It is controlled from shows, on the beat of the music:
+  - **6 flame jets** on the stage front. They light up the stage around them for real.
+  - **4 CO2 jets.** A white column that hisses and leaves a cold fog.
+  - **5 firework racks** behind the stage, with 9 shell types: peony, chrysanthemum, willow, palm, ring, crossette, strobe, crackle, salute. They **burst exactly on the beat**: the launch starts early by the flight time.
+  - **5 lasers.** Single beams or fans of 12, sweeping the crowd on the rhythm and stopping on walls.
+  - **8 moving heads + 2 blinders.** Coloured light cones that move and strobe. **The floor really lights up** where they land.
+- **Shows are written on the music**, like in a DAW: "at bar 2 of the drop, beat 1" instead of seconds. The same patterns as a lighting desk: chase, bounce, alternate, inside-out...
+- For realism:
+  - our own textures in the resource pack, animated by the player's game;
+  - beams that look like they glow;
+  - real light only for the audience;
+  - sound that travels at the speed of sound (the back of the crowd hears the boom later).
+- **BetterModel** is wired in for the bodies of the gear (moving heads, flame units), animated from Blockbench. **ItemsAdder** can now deliver our textures and sounds in its single server pack.
+- A **1-minute demo show** with a metronome: `/ne show play pyro-demo`.
+- The module now builds against **Paper 26.3** (switched back from 26.4 for ItemsAdder). The stage anchors moved to the stage's new spot in **Arena A**.
+- The textures and sounds are placeholders, and the demo track is a stand-in for the real one. **Not yet tested on the server.**
+- Docs: [STAGE-FX.md](docs/STAGE-FX.md), [MUSIC-SYNC.md](docs/MUSIC-SYNC.md).
 
 ### 15:15 — The menus are live on the server 🎉
 - Join and you get the **welcome window**; `/menu` or **G** opens the main menu. Say **yes** to the texture pack for the full look (without it, the menus are plain text).
@@ -124,6 +381,21 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 | ![Lunapark + Berăria](references/renders/site-v1/zone-beergarden-lunapark.jpg) | ![Arena A](references/renders/site-v1/zone-arena.jpg) |
 
 More views: [planets](references/renders/site-v1/zone-planets.jpg) · [sports + zipline](references/renders/site-v1/zone-sports-zipline.jpg) · [Central Stage + beach](references/renders/site-v1/zone-central-stage-beach.jpg) · [domes, amphitheatre, wreck](references/renders/site-v1/zone-domes-amphi-wreck.jpg) · [entrance + astronaut](references/renders/site-v1/zone-entrance-astronaut.jpg) · [whole site, 3/4 view](references/renders/site-v1/site-oblique.jpg)
+
+### 12:29 — Decision: modular core with an API 🧩
+- NibiruCore becomes **the** core and exposes an API. Features such as events, minigames and food plug in as **modules** through that API, which keeps the project flexible.
+- NibiruEvents is the first module. It runs on its own until the API ships, then connects to it.
+- What the events module needs from the core API (zones, points/anchors, brands, telemetry, resource pack, commands): [docs/CORE-API-NEEDS.md](docs/CORE-API-NEEDS.md).
+
+### 12:25 — Events module: NibiruEvents 0.1.0 written (not deployed yet) 🎆
+- New plugin [`plugins/nibiru-events/`](plugins/nibiru-events/). It turns NIBIRU into an **event platform**: brand campaigns, plus artist announcements and concerts in the style of Fortnite and Roblox. It runs alongside NibiruCore, which stays the build-tools plugin, and uses its own command, `/ne`.
+- **Events:** a schedule with countdown boss bar, a show that starts on the exact second, attendance tracking, and repeated runs for different audiences.
+- **Show engine:** shows are written in YAML with timestamps from the track, such as `0:35`: "flash + pyro + fireworks". Shows stay in sync even when the server lags.
+- **Stage FX:** flame jets, smoke columns, spark fountains, confetti, fireworks, sweeping lasers and a full-screen flash. Only the audience sees them.
+- **Brands:** campaigns with goals (visit the brand zone, attend the show, collect items) and rewards (cosmetics, messages). Every visit and every attendance is measured for brand reports.
+- **Resource pack** in [`resourcepack/`](resourcepack/): animated flame and smoke textures, the flash font, a brand logo font, show sounds and a demo cosmetic. All placeholders for now.
+- Demo shows: a 90-second **artist reveal** and a 3-minute **concert** with scene transitions. The pyro and laser positions are set on the generated main stage.
+- Builds against Paper 26.4. 10 unit tests pass. **Not yet tested on the server.** Docs: [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md).
 
 ### 11:30 — Beach, Please! main stage, first version, built on the server 🏗️
 - A generator in NibiruCore (`/nibiru gen mainstage`) builds the stage from the measurements in the render: **191 × 229 × 30 blocks, 76,806 blocks placed in 1.4 seconds**.

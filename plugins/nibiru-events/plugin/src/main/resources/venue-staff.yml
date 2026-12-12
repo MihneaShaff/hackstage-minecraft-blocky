@@ -1,0 +1,226 @@
+# Only registered while the corresponding overlay is open.
+spacetheatre-door:
+  center: dome_sky
+  view-distance: 30
+  npcs:
+    host: {skin: staff_1, model: wide, offset: [-2, 0, -15], look-at: [0, 1.6, -19], talk: ["Click dreapta pe fotoliu. Cu SHIFT te ridici."]}
+  scene:
+    every: 18s
+    beats:
+      - {at: 0s, npc: host, anim: wave, say: "Intrati sub cupola! Zburam pana la Saturn."}
+      - {at: 9s, npc: host, anim: nod, say: "Alegeti un fotoliu si priviti in sus."}
+fool-club:
+  center: fool_mic
+  view-distance: 26
+  npcs:
+    comic: {skin: artist_1, model: wide, offset: [0, 0, 1], look-at: [0, 2, 12]}
+    fan1: {skin: teen_1, model: wide, pose: seated, offset: [-3, 0, 9]}
+    fan2: {skin: parent_2, model: slim, pose: seated, offset: [3, 0, 9]}
+    fan3: {skin: parent_1, model: wide, pose: seated, offset: [-3, 2, 13]}
+    fan4: {skin: teen_1, model: wide, pose: seated, offset: [3, 2, 13]}
+    fan5: {skin: parent_2, model: slim, pose: seated, offset: [-6, 3, 13]}
+    fan6: {skin: parent_1, model: wide, pose: seated, offset: [6, 3, 13]}
+  scene:
+    every: 72s
+    beats:
+      - {at: 0s, npc: comic, anim: wave, say: "Am prins loc in primul rand la festival!"}
+      - {at: 4s, npc: comic, anim: nod, say: "La scena? Nu. La clatite."}
+      - {at: 5.5s, npc: fan1, say: "Ha, ha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 6s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 12s, npc: comic, anim: swing, say: "Mi-am facut castel pe plaja."}
+      - {at: 16s, npc: comic, say: "Marea a dat undo."}
+      - {at: 17s, npc: fan4, anim: nod, say: "Hahaha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 18s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 24s, npc: comic, say: "Am adus un creeper la concert."}
+      - {at: 28s, npc: comic, anim: swing, say: "Acum avem si pista de dans. Cu un etaj mai jos."}
+      - {at: 30s, npc: fan2, say: "Ha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 31s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 36s, npc: fan3, anim: wave, say: "Ai si glume noi?"}
+      - {at: 40s, npc: comic, anim: nod, say: "Da, dar inca se descarca. Cine are Wi-Fi?"}
+      - {at: 42s, npc: fan5, say: "Hahaha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 43s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 48s, npc: comic, say: "Vara asta am invatat sa fac surfing."}
+      - {at: 52s, npc: comic, anim: swing, say: "Eu am stat pe mal. Placa se descurca singura."}
+      - {at: 54s, npc: fan6, anim: nod, say: "Ha, ha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 55s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 60s, npc: comic, say: "Am pus patul langa boxe. Stiti ce zice jocul?"}
+      - {at: 64s, npc: comic, anim: bow, say: "Nu poti dormi acum. Mai canta o piesa."}
+      - {at: 66s, npc: fan2, say: "Bis!", sound: minecraft:entity.witch.celebrate}
+      - {at: 67s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+central-booth:
+  center: central_front
+  npcs:
+    dj: {skin: dj_1, model: slim, offset: [0, 1, -7], look-at: [0, 2, 8], talk: ["Cum se aude in spate?"]}
+    steward: {skin: security_1, model: wide, offset: [-8, -2, 7], look-at: [0, 0, 12], talk: ["Pastrati scarile libere, va rog."]}
+  scene:
+    every: 14s
+    beats:
+      - {at: 1s, npc: dj, anim: swing}
+      - {at: 7s, npc: dj, anim: wave, say: "Buna seara, NEBUNIRU!"}
+vip-west:
+  center: vip_west
+  npcs:
+    bartender: {skin: bartender_1, model: slim, item: minecraft:glass_bottle, offset: [-1, 0, 0], path: [[1, 0, 0]], look-at: [0, 1.6, -3], talk: ["Alege o bautura de la bar!"]}
+    security: {skin: security_1, model: wide, item: minecraft:paper, offset: [-2, -4, 10], look-at: [0, -2.4, 14], talk: ["Bratara VIP, te rog. Rampa e langa scari."]}
+  scene:
+    every: 18s
+    beats:
+      - {at: 0s, npc: security, anim: nod}
+      - {at: 8s, npc: bartender, anim: swing}
+vip-east:
+  center: vip_east
+  npcs:
+    bartender: {skin: bartender_1, model: slim, item: minecraft:glass_bottle, offset: [-1, 0, 0], path: [[1, 0, 0]], look-at: [0, 1.6, -3], talk: ["Alege o bautura de la bar!"]}
+    security: {skin: security_1, model: wide, item: minecraft:paper, offset: [-2, -4, 10], look-at: [0, -2.4, 14], talk: ["Bratara VIP, te rog. Rampa e langa scari."]}
+  scene:
+    every: 18s
+    beats:
+      - {at: 0s, npc: security, anim: nod}
+      - {at: 8s, npc: bartender, anim: swing}
+backstage-gate:
+  center: backstage
+  npcs:
+    security: {skin: security_1, model: wide, item: minecraft:paper, offset: [-2, 0, -4], look-at: [0, 1.6, -5], talk: ["Permisul, te rog! Click dreapta pe grilaj pentru acces."]}
+    manager: {skin: staff_1, model: wide, offset: [8, 0, 9], look-at: [4, 1.6, 9], talk: ["La capatul aleii urci pe scari. Intrarea pe scena e la stanga."]}
+backstage-village:
+  center: artist_village
+  npcs:
+    runner: {skin: staff_2, model: slim, item: minecraft:glass_bottle, offset: [-4, 0, 0], look-at: [-4, 1.6, 4], talk: ["Aduc apa la cabine. Gasesti fructe si la catering, spre est."]}
+    kito: {skin: dj_1, model: slim, offset: [0, 0, 8], look-at: [0, 1.6, 2], name: Kito, show-name: true, talk: ["Mai am cinci minute pana la proba de sunet!"]}
+    vela: {skin: teen_1, model: wide, offset: [-10, 0, 8], look-at: [-10, 1.6, 2], name: Vela, show-name: true, talk: ["Ne vedem la apus pe scena!"]}
+  scene:
+    every: 16s
+    beats:
+      - {at: 2s, npc: runner, anim: wave}
+      - {at: 5s, npc: kito, anim: nod}
+# Beraria (/ne beraria build, docs/BERARIA.md). The band plays the BandSet loop: 16 bars at 120 BPM plus two bars of
+# applause (36 s). The plugin restarts this scene at the first note of every song, so the lines below follow the music.
+# Groove at the same 120 BPM: toba drums with both hands, chitara strums and bounces, solista sways.
+beraria-band:
+  center: beraria_stage
+  at: [-277.5, 80, -144.5, -90]
+  view-distance: 48
+  groove: {bpm: 120, npcs: [solista, chitara, toba, "dancer*"]}
+  npcs:
+    solista: {skin: artist_2, model: slim, name: "<#ffcf57>Ilinca</#ffcf57>", show-name: true, item: "minecraft:paper@nibiru:prop/mic",
+              offset: [0, 1, -3], look-at: [0, 1.6, 9], talk: ["Mai stai pana la refren!"]}
+    chitara: {skin: artist_1, model: wide, name: "<#ffcf57>Matei</#ffcf57>", show-name: true, item: "minecraft:paper@nibiru:prop/guitar",
+              offset: [-3.1, 1, -4], look-at: [-2, 1.6, 8]}
+    toba: {skin: dj_1, model: slim, name: "<#ffcf57>Sergiu</#ffcf57>", show-name: true, item: "minecraft:paper@nibiru:prop/sticks",
+           offhand: "minecraft:paper@nibiru:prop/sticks", offset: [3, 1, -5.8], look-at: [1, 1.6, 7]}
+    dancer-1: {skin: teen_1, model: wide, offset: [-2, 0, 2], look-at: [0, 1.6, -3]}
+    dancer-2: {skin: teen_2, model: slim, offset: [2, 0, 3], look-at: [0, 1.6, -3]}
+    dancer-3: {skin: teen_3, model: wide, offset: [-4, 0, 5], look-at: [0, 1.6, -3]}
+    dancer-4: {skin: teen_4, model: slim, offset: [3.5, 0, 5], look-at: [0, 1.6, -3]}
+    dancer-5: {skin: parent_2, model: slim, offset: [-0.5, 0, 6.5], look-at: [0, 1.6, -3]}
+    fan-1: {skin: parent_1, model: wide, offset: [-4.5, 0, 10], look-at: [0, 1.6, -3], item: "minecraft:bread@nibiru:drink/limonada"}
+    fan-2: {skin: kid_2, model: slim, offset: [-1.5, 0, 11], look-at: [0, 1.6, -3], talk: ["Trupa asta canta in fiecare seara!"]}
+    fan-3: {skin: staff_2, model: slim, offset: [3, 0, 10.5], look-at: [0, 1.6, -3], item: "minecraft:bread@nibiru:drink/bere0"}
+  scene:
+    every: 36s
+    beats:
+      - {at: 0.5s, npc: solista, say: "Buna seara, Beraria! O piesa de-a noastra."}
+      - {at: 3s, npc: "fan*", anim: clap}
+      - {at: 8s, npc: fan-2, say: "Ce voce!", anim: jump}
+      - {at: 15.5s, npc: solista, say: "Refrenul, cu totii!"}
+      - {at: 16.5s, npc: "fan*", anim: cheer, particle: NOTE}
+      - {at: 24s, npc: fan-1, anim: wave}
+      - {at: 28s, npc: fan-3, anim: nod}
+      - {at: 32.2s, npc: solista, say: "Multumim! Luati o limonada si reveniti!"}
+      - {at: 32.5s, npc: "fan*", anim: clap, particle: HEART, sound: "minecraft:entity.villager.celebrate"}
+      - {at: 33s, npc: fan-3, say: "Bis! Bis!"}
+      - {at: 33.5s, npc: "dancer*", particle: HEART}
+      - {at: 34s, npc: toba, say: "Unu, doi, trei, patru!"}
+beraria-bars:
+  center: beraria_bars
+  at: [-247.5, 80, -170.5, 0]
+  view-distance: 48
+  npcs:
+    barman-halba: {skin: bartender_1, model: slim, item: "minecraft:bread@nibiru:drink/bere0", offset: [15.5, 0, -2.5], path: [[12.5, 0, -2.5]],
+                   look-at: [14, 1.6, 2.5], talk: ["Click pe tejghea: bere fara alcool, la halba!"]}
+    barman-limonada: {skin: waiter_2, model: slim, item: "minecraft:bread@nibiru:drink/limonada", offset: [1.5, 0, -2.5], path: [[-1.5, 0, -2.5]],
+                      look-at: [0, 1.6, 2.5], talk: ["Click pe tejghea pentru limonada!"]}
+    barman-fresh: {skin: waiter_1, model: wide, item: "minecraft:bread@nibiru:drink/portocale", offset: [-12.5, 0, -2.5], path: [[-15.5, 0, -2.5]],
+                   look-at: [-14, 1.6, 2.5], talk: ["Fresh, ceai rece sau Bulbuc Cola?"]}
+    halba-1: {skin: teen_3, offset: [15.25, 0, 0.2], look-at: [15.25, 1.6, -1.5], pickup: "minecraft:bread@nibiru:drink/bere0",
+              path: [[15.25, 0, 0], [14, 0, 0], [14, 0, 2.6], [15.25, 0, 2.6]]}
+    halba-2: {skin: parent_1, offset: [15.25, 0, 1.3], look-at: [15.25, 1.6, -1.5], pickup: "minecraft:bread@nibiru:drink/bere0",
+              path: [[15.25, 0, 0], [14, 0, 0], [14, 0, 2.6], [15.25, 0, 2.6]]}
+    halba-3: {skin: artist_1, offset: [15.25, 0, 2.4], look-at: [15.25, 1.6, -1.5], pickup: "minecraft:bread@nibiru:drink/radler0",
+              path: [[15.25, 0, 0], [14, 0, 0], [14, 0, 2.6], [15.25, 0, 2.6]]}
+    limonada-1: {skin: kid_1, offset: [1.25, 0, 0.2], look-at: [1.25, 1.6, -1.5], pickup: "minecraft:bread@nibiru:drink/zmeura",
+                 path: [[1.25, 0, 0], [0, 0, 0], [0, 0, 2.6], [1.25, 0, 2.6]]}
+    limonada-2: {skin: teen_2, offset: [1.25, 0, 1.3], look-at: [1.25, 1.6, -1.5], pickup: "minecraft:bread@nibiru:drink/menta",
+                 path: [[1.25, 0, 0], [0, 0, 0], [0, 0, 2.6], [1.25, 0, 2.6]]}
+    limonada-3: {skin: parent_2, offset: [1.25, 0, 2.4], look-at: [1.25, 1.6, -1.5], pickup: "minecraft:bread@nibiru:drink/limonada",
+                 path: [[1.25, 0, 0], [0, 0, 0], [0, 0, 2.6], [1.25, 0, 2.6]]}
+    fresh-1: {skin: teen_4, offset: [-12.75, 0, 0.2], look-at: [-12.75, 1.6, -1.5], pickup: "minecraft:bread@nibiru:drink/ceai",
+              path: [[-12.75, 0, 0], [-14, 0, 0], [-14, 0, 2.6], [-12.75, 0, 2.6]]}
+    fresh-2: {skin: kid_2, offset: [-12.75, 0, 1.3], look-at: [-12.75, 1.6, -1.5], pickup: "minecraft:bread@nibiru:drink/cola",
+              path: [[-12.75, 0, 0], [-14, 0, 0], [-14, 0, 2.6], [-12.75, 0, 2.6]]}
+    oaspete-1: {skin: teen_1, model: wide, offset: [8, 0, 5.2], look-at: [8, 1.2, 4], item: "minecraft:bread@nibiru:drink/bere0"}
+    oaspete-2: {skin: teen_4, model: slim, offset: [6, 0, 5.2], look-at: [6, 1.2, 4], item: "minecraft:bread@nibiru:drink/radler0"}
+    oaspete-3: {skin: parent_1, model: wide, offset: [9.8, 0, 4], look-at: [8, 1.2, 4], item: "minecraft:bread@nibiru:drink/apa"}
+    oaspete-4: {skin: artist_2, model: slim, offset: [-6, 0, 5.2], look-at: [-6, 1.2, 4], item: "minecraft:bread@nibiru:drink/menta"}
+    oaspete-5: {skin: teen_3, model: wide, offset: [-8, 0, 5.2], look-at: [-8, 1.2, 4], item: "minecraft:bread@nibiru:drink/mere"}
+    ospatar: {skin: waiter_1, model: wide, name: "<gray>Ospatar</gray>", show-name: true, item: "minecraft:bread@nibiru:drink/limonada",
+              offset: [0.5, 0, 5.5], path: [[0.5, 0, 12.5]], look-at: [0.5, 1.6, 10.5], talk: ["Barurile sunt in spate. Totul fara alcool!"]}
+  scene:
+    every: 20s
+    beats:
+      - {at: 0s, npc: barman-halba, say: "Halba rece, zero alcool!", anim: wave}
+      - {at: 5s, npc: barman-limonada, say: "Limonada cu menta, proaspata!", anim: swing}
+      - {at: 10s, npc: barman-fresh, say: "Portocale stoarse pe loc!", anim: swing}
+      - {at: 13s, npc: "oaspete*", anim: swing, sound: "minecraft:block.glass.hit"}
+      - {at: 13.5s, npc: oaspete-1, say: "Noroc! Cu zero alcool."}
+      - {at: 16s, npc: ospatar, say: "Mese libere la umbrele!", anim: wave}
+beraria-guests:
+  center: beraria_stage
+  at: [-277.5, 80, -144.5, -90]
+  view-distance: 56
+  npcs:
+    masa-1: {skin: parent_1, model: wide, pose: seated, offset: [-25, 1, -2], look-at: [-25, 1.5, -3]}
+    masa-2: {skin: parent_2, model: slim, pose: seated, offset: [-24, 1, -3], look-at: [-25, 1.5, -3]}
+    masa-3: {skin: teen_1, model: wide, pose: seated, offset: [-21, 1, 3], look-at: [-21, 1.5, 4]}
+    masa-4: {skin: teen_2, model: slim, pose: seated, offset: [-22, 1, 4], look-at: [-21, 1.5, 4]}
+    masa-5: {skin: artist_2, model: slim, pose: seated, offset: [-15, 1, -2], look-at: [-15, 1.5, -3]}
+    masa-6: {skin: coach_1, model: wide, pose: seated, offset: [15, 1, -2], look-at: [15, 1.5, -3]}
+    masa-7: {skin: teen_4, model: slim, pose: seated, offset: [21, 1, 3], look-at: [21, 1.5, 4]}
+    masa-8: {skin: teen_3, model: wide, pose: seated, offset: [22, 1, 4], look-at: [21, 1.5, 4]}
+    masa-9: {skin: kid_1, model: wide, pose: seated, offset: [14, 1, 21], look-at: [15, 1.5, 21]}
+    masa-10: {skin: parent_2, model: slim, pose: seated, offset: [15, 1, 22], look-at: [15, 1.5, 21]}
+    masa-11: {skin: staff_1, model: wide, pose: seated, offset: [15, 1, 28], look-at: [15, 1.5, 29]}
+    masa-12: {skin: teen_2, model: slim, pose: seated, offset: [14, 1, 37], look-at: [15, 1.5, 37]}
+    client-1: {skin: parent_1, model: wide, offset: [-15, 0, 19.9], look-at: [-15, 1.2, 18], item: "minecraft:bread@nibiru:drink/ceai"}
+    client-2: {skin: teen_1, model: wide, offset: [-8, 0, 33.9], look-at: [-8, 1.2, 35], item: "minecraft:bread@nibiru:drink/portocale"}
+    client-3: {skin: artist_1, model: wide, offset: [22, 0, 26.9], look-at: [22, 1.2, 25], item: "minecraft:bread@nibiru:drink/cola"}
+    ospatar-2: {skin: waiter_2, model: slim, name: "<gray>Ospatar</gray>", show-name: true, item: "minecraft:bread@nibiru:drink/zmeura",
+                offset: [18, 0, 17], path: [[18, 0, 25]], look-at: [14.5, 1.6, 21.5], talk: ["Dupa concert e liber la mese!"]}
+  scene:
+    every: 24s
+    beats:
+      - {at: 0s, npc: masa-1, say: "Noroc!", anim: swing, sound: "minecraft:block.glass.hit"}
+      - {at: 0.5s, npc: masa-2, anim: swing}
+      - {at: 4s, npc: masa-5, say: "Ce bine canta trupa!", anim: nod}
+      - {at: 7s, npc: "client*", anim: eat}
+      - {at: 10s, npc: masa-7, say: "Inca o limonada?", anim: wave}
+      - {at: 10.5s, npc: masa-8, anim: nod}
+      - {at: 14s, npc: ospatar-2, say: "Va mai aduc ceva?", anim: wave}
+      - {at: 18s, npc: masa-9, say: "Hai la dans!", anim: clap}
+      - {at: 18.5s, npc: masa-10, anim: clap}
+      - {at: 21s, npc: masa-11, anim: swing, sound: "minecraft:block.glass.hit"}
+
+trampoline-crew:
+  center: trampoline
+  at: [96.5, 80, 43.5, 0]
+  view-distance: 48
+  npcs:
+    instructor: {skin: staff_2, model: slim, offset: [0, 0, 0], path: [[4, 0, 0]], look-at: [0, 1.6, -4], name: "<aqua>Instructor</aqua>", show-name: true,
+                 talk: ["Urca pe saltea si lasa-te sa sari!", "Fiecare saritura e mai sus. SHIFT ca sa te opresti.", "Treci prin toate cele 6 inele si iei puncte!"]}
+    copil: {skin: teen_2, model: slim, offset: [-7, 0, 0], look-at: [-7, 8, -4]}
+  scene:
+    every: 14s
+    beats:
+      - {at: 0s, npc: instructor, anim: wave, say: "Inelul roz e usor. Cel mov e sus de tot!"}
+      - {at: 6s, npc: copil, anim: jump, say: "Am ajuns la inelul auriu!"}
+      - {at: 10s, npc: instructor, anim: clap}

@@ -1,0 +1,117 @@
+# Ecrane LED din harti (128 de pixeli pe bloc, merg pe orice client fara moduri).
+# Documentatie: docs/SCREENS.md
+#
+# anchor  = ancora din zones.yml; ecranul priveste in directia yaw-ului ancorei.
+#           Ancora e mijlocul randului de jos al ecranului.
+# width/height = in blocuri (max 16 x 10). Fiecare bloc e o harta.
+# playlist = slide-urile, in ordine, la nesfarsit. Tipuri: text, image, frames, brand, clock, next-event, pulse, color.
+# Imaginile (PNG) stau in plugins/NibiruEvents/screens/; logo-urile de brand in screens/brands/<brand>.png.
+#
+# Atentie la trafic: fiecare bloc schimbat trimite pana la 16 KB fiecarui jucator din apropiere.
+# Slide-urile statice nu costa nimic dupa prima afisare; animatiile (frames, clock) merg cu `fps` (max settings.max-fps).
+
+settings:
+  view-distance: 96   # ramele apar doar cand un jucator e la mai putin de 96 de blocuri
+  max-fps: 4
+
+screens:
+  entrance-board:
+    double-sided: true
+    anchor: screen_entrance
+    width: 6
+    height: 3
+    fps: 1
+    playlist:
+      - {type: text, text: "Bine ai venit la NEBUNIRU", color: "#ff5fb0", duration: 8s}
+      - {type: next-event, title: "Urmeaza", duration: 8s}
+      - {type: clock, label: "NEBUNIRU", duration: 6s}
+      - {type: text, text: "Strange puncte la standuri\n/ne puncte", color: "#ffd05a", duration: 8s}
+      - {type: brand, brand: demo-bulbuc, tagline: "Banda cu bule", duration: 6s}
+      - {type: brand, brand: demo-transilvampira, tagline: "Aur la miezul noptii", duration: 6s}
+      - {type: brand, brand: demo-emagie, tagline: "Curierul magic", duration: 6s}
+      - {type: brand, brand: demo-ladita, tagline: "Turnul pietei", duration: 6s}
+      - {type: brand, brand: demo-opa, tagline: "Studio OPA!", duration: 6s}
+
+  arena-info:
+    anchor: screen_arena
+    width: 8
+    height: 4
+    fps: 2
+    playlist:
+      - {type: pulse, color: "#8a3ffc", text: "ARENA A", duration: 10s}
+      - {type: next-event, title: "Pe scena", duration: 10s}
+      - {type: text, text: "Brand Quest\n/ne brands", color: "#43e0ff", duration: 8s}
+
+  # Ecrane mici in spatele standurilor de brand (offset [dreapta, sus, inainte]: -1 = in spatele standului).
+  brand-bulbuc:
+    anchor: brand_bulbuc
+    offset: [0, 1, -1]
+    double-sided: true
+    width: 3
+    height: 2
+    playlist:
+      - {type: image, file: "brands/bulbuc-0.png", duration: 8s}
+      - {type: image, file: "brands/bulbuc-1.png", duration: 8s}
+      - {type: image, file: "brands/bulbuc-2.png", duration: 8s}
+  brand-transilvampira:
+    anchor: brand_transilvampira
+    offset: [0, 1, -1]
+    double-sided: true
+    width: 3
+    height: 2
+    playlist:
+      - {type: image, file: "brands/transilvampira-0.png", duration: 8s}
+      - {type: image, file: "brands/transilvampira-1.png", duration: 8s}
+      - {type: image, file: "brands/transilvampira-2.png", duration: 8s}
+  brand-emagie:
+    anchor: brand_emagie
+    offset: [0, 1, -1]
+    double-sided: true
+    width: 3
+    height: 2
+    playlist:
+      - {type: image, file: "brands/emagie-0.png", duration: 8s}
+      - {type: image, file: "brands/emagie-1.png", duration: 8s}
+      - {type: image, file: "brands/emagie-2.png", duration: 8s}
+  brand-ladita:
+    anchor: brand_ladita
+    offset: [0, 1, -1]
+    double-sided: true
+    width: 3
+    height: 2
+    playlist:
+      - {type: image, file: "brands/ladita-0.png", duration: 8s}
+      - {type: image, file: "brands/ladita-1.png", duration: 8s}
+      - {type: image, file: "brands/ladita-2.png", duration: 8s}
+  brand-opa:
+    anchor: brand_opa
+    offset: [0, 1, -1]
+    double-sided: true
+    width: 3
+    height: 2
+    playlist:
+      - {type: image, file: "brands/opa-0.png", duration: 8s}
+      - {type: image, file: "brands/opa-1.png", duration: 8s}
+      - {type: image, file: "brands/opa-2.png", duration: 8s}
+
+  imag-west:
+    anchor: imag_west
+    stage-only: true
+    width: 9
+    height: 5
+    fps: 1
+    playlist:
+      - {type: now-playing, duration: 12s}
+      - {type: next-stage, title: "NEXT", empty: "ARENA A", duration: 8s}
+      - {type: clock, label: "ARENA A", duration: 6s}
+
+  imag-east:
+    anchor: imag_east
+    stage-only: true
+    width: 9
+    height: 5
+    fps: 1
+    playlist:
+      - {type: now-playing, duration: 12s}
+      - {type: next-stage, title: "NEXT", empty: "ARENA A", duration: 8s}
+      - {type: clock, label: "ARENA A", duration: 6s}

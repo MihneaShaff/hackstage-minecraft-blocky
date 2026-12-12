@@ -10,15 +10,15 @@ menus:
     art: welcome
     title: {ro: Bine ai venit, en: Welcome}
     body:
-      ro: "<white>Salut, <yellow><player></yellow>! Ai ajuns în <gradient:#ff5fb0:#f5b014><b>NEBUNIRU WORLD</b></gradient>,</white>\n<gray>cel mai nebun loc de pe litoral.</gray>"
-      en: "<white>Hey <yellow><player></yellow>! This is <gradient:#ff5fb0:#f5b014><b>NEBUNIRU WORLD</b></gradient>,</white>\n<gray>the craziest place on the coast.</gray>"
+      ro: "<white>Salut, <yellow><player></yellow>! Ai ajuns in <gradient:#ff5fb0:#f5b014><b>NEBUNIRU WORLD</b></gradient>,</white>\n<gray>cel mai vesel loc de pe litoral.</gray>"
+      en: "<white>Hey <yellow><player></yellow>! This is <gradient:#ff5fb0:#f5b014><b>NEBUNIRU WORLD</b></gradient>,</white>\n<gray>the liveliest place on the coast.</gray>"
     columns: 2
     buttons:
-      - {icon: play, text: {ro: Fă turul, en: Take the tour}, do: tour/0, hint: {ro: "7 opriri, cam 2 minute", en: "7 stops, about 2 minutes"}}
+      - {icon: play, text: {ro: Fa turul, en: Take the tour}, do: tour/0, hint: {ro: "7 opriri, cam 2 minute", en: "7 stops, about 2 minutes"}}
       - {icon: clock, text: {ro: "Ce e acum?", en: "What's on?"}, do: open/programme}
       - {icon: map, text: {ro: Harta, en: Map}, do: open/map}
-      - {icon: pass, text: {ro: Pașaportul meu, en: My passport}, do: open/passport}
-    exit: {text: {ro: Mă descurc singur, en: "I'll wander around"}, do: close}
+      - {icon: pass, text: {ro: Pasaportul meu, en: My passport}, do: open/passport}
+    exit: {text: {ro: Ma descurc singur, en: "I'll wander around"}, do: close}
 
   hub:
     icon: planet
@@ -28,19 +28,19 @@ menus:
     columns: 3
     buttons:
       - {icon: clock, text: {ro: Program, en: Programme}, do: open/programme}
-      - {icon: map, text: {ro: Hartă, en: Map}, do: open/map}
+      - {icon: map, text: {ro: Harta, en: Map}, do: open/map}
       - {icon: games, text: {ro: Jocuri, en: Games}, do: open/games}
-      - {icon: food, text: {ro: Mâncare, en: Food}, do: open/food}
-      - {icon: pass, text: {ro: "Pașaport <gray><stamps>/<total></gray>", en: "Passport <gray><stamps>/<total></gray>"}, do: open/passport}
+      - {icon: food, text: {ro: Mancare, en: Food}, do: open/food}
+      - {icon: pass, text: {ro: "Pasaport <gray><stamps>/<total></gray>", en: "Passport <gray><stamps>/<total></gray>"}, do: open/passport}
       - {icon: play, text: {ro: Tur ghidat, en: Guided tour}, do: tour/0}
-      - {icon: gear, text: {ro: Setări, en: Settings}, do: open/settings}
+      - {icon: gear, text: {ro: Setari, en: Settings}, do: open/settings}
       - {icon: info, text: {ro: Ajutor, en: Help}, do: open/help}
-    exit: {text: {ro: Înapoi la festival, en: Back to the festival}, do: close}
+    exit: {text: {ro: Inapoi la festival, en: Back to the festival}, do: close}
 
   games:
     icon: games
-    title: {ro: Jocuri și atracții, en: Games and rides}
-    body: {ro: "<gray>Alege una și te ducem acolo.</gray>", en: "<gray>Pick one and we'll take you there.</gray>"}
+    title: {ro: Jocuri si atractii, en: Games and rides}
+    body: {ro: "<gray>Alege una si te ducem acolo.</gray>", en: "<gray>Pick one and we'll take you there.</gray>"}
     columns: 2
     buttons:
       - {do: place/disco}
@@ -51,29 +51,29 @@ menus:
       - {do: place/skatebowl}
       - {do: place/ferriswheel}
       - {do: place/coaster}
-    exit: {icon: back, text: {ro: Înapoi, en: Back}, do: open/hub}
+    exit: {icon: back, text: {ro: Inapoi, en: Back}, do: open/hub}
 
   food:
     icon: food
-    title: {ro: Mâncare, en: Food}
+    title: {ro: Mancare, en: Food}
     body:
-      ro: "<white>48 de tarabe și nicio idee?</white>\n<gray>Lasă nebunia să aleagă pentru tine.</gray>"
-      en: "<white>48 stalls and no idea?</white>\n<gray>Let the madness pick for you.</gray>"
+      ro: "<white>48 de tarabe si nicio idee?</white>\n<gray>Lasa roata sa aleaga pentru tine.</gray>"
+      en: "<white>48 stalls and no idea?</white>\n<gray>Let the wheel pick for you.</gray>"
     columns: 1
     buttons:
-      - {icon: dice, text: {ro: "<yellow>Ce mănânc azi?</yellow>", en: "<yellow>What do I eat today?</yellow>"}, do: roulette}
+      - {icon: dice, text: {ro: "<yellow>Ce mananc azi?</yellow>", en: "<yellow>What do I eat today?</yellow>"}, do: roulette}
       - {do: place/foodcourt}
       - {do: place/crescent}
       - {do: place/beergarden}
-    exit: {icon: back, text: {ro: Înapoi, en: Back}, do: open/hub}
+    exit: {icon: back, text: {ro: Inapoi, en: Back}, do: open/hub}
 
   help:
     icon: info
     title: {ro: Ajutor, en: Help}
     body:
-      ro: "<yellow>/menu</yellow> <gray>meniul principal</gray>\n<yellow>/program</yellow> <gray>ce e acum și ce urmează</gray>\n<yellow>/harta</yellow> <gray>harta și locurile</gray>\n<yellow>/pasaport</yellow> <gray>ștampilele tale</gray>\n\n<white>Sau apasă <aqua><key:key.quickActions></aqua> oricând.</white>\n\n<gray>Respectă construcțiile și oamenii.\nDacă te pierzi, harta știe unde ești.</gray>"
+      ro: "<yellow>/menu</yellow> <gray>meniul principal</gray>\n<yellow>/program</yellow> <gray>ce e acum si ce urmeaza</gray>\n<yellow>/harta</yellow> <gray>harta si locurile</gray>\n<yellow>/pasaport</yellow> <gray>stampilele tale</gray>\n\n<white>Sau apasa <aqua><key:key.quickActions></aqua> oricand.</white>\n\n<gray>Respecta constructiile si oamenii.\nDaca te pierzi, harta stie unde esti.</gray>"
       en: "<yellow>/menu</yellow> <gray>the main menu</gray>\n<yellow>/program</yellow> <gray>what's on and what's next</gray>\n<yellow>/harta</yellow> <gray>the map and the places</gray>\n<yellow>/pasaport</yellow> <gray>your stamps</gray>\n\n<white>Or press <aqua><key:key.quickActions></aqua> any time.</white>\n\n<gray>Respect the builds and the people.\nIf you get lost, the map knows where you are.</gray>"
     columns: 1
     buttons:
       - {icon: play, text: {ro: Tur ghidat, en: Guided tour}, do: tour/0}
-    exit: {icon: back, text: {ro: Înapoi, en: Back}, do: open/hub}
+    exit: {icon: back, text: {ro: Inapoi, en: Back}, do: open/hub}

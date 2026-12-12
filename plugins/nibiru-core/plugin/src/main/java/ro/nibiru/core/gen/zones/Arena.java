@@ -14,7 +14,7 @@ import static ro.nibiru.core.gen.site.Draw.GROUND;
 import static ro.nibiru.core.gen.zones.Kit.Y;
 
 /**
- * Arena (A) — the main stage (in-game branding is the parody "Plajă, te rog!") at the south of the site, facing north over a sand-coloured
+ * Arena (A) — the main stage (in-game branding is the parody "Plaja, te rog!") at the south of the site, facing north over a sand-coloured
  * plaza with the swirl logo, two palm roundels and VIP decks (positions read off the official map).
  */
 public final class Arena {
@@ -50,8 +50,8 @@ public final class Arena {
         }
         vip(s, -88, 84, "east");
         vip(s, 42, 84, "west");
-        Kit.totem(s, -14, 40, "ARENA", "Plajă, te rog! · zona A", 0);
-        s.prop(Prop.text(-16.5, Y + 34, OZ - 6.5, "<bold><gradient:#5ea818:#ff4f6d:#ffffff>PLAJĂ, TE ROG!</gradient></bold>", 8f, 180, "FIXED"));
+        Kit.totem(s, -14, 40, "ARENA", "Plaja, te rog! · zona A", 0);
+        s.prop(Prop.text(-16.5, Y + 34, OZ - 6.5, "<bold><gradient:#5ea818:#ff4f6d:#ffffff>PLAJA, TE ROG!</gradient></bold>", 8f, 180, "FIXED"));
     }
 
     /** Warm sand-coloured festival floor across the arena bowl. */

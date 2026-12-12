@@ -11,7 +11,7 @@ import java.io.IOException;
 
 /**
  * Builds the whole NIBIRU site into a {@link Site} buffer — pure Java, no server needed, so the exact same
- * output can be previewed locally ({@link Preview}) and pasted in-game ({@code /nibiru gen site paste}).
+ * output can be previewed locally ({@link Preview}) and pasted in-game ({@code /nebuniru gen site paste}).
  * Order matters: ground → zones (overwrite ground) → greenery last (only where nothing is built).
  */
 public final class SiteBuilder {

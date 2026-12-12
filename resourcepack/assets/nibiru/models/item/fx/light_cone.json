@@ -1,0 +1,170 @@
+{
+  "textures": {
+    "fx": "nibiru:item/fx/light_cone",
+    "particle": "nibiru:item/fx/light_cone"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        0,
+        8
+      ],
+      "to": [
+        8,
+        16,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "east": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        8
+      ],
+      "to": [
+        8,
+        16,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "east": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        8
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        8
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#fx",
+          "tintindex": 0,
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ],
+          "rotation": 90
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ]
+}

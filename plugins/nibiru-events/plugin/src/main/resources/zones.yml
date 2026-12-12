@@ -1,0 +1,121 @@
+# Zonele hartii Nibiru.
+# min/max = colturile opuse ale zonei, [x, y, z], inclusiv.
+#
+# Scena Beach, Please! e in Arena A (generata de NibiruCore: /nebuniru gen site paste).
+# Marginea din fata a scenei e centrata la x=-17, z=128 si priveste spre nord (-Z), spre public.
+# Puntea scenei e la y=84 (artistii stau la y=85), corpul scenei intre z=128 si z=152.
+# Arena (scena + piata publicului) ocupa aproximativ x -100..70, z 30..175.
+zones:
+  mainstage:
+    name: "Beach, Please! Main Stage (Arena A)"
+    world: world
+    min: [-100, 60, 30]
+    max: [70, 160, 175]
+    tags: [stage, concert]
+
+  # PROVIZORIU: pozitia reala se alege pe harta site-ului.
+  demo-energy-lounge:
+    name: "Demo Energy Lounge"
+    world: world
+    min: [110, 60, -20]
+    max: [140, 120, 10]
+    brand: demo-energy
+    tags: [brand]
+
+# Ancore = puncte numite unde se intampla lucruri in show-uri (efecte, echipamente, teleportari, sunete).
+# Se pot muta din joc cu: /ne anchor set <id>   (yaw 180 = cu fata spre public / nord)
+# Echipamentele din fixtures.yml stau pe ancore + offset [dreapta, sus, inainte].
+anchors:
+  dome_sky: {world: world, x: 74.5, y: 80, z: -43.5, yaw: 180, pitch: 0}
+  fool_mic: {world: world, x: 86.5, y: 81, z: 14.5, yaw: 180, pitch: 0}
+  fence_entry: {world: world, x: -317.5, y: 80, z: -245.5, yaw: 0, pitch: 0}
+  fence_service: {world: world, x: -141.5, y: 80, z: -199.5, yaw: 0, pitch: 0}
+  fence_hype: {world: world, x: 116.5, y: 80, z: 56.5, yaw: 0, pitch: 0}
+  fence_landing: {world: world, x: -79.5, y: 80, z: -23.5, yaw: 0, pitch: 0}
+  fence_east: {world: world, x: 210.5, y: 80, z: -79.5, yaw: 0, pitch: 0}
+  fence_south: {world: world, x: -16.5, y: 80, z: 183.5, yaw: 0, pitch: 0}
+  backstage: {world: world, x: 47.5, y: 80, z: 173.5, yaw: 180, pitch: 0}
+  backstage_gate: {world: world, x: 47.5, y: 80, z: 178.5, yaw: 180, pitch: 0}
+  artist_village: {world: world, x: -16.5, y: 80, z: 163.5, yaw: 0, pitch: 0}
+  backstage_west: {world: world, x: -93.5, y: 85, z: 149.5, yaw: -90, pitch: 0}
+  backstage_east: {world: world, x: 60.5, y: 85, z: 149.5, yaw: 90, pitch: 0}
+  food_row: {world: world, x: -123.5, y: 80, z: -166.5, yaw: 180, pitch: 0}
+  football: {world: world, x: -95.5, y: 80, z: -150.5, yaw: 0, pitch: 0}
+  basketball: {world: world, x: -97.5, y: 80, z: -126.5, yaw: 0, pitch: 0}
+  padel_north: {world: world, x: -69.5, y: 80, z: -130.5, yaw: 0, pitch: 0}
+  padel_south: {world: world, x: -69.5, y: 80, z: -118.5, yaw: 0, pitch: 0}
+  # Sah Gigant si Labirint (docs/CHESS-MAZE.md): coltul de nord-vest, exact ca in Fun.chess(s, 94, 72) si Fun.maze(s, 60, 100).
+  chess: {world: world, x: 94, y: 80, z: 72, yaw: 0, pitch: 0}
+  maze: {world: world, x: 60, y: 80, z: 100, yaw: 0, pitch: 0}
+  central_front: {world: world, x: 192.5, y: 82, z: -174.5, yaw: 0, pitch: 0}
+  central_roof: {world: world, x: 192.5, y: 96, z: -174.5, yaw: 0, pitch: 0}
+  vip_west: {world: world, x: -84.5, y: 84, z: 95.5, yaw: 180, pitch: 0}
+  vip_east: {world: world, x: 45.5, y: 84, z: 95.5, yaw: 180, pitch: 0}
+  zip_west: {world: world, x: -143.5, y: 97, z: -84.5, yaw: -46, pitch: 0}   # varful tirolienei de vest, privind in lungul cablului
+  hp_hall: {world: world, x: 129.5, y: 80, z: 80.5, yaw: 0, pitch: 0}
+  hp_lounge: {world: world, x: 129.5, y: 84, z: 80.5, yaw: 0, pitch: 0}
+  hp_court: {world: world, x: 111.5, y: 80, z: 72.5, yaw: 180, pitch: 0}
+  # Lunapark (zona F) si roller rink (Q): centrul fiecarei atractii din Fun.java, la sol (rides.yml, docs/RIDES.md)
+  ride_wheel: {world: world, x: -159.5, y: 80, z: -235.5, yaw: 0, pitch: 0}
+  ride_carousel: {world: world, x: -203.5, y: 80, z: -213.5, yaw: 0, pitch: 0}
+  ride_drop: {world: world, x: -225.5, y: 80, z: -239.5, yaw: 0, pitch: 0}
+  ride_bumper: {world: world, x: -185.5, y: 80, z: -203.5, yaw: 0, pitch: 0}
+  ride_coaster: {world: world, x: -204.5, y: 80, z: -257.5, yaw: 0, pitch: 0}
+  ride_swing: {world: world, x: -127.5, y: 80, z: -225.5, yaw: 0, pitch: 0}
+  ride_rink: {world: world, x: -268.5, y: 80, z: -71.5, yaw: 0, pitch: 0}
+  # Echipamente de scena (fixtures.yml)
+  stage_front: {world: world, x: -16.5, y: 85, z: 128.5, yaw: 180, pitch: 0}   # marginea din fata a puntii
+  stage_truss: {world: world, x: -16.5, y: 106, z: 134.5, yaw: 180, pitch: 0}  # trusa de sus (lasere, lumini)
+  fireworks_line: {world: world, x: -16.5, y: 84, z: 156.5, yaw: 180, pitch: 0} # in spatele scenei
+
+  # Efecte punctuale folosite de show-urile demo
+  stage_center: {world: world, x: -16.5, y: 85, z: 138.5, yaw: 180, pitch: 0}
+  pyro_left: {world: world, x: -37.5, y: 85, z: 129.5, yaw: 180, pitch: 0}
+  pyro_right: {world: world, x: 4.5, y: 85, z: 129.5, yaw: 180, pitch: 0}
+  smoke_left: {world: world, x: -52.5, y: 85, z: 133.5, yaw: 180, pitch: 0}
+  smoke_right: {world: world, x: 19.5, y: 85, z: 133.5, yaw: 180, pitch: 0}
+  laser_rig: {world: world, x: -16.5, y: 104, z: 144.5, yaw: 180, pitch: 0}
+  sky_burst: {world: world, x: -16.5, y: 125, z: 98.5, yaw: 180, pitch: 0}
+  crowd_center: {world: world, x: -16.5, y: 80, z: 68.5, yaw: 180, pitch: 0}
+
+  # Scene pentru concerte cu tranzitii (ca in Fortnite). PROVIZORII: lumea e void in afara site-ului,
+  # asa ca aceste scene trebuie construite inainte de concert (altfel publicul cade si
+  # NibiruCore il readuce la spawn).
+  scene_space: {world: world, x: 1000.5, y: 200, z: 0.5, yaw: 180, pitch: 0}
+  scene_ocean: {world: world, x: 2000.5, y: 81, z: 0.5, yaw: 180, pitch: 0}
+
+  # Colturile de brand si scena de stand-up. Verificate pe harta generata (2026-12-12): fiecare stand are
+  # in fata 7x4 blocuri libere pentru joc si inca 9x4 pentru public, pe pavaj, langa o alee principala.
+  # Verificare pe lumea live: /ne brands check. Mutare: stati unde vreti standul, cu fata spre vizitatori,
+  # si scrieti /ne brands move <brand> here (sau /ne anchor set <id>).
+  brand_bulbuc: {world: world, x: -53.5, y: 80, z: -164.5, yaw: 180, pitch: 0}           # piata de sub aleea food court-ului
+  route_bulbuc: {world: world, x: -53.5, y: 80, z: -178.5, yaw: 0, pitch: 0}
+  brand_transilvampira: {world: world, x: -277.5, y: 80, z: -223.5, yaw: 180, pitch: 0}  # pe aleea de la intrare
+  route_transilvampira: {world: world, x: -290.5, y: 80, z: -238.5, yaw: -45, pitch: 0}
+  brand_emagie: {world: world, x: 124.5, y: 80, z: 36.5, yaw: 0, pitch: 0}               # langa drumul de nord al arenei
+  route_emagie: {world: world, x: 118.5, y: 80, z: 46.5, yaw: 180, pitch: 0}
+  brand_ladita: {world: world, x: 50.5, y: 80, z: -167.5, yaw: 0, pitch: 0}              # piata dintre food court si aleea z -155
+  route_ladita: {world: world, x: 40.5, y: 80, z: -158.5, yaw: 180, pitch: 0}
+  brand_opa: {world: world, x: 157.5, y: 80, z: 68.5, yaw: 90, pitch: 0}                 # aleea de est (x 130..200)
+  route_opa: {world: world, x: 147.5, y: 80, z: 62.5, yaw: 90, pitch: 0}
+  standup_stage: {world: world, x: -212.5, y: 80, z: -152.5, yaw: -90, pitch: 0}       # langa Beraria
+  # Silent disco (NibiruCore: ringul de sticla cu raza 10 in jurul lui 78, 82; cabina DJ la nord, z 69..71).
+  # Yaw 180 = cu fata spre cabina DJ. Luminile din fixtures.yml stau pe cele 4 boxe din colturi.
+  silent_disco: {world: world, x: 78.5, y: 80, z: 82.5, yaw: 180, pitch: 0}
+  # Ecrane LED (screens.yml). Ecranul priveste in directia yaw-ului.
+  screen_entrance: {world: world, x: -286.5, y: 81, z: -252.5, yaw: -90, pitch: 0}
+  screen_arena: {world: world, x: -44.5, y: 81, z: 60.5, yaw: 180, pitch: 0}
+  stage_roof: {world: world, x: -16.5, y: 116, z: 132.5, yaw: 180, pitch: 0}
+  tower_west: {world: world, x: -57.5, y: 121, z: 135.5, yaw: 180, pitch: 0}
+  tower_east: {world: world, x: 24.5, y: 121, z: 135.5, yaw: 180, pitch: 0}
+  imag_west: {world: world, x: -57.5, y: 98, z: 131.5, yaw: 180, pitch: 0}
+  imag_east: {world: world, x: 24.5, y: 98, z: 131.5, yaw: 180, pitch: 0}
+  runway: {world: world, x: -16.5, y: 85, z: 126.5, yaw: 180, pitch: 0}
+  runway_b: {world: world, x: -16.5, y: 85, z: 100.5, yaw: 180, pitch: 0}
+  pit: {world: world, x: -16.5, y: 80, z: 121.5, yaw: 180, pitch: 0}
+  foh: {world: world, x: -16.5, y: 83, z: 78.5, yaw: 180, pitch: 0}
+  crew_lane: {world: world, x: -27.5, y: 80, z: 96, yaw: 180, pitch: 0}
+  # Beraria (/ne beraria build): fata scenei mici, cu fata spre public (est), si fata barului de limonada (spre sud).
+  beraria_stage: {world: world, x: -277.5, y: 80, z: -144.5, yaw: -90, pitch: 0}
+  beraria_bars: {world: world, x: -247.5, y: 80, z: -170.5, yaw: 0, pitch: 0}
+  trampoline: {world: world, x: 96.5, y: 80, z: 43.5, yaw: 0, pitch: 0}   # aleea dintre randurile de trambuline

@@ -1,0 +1,28 @@
+# Piesele pe care se sincronizeaza show-urile. Documentatie: docs/MUSIC-SYNC.md
+#
+#   sound:          sunetul din resource pack (assets/nibiru/sounds.json)
+#   bpm:            tempo-ul piesei (din DAW sau de la artist)
+#   offset:         unde cade bara 1, beat-ul 1 in fisierul audio (liniste sau intro fara beat)
+#   beats-per-bar:  4 pentru 4/4
+#   length:         durata fisierului
+#   sections:       nume -> bara la care incepe; in show: "beat: drop 1.1"
+#
+# Masoara bpm/offset/sectiuni in DAW (Ableton, FL Studio, Reaper) sau cu un tool de beat detection,
+# apoi verifica in joc cu "metronome: true" in show.
+
+tracks:
+  demo-128:
+    artist: demo-orbit
+    name: "Demo 128 BPM (PROVIZORIU)"
+    # PROVIZORIU: sunetul trimite deocamdata la un disc vanilla, care NU e la 128 BPM.
+    # Pune aici piesa reala (ogg in resourcepack/assets/nibiru/sounds/music/) cand o avem.
+    sound: nibiru:music.demo_128
+    bpm: 128
+    offset: 0ms
+    beats-per-bar: 4
+    length: 1m
+    sections:
+      intro: 1
+      build: 9
+      drop: 17
+      outro: 25

@@ -11,7 +11,7 @@ import java.util.Optional;
  * The ONE server resource pack. The base is the repo's {@code resourcepack/} folder (deployed to
  * {@code plugins/NibiruCore/resourcepack/base/}); modules add asset folders with {@link #contribute}.
  * {@code resource-pack.include} in the core config adds packs that other plugins generate (e.g. BetterModel).
- * {@code /nibiru pack build} merges everything into one zip and prints its SHA-1; upload it, then put the url and
+ * {@code /nebuniru pack build} merges everything into one zip and prints its SHA-1; upload it, then put the url and
  * sha1 in config. In {@link ResourcePackMode#CORE} mode the core sends it on join; in {@code EXTERNAL} mode another
  * plugin (e.g. ItemsAdder) owns sending and hosting; in {@code OFF} nothing is sent.
  */
