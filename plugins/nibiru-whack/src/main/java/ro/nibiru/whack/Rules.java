@@ -16,16 +16,31 @@ final class Rules {
 
   static List<Pop> schedule(RandomGenerator rng) {
     List<Pop> pops = new ArrayList<>();
+    List<Kind> bag = new ArrayList<>();
     int[] free = new int[9];
-    for (int t = 0; t < ROUND - 500; t += 1100 - 700 * t / ROUND) {
+    for (int t = 0; t < ROUND - 500; t += 1000 - 680 * t / ROUND) {
       int h = rng.nextInt(9);
-      while (free[h] > t) h = (h + 1) % 9;
-      int n = rng.nextInt(100);
-      int end = Math.min(ROUND, t + 1700 - 850 * t / ROUND);
-      pops.add(new Pop(h, n < 15 ? Kind.BOMB : n < 27 ? Kind.GOLD : Kind.MOLE, t, end));
-      free[h] = end + 350;
+      // A front target hides the ones behind it, so keep to open columns while there is one.
+      int tries = 0;
+      while (free[h] > t || tries < 9 && column(free, h) > t) {
+        h = (h + 1) % 9;
+        tries++;
+      }
+      // Dealt from a bag: every round holds the same mix, so the leaderboard ranks skill.
+      if (bag.isEmpty()) {
+        bag.addAll(Collections.nCopies(7, Kind.MOLE));
+        bag.addAll(List.of(Kind.GOLD, Kind.BOMB, Kind.BOMB));
+        Collections.shuffle(bag, rng);
+      }
+      int end = Math.min(ROUND, t + 1600 - 800 * t / ROUND);
+      pops.add(new Pop(h, bag.removeLast(), t, end));
+      free[h] = end + 550; // hide, then a late hit's animation
     }
     return pops;
+  }
+
+  private static int column(int[] free, int h) {
+    return Math.max(free[h % 3], Math.max(free[h % 3 + 3], free[h % 3 + 6])) - 350;
   }
 
   int score, combo;

@@ -28,6 +28,32 @@ class RulesTest {
   }
 
   @Test
+  void roundsHoldTheSameMix() {
+    for (int seed = 0; seed < 50; seed++) {
+      var pops = schedule(new Random(seed));
+      for (int i = 0; i + 10 <= pops.size(); i += 10) {
+        var kinds = pops.subList(i, i + 10).stream().map(Pop::kind).toList();
+        assertEquals(1, Collections.frequency(kinds, Kind.GOLD));
+        assertEquals(2, Collections.frequency(kinds, Kind.BOMB));
+      }
+    }
+  }
+
+  @Test
+  void targetsRarelyHideEachOther() {
+    int hidden = 0, total = 0;
+    for (int seed = 0; seed < 50; seed++) {
+      int[] end = new int[3];
+      for (var p : schedule(new Random(seed))) {
+        total++;
+        if (end[p.hole() % 3] > p.start()) hidden++;
+        end[p.hole() % 3] = Math.max(end[p.hole() % 3], p.end());
+      }
+    }
+    assertTrue(hidden * 20 < total, hidden + " of " + total);
+  }
+
+  @Test
   void combos() {
     Rules r = new Rules();
     for (int i = 0; i < 4; i++) r.hit(Kind.MOLE);

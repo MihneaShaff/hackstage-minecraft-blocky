@@ -9,21 +9,32 @@ import java.time.Duration;
 import java.util.*;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.kyori.adventure.title.Title;
 import org.bukkit.*;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.*;
 import org.bukkit.event.*;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.inventory.*;
 import org.bukkit.plugin.java.JavaPlugin;
 import ro.nibiru.core.api.*;
 import ro.nibiru.core.api.clock.WallTask;
+import ro.nibiru.core.api.data.PlayerStore;
 import ro.nibiru.core.api.module.NibiruModule;
 
 public final class WhackPlugin extends JavaPlugin implements NibiruModule, Listener {
+  // A player reaches 3 blocks and the far corner is 4.7 away.
+  static final double REACH = 2.5;
+
   private NibiruCoreApi api;
+  private PlayerStore scores;
   private WallTask pulse;
   private File file;
   private final List<Machine> machines = new ArrayList<>();
@@ -49,6 +60,7 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
   public void enable(NibiruCoreApi api) {
     this.api = api;
     file = api.moduleDataFolder(id()).resolve("machines.yml").toFile();
+    scores = api.playerData().namespace(id());
     models = Bukkit.getPluginManager().isPluginEnabled("BetterModel");
     reload();
     var root = Commands.literal(id()).requires(s -> s.getSender().hasPermission("nibiru.admin"));
@@ -73,6 +85,25 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
     if (pulse != null) pulse.cancel();
     HandlerList.unregisterAll((Listener) this);
     clear();
+  }
+
+  // Transient, so a crash never leaves it on a player.
+  void reach(Player p, boolean on) {
+    AttributeInstance range = p.getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
+    if (range == null) return;
+    var key = new NamespacedKey(this, "reach");
+    range.removeModifier(key);
+    if (on)
+      range.addTransientModifier(
+          new AttributeModifier(key, REACH, AttributeModifier.Operation.ADD_NUMBER));
+  }
+
+  static void title(Player p, String big, String small, NamedTextColor color, long stay) {
+    p.showTitle(
+        Title.title(
+            Component.text(big, color),
+            Component.text(small, NamedTextColor.WHITE),
+            Title.Times.times(Duration.ZERO, Duration.ofMillis(stay), Duration.ofMillis(150))));
   }
 
   void clear() {
@@ -168,9 +199,9 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
           new Machine(
               UUID.randomUUID().toString().substring(0, 8),
               l.getWorld().getName(),
-              l.getX(),
+              Math.round(l.getX() * 2) / 2d,
               l.getY(),
-              l.getZ(),
+              Math.round(l.getZ() * 2) / 2d,
               90 * Math.round(l.getYaw() / 90));
       machines.add(m);
       p.sendMessage(tr(p, "Aparat instalat • ", "Placed • ") + m.id);
@@ -202,6 +233,11 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
   }
 
   @EventHandler
+  public void death(PlayerDeathEvent e) {
+    for (Machine m : machines) if (m.player == e.getPlayer()) m.finish(false);
+  }
+
+  @EventHandler
   public void quit(PlayerQuitEvent e) {
     for (Machine m : machines) {
       if (m.player == e.getPlayer()) m.finish(false);
@@ -222,7 +258,7 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
     TextDisplay label;
     Rules rules;
     Deque<Pop> queue;
-    long start, nextScan;
+    long start, nextScan, ready;
     int countdown;
 
     Machine(String id, String world, double x, double y, double z, float yaw) {
@@ -361,8 +397,7 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
     }
 
     void clear() {
-      player = null;
-      targets.clear();
+      if (player != null) finish(false);
       visuals.forEach(Visual::close);
       visuals.clear();
       List.copyOf(entities).forEach(this::remove);
@@ -390,15 +425,26 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
                           + "s   ×"
                           + rules.combo);
       Component text = LegacyComponentSerializer.legacySection().deserialize(s);
-      if (!text.equals(label.text())) label.text(text);
+      if (text.equals(label.text())) return;
+      label.text(text);
+      // The sign is out of view while aiming at the front row.
+      if (player != null && countdown == 0)
+        player.sendActionBar(
+            LegacyComponentSerializer.legacySection().deserialize(s.substring(s.indexOf("★") - 2)));
     }
 
     void click(Player p, Entity e, boolean right) {
       if (!viewers.contains(p) || !inRange(p)) return;
       if (player == null) {
-        if (!right) return;
-        if (machines.stream().anyMatch(m -> m.player == p)) return;
+        // Someone still hammering at the final bell must not start another round.
+        if (now() < ready || machines.stream().anyMatch(m -> m.player == p)) return;
+        if (!right) {
+          p.sendActionBar(
+              Component.text(tr(p, "Click dreapta ca să joci", "Right-click to play")));
+          return;
+        }
         player = p;
+        reach(p, true);
         rules = new Rules();
         queue = new ArrayDeque<>(schedule(new Random()));
         start = now() + 3000;
@@ -414,14 +460,18 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
             Component.text(tr(p, "Joacă acum • ", "Now playing • ") + player.getName()));
       } else
         for (Target t : targets)
-          if (t.box == e && now() - start < t.pop.end()) {
+          if (t.box == e) {
+            int before = rules.score;
             rules.hit(t.pop.kind());
-            t.retire(true, now());
-            boolean bomb = t.pop.kind() == Kind.BOMB;
-            effect(
-                t.pos,
-                bomb ? "entity.villager.no" : "entity.slime.squish",
-                bomb ? Particle.SMOKE : Particle.CRIT);
+            t.hit(rules.score - before, now());
+            int step = (rules.combo + 4) % 5;
+            switch (t.pop.kind()) {
+              case MOLE -> effect(t.pos, "entity.slime.squish", 1 + .15f * step, Particle.CRIT);
+              case GOLD -> effect(t.pos, "block.amethyst_block.resonate", 1.2f, Particle.WAX_ON);
+              case BOMB -> effect(t.pos, "entity.villager.no", 1.4f, Particle.LARGE_SMOKE);
+            }
+            if (rules.combo > 0 && step == 4)
+              effect(t.pos, "entity.experience_orb.pickup", 1.4f, null);
             display();
             break;
           }
@@ -430,28 +480,26 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
     boolean inRange(Player p) {
       return p.isOnline()
           && !p.isDead()
+          && p.getGameMode() != GameMode.SPECTATOR
           && p.getWorld() == Bukkit.getWorld(world)
           && center().distanceSquared(p.getLocation()) <= 36;
     }
 
-    void effect(Location pos, String sound, Particle particle) {
+    void effect(Location pos, String sound, float pitch, Particle particle) {
       var crowd = api.audiences().near(pos, 16);
-      for (Player p : crowd) p.playSound(pos, "minecraft:" + sound, .7f, 1.4f);
+      for (Player p : crowd) p.playSound(pos, "minecraft:" + sound, .7f, pitch);
       if (particle != null)
         api.audiences()
             .particle(crowd, particle, pos.clone().add(0, .6, 0), 10, .2, .2, .2, .04, null);
     }
 
     void update(long time) {
+      if (player != null && !inRange(player)) finish(false);
       if (time >= nextScan) {
         nextScan = time + 500;
         scan();
       }
       if (player == null) return;
-      if (!inRange(player)) {
-        finish(false);
-        return;
-      }
       long elapsed = time - start;
       if (elapsed >= ROUND) {
         finish(true);
@@ -461,14 +509,16 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
         int n = (int) ((-elapsed + 999) / 1000);
         if (countdown != n) {
           countdown = n;
-          effect(center(), "block.note_block.hat", null);
+          effect(center(), "block.note_block.hat", 1.4f, null);
+          title(player, "" + n, "", NamedTextColor.YELLOW, 900);
           display();
         }
         return;
       }
       if (countdown > 0) {
         countdown = 0;
-        effect(center(), "block.note_block.pling", Particle.HAPPY_VILLAGER);
+        effect(center(), "block.note_block.pling", 1.4f, null);
+        title(player, tr(player, "HAI!", "GO!"), "", NamedTextColor.GREEN, 350);
       }
       targets.removeIf(t -> t.update(time, elapsed));
       while (!queue.isEmpty() && queue.peek().start() <= elapsed) {
@@ -484,28 +534,47 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
       targets.clear();
       Player p = player;
       player = null;
+      ready = now() + 1500;
+      reach(p, false);
+      p.sendActionBar(Component.empty());
       if (complete) {
+        int best = scores.getInt(p.getUniqueId(), "best", Integer.MIN_VALUE);
+        boolean record = rules.score > best;
+        if (record) scores.set(p.getUniqueId(), "best", rules.score);
         rank(board, new Result(p.getUniqueId(), p.getName(), rules.score));
         save();
-        effect(center(), "entity.player.levelup", Particle.FIREWORK);
+        effect(center(), "entity.player.levelup", 1.4f, Particle.FIREWORK);
+        title(
+            p,
+            "★ " + rules.score,
+            record
+                ? tr(p, "Record personal!", "New personal best!")
+                : tr(p, "Recordul tău • ", "Your best • ") + best,
+            NamedTextColor.GOLD,
+            2500);
         p.sendMessage(
             tr(p, "Concediu pentru cârtițe! Scor • ", "Moles on vacation! Score • ")
                 + rules.score
                 + "\n♛ Top 10");
         int i = 0;
         for (Result r : board) p.sendMessage(++i + ". " + r.name() + " • " + r.score());
-      } else if (p.isOnline()) p.sendMessage(tr(p, "Ai ieșit din joc.", "You left the game."));
+      } else if (p.isOnline()) {
+        p.clearTitle();
+        p.sendMessage(
+            tr(p, "Joc întrerupt, scorul nu contează.", "Game interrupted, no score saved."));
+      }
       display();
     }
 
     final class Target {
       final Pop pop;
       final Location pos;
-      final Visual visual;
+      Visual visual;
       Interaction box;
       ItemDisplay fallback;
+      TextDisplay points;
       boolean idle;
-      long until;
+      long hidden, until;
 
       Target(Pop pop) {
         this.pop = pop;
@@ -535,14 +604,20 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
       }
 
       boolean update(long time, long elapsed) {
-        if (box == null) {
-          if (time >= until) {
-            close();
-            return true;
+        if (until > 0) {
+          if (time >= hidden) hide();
+          if (time < until) return false;
+          if (box != null) {
+            if (pop.kind() != Kind.BOMB && rules.combo >= 5)
+              effect(pos, "block.note_block.bass", .7f, null);
+            rules.miss(pop.kind());
           }
-        } else if (elapsed >= pop.end()) {
-          rules.miss(pop.kind());
-          retire(false, time);
+          close();
+          return true;
+        }
+        if (elapsed >= pop.end()) {
+          // Still hittable on the way down, which also forgives a slow connection.
+          leave("hide", time, 200, 200);
         } else if (!idle && elapsed >= pop.start() + 180) {
           idle = true;
           if (visual != null) visual.animate("idle");
@@ -550,24 +625,51 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
         return false;
       }
 
-      void retire(boolean hit, long time) {
+      void hit(int gained, long time) {
         remove(box);
         box = null;
-        until = time + (hit ? 340 : 200);
-        if (visual != null) visual.animate(hit ? "hit" : "hide");
+        points =
+            spawn(
+                pos.clone().add(0, 1.05, 0),
+                TextDisplay.class,
+                d -> {
+                  d.setBillboard(Display.Billboard.CENTER);
+                  d.setBackgroundColor(Color.fromARGB(0));
+                  d.setShadowed(true);
+                  d.text(
+                      Component.text(
+                          (gained > 0 ? "+" : "−") + Math.abs(gained),
+                          switch (pop.kind()) {
+                            case MOLE -> NamedTextColor.WHITE;
+                            case GOLD -> NamedTextColor.GOLD;
+                            case BOMB -> NamedTextColor.RED;
+                          }));
+                });
+        leave("hit", time, 340, 600);
+      }
+
+      void leave(String action, long time, long model, long total) {
+        hidden = time + model;
+        until = time + total;
+        if (visual != null) visual.animate(action);
         if (fallback != null) {
           remove(fallback);
           fallback = null;
         }
       }
 
+      void hide() {
+        if (visual == null) return;
+        visuals.remove(visual);
+        visual.close();
+        visual = null;
+      }
+
       void close() {
         if (box != null) remove(box);
         if (fallback != null) remove(fallback);
-        if (visual != null) {
-          visuals.remove(visual);
-          visual.close();
-        }
+        if (points != null) remove(points);
+        hide();
       }
     }
   }

@@ -9,8 +9,11 @@ import org.bukkit.entity.Player;
 // Kept separate so Paper can load the game without BetterModel.
 record Models(DummyTracker tracker) implements Visual {
   static Visual create(String id, Location at) {
+    // Models are built facing north and BetterModel turns that side along the yaw. The player is behind us.
+    Location turned = at.clone();
+    turned.setYaw(at.getYaw() + 180);
     return BetterModel.model("whack_" + id)
-        .map(renderer -> new Models(renderer.create(new BukkitLocation(at))))
+        .map(renderer -> new Models(renderer.create(new BukkitLocation(turned))))
         .orElse(null);
   }
 
