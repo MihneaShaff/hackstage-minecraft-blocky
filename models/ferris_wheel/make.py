@@ -8,42 +8,84 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from bbkit import Model, noise, rgb
+from bbkit import Model, ramp
 
 m = Model('ferris_wheel')
 colors = dict(pink='ff5fb0', berry='e03ac8', violet='8a3ffc', ink='2a1548',
               orange='ff8a3d', gold='f5b014', ice='43e0ff', milk='f5f1ea',
               steel='8d93a6', oak='b98a55')
 for name, color in colors.items():
-    img = noise(color, 6, 48, 24)
-    draw = ImageDraw.Draw(img)
-    for y, gain in [(0, 38), (1, 16), (19, -20), (22, -35), (23, -52)]:
-        draw.rectangle((0, y, 47, 23), tuple(min(255, max(0, c+gain)) for c in rgb(color)))
-    if name == 'oak':
-        for y in range(5, 24, 6):
-            draw.line((0, y, 47, y), '#754433')
-    m.material(name, img)
-    if name in ['pink', 'gold', 'ice', 'berry', 'orange']:
-        panel = img.copy()
-        stripe = ImageDraw.Draw(panel)
-        for u in range(48):
-            v = 5 + min(u, 47-u)//3
-            stripe.line((u, v, u, v+3), '#f5f1ea')
-            stripe.point((u, v+4), '#2a1548')
-        m.material(name+'_panel', panel)
-        roof = img.copy()
-        for u in range(4, 48, 12):
-            ImageDraw.Draw(roof).rectangle((u, 0, u+4, 23), '#f5f1ea')
-        m.material(name+'_roof', roof)
-m.material('planet', Image.open(ROOT / 'plugins/nibiru-ui/art/mascot.png').convert('RGBA'))
+    kind = {'oak': 'planks', 'steel': 'metal', 'gold': 'metal'}.get(name, 'painted')
+    m.paint(name, kind, color)
+    m.paint(name+'_lit', 'neon', color)
+
+cycle = ['pink', 'gold', 'ice', 'berry', 'orange']
+white, ink, gold, violet, pink = [ramp(colors[k]) for k in ('milk', 'ink', 'gold', 'violet', 'pink')]
+m.stripes('awning', 'fabric', [colors['milk'], colors['pink']], 6)
+for name in cycle:
+    tones = ramp(colors[name])
+    m.stripes(name+'_roof', 'fabric', [colors[name], colors['milk']], 5)
+    for side, w, h in [('panel', 35, 16), ('badge', 37, 11)]:
+        img = Image.new('RGBA', (w, h), tones[2])
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((0, 0, w-1, 1), white[3])
+        draw.line((0, 2, w-1, 2), tones[1])
+        draw.line((0, h-1, w-1, h-1), tones[0])
+        for edge in (0, w-2):
+            draw.rectangle((edge, 3, edge+1, h-2), tones[1])
+        for x in [2, w-4]:
+            draw.rectangle((x, 4, x+1, 5), tones[4])
+            draw.line((x, 6, x+1, 6), tones[1])
+        if side == 'panel':
+            for u in range(w):
+                v = 5 + min(u, w-1-u)//3
+                draw.line((u, v, u, v+1), white[2])
+                draw.point((u, v+2), tones[1])
+        else:
+            draw.rectangle((15, 3, 21, 9), gold[0])
+            draw.rectangle((16, 3, 20, 8), gold[3])
+            draw.rectangle((17, 4, 19, 6), white[4])
+        m.material(name+'_'+side, img)
+
+# Draw the planet at native resolution. The orbit passes behind the glasses.
+planet = Image.new('RGBA', (128, 96))
+pen = ImageDraw.Draw(planet)
+for inset, shade in [(0, ink[0]), (3, gold[2]), (6, violet[0]), (9, violet[2])]:
+    a, b = 16+inset, 47-inset
+    cut = round(b*.58)
+    pen.polygon([(a+cut,inset), (127-a-cut,inset), (127-a,inset+cut),
+                 (127-a,95-inset-cut), (127-a-cut,95-inset), (a+cut,95-inset),
+                 (a,95-inset-cut), (a,inset+cut)], shade)
+pen.ellipse((26, 10, 101, 85), violet[1])
+pen.ellipse((27, 10, 99, 79), pink[0])
+pen.ellipse((29, 10, 96, 73), pink[1])
+pen.ellipse((35, 12, 86, 51), pink[2])
+for x, y, w in [(42,23,6), (48,19,9), (57,16,13), (73,19,4)]:
+    pen.rectangle((x,y,x+w,y+2), pink[4])
+for y, shade in [(2, gold[0]), (0, gold[2]), (-1, gold[4])]:
+    pen.line([(28,39+y),(10,42+y),(3,47+y),(3,51+y),(13,56+y),
+              (38,59+y),(89,59+y),(114,56+y),(124,51+y),(124,47+y),
+              (117,42+y),(99,39+y)], shade, width=2 if y<0 else 5)
+pen.rectangle((24,36,103,40), ink[0])
+for x in [31, 68]:
+    pen.polygon([(x,33),(x+28,33),(x+28,46),(x+23,51),(x+5,51),(x,46)], ink[0])
+    pen.rectangle((x+3,35,x+25,37), ink[3])
+    pen.rectangle((x+5,36,x+10,40), white[3])
+    pen.rectangle((x+11,41,x+13,43), white[1])
+pen.polygon([(41,56),(86,56),(86,62),(73,75),(54,75),(41,62)], ink[0])
+pen.rectangle((45,56,82,60), white[3])
+pen.rectangle((49,61,78,62), white[1])
+pen.rectangle((57,70,70,73), pink[2])
+m.material('planet', planet)
 
 base = m.bone('fw_base')
 wheel = m.bone('fw_wheel', (0, 352, 0))
 cars = []
-cycle = ['pink', 'gold', 'ice', 'berry', 'orange']
 
 
 def box(b, p, size, mat, glow=0, rot=(0, 0, 0)):
+    if glow and isinstance(mat, str):
+        mat += "_lit"
     lo = [a-d/2 for a, d in zip(p, size)]
     hi = [a+d/2 for a, d in zip(p, size)]
     b.cube(lo, hi, mat, rotation=rot, uv='fit', light=glow)
@@ -68,7 +110,7 @@ for i in range(20):
         beam(wheel, point(a-9, 274, z), point(a+9, 274, z), 5, 'violet')
         for d in [-1, 1]:
             beam(wheel, point(a, 304, z+d*.45), point(a+d*9, 274, z+d*.45), 3, color, 4)
-            beam(wheel, point(a+d*55, 39, z+d*.25), point(a, 301, z+d*.25), 2.2, 'steel', 2)
+            beam(wheel, point(a+d*55, 39, z+d*.25), point(a, 301, z+d*.25), 2, 'steel', 2)
         for j in range(3):
             p = np.mean([point(a, 304, z), point(a+18, 304, z)], axis=0)
             p += np.array([cos(radians(a+9)), sin(radians(a+9)), 0])*31*(j-1)
@@ -82,22 +124,17 @@ for i in range(20):
     def cab(dx, dy, z, w, h, depth, mat, light=0):
         box(car, (x+dx, y+dy, z), (w, h, depth), mat, light)
 
-    cab(0, -4, 0, 43, 4, 40, color)
-    cab(0, -1.5, 0, 33, 2, 31, color+'_roof')
+    cab(0, -3.5, 0, 43, 5, 40, color+'_roof')
     cab(0, -7, 0, 41, 2, 38, 'ink')
-    cab(0, -40, 0, 39, 4, 36, 'ink')
-    cab(0, -37, 0, 38, 2, 35, 'oak')
+    cab(0, -39, 0, 39, 6, 36, {'up': 'oak', '*': 'ink'})
     cab(0, -33, 10, 33, 6, 11, 'milk')
     cab(0, -27, 15, 34, 12, 3, color)
     for d in [-1, 1]:
-        cab(d*18, -30, 0, 3, 14, 35, {'east': color+'_panel', 'west': color+'_panel', '*': color})
-        cab(d*18, -22, 0, 3.5, 2, 36, 'milk')
+        outside = 'east' if d > 0 else 'west'
+        cab(d*18, -29, 0, 3, 16, 35, {outside: color+'_panel', 'up': 'milk', '*': color})
         for z in [-15, 15]:
             cab(d*18, -15, z, 2, 16, 2, 'gold')
-    cab(0, -32, -17, 37, 9, 3, color)
-    cab(0, -26.5, -17, 38, 2, 3.5, 'milk')
-    cab(0, -32, -19, 6, 6, 2, 'gold', 15)
-    cab(0, -32, -20.5, 3, 3, 1, 'milk', 15)
+    cab(0, -31, -17, 37, 11, 3, {'north': color+'_badge', 'up': 'milk', '*': color})
 
 # Fixed axle and illuminated medallions on both sides.
 box(base, (0, 352, 0), (36, 36, 110), 'steel')
@@ -116,11 +153,10 @@ for s in [-1, 1]:
         beam(wheel, point(90*k, 0, 25*s), point(90*k, 44, 25*s), 8, 'steel', 7)
     for k in range(12):
         beam(wheel, point(30*k, 44, 25*s+.25*(k%2)), point(30*k+30, 44, 25*s+.25*(k%2)), 6, 'gold')
-    for radius, z, mat in [(49, 56, 'ink'), (45, 59, 'gold'), (42, 62, 'violet')]:
-        for k in range(4):
-            box(base, (0, 352, s*(z+k*.22)), (2*radius, radius*.83, 5), mat, 15, (0, 0, k*45))
+    for k in range(4):
+        box(base, (0, 352, s*(60+k*.22)), (98, 41, 12), 'ink', 0, (0, 0, k*45))
     face = 'north' if s < 0 else 'south'
-    box(base, (0, 352, s*67), (128, 96, 1), {face: 'planet'}, 15)
+    box(base, (0, 352, s*68), (128, 96, 1), {face: 'planet'}, 15)
 
 # Deck, open entry, rails and ticket kiosk.
 box(base, (0, 2.5, -34), (288, 5, 122), 'oak')
@@ -137,10 +173,16 @@ box(base, (95, 24, -60), (48, 2, 40), 'gold')
 box(base, (95, 35, -42), (43, 21, 2), 'ink')
 for x in [75, 115]:
     box(base, (x, 35, -73), (3, 20, 3), 'pink')
-for i in range(9):
-    box(base, (71+6*i, 47, -58), (6, 5, 44), 'pink' if i%2 else 'milk')
-sign = Image.new('RGBA', (48, 12), '#2a1548')
-ImageDraw.Draw(sign).text((3, -1), 'BILETE', fill='#f5b014')
+box(base, (95, 47, -58), (54, 5, 44), 'awning')
+sign = Image.new('RGBA', (44, 11), ink[1])
+letters = {'B': [30,17,17,30,17,17,30], 'I': [31,4,4,4,4,4,31],
+           'L': [16,16,16,16,16,16,31], 'E': [31,16,16,30,16,16,31],
+           'T': [31,4,4,4,4,4,4]}
+for i, letter in enumerate('BILETE'):
+    for y, row in enumerate(letters[letter]):
+        for x in range(5):
+            if row & (16 >> x):
+                sign.putpixel((2+7*i+x, y+2), gold[3 if y<3 else 2])
 m.material('tickets', sign)
 box(base, (95, 54, -74), (44, 11, 4), {'north': 'tickets', '*': 'ink'}, 15)
 
