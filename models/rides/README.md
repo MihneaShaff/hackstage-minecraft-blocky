@@ -28,6 +28,10 @@ Keep the ride floor at A (replace the block disc above paving). Rotate top and f
 
 Rotate the crown by −spinAngle about Y. For a = 2πi/12 + spinAngle, the pivot is A + (4 cos a, 13, 4 sin a). Start the chair vertical at that pivot. Roll locally around Z by −phi, then apply tangent yaw degrees(a) so local −X points out. Equivalently use Ry(π − a) Rz(−phi) on authored coordinates. phi = SwingRide.tilt(t), including atan2(2, 7) at rest. The cushion centre lands at radius 6, Y +6 at rest. Keep SwingRide's +0.05 world Y for hips. Its mount yaw currently stays 0, so set the initial rider heading along the tangent for the open side of the seat. No separate pole display.
 
+## Drop tower · 2 bodies + up to 8 mounts
+
+D = A + (0.5, 0, 0.5). The crown includes the full mast. Place the ring at D + (0, drop.at(t), 0). For i = 0…7, a = 2πi/8. Riders face radially outward. Ring seat tops rise from Y 80.6 to 116.6. Both models retain yaw 180.
+
 <!-- catalogue -->
 | ID and preview | Origin | Axis / animation | Seat offsets (blocks) | X × Y × Z (blocks) | Cubes |
 |---|---|---|---|---|---:|
@@ -55,3 +59,5 @@ Rotate the crown by −spinAngle about Y. For a = 2πi/12 + spinAngle, the pivot
 | [rides_carousel_flamingo](preview/rides_carousel_flamingo.png) | foot + bob | tangent yaw, idle X 1.2 s | (0, 1.75, 0) | 1.000 × 7.750 × 2.252 | 24 |
 | [rides_swing_top](preview/rides_swing_top.png) | A | −Y spin | — | 9.400 × 17.395 × 9.391 | 108 |
 | [rides_swing_chair](preview/rides_swing_chair.png) | pivotAt | local −Z roll, tangent yaw | (0, −√53, 0) + 0.05 world Y | 1.125 × 7.624 × 1.000 | 14 |
+| [rides_drop_tower_gondola](preview/rides_drop_tower_gondola.png) | D + lift | +Y, no yaw change | 8 × (4.3 cos a, 0.6, 4.3 sin a) | 9.600 × 1.938 × 9.600 | 104 |
+| [rides_drop_tower_crown](preview/rides_drop_tower_crown.png) | D | fixed | — | 5.000 × 43.469 × 5.000 | 71 |

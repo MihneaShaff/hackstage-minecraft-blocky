@@ -472,6 +472,45 @@ def swing():
 
 
 
+def drop():
+    b = model('drop_tower_gondola')
+    for i in range(8):
+        a, c = -90-45*i, CYCLE[i % 4]
+        r = 4.3*16
+        radial(b, a, (0, 9+i%2*.2, -43), (39, 17, 15), 'violet')
+        radial(b, a, (0, 17+i%2*.2, -43), (41, 5, 17), 'gold')
+        radial(b, a, (0, 5, -52), (36, 3, 5), 'ice', 15)
+        radial(b, a, (0, 5, -61), (16, 5, 27), 'ink')
+        radial(b, a, (0, 8.1, -r), (16, 3, 13), c)
+        radial(b, a, (0, 17, -r+7), (15, 23, 4), c)
+        radial(b, a, (0, 25, -r+5), (11, 6, 3), 'ink')
+        radial(b, a, (0, 30, -r+7), (16, 3, 5), c, 15)
+        for s in SIDES:
+            radial(b, a, (s*7, 13, -r), (3, 10, 4), 'gold')
+            radial(b, a, (s*7, 17, -r), (3, 3, 14), 'ink')
+        radial(b, a, (0, 17, -r-7), (16, 2, 2), 'milk')
+    save(b, 'D + lift', '+Y, no yaw change', '8 × (4.3 cos a, 0.6, 4.3 sin a)', view=(18, 30))
+
+    b = model('drop_tower_crown')
+    box(b, (0, 320, 0), (27, 640, 27), 'violet')
+    for i in range(4):
+        a = i*90
+        radial(b, a, (0, 318, -15), (22, 636, 5), 'ocean')
+        radial(b, a, (0, 318, -18), (4, 630, 2), 'pink', 15)
+        radial(b, a, (15, 316, -15), (5, 632, 5), 'gold')
+        for y in range(44, 625, 72):
+            radial(b, a, (0, y, -20), (12, 12, 3), 'ice', 15)
+    for y, h, width, c in [(6, 12, 46, 'ocean'), (624, 11, 57, 'gold'),
+                            (637, 16, 78, 'violet'), (646, 4, 80, 'pink'), (653, 11, 53, 'gold')]:
+        box(b, (0, y, 0), (width, h, width), c, 15 if c == 'pink' else 0)
+    for j in range(8):
+        radial(b, j*45, (0, 657, -32), (9, 24, 9), CYCLE[j%4])
+        radial(b, j*45, (0, 671, -32), (8, 8, 8), 'gold', 15)
+    box(b, (0, 675, 0), (29, 29, 29), 'ice', 15, (0, 0, 45))
+    save(b, 'D', 'fixed', view=(22, 5))
+
+
+
 def catalogue():
     path = HERE / 'README.md'
     intro = path.read_text().split('<!-- catalogue -->')[0]
@@ -486,4 +525,5 @@ if __name__ == '__main__':
     coaster()
     carousel()
     swing()
+    drop()
     catalogue()

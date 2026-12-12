@@ -113,3 +113,5 @@ The coaster pack includes the default spline baked into four fixed bodies, a sta
 The carousel replacement includes the raised block deck in its swap. The new disc is a visual surface 0.25 blocks above paving, with the original 1.75 block seat height and 0 to 0.45 block lift. Remove the old wool and end rod displays when showing the mounts.
 
 The chair swing uses one rotating crown with a patterned mast and twelve pivoted chair models. SwingRide controls the outward tilt. Each chair contains its own pair of cutout chains.
+
+The drop tower swap covers both the iron lattice and the parked ring. The replacement mast and beacon are one fixed body. Move the complete eight-seat ring vertically with RideMath.Drop.
