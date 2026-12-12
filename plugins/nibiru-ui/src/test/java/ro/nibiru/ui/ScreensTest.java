@@ -94,8 +94,8 @@ class ScreensTest {
     @Test
     void mistakesAreReportedTogether() throws Exception {
         YamlConfiguration festival = yaml("festival.yml"), menus = yaml("menus.yml");
-        festival.set("shows.yoga.start", "25:99");
-        festival.set("shows.warm-up.place", "moon");
+        festival.set("shows.wiz-cafealifa.start", "25:99");
+        festival.set("shows.asap-imediat.place", "moon");
         festival.set("places.arena.icon", "nope");
         menus.set("menus.hub.columns", 9);
         Festival.Invalid e = assertThrows(Festival.Invalid.class, () -> Festival.load(festival, menus, glyphs));
@@ -145,16 +145,16 @@ class ScreensTest {
         Set<String> stamps = Set.of("entrance", "foodcourt", "hypeplay", "arena", "planets", "beach", "lunapark");
         List<String> out = new ArrayList<>();
         for (boolean ro : new boolean[]{true, false}) {
-            Viewer v = new Viewer("xScriN_", ro, true, false, 40, -70, stamps, Set.of("plaja-te-rog"), Viewer.Settings.DEFAULT, EVENING);
+            Viewer v = new Viewer("xScriN_", ro, true, false, 40, -70, stamps, Set.of("50-de-bani"), Viewer.Settings.DEFAULT, EVENING);
             Viewer boss = new Viewer("xScriN_", ro, true, true, 40, -70, stamps, Set.of(), Viewer.Settings.DEFAULT, EVENING);
             List<Screen> all = new ArrayList<>();
             for (String id : List.of("welcome", "hub", "map", "programme", "passport", "games", "food", "settings", "help")) all.add(screens.open(id, v).orElseThrow());
             all.add(screens.place("arena", v).orElseThrow());
-            all.add(screens.show("plaja-te-rog", v).orElseThrow());
+            all.add(screens.show("50-de-bani", v).orElseThrow());
             all.add(screens.tour(0, v));
             all.add(screens.roulette(0, v));
             all.add(screens.open("backstage", boss).orElseThrow());
-            all.add(screens.manage("warm-up", boss).orElseThrow());
+            all.add(screens.manage("asap-imediat", boss).orElseThrow());
             for (Screen s : all) out.add(json(s, ro ? "ro" : "en"));
             Component bar = Component.text().append(glyphs.icon("live"), glyphs.space(4), screens.nowLine(v).orElseThrow()).build();
             out.add("{\"id\":\"hud\",\"lang\":\"" + (ro ? "ro" : "en") + "\",\"title\":" + gson(bar) + "}");

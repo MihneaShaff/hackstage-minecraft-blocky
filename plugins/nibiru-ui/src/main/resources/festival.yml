@@ -79,30 +79,31 @@ foods:
   - {place: foodcourt, name: {ro: "Porumb fiert", en: "Boiled corn"}, quip: {ro: "Clasicul litoralului. Cu sare, normal.", en: "The seaside classic. Salted, obviously."}}
   - {place: beergarden, name: {ro: "Cartofi prăjiți și o halbă", en: "Fries and a pint"}, quip: {ro: "Halba e de limonadă. Halba e de limonadă?", en: "The pint is lemonade. Is the pint lemonade?"}}
 
-# SAMPLE PROGRAMME - replace with the real one.
+# THE LINE-UP. Every act is an invented caricature, like the logos: no real artist names in here.
+# Times and places are placeholders until the team decides them.
 # start: "HH:mm" repeats every day; "2026-12-13 21:30" runs once. Times use clock.zone from NibiruCore.
 shows:
-  yoga:
-    {start: "10:00", minutes: 45, place: beach, icon: sun, title: {ro: Yoga pentru nebuni, en: Yoga for crazy people},
-     about: {ro: "Salutul soarelui, cu soarele fix în ochi.", en: "Sun salutation with the sun right in your eyes."}}
-  chess-battle:
-    {start: "12:00", minutes: 60, place: chess, icon: chess, title: {ro: Bătălia șahului gigant, en: Giant Chess Battle},
-     about: {ro: "Două echipe, o tablă cât o curte.", en: "Two teams, one board the size of a yard."}}
-  shaorma-race:
-    {start: "14:00", minutes: 45, place: foodcourt, icon: food, title: {ro: Cursa șaormei, en: The Shawarma Run},
-     about: {ro: "De la taraba 1 la 48, fără să verși sosul.", en: "Stall 1 to 48 without spilling the sauce."}}
-  wheel-sunset:
-    {start: "16:30", minutes: 45, place: ferriswheel, icon: wheel, title: {ro: Apus din roată, en: Sunset from the Wheel},
-     about: {ro: "Toată lumea sus, poze pentru toți.", en: "Everybody up, photos for everyone."}}
-  silent-disco:
-    {start: "18:00", minutes: 90, place: disco, icon: phones, title: {ro: Silent Disco, en: Silent Disco},
-     about: {ro: "Trei canale, zero liniște interioară.", en: "Three channels, zero inner peace."}}
-  warm-up:
-    {start: "20:00", minutes: 75, place: centralstage, icon: star, title: {ro: Încălzirea, en: The Warm-up},
-     about: {ro: "Scena B pornește motoarele.", en: "Stage B starts the engines."}}
-  plaja-te-rog:
-    {start: "21:30", minutes: 120, place: arena, icon: stage, title: {ro: "Plajă, te rog! Live", en: "Plajă, te rog! Live"},
-     about: {ro: "Concertul mare. Vino din timp, locurile bune se duc.", en: "The main concert. Come early, the good spots go fast."}}
-  planet-party:
-    {start: "23:45", minutes: 75, place: planets, icon: planet, title: {ro: After pe planete, en: Planet After-party},
-     about: {ro: "Muzică printre planete până se stinge Saturn.", en: "Music between the planets until Saturn goes dark."}}
+  wiz-cafealifa:
+    {start: "10:00", minutes: 45, place: beach, icon: sun, title: {ro: Wiz Cafealifa, en: Wiz Cafealifa},
+     about: {ro: "Yoga pe plajă, dar numai după a treia cafea.", en: "Beach yoga, but only after the third coffee."}}
+  playboi-carti:
+    {start: "12:00", minutes: 60, place: chess, icon: chess, title: {ro: Playboi Cărți, en: Playboi Cărți},
+     about: {ro: "Șah, septică și table. Cărțile noi apar mâine, sigur.", en: "Chess, cards and backgammon. The new deck drops tomorrow, for sure."}}
+  tigaia:
+    {start: "14:00", minutes: 45, place: foodcourt, icon: food, title: {ro: Tigaia, en: Tigaia},
+     about: {ro: "Rap direct din plită. Refrenul vine cu muștar.", en: "Rap straight off the frying pan. The hook comes with mustard."}}
+  don-tolanit:
+    {start: "16:30", minutes: 45, place: ferriswheel, icon: wheel, title: {ro: Don Tolănit, en: Don Tolănit},
+     about: {ro: "Cântă întins în gondolă, cu apusul în brațe.", en: "Sings lying down in a gondola, hugging the sunset."}}
+  lil-auzi:
+    {start: "18:00", minutes: 90, place: disco, icon: phones, title: {ro: "Lil Auzi?", en: "Lil Auzi?"},
+     about: {ro: "Silent disco. Dacă auzi ceva, ai căștile altcuiva.", en: "Silent disco. If you hear something, those aren't your headphones."}}
+  asap-imediat:
+    {start: "20:00", minutes: 75, place: centralstage, icon: star, title: {ro: A$AP Imediat, en: A$AP Imediat},
+     about: {ro: "Vine imediat. Așa zice de azi-dimineață.", en: "On stage any minute now. Same answer since morning."}}
+  50-de-bani:
+    {start: "21:30", minutes: 120, place: arena, icon: stage, title: {ro: 50 de Bani, en: 50 de Bani},
+     about: {ro: "Headliner la preț corect. Are rest doar la bis.", en: "A headliner at a fair price. Change only comes with the encore."}}
+  bad-bunica:
+    {start: "23:45", minutes: 75, place: planets, icon: planet, title: {ro: Bad Bunica, en: Bad Bunica},
+     about: {ro: "Perreo până la unu, apoi ciorbă. Nu pleci flămând de pe planetă.", en: "Grandma's perreo until one, then soup. Nobody leaves the planet hungry."}}
