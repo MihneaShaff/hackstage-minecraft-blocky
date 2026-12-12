@@ -1,0 +1,55 @@
+# ============================================================================
+#  NibiruEvents - configurare generala
+#  Documentatie: docs/ din repo (EVENTS-MODULE.md, SHOW-ENGINE.md, STAGE-FX.md, MUSIC-SYNC.md...)
+# ============================================================================
+
+# Fusul orar in care sunt scrise orele din events.yml si campaigns.yml
+# (daca nu au fus explicit, ex. "2026-07-17T21:00").
+timezone: Europe/Bucharest
+
+show:
+  # Un cue intarziat mai mult de atat (lag, server pornit in mijlocul show-ului) e sarit.
+  # Cue-urile cu "always: true" (ex. teleportari intre scene) ruleaza oricum.
+  catch-up-window: 2s
+
+events:
+  # Anunt in chat pentru toti jucatorii cand un eveniment intra in pre-show (WARMUP).
+  announce-warmup: true
+
+fixtures:
+  # Stinge toate echipamentele (lasere, lumini) cand se termina un show.
+  blackout-on-show-end: true
+  # Daca fasciculele laserelor/luminilor ies "pe spate" (spre scena, nu spre public),
+  # pune true: unele versiuni de client intorc modelele ItemDisplay cu 180 de grade.
+  flip-beam-models: false
+
+core:
+  # NibiruCore (ey's core, docs/CORE-API.md). When it is on the server, NibiruEvents registers as its
+  # "events" module and uses the shared services. Without NibiruCore these settings do nothing.
+  enabled: true
+  # Anchors can live in the core's points (/wp): the point events-<anchor> wins over zones.yml.
+  # /ne anchor set also saves the anchor there.
+  point-prefix: events-
+  # Shows and events follow the core clock, including clock.offset for rehearsals.
+  use-core-clock: true
+  # Every analytics line also goes to the core telemetry, as events.<name>.
+  telemetry: true
+  # Shows seen per player in the core player data (namespace "events").
+  player-stats: true
+resource-pack:
+  # With NibiruCore (and its resource-pack.mode core or external) the core owns the pack and we never send ours.
+  # self       = NibiruEvents trimite pack-ul de mai jos (url + sha1)
+  # itemsadder = ItemsAdder trimite un singur pack, care include si asset-urile noastre
+  #              (./gradlew itemsAdderContents, vezi docs/RESOURCE-PACK.md)
+  # off        = nu trimitem niciun pack
+  mode: self
+  # Link public direct catre nibiru-pack.zip (generat cu ./gradlew packZip).
+  # Gol = nu trimitem pack. sha1 este in build/resourcepack/nibiru-pack.zip.sha1
+  url: ""
+  sha1: ""
+  required: true
+  prompt: "<gradient:#ff4fd8:#7a5cff><b>NIBIRU</b></gradient> <gray>foloseste un resource pack pentru efecte speciale, sunete si scene.</gray>"
+
+analytics:
+  # Scrie masuratorile in plugins/NibiruEvents/analytics/AAAA-LL-ZZ.jsonl
+  enabled: true

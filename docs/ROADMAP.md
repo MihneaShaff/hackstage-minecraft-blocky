@@ -29,8 +29,30 @@ Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is 
 - Food and drink: food-corner stalls with custom items (shaorma, pizza, langoși, churros, drinks), plus an economy for festival tokens.
 - ✅ Menus and event bar (`plugins/nibiru-ui`): live since 2026-12-12. Next: final times and stages for the parody line-up in `festival.yml`,
   and a link to NibiruEvents so Backstage's Start also starts the show.
-- Events: scheduled concerts with light shows at the stages.
+- Events: scheduled concerts with light shows at the stages. The engine for this is the events module below.
+
+## Events module (NibiruEvents)
+Runs in parallel with the build phases. Design: [EVENTS-MODULE.md](EVENTS-MODULE.md). A module of the NibiruCore core ([CORE-API.md](CORE-API.md)).
+
+- ✅ 0.2.0 stage fixtures + music sync: flame jets, firework racks (9 shells, burst on the beat), CO2 jets, lasers (fans, sweeps, strobe), moving-head lights with real light on the floor, 9 patterns, shows written in bars and beats (`tracks.yml`), BetterModel bodies, ItemsAdder pack export, and the connection to NibiruCore 0.4.0 as the module `events` (points, zones, clock, telemetry, player data, pack, `/nibiru events`). Builds against 26.3. 23 unit tests pass. Not tested on the server yet. Docs: [STAGE-FX.md](STAGE-FX.md), [MUSIC-SYNC.md](MUSIC-SYNC.md).
+- ✅ 0.1.0 skeleton (`plugins/nibiru-events`): event schedule with warmup countdown and attendance, YAML show engine synced to the clock, 7 stage effects, zones and anchors, brand campaigns with rewards, JSONL analytics, base resource pack, and the `/ne` tools. Builds against 26.4. Unit tests pass.
+- Next:
+  - **First live test on blocky** (checklist in [plugins/nibiru-events/README.md](../plugins/nibiru-events/README.md#first-test-on-blocky)), then host the resource pack.
+  - **Anchors on the real stage:** the defaults are computed from the site generator (Arena A). Walk the stage and fine-tune `stage_front`, `stage_truss`, `fireworks_line` and the demo anchors with `/ne anchor set`.
+  - **Artist reveal v1** for the demo: the real artist name, a licensed intro and drop audio, final flame/smoke art.
+  - **Concert scenes:** build the space and ocean scenes the concert teleports to (they are placeholders in the void).
+  - **Giant artist avatar:** a BetterModel rig driven by new cue types (`actor.spawn`, `actor.animate`). BetterModel is already wired in for fixture bodies.
+  - **LED screens:** drive the generated stage screens from shows (map art or display entities).
+  - **Real FX art and audio:** final flame/CO2/beam textures, recorded flame, CO2 and firework sounds, BetterModel bodies for moving heads and flame units.
+  - **Core shaders (open):** emissive/additive blending for `nibiru:fx/*` in the pack, tested on 26.3 and 26.4 clients.
+  - **Finish moving onto the core:** brands to `brands()`, the demo venue to the core zone `arena`, campaign zone objectives on the core's `ZoneEnterEvent`.
+  - **Brand building blocks:** `COLLECT` pickups (hidden cans), `INTERACT` NPC stands, branded zones on the site map (Phase 2).
+  - **Persistence:** move campaign progress and analytics to a database (SQLite → Postgres). Add a brand report export.
+  - **Scale:** Velocity proxy + several show servers playing the same `startsAt` for big concerts. Add a reduced-FX tier for crowded runs.
+  - **Festival tokens economy** (Phase 3 food stalls) as a campaign reward type.
 
 ## Open decisions
 - Arena A was assumed to be the Beach, Please! stage. Say if it should move.
 - Whitelist names / who gets op.
+- Where to host the resource pack (GitHub Releases vs. a CDN).
+- Which artist and brand go in the first public demo (real names need their agreement).

@@ -1,0 +1,100 @@
+# Echipamentele de scena (flame jets, artificii, CO2, lasere, lumini). Documentatie: docs/STAGE-FX.md
+#
+# Fiecare echipament sta pe o ANCORA din zones.yml + un offset [dreapta, sus, inainte], in blocuri,
+# masurat din directia in care priveste ancora (yaw 180 = spre public). Daca scena se muta,
+# muti doar ancora (/ne anchor set <id>) si tot rig-ul vine dupa ea.
+#
+# "arrays" = un rand de echipamente identice intre doua puncte (from -> to). Se numesc <rand>-1, <rand>-2...
+# si randul e si grup. Orice cheie in plus (height, color...) e un parametru implicit pentru actiuni;
+# cue-urile din show il pot suprascrie.
+#
+# Optional, BetterModel: model: <nume .bbmodel> si animations: {actiune: animatie}.
+# Fara BetterModel, efectele merg oricum (doar corpul echipamentului lipseste).
+
+arrays:
+  # 6 flame jets pe marginea din fata a scenei, de la stanga la dreapta (privind din public: invers).
+  flames:
+    type: flame
+    anchor: stage_front
+    count: 6
+    from: [-30, 0, 1]
+    to: [30, 0, 1]
+    groups: [front, pyro]
+    height: 8
+
+  # 4 jeturi de CO2, intre flacari.
+  co2:
+    type: co2
+    anchor: stage_front
+    count: 4
+    from: [-24, 0, 0]
+    to: [24, 0, 0]
+    groups: [front]
+    height: 10
+    tilt: 12
+
+  # 5 rampe de artificii in spatele scenei.
+  fireworks:
+    type: firework
+    anchor: fireworks_line
+    count: 5
+    from: [-40, 0, 0]
+    to: [40, 0, 0]
+    groups: [pyro]
+    height: 45
+    spread: 6
+
+  # 4 lasere pe trusa de sus.
+  lasers:
+    type: laser
+    anchor: stage_truss
+    count: 4
+    from: [-24, 0, 0]
+    to: [24, 0, 0]
+    groups: [truss]
+    color: green
+
+  # 8 moving heads pe trusa, putin sub lasere.
+  heads:
+    type: light
+    anchor: stage_truss
+    count: 8
+    from: [-35, -1, 0]
+    to: [35, -1, 0]
+    groups: [truss]
+    color: cold
+    # model: moving_head            # BetterModel: plugins/BetterModel/models/moving_head.bbmodel
+    # animations: {"on": idle, sweep: sweep, "off": park}   # "on"/"off" intre ghilimele (altfel YAML le citeste true/false)
+
+fixtures:
+  # Un laser central, cu evantai, pentru momentul de drop.
+  laser-center:
+    type: laser
+    anchor: stage_truss
+    offset: [0, 2, 0]
+    groups: [truss]
+    color: cyan
+    beams: 12
+    spread: 70
+
+  # Doua "blindere" orientate spre public, pentru flash-uri pe drop.
+  blinder-left:
+    type: light
+    anchor: stage_front
+    offset: [-12, 3, 0]
+    groups: [blinders]
+    color: warm
+    pitch: 8
+    width: 12
+    length: 60
+    light: 0
+  blinder-right:
+    type: light
+    anchor: stage_front
+    offset: [12, 3, 0]
+    groups: [blinders]
+    color: warm
+    pitch: 8
+    width: 12
+    length: 60
+    light: 0
