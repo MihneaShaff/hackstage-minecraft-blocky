@@ -19,11 +19,23 @@ public final class SiteBuilder {
     private SiteBuilder() {
     }
 
+    /**
+     * The paste only writes cells the generator touches, so structures dropped from an earlier version would linger in
+     * the world. Air them out here (zones built afterwards still overwrite these boxes).
+     */
+    private static void clearRemoved(Out o) {
+        int y = Draw.GROUND + 1;
+        Draw.box(o, 108, y, -274, 194, y + 16, -270, VoxelBuffer.AIR); // 0.3.1 "NIBIRU" glyph wall
+        Draw.box(o, 100, y, 108, 162, y + 10, 130, VoxelBuffer.AIR);   // 0.3.1 parkour line
+        Draw.box(o, 64, y, 68, 92, y + 6, 96, VoxelBuffer.AIR);        // 0.3.1 spleef arena + stands
+    }
+
     public static Site build(File mapPng) throws IOException {
         long t0 = System.currentTimeMillis();
         Site s = new Site(new SiteMap(mapPng));
         Terrain terrain = new Terrain(s.map);
         terrain.paint(s.out);
+        clearRemoved(s.out);
         Arena.build(s);
         FoodCourt.build(s);
         Fun.build(s);
