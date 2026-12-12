@@ -1,6 +1,7 @@
 // NibiruCore plugin: the implementation. Output: plugin/build/libs/NibiruCore-<version>.jar (api classes included).
 dependencies {
     implementation(project(":api"))
+    compileOnly("io.github.toxicity188:bettermodel-bukkit-api:3.8.0")
     // Optional: structure generators use WorldEdit (or FAWE, API-compatible) when present.
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.4.6") { isTransitive = false }
     compileOnly("com.sk89q.worldedit:worldedit-core:7.4.6") { isTransitive = false }

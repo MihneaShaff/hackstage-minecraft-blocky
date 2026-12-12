@@ -34,6 +34,7 @@ public final class NibiruCore extends JavaPlugin {
     private WorldSetup worldSetup;
     private BlueprintService blueprints;
     private CoreApi core;
+    private SkyTraffic sky;
 
     @Override
     public void onEnable() {
@@ -43,6 +44,7 @@ public final class NibiruCore extends JavaPlugin {
 
         core = new CoreApi(this);
         core.start();
+        startSky();
         getServer().getServicesManager().register(NibiruCoreApi.class, core, this, ServicePriority.Normal);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
@@ -63,8 +65,15 @@ public final class NibiruCore extends JavaPlugin {
         }
     }
 
+    private void startSky() {
+        if (sky != null) sky.stop();
+        sky = getConfig().getBoolean("sky.enabled", true) && getServer().getPluginManager().isPluginEnabled("BetterModel")
+                ? new SkyTraffic(this) : null;
+    }
+
     @Override
     public void onDisable() {
+        if (sky != null) sky.stop();
         if (blueprints != null) blueprints.cancelAll();
         if (core != null) {
             core.stop();
@@ -82,6 +91,7 @@ public final class NibiruCore extends JavaPlugin {
     /** Reloads config, world setup and every core file, then every module. Returns the modules' states. */
     public List<ModuleInfo> reload() {
         reloadConfig();
+        startSky();
         for (World world : Bukkit.getWorlds()) worldSetup.apply(world);
         return core.reload();
     }
