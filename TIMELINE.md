@@ -6,6 +6,22 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 14:55 — NEBUNIRU gets its own menus: welcome window, live map, programme, passport 🪐
+- **First join:** a "Welcome to NEBUNIRU WORLD" window with the planet mascot, and buttons for the tour, the programme, the map and the passport.
+- **Main menu** (`/menu`, or the **G** key):
+  - **Programme:** what is live, what is next, "take me there", and a reminder 10 minutes before a show.
+  - **Map:** our site map with your face on it and a dot for each area. Click a place to go there.
+  - **Passport:** 12 stamps, collected by walking around the festival.
+  - **Guided tour** (7 stops), games, food with a "What do I eat today?" roulette, settings, help.
+- **Event bar** at the top of the screen: what is on now, or the countdown to the next show.
+- **For organizers:** a hidden **Backstage** menu to start, stop or shift a show and to announce to everyone.
+- Everything is in **Romanian and English** and works on 26.4 without mods.
+- The 8 shows in the programme are **samples** until we get the real line-up.
+- Tested on a copy of our world: all 248 screens build and all 20 teleports land safely. It is **not on the server yet**: it needs Core 0.4.0 (PR #1) and a place to host the textures.
+- Previews: [`references/renders/ui-v1/`](references/renders/ui-v1/). Plugin: [`plugins/nibiru-ui/`](plugins/nibiru-ui/).
+
+![Main menu](references/renders/ui-v1/hub.en.png)
+
 ### 13:45 — NibiruCore becomes the "core" every feature plugs into 🧩
 - **Why:** shows, minigames and food will be separate **modules** (the first is NibiruEvents, by Askarion). They all need the same basics, so these now live once, in NibiruCore, for every module to use.
 - **What modules get:**
