@@ -98,27 +98,27 @@ def truss():
 
 
 def visual(w, h, frame):
-    """An eclipsed planet, tilted orbital rings and a travelling tunnel of chevrons."""
+    """An eclipsed planet, tilted orbital rings and a gently drifting star field."""
     night, violet, purple, magenta, rose = "#180f34", "#2a1548", "#8a3ffc", "#e03ac8", "#ff5fb0"
     teal, blue, cyan, hot = "#183375", "#147fb9", "#43e0ff", "#fff4db"
     im = Image.new("RGBA", (w, h), night)
     pen = ImageDraw.Draw(im)
     cx, cy = w//2, h//2
     radius = min(h//3, w//3)
+    sway = math.sin(frame*math.tau/8)
     for y in range(h):
         v = y-cy
         for x in range(w):
             u = x-cx
             r = math.hypot(u, v)
             orbit = math.hypot(u*.56, (v+u*.32)*2.5)
-            step = (abs(u) + abs(v)*.75 - frame*4) % 32
-            color = violet if step < 16 else night
-            if abs(u) > radius+8 and step < 6:
-                color = (teal, blue, cyan, hot, cyan, teal)[int(step)] if abs(v) < 58 else purple
+            color = violet if r < radius*1.35 else night
+            if abs(u) > radius+8 and (x+13*(y//31)+round(3*sway))%47 < 3 and y%31 < 3:
+                color = purple
             if radius+7 < r < radius+12:
                 color = magenta if r < radius+10 else rose
             if r < radius:
-                band = (v+radius+frame*2) % 16
+                band = (v+radius+round(2*sway)) % 16
                 color = rose if v < -radius*.4 else magenta if v < 0 else purple
                 if band < 3 or math.hypot(u-radius*.28, v+radius*.16) < radius*.83:
                     color = night
@@ -129,7 +129,7 @@ def visual(w, h, frame):
             pen.point((x, y), fill=color)
     for i, j in ((.13, .27), (.83, .67), (.73, .13), (.26, .79)):
         x, y = int(w*i), int(h*j)
-        s = 7-abs(4-frame)
+        s = 6+round(sway)
         pen.polygon([(x-s, y), (x-1, y-1), (x, y-s), (x+1, y-1), (x+s, y),
                      (x+1, y+1), (x, y+s), (x-1, y+1)], fill=cyan)
         pen.rectangle((x-1, y-1, x+1, y+1), fill=hot)
@@ -159,17 +159,20 @@ def animate_screen(m):
     atlas, positions = m._atlas()
     strip = Image.new("RGBA", (atlas.width, atlas.height*8))
     for t in range(8):
-        atlas.paste(visual(w, h, t), positions["pixels"])
+        x, y = positions["pixels", w, h]
+        frame = visual(w, h, t)
+        for u, v in ((-1, 0), (1, 0), (0, 1), (0, -1), (0, 0)):
+            atlas.paste(frame, (x+u, y+v))
         strip.paste(atlas, (0, t*atlas.height))
     buf = io.BytesIO()
     strip.save(buf, "PNG")
     path = HERE / (m.name + ".bbmodel")
     doc = json.loads(path.read_text())
-    doc["textures"][0].update(height=strip.height, frame_time=3,
+    doc["textures"][0].update(height=strip.height, frame_time=14,
                               source="data:image/png;base64," + base64.b64encode(buf.getvalue()).decode())
     path.write_text(json.dumps(doc, separators=(",", ":")))
     (HERE / (m.name + ".png")).write_bytes(buf.getvalue())
-    (HERE / (m.name + ".png.mcmeta")).write_text('{"animation":{"frametime":3,"interpolate":false}}\n')
+    (HERE / (m.name + ".png.mcmeta")).write_text('{"animation":{"frametime":14,"interpolate":false}}\n')
 
 
 def woofer(w, h, count):
@@ -238,7 +241,8 @@ def booth():
 
 
 if __name__ == "__main__":
-    for create in (deck, truss, lambda: screen(False), lambda: screen(True), speakers, subs, booth):
+    screens = (lambda: screen(False), lambda: screen(True))
+    for create in screens if "--screens" in sys.argv else (deck, truss, *screens, speakers, subs, booth):
         model = create()
         export(model, HERE)
         if "pixels" in model.materials:

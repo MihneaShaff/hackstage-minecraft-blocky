@@ -2,7 +2,13 @@
 
 [Audience view](../../docs/img/stage/front.png) · [Plan](../../docs/img/stage/top.png) · [Deployment](../../docs/STAGE-OVERLAY.md)
 
-Run `python models/stage2/make.py` from the repository root with Pillow and NumPy. Keep the stage and stagefx packs alongside this one. The script uses bbkit and the shared face painter. It saves fourteen self-contained models, scale previews and seven animated PNGs with metadata. Each strip has eight frames at three ticks per frame. The two fader banks on each desk move independently in a two-second idle loop.
+Run `python models/stage2/make.py` from the repository root with Pillow and NumPy. Keep the stage and stagefx packs alongside this one. The script uses bbkit and the shared face painter. It saves fourteen self-contained models, scale previews and seven animated PNGs with metadata. Each strip has eight frames at fourteen ticks per frame (5.6 seconds per loop). The two fader banks on each desk move independently in a two-second idle loop.
+
+## Screen motion
+
+The ribbon and stage lip use a fixed wave with a gently rising and falling gradient and tilted orbital motifs. Stars drift a few pixels, the meters breathe, and the palms stay planted against the sunset. Adjacent sections share the same phase. The centre and side screens use the same slow cadence.
+
+To rebuild just the animated screens and desks without touching the portal, run `python models/stage/make.py --screens`, `python models/stage2/make.py --screens` and `python models/stage2/overview.py`. Check the [audience view](../../docs/img/stage/front.png) and watch a complete loop in the client after updating BetterModel.
 
 All models sit at Y 0, face north, use 16 units per block and carry a looping `idle` animation. One fixed bone per assembly keeps the scenery count low. Desks have three bones each. The table gives nominal spans in blocks, excluding projecting trim. The [stage plan](../../plugins/nibiru-events/plugin/src/main/resources/stage.yml) supplies the exact offsets.
 

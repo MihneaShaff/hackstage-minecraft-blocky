@@ -31,7 +31,7 @@ def layout():
     fixtures = (RES / "fixtures.yml").read_text(encoding="utf-8")
     for row in re.split("^  [a-z0-9-]+:", fixtures, flags=re.M):
         model = re.search(r"\bmodel: (fx_\w+)", row)
-        if not model:
+        if not model or "central-only: true" in row:
             continue
         anchor = re.search(r"anchor: (\w+)", row)[1]
         points = re.findall(r"(?:offset|from|to): (\[.*?\])", row)

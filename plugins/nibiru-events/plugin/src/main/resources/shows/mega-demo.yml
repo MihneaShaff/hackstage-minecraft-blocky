@@ -33,10 +33,10 @@ cues:
 
   - {beat: outro, type: fixture, target: laser, action: "off"}
   - {beat: outro, type: fixture, target: heads, action: color, color: warm}
-  - {beat: outro, type: fixture, target: fireworks, action: launch, shell: ring, pattern: outside-in, repeat: 3, every-beats: 2, lead: 1.4s}
-  - {beat: outro 3.1, type: fixture, target: fireworks-3, action: launch, shell: heart, spread: 0, lead: 1.4s}
+  - {beat: outro, type: fixture, target: fireworks, action: launch, shell: ring, color: cyan, diameter: 30, pattern: outside-in, repeat: 3, every-beats: 2, lead: 1.4s}
+  - {beat: outro 3.1, type: fixture, target: fireworks-3, action: launch, shell: heart, color: pink, diameter: 40, spread: 0, lead: 1.4s}
   - {beat: outro 4.1, type: fixture, target: flames, action: hold, style: pink, tilt: 15, width: 3.5, duration: 4b}
   - {beat: outro 5.1, type: fixture, target: fireworks, action: launch, shell: willow, pattern: alternate, repeat: 2, every-beats: 2, lead: 1.4s}
-  - {beat: outro 7.1, type: fixture, target: fireworks, action: launch, shell: nibiru, lead: 1.4s}
+  - {beat: outro 7.1, type: fixture, target: fireworks, action: launch, shell: chrysanthemum, color: gold, lead: 1.4s}
   - {beat: outro 8.4, type: blackout, always: true}
   - {beat: outro 8.4, type: time, reset: true, always: true}

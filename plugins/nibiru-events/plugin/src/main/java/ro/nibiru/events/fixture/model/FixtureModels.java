@@ -19,6 +19,8 @@ public interface FixtureModels extends StageModels {
     /** Sterge modelul unui echipament (la reload). */
     void remove(String fixtureId);
 
+    default void move(String id, Location at) {}
+
     static FixtureModels none() {
         return new FixtureModels() {
             @Override

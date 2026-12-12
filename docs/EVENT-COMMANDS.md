@@ -45,6 +45,12 @@ Every new command goes in this table, in the same commit.
 | `/ne intro on\|off` | everyone | Zone intros on or off for yourself |
 | `/ne puncte give <player> <±points>` | admin | Correct a balance (written to the ledger) |
 | `/ne puncte export` | admin | CSV of all balances in `data/points/` |
+| `/ne life check` | admin | List missing centres, invalid NPC homes, bad live positions and blocked paths. |
+| `/ne ziplines build`, `status`, `restore` | admin | Open, inspect or restore both [ziplines](ZIPLINES.md). |
+| `/ne central build`, `status`, `restore` | admin | Open, inspect or restore [Central Stage](CENTRAL-STAGE.md). |
+| `/ne vip build`, `status`, `restore` | admin | Open, inspect or restore both [VIP lounges](VIP.md). Guest access uses `nibiru.events.vip`. |
+| `/ne show play central-stage-demo` | admin | Run the 20-second central lighting rehearsal. |
+| `/ne preset skyline` | admin | Fire a pink heart between two cyan chrysanthemums behind Arena A. |
 | `/ne life list` | admin | Living zones, NPCs, active or not ([ZONE-LIFE.md](ZONE-LIFE.md)) |
 | `/ne life intro <zone> [text]` | admin | Play a zone intro for yourself (`text` = without the camera) |
 | `/ne life place <zone> <npc>` | admin | Move an NPC to where you stand; saved to `life.yml` |
