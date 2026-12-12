@@ -43,6 +43,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Partner fence:** 44 printed fence banners with the partner brands, readable from the crowd.
 - **Food court:** open stalls with awnings, lit menu boards with prices, string lights, people queuing and eating at tables.
 
+### 22:05 — Zipline fixed, central stage turned around (0.7.0)
+- **Zipline:** right click on the start post now works in creative too and from anywhere near the post; if a ride can't start, a message says why.
+- **Central stage** now faces south, toward the crowd; lights, DJ and steward turned with it.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
