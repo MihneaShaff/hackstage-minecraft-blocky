@@ -26,6 +26,12 @@ zones:
 # Se pot muta din joc cu: /ne anchor set <id>   (yaw 180 = cu fata spre public / nord)
 # Echipamentele din fixtures.yml stau pe ancore + offset [dreapta, sus, inainte].
 anchors:
+  fence_entry: {world: world, x: -317.5, y: 80, z: -245.5, yaw: 0, pitch: 0}
+  fence_service: {world: world, x: -141.5, y: 80, z: -199.5, yaw: 0, pitch: 0}
+  fence_hype: {world: world, x: 116.5, y: 80, z: 56.5, yaw: 0, pitch: 0}
+  fence_landing: {world: world, x: -79.5, y: 80, z: -23.5, yaw: 0, pitch: 0}
+  fence_east: {world: world, x: 210.5, y: 80, z: -79.5, yaw: 0, pitch: 0}
+  fence_south: {world: world, x: -16.5, y: 80, z: 183.5, yaw: 0, pitch: 0}
   backstage: {world: world, x: 47.5, y: 80, z: 173.5, yaw: 180, pitch: 0}
   backstage_gate: {world: world, x: 47.5, y: 80, z: 178.5, yaw: 180, pitch: 0}
   artist_village: {world: world, x: -16.5, y: 80, z: 163.5, yaw: 0, pitch: 0}

@@ -17,8 +17,7 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Mannequin;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
@@ -35,6 +34,7 @@ import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.fixture.model.FixtureModels;
 import ro.nibiru.events.life.NpcSkins;
 import ro.nibiru.events.util.EventClock;
+import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 /**
@@ -48,7 +48,7 @@ public final class FoodCourt extends Venue {
     private List<MenuItem> menu;
     private ConfigurationSection crowd;
 
-    private record Order(Inventory inventory, MenuItem item, Location counter) {}
+    private record Order(Inventory inventory, MenuItem item, Location counter, UUID target) {}
 
     public FoodCourt(NibiruEventsPlugin plugin, FixtureModels models, ZoneId zone) {
         super(plugin, models, zone, "food");
@@ -75,31 +75,122 @@ public final class FoodCourt extends Venue {
         }
     }
 
-    @Override void spawn() {
-        if (crowd != null) plugin.life().venue("food-row", crowd);
+    private final Map<String,List<Entity>> stations = new HashMap<>();
+    private final Map<UUID,String> targets = new HashMap<>();
+    private boolean rowOpen;
+
+    @Override void presence() {
+        if (!active) return;
+        boolean present = Props.loaded(origin) && Props.anyPlayerNear(origin,56);
+        if (!present) {
+            if (rowOpen) stop();
+            return;
+        }
+        if (!rowOpen) spawn();
         for (int i=0; i<menu.size(); i++) {
-            var item = menu.get(i);
-            Location at = origin.clone().add(i*5,0,0);
+            var item=menu.get(i);
+            Location at=origin.clone().add(i*5,0,0);
             at.setYaw(180);
-            models.place(item.id(),"food_"+item.id(),at);
-            label(at.clone().add(0, .35, -1.08), "<gold>" + item.caption() + "\n<white>Click • gratuit");
-            for (int x=-2; x<=2; x++) {
-                button(at.clone().add(x*.9,0,-.75), .9f, 1.1f, item.id());
-                button(at.clone().add(x*.9,3.05,-1.4), .9f, 1.75f, item.id());
+            boolean near = Props.loaded(at) && Props.anyPlayerNear(at,56);
+            if (near) models.nearby(item.id(),"food_"+item.id(),at);
+            else models.remove(item.id());
+            market("row-"+i,item.id(),at,near);
+            if (i%2==0) {
+                var table=at.clone().add(2.5,0,-6);
+                if (Props.loaded(table) && Props.anyPlayerNear(table,56)) models.nearby("table"+i,"food_garden",table);
+                else models.remove("table"+i);
             }
-            var vendor = world.spawn(at.clone().add(0,0,.26), Mannequin.class, m -> {
-                NpcSkins.apply(m, "chef_1", false, plugin.getLogger());
+        }
+    }
+
+    @Override void spawn() {
+        rowOpen=true;
+        if (crowd!=null) plugin.life().venue("food-row",crowd);
+    }
+
+    public boolean readyForMarket(org.bukkit.World site) {
+        return site==world && error.isEmpty() && menu!=null;
+    }
+
+    public void market(String key,String id,Location at,boolean near) {
+        var group=stations.get(key);
+        if (!near || !readyForMarket(at.getWorld())) {
+            removeStation(key);
+            return;
+        }
+        if (group==null || group.stream().anyMatch(e -> !e.isValid())) {
+            removeStation(key);
+            var item=menu.stream().filter(m -> m.id().equals(id)).findFirst().orElseThrow();
+            group=new java.util.ArrayList<>();
+            stations.put(key,group);
+            group.add(world.spawn(local(at,0,.35,1.08),TextDisplay.class,d -> {
+                d.setVisibleByDefault(false);
+                d.text(Text.mm("<gold>"+item.caption()+"\n<white>Click • gratuit"));
+                d.setBillboard(Display.Billboard.VERTICAL);
+                d.setBrightness(new Display.Brightness(15,15));
+                var tr=d.getTransformation();
+                tr.getScale().set(.76f);
+                d.setTransformation(tr);
+            }));
+            for (int x=-2;x<=2;x++) {
+                group.add(hit(local(at,x*.9,0,.75),1.1f));
+                group.add(hit(local(at,x*.9,3.05,1.4),1.75f));
+            }
+            group.add(world.spawn(local(at,0,0,-.26),Mannequin.class,m -> {
+                m.setVisibleByDefault(false);
+                NpcSkins.apply(m,"chef_1",false,plugin.getLogger());
                 m.setInvulnerable(true);
                 m.setSilent(true);
                 m.setCollidable(false);
                 m.setDescription(null);
                 m.getEquipment().setItemInMainHand(snack(item));
-            });
-            target(vendor,item.id());
-            if (i%2==0) models.place("table"+i,"food_garden",at.clone().add(2.5,0,-6));
+            }));
+            for (Entity e:group) {
+                Props.tag(e,"food");
+                if (!(e instanceof TextDisplay)) targets.put(e.getUniqueId(),id);
+            }
+        }
+        for (Player p:world.getPlayers()) {
+            boolean show=p.getLocation().distanceSquared(at)<=56*56;
+            for (Entity e:group) {
+                if (show && !p.canSee(e)) p.showEntity(plugin,e);
+                if (!show && p.canSee(e)) p.hideEntity(plugin,e);
+            }
         }
     }
 
+    static Location local(Location at,double right,double up,double forward) {
+        double angle=Math.toRadians(at.getYaw()), s=Math.sin(angle), c=Math.cos(angle);
+        return at.clone().add(-c*right-s*forward,up,-s*right+c*forward);
+    }
+
+    private Interaction hit(Location at,float height) {
+        return world.spawn(at,Interaction.class,i -> {
+            i.setVisibleByDefault(false);
+            i.setInteractionWidth(.9f);
+            i.setInteractionHeight(height);
+            i.setResponsive(true);
+        });
+    }
+
+    private void removeStation(String key) {
+        var group=stations.remove(key);
+        if (group==null) return;
+        for (Entity e:group) {
+            targets.remove(e.getUniqueId());
+            e.remove();
+        }
+        for (var entry:Map.copyOf(orders).entrySet()) {
+            if (targets.containsKey(entry.getValue().target())) continue;
+            Player p=Bukkit.getPlayer(entry.getKey());
+            if (p!=null) p.closeInventory();
+            orders.remove(entry.getKey());
+        }
+    }
+
+    public void closeMarket() {
+        for (String id:List.copyOf(stations.keySet())) if (!id.startsWith("row-")) removeStation(id);
+    }
     private ItemStack snack(MenuItem item) {
         var stack = new ItemStack(Material.BREAD);
         stack.setData(DataComponentTypes.FOOD, FoodProperties.food().nutrition(4).saturation(2).canAlwaysEat(true).build());
@@ -124,7 +215,7 @@ public final class FoodCourt extends Venue {
     @EventHandler(ignoreCancelled = true)
     public void counter(PlayerInteractEntityEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
-        var id = hits.get(e.getRightClicked().getUniqueId());
+        var id = targets.get(e.getRightClicked().getUniqueId());
         if (id == null) return;
         e.setCancelled(true);
         Player p = e.getPlayer();
@@ -132,7 +223,7 @@ public final class FoodCourt extends Venue {
         Inventory inv = Bukkit.createInventory(null,9,Text.mm("<dark_purple>Food Corner • " + item.caption()));
         inv.setItem(4,snack(item));
         if (p.openInventory(inv) != null)
-            orders.put(p.getUniqueId(), new Order(inv,item,e.getRightClicked().getLocation()));
+            orders.put(p.getUniqueId(), new Order(inv,item,e.getRightClicked().getLocation(),e.getRightClicked().getUniqueId()));
     }
 
     @EventHandler public void drag(InventoryDragEvent e) {
@@ -155,7 +246,7 @@ public final class FoodCourt extends Venue {
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (orders.get(p.getUniqueId()) != order) return;
             p.closeInventory();
-            if (!active || p.getWorld()!=world || p.getLocation().distanceSquared(order.counter)>36) return;
+            if (!targets.containsKey(order.target()) || p.getWorld()!=world || p.getLocation().distanceSquared(order.counter)>36) return;
             if (!limits.available("food",p.getUniqueId(),EventClock.now(),DAILY,COOLDOWN)) {
                 p.sendMessage(Text.prefixed("O portie la " + COOLDOWN + "s • maximum " + DAILY + " pe zi."));
                 return;
@@ -183,11 +274,9 @@ public final class FoodCourt extends Venue {
     }
 
     @Override void stop() {
+        rowOpen=false;
         plugin.life().closeVenue("food");
-        for (UUID id : List.copyOf(orders.keySet())) {
-            Player p = Bukkit.getPlayer(id);
-            if (p != null) p.closeInventory();
-        }
-        orders.clear();
+        models.closeAll();
+        for (String id:List.copyOf(stations.keySet())) if (id.startsWith("row-")) removeStation(id);
     }
 }

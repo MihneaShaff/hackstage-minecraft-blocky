@@ -19,6 +19,9 @@ public interface FixtureModels extends StageModels {
     /** Sterge modelul unui echipament (la reload). */
     void remove(String fixtureId);
 
+    /** Refresh a local model for nearby viewers only. */
+    default void nearby(String id, String model, Location at) {}
+
     /** Move an existing display without creating a tracker per frame. */
     default boolean move(String id, Location at) { return false; }
 

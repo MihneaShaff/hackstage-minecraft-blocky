@@ -39,6 +39,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     private final Logger logger;
     private final Map<String, DummyTracker> trackers = new HashMap<>();
     private final Map<String, World> worlds = new HashMap<>();
+    private final Map<String, Location> local = new HashMap<>();
     private final Set<String> missing = new HashSet<>();
     /** Placements whose model BetterModel hadn't loaded yet (it loads models after our plugin starts). */
     private final Map<String, Map.Entry<String, Location>> pending = new HashMap<>();
@@ -54,12 +55,30 @@ public final class BetterModelRigs implements FixtureModels, Listener {
 
     @Override
     public void place(String id, String model, Location at) {
+        create(id, model, at, false);
+    }
+
+    @Override
+    public void nearby(String id, String model, Location at) {
+        DummyTracker tracker = trackers.get(id);
+        if (tracker == null || tracker.isClosed()) create(id, model, at, true);
+        else viewers(at, tracker);
+    }
+
+    private void viewers(Location at, DummyTracker tracker) {
+        for (Player p : at.getWorld().getPlayers()) {
+            if (at.distanceSquared(p.getLocation()) <= 56*56) show(tracker, p);
+            else hide(tracker, p);
+        }
+    }
+
+    private void create(String id, String model, Location at, boolean limited) {
         remove(id);
         try {
             DummyTracker created = BetterModel.model(model)
                     .map(renderer -> renderer.create(BukkitAdapter.adapt(at))).orElse(null);
             if (created == null) {
-                pending.put(id, Map.entry(model, at.clone()));
+                if (!limited) pending.put(id, Map.entry(model, at.clone()));
                 if (missing.add(model)) {
                     logger.info("BetterModel: modelul " + model + " (" + id + ") nu e inca incarcat; reincerc dupa pornire.");
                 }
@@ -69,7 +88,10 @@ public final class BetterModelRigs implements FixtureModels, Listener {
             trackers.put(id, created);
             worlds.put(id, at.getWorld());
             created.animate("idle", LOOP);
-            at.getWorld().getPlayers().forEach(player -> show(created, player));
+            if (limited) {
+                local.put(id, at.clone());
+                viewers(at, created);
+            } else at.getWorld().getPlayers().forEach(player -> show(created, player));
         } catch (RuntimeException | LinkageError e) {
             remove(id);
             logger.warning("BetterModel: nu pot afisa " + id + " (" + e + ")");
@@ -134,7 +156,8 @@ public final class BetterModelRigs implements FixtureModels, Listener {
 
     private void refresh(Player player) {
         trackers.forEach((id, tracker) -> {
-            if (worlds.get(id) == player.getWorld()) {
+            if (worlds.get(id) == player.getWorld() && (!local.containsKey(id)
+                    || local.get(id).distanceSquared(player.getLocation()) <= 56*56)) {
                 show(tracker, player);
             } else {
                 hide(tracker, player);
@@ -188,6 +211,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
 
     @Override
     public void remove(String fixtureId) {
+        local.remove(fixtureId);
         worlds.remove(fixtureId);
         pending.remove(fixtureId);
         DummyTracker tracker = trackers.remove(fixtureId);
@@ -200,6 +224,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     public void closeAll() {
         trackers.values().forEach(DummyTracker::close);
         trackers.clear();
+        local.clear();
         worlds.clear();
         missing.clear();
         pending.clear();

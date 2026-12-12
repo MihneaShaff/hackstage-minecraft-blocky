@@ -11,6 +11,8 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nebuniru` because Nib
 | `/ne report <brand\|all> [days \| --from AAAA-LL-ZZ --to AAAA-LL-ZZ]` | Admin | [Campaign report](BRAND-REPORTS.md) per brand: HTML and Markdown in `plugins/NibiruEvents/reports/<brand>/`, with an AI summary when a Claude API key is set |
 | `/ne sports build`, `/ne sports status`, `/ne sports restore` | Admin | Open, inspect or restore the [sports courts](SPORTS.md) |
 | `/ne food build`, `/ne food status`, `/ne food restore` | Admin | Open, inspect or restore [Food Corner](FOOD-COURT.md) |
+| `/ne market build`, `/ne market status`, `/ne market restore` | Admin | Replace the old north, crescent and east stalls, inspect progress or restore [the original stalls](RESORT.md). |
+| `/ne fences build`, `/ne fences status`, `/ne fences restore` | Admin | Install, inspect or remove [partner panels](RESORT.md) from `fences.yml` and restore the ground cover. |
 | `/ne` | everyone | Help. |
 | `/ne progress` | everyone | Your progress in the active campaigns. |
 | `/ne events` | admin | Lists every event, run and current state, with a countdown. |
