@@ -1,0 +1,120 @@
+# NibiruEvents. At yaw 180 positive right is east, positive forward is north.
+# Split rows use individual members in chase order to skip the middle or converge on the DJ.
+arrays:
+  flames:
+    type: flame
+    model: stage_flame
+    anchor: stage_front
+    count: 10
+    from: [-36, 0, 0]
+    to: [36, 0, 0]
+    groups: [front, pyro]
+    height: 8
+  co2:
+    type: co2
+    model: stage_co2
+    anchor: stage_front
+    count: 8
+    from: [-35, 0, -1]
+    to: [35, 0, -1]
+    groups: [front]
+    height: 10
+    tilt: 12
+  co2-dj:
+    type: co2
+    model: stage_co2
+    anchor: stage_center
+    count: 2
+    from: [-6, 0, 3]
+    to: [6, 0, 3]
+    height: 8
+  fireworks:
+    type: firework
+    model: stage_firework
+    anchor: fireworks_line
+    count: 9
+    from: [-52, 0, 0]
+    to: [52, 0, 0]
+    groups: [pyro]
+    height: 60
+    spread: 4
+  lasers:
+    type: laser
+    model: stage_laser
+    anchor: stage_truss
+    count: 8
+    from: [-14, 0, 0]
+    to: [14, 0, 0]
+    groups: [truss]
+    color: cyan
+    pitch: -3
+  lasers-floor:
+    type: laser
+    model: stage_laser
+    anchor: stage_front
+    count: 6
+    from: [-30, 0, 0]
+    to: [30, 0, 0]
+    color: magenta
+    pitch: -9
+  heads:
+    type: light
+    model: stage_head
+    anchor: stage_truss
+    count: 16
+    from: [-15, 0.3, 0.45]
+    to: [15, 0.3, 0.45]
+    groups: [truss]
+    color: cold
+    pitch: 25
+    length: 60
+  heads-floor:
+    type: light
+    model: stage_head
+    anchor: stage_center
+    count: 8
+    from: [-10.5, 4, -3]
+    to: [10.5, 4, -3]
+    pitch: -5
+    color: pink
+  blinders:
+    type: light
+    model: stage_blinder
+    anchor: stage_front
+    count: 4
+    from: [-24, 0.2, 0.4]
+    to: [24, 0.2, 0.4]
+    color: warm
+    pitch: 8
+    length: 60
+    width: 12
+    light: 0
+  strobes:
+    type: light
+    model: stage_blinder
+    anchor: stage_front
+    count: 6
+    from: [-35, 0.2, 0.4]
+    to: [35, 0.2, 0.4]
+    color: white
+    pitch: 6
+    light: 0
+
+fixtures:
+  laser-center: {type: laser, model: stage_laser, anchor: stage_truss, offset: [0, 0, 0], groups: [truss], color: cyan, beams: 12, spread: 70, pitch: -4}
+  flames-wings-1: {anchor: stage_front, offset: [-48, 0, 0], type: flame, model: stage_flame, groups: [flames-wings, pyro], height: 9}
+  flames-wings-2: {anchor: stage_front, offset: [-44, 0, 0], type: flame, model: stage_flame, groups: [flames-wings, pyro], height: 9}
+  flames-wings-3: {anchor: stage_front, offset: [-40, 0, 0], type: flame, model: stage_flame, groups: [flames-wings, pyro], height: 9}
+  flames-wings-4: {anchor: stage_front, offset: [40, 0, 0], type: flame, model: stage_flame, groups: [flames-wings, pyro], height: 9}
+  flames-wings-5: {anchor: stage_front, offset: [44, 0, 0], type: flame, model: stage_flame, groups: [flames-wings, pyro], height: 9}
+  flames-wings-6: {anchor: stage_front, offset: [48, 0, 0], type: flame, model: stage_flame, groups: [flames-wings, pyro], height: 9}
+  heads-side-1: {anchor: stage_front, offset: [-44, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
+  heads-side-2: {anchor: stage_front, offset: [-36, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
+  heads-side-3: {anchor: stage_front, offset: [-28, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
+  heads-side-4: {anchor: stage_front, offset: [-20, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
+  heads-side-5: {anchor: stage_front, offset: [20, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
+  heads-side-6: {anchor: stage_front, offset: [28, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
+  heads-side-7: {anchor: stage_front, offset: [36, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
+  heads-side-8: {anchor: stage_front, offset: [44, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
+  spots-foh-1: {anchor: foh_spots, offset: [5, 0.12, 0.4], type: light, model: stage_head, groups: [spots-foh], yaw: -5.53, pitch: 0.56, length: 52, width: 3, color: warm}
+  spots-foh-2: {anchor: foh_spots, offset: [-5, 0.12, 0.4], type: light, model: stage_head, groups: [spots-foh], yaw: 5.53, pitch: 0.56, length: 52, width: 3, color: warm}

@@ -1,0 +1,21 @@
+zones:
+  mainstage:
+    name: "NEBUNIRU · Plajă, te rog!"
+    world: world
+    min: [-100, 60, 30]
+    max: [70, 160, 175]
+    tags: [stage, concert]
+
+anchors:
+  stage_front: {world: world, x: -16.5, y: 85, z: 128.5, yaw: 180, pitch: 0}
+  stage_truss: {world: world, x: -16.5, y: 105, z: 129.5, yaw: 180, pitch: 0}
+  fireworks_line: {world: world, x: -16.5, y: 87, z: 147.5, yaw: 180, pitch: 0}
+  stage_center: {world: world, x: -16.5, y: 87, z: 137.5, yaw: 180, pitch: 0}
+  pyro_left: {world: world, x: -36.5, y: 85, z: 128.5, yaw: 180, pitch: 0}
+  pyro_right: {world: world, x: 3.5, y: 85, z: 128.5, yaw: 180, pitch: 0}
+  smoke_left: {world: world, x: -51.5, y: 85, z: 129.5, yaw: 180, pitch: 0}
+  smoke_right: {world: world, x: 18.5, y: 85, z: 129.5, yaw: 180, pitch: 0}
+  laser_rig: {world: world, x: -16.5, y: 105, z: 129.5, yaw: 180, pitch: 0}
+  sky_burst: {world: world, x: -16.5, y: 125, z: 98.5, yaw: 180, pitch: 0}
+  crowd_center: {world: world, x: -16.5, y: 80, z: 63.5, yaw: 180, pitch: 0}
+  foh_spots: {world: world, x: -16.5, y: 89, z: 85.5, yaw: 0, pitch: 0}

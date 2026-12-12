@@ -28,8 +28,8 @@ final class Sunrise {
         booth();
         // Nine launch plinths along the rear service aisle.
         for (int x = -52; x <= 52; x += 13) {
-            a.box(x, 0, 146, x, 5, 146, DARK);
-            a.set(x, 6, 146, STEEL);
+            a.box(x, 0, 147, x, 5, 147, DARK);
+            a.set(x, 6, 147, STEEL);
         }
     }
 
@@ -93,7 +93,7 @@ final class Sunrise {
             // Flown stacks with separate pick points for the model row.
             int px = s * 15;
             a.box(px - 1, 21, 130, px + 1, 21, 133, DARK);
-            a.box(px, 19, 130, px, 20, 130, "iron_chain[axis=y]");
+            a.box(px, 20, 130, px, 20, 130, "iron_chain[axis=y]");
             a.box(px - 1, 19, 130, px + 1, 19, 131, DARK);
             for (int h = 11; h <= 18; h++) {
                 a.box(px - 1, h, 132, px + 1, h, 132, INK);
@@ -136,7 +136,7 @@ final class Sunrise {
                 } else if (r >= 11.6 && r < 14.5) {
                     a.box(x, h, 134, x, h, 136, PLUM);
                     a.set(x, h, 133, r < 13 ? PINK : r < 14 ? "pink_concrete" : PEARL);
-                } else if (r >= 15 && r < 16.25) {
+                } else if (r >= 15 && r < 16.6) {
                     a.box(x, h, 138, x, h, 139, r < 15.5 ? COLD : TEAL);
                 }
             }
@@ -168,7 +168,7 @@ final class Sunrise {
         // Wing fixtures on projecting steel shelves, clear of the fins.
         for (int x : new int[]{20, 28, 36, 44}) {
             a.box(x * s, 5, 131, x * s, 7, 132, DARK);
-            a.box(x * s, 7, 130, x * s, 7, 133, STEEL);
+            a.box(x * s, 7, 130, x * s, 7, 132, STEEL);
             a.set(x * s, 6, 131, PEARL);
         }
         for (int x : new int[]{25, 37, 47}) {
@@ -184,6 +184,7 @@ final class Sunrise {
         }
         // Fly gallery behind the IMAG. A second ladder serves each side.
         a.box(20 * s, 17, 140, 48 * s, 17, 140, SLAB);
+        for (int x : new int[]{27, 40, 46}) a.box(x * s - 1, 17, 140, x * s + 1, 17, 140, DARK);
         a.box(20 * s, 18, 140, 48 * s, 18, 140, RAIL);
         a.box(20 * s, 18, 141, 48 * s, 18, 141, "air");
         a.box(42 * s, 5, 142, 42 * s, 17, 142, DARK);

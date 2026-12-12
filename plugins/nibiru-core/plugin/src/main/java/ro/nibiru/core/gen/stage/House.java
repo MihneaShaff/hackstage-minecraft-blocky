@@ -154,7 +154,7 @@ final class House {
     private void delay(int x, int z) {
         a.box(x - 2, 0, z - 2, x + 2, 0, z + 2, DARK);
         a.mast(x, z, 1, 13);
-        a.box(x - 1, 13, z - 2, x + 2, 13, z + 2, DARK);
+        a.box(x - 1, 13, z - 3, x + 2, 13, z + 2, DARK);
         a.box(x, 9, z - 1, x + 1, 12, z - 1, INK);
         a.box(x, 14, z, x + 1, 14, z + 1, TEAL);
         a.set(x, 15, z, PEARL);
