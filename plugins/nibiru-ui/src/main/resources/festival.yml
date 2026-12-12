@@ -42,10 +42,10 @@ places:
   # --- attractions inside the zones
   disco:
     {icon: phones, color: '#ff5fb0', at: [78.5, 80, 66.5, 0], name: {ro: Silent Disco, en: Silent Disco},
-     about: {ro: "Pune-ți căștile. Din afară pari nebun, din interior ești nebun.", en: "Headphones on. From outside you look crazy, from inside you are."}}
+     about: {ro: "Pune-ti castile si alege-ti canalul. Trei DJ, o singura petrecere.", en: "Headphones on, pick your channel. Three DJs, one party."}}
   chess:
     {icon: chess, color: '#ffffff', at: [102.5, 80, 69.5, 0], name: {ro: Șah gigant, en: Giant Chess},
-     about: {ro: "Piese cât tine. Mutările, la fel de proaste.", en: "Pieces as tall as you. Moves as bad as ever."}}
+     about: {ro: "Piese cat tine de mari. Fiecare mutare se face cu tot corpul.", en: "Pieces as tall as you. Every move takes your whole body."}}
   maze:
     {icon: maze, color: '#5ea818', at: [57.5, 80, 101.5, -90], name: {ro: Labirintul, en: The Maze},
      about: {ro: "Intri din vest, ieși prin est. Teoretic.", en: "Enter from the west, leave from the east. In theory."}}
@@ -63,7 +63,7 @@ places:
      about: {ro: "20 de gondole și toată plaja la picioare.", en: "20 gondolas and the whole beach at your feet."}}
   coaster:
     {icon: coaster, color: '#ff4f4f', at: [-196.5, 80, -241.5, 180], name: {ro: Roller Coaster, en: Roller Coaster},
-     about: {ro: "Mănâncă după, nu înainte.", en: "Eat after, not before."}}
+     about: {ro: "Loopinguri, viteza si cea mai buna priveliste peste plaja.", en: "Loops, speed and the best view over the beach."}}
 
 # Guided tour, in order. Each stop teleports the player, then explains the place.
 tour: [entrance, lunapark, foodcourt, spacetheatre, hypeplay, arena, beach]
