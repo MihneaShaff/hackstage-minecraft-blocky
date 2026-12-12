@@ -52,6 +52,8 @@ public final class Landmarks {
         amphitheatre(s, 86, 14);
         s.object("centralStage");
         centralStage(s, 192, -184, 37);
+        s.object("lido");
+        beach(s);
         s.object("wreck");
         wreck(s, 322, 140, 42);
         s.object("building -326");
@@ -445,13 +447,50 @@ public final class Landmarks {
         s.prop(Prop.text(cx + 0.5, Y + 30, cz + 0.5, "<bold><gradient:#ff4fd8:#43e0ff>CENTRAL STAGE</gradient></bold>", 4f, 0, "VERTICAL"));
     }
 
+    /** Low reed shelters and two swim piers, with the long sightline from the beach stop left clear. */
+    private static void beach(Site s) {
+        Out o = s.out;
+        for (int z : new int[]{-161,38}) {
+            s.reserve(250,z-15,313,z+15);
+            for (int x = 251; x <= 311; x++) {
+                int width = x > 303 ? 5 : 2;
+                for (int side : new int[]{-1,1}) {
+                    int edge = z + side*width;
+                    Draw.box(o,x,GROUND,z,x,GROUND,edge,(x/4)%3 == 0 ? "minecraft:birch_planks" : "minecraft:oak_planks");
+                    o.set(x,GROUND,edge,"minecraft:stripped_spruce_log[axis=x]");
+                    if (x >= 283 && (x-283)%4 == 0) {
+                        Draw.box(o,x,GROUND-10,edge,x,Y,edge,"minecraft:stripped_spruce_log");
+                        o.set(x,GROUND-1,edge,"minecraft:mud_bricks");
+                        o.set(x,Y+1,edge,"minecraft:lantern");
+                    } else if (x > 283 && x < 303) o.set(x,Y,edge,"minecraft:spruce_fence");
+                }
+            }
+            for (int side : new int[]{-1,1}) {
+                int pz = z + side*10;
+                Kit.pavilion(o,262,pz-4,274,pz+4,3,true);
+                Kit.bench(o,264,pz,"east",3);
+                Kit.bench(o,272,pz,"west",3);
+                o.set(268,Y+2,pz,"minecraft:ochre_froglight");
+                for (int x = 279; x <= 285; x += 3) {
+                    o.set(x,Y,pz,"minecraft:birch_stairs[facing=west]");
+                    Draw.box(o,x+1,Y,pz,x+2,Y,pz,"minecraft:birch_slab");
+                    o.set(x,Y,pz+1,"minecraft:cyan_wool");
+                }
+            }
+            Draw.box(o,311,GROUND-4,z,311,GROUND,z,"minecraft:stripped_spruce_log");
+            for (int y = GROUND-4; y <= GROUND; y++)
+                o.set(312,y,z,"minecraft:ladder[facing=east,waterlogged=" + (y < GROUND) + "]");
+            s.prop(Prop.text(305.5,Y+3,z+.5,"<bold><aqua>PONTON</aqua> <white>" + (z<0 ? "NORD" : "SUD"),2,0,"VERTICAL"));
+        }
+    }
+
     // ------------------------------------------------------------------ wreck
 
     /** Rusty shipwreck off the beach (Costinești's landmark), broken amidships and listing, partly submerged. */
     private static void wreck(Site s, int cx, int cz, double angle) {
         VoxelBuffer l = new VoxelBuffer();
         Mix rust = Mix.of("brown_terracotta", 30, "red_terracotta", 15, "exposed_copper", 15, "weathered_copper", 15,
-                "oxidized_copper", 10, "packed_mud", 15).clump(0.6, 3);
+                "oxidized_copper", 10, "packed_mud", 15).clump(0.97, 5);
         int len = 56, beam = 6, bottom = GROUND - 6, deck = GROUND + 3;
         for (int x = -len / 2; x <= len / 2; x++) {
             if (Math.abs(x - 4) <= 1) continue; // broken in two
@@ -463,14 +502,42 @@ public final class Landmarks {
                 int keel = bottom + (int) Math.round(Math.abs(z) / Math.max(1, w) * 3);
                 for (int y = keel; y <= deck + list; y++) {
                     boolean shell = Math.abs(z) >= w - 1 || y == keel || y == deck + list;
-                    if (shell && Noise.hash(55, x, y, z) > 0.12) l.set(x, y, z, rust.pick(x, y, z));
+                    boolean split = Math.abs(x-4)<6 && Noise.fbm(55,x+z,y,3)>.66;
+                    if (shell && !split) {
+                        String plank = y == deck+list ? "minecraft:dark_oak_planks"
+                                : y == GROUND-1 ? "minecraft:waxed_oxidized_copper" : rust.pick(x,y,z);
+                        l.set(x,y,z,plank);
+                    }
                     else if (!shell) l.set(x, y, z, y <= GROUND - 1 ? "minecraft:water" : "minecraft:air");
                 }
             }
         }
-        // Superstructure stump + funnel.
-        Draw.box(l, -12, deck + 1, -3, -4, deck + 4, 3, rust);
-        Draw.box(l, -9, deck + 5, -1, -7, deck + 9, 1, Draw.m("minecraft:black_terracotta"));
+        // Bridge, glazed wheelhouse and salt-streaked funnel. The two
+        // halves share the same list, with exposed frames at the fracture.
+        Draw.box(l,-15,deck-1,-3,-5,deck+1,3,rust);
+        Draw.walls(l,-15,deck+2,-3,-5,deck+5,3,rust);
+        Draw.box(l,-16,deck+6,-4,-4,deck+6,4,"minecraft:waxed_weathered_cut_copper");
+        for (int side : new int[]{-1,1}) {
+            for (int x = -13; x <= -7; x+=2) {
+                l.set(x,deck+4,side*3,"minecraft:light_blue_stained_glass");
+                l.set(x,deck+4,side*2,"minecraft:ochre_froglight");
+            }
+            Draw.box(l,-10,deck+2,side*3,-9,deck+3,side*3,"minecraft:air");
+        }
+        Draw.box(l,-12,deck+7,-1,-10,deck+11,1,"minecraft:red_terracotta");
+        Draw.box(l,-12,deck+10,-1,-10,deck+10,1,"minecraft:white_terracotta");
+        Draw.box(l,-12,deck+12,-1,-10,deck+12,1,"minecraft:black_terracotta");
+        for (int x : new int[]{-21,16}) {
+            Draw.box(l,x,deck-1,0,x+1,deck+13,1,"minecraft:stripped_dark_oak_wood");
+            Draw.box(l,x,deck+9,-4,x+1,deck+9,4,"minecraft:stripped_spruce_wood");
+            Draw.box(l,x,deck+13,0,x+1,deck+13,1,"minecraft:ochre_froglight");
+        }
+        for (int x : new int[]{0,2,6,8}) {
+            Draw.box(l,x,deck-2,-4,x,deck+2,-4,"minecraft:waxed_exposed_copper");
+            Draw.box(l,x,deck+1,4,x,deck+4,4,"minecraft:waxed_weathered_copper");
+        }
+        Draw.box(l,10,deck+1,0,13,deck+2,2,"minecraft:barrel");
+        Draw.box(l,19,deck,-2,21,deck+1,0,"minecraft:dark_oak_planks");
         Draw.stamp(s.out, l, cx, cz, angle);
     }
 }
