@@ -19,6 +19,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.server.ServerLoadEvent;
+import org.bukkit.plugin.Plugin;
 import ro.nibiru.events.api.fixture.Fixture;
 
 /**
@@ -38,6 +40,8 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     private final Map<String, DummyTracker> trackers = new HashMap<>();
     private final Map<String, World> worlds = new HashMap<>();
     private final Set<String> missing = new HashSet<>();
+    /** Placements whose model BetterModel hadn't loaded yet (it loads models after our plugin starts). */
+    private final Map<String, Map.Entry<String, Location>> pending = new HashMap<>();
 
     public BetterModelRigs(Logger logger) {
         this.logger = logger;
@@ -55,11 +59,13 @@ public final class BetterModelRigs implements FixtureModels, Listener {
             DummyTracker created = BetterModel.model(model)
                     .map(renderer -> renderer.create(BukkitAdapter.adapt(at))).orElse(null);
             if (created == null) {
+                pending.put(id, Map.entry(model, at.clone()));
                 if (missing.add(model)) {
-                    logger.warning("BetterModel: lipsește modelul " + model + " pentru " + id);
+                    logger.info("BetterModel: modelul " + model + " (" + id + ") nu e încă încărcat; reîncerc după pornire.");
                 }
                 return;
             }
+            pending.remove(id);
             trackers.put(id, created);
             worlds.put(id, at.getWorld());
             created.animate("idle", LOOP);
@@ -67,6 +73,35 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         } catch (RuntimeException | LinkageError e) {
             remove(id);
             logger.warning("BetterModel: nu pot afișa " + id + " (" + e + ")");
+        }
+    }
+
+    /**
+     * BetterModel finishes loading its models after the server starts, so pieces placed during our enable are retried
+     * then: every 2 seconds for up to 30 seconds, until every model is found.
+     */
+    @EventHandler
+    public void serverLoaded(ServerLoadEvent event) {
+        Plugin plugin = org.bukkit.Bukkit.getPluginManager().getPlugin("NibiruEvents");
+        if (plugin == null || pending.isEmpty()) {
+            return;
+        }
+        int[] tries = {0};
+        org.bukkit.Bukkit.getScheduler().runTaskTimer(plugin, task -> {
+            retryPending();
+            if (pending.isEmpty() || ++tries[0] >= 15) {
+                pending.forEach((id, entry) -> logger.warning("BetterModel: lipsește modelul " + entry.getKey() + " pentru " + id));
+                task.cancel();
+            }
+        }, 40L, 40L);
+    }
+
+    /** Places every pending piece whose model BetterModel knows now. */
+    public void retryPending() {
+        for (Map.Entry<String, Map.Entry<String, Location>> e : Map.copyOf(pending).entrySet()) {
+            if (BetterModel.model(e.getValue().getKey()).isPresent()) {
+                place(e.getKey(), e.getValue().getKey(), e.getValue().getValue());
+            }
         }
     }
 
@@ -146,6 +181,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     @Override
     public void remove(String fixtureId) {
         worlds.remove(fixtureId);
+        pending.remove(fixtureId);
         DummyTracker tracker = trackers.remove(fixtureId);
         if (tracker != null) {
             tracker.close();
@@ -158,6 +194,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         trackers.clear();
         worlds.clear();
         missing.clear();
+        pending.clear();
     }
 
     @Override

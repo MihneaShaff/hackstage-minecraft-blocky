@@ -6,6 +6,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 17:12 — Everything is live on the server: new stage, big effects, living zones, points 🚀
+- **The new Arena A stage is built in the world:**
+  - deck with an LED edge, truss arch, animated LED wall, side screens, speakers and a DJ booth;
+  - the old blocks are saved, and /ne stage restore puts them back.
+- **The new effects are on**, with all the new textures in the server pack: flames, lasers, CO2, confetti, streamers, haze, water and sparks. Try /ne show play mega-demo or /ne console.
+- **Living zones, LED screens, brand stands with games, NIBIRU points** and the points counter are all live.
+  - **Rejoin the server** to download the new texture pack. Without it, the effects and the stage look wrong.
+- A full server backup was taken first (see [docs/SERVER.md](docs/SERVER.md)).
 ### 17:02 — Much bigger stage effects: real flames, layered lasers, CO2, confetti, streamers, haze, water, sparks 🔥
 - **The effects now look like a real festival stage**, inspired by what stage-effect mods do, but built for normal Minecraft (no mods needed):
   - **Flames:** tall animated columns in 6 colours (orange, blue, green, purple, pink, white-hot) that flicker and end in a smoke puff.
@@ -71,6 +79,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Previews: [`references/renders/ui-v2/`](references/renders/ui-v2/) and [`models/`](models/).
 
 ![Welcome page](references/renders/ui-v2/welcome.png)
+
 ### 16:00 — The stage FX textures are in the server texture pack 🎨
 - The server's texture pack now also has our effects: laser beams, light cones, light lenses, the CO2 cloud, the flame and smoke sprites, and the stage sounds. Players get the new pack the next time they join (or with `/nibiru pack send`).
 - Before the change: a backup of the core and events settings (`backup-pre-pack-…tar.gz` in the server folder). The server was restarted afterwards and started cleanly.
