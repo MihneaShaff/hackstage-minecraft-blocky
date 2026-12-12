@@ -8,6 +8,9 @@ website: https://github.com/MihneaShaff/hackstage-minecraft-blocky
 softdepend: [NibiruCore, BetterModel, ItemsAdder]
 
 permissions:
+  nibiru.events.artist:
+    description: Backstage gate and artist village access.
+    default: false
   nibiru.events.vip:
     description: Entry to the two Arena A VIP lounges.
     default: false

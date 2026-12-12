@@ -20,6 +20,10 @@ In `stage.yml`, `stage.hide-site-title` defaults to `true`. Build and reload of 
 4. For a different custom layout, merge the [stage plan](../plugins/nibiru-events/plugin/src/main/resources/stage.yml), new anchors, arrays, screens and track metadata yourself, preserving `stage.built`. Run `/ne reload`, check `/ne anchor list` for core overrides and run `/ne stage build`. Loading YAML alone never rebuilds the blocks.
 5. Check `/ne stage status` for phase progress, footprint count, backup and model count. Wait until idle before reloading or pasting. Use `/ne stage respawn` to refresh scenery and controls. After a site paste run **build** again. Use `/ne stage restore` to recover the original blocks, including the generator's block delay towers and bar rows ([Plaza delay towers](#plaza-delay-towers)). This also removes the two IMAG displays, interactive controls, chase and 34 expansion fixture bodies. The original 30 bodies stay mounted.
 
+## Backstage access
+
+Build the independent [backstage overlay](BACKSTAGE.md) after the stage. Its stairs meet the two outer deck edges at Y 85, Z 148 to 150. The rear wall and fireworks remain intact. Restore backstage first to avoid leaving elevated approaches to an absent deck.
+
 ## Inclusive world bounds
 
 | Area | Min X Y Z | Max X Y Z | Blocks | Added to union |

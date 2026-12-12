@@ -29,3 +29,19 @@ vip-east:
     beats:
       - {at: 0s, npc: security, anim: nod}
       - {at: 8s, npc: bartender, anim: swing}
+backstage-gate:
+  center: backstage
+  npcs:
+    security: {skin: security_1, model: wide, item: minecraft:paper, offset: [-2, 0, -4], look-at: [0, 1.6, -5], talk: ["Permisul, te rog! Click dreapta pe grilaj pentru acces."]}
+    manager: {skin: staff_1, model: wide, offset: [8, 0, 9], look-at: [4, 1.6, 9], talk: ["La capatul aleii urci pe scari. Intrarea pe scena e la stanga."]}
+backstage-village:
+  center: artist_village
+  npcs:
+    runner: {skin: staff_2, model: slim, item: minecraft:glass_bottle, offset: [-4, 0, 0], look-at: [-4, 1.6, 4], talk: ["Aduc apa la cabine. Gasesti fructe si la catering, spre est."]}
+    kito: {skin: dj_1, model: slim, offset: [0, 0, 8], look-at: [0, 1.6, 2], name: Kito, show-name: true, talk: ["Mai am cinci minute pana la proba de sunet!"]}
+    vela: {skin: teen_1, model: wide, offset: [-10, 0, 8], look-at: [-10, 1.6, 2], name: Vela, show-name: true, talk: ["Ne vedem la apus pe scena!"]}
+  scene:
+    every: 16s
+    beats:
+      - {at: 2s, npc: runner, anim: wave}
+      - {at: 5s, npc: kito, anim: nod}
