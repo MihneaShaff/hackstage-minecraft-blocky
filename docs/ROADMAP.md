@@ -27,8 +27,8 @@ Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is 
 ## Phase 3 — life inside Nibiru (next)
 - Minigames that fit the festival (ideas: crowd-surf parkour, DJ rhythm game, Ferris-wheel ride, beach volleyball, padel, zipline, roller rink, planet scavenger hunt).
 - Food and drink: food-corner stalls with custom items (shaorma, pizza, langoși, churros, drinks), plus an economy for festival tokens.
-- 🟡 Menus and event bar (`plugins/nibiru-ui`): built and tested locally, not on the server yet. Next: final times and stages for the parody line-up in `festival.yml`,
-  a place to host the pack, and a link to NibiruEvents so Backstage's Start also starts the show.
+- ✅ Menus and event bar (`plugins/nibiru-ui`): live since 2026-12-12. Next: final times and stages for the parody line-up in `festival.yml`,
+  and a link to NibiruEvents so Backstage's Start also starts the show.
 - Events: scheduled concerts with light shows at the stages.
 
 ## Open decisions

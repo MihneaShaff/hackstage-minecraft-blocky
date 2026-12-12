@@ -6,7 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
-### 15:15 — NEBUNIRU gets its own menus: welcome window, live map, programme, passport 🪐
+### 15:15 — The menus are live on the server 🎉
+- Join and you get the **welcome window**; `/menu` or **G** opens the main menu. Say **yes** to the texture pack for the full look (without it, the menus are plain text).
+- Core 0.4.0 went live too, with all 12 teleports moved over. Full backup taken first.
+- Checked on the server: all 248 screens build, every teleport lands safely, and the textures download.
+
+### 15:10 — NEBUNIRU gets its own menus: welcome window, live map, programme, passport 🪐
 - **First join:** a "Welcome to NEBUNIRU WORLD" window with the planet mascot, and buttons for the tour, the programme, the map and the passport.
 - **Main menu** (`/menu`, or the **G** key):
   - **Programme:** what is live, what is next, "take me there", and a reminder 10 minutes before a show.
@@ -17,7 +22,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **For organizers:** a hidden **Backstage** menu to start, stop or shift a show and to announce to everyone.
 - Everything is in **Romanian and English** and works on 26.4 without mods.
 - **The line-up is a caricature**, like the logos: *Wiz Cafealifa* (yoga after the third coffee), *Playboi Cărți* (giant chess), *Tigaia* (rap off the grill), *Don Tolănit* (sunset in the Ferris wheel), *Lil Auzi?* (silent disco), *A$AP Imediat*, headliner **50 de Bani**, and the after-party with *Bad Bunica*. All names are invented. **Times and stages are placeholders** until the team picks them.
-- Tested on a copy of our world: all 248 screens build and all 20 teleports land safely. It is **not on the server yet**: it goes live with Core 0.4.0 at the next restart, and the textures need a host.
+- Tested on a copy of our world: all 248 screens build and all 20 teleports land safely.
 - Previews: [`references/renders/ui-v1/`](references/renders/ui-v1/). Plugin: [`plugins/nibiru-ui/`](plugins/nibiru-ui/).
 
 ![Main menu](references/renders/ui-v1/hub.en.png)
