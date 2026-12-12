@@ -2,7 +2,7 @@
 # Remote tests: runs Gradle, the test server and the Minecraft client on the host [REDACTED], never on the Mac.
 #   rt sh '<command>'      sync this worktree up, run the command there (same paths), sync new files back
 #   rt rig up [26.3]       start test server + client (software OpenGL) from a clean copy; waits until you are in the world
-#   rt rig down            stop both and free the slot (2 slots for everybody)
+#   rt rig down            stop both and free the slot (3 slots for everybody)
 #   rt srv '<command>'     type a command in the test server console, prints the new log lines
 #   rt c '<query>' ...     talk to the client (state, look, use, attack, cmd, size, shot <file> ...)
 #   rt shot <local.png>    screenshot of the client, copied here
