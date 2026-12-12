@@ -1,0 +1,31 @@
+# Only registered while the corresponding overlay is open.
+central-booth:
+  center: central_front
+  npcs:
+    dj: {skin: dj_1, model: slim, offset: [0, 1, -7], look-at: [0, 2, 8], talk: ["Cum se aude in spate?"]}
+    steward: {skin: security_1, model: wide, offset: [-8, -2, 6], look-at: [0, 0, 12], talk: ["Pastrati scarile libere, va rog."]}
+  scene:
+    every: 14s
+    beats:
+      - {at: 1s, npc: dj, anim: swing}
+      - {at: 7s, npc: dj, anim: wave, say: "Buna seara, Nibiru!"}
+vip-west:
+  center: vip_west
+  npcs:
+    bartender: {skin: bartender_1, model: slim, item: minecraft:glass_bottle, offset: [-1, 0, 0], path: [[1, 0, 0]], look-at: [0, 1.6, -3], talk: ["Alege o bautura de la bar!"]}
+    security: {skin: security_1, model: wide, item: minecraft:paper, offset: [-2, -4, 10], look-at: [0, -2.4, 14], talk: ["Bratara VIP, te rog. Rampa e langa scari."]}
+  scene:
+    every: 18s
+    beats:
+      - {at: 0s, npc: security, anim: nod}
+      - {at: 8s, npc: bartender, anim: swing}
+vip-east:
+  center: vip_east
+  npcs:
+    bartender: {skin: bartender_1, model: slim, item: minecraft:glass_bottle, offset: [-1, 0, 0], path: [[1, 0, 0]], look-at: [0, 1.6, -3], talk: ["Alege o bautura de la bar!"]}
+    security: {skin: security_1, model: wide, item: minecraft:paper, offset: [-2, -4, 10], look-at: [0, -2.4, 14], talk: ["Bratara VIP, te rog. Rampa e langa scari."]}
+  scene:
+    every: 18s
+    beats:
+      - {at: 0s, npc: security, anim: nod}
+      - {at: 8s, npc: bartender, anim: swing}

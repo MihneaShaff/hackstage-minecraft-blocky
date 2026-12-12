@@ -316,7 +316,12 @@ class StageTest {
         assertEquals(30, ids.size());
         assertTrue(ids.contains("heads-1"));
         service.stageBuilt(true);
-        assertEquals(132, service.all().size());
+        assertEquals(138, service.all().size());
+        service.centralBuilt(true);
+        assertEquals(70, ids.size());
+        assertEquals(6, service.resolve("central-rig").size());
+        service.centralBuilt(false);
+        assertEquals(64, ids.size());
         assertTrue(service.groups().containsAll(List.of("top", "bottom", "towers", "runway", "pit", "foh")));
         var anchors = resource("zones.yml");
         for (var f : service.all()) assertTrue(anchors.contains("anchors." + f.anchor()));

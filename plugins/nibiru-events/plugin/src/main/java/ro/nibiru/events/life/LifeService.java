@@ -90,6 +90,8 @@ public final class LifeService implements Listener {
         final Map<String, Mannequin> npcs = new LinkedHashMap<>();
         final Set<UUID> inside = new HashSet<>();
         final Map<UUID, Bubble> bubbles = new HashMap<>();
+        final Map<String, Route> routes = new HashMap<>();
+        final Map<UUID, Long> greeting = new HashMap<>();
         Location center;
         double sceneStart;
         double lastSceneTime = -1;
@@ -107,9 +109,30 @@ public final class LifeService implements Listener {
 
     // ------------------------------------------------------------------ load / save
 
+    private final Set<String> venueAreas = new HashSet<>();
+
+    public boolean isVenue(String id) { return venueAreas.contains(id); }
+
+    public void venue(String id, ConfigurationSection config) {
+        if (areas.containsKey(id)) return;
+        areas.put(id, LifeSpec.area(id, config));
+        live.put(id, new Live());
+        venueAreas.add(id);
+    }
+
+    public void closeVenue(String name) {
+        for (String id : Set.copyOf(venueAreas)) if (id.startsWith(name + "-")) {
+            var state = live.remove(id);
+            if (state != null) despawn(state);
+            areas.remove(id);
+            venueAreas.remove(id);
+        }
+    }
+
     public void load(File file, File seenFile) {
         despawnAll();
         areas.clear();
+        venueAreas.clear();
         live.clear();
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         ConfigurationSection settings = yaml.getConfigurationSection("settings");
@@ -223,10 +246,11 @@ public final class LifeService implements Listener {
                 presence(area, state, now);
             }
             if (state.spawned) {
+                walk(state);
                 scene(area, state, now);
                 if (ticks % 10 == 0) {
                     proximityIntro(area, state);
-                    lookAround(state);
+                    lookAround(area, state);
                 }
             }
             state.bubbles.values().removeIf(b -> b.update(ticks));
@@ -254,27 +278,39 @@ public final class LifeService implements Listener {
             return;
         }
         boolean wanted = Props.anyPlayerNear(center.get(), area.viewDistance()) && Props.loaded(center.get());
-        state.npcs.values().removeIf(npc -> !npc.isValid());
-        if (wanted && (!state.spawned || state.npcs.size() < area.npcs().size())) {
-            despawn(state);
-            state.center = center.get();
-            for (LifeSpec.Npc npc : area.npcs().values()) {
+        if (wanted) {
+            if (!state.spawned) {
+                state.center = center.get();
+                state.spawned = true;
+                state.sceneStart = now;
+                state.lastSceneTime = -1;
+            }
+            for (LifeSpec.Npc spec : area.npcs().values()) {
+                Mannequin current = state.npcs.get(spec.id());
+                if (current != null && current.isValid()) {
+                    if (!current.isOnGround() && Math.abs(current.getVelocity().getY()) > .001
+                            && current.getVelocity().getY() > -.65) continue;
+                    if (Walkable.valid(current.getLocation())) continue;
+                    current.remove();
+                }
+                state.npcs.remove(spec.id());
+                state.routes.remove(spec.id());
                 try {
-                    state.npcs.put(npc.id(), spawn(npc, state.center));
+                    Walkable.near(Frames.offset(state.center, spec.offset()), at -> state.npcs.values().stream()
+                            .noneMatch(other -> other.getLocation().distanceSquared(at) < .81)).ifPresent(at -> {
+                        state.npcs.put(spec.id(), spawn(spec, state.center, at));
+                        if (!spec.path().isEmpty()) state.routes.put(spec.id(), new Route(at, spec, state.center));
+                    });
                 } catch (RuntimeException e) {
-                    logger.warning("NPC '" + npc.id() + "' (" + area.id() + ") nu a putut aparea: " + e.getMessage());
+                    logger.warning(area.id() + "/" + spec.id() + ": " + e.getMessage());
                 }
             }
-            state.spawned = true;
-            state.sceneStart = now;
-            state.lastSceneTime = -1;
         } else if (!wanted && state.spawned) {
             despawn(state);
         }
     }
 
-    private Mannequin spawn(LifeSpec.Npc spec, Location center) {
-        Location at = Frames.offset(center, spec.offset());
+    private Mannequin spawn(LifeSpec.Npc spec, Location center, Location at) {
         Location look = spec.lookAt() != null ? Frames.offset(center, spec.lookAt())
                 : Frames.offset(center, 0, at.getY() - center.getY() + 1.6, 0);
         at = Frames.lookingAt(at, look);
@@ -335,6 +371,8 @@ public final class LifeService implements Listener {
     private void despawn(Live state) {
         state.npcs.values().forEach(Entity::remove);
         state.npcs.clear();
+        state.routes.clear();
+        state.greeting.clear();
         state.bubbles.values().forEach(b -> b.display.remove());
         state.bubbles.clear();
         state.spawned = false;
@@ -429,6 +467,7 @@ public final class LifeService implements Listener {
         String wrapped = BubbleLayout.wrap(plain);
         var line = Text.mm(plain.equals(wrapped) ? text : Text.escape(wrapped));
         if (old != null && old.display.isValid()) {
+            for (Player viewer : Props.playersNear(npc.getLocation(), 32)) viewer.showEntity(plugin, old.display);
             old.display.text(line);
             Bubble.fade(old.display, true);
             state.bubbles.put(id, new Bubble(npc, old.display, old.spot, ticks));
@@ -438,6 +477,7 @@ public final class LifeService implements Listener {
         at.setY(BubbleLayout.bottom(at.getX(), at.getY(), at.getZ(),
                 state.bubbles.values().stream().map(Bubble::spot).toList()));
         TextDisplay bubble = at.getWorld().spawn(at, TextDisplay.class, d -> {
+            d.setVisibleByDefault(false);
             d.text(line);
             d.setBillboard(Display.Billboard.CENTER);
             var transform = d.getTransformation();
@@ -450,6 +490,7 @@ public final class LifeService implements Listener {
             d.setViewRange(0.4f);
             Props.tag(d, OWNER);
         });
+        for (Player viewer : Props.playersNear(at, 32)) viewer.showEntity(plugin, bubble);
         state.bubbles.put(id, new Bubble(npc, bubble,
                 new BubbleLayout.Spot(at.getX(), at.getY(), at.getZ()), ticks));
     }
@@ -480,21 +521,81 @@ public final class LifeService implements Listener {
         }
     }
 
-    /** Idle NPCs turn their heads to a player standing close by. */
-    private static void lookAround(Live state) {
-        for (Mannequin npc : state.npcs.values()) {
-            if (npc.getPose() != Pose.STANDING) {
-                continue;
-            }
-            List<Player> near = Props.playersNear(npc.getLocation(), 6);
-            if (near.isEmpty() || ThreadLocalRandom.current().nextInt(3) != 0) {
-                continue;
-            }
-            Location eye = npc.getEyeLocation();
-            Vector dir = near.getFirst().getEyeLocation().toVector().subtract(eye.toVector());
-            Location turned = eye.clone().setDirection(dir);
-            npc.setRotation(turned.getYaw(), Math.max(-30, Math.min(30, turned.getPitch())));
+    private static final class Route {
+        final List<Location> stops = new java.util.ArrayList<>();
+        int next = 1;
+        long waitUntil;
+
+        Route(Location home, LifeSpec.Npc spec, Location center) {
+            stops.add(home);
+            spec.path().forEach(offset -> stops.add(Frames.offset(center, offset)));
         }
+    }
+
+    private void walk(Live state) {
+        state.routes.forEach((key, route) -> {
+            Mannequin npc = state.npcs.get(key);
+            if (!npc.isValid() || ticks < route.waitUntil || state.bubbles.containsKey(npc.getUniqueId())) return;
+            Location here = npc.getLocation(), target = route.stops.get(route.next);
+            if (here.distanceSquared(target) < .001) {
+                route.next = (route.next + 1) % route.stops.size();
+                route.waitUntil = ticks + 60;
+                return;
+            }
+            Vector step = target.toVector().subtract(here.toVector());
+            if (step.lengthSquared() > 64 || Math.abs(step.getY()) > .001) return;
+            Location to = here.clone().setDirection(step);
+            to.add(step.multiply(Math.min(1, .14 / step.length())));
+            if (Walkable.segment(here, to) && state.npcs.values().stream().noneMatch(other ->
+                    other != npc && other.getLocation().distanceSquared(to) < .81)) npc.teleport(to);
+        });
+    }
+
+    public List<String> check() {
+        var issues = new java.util.ArrayList<String>();
+        for (var area : areas.values()) {
+            Location center = center(area).orElse(null);
+            if (center == null) {
+                issues.add(area.id() + " - lipseste centrul");
+                continue;
+            }
+            for (var spec : area.npcs().values()) {
+                String id = area.id() + "/" + spec.id();
+                Location home = Frames.offset(center, spec.offset());
+                if (!Walkable.valid(home)) issues.add(id + " - bloc invalid " + home.toVector());
+                var npc = live.get(area.id()).npcs.get(spec.id());
+                if (npc != null && npc.isValid() && (npc.isOnGround() || Math.abs(npc.getVelocity().getY()) < .001)
+                        && !Walkable.valid(npc.getLocation()))
+                    issues.add(id + " - pozitie activa invalida " + npc.getLocation().toVector());
+                var stops = new Route(home, spec, center).stops;
+                for (int i=1; i<=spec.path().size()+1 && stops.size()>1; i++) {
+                    if (!Walkable.segment(stops.get(i-1), stops.get(i % stops.size())))
+                        issues.add(id + " - traseu blocat " + i);
+                }
+            }
+        }
+        return issues;
+    }
+
+    private void lookAround(LifeSpec.Area area, Live state) {
+        state.npcs.forEach((key, npc) -> {
+            if (!npc.isValid() || npc.getPose() != Pose.STANDING) return;
+            Location eye = npc.getEyeLocation();
+            var guest = Props.playersNear(eye, 4).stream().filter(p -> p.getGameMode() != GameMode.SPECTATOR
+                    && npc.hasLineOfSight(p)).min(java.util.Comparator.comparingDouble(p -> eye.distanceSquared(p.getLocation())));
+            var spec = area.npcs().get(key);
+            if (guest.isEmpty() && state.routes.containsKey(key)) return;
+            Location target = guest.map(Player::getEyeLocation).orElseGet(() ->
+                    spec.lookAt() == null ? state.center.clone().add(0,1.6,0) : Frames.offset(state.center, spec.lookAt()));
+            Location turned = Frames.lookingAt(eye, target);
+            npc.setRotation(turned.getYaw(), Math.clamp(turned.getPitch(), -30f, 30f));
+            UUID id = npc.getUniqueId();
+            if (guest.isPresent() && !spec.talk().isEmpty() && !state.bubbles.containsKey(id)
+                    && ticks >= state.greeting.getOrDefault(id, 0L)) {
+                say(state, npc, spec.talk().getFirst());
+                state.greeting.put(id, ticks + 600);
+            }
+        });
     }
 
     // ------------------------------------------------------------------ intros
@@ -530,7 +631,7 @@ public final class LifeService implements Listener {
 
     private void maybeIntro(Player player, LifeSpec.Area area) {
         LifeSpec.Intro intro = area.intro();
-        if (!introsEnabled || !intro.enabled() || optOut.contains(player.getUniqueId()) || intros.isRunning(player)) {
+        if (player.isInsideVehicle() || !introsEnabled || !intro.enabled() || optOut.contains(player.getUniqueId()) || intros.isRunning(player)) {
             return;
         }
         if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {

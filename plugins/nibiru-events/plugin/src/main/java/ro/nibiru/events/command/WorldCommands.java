@@ -68,6 +68,12 @@ final class WorldCommands {
 
         root.then(Commands.literal("life").requires(this::isAdmin)
                 .then(Commands.literal("list").executes(this::lifeList))
+                .then(Commands.literal("check").executes(ctx -> {
+                    var issues = plugin.life().check();
+                    issues.forEach(issue -> reply(ctx, "<gold>" + Text.escape(issue) + "</gold>"));
+                    reply(ctx, "Probleme NPC: " + issues.size());
+                    return 1;
+                }))
                 .then(Commands.literal("intro")
                         .then(Commands.argument("area", StringArgumentType.word())
                                 .suggests(suggest(this::areaIds))
@@ -132,7 +138,7 @@ final class WorldCommands {
         sender.sendMessage(Text.mm("<gray>/ne hud on|off</gray> <dark_gray>-</dark_gray> contorul de puncte din dreapta sus"));
         sender.sendMessage(Text.mm("<gray>/ne intro on|off</gray> <dark_gray>-</dark_gray> animatiile de intrare in zone"));
         if (sender.hasPermission(ADMIN)) {
-            sender.sendMessage(Text.mm("<gray>/ne life list|intro|place|respawn</gray> <dark_gray>-</dark_gray> zone vii, NPC-uri"));
+            sender.sendMessage(Text.mm("<gray>/ne life list|check|intro|place|respawn</gray> <dark_gray>-</dark_gray> zone vii, NPC-uri"));
             sender.sendMessage(Text.mm("<gray>/ne screen list|next|flash|text</gray> <dark_gray>-</dark_gray> ecrane LED"));
             sender.sendMessage(Text.mm("<gray>/ne activation list|test|reset</gray> <dark_gray>-</dark_gray> activari de brand"));
             sender.sendMessage(Text.mm("<gray>/ne puncte give|export</gray> <dark_gray>-</dark_gray> administrare puncte"));
@@ -272,19 +278,20 @@ final class WorldCommands {
             reply(ctx, "<red>Zona nu are pozitie (ancora sau 'at').</red>");
             return 0;
         }
-        File file = new File(plugin.getDataFolder(), "life.yml");
+        boolean venue = plugin.life().isVenue(areaId);
+        File file = new File(plugin.getDataFolder(), venue ? "venue-staff.yml" : "life.yml");
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
-        String base = "areas." + areaId + ".npcs." + npcId;
+        String base = (venue ? "" : "areas.") + areaId + ".npcs." + npcId;
         yaml.set(base + ".offset", toList(offset.get()));
         yaml.set(base + ".look-at", toList(lookAt.orElse(offset.get())));
         try {
             yaml.save(file);
         } catch (IOException e) {
-            reply(ctx, "<red>Nu am putut salva life.yml: " + Text.escape(e.getMessage()) + "</red>");
+            reply(ctx, "<red>Nu am putut salva " + file.getName() + ": " + Text.escape(e.getMessage()) + "</red>");
             return 0;
         }
         plugin.reloadContent();
-        reply(ctx, "<green>" + npcId + " mutat la " + toList(offset.get()) + " in " + areaId + ". Salvat in life.yml.</green>");
+        reply(ctx, "<green>" + npcId + " mutat la " + toList(offset.get()) + " in " + areaId + ". Salvat in " + file.getName() + ".</green>");
         return Command.SINGLE_SUCCESS;
     }
 

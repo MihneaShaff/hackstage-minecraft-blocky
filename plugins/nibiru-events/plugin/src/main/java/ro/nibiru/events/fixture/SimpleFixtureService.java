@@ -58,17 +58,29 @@ public final class SimpleFixtureService implements FixtureService {
     private final Map<FixtureType, FixtureDriver> drivers = new EnumMap<>(FixtureType.class);
     private final Set<String> warned = new HashSet<>();
     private boolean stageBuilt;
+    private boolean centralBuilt;
 
     // Keep the original rig usable independently. Only the expansion needs the new mounting points.
     private boolean mounted(Fixture fixture) {
+        if (Boolean.TRUE.equals(fixture.defaults().get("central-only"))) return centralBuilt;
         return stageBuilt || !Boolean.TRUE.equals(fixture.defaults().get("stage-only"));
     }
 
     public void stageBuilt(boolean built) {
         if (stageBuilt == built) return;
         stageBuilt = built;
+        mount("stage-only", built);
+    }
+
+    public void centralBuilt(boolean built) {
+        if (centralBuilt == built) return;
+        centralBuilt = built;
+        mount("central-only", built);
+    }
+
+    private void mount(String flag, boolean built) {
         for (Fixture fixture : fixtures.values()) {
-            if (!Boolean.TRUE.equals(fixture.defaults().get("stage-only"))) continue;
+            if (!Boolean.TRUE.equals(fixture.defaults().get(flag))) continue;
             if (!built) {
                 runtime.stop(fixture.id());
                 var driver = drivers.get(fixture.type());
@@ -108,6 +120,7 @@ public final class SimpleFixtureService implements FixtureService {
         blackout();
         models.closeAll();
         stageBuilt = false;
+        centralBuilt = false;
         fixtures.clear();
         groups.clear();
         warned.clear();
