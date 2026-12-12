@@ -33,6 +33,13 @@ final class Restaurant {
         world.boxes.add("\""+id+"."+name+"\":["+(cx-w)+","+(80+h)+","+min(z(a),z(b))+","+
                 (cx+w)+","+(80+top)+","+max(z(a),z(b))+"]");
     }
+    String post() {
+        return switch (wood) {
+            case "bamboo" -> "stripped_bamboo_block";
+            case "crimson", "warped" -> "stripped_"+wood+"_hyphae";
+            default -> "stripped_"+wood+"_wood";
+        };
+    }
     String stair(String type,int direction) {
         return type+"_stairs[facing="+facing(direction)+",half=bottom,shape=straight]";
     }
@@ -46,6 +53,7 @@ final class Restaurant {
         switch(id) {
             case "minedonalds" -> arches();
             case "kmc" -> bucket();
+            case "taco_bloc" -> cantina();
             case "subwai" -> train();
             case "pizza_hat" -> fedora();
             case "burger_king_kong" -> jungle();
@@ -59,6 +67,7 @@ final class Restaurant {
             case "burger_king_kong" -> min(15,10+edge);
             case "pizza_hat" -> min(14,8+edge);
             case "subwai" -> d<3 || d>23 ? 13 : 14;
+            case "taco_bloc" -> min(14,11+edge/2);
             default -> min(14,12+edge);
         };
     }
@@ -81,7 +90,7 @@ final class Restaurant {
                         if(frame) {
                             int i = d%26==0 ? u : u+Integer.signum(u);
                             int j = d==0 ? -1 : d==26 ? 27 : d;
-                            fill(i,0,j,i,5,j,"stripped_"+wood+"_wood");
+                            fill(i,0,j,i,5,j,post());
                             p(i,1,j,trim); p(i,4,j,L);
                         }
                     }
@@ -230,7 +239,7 @@ final class Restaurant {
                     (d+i/4)%3==0 ? "bamboo_mosaic" : "birch_planks");
         for(int side:new int[]{-1,1}) {
             for(int i=4;i<=15;i++) {
-                p(side*i,0,-11,i%4==0 ? L : "stripped_"+wood+"_wood");
+                p(side*i,0,-11,i%4==0 ? L : post());
                 p(side*i,1,-11,i%4==0 ? "potted_cornflower" : LEAF);
             }
             fill(side*16,0,-10,side*16,0,-3,wood+"_fence");
@@ -405,5 +414,39 @@ final class Restaurant {
             fill(i*12,10,12,i*12,10,18,trim);
         }
         model(id+"_mascot",0,10,-1);
+    }
+
+    void cantina() {
+        // Stepped adobe bell towers with open belfries and a pepper-shaped finial.
+        for(int side:new int[]{-1,1}) {
+            int u=side*10;
+            for(int y=6;y<=18;y++) {
+                int r=y<12 ? 3 : y<17 ? 2 : 1;
+                for(int i=-r;i<=r;i++) for(int j=-r;j<=r;j++) {
+                    if(y>=13 && y<=15 && (abs(i)!=r || abs(j)!=r)) continue;
+                    p(u+i,y,2+j,y==11 || y==16 ? trim : y==12 || y==17 ? "orange_terracotta" : base);
+                }
+            }
+            p(u,15,2,"iron_chain");
+            p(u,14,2,"bell[attachment=ceiling]");
+            p(u,19,2,L);
+            for(int d=7;d<=23;d+=4) {
+                int x=side*14;
+                fill(x,7,d,x,9,d,"pink_terracotta");
+                fill(x,10,d,x,10,d+2,base);
+                p(x,9,d+1,L);
+                p(x,10,d+3,trim);
+                p(x,8,d+2,"potted_cactus");
+                p(x,7,d+2,"terracotta");
+            }
+        }
+        for(int u=-7;u<=7;u++) {
+            int y=9+(7-abs(u))/2;
+            fill(u,7,0,u,y,1,"orange_terracotta");
+            p(u,y,-1,trim);
+            p(u,8,-1,u%2==0 ? L : base);
+            p(u,7,-1,"magenta_glazed_terracotta[facing="+facing((u+8)%4)+"]");
+        }
+        model(id+"_mascot",0,10,-2);
     }
 }

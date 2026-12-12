@@ -15,3 +15,4 @@ Each restaurant has three kiosks, four indoor tables, four on the street terrace
 | -30 278 | Burger King Kong, four palm turrets and a crowned gorilla |
 | 50 278 | Pizza Hat, curled brim and a moustached slice |
 | -70 278 | Subwai, elevated train with a sandwich conductor |
+| 90 278 | Taco Bloc, twin bell towers and a taco mariachi |

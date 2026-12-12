@@ -89,5 +89,22 @@ def sculpt(key,m,c):
         c(-29,77,-23,58,4,32,"ink")
         c(-24,81,-15,48,13,28,"main")
         c(-5,83,-17,10,8,2,"gold")
+    elif key=="taco_bloc":
+        # A taco mariachi with a striped sombrero and a pair of maracas.
+        c(-43,0,-13,86,42,26,"gold")
+        c(-39,42,-9,78,8,18,"cocoa")
+        for i in range(-3,4):
+            c(i*11-5,50,-10,10,5+3*(i%2),20,"red" if i%2 else "lime")
+        eyes(18,-13,16)
+        c(-11,7,-15,22,6,2,"ink")
+        c(-7,7,-16,14,3,1,"pink")
+        c(-51,58,-20,102,7,40,"trim")
+        c(-32,65,-17,64,5,34,"main")
+        c(-21,70,-14,42,16,28,"biscuit")
+        c(-22,73,-15,44,5,30,"teal")
+        for side in (-1,1):
+            c(side*55-3,3,-4,6,23,8,"cocoa",rotation=(0,0,-side*22.5))
+            c(side*60-9,23,-9,18,18,18,"main")
+            c(side*60-10,30,-10,20,5,20,"trim")
     else:
         raise ValueError(key)
