@@ -1,7 +1,7 @@
 # Zonele hartii Nibiru.
 # min/max = colturile opuse ale zonei, [x, y, z], inclusiv.
 #
-# Scena Beach, Please! e in Arena A (generata de NibiruCore: /nibiru gen site paste).
+# Scena Beach, Please! e in Arena A (generata de NibiruCore: /nebuniru gen site paste).
 # Marginea din fata a scenei e centrata la x=-17, z=128 si priveste spre nord (-Z), spre public.
 # Puntea scenei e la y=84 (artistii stau la y=85), corpul scenei intre z=128 si z=152.
 # Arena (scena + piata publicului) ocupa aproximativ x -100..70, z 30..175.

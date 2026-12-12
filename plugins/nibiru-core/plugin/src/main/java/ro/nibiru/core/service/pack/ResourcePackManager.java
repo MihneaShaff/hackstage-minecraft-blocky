@@ -138,7 +138,7 @@ public final class ResourcePackManager implements ResourcePackService, Listener 
             if (!warnedIncomplete) {
                 warnedIncomplete = true;
                 plugin.getLogger().info("resource-pack.mode is core but url/sha1 are not set: no pack sent "
-                        + "(build with /nibiru pack build, upload, then set url + sha1)");
+                        + "(build with /nebuniru pack build, upload, then set url + sha1)");
             }
             return false;
         }

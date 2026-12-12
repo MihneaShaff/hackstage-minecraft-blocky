@@ -25,10 +25,10 @@ areas:
       subtitle: "<gray>Bine ai venit! Arata biletul si intra.</gray>"
       lines:
         - {at: 1s, text: "<white>Bratara se scaneaza aici.</white>"}
-        - {at: 4s, text: "<gray>Harta si programul: </gray><white>/nibiru</white>"}
+        - {at: 4s, text: "<gray>Harta si programul: </gray><white>/nebuniru</white>"}
     npcs:
       directions: {skin: staff_2, model: slim, offset: [2, 0, 0], look-at: [0, 1.6, 6], item: "minecraft:map",
-                   talk: ["Spre arena? Urmeaza aleea mare.", "Gasesti harta in /nibiru."]}
+                   talk: ["Spre arena? Urmeaza aleea mare.", "Gasesti harta in /nebuniru."]}
       control-1: {skin: staff_1, model: wide, offset: [-3, 0, 18], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
                   talk: ["Bratara, te rog!", "Bine ai venit la NEBUNIRU!", "Fara sticla, fara umbrela. Si fara stres."]}
       control-2: {skin: staff_2, model: slim, offset: [3, 0, 18], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",

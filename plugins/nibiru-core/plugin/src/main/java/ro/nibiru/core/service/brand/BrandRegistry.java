@@ -28,7 +28,7 @@ import java.util.logging.Logger;
  */
 public final class BrandRegistry implements BrandService {
 
-    static final String HEADER = "# NibiruCore brands, shared by all modules. Edit here or with /nibiru brand.\n"
+    static final String HEADER = "# NibiruCore brands, shared by all modules. Edit here or with /nebuniru brand.\n"
             + "# color: #RRGGBB ; logo: optional resource-pack font glyph (e.g. \"\\uE000\").\n";
 
     private final Path file;

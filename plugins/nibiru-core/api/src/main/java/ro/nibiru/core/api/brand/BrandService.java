@@ -3,7 +3,7 @@ package ro.nibiru.core.api.brand;
 import java.util.List;
 import java.util.Optional;
 
-/** Brand registry ({@code plugins/NibiruCore/brands.yml}, editable with {@code /nibiru brand}). Main thread only. */
+/** Brand registry ({@code plugins/NibiruCore/brands.yml}, editable with {@code /nebuniru brand}). Main thread only. */
 public interface BrandService {
 
     Optional<Brand> get(String id);

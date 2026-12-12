@@ -23,7 +23,7 @@ import ro.nibiru.core.waypoint.WaypointCommand;
 import java.util.List;
 
 /**
- * NibiruCore: build helpers (/spawn, /wp, /fs, /nv, /bp, /nibiru gen), world setup, and the core API that modules
+ * NibiruCore: build helpers (/spawn, /wp, /fs, /nv, /bp, /nebuniru gen), world setup, and the core API that modules
  * build on ({@link NibiruCoreApi}, registered in the Bukkit ServicesManager).
  */
 public final class NibiruCore extends JavaPlugin {
@@ -53,9 +53,9 @@ public final class NibiruCore extends JavaPlugin {
         register("flyspeed", new FlySpeedCommand());
         register("wp", new WaypointCommand(core.points()));
         register("blueprint", new BlueprintCommand(this, blueprints));
-        // /nibiru is a Brigadier command so modules can add subcommands; rebuilt whenever Paper reloads commands.
+        // /nebuniru is a Brigadier command so modules can add subcommands; rebuilt whenever Paper reloads commands.
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
-                event.registrar().register(core.commandTree().build(), "NibiruCore info, admin and module commands", List.of()));
+                event.registrar().register(core.commandTree().build(), "NibiruCore info, admin and module commands", List.of("nibiru")));
 
         // Worlds loaded before this plugin enabled (the main world always is).
         for (World world : Bukkit.getWorlds()) {

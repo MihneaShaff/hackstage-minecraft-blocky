@@ -32,7 +32,7 @@ import ro.nibiru.events.zone.SimpleZoneService;
  *   <li><b>telemetry</b>: every analytics line is also sent to the core as {@code events.<name>};</li>
  *   <li><b>player data</b>: shows seen per player, in the core's namespace {@code events};</li>
  *   <li><b>resource pack</b>: the core owns the one server pack, so NibiruEvents stops sending its own;</li>
- *   <li><b>commands</b>: the whole {@code /ne} tree is also {@code /nibiru events ...}.</li>
+ *   <li><b>commands</b>: the whole {@code /ne} tree is also {@code /nebuniru events ...}.</li>
  * </ul>
  *
  * <p>Without NibiruCore none of this class is loaded and NibiruEvents runs on its own files. Only the
@@ -77,12 +77,12 @@ public final class EventsModule implements NibiruModule {
         try {
             api.commands().register(ID, plugin.command().tree(ID));
         } catch (RuntimeException e) {
-            plugin.getLogger().log(Level.WARNING, "/nibiru " + ID + " nu a putut fi inregistrat; /ne merge in continuare", e);
+            plugin.getLogger().log(Level.WARNING, "/nebuniru " + ID + " nu a putut fi inregistrat; /ne merge in continuare", e);
         }
         plugin.getLogger().info("Conectat la NibiruCore " + api.version() + " ca modulul '" + ID + "'.");
     }
 
-    /** {@code /nibiru reload}: the core reloads its points and zones first, then we re-read our YAML (and core:). */
+    /** {@code /nebuniru reload}: the core reloads its points and zones first, then we re-read our YAML (and core:). */
     @Override
     public void reload() {
         plugin.reloadContent();
@@ -90,7 +90,7 @@ public final class EventsModule implements NibiruModule {
 
     @Override
     public void disable() {
-        // The core removes our /nibiru subcommands itself. Everything else goes back to standalone mode.
+        // The core removes our /nebuniru subcommands itself. Everything else goes back to standalone mode.
         plugin.setAfterReload(null);
         plugin.zones().link(null, null);
         plugin.analytics().setForward(null);

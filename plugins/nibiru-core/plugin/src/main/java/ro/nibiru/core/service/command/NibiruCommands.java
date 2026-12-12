@@ -47,7 +47,7 @@ import static ro.nibiru.core.NibiruCore.msg;
 import static ro.nibiru.core.NibiruCore.raw;
 
 /**
- * The Brigadier {@code /nibiru} tree: legacy core subcommands (info, reload, anchor, gen), the service admin
+ * The Brigadier {@code /nebuniru} tree: legacy core subcommands (info, reload, anchor, gen), the service admin
  * subcommands (modules, zone, brand, pack) and every module subcommand. Rebuilt each time Paper reloads commands.
  */
 public final class NibiruCommands implements CommandService {
@@ -78,14 +78,14 @@ public final class NibiruCommands implements CommandService {
         Ids.require(moduleId, "module");
         String name = subcommand.getLiteral();
         Ids.require(name, "subcommand");
-        if (RESERVED.contains(name)) throw new IllegalArgumentException("/nibiru " + name + " is a core subcommand");
+        if (RESERVED.contains(name)) throw new IllegalArgumentException("/nebuniru " + name + " is a core subcommand");
         ModuleCommand existing = moduleCommands.get(name);
         if (existing != null && !existing.moduleId().equals(moduleId)) {
-            throw new IllegalArgumentException("/nibiru " + name + " is already registered by module " + existing.moduleId());
+            throw new IllegalArgumentException("/nebuniru " + name + " is already registered by module " + existing.moduleId());
         }
         moduleCommands.put(name, new ModuleCommand(moduleId, subcommand));
         if (built) {
-            plugin.getLogger().info("/nibiru " + name + " registered after start-up: available after /minecraft:reload or a restart");
+            plugin.getLogger().info("/nebuniru " + name + " registered after start-up: available after /minecraft:reload or a restart");
         }
     }
 
@@ -111,9 +111,9 @@ public final class NibiruCommands implements CommandService {
 
     // --- tree ---
 
-    /** Builds the whole {@code /nibiru} node. Called from the COMMANDS lifecycle event. */
+    /** Builds the whole {@code /nebuniru} node. Called from the COMMANDS lifecycle event. */
     public synchronized LiteralCommandNode<CommandSourceStack> build() {
-        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("nibiru")
+        LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("nebuniru")
                 .executes(ctx -> legacy(ctx, "info"))
                 .then(Commands.literal("info").executes(ctx -> legacy(ctx, "info")))
                 .then(Commands.literal("help").executes(ctx -> legacy(ctx, "info")))
@@ -128,7 +128,7 @@ public final class NibiruCommands implements CommandService {
             try {
                 root.then(c.node());
             } catch (RuntimeException e) {
-                plugin.getLogger().log(Level.SEVERE, "Could not add /nibiru " + c.node().getLiteral() + " of module " + c.moduleId(), e);
+                plugin.getLogger().log(Level.SEVERE, "Could not add /nebuniru " + c.node().getLiteral() + " of module " + c.moduleId(), e);
             }
         }
         built = true;
@@ -144,7 +144,7 @@ public final class NibiruCommands implements CommandService {
         return Command.SINGLE_SUCCESS;
     }
 
-    // /nibiru gen [args...] -> the existing generator command, unchanged
+    // /nebuniru gen [args...] -> the existing generator command, unchanged
     private LiteralArgumentBuilder<CommandSourceStack> gen() {
         return Commands.literal("gen").requires(admin())
                 .executes(ctx -> legacy(ctx, "gen"))
@@ -171,7 +171,7 @@ public final class NibiruCommands implements CommandService {
                         }));
     }
 
-    // /nibiru modules [reload <id>]
+    // /nebuniru modules [reload <id>]
     private LiteralArgumentBuilder<CommandSourceStack> modules() {
         return Commands.literal("modules")
                 .executes(ctx -> {
@@ -204,7 +204,7 @@ public final class NibiruCommands implements CommandService {
                                 })));
     }
 
-    // /nibiru zone ...
+    // /nebuniru zone ...
     private LiteralArgumentBuilder<CommandSourceStack> zone() {
         SuggestionProvider<CommandSourceStack> zoneIds = ids(() -> api.zones().list().stream().map(Zone::id).toList());
         return Commands.literal("zone")
@@ -257,7 +257,7 @@ public final class NibiruCommands implements CommandService {
                                 .executes(ctx -> editZone(ctx, z -> {
                                     String brand = StringArgumentType.getString(ctx, "brand").toLowerCase(Locale.ROOT);
                                     if (brand.equals("none")) return z.withBrand(null);
-                                    if (api.brands().get(brand).isEmpty()) throw new IllegalArgumentException("No brand " + brand + " (/nibiru brand set)");
+                                    if (api.brands().get(brand).isEmpty()) throw new IllegalArgumentException("No brand " + brand + " (/nebuniru brand set)");
                                     return z.withBrand(brand);
                                 })))))
                 .then(Commands.literal("priority").requires(admin()).then(Commands.argument("id", StringArgumentType.word()).suggests(zoneIds)
@@ -276,7 +276,7 @@ public final class NibiruCommands implements CommandService {
     private int zoneList(CommandSender s) {
         List<Zone> zones = api.zones().list();
         if (zones.isEmpty()) {
-            s.sendMessage(msg("<gray>No zones yet. <white>/nibiru zone define <id></white> (WorldEdit selection) or with two corners."));
+            s.sendMessage(msg("<gray>No zones yet. <white>/nebuniru zone define <id></white> (WorldEdit selection) or with two corners."));
             return 1;
         }
         s.sendMessage(msg("<gray>Zones (" + zones.size() + "):"));
@@ -333,12 +333,12 @@ public final class NibiruCommands implements CommandService {
     private int zoneDefineFromSelection(CommandContext<CommandSourceStack> ctx) {
         CommandSender s = ctx.getSource().getSender();
         if (!(s instanceof Player player)) {
-            s.sendMessage(msg("<red>From the console give two corners: /nibiru zone define <id> <x y z> <x y z>"));
+            s.sendMessage(msg("<red>From the console give two corners: /nebuniru zone define <id> <x y z> <x y z>"));
             return 1;
         }
         var pm = plugin.getServer().getPluginManager();
         if (!pm.isPluginEnabled("WorldEdit") && !pm.isPluginEnabled("FastAsyncWorldEdit")) {
-            s.sendMessage(msg("<red>No WorldEdit: give two corners, /nibiru zone define <id> <x y z> <x y z>"));
+            s.sendMessage(msg("<red>No WorldEdit: give two corners, /nebuniru zone define <id> <x y z> <x y z>"));
             return 1;
         }
         Optional<WorldEditSelection.Box> sel = WorldEditSelection.of(player);
@@ -363,7 +363,7 @@ public final class NibiruCommands implements CommandService {
         return 1;
     }
 
-    // /nibiru brand ...
+    // /nebuniru brand ...
     private LiteralArgumentBuilder<CommandSourceStack> brand() {
         SuggestionProvider<CommandSourceStack> brandIds = ids(() -> api.brands().list().stream().map(Brand::id).toList());
         return Commands.literal("brand")
@@ -380,7 +380,7 @@ public final class NibiruCommands implements CommandService {
                                 Brand b = api.brands().save(new Brand(id, parts.length > 1 ? parts[1] : id, parts[0], logo));
                                 s.sendMessage(msg("<green>Brand saved: ").append(b.displayName()));
                             } catch (IllegalArgumentException e) {
-                                s.sendMessage(msg("<red>" + esc(e.getMessage()) + " <gray>(/nibiru brand set <id> #RRGGBB <name>)"));
+                                s.sendMessage(msg("<red>" + esc(e.getMessage()) + " <gray>(/nebuniru brand set <id> #RRGGBB <name>)"));
                             }
                             return 1;
                         }))))
@@ -412,7 +412,7 @@ public final class NibiruCommands implements CommandService {
     private int brandList(CommandSender s) {
         List<Brand> brands = api.brands().list();
         if (brands.isEmpty()) {
-            s.sendMessage(msg("<gray>No brands yet. <white>/nibiru brand set <id> #RRGGBB <name></white>"));
+            s.sendMessage(msg("<gray>No brands yet. <white>/nebuniru brand set <id> #RRGGBB <name></white>"));
             return 1;
         }
         s.sendMessage(msg("<gray>Brands (" + brands.size() + "):"));
@@ -423,7 +423,7 @@ public final class NibiruCommands implements CommandService {
         return 1;
     }
 
-    // /nibiru pack [build|send [players]]
+    // /nebuniru pack [build|send [players]]
     private LiteralArgumentBuilder<CommandSourceStack> pack() {
         return Commands.literal("pack").requires(admin())
                 .executes(ctx -> {
@@ -472,7 +472,7 @@ public final class NibiruCommands implements CommandService {
         int sent = 0;
         for (Player p : players) if (api.resourcePack().send(p)) sent++;
         s.sendMessage(sent > 0 ? msg("<green>Pack sent to " + sent + " player(s).")
-                : msg("<red>Not sent: mode must be core and url + sha1 set (/nibiru pack)."));
+                : msg("<red>Not sent: mode must be core and url + sha1 set (/nebuniru pack)."));
     }
 
     // --- helpers ---

@@ -37,7 +37,7 @@ final class PlayerListener implements Listener {
             World world = player.getServer().getWorld(plugin.getConfig().getString("build-world", "world"));
             if (world != null) player.teleport(plugin.worldSetup().spawn(world), PlayerTeleportEvent.TeleportCause.PLUGIN);
         }
-        player.sendMessage(NibiruCore.msg("<gray>Welcome to the build server. <white>/nibiru</white> for helpers."));
+        player.sendMessage(NibiruCore.msg("<gray>Welcome to the build server. <white>/nebuniru</white> for helpers."));
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)

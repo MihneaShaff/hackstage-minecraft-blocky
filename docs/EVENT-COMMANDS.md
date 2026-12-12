@@ -1,6 +1,6 @@
 # `/ne` commands (NibiruEvents)
 
-Root command: **`/ne`** (alias `/nevents`). We don't use `/nibiru` because NibiruCore already owns it. Production tools default to `nibiru.events.admin` (op). The [FOH guide](FOH-CORRIDOR-RUNWAY.md) covers crew and operator permissions.
+Root command: **`/ne`** (alias `/nevents`). We don't use `/nebuniru` because NibiruCore already owns it. Production tools default to `nibiru.events.admin` (op). The [FOH guide](FOH-CORRIDOR-RUNWAY.md) covers crew and operator permissions.
 
 | Command | Who | What |
 |---|---|---|
@@ -20,7 +20,7 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nibiru` because Nibir
 | `/ne anchor set <id>` | admin, player | Saves your position and facing as an anchor in `zones.yml`. With NibiruCore, it is also saved as the core point `events-<id>`. |
 | `/ne anchor list` | admin | Lists anchor ids and where each one comes from (`zones.yml` or a core point). |
 | `/ne zones` | admin | Lists zones and how many players are in each. |
-| `/nibiru events ...` | as `/ne` | With NibiruCore on the server, every `/ne` command is also there under `/nibiru events` (same permissions). |
+| `/nebuniru events ...` | as `/ne` | With NibiruCore on the server, every `/ne` command is also there under `/nebuniru events` (same permissions). |
 | `/ne fixture list` | admin | Lists the stage fixtures, their anchors (missing ones in red), BetterModel bodies and groups. |
 | `/ne fixture <target> <action> [pattern]` | admin | Tests stage gear live for everyone in your world, for example `/ne fixture flames fire chase` or `/ne fixture heads sweep`. See [STAGE-FX.md](STAGE-FX.md). |
 | `/ne foh play` or `/ne foh loop` | crew, operator, admin | Start the 30-second main stage rehearsal for Arena A, once or looping. |
