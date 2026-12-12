@@ -4,11 +4,11 @@
 
 Run `python models/stage2/make.py` from the repository root with Pillow and NumPy. Keep the stage and stagefx packs alongside this one. The script uses bbkit and the shared face painter. It saves fourteen self-contained models, scale previews and seven animated PNGs with metadata. Each strip has eight frames at three ticks per frame. The two fader banks on each desk move independently in a two-second idle loop.
 
-All models sit at Y 0, face north, use 16 units per block and carry a looping `idle` animation. One fixed bone per assembly keeps the scenery count low. Desks have three bones each. The table gives nominal spans in blocks, excluding projecting trim. The [stage plan](../../plugins/nibiru-events/plugin/src/main/resources/stage.yml) supplies the exact offsets.
+All models sit at Y 0, face north, use 16 units per block and carry a looping `idle` animation. One fixed bone per assembly keeps the scenery count low. Desks and stage_nova have three bones each. The table gives nominal spans in blocks, excluding projecting trim. The [stage plan](../../plugins/nibiru-events/plugin/src/main/resources/stage.yml) supplies the exact offsets.
 
 | Model | Width × height × depth | Cubes | Mount |
 |---|---|---:|---|
-| [stage_nova](preview/stage_nova.png) | 39 × 27 × 11 | 47 | Three portals and inline lettering, two blocks behind stage_front |
+| [stage_nova](preview/stage_nova.png) | 39 × 35 × 11 | 57 | Three portals and the text-free NIBIRU emblem (planet, orbit ring, sun-burst) hung from a crown truss, two blocks behind stage_front. Three bones: in `idle` two glints sweep the frame and a gold moon rides the ring |
 | [stage_grid](preview/stage_grid.png) | 80 × 26 × 14 | 106 | Base 21 blocks below stage_truss. Integral laser pedestals and light bars |
 | [stage_spire](preview/stage_spire.png) | 22 × 36 × 8 | 59 | Inner towers, 41 blocks either side of centre |
 | [stage_wing](preview/stage_wing.png) | 22 × 30 × 8 | 55 | Recessed towers at ±63 |

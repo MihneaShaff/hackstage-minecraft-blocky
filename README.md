@@ -18,6 +18,12 @@ On top of the build, NIBIRU becomes an **event platform**. Brands run campaigns 
 ## Server
 Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0`.
 
+## Festival activities
+
+- [Brand Quest and the five signature games](docs/BRAND-EXPERIENCES.md)
+- [Football, basketball and padel](docs/SPORTS.md)
+- [Food Corner stalls and free orders](docs/FOOD-COURT.md)
+
 ## Repo layout
 | Path | What |
 |---|---|

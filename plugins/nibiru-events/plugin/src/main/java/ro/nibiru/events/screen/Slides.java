@@ -55,7 +55,9 @@ public final class Slides {
         /** The next scheduled event: name and start time; empty when nothing is scheduled. */
         Optional<Map.Entry<String, Instant>> nextEvent();
 
-        default String nowPlaying() { return "NIBIRU"; }
+        default boolean betweenSets() { return false; }
+
+        default String nowPlaying() { return "ARENA A"; }
 
         default Optional<Map.Entry<String, Instant>> nextStage() { return nextEvent(); }
 
@@ -100,7 +102,11 @@ public final class Slides {
                 var next = slide.type().equals("next-stage") ? ctx.nextStage() : ctx.nextEvent();
                 yield next.map(e -> slide.string("title", "Urmeaza") + "\n" + e.getKey() + "\n"
                                 + CLOCK.format(e.getValue().atZone(ctx.zone())))
-                        .orElse(slide.string("empty", "Ne vedem diseara"));
+                        .orElseGet(() -> {
+                            String empty = slide.string("empty", "Ne vedem diseara");
+                            // Existing installations keep their old screens.yml on upgrade.
+                            return slide.type().equals("next-stage") && empty.equalsIgnoreCase("NIBIRU") ? "ARENA A" : empty;
+                        });
             }
             default -> null;
         };

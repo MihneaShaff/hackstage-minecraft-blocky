@@ -4,7 +4,13 @@
 
 ![NIBIRU stage, viewed from the crowd](img/stage/front.png)
 
-The 149-block stage faces north. The deck starts at Z 127 with walking height 85. Four lattice towers carry screen stacks and line arrays. The tallest crowns reach Y 121, with heads above them inside the 44-block envelope. Three nested illuminated frames surround the NIBIRU wordmark. From the crowd you see the fascia, portal and upper band, then the tower panels and recessed orbital wall. The two live [map screens](SCREENS.md) face north in front of the inner towers.
+The 149-block stage faces north. The deck starts at Z 127 with walking height 85. Four lattice towers carry screen stacks and line arrays. The tallest crowns reach Y 121, with heads above them inside the 44-block envelope. Three nested illuminated frames support a text-free planet, orbit and sunburst. From the crowd you see the fascia, portal and upper band, then the tower panels and recessed orbital wall. The two live [map screens](SCREENS.md) face north in front of the inner towers.
+
+## Emblem and site title
+
+The `stage_nova` model includes the upper truss, two hangers and a 22 by 5 block LED face centred near **-16.5, 113.8, 129.25**. The portal origin sits two blocks behind `stage_front`. Its four-second idle animation moves two glints and a gold moon. Replace the old model and regenerate the BetterModel pack. Between sets the IMAG screens rotate [brand spots](BRAND-EXPERIENCES.md). Use the updated demo show and screen playlists on existing servers.
+
+In `stage.yml`, `stage.hide-site-title` defaults to `true`. Build and reload of a complete overlay check for the generator's “PLAJA, TE ROG!” text display at **-16.5, 114, 121.5**, accepting accented and legacy spellings. Before removal the plugin saves its entity snapshot, world and orientation to `data/site-title.txt`. Keep that file with the block backup. `/ne stage restore` or setting the switch to `false` and reloading returns the saved display once. An existing match prevents duplication. If staff already removed the display, no backup or replacement is created. Check console warnings if the title cannot be saved or returned.
 
 ## Install and rebuild
 
