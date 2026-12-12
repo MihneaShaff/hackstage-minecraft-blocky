@@ -205,22 +205,67 @@ def grid():
     return m
 
 
-def wordmark():
-    im = Image.new("RGBA", (352, 80), INK)
+# The festival emblem: no lettering at all. A banded planet, a level orbit ring and a gold sun-burst,
+# drawn as neon tubes (violet halo, cyan tube, white-hot core) on a dark LED panel.
+GOLD, AMBER = "#ffcc52", "#e0902e"
+EMBLEM_W, EMBLEM_H, RING_A, RING_B = 352, 80, 150, 15
+
+
+def ring_point(t):
+    """Point on the orbit ring in panel pixels; t in turns, 0.25 is the front (lowest) point."""
+    return (EMBLEM_W/2 + RING_A*math.cos(math.tau*t), EMBLEM_H/2 + RING_B*math.sin(math.tau*t))
+
+
+def emblem():
+    im = Image.new("RGBA", (EMBLEM_W, EMBLEM_H), INK)
     d = ImageDraw.Draw(im)
-    for x in range(-10, 370, 16):
-        d.polygon([(x, 2), (x+9, 2), (x+4, 9), (x-5, 9)], VIOLET)
-        d.line((x, 74, x+10, 74), ROSE, 3)
-    # Bespoke inline lettering with cut corners.
-    strokes = [[(0, 50), (0, 0), (34, 50), (34, 0)], [(17, 0), (17, 50)],
-               [(0, 25), (29, 25), (34, 20), (34, 6), (28, 0), (0, 0), (0, 50),
-                (28, 50), (34, 44), (34, 30), (29, 25)],
-               [(17, 0), (17, 50)], [(0, 50), (0, 0), (28, 0), (34, 6), (34, 21),
-                                      (28, 27), (1, 27), (15, 27), (35, 50)],
-               [(0, 0), (0, 42), (8, 50), (26, 50), (34, 42), (34, 0)]]
-    for i, path in enumerate(strokes):
-        for width, dy, color in [(15, 3, UV), (11, 0, ICE1), (7, 0, HOT)]:
-            d.line([(29+i*52+x, 15+y+dy) for x, y in path], color, width, joint="curve")
+    cx, cy = EMBLEM_W//2, EMBLEM_H//2
+    # LED matrix pitch, then a double neon frame.
+    for x in range(2, EMBLEM_W, 4):
+        for y in range(2, EMBLEM_H, 4):
+            d.point((x, y), DARK)
+    d.rectangle((0, 0, EMBLEM_W-1, EMBLEM_H-1), outline=VIOLET, width=2)
+    d.rectangle((3, 3, EMBLEM_W-4, EMBLEM_H-4), outline=UV)
+    for x in range(10, EMBLEM_W-10, 24):
+        d.line((x, 1, x+8, 1), ICE1)
+        d.line((x+12, EMBLEM_H-2, x+20, EMBLEM_H-2), ROSE)
+    # Sun-burst: alternating long and short wedges, stretched to the wide panel.
+    for k in range(12):
+        a = math.tau*k/12 + math.tau/24
+        reach = 1 if k % 2 == 0 else .7
+        tip = (cx + math.cos(a)*176*reach, cy + math.sin(a)*44*reach)
+        base = [(cx + math.cos(a+s)*34, cy + math.sin(a+s)*34) for s in (-.2, .2)]
+        d.polygon([base[0], tip, base[1]], GOLD if k % 2 == 0 else AMBER)
+    d.ellipse((cx-33, cy-33, cx+33, cy+33), INK)
+
+    def tube(points, colors=((5, UV), (3, ICE1), (1, HOT))):
+        for width, color in colors:
+            d.line(points, color, width, joint="curve")
+
+    back = [ring_point(i/120) for i in range(60, 121)]
+    front = [ring_point(i/120) for i in range(0, 61)]
+    tube(back, ((5, DARK), (3, UV), (1, VIOLET)))
+    # Planet: hue-shifted ramp lit from the top left, a cyan rim on the shadow side.
+    d.ellipse((cx-28, cy-28, cx+28, cy+28), UV)
+    d.ellipse((cx-27, cy-27, cx+23, cy+23), VIOLET)
+    d.ellipse((cx-25, cy-25, cx+15, cy+15), PINK1)
+    d.ellipse((cx-22, cy-22, cx+2, cy+2), ROSE)
+    d.rectangle((cx-15, cy-17, cx-12, cy-14), HOT)
+    d.arc((cx-28, cy-28, cx+28, cy+28), -40, 80, ICE1, 2)
+    tube(front)
+    # Fixed sparkles; the moving glints and the moon are separate bones.
+    for x, y, r, color in [(28, 18, 7, ICE1), (324, 60, 7, ICE1), (70, 62, 5, ROSE), (284, 16, 5, ROSE),
+                           (118, 12, 4, GOLD), (236, 68, 4, GOLD)]:
+        star(d, x, y, r, color)
+    return im
+
+
+def moon():
+    im = Image.new("RGBA", (12, 12))
+    d = ImageDraw.Draw(im)
+    d.ellipse((0, 0, 11, 11), AMBER)
+    d.ellipse((1, 1, 9, 9), GOLD)
+    d.rectangle((3, 3, 4, 4), HOT)
     return im
 
 
@@ -240,9 +285,37 @@ def portal():
             rail(sign*span, (high-68)//2, 18, high-76)
             rail(sign*(span-32), high-32, 18, 84, sign*45)
         rail(0, high, (span-70)*2, 18)
-    m.material("name", wordmark())
-    box(b, (-180, 320, -19), (180, 408, -7), "alloy")
-    box(b, (-176, 324, -20), (176, 404, -19), {"north": "@name"}, lit=True)
+    m.material("name", emblem())
+    # Emblem crown hung in front of the centre ribbon. Feet connect to the portal shoulders.
+    for x in (-218, 202):
+        box(b, (x, 427, 1), (x+16, 526, 20), "alloy")
+    truss(b, -240, 526, -20, 480)
+    for x in (-156, 148):
+        box(b, (x, 505, -16), (x+8, 526, -9), "alloy")
+        box(b, (x+2, 505, -17), (x+6, 526, -16), "pink", lit=True)
+    box(b, (-180, 417, -19), (180, 505, -7), "alloy")
+    box(b, (-176, 421, -20), (176, 501, -19), {"north": "@name"}, lit=True)
+    # A two-star glint sweeps across the border, hiding behind the panel on its return.
+    glint = m.bone("glint")
+    img = Image.new("RGBA", (18, 18))
+    star(ImageDraw.Draw(img), 9, 9, 8, ICE1)
+    m.material("glow", img)
+    for y in (415, 487):
+        box(glint, (-9, y, -22), (9, y+18, -21), {"north": "@glow"}, lit=True)
+    idle = m.animation("idle", 4)
+    idle.move(glint, {0: (-161,0,4), .3: (-161,0,0), 2: (161,0,0), 2.3: (161,0,4), 4: (-161,0,4)})
+    # A gold moon rides the front half of the orbit ring, then slips behind the panel to start again.
+    # The ring is level, so the path is symmetric whichever way an exporter mirrors X.
+    orbit = m.bone("moon")
+    m.material("moon", moon())
+    box(orbit, (-6, 455, -23), (6, 467, -22), {"north": "@moon"}, lit=True)
+    keys = {}
+    for i in range(8):
+        u, v = ring_point(.03 + .44*i/7)
+        keys[round(.3 + 2.7*i/7, 3)] = (round(176-u), round(40-v), 0)
+    first, last = keys[.3], keys[3.0]
+    keys.update({0: (*first[:2], 5), 3.3: (*last[:2], 5), 4: (*first[:2], 5)})
+    idle.move(orbit, dict(sorted(keys.items())))
     return m
 
 

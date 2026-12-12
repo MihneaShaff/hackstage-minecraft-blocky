@@ -1,0 +1,10 @@
+# id | display name | fictional price. Rebuild printed menu boards after edits.
+menu:
+  - "burger | Burger | 28 lei"
+  - "pizza | Pizza | 18 lei"
+  - "langos | Langos | 16 lei"
+  - "kurtos | Kurtos | 22 lei"
+  - "gelato | Inghetata | 12 lei"
+  - "lemonade | Limonada | 14 lei"
+  - "smoothie | Smoothie | 19 lei"
+  - "coffee | Cafea | 10 lei"

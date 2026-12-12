@@ -89,6 +89,7 @@ public final class ScreenService implements Listener {
         String lastText;
         boolean dirty = true;
         boolean stageOnly;
+        boolean standby;
         Slides.Slide override;
         Instant overrideStarted;
 
@@ -186,7 +187,7 @@ public final class ScreenService implements Listener {
             playlist.add(slide(raw));
         }
         if (playlist.isEmpty()) {
-            playlist.add(new Slides.Slide("pulse", Map.of("text", "NIBIRU"), Duration.ofSeconds(10)));
+            playlist.add(new Slides.Slide("pulse", Map.of("text", section.getBoolean("stage-only") ? "ARENA A" : "NIBIRU"), Duration.ofSeconds(10)));
         }
         int fps = Math.max(1, Math.min(maxFps, section.getInt("fps", 2)));
         var screen = new Screen(id, anchor, offset, width, height, List.copyOf(playlist), fps, section.getBoolean("double-sided", id.startsWith("brand-")));
@@ -360,6 +361,17 @@ public final class ScreenService implements Listener {
                 screen.dirty = true;
                 slide = screen.playlist.get(screen.index);
                 elapsed = 0;
+            }
+        }
+        // Rotate a single sponsor slot in place of the standby artist, never over a show cue.
+        if (screen.stageOnly && screen.override == null && slide.type().equals("now-playing") && context != null) {
+            boolean standby = context.betweenSets();
+            if (standby != screen.standby) screen.dirty = true;
+            screen.standby = standby;
+            if (standby) {
+                var ids = List.of("bulbuc", "transilvampira", "emagie", "ladita", "opa");
+                String id = ids.get(Math.floorMod(screen.slideStarted.getEpochSecond() / 26, ids.size()));
+                slide = new Slides.Slide("brand", Map.of("brand", "demo-" + id, "tagline", "Brand Quest /ne brands"), slide.duration());
             }
         }
         long frame = elapsed * screen.fps / 1000;

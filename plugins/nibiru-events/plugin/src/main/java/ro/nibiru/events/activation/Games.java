@@ -31,11 +31,17 @@ final class Games {
             case "memory" -> new Memory(service, a, player, base);
             case "safe" -> new Safe(service, a, player, base);
             case "catch" -> new Catch(service, a, player, base);
+            case "conveyor" -> new Signature.Conveyor(service, a, player, base);
+            case "vault" -> new Signature.Vault(service, a, player, base);
+            case "dispatch" -> new Signature.Dispatch(service, a, player, base);
+            case "stack" -> new Signature.Stack(service, a, player, base);
+            case "studio" -> new Signature.Studio(service, a, player, base);
             default -> null;
         };
     }
 
-    static final List<String> TYPES = List.of("clicker", "reaction", "memory", "safe", "catch");
+    static final List<String> TYPES = List.of("conveyor", "vault", "dispatch", "stack", "studio",
+            "clicker", "reaction", "memory", "safe", "catch");
 
     private static ItemStack stack(String spec, Material fallback) {
         return LifeService.item(spec).orElse(new ItemStack(fallback));

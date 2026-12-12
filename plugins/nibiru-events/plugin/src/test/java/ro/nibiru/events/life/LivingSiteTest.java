@@ -138,7 +138,7 @@ class LivingSiteTest {
         assertEquals(5, root.getKeys(false).size());
         for (String id : root.getKeys(false)) {
             Activation a = Activation.parse(id, root.getConfigurationSection(id));
-            assertTrue(List.of("clicker", "reaction", "memory", "safe", "catch").contains(a.type()), id);
+            assertTrue(List.of("conveyor", "vault", "dispatch", "stack", "studio").contains(a.type()), id);
             assertTrue(a.brand().startsWith("demo-"), id + " must use a parody brand id");
             assertEquals(0, a.pointsFor(0));
             assertEquals(a.points(), a.pointsFor(1));

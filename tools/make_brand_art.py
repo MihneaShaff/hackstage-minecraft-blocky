@@ -9,11 +9,11 @@ MAIN = ROOT / 'plugins/nibiru-events/plugin/src/main'
 OUT = MAIN / 'resources/screens/brands'
 FONT = dict(re.findall(r"""def\('(.)', "([.#]+)"\)""", (MAIN/'java/ro/nibiru/events/screen/PixelFont.java').read_text()))
 BRANDS = {
-    'bulbuc': ('BULBUC COLA', '#24dbbe', '#7341ab', 'AGITA STICLA!'),
-    'transilvampira': ('TRANSILVAMPIRA', '#b28aff', '#37578c', 'DESCHIDE SEIFUL'),
-    'emagie': ('EMAGIE', '#ffa25e', '#285768', 'PRINDE COLETUL'),
-    'ladita': ('LADITA', '#b4de52', '#6d3556', 'RETINE LISTA'),
-    'opa': ('OPA!', '#ff71b6', '#503a92', 'ZAMBESTE!')}
+    'bulbuc': ('BULBUC COLA', '#24dbbe', '#7341ab', 'PRINDE STICLA'),
+    'transilvampira': ('TRANSILVAMPIRA', '#b28aff', '#37578c', 'SALVEAZA AURUL'),
+    'emagie': ('EMAGIE', '#ffa25e', '#285768', 'SORTEAZA COLETE'),
+    'ladita': ('LADITA', '#b4de52', '#6d3556', 'RIDICA TURNUL'),
+    'opa': ('OPA!', '#ff71b6', '#503a92', 'TINE POZA')}
 INK, PAPER, GOLD = '#201632', '#fff4da', '#ffcc52'
 
 

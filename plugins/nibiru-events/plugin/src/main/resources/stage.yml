@@ -1,6 +1,7 @@
 # Arena A. All bounds inclusive. See docs/STAGE-OVERLAY.md.
 stage:
   built: false
+  hide-site-title: true
 clear:
   world: world
   min: [-91, 80, 126]

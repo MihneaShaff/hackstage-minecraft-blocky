@@ -10,11 +10,11 @@ The real festival has corners for partner brands. We may not use their names or 
 
 | Corner | Parody brand | Game |
 |---|---|---|
-| soft drink | **Bulbuc Cola** (`demo-bulbuc`) | *Agita sticla!* (`clicker`) |
-| bank | **Banca Transilvampira** (`demo-transilvampira`) | *Seiful cu colti* (`safe`) |
-| online shop | **eMagie** (`demo-emagie`) | *Oferte fulger* (`catch`) |
-| supermarket | **Ladita** (`demo-ladita`) | *Lista de cumparaturi* (`memory`) |
-| phones | **OPA!** (`demo-opa`) | *Selfie fulger* (`reaction`) |
+| Soft drink | Bulbuc Cola (`demo-bulbuc`) | Banda cu bule (`conveyor`) |
+| Bank | Banca Transilvampira (`demo-transilvampira`) | Aur la miezul noptii (`vault`) |
+| Online shop | eMagie (`demo-emagie`) | Curierul magic (`dispatch`) |
+| Supermarket | Ladita (`demo-ladita`) | Turnul pietei (`stack`) |
+| Phones | OPA! (`demo-opa`) | Studio OPA! (`studio`) |
 
 The names are proposals and the organizers decide the final ones. Change live labels in `brands.yml`. To rename printed artwork, edit the generator below and rebuild the art and models. Logos are our own drawings (`screens/brands/<id>.png`), never the real ones.
 
@@ -37,7 +37,7 @@ Each corner has:
 
 Each counter has a logo wall, roof sign, flags and illuminated side boxes. Copy the [festival models](../models/festival/README.md) into BetterModel and regenerate the merged resource pack. Without BetterModel the click areas, item props, signs, map screens and games still work.
 
-The 3×2 screens loop through three illustrated slides, eight seconds each. The decorative pixel tile carries no link. Both faces use the same maps with reversed rear column order. A perfect result or opening the safe on any try shows the win artwork for three seconds, including during points cooldowns. The entrance screen also shows the brands on both sides.
+The 3×2 screens loop through three illustrated slides, eight seconds each. The decorative pixel tile carries no link. Both faces use the same maps with reversed rear column order. A positive result in a signature game shows the win artwork for three seconds, including during points cooldowns. The entrance screen also shows the brands on both sides.
 
 For an existing server, merge `screens.yml`, `activations.yml`, `brands.yml` and `life.yml` and check the five anchors. Keep the centre of the bottom row one block above and one behind the stand. Leave room for the wall two blocks behind the anchor and the rear frames three blocks behind it. Use a cardinal yaw. The plugin extracts missing images to `screens/brands/` without overwriting local edits. Run `/ne reload` after replacing art.
 
@@ -46,7 +46,7 @@ To regenerate, run `python tools/make_brand_art.py` and then `python models/fest
 ## How a play goes
 
 1. The stand appears when a player is within 48 blocks: a sign with the brand, the game and the points, plus the prop.
-2. **Clicking the stand** starts the game for that player. Others can watch; anyone else who clicks is told who is playing.
+2. **Clicking the stand** starts the game for that player. Private game controls appear for the player. Others see the booth effects and get a busy message if they click.
 3. The game reports a score from 0 to 1 and the player gets `points × score`, at least 1 point for a positive result.
 4. Moving more than 12 blocks away, or leaving the server, ends the game with 0.
 5. A finished game with a score above 0 also counts for campaigns: `INTERACT`, target = activation id ([BRANDS-CAMPAIGNS.md](BRANDS-CAMPAIGNS.md)).
@@ -59,6 +59,8 @@ To regenerate, run `python tools/make_brand_art.py` and then `python models/fest
 After a limit, players can keep playing for fun, without points.
 
 ## The games
+
+See [Brand Quest](BRAND-EXPERIENCES.md) for all five current games, directions, payout rules and organizer reports. The older types below remain available for custom configurations.
 
 | `type` | Game | Parameters |
 |---|---|---|
@@ -82,8 +84,10 @@ settings:
 
 activations:
   bulbuc-shake:
-    type: clicker
-    name: "Agita sticla!"
+    type: conveyor
+    name: "Banda cu bule"
+    sign: route_bulbuc
+    slogan: "Bule la fiecare pas!"
     brand: demo-bulbuc
     anchor: brand_bulbuc          # zones.yml; the anchor faces the visitors
     offset: [0, 0, 0]             # [right, up, forward]
@@ -92,9 +96,7 @@ activations:
     cooldown: 10m
     daily-limit: 3
     how-to:                       # sent to the player at the start (MiniMessage)
-      - "<white>Agita sticla:</white> <gray>click pe stand de 20 de ori in 8 secunde.</gray>"
-    clicks: 20                    # game parameters
-    time: 8s
+      - "Prinde sticla plina la mijloc. Evita sticla goala!"
 ```
 
 ## Placing the corners

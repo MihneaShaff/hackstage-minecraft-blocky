@@ -1,6 +1,6 @@
 # 16 bars at 128 BPM. Flashing lights and a short strobe.
 id: main-stage-demo
-name: "NIBIRU / First Light"
+name: "First Light"
 duration: 30s
 music: {track: demo-128, at: 0s}
 cues:

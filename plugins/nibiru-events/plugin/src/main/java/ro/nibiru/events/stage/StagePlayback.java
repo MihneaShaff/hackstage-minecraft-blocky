@@ -29,9 +29,11 @@ public final class StagePlayback {
         return p.show().track().flatMap(plugin.music()::track);
     }
 
+    public boolean betweenSets() { return current(false).isEmpty(); }
+
     public String nowPlaying() {
         return current(false).map(p -> track(p).map(t -> plugin.music().artist(t.id()).orElse(p.show().name())
-                + "\n" + t.name()).orElse(p.show().name())).orElse("NIBIRU\nARENA A");
+                + "\n" + t.name()).orElse(p.show().name())).orElse("ARENA A");
     }
 
     public Optional<Map.Entry<String, Instant>> next() {
