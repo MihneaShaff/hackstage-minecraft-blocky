@@ -19,6 +19,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 | `plugins/nibiru-core/api/` | `ro.nibiru.core.api`: interfaces, records and events that modules compile against (`compileOnly`) |
 | `plugins/nibiru-core/plugin/` | The implementation (commands, generators, services); its jar bundles the api classes |
 | `plugins/nibiru-events/` | NibiruEvents module (shows and events, by Askarion; not in the repo yet), built on the core API |
+| `plugins/nibiru-ui/` | NibiruUI module: welcome window, menus, live map, programme, passport, event bar. [README](plugins/nibiru-ui/README.md) |
 | `resourcepack/` | Source of the one server resource pack (base for `/nibiru pack build`) |
 | `references/` | Render video, maps and descriptions used as build references |
 | `docs/` | Roadmap, server notes, style guide, [core API](docs/CORE-API.md) |
