@@ -77,3 +77,7 @@ On a world copy, start with the live preset and its backup. Build twice, then re
 BetterModel finishes loading its models after NibiruEvents starts. Since 0.3.1, stage pieces and fixture bodies whose model isn't loaded yet are retried after the server finishes starting: every 2 seconds, for up to 30 seconds. You don't need `/ne reload` after a restart any more. A model that is still missing after that is logged as `BetterModel: lipsește modelul …`.
 
 The players' pack must contain BetterModel's assets. NibiruCore 0.4.0 serves only its `base` folder, so after `/bm reload` with new or changed models, copy `assets/bettermodel/` from `plugins/BetterModel/build.zip` into `plugins/NibiruCore/resourcepack/base/`, run `/nebuniru pack build`, and update `resource-pack.sha1` ([SERVER.md](SERVER.md)). NibiruCore 0.4.1 can include that pack automatically (`resource-pack.include`).
+
+## Arena floor (`/ne arena`, 0.7.2)
+
+ey's generator laid a sand-coloured floor across the main stage arena (sandstone, cut and smooth sandstone, birch planks; X -86..52, Z 42..159, Y 79). `/ne arena build|status|restore` is a venue overlay. It repaves that layer with the resort plaza paving (smooth stone, calcite, polished andesite, the same as around the central stage), but **only where the block is still part of that sand mix**. The swirl, the palm roundels and everything set into the ground stay as they are. It skips the four delay tower footprints, which belong to this stage overlay. The backup in `data/venues/arena.gz` restores every cell it read.

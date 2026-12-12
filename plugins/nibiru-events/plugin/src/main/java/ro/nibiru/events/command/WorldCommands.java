@@ -39,8 +39,11 @@ final class WorldCommands {
 
     private final NibiruEventsPlugin plugin;
 
+    private final ro.nibiru.events.world.BiomePainter biomes;
+
     WorldCommands(NibiruEventsPlugin plugin) {
         this.plugin = plugin;
+        this.biomes = new ro.nibiru.events.world.BiomePainter(plugin);
     }
 
     void attach(LiteralArgumentBuilder<CommandSourceStack> root) {
@@ -72,6 +75,16 @@ final class WorldCommands {
                                 .then(Commands.argument("amount", IntegerArgumentType.integer(-100_000, 100_000))
                                         .executes(this::give))))
                 .then(Commands.literal("export").requires(this::isAdmin).executes(this::export)));
+        root.then(Commands.literal("biome").requires(this::isAdmin)
+                .then(Commands.literal("status").executes(ctx -> {
+                    ctx.getSource().getSender().sendMessage(Text.mm("<gray>" + biomes.status() + "</gray>"));
+                    return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("paint")
+                        .executes(ctx -> paintBiome(ctx, "nibiru:resort"))
+                        .then(Commands.argument("biome", StringArgumentType.greedyString())
+                                .suggests(suggest(() -> List.of("nibiru:resort", "minecraft:the_void", "minecraft:plains")))
+                                .executes(ctx -> paintBiome(ctx, StringArgumentType.getString(ctx, "biome").trim())))));
         root.then(Commands.literal("cont").executes(this::link));
         root.then(Commands.literal("site").executes(this::link));
         root.then(Commands.literal("hud")
@@ -504,6 +517,22 @@ final class WorldCommands {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    private int paintBiome(CommandContext<CommandSourceStack> ctx, String key) {
+        CommandSender sender = ctx.getSource().getSender();
+        var biome = ro.nibiru.events.world.BiomePainter.biome(key);
+        if (biome == null) {
+            sender.sendMessage(Text.mm("<red>Biome necunoscut: " + key + ". Pentru nibiru:resort pune datapack-ul nibiru-resort in world/datapacks si reporneste serverul (docs/BIOME.md).</red>"));
+            return 0;
+        }
+        var world = sender instanceof Player p ? p.getWorld() : Bukkit.getWorlds().getFirst();
+        if (!biomes.paint(world, biome, sender)) {
+            sender.sendMessage(Text.mm("<gold>Deja lucrez: " + biomes.status() + "</gold>"));
+            return 0;
+        }
+        sender.sendMessage(Text.mm("<gray>Pun biome-ul " + key + " pe toata statiunea...</gray>"));
+        return Command.SINGLE_SUCCESS;
+    }
 
     private boolean isAdmin(CommandSourceStack source) {
         return source.getSender().hasPermission(ADMIN);
