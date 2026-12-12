@@ -18,6 +18,13 @@ import ro.nibiru.events.hypeplay.Round.Game;
 class HypePlayTest {
     @TempDir Path temp;
 
+    @Test void matchingSideSavesForEitherKeeper() {
+        for (boolean left : new boolean[]{true,false}) {
+            org.junit.jupiter.api.Assertions.assertFalse(Round.goal(left,left));
+            org.junit.jupiter.api.Assertions.assertTrue(Round.goal(left,!left));
+        }
+    }
+
     @Test
     void backupSurvivesRelocationAndCannotBeOverwritten() throws Exception {
         Path path = temp.resolve("original.bin");

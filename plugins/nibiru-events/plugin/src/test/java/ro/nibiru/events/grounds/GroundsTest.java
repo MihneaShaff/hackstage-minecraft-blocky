@@ -98,7 +98,15 @@ class GroundsTest {
     }
 
     @Test
-    void courtDrillsTiming() {
+    void footballFillsOnlyAnUnoccupiedSide() {
+        assertEquals(0,Ball.missingSide(false,false));
+        assertEquals(1,Ball.missingSide(true,false));
+        assertEquals(-1,Ball.missingSide(false,true));
+        assertEquals(0,Ball.missingSide(true,true));
+    }
+
+    @Test
+    void basketTiming() {
         assertEquals(0, Ball.power(0), 1e-9);
         assertEquals(1, Ball.power(1000), 1e-9);
         assertEquals(.5, Ball.power(1500), 1e-9);
@@ -106,9 +114,6 @@ class GroundsTest {
         assertEquals(2, Ball.basket(.99, .3, 5));
         assertEquals(0, Ball.basket(.9, .5, 8));    // bad aim
         assertEquals(0, Ball.basket(.99, .9, 5));   // too strong
-        assertFalse(Ball.returnable(1000));
-        assertTrue(Ball.returnable(1800));
-        assertFalse(Ball.returnable(2100));
     }
 
     @Test

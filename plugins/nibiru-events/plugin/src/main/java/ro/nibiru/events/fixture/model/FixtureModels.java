@@ -19,6 +19,10 @@ public interface FixtureModels extends StageModels {
     /** Sterge modelul unui echipament (la reload). */
     void remove(String fixtureId);
 
+    /** Opt in per venue. Call refreshAudience periodically while active. */
+    default void audienceRadius(double radius) { }
+    default void refreshAudience() { }
+
     /** Move an existing display without creating a tracker per frame. */
     default boolean move(String id, Location at) { return false; }
 

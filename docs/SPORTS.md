@@ -17,10 +17,25 @@ The site generator supplies basketball and padel. Football uses the adjacent str
 
 ## How to play
 
-- **Football** — Right-click the west or east bench. Once both sides have players, others have ten seconds to join. West attacks east (+X). Walk into the ball to dribble, left-click to shoot or sneak and left-click to chip. The board shows the score and two-minute clock. Goals and 20 seconds without a touch reset the ball at centre. Click again to leave. Leaving the area or disconnecting removes you. An empty team ends the match without payouts.
-- **Basketball** — Right-click the centre marker. Aim at either rim and swing when the power reaches the target. Five shots in 30 seconds. Shots from seven blocks or farther earn three, closer shots two. Reach eight to win.
-- **Padel** — Right-click by a racket. Stay within three blocks of the return point and swing once per incoming ball when the prompt turns green. Return eight of twelve in 30 seconds to win. Each court hosts one player.
+Right-click a bench, the centre marker or a racket. The five-second lobby gives another player time to join. If a side is empty at kickoff, a temporary coach mannequin fills it. Watch for “Joci contra unui NPC.” Click a sports marker again to leave. Leaving range, disconnecting, restoring or stopping the venue cancels an incomplete duel without paying. The coach uses the existing life skin. It has no player account or rewards.
 
-Finish with at least one football touch or three drill attempts for **8 points**, or **25 total for a win**. Each sport pays at most three times daily with ten minutes between rewards. Both padel courts share a limit. The [global cap](POINTS.md) also applies. Limits persist in `data/sports/limits.yml`.
+- **Football** — Choose the west or east bench. West attacks east (+X). Walk into the ball to dribble, left-click to shoot or sneak and left-click to chip. The board shows the score and two-minute clock. Goals and 20 seconds without a touch reset the ball at centre. The NPC chases at limited speed and shoots with aim error. Teams can still have multiple players.
+- **Basketball** — Aim at either rim and swing when power reaches the target. Each side has five shots and 30 seconds. Shots from seven blocks or farther earn three, closer shots two. The coach shoots from the southeast using the same power tolerance. Highest score wins.
+- **Padel** — Both players join at the west racket. The game positions them facing each other on opposite sides. West serves first, then service alternates every point. Stand near the ball and left-click on green within six seconds. Aim left or right to place the shot. Looking steeply down drives low and risks the net. Stay on your half. Volley or play the rebound before the second bounce. Corners are harder for the coach to cover. First to five wins, or the higher score after two minutes. Ties count as participation.
 
-Rehearse joins, a chip over the bar, both goal directions, a disconnect, simultaneous drills and the idle reset. Check alignment of moving models and hitboxes with the production pack. The balls have vanilla display fallbacks. Venue props clear when the area empties.
+Finish with at least one football touch or three basketball shots or padel hits for **8 points**, or **25 total for a win**. Each sport pays at most three times daily with ten minutes between rewards. Both padel courts share a limit. The [global cap](POINTS.md) also applies. Limits persist in `data/sports/limits.yml`.
+
+## Court geometry and rehearsal
+
+The old padel drill tested one swing per fixed time slot and animated a predetermined path. The current simulation checks receiver, distance, height and actual crossing of the net. Relative to the net anchor, pane centres are at X -11 and +10, Z -6 and +5. Both glass and mesh reflect the ball. The west doorway behaves as a closed wall for the ball. A net fault or expired serve awards the receiver a point.
+
+![Top and side views of the simulated trajectories](img/sports/padel.png)
+
+To regenerate with JDK 25 from the repository root, run
+
+```
+javac -d plugins/nibiru-events/build/preview tools/PadelPreview.java plugins/nibiru-events/plugin/src/main/java/ro/nibiru/events/grounds/Padel.java
+java -cp plugins/nibiru-events/build/preview ro.nibiru.events.grounds.PadelPreview
+```
+
+On the server, try both courts together. Check a last-second human join, a missed serve, green return, glass rebound, net fault and final score. Try both football benches, idle reset, both rims and a replay during cooldown. Check nearby and distant viewers, then disconnect or reload during each match and verify removal. The balls have vanilla item fallbacks. Existing overlays and YAML need no changes.
