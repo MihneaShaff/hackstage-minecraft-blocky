@@ -2,6 +2,7 @@ package ro.nibiru.events.stage;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.lang.reflect.Proxy;
@@ -72,7 +73,7 @@ class StageTest {
                 assertTrue(visited.add(new Point(x, y, z)));
             }
         }
-        assertEquals(202468, visited.size());
+        assertEquals(202483, visited.size());
         assertTrue(AccessZones.inside(plan.footprint(), 49, 90, 123)); // east palm crown
         assertTrue(AccessZones.inside(plan.footprint(), -83, 89, 155)); // overhanging rear leaves
         // The site generator's plaza PA (MainStage.delayTower, barrierRun with site = true): every block
@@ -102,9 +103,9 @@ class StageTest {
                 assertTrue(AccessZones.inside(plan.footprint(), box.x(i), box.y(i), box.z(i)));
             }
         }
-        assertEquals(25096, plan.floor().stream().mapToInt(f -> f.box().size()).sum());
-        assertEquals(70, plan.pieces().size());
-        assertEquals(20, plan.pieces().stream().map(StagePlan.Piece::model).distinct().count());
+        assertEquals(26312, plan.floor().stream().mapToInt(f -> f.box().size()).sum());
+        assertEquals(78, plan.pieces().size());
+        assertEquals(23, plan.pieces().stream().map(StagePlan.Piece::model).distinct().count());
         // Delay towers stand mirrored about the stage centre line, each with its hang and subs.
         var delays = plan.pieces().stream().filter(p -> p.id().startsWith("delay") && !p.id().equals("delay")).toList();
         assertEquals(12, delays.size());
@@ -137,6 +138,44 @@ class StageTest {
     }
 
     @Test
+    void wingModelsHaveTexturedFacesAndSeparatedBoxes() throws Exception {
+        var wings = StagePlan.parse(defaults()).pieces().stream()
+                .filter(p -> p.id().startsWith("wing-")).toList();
+        assertEquals(10, wings.size());
+        for (var piece : wings) {
+            assertEquals("stage_front", piece.anchor());
+            assertEquals(-18, piece.offset()[2]);
+            assertTrue(wings.stream().anyMatch(other -> other.model().equals(piece.model())
+                    && other.offset()[0] == -piece.offset()[0]));
+        }
+        for (String name : wings.stream().map(StagePlan.Piece::model).distinct().toList()) {
+            var file = Path.of("../../../models/stage2", name + ".bbmodel");
+            var model = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            assertEquals("idle", model.getAsJsonArray("animations").get(0).getAsJsonObject().get("name").getAsString());
+            var cubes = model.getAsJsonArray("elements");
+            assertFalse(cubes.isEmpty());
+            for (int i = 0; i < cubes.size(); i++) {
+                var cube = cubes.get(i).getAsJsonObject();
+                var faces = cube.getAsJsonObject("faces");
+                assertEquals(6, faces.size());
+                for (var face : faces.entrySet())
+                    assertEquals(0, face.getValue().getAsJsonObject().get("texture").getAsInt(), name);
+                for (int j = 0; j < i; j++) {
+                    var other = cubes.get(j).getAsJsonObject();
+                    boolean gap = false;
+                    for (int axis = 0; axis < 3; axis++) {
+                        gap |= cube.getAsJsonArray("from").get(axis).getAsDouble()
+                                > other.getAsJsonArray("to").get(axis).getAsDouble()
+                            || other.getAsJsonArray("from").get(axis).getAsDouble()
+                                > cube.getAsJsonArray("to").get(axis).getAsDouble();
+                    }
+                    assertTrue(gap, name + " boxes " + i + " and " + j);
+                }
+            }
+        }
+    }
+
+    @Test
     void routeHasOpenLandingsStairsPitClearanceAndAContinuousRunway() throws Exception {
         var plan = StagePlan.parse(defaults());
         record Point(int x, int y, int z) {}
@@ -146,9 +185,41 @@ class StageTest {
             for (int i = 0; i < b.size(); i++)
                 blocks.put(new Point(b.x(i), b.y(i), b.z(i)), fill.block());
         }
-        assertEquals(24910, blocks.size());
+        assertEquals(25922, blocks.size());
         var route = new ArrayList<Point>();
+        for (int z=87;z<=120;z++) {
+            for (int x=-29;x<=-27;x++)
+                assertEquals("minecraft:black_concrete",blocks.get(new Point(x,z>=99 && z<=101 ? 83 : 82,z)));
+            for (int x : new int[]{-30,-26}) for (int y=80;y<=81;y++) {
+                if (x==-26 && z>=99 && z<=101) continue;
+                assertTrue(List.of("minecraft:black_concrete","minecraft:sea_lantern").contains(blocks.get(new Point(x,y,z))));
+            }
+        }
+        for (int z=99;z<=101;z++) for (int i=0;i<5;i++) {
+            int x=-26+i;
+            assertTrue(blocks.get(new Point(x,80+i,z)).contains("stairs[facing=east]"));
+            assertTrue(AccessZones.inside(plan.restricted(),x,81+i,z));
+            // The player still overlaps this step when climbing the next half block.
+            if (i < 4) assertNull(blocks.get(new Point(x,83+i,z)));
+            assertNotNull(blocks.get(new Point(x,Math.min(87,84+i),z)));
+            route.add(new Point(x,81+i,z));
+        }
+        for (int side : new int[]{-1,1}) {
+            for (int d=22;d<=74;d++) {
+                int x=-17+side*d;
+                for (int z=148;z<=150;z++) route.add(new Point(x,85,z));
+                if (d>=24) for (int y=85;y<=89;y++)
+                    assertEquals("minecraft:black_concrete",blocks.get(new Point(x,y,143)));
+            }
+            for (int z=142;z<=149;z++) route.add(new Point(-17+side*22,85,z));
+            for (int d=0;d<=22;d++) route.add(new Point(-17+side*d,85,142));
+        }
+        for (int z=138;z<=142;z++) route.add(new Point(-17,85,z));
         for (int i = 0; i < 3; i++) {
+            for (int x = -25; x <= -23; x++) {
+                if (i > 0) assertNull(blocks.get(new Point(x, 85 - i, 83 + i)));
+                assertNotNull(blocks.get(new Point(x, Math.min(85, 86 - i), 83 + i)));
+            }
             route.add(new Point(-17, 81 + i, 71 + i));
             route.add(new Point(-24, 83 - i, 83 + i));
         }
@@ -302,7 +373,7 @@ class StageTest {
         StageUpgrade.install(temp);
         var yaml = YamlConfiguration.loadConfiguration(temp.resolve("stage.yml").toFile());
         assertTrue(yaml.getBoolean("stage.built") && yaml.getBoolean("stage.pending"));
-        assertEquals(70, StagePlan.parse(yaml).pieces().size());
+        assertEquals(78, StagePlan.parse(yaml).pieces().size());
         var zones = YamlConfiguration.loadConfiguration(temp.resolve("zones.yml").toFile());
         assertEquals(999, zones.getInt("anchors.screen_arena.x"));
         assertTrue(zones.contains("anchors.runway"));

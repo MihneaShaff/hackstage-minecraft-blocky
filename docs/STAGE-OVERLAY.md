@@ -15,8 +15,8 @@ In `stage.yml`, `stage.hide-site-title` defaults to `true`. Build and reload of 
 ## Install and rebuild
 
 1. Build with JDK 25 from `plugins/nibiru-events` using `.\gradlew.bat build --offline` and `.\gradlew.bat packZip --offline`. Install the JAR from `plugin/build/libs/` and distribute the [base resource pack](RESOURCE-PACK.md).
-2. Copy the 28 `.bbmodel` files from [stage](../models/stage/), [stagefx](../models/stagefx/) and [stage2](../models/stage2/) into `plugins/BetterModel/models/`. They embed the artwork and timing. Run `/bm reload` and distribute the regenerated BetterModel assets separately. Without BetterModel, blocks, interactions and maps work but the scenery and equipment bodies are missing.
-3. On the existing server keep the live `stage.yml` and the entire `data/` folder. Take the arena out of use for the edit. The first **admin** `/ne stage build` recognizes the old world preset by its 97 × 29 × 27 bounds, 20 pieces, deck and truss arch. It archives the five live YAML files under `stage-v1-*`, replaces the stage layout, adds missing anchors, screens, fixture arrays and demo artist, then reloads content. This reload stops shows. Existing named rig entries win. Review the archived layout if you customized that preset.
+2. Copy the 32 `.bbmodel` files from [stage](../models/stage/), [stagefx](../models/stagefx/) and [stage2](../models/stage2/) into `plugins/BetterModel/models/`. They embed the artwork and timing. Run `/bm reload` and distribute the regenerated BetterModel assets separately. Without BetterModel, blocks, interactions and maps work but the scenery and equipment bodies are missing.
+3. For a running expanded stage, follow the [wing upgrade](FOH-CORRIDOR-RUNWAY.md#live-upgrade). For the original preset keep the live `stage.yml` and the entire `data/` folder. Take the arena out of use for the edit. The first **admin** `/ne stage build` recognizes the old world preset by its 97 × 29 × 27 bounds, 20 pieces, deck and truss arch. It archives the five live YAML files under `stage-v1-*`, replaces the stage layout, adds missing anchors, screens, fixture arrays and demo artist, then reloads content. This reload stops shows. Existing named rig entries win. Review the archived layout if you customized that preset.
 4. For a different custom layout, merge the [stage plan](../plugins/nibiru-events/plugin/src/main/resources/stage.yml), new anchors, arrays, screens and track metadata yourself, preserving `stage.built`. Run `/ne reload`, check `/ne anchor list` for core overrides and run `/ne stage build`. Loading YAML alone never rebuilds the blocks.
 5. Check `/ne stage status` for phase progress, footprint count, backup and model count. Wait until idle before reloading or pasting. Use `/ne stage respawn` to refresh scenery and controls. After a site paste run **build** again. Use `/ne stage restore` to recover the original blocks, including the generator's block delay towers and bar rows ([Plaza delay towers](#plaza-delay-towers)). This also removes the two IMAG displays, interactive controls, chase and 34 expansion fixture bodies. The original 30 bodies stay mounted.
 
@@ -31,6 +31,8 @@ Build the independent [backstage overlay](BACKSTAGE.md) after the stage. Its sta
 | Stage | −91 80 126 | 57 123 152 | 177,012 | 177,012 |
 | Pit | −91 80 120 | 57 86 125 | 6,258 | 6,258 |
 | Runway, B-stage and old rails | −25 80 97 | −9 87 126 | 4,080 | 3,230 |
+| Covered landing return | -25 80 87 | -22 82 87 | 12 | 12 |
+| Runway stair roof | -26 84 99 | -26 84 101 | 3 | 3 |
 | Crew corridor | −30 80 87 | −26 83 120 | 680 | 660 |
 | FOH and stairs | −31 80 70 | −6 95 86 | 7,072 | 7,072 |
 | West palm crowns | −90 85 124 | −76 93 157 | 4,590 | 885 |
@@ -44,9 +46,9 @@ Build the independent [backstage overlay](BACKSTAGE.md) after the stage. Its sta
 | Bar rows, east, stage corner to FOH | 7 80 83 | 28 80 119 | 814 | 814 |
 | Bar rows, east, FOH to plaza | 6 80 66 | 43 80 82 | 646 | 610 |
 
-The union contains **202,468** positions. The first upgrade restores 75,951 old positions. Subsequent rebuilds restore the union saved by the previous build: 195,693 positions on a server last built before the delay towers were added, 202,468 after. Each build then samples and clears the union and makes **25,096** ordered block writes across **24,910** distinct positions, including six air openings at the FOH stairs. Batches visit up to 4,096 positions per tick and defer additional cold chunk loads.
+The union contains **202,483** positions. The first upgrade restores 75,951 old positions. Subsequent rebuilds restore the union saved by the previous build: 195,693 positions on a server last built before the delay towers were added, 202,468 after the towers or 202,483 with the closed FOH landing. Each build then samples and clears the union and makes **26,312** ordered block writes across **25,922** distinct positions, including six air openings at the FOH stairs. Batches visit up to 4,096 positions per tick and defer additional cold chunk loads.
 
-`clear` and optional `areas` define the backup and clearing volumes. Every `floor` row must fit one input box. Later fills win. `pieces` use a unique ID, model ID, anchor, right/up/forward offset and absolute yaw. At yaw 180 these axes are +X, +Y and −Z. Anchor changes move displays independently of block coordinates. Keep the 70 scenery placements aligned with the blocks. Rear cabinet risers use displays only at `fireworks_line`. The expanded wings replace sections of the side palm rows. The surface at Y 79, VIP decks and service tents are outside the edit, except the four delay tower pads.
+`clear` and optional `areas` define the backup and clearing volumes. Every `floor` row must fit one input box. Later fills win. `pieces` use a unique ID, model ID, anchor, right/up/forward offset and absolute yaw. At yaw 180 these axes are +X, +Y and −Z. Anchor changes move displays independently of block coordinates. Keep the 78 scenery placements aligned with the blocks. Rear cabinet risers use displays only at `fireworks_line`. The expanded wings replace sections of the side palm rows. The surface at Y 79, VIP decks and service tents are outside the edit, except the four delay tower pads.
 
 ## Plaza delay towers
 

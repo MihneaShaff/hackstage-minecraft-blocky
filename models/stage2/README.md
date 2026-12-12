@@ -31,3 +31,9 @@ All models sit at Y 0, face north, use 16 units per block and carry a looping `i
 | [stage_delay](preview/stage_delay.png) | 7 × 17 × 5 | 9 | Plaza delay tower: two truss legs and a header on a ballast plate, stage_front [±18 and ±53, −5, 46]. A stage_line_array hangs under the header at up −0.22, forward 46.375, and a stage_sub_stack stands between the legs at up −4.75 |
 
 `overview.py` reads the shipped flow-style placement rows and north-facing anchors, projects the baked faces with a depth buffer and uses simplified block colours. Keep the flow rows when editing the source layout. The plan hides canopy glass and uses sample map text. Check the real pack at night, particularly panel joints, map depth and desk interactions.
+
+## Changeover kit
+
+[Preview](../../docs/img/stage/changeover.png) · [Locations and upgrade](../../docs/FOH-CORRIDOR-RUNWAY.md)
+
+Install stage_road, stage_decks, stage_backline and stage_call from this directory. The old stage_lane mesh is unused by the covered tunnel. Each new assembly has one frame bone. Run `python models/stage2/wings.py` for the bbkit version. The shipped JDK fallback uses the same wings.json boxes and the stage_lane bbkit skeleton with a separate pixel painter. From the repository root run `java -cp <gson-2.14.jar> models/stage2/Wings.java` to validate the boxes, regenerate the embedded atlases and render the equipment preview. Every box is inset 0.1 model units on each face.
