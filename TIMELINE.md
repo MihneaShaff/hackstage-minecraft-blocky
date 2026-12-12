@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 13:40 — ItemsAdder tested: it doesn't run on 26.4 yet; the server stays on 26.4 ⚙️
+- Goal: real custom textures and models (custom blocks, furniture, food items, logo murals).
+- Tried **ItemsAdder** (the Garden build, then **5.0.0-beta-9** + its new dependency **NativePackets**): both stop at startup on Paper 26.4, because their internal tables stop at 26.3.
+- For a few minutes the server was moved to 26.3/26.2 to test; at the team's request it was **put back on Paper 26.4** with the original world restored from backup. **The site is intact**: 7/7 block checks and the props are present.
+- The plan for textures: **BetterModel** (compiled from source, it has 26.4 support) for animated models + our own resource pack, until ItemsAdder catches up.
+
 ### 12:35 — The whole festival site is built: food court, minigame area, lunapark, planets, arena 🗺️
 - **New generator:** `/nibiru gen site paste` builds the entire Nibiru site from the **official 2026 map**, 1 block ≈ 1 m. It covers **764 × 516 blocks** with **1.75 million blocks placed in 8 s**. It replaces stage v1, which now sits inside Arena A.
 - **Food court (Food Corner, stands 1–48):**
