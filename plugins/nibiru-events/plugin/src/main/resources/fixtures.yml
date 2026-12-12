@@ -162,6 +162,13 @@ fixtures:
     length: 60
     light: 0
 
+  # Silent disco: 4 moving heads pe boxele din colturile ringului, indreptate spre centru. Le aprinde zona vie
+  # "silentdisco" (life.yml, cheia lights) doar pentru jucatorii din apropiere, in culorile canalelor.
+  disco-ne: {type: light, model: fx_moving_head, anchor: silent_disco, offset: [11, 4.1, 11], groups: [disco], yaw: -135, pitch: 22, length: 18, width: 3, light: 10, color: blue}
+  disco-nw: {type: light, model: fx_moving_head, anchor: silent_disco, offset: [-11, 4.1, 11], groups: [disco], yaw: 135, pitch: 22, length: 18, width: 3, light: 10, color: green}
+  disco-se: {type: light, model: fx_moving_head, anchor: silent_disco, offset: [11, 4.1, -11], groups: [disco], yaw: -45, pitch: 22, length: 18, width: 3, light: 10, color: red}
+  disco-sw: {type: light, model: fx_moving_head, anchor: silent_disco, offset: [-11, 4.1, -11], groups: [disco], yaw: 45, pitch: 22, length: 18, width: 3, light: 10, color: blue}
+
 # Each preset fires the rows together. A show supplies beat length and pattern step.
 presets:
   skyline:

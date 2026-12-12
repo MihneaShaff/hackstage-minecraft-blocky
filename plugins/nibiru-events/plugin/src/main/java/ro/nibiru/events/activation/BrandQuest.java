@@ -61,7 +61,8 @@ final class BrandQuest {
         }
     }
 
-    void report(Game game, double score, int earned, PointsService points) throws Exception {
+    /** Records a full round on today's board; true when it completed the player's Brand Quest (bonus paid). */
+    boolean report(Game game, double score, int earned, PointsService points) throws Exception {
         Activation a = game.activation;
         Player player = game.player;
         UUID id = player.getUniqueId();
@@ -76,5 +77,6 @@ final class BrandQuest {
         player.sendMessage(Text.prefixed("<gold>Brand Quest " + (5-missing.size()) + "/5 • " + next + " • /ne brands"));
         String share = a.name() + " " + percent + "% • " + a.string("slogan", a.brand());
         player.sendMessage(Text.mm("<aqua>[Copiaza] <white>" + Text.escape(share)).clickEvent(ClickEvent.copyToClipboard(share)));
+        return bonus;
     }
 }

@@ -13,8 +13,8 @@ public final class Text {
 
     private static final MiniMessage MINI = MiniMessage.miniMessage();
 
-    // Also covers messages from the stage module and older server-side YAML.
-    static String romanian(String text) {
+    // Also covers messages from the stage module and older server-side YAML (and AI text in brand reports).
+    public static String romanian(String text) {
         return text.replace('\u0103', 'a').replace('\u00e2', 'a').replace('\u00ee', 'i')
                 .replace('\u0219', 's').replace('\u015f', 's').replace('\u021b', 't').replace('\u0163', 't')
                 .replace('\u0102', 'A').replace('\u00c2', 'A').replace('\u00ce', 'I')
