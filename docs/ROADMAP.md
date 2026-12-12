@@ -18,9 +18,17 @@ Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is 
 - Style rules: `docs/STYLE.md`. Generators are Bukkit-free (`gen/site`, `gen/zones`) and render offline with `Preview`.
 - Next: hand detail passes per zone, night lighting, camping (north, outside the current bounds), interiors.
 
+## Core API v1 ✅ (2026-12-12)
+- NibiruCore is the project core; features are modules (separate plugins with `depend: [NibiruCore]`). Guide: [`docs/CORE-API.md`](CORE-API.md).
+- Gradle split: `plugins/nibiru-core/api` (`ro.nibiru.core.api`, compileOnly for modules) + `plugin` (one jar, api bundled). Modules build against the api with `includeBuild`.
+- Shared services: module lifecycle (`/nibiru reload` reloads modules), points (`/wp` migrated from waypoints.yml), cuboid zones with enter/exit events, brands, telemetry (daily JSONL), per-module player data, one resource pack (`core|external|off`, ItemsAdder-ready), `/nibiru` Brigadier subcommands, audience helpers, wall-clock scheduling.
+- Next: define the 12 zone cuboids on the server (`/nibiru zone define`), first module NibiruEvents on top, real pack assets + hosting.
+
 ## Phase 3 — life inside Nibiru (next)
 - Minigames that fit the festival (ideas: crowd-surf parkour, DJ rhythm game, Ferris-wheel ride, beach volleyball, padel, zipline, roller rink, planet scavenger hunt).
 - Food and drink: food-corner stalls with custom items (shaorma, pizza, langoși, churros, drinks), plus an economy for festival tokens.
+- 🟡 Menus and event bar (`plugins/nibiru-ui`): built and tested locally, not on the server yet. Next: final times and stages for the parody line-up in `festival.yml`,
+  a place to host the pack, and a link to NibiruEvents so Backstage's Start also starts the show.
 - Events: scheduled concerts with light shows at the stages.
 
 ## Open decisions

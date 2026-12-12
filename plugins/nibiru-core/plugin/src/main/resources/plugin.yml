@@ -1,0 +1,43 @@
+name: NibiruCore
+version: '${version}'
+main: ro.nibiru.core.NibiruCore
+api-version: '26.3'
+description: NIBIRU core - build helpers, world setup and the core API (points, zones, brands, telemetry, player data, resource pack) for NIBIRU modules.
+authors: [blocky-hackathon]
+softdepend: [WorldEdit, FastAsyncWorldEdit]
+
+commands:
+  spawn:
+    description: Teleport to the world anchor at 0 80 0.
+    usage: /spawn
+  nv:
+    description: Toggle night vision.
+    usage: /nv
+  flyspeed:
+    description: Set your fly speed (1-10).
+    usage: /flyspeed <1-10>
+    aliases: [fs]
+  wp:
+    description: Shared build waypoints.
+    usage: /wp <list|tp|set|del> [name]
+    aliases: [waypoint]
+  blueprint:
+    description: Lay a reference image (site plan / render) on the ground as coloured blocks.
+    usage: /blueprint <files|place|list|clear> ...
+    aliases: [bp]
+    permission: nibiru.blueprint
+  # /nibiru is registered with Paper's Brigadier API in NibiruCore#onEnable (modules add subcommands to it).
+
+permissions:
+  nibiru.blueprint:
+    description: Place and clear blueprint layers.
+    default: op
+  nibiru.wp.manage:
+    description: Create and delete shared waypoints.
+    default: true
+  nibiru.admin:
+    description: Reload config and re-place the anchor.
+    default: op
+  nibiru.keepgamemode:
+    description: Do not force the join gamemode on this player.
+    default: false

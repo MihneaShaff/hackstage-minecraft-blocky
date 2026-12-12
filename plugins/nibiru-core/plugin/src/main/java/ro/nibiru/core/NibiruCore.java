@@ -1,0 +1,110 @@
+package ro.nibiru.core;
+
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.command.TabCompleter;
+import org.bukkit.plugin.ServicePriority;
+import org.bukkit.plugin.java.JavaPlugin;
+import ro.nibiru.core.api.NibiruCoreApi;
+import ro.nibiru.core.api.module.ModuleInfo;
+import ro.nibiru.core.blueprint.BlueprintCommand;
+import ro.nibiru.core.blueprint.BlueprintService;
+import ro.nibiru.core.command.FlySpeedCommand;
+import ro.nibiru.core.command.NightVisionCommand;
+import ro.nibiru.core.command.SpawnCommand;
+import ro.nibiru.core.service.CoreApi;
+import ro.nibiru.core.waypoint.WaypointCommand;
+
+import java.util.List;
+
+/**
+ * NibiruCore: build helpers (/spawn, /wp, /fs, /nv, /bp, /nibiru gen), world setup, and the core API that modules
+ * build on ({@link NibiruCoreApi}, registered in the Bukkit ServicesManager).
+ */
+public final class NibiruCore extends JavaPlugin {
+
+    private static final MiniMessage MM = MiniMessage.miniMessage();
+    public static final String PREFIX = "<gradient:#ff4fd8:#a05cff><b>NEBUNIRU</b></gradient> <dark_gray>»</dark_gray> ";
+
+    private WorldSetup worldSetup;
+    private BlueprintService blueprints;
+    private CoreApi core;
+
+    @Override
+    public void onEnable() {
+        saveDefaultConfig();
+        worldSetup = new WorldSetup(this);
+        blueprints = new BlueprintService(this);
+
+        core = new CoreApi(this);
+        core.start();
+        getServer().getServicesManager().register(NibiruCoreApi.class, core, this, ServicePriority.Normal);
+
+        getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
+        getServer().getPluginManager().registerEvents(worldSetup, this);
+
+        register("spawn", new SpawnCommand(this));
+        register("nv", new NightVisionCommand());
+        register("flyspeed", new FlySpeedCommand());
+        register("wp", new WaypointCommand(core.points()));
+        register("blueprint", new BlueprintCommand(this, blueprints));
+        // /nibiru is a Brigadier command so modules can add subcommands; rebuilt whenever Paper reloads commands.
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
+                event.registrar().register(core.commandTree().build(), "NibiruCore info, admin and module commands", List.of()));
+
+        // Worlds loaded before this plugin enabled (the main world always is).
+        for (World world : Bukkit.getWorlds()) {
+            worldSetup.apply(world);
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        if (blueprints != null) blueprints.cancelAll();
+        if (core != null) {
+            core.stop();
+            getServer().getServicesManager().unregisterAll(this);
+        }
+    }
+
+    private void register(String name, CommandExecutor executor) {
+        PluginCommand command = getCommand(name);
+        if (command == null) throw new IllegalStateException("Command missing from plugin.yml: " + name);
+        command.setExecutor(executor);
+        if (executor instanceof TabCompleter completer) command.setTabCompleter(completer);
+    }
+
+    /** Reloads config, world setup and every core file, then every module. Returns the modules' states. */
+    public List<ModuleInfo> reload() {
+        reloadConfig();
+        for (World world : Bukkit.getWorlds()) worldSetup.apply(world);
+        return core.reload();
+    }
+
+    public WorldSetup worldSetup() {
+        return worldSetup;
+    }
+
+    /** The core API instance (same object as in the ServicesManager). */
+    public NibiruCoreApi api() {
+        return core;
+    }
+
+    public static Component msg(String miniMessage) {
+        return MM.deserialize(PREFIX + miniMessage);
+    }
+
+    public static Component raw(String miniMessage) {
+        return MM.deserialize(miniMessage);
+    }
+
+    /** Escapes user-provided text before it goes into a MiniMessage string. */
+    public static String esc(String text) {
+        return text == null ? "" : MM.escapeTags(text);
+    }
+}
