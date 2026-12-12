@@ -4,7 +4,7 @@
 # so "forward" from stage_front goes into the crowd. Brand and Hype Play anchors are provisional:
 # when they move (/ne anchor set), the shots move with them. Re-aim a shot with /ne cinematic here.
 #
-# Length: about 2 minutes. mega-demo starts with shot 2; its drop lands 17s into shot 3.
+# Length: about 3 minutes. Build the overlays first: /ne sports|food|ziplines|vip|central build. mega-demo starts with shot 2; its drop lands 17s into shot 3.
 id: presentation
 name: "NIBIRU in Minecraft - prezentare"
 camera: entity      # entity = smooth (spectate an invisible camera); player = fallback (teleport the viewer)
@@ -92,7 +92,7 @@ shots:
       - {anchor: brand_bulbuc, offset: [6, 2.5, 7], look-at: brand_bulbuc, look-offset: [0, 1.5, -2]}
     text:
       - {at: 0.5s, title: "<#24dbbe><b>Experiente de brand</b></#24dbbe>", subtitle: "<white>Fiecare brand are coltul lui: jocuri, provocari, premii</white>", stay: 3.5s}
-      - {at: 5s, lower: "<gray>Joci la standul Bulbuc Cola si castigi puncte NIBIRU.</gray>", for: 4.5s}
+      - {at: 5s, lower: "<white>Bulbuc:</white> <gray>prinzi sticlele de pe banda in 40 de secunde si castigi puncte NIBIRU.</gray>", for: 4.5s}
     actions:
       - {at: 0s, time: 6000}
       - {at: 0.2s, sound: minecraft:ui.toast.in}
@@ -107,8 +107,8 @@ shots:
       - {anchor: brand_opa, offset: [-5, 7, 10], look-at: brand_opa, look-offset: [0, 1.5, -2]}
       - {anchor: brand_emagie, offset: [6, 8, 12], look-at: brand_emagie, look-offset: [0, 1.5, -2]}
     text:
-      - {at: 1s, lower: "<gray>OPA!, eMagie, Ladita, Banca Transilvampira: fiecare cu experienta lui.</gray>", for: 4.5s}
-      - {at: 5.5s, lower: "<gray>Brandurile primesc vizibilitate si date clare despre participare.</gray>", for: 4.5s}
+      - {at: 1s, lower: "<white>OPA!</white> <gray>poza pe blitz, </gray><white>eMagie</white> <gray>colete de sortat, </gray><white>Ladita</white> <gray>turnuri de lazi.</gray>", for: 4.5s}
+      - {at: 5.5s, lower: "<gray>Brand Quest: joci la toate cinci si primesti bonus. Brandurile primesc date clare despre participare.</gray>", for: 4.5s}
     actions:
       - {at: 3s, points: 15, label: "OPA! - zidul de selfie"}
       - {at: 7.5s, points: 20, label: "eMagie - provocarea zilei"}
@@ -126,10 +126,64 @@ shots:
     actions:
       - {at: 7s, points: 10, label: "Hype Play - Reflex"}
 
+  # 8a. Playable sports courts (overlay: /ne sports build).
+  - id: sport
+    duration: 10s
+    chapter: "<white>06</white> <gray>| Sport</gray>"
+    orbit: {anchor: football, radius: 24, height: 12, from-angle: 200, to-angle: 260, look-at: football, look-offset: [0, 0, 0]}
+    text:
+      - {at: 0.8s, lower: "<white>Terenuri jucabile:</white> <gray>fotbal cu minge si porti, baschet, padel.</gray>", for: 4.5s}
+      - {at: 5.5s, lower: "<gray>Echipe, cronometru si scor, direct in joc.</gray>", for: 4s}
+    actions:
+      - {at: 0s, time: 6000}
+
+  # 8b. Food court (overlay: /ne food build).
+  - id: food
+    duration: 9s
+    orbit: {anchor: food_row, radius: 14, height: 6, from-angle: -40, to-angle: 30, look-at: food_row, look-offset: [0, 1.5, 0]}
+    text:
+      - {at: 0.8s, lower: "<white>Food court:</white> <gray>vezi meniul si pretul, dai click si primesti mancarea.</gray>", for: 4.5s}
+      - {at: 5.3s, lower: "<gray>Burger, pizza, langos, kurtos, limonada. Totul fara alcool.</gray>", for: 3.5s}
+
+  # 8c. Ziplines: ride the west line from the top (overlay: /ne ziplines build).
+  - id: tiroliana
+    duration: 9s
+    easing: linear
+    camera:
+      - {anchor: zip_west, offset: [0, 1.2, -4], yaw: 0, pitch: 12}
+      - {anchor: zip_west, offset: [0, -1.5, 35], yaw: 0, pitch: 10}
+      - {anchor: zip_west, offset: [0, -6, 80], yaw: 0, pitch: 6}
+    text:
+      - {at: 0.8s, lower: "<white>Tiroliene functionale:</white> <gray>urci, te prinzi si zbori peste festival.</gray>", for: 5s}
+    actions:
+      - {at: 0.5s, sound: minecraft:item.elytra.flying, volume: 0.35}
+
+  # 8d. VIP deck (overlay: /ne vip build).
+  - id: vip
+    duration: 9s
+    chapter: "<white>07</white> <gray>| VIP si scena centrala</gray>"
+    orbit: {anchor: vip_west, radius: 15, height: 7, from-angle: -50, to-angle: 20, look-at: vip_west, look-offset: [0, 1, 0]}
+    text:
+      - {at: 0.8s, lower: "<white>VIP:</white> <gray>rampa de acces, locuri de stat, bar cu bauturi si vedere spre scena.</gray>", for: 5s}
+    actions:
+      - {at: 0s, time: 13000}
+
+  # 8e. Central stage (overlay: /ne central build) with its own short show.
+  - id: scena-centrala
+    duration: 11s
+    orbit: {anchor: central_front, radius: 26, height: 8, from-angle: -35, to-angle: 35, look-at: central_front, look-offset: [0, 4, -4]}
+    text:
+      - {at: 0.8s, lower: "<white>Scena centrala:</white> <gray>DJ set-uri si artisti noi, cu lumini si ecrane proprii.</gray>", for: 5s}
+    actions:
+      - {at: 0s, show: central-stage-demo}
+      - at: 0s
+        crowd: {anchor: central_front, offset: [0, -2, 9], count: 14, layout: grid, rows: 3, spacing: 1.7, face: central_front, keep: 3, seed: 31}
+      - {at: 10.8s, show-stop: all}
+
   # 8. Points explainer, around the bank's corner at the entrance.
   - id: puncte
     duration: 14s
-    chapter: "<white>06</white> <gray>| Puncte NIBIRU</gray>"
+    chapter: "<white>08</white> <gray>| Puncte NIBIRU</gray>"
     orbit: {anchor: brand_transilvampira, radius: 16, height: 7, from-angle: -50, to-angle: 50, look-at: brand_transilvampira, look-offset: [0, 2, -2]}
     text:
       - {at: 0.5s, title: "<#ffd05a><b>Puncte NIBIRU</b></#ffd05a>", subtitle: "<white>Joci in Minecraft. Castigi la festival.</white>", stay: 3s}
@@ -145,7 +199,7 @@ shots:
   # 9. Closing aerial over Arena A, at night, with fireworks.
   - id: final
     duration: 14s
-    chapter: "<white>07</white> <gray>| Ne vedem la NIBIRU</gray>"
+    chapter: "<white>09</white> <gray>| Ne vedem la NIBIRU</gray>"
     orbit: {anchor: stage_front, radius: 95, height: 50, from-angle: 35, to-angle: -35, look-at: stage_center, look-offset: [0, 15, 0]}
     text:
       - {at: 3.5s, title: "<gradient:#ff4fd8:#7a5cff><b>NIBIRU</b></gradient>", subtitle: "<white>Ne vedem la festival. Si pe server.</white>", fade-in: 1s, stay: 6s, fade-out: 1.5s}
