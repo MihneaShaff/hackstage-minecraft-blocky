@@ -160,7 +160,11 @@ final class VenuePlan {
      * (the swirl, the palm roundels and everything built into the ground stay as they are).
      */
     private void arenaFloor() {
+        // The VIP decks and the backstage are their own overlays: leave their cells to them.
+        var taken=new java.util.HashSet<Pos>();
+        for (String other : List.of("vip","backstage")) taken.addAll(new VenuePlan(other).blocks.keySet());
         for (int x=-86;x<=52;x++) for (int z=42;z<=159;z++) {
+            if (taken.contains(new Pos(x,79,z))) continue;
             // The stage overlay owns the four delay tower footprints (stage.yml areas), so leave them alone.
             if (z>=79 && z<=85 && (x>=-74 && x<=-66 || x>=-39 && x<=-31 || x>=-3 && x<=5 || x>=32 && x<=40)) continue;
             put(x,79,z,plaza(x,z));
