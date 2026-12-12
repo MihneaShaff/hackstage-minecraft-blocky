@@ -71,6 +71,15 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 23:12 — New README: the project pitch
 - The GitHub README now opens with a presentation for people who don't play Minecraft: what the project is, why it matters for NIBIRU (brand activations → creators streaming → young players → points → prizes on the website → tickets), what is already built, what brands and artists get, and who builds it (Blocky Studios). The technical docs follow below it.
 
+### 23:22 — Stage wings, crew tunnel, private artist rooms, new food counters, partner fences, Beraria (0.7.6)
+- **Stage wings:** both sides of the main stage now have a real side-stage hidden behind black flats: road cases, spare decks and mixers, the next artist's gear waiting and a stage manager desk. A lit walkway leads straight to the DJ booth.
+- **Crew tunnel:** a closed, roofed and lit corridor runs from FOH to the runway, with covered stairs onto the B-stage. Crew only.
+- **Artist rooms:** the cabins have solid walls, doors with the artist's name and privacy screens. Nobody can see inside from the lane anymore.
+- **Food:** 77 old block stalls are gone. 14 open food counters with vendors are spread along the main paths, and you can order at all of them.
+- **Partner fences:** 39 printed fence panels for all the brands around the resort (entrance, sports courts, Hype Play, zipline landings, technical areas).
+- **Beraria:** three alcohol-free bars (Halba, Limonaderie, Fresh) with free drinks and a point for the first drink each day. A small stage with a house band (singer, guitarist, drummer) plays a 36-second tune on loop, with dancers and fans. 26 picnic tables you can sit at, lounges, lights and an entrance arch. 44 people in total.
+- **README:** now includes the declarations the Hackstage rules ask for (AI tools, which parts are AI-generated, libraries and references).
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
