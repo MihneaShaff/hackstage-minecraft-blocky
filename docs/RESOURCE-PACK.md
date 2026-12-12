@@ -64,6 +64,12 @@ resourcepack/
     lang/ro_ro.json, en_us.json    sound subtitles
 ```
 
+## Points HUD assets
+
+Made by `tools/make_hud_textures.py` (run it from the repo root after changing the coin):
+- `assets/nibiru/font/hud.json`: space glyphs U+E000–U+E009 (+1 … +512 px) that push the counter to the right, and the coin glyph U+E020 (`textures/font/hud/coin.png`, 9×9).
+- `assets/minecraft/textures/gui/sprites/boss_bar/white_background.png` and `white_progress.png`: transparent. This is our only change to a vanilla texture. It hides the bar under the points counter ([POINTS.md](POINTS.md)), so **don't use WHITE boss bars for anything else**. The project's other bars are PINK.
+
 ## Stage assets
 
 Run `python tools/make_fx_textures.py` from the repository root with Pillow installed. It rebuilds the FX textures, item definitions, models and contact sheets. The older placeholder PowerShell generators overwrite production assets. Keep them out of the stage build.

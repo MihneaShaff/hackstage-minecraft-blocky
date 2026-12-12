@@ -54,7 +54,7 @@ campaigns:
 |---|---|---|
 | `VISIT_ZONE` | core (entering a zone) | zone id |
 | `ATTEND_EVENT` | core (present in the venue while the event is LIVE) | event id |
-| `INTERACT` | brand plugins / NPCs | free id |
+| `INTERACT` | brand activations ([ACTIVATIONS.md](ACTIVATIONS.md), target = activation id), brand plugins, NPCs | free id |
 | `COLLECT` | brand plugins / scavenger hunts | free id |
 | `CUSTOM` | anything else | free id |
 

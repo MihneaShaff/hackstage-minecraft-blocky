@@ -30,3 +30,26 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nibiru` because Nibir
 | `/ne reload` | admin | Stops active shows and FX. Reloads `config.yml`, brands, zones, fixtures, presets, stage layout, tracks, shows, campaigns and events. Recreates fixture bodies and built stage displays. |
 
 Every new command goes in this table, in the same commit.
+
+## Living site: points, intros, zone life, LED screens, activations
+
+| Command | Who | What it does |
+|---|---|---|
+| `/ne puncte` | everyone | Your NIBIRU points and today's points ([POINTS.md](POINTS.md)) |
+| `/ne puncte top` | everyone | Top 10 |
+| `/ne site` (or `/ne cont`) | everyone | Your personal one-time link to the website ([POINTS.md](POINTS.md)) |
+| `/ne hud on\|off` | everyone | Show or hide the points counter (top right) |
+| `/ne intro on\|off` | everyone | Zone intros on or off for yourself |
+| `/ne puncte give <player> <±points>` | admin | Correct a balance (written to the ledger) |
+| `/ne puncte export` | admin | CSV of all balances in `data/points/` |
+| `/ne life list` | admin | Living zones, NPCs, active or not ([ZONE-LIFE.md](ZONE-LIFE.md)) |
+| `/ne life intro <zone> [text]` | admin | Play a zone intro for yourself (`text` = without the camera) |
+| `/ne life place <zone> <npc>` | admin | Move an NPC to where you stand; saved to `life.yml` |
+| `/ne life respawn <zone>` | admin | Respawn a zone's NPCs |
+| `/ne screen list` | admin | LED screens ([SCREENS.md](SCREENS.md)) |
+| `/ne screen next <screen>` | admin | Next slide |
+| `/ne screen flash <screen\|all> <#color>` | admin | One-second colour flash |
+| `/ne screen text <screen\|all> <text>` | admin | A text for 10 seconds |
+| `/ne activation list` | admin | Brand activations ([ACTIVATIONS.md](ACTIVATIONS.md)) |
+| `/ne activation test <id>` | admin | Start an activation game for yourself |
+| `/ne activation reset <player>` | admin | Clear a player's cooldowns and daily counts |
