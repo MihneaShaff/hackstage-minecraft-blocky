@@ -400,16 +400,33 @@ public final class Fun {
             for (int z = bz1; z <= bz2; z++) {
                 boolean line = x == bx1 || x == bx2 || z == bz1 || z == bz2 || x == (bx1 + bx2) / 2
                         || Math.abs(Math.hypot(x - (bx1 + bx2) / 2.0, z - (bz1 + bz2) / 2.0) - 2.5) < 0.5;
-                o.set(x, GROUND, z, line ? "minecraft:white_concrete" : "minecraft:orange_terracotta");
+                o.set(x, GROUND, z, line ? "minecraft:white_concrete" :
+                        (x < bx1+5 || x > bx2-5) && Math.abs(z+127.5)<3 ? "minecraft:red_terracotta" : "minecraft:orange_terracotta");
             }
         for (int x : new int[]{bx1 - 1, bx2 + 1}) {
             int z = (bz1 + bz2) / 2, dir = x < bx1 ? 1 : -1;
             Draw.box(o, x, Y, z, x, Y + 3, z, "minecraft:polished_blackstone_wall");
             o.set(x, Y + 3, z, "minecraft:white_concrete");
-            o.set(x + dir, Y + 3, z, "minecraft:white_stained_glass");
-            o.set(x + dir * 2, Y + 2, z, "minecraft:orange_stained_glass_pane");
+            Draw.box(o,x+dir,Y+3,z-1,x+dir,Y+4,z+1,"minecraft:white_stained_glass");
+            o.set(x+dir,Y+2,z,"minecraft:orange_concrete");
+            // Four thin lengths form an open hoop with an actual centre.
+            double rim = x+2*dir+.5;
+            for (double offset : new double[]{-.36,.36}) {
+                s.prop(Prop.block(rim+offset,Y+2.9,z+.5,"minecraft:orange_concrete",.07f,.09f,.78f,0,0,0,false,1));
+                s.prop(Prop.block(rim,Y+2.9,z+.5+offset,"minecraft:orange_concrete",.78f,.09f,.07f,0,0,0,false,1));
+            }
         }
         Draw.walls(o, bx1 - 2, Y, bz1 - 2, bx2 + 2, Y + 2, bz2 + 2, Draw.m("minecraft:iron_bars"));
+        for (int z : new int[]{bz1-2,bz2+2}) {
+            Draw.box(o,-99,Y,z,-97,Y+2,z,"minecraft:air");
+            for (int x : new int[]{-112,-106,-100,-96,-91,-85}) {
+                Draw.box(o,x,Y,z,x,Y+2,z,"minecraft:cyan_concrete");
+                o.set(x,Y+3,z,"minecraft:sea_lantern");
+            }
+            Draw.box(o,-99,Y+3,z,-97,Y+3,z,"minecraft:dark_prismarine");
+        }
+        Kit.bench(o,-107,bz2+4,"north",4);
+        Kit.bench(o,-91,bz2+4,"north",4);
         // Padel (P): two 20×10 blue courts with glass ends and mesh sides.
         for (int c = 0; c < 2; c++) {
             int x1 = -80, x2 = -61, z1 = -136 + c * 12, z2 = z1 + 9;
@@ -428,10 +445,20 @@ public final class Fun {
                     o.set(x, y, z2 + 1, side);
                 }
             }
+            for (int z : new int[]{z1-1,z2+1}) {
+                for (int x : new int[]{-75,-66}) {
+                    Draw.box(o,x,Y,z,x+1,Y+1,z,"minecraft:air");
+                    Draw.box(o,x,Y+2,z,x+1,Y+2,z,"minecraft:cyan_concrete");
+                }
+                for (int x : new int[]{x1-1,-76,-73,-67,-64,x2+1}) {
+                    Draw.box(o,x,Y,z,x,Y+2,z,"minecraft:dark_prismarine");
+                    o.set(x,Y+3,z,"minecraft:sea_lantern");
+                }
+            }
             int mx = (x1 + x2) / 2;
             for (int z = z1; z <= z2; z++) o.set(mx, Y, z, "minecraft:white_stained_glass_pane");
         }
-        Kit.totem(s, -98, -140, "SPORT", "baschet · padel", 0);
+        Kit.totem(s, -104, -140, "SPORT", "baschet · padel", 0);
     }
 
     /** Roller rink (Q): smooth orange oval track around a light infield, barrier with posts, light poles. */
@@ -444,8 +471,26 @@ public final class Fun {
                 int x = cx + dx, z = cz + dz;
                 if (d <= r - 6) o.set(x, GROUND, z, (Math.floorMod(dx + dz, 6) < 3) ? "minecraft:white_concrete" : "minecraft:light_gray_concrete");
                 else if (d <= r) o.set(x, GROUND, z, d > r - 1 || d < r - 5 ? "minecraft:white_concrete" : "minecraft:orange_concrete");
-                else if (d <= r + 1.2) { o.set(x, GROUND, z, "minecraft:polished_tuff"); o.set(x, Y, z, "minecraft:white_concrete"); o.set(x, Y + 1, z, Noise.hash(3, x, z) < 0.15 ? "minecraft:magenta_concrete" : "minecraft:white_stained_glass_pane"); }
+                else if (d <= r + 1.45) {
+                    o.set(x,GROUND,z,"minecraft:polished_tuff");
+                    if (Math.abs(dx) < 2) continue;
+                    boolean post = Math.abs(dx)%5 == 2 && Math.abs(dz)>9 || Math.abs(dz)%5 == 2 && Math.abs(dx)>12;
+                    o.set(x,Y,z,post ? "minecraft:magenta_concrete" : "minecraft:white_concrete");
+                    o.set(x,Y+1,z,post ? "minecraft:pearlescent_froglight" : "minecraft:white_stained_glass");
+                }
             }
+        Draw.disc(o,cx,GROUND,cz,7,Draw.m("minecraft:purple_concrete"));
+        Draw.ring(o,cx,GROUND,cz,4.7,5.7,Draw.m("minecraft:pink_concrete"));
+        for (int i = -7; i <= 7; i++) {
+            o.set(cx+i,GROUND,cz+i/3,"minecraft:white_concrete");
+            o.set(cx+i,GROUND,cz+i/3+1,"minecraft:pearlescent_froglight");
+        }
+        for (int side : new int[]{-1,1}) {
+            int z = cz+side*16;
+            for (int x : new int[]{cx-2,cx+2}) Draw.box(o,x,Y,z,x,Y+3,z,"minecraft:magenta_concrete");
+            Draw.box(o,cx-2,Y+4,z,cx+2,Y+4,z,"minecraft:smooth_quartz");
+            o.set(cx,Y+4,z,"minecraft:pearlescent_froglight");
+        }
         for (int k = 0; k < 6; k++) {
             double a = k * Math.PI / 3;
             int x = cx + (int) Math.round(Math.cos(a) * (r + 3)), z = cz + (int) Math.round(Math.sin(a) * (r + 3));
