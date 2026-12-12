@@ -36,6 +36,19 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     private static final Set<String> LOOPING = Set.of("on", "sweep", "strobe", "hold");
     private static final AnimationModifier LOOP = AnimationModifier.builder().type(AnimationIterator.Type.LOOP).build();
 
+    private final Map<String, Location> positions = new HashMap<>();
+    private double radius;
+
+    @Override public void audienceRadius(double radius) { this.radius = radius; }
+
+    @Override public void refreshAudience() {
+        if (radius > 0) new HashSet<>(worlds.values()).forEach(world -> world.getPlayers().forEach(this::refresh));
+    }
+
+    private boolean nearby(String id, Player p) {
+        return radius <= 0 || p.getLocation().distanceSquared(positions.get(id)) <= radius*radius;
+    }
+
     private final Logger logger;
     private final Map<String, DummyTracker> trackers = new HashMap<>();
     private final Map<String, World> worlds = new HashMap<>();
@@ -68,8 +81,9 @@ public final class BetterModelRigs implements FixtureModels, Listener {
             pending.remove(id);
             trackers.put(id, created);
             worlds.put(id, at.getWorld());
+            if (radius > 0) positions.put(id,at.clone());
             created.animate("idle", LOOP);
-            at.getWorld().getPlayers().forEach(player -> show(created, player));
+            at.getWorld().getPlayers().stream().filter(p -> nearby(id,p)).forEach(player -> show(created, player));
         } catch (RuntimeException | LinkageError e) {
             remove(id);
             logger.warning("BetterModel: nu pot afisa " + id + " (" + e + ")");
@@ -134,7 +148,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
 
     private void refresh(Player player) {
         trackers.forEach((id, tracker) -> {
-            if (worlds.get(id) == player.getWorld()) {
+            if (worlds.get(id) == player.getWorld() && nearby(id,player)) {
                 show(tracker, player);
             } else {
                 hide(tracker, player);
@@ -182,12 +196,14 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     public boolean move(String id, Location at) {
         var tracker = trackers.get(id);
         if (tracker == null || tracker.isClosed() || worlds.get(id) != at.getWorld()) return false;
+        if (radius > 0) positions.put(id,at.clone());
         tracker.location(BukkitAdapter.adapt(at));
         return true;
     }
 
     @Override
     public void remove(String fixtureId) {
+        positions.remove(fixtureId);
         worlds.remove(fixtureId);
         pending.remove(fixtureId);
         DummyTracker tracker = trackers.remove(fixtureId);
@@ -200,6 +216,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     public void closeAll() {
         trackers.values().forEach(DummyTracker::close);
         trackers.clear();
+        positions.clear();
         worlds.clear();
         missing.clear();
         pending.clear();

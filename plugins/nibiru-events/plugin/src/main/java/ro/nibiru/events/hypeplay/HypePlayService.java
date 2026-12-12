@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
+import ro.nibiru.events.life.MatchNpc;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -120,6 +121,14 @@ public final class HypePlayService implements Listener {
         final TextDisplay prompt;
         Instant start;
         Play opponent;
+        MatchNpc npc;
+        int npcScore;
+        boolean npcLeft;
+        long nextBall;
+
+        boolean paired() { return opponent != null || npc != null; }
+        int against() { return npc != null ? npcScore : opponent.round.score; }
+        void choose() { npcLeft = java.util.concurrent.ThreadLocalRandom.current().nextBoolean(); }
         Boolean choice;
         int lastBeat = -1;
         boolean stepping;
@@ -141,6 +150,7 @@ public final class HypePlayService implements Listener {
     public HypePlayService(NibiruEventsPlugin plugin, FixtureModels models, ZoneId zone) {
         this.plugin = plugin;
         this.models = models;
+        models.audienceRadius(40);
         this.zone = zone;
         folder = new File(plugin.getDataFolder(), "data/hypeplay");
         overlay = new HallOverlay(folder.toPath().resolve("original.bin"));
@@ -236,9 +246,9 @@ public final class HypePlayService implements Listener {
         motions.clear();
     }
 
-    private TextDisplay display(Location at, float scale, boolean personal) {
+    private TextDisplay display(Location at, float scale) {
         return at.getWorld().spawn(at, TextDisplay.class, d -> {
-            d.setVisibleByDefault(!personal);
+            d.setVisibleByDefault(false);
             d.setBillboard(Display.Billboard.VERTICAL);
             d.setBrightness(new Display.Brightness(15, 15));
             d.setLineWidth(400);
@@ -259,6 +269,7 @@ public final class HypePlayService implements Listener {
             remove(s);
             if (!s.model.equals("none")) models.place(s.id, "hp_" + s.model, s.at);
             s.hit = world.spawn(s.at, Interaction.class, i -> {
+                i.setVisibleByDefault(false);
                 i.setInteractionWidth(s.game == Game.DANCE || s.game == Game.FOOTBALL ? 2.6f : 1.55f);
                 i.setInteractionHeight(s.game == Game.DANCE ? 0.6f : 2.1f);
                 i.setResponsive(true);
@@ -267,9 +278,11 @@ public final class HypePlayService implements Listener {
             hits.put(s.hit.getUniqueId(), s);
             boolean board = s.game == Game.BOARD;
             s.sign = display(s.at.clone().add(0, board ? 0.35 : s.game == Game.HOOP ? 2.9 : 2.3, 0),
-                    board ? 0.93f : 0.7f, false);
+                    board ? 0.93f : 0.7f);
             if (board) s.sign.setBillboard(Display.Billboard.FIXED);
         }
+        MatchNpc.audience(plugin,s.sign,40);
+        MatchNpc.audience(plugin,s.hit,40);
         String text = switch (s.game) {
             case BOARD -> tournament.board(EventClock.now());
             case HOOP -> "<gold>Baschet | Top azi</gold>\n" + tournament.top(EventClock.now(), s.game, 3);
@@ -369,14 +382,14 @@ public final class HypePlayService implements Listener {
                 return;
             }
             case FOOTBALL -> {
-                if (tables.containsKey(s) && tables.get(s).opponent != null) {
+                if (tables.containsKey(s) && tables.get(s).paired()) {
                     player.sendActionBar(Text.mm("Masa ocupata"));
                     return;
                 }
             }
             default -> { }
         }
-        TextDisplay hud = display(Frames.offset(s.at, 0, 1.25, 0.85), 0.55f, true);
+        TextDisplay hud = display(Frames.offset(s.at, 0, 1.25, 0.85), 0.55f);
         player.showEntity(plugin, hud);
         Play next = new Play(player, s, new Round(s.game, beat), hud);
         playing.put(player.getUniqueId(), next);
@@ -400,12 +413,28 @@ public final class HypePlayService implements Listener {
     }
 
     private void football(Play p, boolean left) {
+        if (p.npc != null) {
+            long age = p.age();
+            if (age < p.nextBall || p.round.done(age)) return;
+            boolean shooting = p.round.attempts % 2 == 0;
+            boolean goal = Round.goal(left,p.npcLeft);
+            if (goal && shooting) p.round.score++;
+            if (goal && !shooting) p.npcScore++;
+            p.npc.swing();
+            p.player.sendMessage(Text.prefixed(goal ? shooting ? "Gol!" : "Gol NPC!" : "Aparat!"));
+            if (++p.round.attempts == 6) finish(p);
+            else {
+                p.choose();
+                p.nextBall = age + 700;
+            }
+            return;
+        }
         Play other = p.opponent;
         if (other == null || p.choice != null || p.round.done(p.age())) return;
         p.choice = left;
         if (other.choice == null) return;
         Play shooter = shooter(p);
-        boolean goal = !p.choice.equals(other.choice);
+        boolean goal = Round.goal(p.choice,other.choice);
         if (goal) shooter.round.score++;
         for (Play side : List.of(p, other)) {
             side.choice = null;
@@ -428,7 +457,10 @@ public final class HypePlayService implements Listener {
             Instant now = EventClock.now();
             motions.removeIf(motion -> motion.step(now));
         }
-        if (ticks++ % 20 == 0) stations.values().forEach(this::presence);
+        if (ticks++ % 20 == 0) {
+            stations.values().forEach(this::presence);
+            models.refreshAudience();
+        }
         for (Play play : List.copyOf(playing.values())) {
             if (!playing.containsKey(play.player.getUniqueId())) continue;
             Player player = play.player;
@@ -439,6 +471,15 @@ public final class HypePlayService implements Listener {
             }
             long t = Math.max(0, play.age());
             Round round = play.round;
+            if (round.game == Game.FOOTBALL && !play.paired() && t >= MatchNpc.WAIT_MS) {
+                Location at = Frames.offset(play.station.at,0,0,-1.45);
+                play.npc = new MatchNpc(plugin,at);
+                play.choose();
+                play.start = EventClock.now();
+                t = 0;
+                player.sendMessage(Text.prefixed("Joci contra unui NPC."));
+            }
+            if (play.npc != null) play.npc.update(EventClock.now().toEpochMilli(),null);
             if (round.done(t)) {
                 if (round.game == Game.FOOTBALL) cancel(play);
                 else finish(play);
@@ -459,9 +500,9 @@ public final class HypePlayService implements Listener {
                             pulse % 2 == 0 ? 0.7f : 1.4f);
                 }
             } else if (round.game == Game.FOOTBALL) {
-                cue = play.opponent == null ? "Astept adversar..." : play.choice != null ? "Asteapta..."
-                        : (shooter(play) == play ? "Sut" : "Apara") + " ← / →  "
-                        + round.score + " - " + play.opponent.round.score;
+                cue = !play.paired() ? "Astept adversar • NPC in " + (5-t/1000) + "s" : play.choice != null || t < play.nextBall ? "Asteapta..."
+                        : ((play.npc != null ? round.attempts%2 == 0 : shooter(play) == play) ? "Sut" : "Apara") + " ← / →  "
+                        + round.score + " - " + play.against();
             }
             if (!cue.equals(play.previous) || ticks % 20 == 0) {
                 play.previous = cue;
@@ -477,6 +518,7 @@ public final class HypePlayService implements Listener {
             p.opponent.prompt.remove();
             playing.remove(p.opponent.player.getUniqueId());
         }
+        if (p.npc != null) p.npc.remove();
         tables.remove(p.station);
         playing.remove(p.player.getUniqueId());
         p.prompt.remove();
@@ -485,6 +527,7 @@ public final class HypePlayService implements Listener {
     private void finish(Play p) {
         p.prompt.remove();
         playing.remove(p.player.getUniqueId());
+        if (p.npc != null) p.npc.remove();
         tables.remove(p.station);
         Round round = p.round;
         Player player = p.player;
@@ -500,7 +543,7 @@ public final class HypePlayService implements Listener {
             boolean paid = amount > 0 && tournament.eligible(now, round.game, id)
                     && plugin.points().award(player, amount, "hypeplay:" + round.game, p.station.label) > 0;
             tournament.record(now, round.game, id, player.getName(), round.score, paid);
-            String result = round.game == Game.FOOTBALL ? round.score + " - " + p.opponent.round.score
+            String result = round.game == Game.FOOTBALL ? round.score + " - " + p.against()
                     : "Scor " + round.score + " " + round.result;
             player.showTitle(Title.title(Text.mm("<gold>" + result + "</gold>"),
                     Text.mm("Top azi: " + tournament.top(now, round.game, 1))));

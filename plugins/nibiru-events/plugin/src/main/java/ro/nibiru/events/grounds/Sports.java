@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -22,18 +22,16 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.fixture.model.FixtureModels;
+import ro.nibiru.events.life.MatchNpc;
 import ro.nibiru.events.util.EventClock;
 import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
-/**
- * Football on a pitch overlay (ball physics, goals, two teams, a timed match) and the closest playable version of
- * ey's basketball and padel courts (one-player drills). See docs/SPORTS.md.
- */
+/** Clock-driven court matches. See docs/SPORTS.md. */
 public final class Sports extends Venue {
-    static final long LOBBY = 10_000, MATCH = 120_000, IDLE_RESET = 20_000;
+    static final long LOBBY = MatchNpc.WAIT_MS, MATCH = 120_000, IDLE_RESET = 20_000;
     private final Map<String, Location> courts = new LinkedHashMap<>();
-    private final Map<String, Drill> drills = new HashMap<>();
+    private final Map<String, Court> matches = new HashMap<>();
     private final Map<Player, Integer> teams = new LinkedHashMap<>();
     private final Map<Player, Integer> touches = new HashMap<>();
     private final Map<Player, Location> previous = new HashMap<>();
@@ -41,11 +39,16 @@ public final class Sports extends Venue {
     private TextDisplay board;
     private Interaction hit;
     private Ball ball;
+    private MatchNpc striker;
+    private double botX, botZ;
+    private int botSide;
+    private long chaseAt, audienceAt;
     private int east, west;
     private long end, previousTime, lastKick, kickoff;
 
     public Sports(NibiruEventsPlugin plugin, FixtureModels models, ZoneId zone) {
         super(plugin, models, zone, "sports");
+        models.audienceRadius(40);
         plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 20, 1);
     }
 
@@ -113,9 +116,9 @@ public final class Sports extends Venue {
                 model(id,"net",centre.clone().add(0,0,-.5),90);
                 model(id+"bat","racket",centre.clone().add(-7,0,1),90);
             }
-            Location start = centre.clone().add(basket ? 0 : -7,0,0);
-            label(start.clone().add(0,1.05,0), basket ? "<gold>BASCHET • click\n<white>Tinteste un cos" :
-                    "<aqua>PADEL • click\n<white>Loveste la verde");
+            Location start = centre.clone().add(basket ? 0 : -7,0,basket ? 0 : 1);
+            label(start.clone().add(0,2.1,0), basket ? "<gold>BASCHET • click\n<white>Tinteste un cos" :
+                    "<aqua>PADEL • click\n<white>1v1 sau NPC");
             button(start,1.45f,1.9f,id);
         }
     }
@@ -130,7 +133,7 @@ public final class Sports extends Venue {
     }
 
     private boolean joined(Player p) {
-        return teams.containsKey(p) || drills.values().stream().anyMatch(d -> d.player.equals(p));
+        return teams.containsKey(p) || matches.values().stream().anyMatch(d -> d.has(p));
     }
 
     @EventHandler public void quit(PlayerQuitEvent e) { leave(e.getPlayer()); }
@@ -139,10 +142,10 @@ public final class Sports extends Venue {
         if (teams.remove(p) != null) {
             touches.remove(p);
             previous.remove(p);
-            if (end != 0 && (!teams.containsValue(1) || !teams.containsValue(-1))) finish(false);
+            if (teams.isEmpty() || striker == null && now() >= end - MATCH && (!teams.containsValue(1) || !teams.containsValue(-1))) finish(false);
             scoreboard(now());
         }
-        for (var d : List.copyOf(drills.values())) if (d.player.equals(p)) d.close(false);
+        for (var d : List.copyOf(matches.values())) if (d.has(p)) d.close(false);
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -158,22 +161,20 @@ public final class Sports extends Venue {
             return;
         }
         if (courts.containsKey(id)) {
-            if (drills.containsKey(id)) p.sendActionBar(Text.mm("<red>Ocupat"));
-            else drills.put(id, new Drill(p, id));
+            matches.computeIfAbsent(id, Court::new).join(p);
         } else if (end == 0 || now() < end - MATCH) {
             int side = id.equals("west") ? -1 : 1;
             teams.put(p,side);
             p.sendMessage(Text.prefixed(side < 0 ? "<aqua>Vest • inscrie spre est (+X)" : "<light_purple>Est • inscrie spre vest (-X)"));
-            if (end == 0 && teams.containsValue(-side)) {
-                // Lobby: ten seconds for more players to join either bench, then a two-minute match.
+            if (end == 0) {
                 long time = now();
                 end = time + LOBBY + MATCH;
                 west = east = 0;
                 reset(time);
                 kickoff = time + LOBBY;
-                for (Player other : teams.keySet())
-                    other.sendMessage(Text.prefixed("<gold>Meciul incepe in " + LOBBY/1000 + "s. Mai pot intra jucatori."));
-            } else if (end == 0) p.sendMessage(Text.prefixed("Asteapta un adversar. Click din nou pentru iesire."));
+            }
+            p.sendMessage(Text.prefixed("Start in " + ((kickoff-now()+999)/1000)
+                    + "s. Fara adversar intra un NPC. Click din nou pentru iesire."));
             scoreboard(now());
         } else p.sendActionBar(Text.mm("<yellow>Meci in curs"));
     }
@@ -188,7 +189,7 @@ public final class Sports extends Venue {
 
     @EventHandler public void swing(PlayerArmSwingEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
-        for (var d : drills.values()) if (d.player.equals(e.getPlayer())) d.swing(now());
+        for (var d : matches.values()) if (d.has(e.getPlayer())) d.swing(e.getPlayer(),now());
     }
 
     private void kick(Player p, boolean tap, double yaw) {
@@ -206,12 +207,19 @@ public final class Sports extends Venue {
         Location at = origin.clone().add(0,.25,0);
         hit = world.spawn(origin, Interaction.class, i -> {
             Props.tag(i,id);
+            i.setVisibleByDefault(false);
             i.setInteractionWidth(.78f);
             i.setInteractionHeight(.7f);
             i.setResponsive(true);
         });
         model("ball","football",at,0);
         move("ball",at, Material.SNOWBALL);
+        if (striker != null) {
+            botX = botSide*6;
+            botZ = 0;
+            chaseAt = time + 1800;
+        }
+        audienceAt = 0;
         previousTime = lastKick = time;
         kickoff = time + 1500;
     }
@@ -224,6 +232,7 @@ public final class Sports extends Venue {
         }
         fallback.computeIfAbsent(key, k -> world.spawn(at, ItemDisplay.class, d -> {
             Props.tag(d,id);
+            d.setVisibleByDefault(false);
             d.setItemStack(new ItemStack(material));
             var transform = d.getTransformation();
             transform.getScale().set(.5f);
@@ -248,11 +257,27 @@ public final class Sports extends Venue {
     private void tick() {
         if (!active || entities.isEmpty()) return;
         long time = now();
-        for (var d : List.copyOf(drills.values())) d.tick(time);
+        for (var d : List.copyOf(matches.values())) d.tick(time);
         for (var p : List.copyOf(teams.keySet())) {
             if (!near(p,origin,18)) leave(p);
         }
+        if (time >= audienceAt) {
+            models.refreshAudience();
+            entities.forEach(e -> MatchNpc.audience(plugin,e,40));
+            if (hit != null) MatchNpc.audience(plugin,hit,36);
+            fallback.values().forEach(d -> MatchNpc.audience(plugin,d,36));
+            audienceAt = time + 250;
+        }
         if (end == 0) return;
+        int missing = Ball.missingSide(teams.containsValue(-1),teams.containsValue(1));
+        if (time >= end-MATCH && striker == null && missing != 0) {
+            botSide = missing;
+            botX = botSide*6;
+            botZ = 0;
+            chaseAt = time + 300;
+            striker = new MatchNpc(plugin,origin.clone().add(botX,0,0));
+            teams.keySet().forEach(p -> p.sendMessage(Text.prefixed("Joci contra unui NPC.")));
+        }
         if (time >= end) {
             finish(true);
             return;
@@ -263,6 +288,7 @@ public final class Sports extends Venue {
         }
         if (time/1000 != previousTime/1000) scoreboard(time);
         double dt = Math.clamp((time-previousTime)/1000.0,0,.2);
+        double elapsed = dt;
         previousTime = time;
         boolean moving = !ball.resting();
         while (moving && dt > 0) {
@@ -288,6 +314,7 @@ public final class Sports extends Venue {
             move("ball",centre,Material.SNOWBALL);
             hit.teleport(centre.clone().subtract(0,.25,0));
         }
+        if (striker != null) chase(time,elapsed);
         for (Player p : teams.keySet()) {
             var at = p.getLocation();
             var before = previous.put(p,at);
@@ -296,6 +323,26 @@ public final class Sports extends Venue {
             if (Ball.walkingInto(dx, dz, centre.getX()-before.getX(), centre.getZ()-before.getZ()))
                 kick(p, true, Ball.yaw(dx, dz));
         }
+    }
+
+    private void chase(long time, double dt) {
+        double dx = ball.x-botX, dz = ball.z-botZ;
+        double distance = Math.hypot(dx,dz);
+        if (time >= chaseAt && time >= kickoff) {
+            double scale = Math.min(1,3.8*dt/Math.max(.01,distance));
+            botX += dx*scale;
+            botZ += dz*scale;
+            if (distance < 1.35 && ball.y < 1.7 && time-lastKick >= 410) {
+                double target = ThreadLocalRandom.current().nextDouble(-3.8,3.8);
+                ball.kick(Ball.yaw(-botSide*12-ball.x,target-ball.z),false,false);
+                striker.swing();
+                lastKick = time;
+                chaseAt = time + 650;
+            }
+        }
+        Location at = origin.clone().add(botX,0,botZ);
+        at.setYaw((float)Ball.yaw(dx,dz));
+        striker.update(time,at);
     }
 
     private boolean near(Player p, Location l, double radius) {
@@ -310,6 +357,8 @@ public final class Sports extends Venue {
 
     private void finish(boolean full) {
         end = 0;
+        if (striker != null) striker.remove();
+        striker = null;
         removeBall();
         teams.forEach((p,side) -> {
             p.sendMessage(Text.prefixed(full ? "<gold>Final • Vest " + west + " - " + east + " Est" : "Meci oprit • echipa incompleta"));
@@ -324,95 +373,232 @@ public final class Sports extends Venue {
     @Override void stop() {
         if (end != 0) finish(false);
         teams.clear();
-        for (var d : List.copyOf(drills.values())) d.close(false);
+        for (var d : List.copyOf(matches.values())) d.close(false);
     }
 
-    /** One visitor per court. Swings use the view vector even when aiming above the hoop. */
-    private final class Drill {
-        final Player player;
-        final String key;
-        final boolean basket;
+    private final class Court {
+        final String id, key;
         final Location centre;
-        final long start = now();
-        long launch, cycle = -1;
-        int score, attempts;
-        Location from, to;
+        final boolean basket;
+        final Player[] players = new Player[2];
+        final int[] score = new int[2], attempts = new int[2];
+        final Shot[] shots = {new Shot(),new Shot()};
+        final Padel rally = new Padel();
+        final long start = now()+MatchNpc.WAIT_MS;
+        long previousTime, readyAt, reactAt;
+        boolean started, miss;
+        double npcZ = -.5;
+        MatchNpc npc;
 
-        Drill(Player p, String id) {
-            player = p;
+        Court(String id) {
+            this.id = id;
             key = id+"-ball";
             centre = courts.get(id);
             basket = id.equals("basketball");
-            model(key,basket ? "basketball" : "padel",centre.clone().add(0,1,0),0);
-            p.sendMessage(Text.prefixed(basket ? "Tinteste inelul. Click stanga cand puterea atinge tinta. 5 mingi, castigi la 8."
-                    : "Stai langa racheta. Click stanga la VERDE. Castigi cu 8 retururi din 12."));
         }
 
-        void swing(long time) {
-            if (!near(player,centre,13) || time-start < 350 || time-start >= 30000) return;
-            if (basket) {
-                if (time-launch < 1000 || attempts>=5) return;
-                from = player.getEyeLocation();
-                Location rim = rim();
-                var delta = rim.toVector().subtract(from.toVector());
-                double power = Ball.power(time-start);
-                int result = Ball.basket(delta.normalize().dot(from.getDirection()),power,from.distance(rim));
-                to = result > 0 ? rim : from.clone().add(from.getDirection().multiply(.7 + 16*power));
-                score += result;
-                attempts++;
-                launch = time;
-                cue(result);
-            } else {
-                long n = (time-start)/2500;
-                if (cycle == n || n>=12) return;
-                cycle = n;
-                boolean good = Ball.returnable((time-start)%2500) && near(player,centre.clone().add(-7,0,0),3);
-                attempts++;
-                if (good) { score++; launch = time; }
-                cue(good ? 1 : 0);
+        boolean has(Player p) { return p.equals(players[0]) || p.equals(players[1]); }
+
+        void join(Player p) {
+            if (started || players[1] != null) {
+                p.sendActionBar(Text.mm("<red>Ocupat"));
+                return;
             }
+            players[players[0] == null ? 0 : 1] = p;
+            p.sendMessage(Text.prefixed("Click din nou pentru iesire. Fara adversar intra un NPC."));
         }
 
-        Location rim() {
-            return centre.clone().add(player.getEyeLocation().getDirection().getX() < 0 ? -11 : 10, 3, 0);
+        Location baseline(int side) {
+            Location at = centre.clone().add(7.5*side,0,-.5);
+            at.setYaw(side*90);
+            return at;
         }
 
-        void cue(int value) {
-            player.playSound(player.getLocation(),value > 0 ? "minecraft:entity.arrow.hit_player" : "minecraft:block.note_block.bass",1,1);
+        void begin(long time) {
+            started = true;
+            previousTime = time;
+            if (players[1] == null) {
+                npc = new MatchNpc(plugin, basket ? shooter() : baseline(1));
+                players[0].sendMessage(Text.prefixed("Joci contra unui NPC."));
+            }
+            for (int i=0; i<2; i++) {
+                Player p = players[i];
+                if (p == null) continue;
+                if (!basket && !p.teleport(baseline(i*2-1))) { close(false); return; }
+                p.sendMessage(Text.prefixed(basket ? "Tinteste inelul. Click stanga la puterea ceruta. 5 mingi."
+                        : "Click stanga la verde. Tinteste spre colturi. Primul la 5 castiga!"));
+            }
+            if (basket) {
+                for (int i=0; i<2; i++) model(key+i,"basketball",centre.clone().add(0,1,0),0);
+            } else {
+                model(key,"padel",baseline(-1).add(0,1,0),0);
+                serve(time);
+            }
+            audienceAt = 0;
+        }
+
+        void serve(long time) {
+            rally.ready(Padel.server(score[0],score[1]));
+            readyAt = time+900;
+            npcZ = -.5;
+        }
+
+        boolean canHit(int i, long time) {
+            Location at = players[i].getLocation();
+            return time >= readyAt && (!rally.serving || time-readyAt < 6000)
+                    && rally.reachable(i*2-1, at.getX()-centre.getX(),at.getZ()-centre.getZ());
+        }
+
+        void swing(Player p, long time) {
+            if (!started || !near(p,centre,13) || time-start >= (basket ? 30000 : 120000)) return;
+            int i = players[0].equals(p) ? 0 : 1;
+            if (basket) {
+                shots[i].shoot(i,time);
+            } else if (canHit(i,time)) {
+                Location eye = p.getEyeLocation();
+                double aim = eye.getDirection().getZ()*1.7;
+                rally.strike(aim,eye.getPitch()>55);
+                attempts[i]++;
+                p.playSound(p.getLocation(),"minecraft:entity.arrow.hit_player",1,1);
+                reactAt = time+400;
+                miss = ThreadLocalRandom.current().nextDouble() < .10 + .18*Math.min(1,Math.abs(aim));
+            }
         }
 
         void tick(long time) {
+            for (Player p : players) {
+                if (p == null) continue;
+                if (!near(p,centre,13) || !basket && (Math.abs(p.getZ()-centre.getZ()+.5)>5.5
+                        || Math.abs(p.getX()-centre.getX()+.5)>10.5 || Math.abs(p.getY()-centre.getY())>3)) {
+                    close(false);
+                    return;
+                }
+                if (time < start) p.sendActionBar(Text.mm("<yellow>" + (players[1]==null ? "Astept adversar" : "Start")
+                        + " • " + ((start-time+999)/1000) + "s"));
+            }
+            if (time < start) return;
+            if (!started) {
+                begin(time);
+                if (!matches.containsKey(id)) return;
+            }
             long ms = time-start;
-            if (!near(player,centre,13)) { close(false); return; }
-            if (ms>=30000 || basket && attempts>=5 && time-launch>=1000) { close(true); return; }
-            String prompt;
-            Location at;
+            if (ms >= (basket ? 30000 : 120000)) { close(true); return; }
             if (basket) {
+                if (npc != null) {
+                    npc.update(time,null);
+                    if (ms >= 2400+attempts[1]*4600) shots[1].shoot(1,time);
+                }
+                for (int i=0; i<2; i++) shots[i].show(i,time);
+                if (attempts[0]==5 && attempts[1]==5 && time-Math.max(shots[0].launch,shots[1].launch)>=1000)
+                    close(true);
+            } else padel(time,Math.clamp((time-previousTime)/1000.0,0,.5));
+            previousTime = time;
+        }
+
+        void padel(long time, double dt) {
+            int winner = rally.point(time-readyAt,dt);
+            if (winner != 0) {
+                int i = winner<0 ? 0 : 1;
+                score[i]++;
+                if (score[i]==5) { close(true); return; }
+                for (int side=0; side<2; side++) {
+                    if (players[side] != null) players[side].sendMessage(Text.prefixed(
+                            side == i ? "<green>Punct pentru tine!" : "Punct adversar."));
+                }
+                serve(time);
+            }
+            if (npc != null) {
+                if (time >= reactAt && rally.receiver == 1) {
+                    npcZ += Math.clamp(rally.z-npcZ,-dt*3.4,dt*3.4);
+                    if (rally.serving ? time >= readyAt+750 :
+                            !miss && rally.bounces == 1 && rally.reachable(1,7.5,npcZ)) {
+                        rally.strike(ThreadLocalRandom.current().nextDouble(-.85,.85),false);
+                        npc.swing();
+                    }
+                }
+                npc.update(time,baseline(1).add(0,0,npcZ+.5));
+            }
+            Location at = centre.clone().add(rally.x,rally.y,rally.z);
+            move(key,at,Material.SLIME_BALL);
+            for (int i=0; i<2; i++) {
+                Player p = players[i];
+                if (p == null) continue;
+                int side = i*2-1;
+                String cue = canHit(i,time) ? rally.serving ? "<green>SERVESTE • CLICK! " + (6-(time-readyAt)/1000) + "s" : "<green>CLICK!"
+                        : rally.receiver != side ? "Adversarul" : rally.serving ? "Mergi la minge" : "Pregateste returul";
+                if (side*(p.getX()-centre.getX())<=0) cue = "<red>Revino in terenul tau!";
+                hud(i,cue,120-(time-start)/1000);
+            }
+        }
+
+        void hud(int i,String cue,long seconds) {
+            players[i].sendActionBar(Text.mm(cue+" <white>• "+score[i]+" - "+score[1-i]+" • "+seconds+"s"));
+        }
+
+        Location shooter() {
+            Location at = centre.clone().add(2,0,3);
+            at.setYaw(-90);
+            return at;
+        }
+
+        final class Shot {
+            long launch;
+            Location from, to;
+
+            Location rim(Player p) {
+                return centre.clone().add(p != null && p.getEyeLocation().getDirection().getX()<0 ? -11 : 10,3,0);
+            }
+
+            void shoot(int i,long time) {
+                if (time-start<350 || time-launch<1000 || attempts[i]>=5) return;
+                Player p = players[i];
+                from = p == null ? shooter().add(0,1.6,0) : p.getEyeLocation();
+                Location rim = rim(p);
+                double distance = from.distance(rim);
+                var direction = rim.toVector().subtract(from.toVector()).normalize();
+                double aim = p == null ? 1 : direction.dot(from.getDirection());
+                double power = p == null ? distance/16 + ThreadLocalRandom.current().nextDouble(-.22,.22)
+                        : Ball.power(time-start);
+                int result = Ball.basket(aim,power,distance);
+                to = result > 0 ? rim : from.clone().add((p == null ? direction : from.getDirection()).multiply(.7+16*power));
+                score[i] += result;
+                attempts[i]++;
+                launch = time;
+                if (p == null) npc.swing();
+                else p.playSound(p.getLocation(),result>0 ? "minecraft:entity.arrow.hit_player" : "minecraft:block.note_block.bass",1,1);
+            }
+
+            void show(int i,long time) {
+                Player p = players[i];
                 double t = (time-launch)/1000.0;
+                Location at;
                 if (t<1 && from != null) {
                     at = from.clone().add(to.clone().subtract(from).multiply(t)).add(0,9*t*(1-t),0);
-                } else at = player.getEyeLocation().add(0,-.75,0).add(player.getLocation().getDirection().multiply(.65));
-                long target = Math.min(95,Math.round(player.getEyeLocation().distance(rim())*100/16));
+                } else if (p == null) at = shooter().add(.65,1,0);
+                else at = p.getEyeLocation().add(0,-.75,0).add(p.getLocation().getDirection().multiply(.65));
+                move(key+i,at,Material.ORANGE_CONCRETE);
+                if (p == null) return;
+                long ms = time-start;
+                long target = Math.min(95,Math.round(p.getEyeLocation().distance(rim(p))*100/16));
                 long power = Math.round(Ball.power(ms)*100);
-                prompt = (Math.abs(power-target)<=12 ? "<green>" : "<yellow>") + "Putere " + power + "% • tinta " + target + "% • " + attempts + "/5";
-            } else {
-                long phase = ms%2500;
-                boolean returned = launch>=start && launch >= time-phase;
-                double t = returned ? Math.min(1,(time-launch)/(double)(2500-launch+time-phase)) : Math.min(1,phase/1850.0);
-                at = centre.clone().add((returned ? -7 : 7)*(1-2*t),1+6*t*(1-t),0);
-                prompt = cycle == ms/2500 ? returned ? "<green>+1" : "<red>Ratat" :
-                        Ball.returnable(phase) ? "<green>VERDE • CLICK!" : "<yellow>Asteapta";
+                hud(i,attempts[i]==5 ? "Gata" : (Math.abs(power-target)<=12 ? "<green>" : "<yellow>")
+                        + "Putere "+power+"% • tinta "+target+"% • "+attempts[i]+"/5",30-ms/1000);
             }
-            move(key,at,basket ? Material.ORANGE_CONCRETE : Material.SLIME_BALL);
-            player.sendActionBar(Text.mm(prompt + " <white>• " + score + " puncte • " + (30-ms/1000) + "s"));
         }
 
         void close(boolean full) {
-            drop(key);
-            drills.values().remove(this);
-            if (!full) return;
-            player.sendMessage(Text.prefixed("<gold>Scor " + score + (score>=8 ? " • Victorie!" : "")));
-            if (attempts>=3) pay(player,basket ? "basketball" : "padel",score>=8);
+            matches.remove(id);
+            if (npc != null) npc.remove();
+            if (basket) { drop(key+0); drop(key+1); }
+            else drop(key);
+            for (int i=0; i<2; i++) {
+                Player p = players[i];
+                if (p == null) continue;
+                boolean won = score[i]>score[1-i];
+                p.sendMessage(Text.prefixed(full ? "<gold>Scor "+score[i]+" - "+score[1-i]+(won ? " • Victorie!" : "")
+                        : "Meci oprit."));
+                if (full && attempts[i]>=3) pay(p,basket ? "basketball" : "padel",won);
+            }
         }
     }
 }
