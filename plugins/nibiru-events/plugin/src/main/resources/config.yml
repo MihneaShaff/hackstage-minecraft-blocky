@@ -19,9 +19,9 @@ events:
 fixtures:
   # Stinge toate echipamentele (lasere, lumini) cand se termina un show.
   blackout-on-show-end: true
-  # Daca fasciculele laserelor/luminilor ies "pe spate" (spre scena, nu spre public),
-  # pune true: unele versiuni de client intorc modelele ItemDisplay cu 180 de grade.
-  flip-beam-models: false
+  # Clientul (26.x) roteste modelele de pe ItemDisplay cu 180 de grade, deci fara asta fasciculele
+  # ies "pe spate" (spre scena, nu spre public). Pune false doar daca un client le intoarce invers.
+  flip-beam-models: true
   # Marcheaza efectele (flacari, CO2, fum) pentru shaderul optional de stralucire din resource pack.
   # Fara shader nu se vede nicio diferenta. docs/STAGE-FX.md, "Natural FX".
   shader-marker: true

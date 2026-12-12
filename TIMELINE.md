@@ -6,6 +6,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 18:31 — Lights face the crowd; the 'PLAJA, TE ROG!' text is gone
+- **Lights and lasers were shining toward the back of the stage.** The game turns these models by 180°; the setting that corrects it is now on by default and on the server.
+- The floating text **PLAJA, TE ROG!** above the stage was removed. A NIBIRU logo hung from the truss will take its place.
+- Everything from the entry above (skins, logos, Hype Play, no diacritics) is now on the server.
+
 ### 18:23 — Real-looking NPCs, brands with logos, Hype Play with games inside, no diacritics 🎮
 - **Speech bubbles fixed:** one bubble per NPC (the new line replaces the old one), short lines over 2–3 rows, and bubbles of NPCs that stand close together no longer overlap.
 - **All NPCs have human skins:** 25 original skins for 51 characters (staff, waiters, bartender, security, DJ, artists, families, teens; promoters in t-shirts in their brand's colours). Preview: [docs/img/npc/cast.png](docs/img/npc/cast.png).
