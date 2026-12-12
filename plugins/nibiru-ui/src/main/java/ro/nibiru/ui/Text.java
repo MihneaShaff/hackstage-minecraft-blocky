@@ -5,6 +5,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.KeybindComponent;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextDecoration;
 
@@ -99,6 +100,17 @@ final class Text {
         List<Piece> pieces = new ArrayList<>(flatten(text));
         pieces.removeIf(p -> Glyphs.FONT.equals(p.style.font()));
         return line(pieces).text;
+    }
+
+    /** The same text in white, pictures untouched: the colours of places are made for a plain background, not for buttons. */
+    Component white(Component text) {
+        return line(flatten(text).stream().map(p -> Glyphs.FONT.equals(p.style.font()) ? p
+                : new Piece(p.part, p.text, p.style.color(NamedTextColor.WHITE), p.width)).toList()).text;
+    }
+
+    /** Without any styling, to be coloured by the caller. */
+    Component plain(Component text) {
+        return line(flatten(text).stream().map(p -> new Piece(p.part, p.text, Style.empty(), width(p.text, Style.empty()))).toList()).text;
     }
 
     Component pixel() {
