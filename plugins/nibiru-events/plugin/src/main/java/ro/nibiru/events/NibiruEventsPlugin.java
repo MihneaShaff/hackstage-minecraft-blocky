@@ -37,6 +37,7 @@ import ro.nibiru.events.points.PointsService;
 import ro.nibiru.events.screen.ScreenCue;
 import ro.nibiru.events.screen.ScreenService;
 import ro.nibiru.events.screen.Slides;
+import ro.nibiru.events.report.BrandReports;
 import ro.nibiru.events.util.EventClock;
 import ro.nibiru.events.util.Props;
 
@@ -98,6 +99,42 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     public Sports sports() { return sports; }
     public FoodCourt food() { return food; }
     private ActivationService activations;
+    private BrandReports reports;
+
+    public BrandReports reports() { return reports; }
+
+    /** What the brand reports read from the running plugin (main thread only). */
+    private BrandReports.Context reportContext() {
+        return new BrandReports.Context() {
+            @Override
+            public java.util.Optional<String[]> brand(String brandId) {
+                return brands.get(brandId).map(b -> new String[]{b.name(), b.color()});
+            }
+
+            @Override
+            public java.util.Map<String, String> activationBrands() {
+                java.util.Map<String, String> map = new java.util.HashMap<>();
+                activations.all().forEach(a -> map.put(a.id(), a.brand()));
+                return map;
+            }
+
+            @Override
+            public String activationName(String brandId) {
+                return activations.all().stream().filter(a -> a.brand().equals(brandId))
+                        .map(ro.nibiru.events.activation.Activation::name).findFirst().orElse(brandId);
+            }
+
+            @Override
+            public String playerName(String uuid) {
+                return getServer().getOfflinePlayer(java.util.UUID.fromString(uuid)).getName();
+            }
+
+            @Override
+            public java.util.List<String> brandIds() {
+                return activations.all().stream().map(ro.nibiru.events.activation.Activation::brand).distinct().toList();
+            }
+        };
+    }
     private ro.nibiru.events.cinematic.CinematicService cinematics;
     private EventsCommand command;
     private String coreStatus = "independent (fara NibiruCore)";
@@ -151,6 +188,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         hypePlay = new HypePlayService(this, createModels(), timezone);
         activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
         activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
+        life.setFixtures(fixtures);
+        reports = new BrandReports(this, analytics.directory(), timezone, reportContext());
         ScreenCue.register(shows, screens);
         cinematics = new ro.nibiru.events.cinematic.CinematicService(this);
 
@@ -178,6 +217,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         screens.start();
         life.start();
         activations.start();
+        reports.start();
 
         shows.start();
         events.start();
@@ -333,6 +373,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (activations != null) {
             activations.shutdown();
         }
+        if (reports != null) {
+            reports.shutdown();
+        }
         if (sports != null) sports.shutdown();
         if (food != null) food.shutdown();
         if (venues != null) venues.shutdown();
@@ -403,6 +446,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         pointsHud.load(pointsYaml == null ? null : pointsYaml.getConfigurationSection("hud"));
         pointsApi.load(pointsYaml == null ? null : pointsYaml.getConfigurationSection("api"), new File(data, "data/points"));
         activations.load(activationsYaml, new File(data, "data/activation-plays.yml"));
+        reports.load(getConfig().getConfigurationSection("reports"));
         life.load(new File(data, "life.yml"), new File(data, "data/life-seen.yml"));
         screens.load(new File(data, "screens.yml"), new File(data, "data/screen-maps.yml"));
         cinematics.load(new File(data, "cinematics"));

@@ -82,7 +82,7 @@ areas:
     trigger: {radius: 12}
     intro:
       title: "<#ffd05a><b>Stand-up</b></#ffd05a>"
-      subtitle: "<gray>Glume proaste, aplauze sincere</gray>"
+      subtitle: "<gray>Glume de buzunar, aplauze sincere</gray>"
       lines:
         - {at: 1s, text: "<white>Open mic in fiecare seara. Si tu poti urca.</white>"}
         - {at: 4s, text: "<gray>Rasul nu e obligatoriu. Dar ajuta.</gray>"}
@@ -184,6 +184,42 @@ areas:
         - {at: 4s, npc: dancer-2, say: "Pe ce canal esti?", anim: jump}
         - {at: 5s, npc: "dancer*", anim: dance, particle: NOTE}
         - {at: 7s, npc: host, say: "Silent disco, intrare libera!", anim: wave}
+
+  silentdisco:
+    name: "Silent Disco"
+    center: silent_disco
+    at: [78.5, 80, 82.5, 180]
+    trigger: {radius: 14}
+    intro:
+      title: "<gradient:#4f8cff:#3ccf5a:#ff5a5f><b>Silent Disco</b></gradient>"
+      subtitle: "<gray>Trei canale: albastru, verde, rosu</gray>"
+      lines:
+        - {at: 1s, text: "<white>Fiecare dansator asculta alt canal. Culoarea castilor arata care.</white>"}
+    # Dansatorii si DJ-ul danseaza continuu pe ritmul ceasului (life/GrooveMoves). Fara gesturi din scena pentru ei.
+    groove: {bpm: 124, npcs: [dj, "dancer*"]}
+    # Cele 4 lumini "disco" din fixtures.yml, vazute doar de jucatorii aflati la cel mult 22 de blocuri.
+    lights: {targets: [disco], colors: [blue, green, red], radius: 22, every: 8s, swing: 25}
+    npcs:
+      dj: {skin: dj_1, model: slim, offset: [0, 1, 13], look-at: [0, 1.6, 0], name: "<#ff4fd8>DJ Nibi</#ff4fd8>", show-name: true,
+           head: "minecraft:paper@nibiru:cosmetic/headphones_red", talk: ["Trei canale, un singur ring!"]}
+      dancer-1: {skin: teen_1, model: wide, offset: [-3, 0, 4], look-at: [0, 1.6, 13], head: "minecraft:paper@nibiru:cosmetic/headphones_blue"}
+      dancer-2: {skin: teen_2, model: slim, offset: [2, 0, 5], look-at: [0, 1.6, 13], head: "minecraft:paper@nibiru:cosmetic/headphones_green"}
+      dancer-3: {skin: teen_3, model: wide, offset: [5, 0, 1], look-at: [0, 1.6, 13], head: "minecraft:paper@nibiru:cosmetic/headphones_red"}
+      dancer-4: {skin: teen_4, model: slim, offset: [-5, 0, -1], look-at: [0, 1.6, 13], head: "minecraft:paper@nibiru:cosmetic/headphones_green"}
+      dancer-5: {skin: parent_1, model: wide, offset: [0, 0, -3], look-at: [0, 1.6, 13], head: "minecraft:paper@nibiru:cosmetic/headphones_blue"}
+      dancer-6: {skin: parent_2, model: slim, offset: [3, 0, -5], look-at: [0, 1.6, 13], head: "minecraft:paper@nibiru:cosmetic/headphones_red"}
+      host: {skin: staff_2, model: slim, offset: [12, 0, 0], look-at: [0, 1.6, 0], name: "<#b65cff>Gazda</#b65cff>", show-name: true,
+             item: "minecraft:paper@nibiru:cosmetic/headphones_green",
+             talk: ["Alege un canal: albastru, verde sau rosu!", "Muzica e in casti, dansul e pe ring."]}
+    scene:
+      every: 16s
+      beats:
+        - {at: 0s, npc: "dancer*", particle: NOTE}
+        - {at: 2s, npc: host, say: "Castile sunt aici. Alege-ti canalul!", anim: wave}
+        - {at: 6s, npc: dancer-2, say: "Eu sunt pe verde!"}
+        - {at: 8s, npc: "dancer*", particle: NOTE}
+        - {at: 10s, npc: dj, say: "Canalul rosu, mainile sus!", particle: NOTE}
+        - {at: 13s, npc: dancer-5, say: "La mine e alta melodie. Perfect."}
 
   lunapark:
     name: "Lunapark"

@@ -47,7 +47,22 @@ final class WorldCommands {
         root.then(Commands.literal("brands")
                 .executes(ctx -> plugin.activations().menu(ctx.getSource().getSender(), false))
                 .then(Commands.literal("stats").requires(this::isAdmin)
-                        .executes(ctx -> plugin.activations().menu(ctx.getSource().getSender(), true))));
+                        .executes(ctx -> plugin.activations().menu(ctx.getSource().getSender(), true)))
+                .then(Commands.literal("check").requires(this::isAdmin).executes(this::brandsCheck))
+                .then(Commands.literal("move").requires(this::isAdmin)
+                        .then(Commands.argument("brand", StringArgumentType.word())
+                                .suggests(suggest(this::brandKeys))
+                                .then(Commands.literal("here").executes(this::brandsMove)))));
+        root.then(Commands.literal("report").requires(this::isAdmin)
+                .then(Commands.argument("brand", StringArgumentType.word())
+                        .suggests(suggest(() -> {
+                            List<String> keys = new java.util.ArrayList<>(brandKeys());
+                            keys.add("all");
+                            return keys;
+                        }))
+                        .executes(ctx -> report(ctx, ""))
+                        .then(Commands.argument("period", StringArgumentType.greedyString())
+                                .executes(ctx -> report(ctx, StringArgumentType.getString(ctx, "period"))))));
         root.then(Commands.literal("puncte")
                 .executes(this::balance)
                 .then(Commands.literal("top").executes(this::top))
@@ -141,6 +156,8 @@ final class WorldCommands {
             sender.sendMessage(Text.mm("<gray>/ne life list|check|intro|place|respawn</gray> <dark_gray>-</dark_gray> zone vii, NPC-uri"));
             sender.sendMessage(Text.mm("<gray>/ne screen list|next|flash|text</gray> <dark_gray>-</dark_gray> ecrane LED"));
             sender.sendMessage(Text.mm("<gray>/ne activation list|test|reset</gray> <dark_gray>-</dark_gray> activari de brand"));
+            sender.sendMessage(Text.mm("<gray>/ne brands check · /ne brands move \\<brand> here</gray> <dark_gray>-</dark_gray> locul standurilor"));
+            sender.sendMessage(Text.mm("<gray>/ne report \\<brand|all> [zile | --from AAAA-LL-ZZ --to AAAA-LL-ZZ]</gray> <dark_gray>-</dark_gray> raport de campanie"));
             sender.sendMessage(Text.mm("<gray>/ne puncte give|export</gray> <dark_gray>-</dark_gray> administrare puncte"));
         }
     }
@@ -376,6 +393,113 @@ final class WorldCommands {
         String name = StringArgumentType.getString(ctx, "player");
         int cleared = plugin.activations().resetPlays(Bukkit.getOfflinePlayer(name).getUniqueId());
         reply(ctx, "<green>" + Text.escape(name) + ": " + cleared + " limite sterse.</green>");
+        return Command.SINGLE_SUCCESS;
+    }
+
+    // ------------------------------------------------------------------ brand stands and reports
+
+    private List<String> brandKeys() {
+        return plugin.activations().all().stream().map(a -> a.brand().replaceFirst("^demo-", "")).distinct().toList();
+    }
+
+    private int brandsCheck(CommandContext<CommandSourceStack> ctx) {
+        int bad = 0;
+        for (Activation a : plugin.activations().all()) {
+            String brand = a.brand().replaceFirst("^demo-", "");
+            var report = plugin.activations().check(a);
+            if (report.isEmpty()) {
+                reply(ctx, "<red>" + brand + ": ancora '" + Text.escape(a.anchor()) + "' nu exista.</red>");
+                bad++;
+                continue;
+            }
+            var r = report.get();
+            Location base = plugin.activations().base(a).orElseThrow();
+            String where = base.getBlockX() + " " + base.getBlockY() + " " + base.getBlockZ();
+            String walk = r.from() == null ? "fara indicator"
+                    : r.approach() >= 0 ? r.approach() + " blocuri de mers de la indicator"
+                    : "<red>nu se poate ajunge pe jos de la indicator (" + r.from().getBlockX() + " " + r.from().getBlockZ() + ")</red>";
+            if (r.ok()) {
+                reply(ctx, "<green>" + brand + " OK</green> <gray>(" + where + ", " + walk + ")</gray>");
+                continue;
+            }
+            bad++;
+            reply(ctx, "<gold>" + brand + ": " + r.problems().size() + " probleme</gold> <gray>(" + where + ", " + walk + ")</gray>");
+            r.problems().stream().limit(6).forEach(p -> reply(ctx, "<gray> - " + Text.escape(p.text()) + "</gray>"));
+            if (r.problems().size() > 6) reply(ctx, "<gray> - si inca " + (r.problems().size() - 6) + "</gray>");
+            if (r.suggestion() != null) {
+                Location s = r.suggestion();
+                String tp = "/tp @s " + s.getX() + " " + s.getBlockY() + " " + s.getZ() + " " + Math.round(s.getYaw()) + " 0";
+                ctx.getSource().getSender().sendMessage(Text.prefixed("<aqua>Loc liber aproape: " + s.getBlockX() + " " + s.getBlockY()
+                        + " " + s.getBlockZ() + " <click:suggest_command:'" + tp + "'><u>[du-te]</u></click>, apoi /ne brands move "
+                        + brand + " here</aqua>"));
+            } else if (!r.problems().isEmpty()) {
+                reply(ctx, "<gray>Niciun loc liber in 16 blocuri. Alege altul cu /ne brands move " + brand + " here.</gray>");
+            }
+        }
+        reply(ctx, bad == 0 ? "<green>Toate standurile sunt libere si accesibile.</green>" : "Standuri cu probleme: " + bad);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int brandsMove(CommandContext<CommandSourceStack> ctx) {
+        if (!(ctx.getSource().getExecutor() instanceof Player player)) {
+            reply(ctx, "<red>Doar pentru jucatori.</red>");
+            return 0;
+        }
+        String key = StringArgumentType.getString(ctx, "brand");
+        Optional<Activation> found = plugin.activations().forBrand(key);
+        if (found.isEmpty()) {
+            reply(ctx, "<red>Nu exista standul '" + Text.escape(key) + "'. Standuri: " + String.join(", ", brandKeys()) + "</red>");
+            return 0;
+        }
+        Activation a = found.get();
+        Location here = player.getLocation().toBlockLocation().add(.5, 0, .5);
+        // Snap to a quarter turn, so the booth lines up with the paths.
+        here.setYaw(Math.round(player.getLocation().getYaw() / 90f) * 90f);
+        here.setPitch(0);
+        // The anchor is the stand minus its offset; activations.yml usually has none.
+        double[] o = a.offset();
+        Location anchor = ro.nibiru.events.util.Frames.offset(here, -o[0], -o[1], -o[2]);
+        anchor.setYaw(here.getYaw());
+        plugin.zones().setAnchor(a.anchor(), anchor);
+        plugin.activations().rebuild(a);
+        plugin.life().respawn("corner-" + a.brand().replaceFirst("^demo-", ""));
+        reply(ctx, "<green>Standul " + Text.escape(a.brand()) + " e acum la " + here.getBlockX() + " " + here.getBlockY() + " "
+                + here.getBlockZ() + ", cu fata spre yaw " + Math.round(here.getYaw()) + ". Se reconstruieste in cateva secunde.</green>");
+        plugin.activations().check(a).ifPresent(r -> reply(ctx, r.ok() ? "<green>Verificare: OK.</green>"
+                : "<gold>Verificare: " + r.problems().size() + " probleme" + (r.approach() < 0 ? ", fara drum de la indicator" : "")
+                + ". Detalii: /ne brands check</gold>"));
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int report(CommandContext<CommandSourceStack> ctx, String period) {
+        String brand = StringArgumentType.getString(ctx, "brand").toLowerCase(java.util.Locale.ROOT);
+        List<String> brands;
+        if (brand.equals("all")) {
+            brands = plugin.activations().all().stream().map(Activation::brand).distinct().toList();
+        } else {
+            Optional<Activation> a = plugin.activations().forBrand(brand);
+            if (a.isEmpty()) {
+                reply(ctx, "<red>Brand necunoscut '" + Text.escape(brand) + "'. Branduri: all, " + String.join(", ", brandKeys()) + "</red>");
+                return 0;
+            }
+            brands = List.of(a.get().brand());
+        }
+        ro.nibiru.events.report.ReportPeriod range;
+        try {
+            range = ro.nibiru.events.report.ReportPeriod.parse(period, ro.nibiru.events.util.EventClock.now(), plugin.reports().zone());
+        } catch (IllegalArgumentException e) {
+            reply(ctx, "<red>" + Text.escape(e.getMessage()) + "</red>");
+            return 0;
+        }
+        CommandSender sender = ctx.getSource().getSender();
+        reply(ctx, "<gray>Pregatesc raportul pentru " + String.join(", ", brands) + " (" + range.label() + ")...</gray>");
+        plugin.reports().generate(brands, range, files -> {
+            for (File file : files) {
+                String path = file.getAbsolutePath();
+                sender.sendMessage(Text.prefixed("<green>Raport: </green>").append(net.kyori.adventure.text.Component.text(path)
+                        .clickEvent(net.kyori.adventure.text.event.ClickEvent.copyToClipboard(path))));
+            }
+        }, error -> sender.sendMessage(Text.prefixed("<red>Raportul nu s-a putut face: " + Text.escape(error) + "</red>")));
         return Command.SINGLE_SUCCESS;
     }
 

@@ -1,0 +1,16 @@
+{"ts":"2026-07-17T10:00:00Z","event":"activare.start","player":"00000000-0000-0000-0000-00000000000a","props":{"activare":"bulbuc-shake"}}
+{"ts":"2026-07-17T10:01:00Z","event":"activare.final","player":"00000000-0000-0000-0000-00000000000a","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc","scor":0.6,"puncte":20,"secunde":60,"complet":true,"nume":"Ana"}}
+{"ts":"2026-07-17T10:05:00Z","event":"activare.start","player":"00000000-0000-0000-0000-00000000000a","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc"}}
+{"ts":"2026-07-17T10:06:00Z","event":"activare.final","player":"00000000-0000-0000-0000-00000000000a","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc","scor":0.9,"puncte":30,"secunde":50,"complet":true,"nume":"Ana"}}
+{"ts":"2026-07-17T10:07:00Z","event":"brand.quest","player":"00000000-0000-0000-0000-00000000000a","props":{"brand":"demo-bulbuc","activare":"bulbuc-shake","nume":"Ana"}}
+{"ts":"2026-07-17T10:09:00Z","event":"activare.vizita","player":"00000000-0000-0000-0000-00000000000a","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc","secunde":300}}
+{"ts":"2026-07-17T10:59:00Z","event":"activare.impresie","player":"00000000-0000-0000-0000-00000000000a","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc"}}
+{"ts":"2026-07-17T11:00:00Z","event":"activare.impresie","player":"00000000-0000-0000-0000-00000000000b","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc"}}
+{"ts":"2026-07-17T11:00:30Z","event":"activare.start","player":"00000000-0000-0000-0000-00000000000b","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc"}}
+{"ts":"2026-07-17T11:01:00Z","event":"activare.final","player":"00000000-0000-0000-0000-00000000000b","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc","scor":0.2,"puncte":5,"secunde":20,"complet":false,"nume":"Bob"}}
+{"ts":"2026-07-17T11:03:00Z","event":"activare.vizita","player":"00000000-0000-0000-0000-00000000000b","props":{"activare":"bulbuc-shake","brand":"demo-bulbuc","secunde":120}}
+{"ts":"2026-07-17T11:04:00Z","event":"zona.intro","player":"00000000-0000-0000-0000-00000000000c","props":{"zona":"corner-bulbuc"}}
+{"ts":"2026-07-17T11:05:00Z","event":"npc.vorbit","player":"00000000-0000-0000-0000-00000000000c","props":{"zona":"corner-bulbuc","npc":"promoter"}}
+{"ts":"2026-07-17T12:00:00Z","event":"activare.start","player":"00000000-0000-0000-0000-00000000000d","props":{"activare":"opa-selfie","brand":"demo-opa"}}
+{"ts":"2026-07-17T12:00:05Z","event":"activare.start","player":"00000000-0000-0000-0000-00000000000d","props":{"activare":"some-other","brand":"demo-not-reported"}}
+{"ts":"2026-07-17T12:01:00Z","event":"activare.fin

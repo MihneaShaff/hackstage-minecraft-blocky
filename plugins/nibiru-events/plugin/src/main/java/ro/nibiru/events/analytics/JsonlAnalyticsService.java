@@ -45,6 +45,11 @@ public final class JsonlAnalyticsService implements AnalyticsService {
 
     private volatile Forward forward;
 
+    /** The folder with the {@code AAAA-LL-ZZ.jsonl} files (read by the brand reports). */
+    public Path directory() {
+        return directory;
+    }
+
     public void setForward(Forward forward) {
         this.forward = forward;
     }

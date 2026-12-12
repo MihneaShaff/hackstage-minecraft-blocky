@@ -92,10 +92,22 @@ public final class LifeService implements Listener {
         final Map<UUID, Bubble> bubbles = new HashMap<>();
         final Map<String, Route> routes = new HashMap<>();
         final Map<UUID, Long> greeting = new HashMap<>();
+        final Map<String, Float> facing = new HashMap<>();
         Location center;
         double sceneStart;
         double lastSceneTime = -1;
         boolean spawned;
+        double lastBeat = Double.NaN;
+        Instant nextLights = Instant.MIN;
+        int lightCycle;
+        List<UUID> lightViewers = List.of();
+    }
+
+    private ro.nibiru.events.fixture.SimpleFixtureService fixtures;
+
+    /** The stage fixtures, for areas with {@code lights:} (the silent disco). */
+    public void setFixtures(ro.nibiru.events.fixture.SimpleFixtureService fixtures) {
+        this.fixtures = fixtures;
     }
 
     public LifeService(Plugin plugin, ZoneService zones, AnalyticsService analytics, ZoneId timezone) {
@@ -248,6 +260,8 @@ public final class LifeService implements Listener {
             if (state.spawned) {
                 walk(state);
                 scene(area, state, now);
+                groove(area, state);
+                lights(area, state);
                 if (ticks % 10 == 0) {
                     proximityIntro(area, state);
                     lookAround(area, state);
@@ -298,7 +312,9 @@ public final class LifeService implements Listener {
                 try {
                     Walkable.near(Frames.offset(state.center, spec.offset()), at -> state.npcs.values().stream()
                             .noneMatch(other -> other.getLocation().distanceSquared(at) < .81)).ifPresent(at -> {
-                        state.npcs.put(spec.id(), spawn(spec, state.center, at));
+                        Mannequin npc = spawn(spec, state.center, at);
+                        state.npcs.put(spec.id(), npc);
+                        state.facing.put(spec.id(), npc.getLocation().getYaw());
                         if (!spec.path().isEmpty()) state.routes.put(spec.id(), new Route(at, spec, state.center));
                     });
                 } catch (RuntimeException e) {
@@ -306,8 +322,72 @@ public final class LifeService implements Listener {
                 }
             }
         } else if (!wanted && state.spawned) {
+            lightsOff(area, state);
             despawn(state);
         }
+    }
+
+    // ------------------------------------------------------------------ silent disco: groove and lights
+
+    private void groove(LifeSpec.Area area, Live state) {
+        if (area.groove().npcs().isEmpty()) return;
+        double beat = GrooveMoves.beat(EventClock.now().toEpochMilli(), area.groove().bpm());
+        double last = state.lastBeat;
+        state.lastBeat = beat;
+        if (Double.isNaN(last)) return;
+        boolean onBeat = Math.floor(beat) > Math.floor(last);
+        boolean half = !onBeat && Math.floor(beat * 2) > Math.floor(last * 2);
+        if (!onBeat && !half) return;
+        long n = (long) Math.floor(beat);
+        state.npcs.forEach((id, npc) -> {
+            if (!npc.isValid() || !area.groove().selects(id) || state.bubbles.containsKey(npc.getUniqueId())) return;
+            int style = GrooveMoves.style(id);
+            float yaw = state.facing.getOrDefault(id, npc.getLocation().getYaw());
+            if (onBeat) GrooveMoves.onBeat(npc, style, n, yaw);
+            else GrooveMoves.offBeat(npc, style, yaw);
+        });
+    }
+
+    /** Keeps the area's fixtures sweeping in its colours, for the players near it only. */
+    private void lights(LifeSpec.Area area, Live state) {
+        LifeSpec.Lights spec = area.lights();
+        if (spec.targets().isEmpty() || fixtures == null || state.center == null) return;
+        List<Player> viewers = Props.playersNear(state.center, spec.radius()).stream()
+                .filter(p -> p.getGameMode() != GameMode.SPECTATOR).toList();
+        List<UUID> ids = viewers.stream().map(Player::getUniqueId).toList();
+        Instant now = EventClock.now();
+        if (now.isBefore(state.nextLights) && ids.equals(state.lightViewers)) return;
+        state.lightViewers = ids;
+        if (viewers.isEmpty()) {
+            lightsOff(area, state);
+            return;
+        }
+        long every = Math.round(spec.every() * 1000);
+        state.nextLights = now.plusMillis(every);
+        int cycle = state.lightCycle++;
+        List<ro.nibiru.events.api.fixture.Fixture> heads = spec.targets().stream()
+                .flatMap(t -> fixtures.resolve(t).stream()).distinct().toList();
+        for (int i = 0; i < heads.size(); i++) {
+            String color = spec.colors().get(Math.floorMod(i + cycle, spec.colors().size()));
+            boolean forward = Math.floorMod(i + cycle, 2) == 0;
+            List<String> target = List.of(heads.get(i).id());
+            // Sweep around the head's own aim (its yaw in fixtures.yml), not around the anchor's facing.
+            double aim = heads.get(i).defaults().get("yaw") instanceof Number n ? n.doubleValue() : 0;
+            fixtures.trigger(target, "all", new ro.nibiru.events.api.fixture.FixtureAction("color",
+                    Map.of("color", color, "dimmer", 1), viewers, 500, 0));
+            fixtures.trigger(target, "all", new ro.nibiru.events.api.fixture.FixtureAction("sweep", Map.of(
+                    "color", color,
+                    "from-yaw", aim + (forward ? -1 : 1) * spec.swing(), "to-yaw", aim + (forward ? 1 : -1) * spec.swing(),
+                    "period", (every / 2) + "ms", "duration", (every + 1000) + "ms"), viewers, 500, 0));
+        }
+    }
+
+    private void lightsOff(LifeSpec.Area area, Live state) {
+        state.lightViewers = List.of();
+        state.nextLights = Instant.MIN;
+        if (area.lights().targets().isEmpty() || fixtures == null) return;
+        fixtures.trigger(area.lights().targets(), "all",
+                new ro.nibiru.events.api.fixture.FixtureAction("off", Map.of(), List.of(), 500, 0));
     }
 
     private Mannequin spawn(LifeSpec.Npc spec, Location center, Location at) {
@@ -371,6 +451,8 @@ public final class LifeService implements Listener {
     private void despawn(Live state) {
         state.npcs.values().forEach(Entity::remove);
         state.npcs.clear();
+        state.facing.clear();
+        state.lastBeat = Double.NaN;
         state.routes.clear();
         state.greeting.clear();
         state.bubbles.values().forEach(b -> b.display.remove());
@@ -579,7 +661,7 @@ public final class LifeService implements Listener {
 
     private void lookAround(LifeSpec.Area area, Live state) {
         state.npcs.forEach((key, npc) -> {
-            if (!npc.isValid() || npc.getPose() != Pose.STANDING) return;
+            if (!npc.isValid() || npc.getPose() != Pose.STANDING || area.groove().selects(key)) return;
             Location eye = npc.getEyeLocation();
             var guest = Props.playersNear(eye, 4).stream().filter(p -> p.getGameMode() != GameMode.SPECTATOR
                     && npc.hasLineOfSight(p)).min(java.util.Comparator.comparingDouble(p -> eye.distanceSquared(p.getLocation())));

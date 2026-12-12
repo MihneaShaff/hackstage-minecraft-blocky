@@ -63,6 +63,11 @@ import ro.nibiru.events.util.Text;
 public final class ActivationService implements Listener {
 
     static final String OWNER = "activation";
+    private static final String LEFT = "ai plecat de la stand";
+    private static final String QUIT = "ai iesit";
+    /** A player this close to a stand counts as a visitor (impression, then dwell time when leaving). */
+    private static final double VISIT_RADIUS = 10;
+    private final Map<String, Map<UUID, Instant>> visitors = new HashMap<>();
 
     static final java.util.Set<String> BOOTHS = java.util.Set.of(
             "demo-bulbuc", "demo-transilvampira", "demo-emagie", "demo-ladita", "demo-opa");
@@ -165,6 +170,7 @@ public final class ActivationService implements Listener {
     // ------------------------------------------------------------------ load / save
 
     public void load(YamlConfiguration yaml, File playsFile) {
+        flushVisits();
         stopAll();
         activations.clear();
         ConfigurationSection settings = yaml.getConfigurationSection("settings");
@@ -253,6 +259,7 @@ public final class ActivationService implements Listener {
         if (task != null) {
             task.cancel();
         }
+        flushVisits();
         stopAll();
         save();
     }
@@ -290,7 +297,7 @@ public final class ActivationService implements Listener {
             }
             if (!game.player.isOnline() || game.player.getWorld() != game.base.getWorld()
                     || game.player.getLocation().distance(game.base) > leaveDistance) {
-                game.end(0, "ai plecat de la stand");
+                game.end(0, LEFT);
                 continue;
             }
             game.ticks += 2;
@@ -305,6 +312,7 @@ public final class ActivationService implements Listener {
             return;
         }
         Location base = Frames.offset(anchor.get(), a.offset());
+        visits(a, base);
         if (BOOTHS.contains(a.brand())) wayfinder(a, base);
         boolean wanted = Props.anyPlayerNear(base, viewDistance) && Props.loaded(base);
         if (stand != null) {
@@ -318,6 +326,42 @@ public final class ActivationService implements Listener {
         } else if (!wanted && stand != null && !running.containsKey(a.id())) {
             despawn(a.id());
         }
+    }
+
+    /**
+     * Impressions and dwell time: a player who comes within {@link #VISIT_RADIUS} of a stand counts as an impression
+     * ({@code activare.impresie}); when they leave, {@code activare.vizita} records the seconds they stayed.
+     */
+    private void visits(Activation a, Location base) {
+        Map<UUID, Instant> here = visitors.computeIfAbsent(a.id(), k -> new HashMap<>());
+        Instant now = EventClock.now();
+        java.util.Set<UUID> near = new java.util.HashSet<>();
+        for (Player p : Props.playersNear(base, VISIT_RADIUS)) {
+            if (p.getGameMode() == org.bukkit.GameMode.SPECTATOR) continue;
+            near.add(p.getUniqueId());
+            if (here.putIfAbsent(p.getUniqueId(), now) == null) {
+                analytics.track("activare.impresie", p.getUniqueId(), Map.of("activare", a.id(), "brand", a.brand()));
+            }
+        }
+        here.entrySet().removeIf(e -> {
+            if (near.contains(e.getKey())) return false;
+            visit(a, e.getKey(), e.getValue(), now);
+            return true;
+        });
+    }
+
+    private void visit(Activation a, UUID player, Instant since, Instant now) {
+        analytics.track("activare.vizita", player, Map.of("activare", a.id(), "brand", a.brand(),
+                "secunde", Math.max(0, Duration.between(since, now).toSeconds())));
+    }
+
+    private void flushVisits() {
+        Instant now = EventClock.now();
+        visitors.forEach((id, map) -> {
+            Activation a = activations.get(id);
+            if (a != null) map.forEach((player, since) -> visit(a, player, since, now));
+        });
+        visitors.clear();
     }
 
     private Stand spawnStand(Activation a, Location base) {
@@ -407,7 +451,7 @@ public final class ActivationService implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         for (Game game : List.copyOf(running.values())) {
             if (game.player.equals(event.getPlayer())) {
-                game.end(0, "ai iesit");
+                game.end(0, QUIT);
             }
         }
     }
@@ -548,13 +592,20 @@ public final class ActivationService implements Listener {
             screens.takeOver("brand-" + a.brand().substring(5), new Slides.Slide("image",
                     Map.of("file", "brands/" + a.brand().substring(5) + (score > 0 ? "-3.png" : "-0.png")), Duration.ofSeconds(3)));
             try {
-                quest.report(game, score, earned, points);
+                if (quest.report(game, score, earned, points)) {
+                    analytics.track("brand.quest", player.getUniqueId(), Map.of("brand", a.brand(), "activare", a.id(),
+                            "nume", player.getName()));
+                }
             } catch (Exception ex) {
                 logger.log(Level.SEVERE, "Brand report", ex);
             }
         }
+        boolean left = summary.equals(LEFT) || summary.equals(QUIT);
+        boolean complete = !left && (!(game instanceof Signature round) || round.completed);
+        long seconds = Math.max(0, Duration.between(game.started, EventClock.now()).toSeconds());
         analytics.track("activare.final", player.getUniqueId(), Map.of("activare", a.id(), "brand", a.brand(),
-                "scor", Math.round(score * 100) / 100.0, "puncte", earned));
+                "scor", Math.round(score * 100) / 100.0, "puncte", earned, "secunde", seconds, "complet", complete,
+                "nume", player.getName()));
         // Leave the result on screen for a moment, then clear the game's props.
         results.add(game);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
@@ -587,6 +638,37 @@ public final class ActivationService implements Listener {
 
     public Optional<Activation> get(String id) {
         return Optional.ofNullable(activations.get(id));
+    }
+
+    /** The activation of a brand: {@code bulbuc}, {@code demo-bulbuc} or the activation id. */
+    public Optional<Activation> forBrand(String key) {
+        String k = key.toLowerCase(java.util.Locale.ROOT);
+        return activations.values().stream().filter(a -> a.id().equals(k) || a.brand().equals(k)
+                || a.brand().equals("demo-" + k)).findFirst();
+    }
+
+    /** Where the stand stands (anchor + offset), if its anchor exists. */
+    public Optional<Location> base(Activation a) {
+        return zones.anchor(a.anchor()).map(l -> Frames.offset(l, a.offset()));
+    }
+
+    /** Checks a stand on the live world: footprint, game area, crowd space and the walk from its route sign. */
+    public Optional<StandCheck.Report> check(Activation a) {
+        String sign = a.string("sign", "");
+        return base(a).map(base -> StandCheck.check(base, sign.isBlank() ? null : zones.anchor(sign).orElse(null)));
+    }
+
+    /** Takes the stand and its route sign down; the next presence check builds them at the anchor's current place. */
+    public void rebuild(Activation a) {
+        Game game = running.get(a.id());
+        if (game != null) game.end(0, LEFT);
+        despawn(a.id());
+        TextDisplay sign = signs.remove(a.id());
+        if (sign != null) {
+            sign.remove();
+            booths.remove(a.string("sign", ""));
+        }
+        screens.respawnAt(a.anchor());
     }
 
     public boolean isStandUp(String id) {
