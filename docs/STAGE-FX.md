@@ -244,3 +244,41 @@ NibiruEvents.api().fixtures().registerDriver(FixtureType.LASER, new MyLaserDrive
 ```
 
 Document the new actions in this file.
+
+## Natural FX textures and the glow shader
+
+### Textures (live)
+Flames, CO2, smoke and mist use **high-resolution flipbooks** made by `tools/make_fx_hires.py`: 64×64 pixels, 32 frames each. Preview: [docs/img/fx/natural.png](img/fx/natural.png).
+- **Original art:** everything is generated here from simulated turbulence (tileable fractal noise, domain warp, light from above). No third-party textures are used. Mods like StageExperience are "All Rights Reserved": we may not ship their textures to players without the author's written permission.
+- **Seamless loop:** the noise scrolls up by exactly one period per loop.
+- **Fire in two layers:**
+  - `flame.png` is the body, in greyscale, tinted per colour style (`color:` / `style:`);
+  - `flame_core.png` is the white-hot core, which is never tinted. A blue or purple flame keeps a white centre, as real fire does.
+- **Flat two-sided models:** the textures sit on a flat quad (`models/item/fx/*.json`) instead of `item/generated`, which would extrude every pixel at 64 px and be much heavier.
+- **Script order:** run `make_fx_textures.py` first, then `make_fx_hires.py`, which overwrites flame, co2, smoke, mist and their models.
+
+### Glow shader (experimental, test before shipping)
+`resourcepack-experimental/nibiru-fx-glow/` replaces the vanilla `item` core shader. It is built from each client version's own shader:
+- `nibiru_fx_glow_104` for 26.4;
+- `nibiru_fx_glow_97` for 26.3;
+- other versions get nothing (overlays by pack format).
+
+On FX items only, it adds:
+- heat shimmer;
+- flicker;
+- a hotter white core;
+- softer glowing edges;
+- full emissive colour.
+
+**How it finds our items.** NibiruEvents gives every FX item a tint whose low 3 bits per channel are 5, 2 and 6 (`fx/ShaderMarker`, at most 7/255 of colour change, invisible). The shader reacts only to that marker, so every other item renders exactly as vanilla does. Turn the marker off with `fixtures.shader-marker: false` in `config.yml`.
+
+**What vanilla clients can't do.** Bloom across the screen, true additive blending and heat distortion of the scene behind the fire are client-side rendering features of mods. A resource pack can't do them.
+
+**Testing:** a broken core shader makes the client drop the whole server pack, so test it before merging:
+1. Build the test pack. `nibiru-fx-glow.zip` is in `plugins/nibiru-events/build/resourcepack/`. Rebuild it by zipping the folder's contents (pack.mcmeta at the zip root).
+2. Copy it to `%APPDATA%\.minecraft\resourcepacks\` and enable it **above** the server pack, in both 26.4 and 26.3 if you can.
+3. Join and run `/ne show play mega-demo`. Check the flames, CO2 and smoke, and that other items, the hands, item frames and the GUI look normal.
+4. If the screen goes pink or black, or the pack shows an error, remove the zip and send `logs/latest.log` (it names the shader error).
+5. When it works, move the two overlay folders into `resourcepack/`, add the `overlays` entries to `resourcepack/pack.mcmeta`, and rebuild the server pack.
+
+The shader files are modified copies of Mojang's vanilla shaders. Resource packs normally ship these, under Minecraft's usage guidelines.

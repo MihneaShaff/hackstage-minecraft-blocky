@@ -49,3 +49,7 @@ Sources (read on 2026-12-12; all are community guides, Mojang publishes no offic
 3. Is the top lit, the bottom dark, and the outline darker but not black?
 4. Does it read from 20 blocks away at night (silhouette and glow)?
 5. Does it tile in a 3×3 wall, for repeating panels?
+
+## Exception: volumetric FX
+
+Fire, CO2, smoke and mist are not objects but light and gas, so they use soft 64×64 flipbooks with smooth alpha instead of 16 px pixel art (`tools/make_fx_hires.py`, [STAGE-FX.md](STAGE-FX.md#natural-fx-textures-and-the-glow-shader)). Everything solid (stage gear, props, models) keeps the rules above.

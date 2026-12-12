@@ -22,6 +22,9 @@ fixtures:
   # Daca fasciculele laserelor/luminilor ies "pe spate" (spre scena, nu spre public),
   # pune true: unele versiuni de client intorc modelele ItemDisplay cu 180 de grade.
   flip-beam-models: false
+  # Marcheaza efectele (flacari, CO2, fum) pentru shaderul optional de stralucire din resource pack.
+  # Fara shader nu se vede nicio diferenta. docs/STAGE-FX.md, "Natural FX".
+  shader-marker: true
 
 core:
   # NibiruCore (ey's core, docs/CORE-API.md). When it is on the server, NibiruEvents registers as its

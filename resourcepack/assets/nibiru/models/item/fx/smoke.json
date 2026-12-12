@@ -1,6 +1,56 @@
 {
-  "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "nibiru:item/fx/smoke"
-  }
+    "particle": "nibiru:item/fx/smoke",
+    "l0": "nibiru:item/fx/smoke"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        8.0
+      ],
+      "to": [
+        16,
+        16,
+        8.0
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#l0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        8.0
+      ],
+      "to": [
+        16,
+        16,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#l0",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
 }

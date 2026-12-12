@@ -108,3 +108,8 @@ Licensing: only use tracks the artist or label has cleared for the event.
 ## Pack format note
 
 Minecraft 26.x replaced `pack_format` with a `min_format`–`max_format` range. Our range covers 26.3 (format 97) through 26.4 (98–101+), with headroom up to 110. Check the final 26.4 number with F3 + V in-game and tighten `max_format` once it's known.
+
+## Natural FX flipbooks and the experimental shader
+
+- `tools/make_fx_hires.py` writes the 64 px flame (body + `flame_core`), CO2, smoke and mist flipbooks and their flat models. Run it after `make_fx_textures.py`.
+- `resourcepack-experimental/nibiru-fx-glow/` is a separate test pack with a core shader for FX glow. It is **not** part of the server pack until it has been tested in real clients ([STAGE-FX.md](STAGE-FX.md#natural-fx-textures-and-the-glow-shader)).
