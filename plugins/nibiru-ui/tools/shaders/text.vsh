@@ -50,9 +50,9 @@ void main() {
         if (mode == NB_FRAME) shown = int(seconds * float(2 + 2 * (param >> 2))) % 4 == (param & 3);
         if (mode == NB_BLINK) shown = fract(seconds * 0.8 + float(param) / 8.0) < 0.6;
 
-        vec2 corner = vec2[4](vec2(0.0, 1.0), vec2(0.0, 0.0), vec2(1.0, 0.0), vec2(1.0, 1.0))[gl_VertexID & 3];
+        vec2 corner = vec2[4](vec2(0.0, 1.0), vec2(0.0, 0.0), vec2(1.0, 0.0), vec2(1.0, 1.0))[gl_VertexIndex & 3];
         vec2 screen = at.xy * nb_zoom(ScreenSize) * 2.0 / ScreenSize;
-        if (mode == NB_COVER) screen = sign(screen) * 1.001;
+        if (mode == NB_COVER) screen = (corner * 2.0 - 1.0) * 1.001;
         // In front of everything in the world, in the order the server gave (z = -1 is the front, -400 the back).
         float z = -0.0502 - 0.00002 * clamp(-at.z, 0.0, 450.0);
         gl_Position = shown ? vec4(screen, (ProjMat[2][2] * z + ProjMat[3][2]) / -z, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);

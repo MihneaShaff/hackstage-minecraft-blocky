@@ -129,7 +129,7 @@ def button(w, h, look):
     """A thick key: `normal`, `hover`, or `main` (the one the page wants pressed)."""
     top, body, low, edge, shine = {
         "normal": ("#5a2ea0", "#4a2488", "#2c1458", "#7a4ac8", "#9a6ae8"), "main": ("#e0409a", "#c42a8a", "#7a1458", "#ff7ac0", "#ffb0da"),
-        "hover": ("#ffc93a", "#f5b014", "#a8620a", "#ffe27a", "#fff3c0"), "row": ("#2c1850", "#2c1850", "#1a0c34", "#3d2470", "#4a2e86"),
+        "hover": ("#8f3fd0", "#7a2cb4", "#a8620a", "#f5b014", "#ffe27a"), "row": ("#2c1850", "#2c1850", "#1a0c34", "#3d2470", "#4a2e86"),
     }[look]
     im = new(w, h, INK)
     d = ImageDraw.Draw(im)

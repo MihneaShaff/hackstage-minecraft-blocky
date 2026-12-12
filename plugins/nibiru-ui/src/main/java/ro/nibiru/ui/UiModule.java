@@ -46,6 +46,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Level;
@@ -541,13 +542,15 @@ final class UiModule implements NibiruModule, Listener {
                 }))));
     }
 
-    /** Builds every screen in every variant as a real dialog and checks that each place is somewhere you can stand. */
+    /** Builds every screen in every variant as a page and as a real dialog and checks that each place is somewhere you can stand. */
     private void check(CommandSender to) {
         List<String> notes = new ArrayList<>();
         int built = 0;
+        Viewer sample = new Viewer("Nebunul", true, true, true, 0, 0, Set.of(), Set.of(), Viewer.Settings.DEFAULT, api.clock().now());
         for (Screen s : screens.everyScreen(api.clock().now())) {
             try {
                 Dialogs.build(s);
+                if (Pages.fits(s)) pages.page(s, sample);
                 built++;
             } catch (RuntimeException e) {
                 notes.add("screen " + s.id() + ": " + e.getMessage());

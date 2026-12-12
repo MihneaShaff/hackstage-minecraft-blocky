@@ -15,8 +15,9 @@ import java.util.Map;
 final class Pages {
 
     private static final TextColor PINK = TextColor.color(0xFF5FB0), GOLD = TextColor.color(0xF5B014), WELL = TextColor.color(0x2B1650),
+            SAND = TextColor.color(0x7A4A78), NIGHT = TextColor.color(0x150A26),
             WHITE = NamedTextColor.WHITE, GRAY = NamedTextColor.GRAY;
-    private static final int LEFT = 20, TOP = 18, FOOT = 244, FRONT = 399;
+    private static final int LEFT = 20, TOP = 18, FOOT = 244, FRONT = 399, ROWS = 10;
 
     private static final Map<String, String> CARD_ART = Map.of("open/programme", "sprite.card_programme", "open/map", "card_map",
             "open/passport", "card_passport", "open/games", "sprite.card_games", "open/food", "sprite.card_food", "tour/0", "sprite.card_tour");
@@ -54,7 +55,10 @@ final class Pages {
             case "welcome" -> welcome(p, s);
             case "hub" -> hub(p, s, v);
             case "map" -> map(p, s, v);
-            case "programme" -> programme(p, s, v);
+            case "programme", "backstage" -> {
+                if (s.buttons().size() <= ROWS) programme(p, s, v);
+                else simple(p, s, v);
+            }
             case "passport" -> passport(p, s, v);
             case "settings" -> settings(p, s, v);
             default -> simple(p, s, v);
@@ -74,9 +78,16 @@ final class Pages {
         p.draw("stars2", 120, 30, 3, Mode.BLINK, 3, WHITE);
     }
 
+    /** Three widths side by side and a strip below: windows that are not 16:9 see past the edges of the canvas. */
+    private static void shore(Sheet p) {
+        for (int x = -528; x < 500; x += 512) p.draw("sea", x, 198, 8, Mode.PARALLAX, 3, WHITE);
+        p.fill(-600, 268, 1700, 160, 9, SAND);
+    }
+
     private static void beach(Sheet p) {
-        p.draw("sea", -16, 198, 8, Mode.PARALLAX, 3, WHITE);
-        p.draw("crowd", -16, 234, 30, Mode.PARALLAX, 8, WHITE);
+        shore(p);
+        for (int x = -528; x < 500; x += 512) p.draw("crowd", x, 234, 30, Mode.PARALLAX, 8, WHITE);
+        p.fill(-600, 273, 1700, 160, 29, NIGHT);
     }
 
     private static void wheel(Sheet p, int x, int y, int z) {
@@ -100,7 +111,7 @@ final class Pages {
     /** The window most pages share: framed panel, title in its head, way back underneath. */
     private void frame(Sheet p, Screen s, Viewer v) {
         sky(p, "dusk");
-        p.draw("sea", -16, 198, 8, Mode.PARALLAX, 3, WHITE);
+        shore(p);
         p.draw("panel.page", LEFT, TOP, 40);
         p.write(p.withoutIcons(s.title()), LEFT + 12, TOP + 6, 60, 360, 2);
         foot(p, s, v);
@@ -108,9 +119,8 @@ final class Pages {
 
     private void foot(Sheet p, Screen s, Viewer v) {
         p.button("small", "normal", LEFT, FOOT, 80, s.exit().label(), s.exit().action(), null);
-        Component keys = say(v, "canvas.keys");
-        int width = text.fit(keys, 300).width();
-        p.line(keys, LEFT + 440 - width, FOOT + 8, 80, 300);
+        // Only the client knows how long the key's name is. Centred, a wrong guess changes nothing.
+        p.lineCentered(say(v, "canvas.keys"), LEFT + 165, FOOT + 7, 80, 300);
     }
 
     // ------------------------------------------------------------------ the two front pages
@@ -143,8 +153,6 @@ final class Pages {
         p.line(Component.text(v.name(), GOLD), 24, 44, 60, 100);
         p.line(Component.text(got + "/" + all + " ").color(WHITE).append(say(v, "canvas.stamps").color(GRAY)), 24, 57, 60, 100);
         bar(p, 24, 69, 100, all == 0 ? 0 : (double) got / all, 60);
-        stand(p, "nebun", 74, 158, 60, Mode.PLAIN, 0);
-
         int cards = 0, side = 210;
         p.button("small", "normal", 24, side, 80, say(v, "close"), s.exit().action(), s.exit().label());
         for (Screen.Button b : s.buttons()) {
@@ -158,6 +166,7 @@ final class Pages {
                 p.button("small", "normal", 24, side, 80, b.label(), b.action(), b.hint());
             }
         }
+        if (side > 158) stand(p, "nebun", 74, 158, 60, Mode.PLAIN, 0);
         p.draw("panel.tag", 184, 230, 60);
         equalizer(p, 192, 236, 62);
         p.hintArea = new Zone(217, 237, 400, 10, null, screens.nowLine(v).orElseGet(() -> say(v, "hub.quiet")));
@@ -222,7 +231,9 @@ final class Pages {
             boolean got = v.stamps().contains(place.id());
             int x = 30 + i % 4 * 68, y = TOP + 34 + i / 4 * 58;
             p.draw(got ? "slot.full" : "slot.empty", x, y, 70).draw("slot.hover", x, y, 72, Mode.HOVER, 0, WHITE);
-            p.glyph(glyphs.draw(got ? "stamp." + place.icon() : "stamp.empty", got ? place.color() : TextColor.color(0x6B5A8C)), 25, 7, x + 19, y + 11, 80);
+            p.glyph(glyphs.draw(got ? "stamp." + place.icon() : "stamp.empty", got ? place.color() : TextColor.color(0x6B5A8C)), 25, 7, x + 19, y + 3, 80);
+            Component name = text.plain(screens.name(place, v)).color(got ? WHITE : TextColor.color(0x8C7AB0));
+            p.writeCentered(name, x + 32, y + (text.wrap(name, 60).size() > 1 ? 28 : 33), 80, 60, 1);
             p.zone(x, y, 64, 48, Action.of(Verb.PLACE, place.id()), Component.text().append(screens.name(place, v), Component.newline(), Component.newline(),
                     Lang.parse(place.about().in(v.romanian())).colorIfAbsent(WHITE), Component.newline(), Component.newline(),
                     say(v, got ? "canvas.stamp.yes" : "canvas.stamp.no")).build());
@@ -267,7 +278,7 @@ final class Pages {
         int columns = many ? 3 : s.columns() == 1 ? 1 : 2, step = columns == 1 ? 30 : 25, i = 0;
         for (Screen.Button b : s.buttons()) {
             int x = 34 + i % columns * 138;
-            p.button(columns == 1 ? "big" : "mid", i == 0 && !many && columns == 1 ? "main" : "normal", x, y + i / columns * step, 80, b.label(), b.action(), b.hint());
+            p.button(columns == 1 ? "big" : "mid", i == 0 && !many && columns == 1 ? "main" : "normal", x, y + i / columns * step, 80, text.white(b.label()), b.action(), b.hint());
             i++;
         }
         int below = y + (s.buttons().size() + columns - 1) / columns * step + 4;

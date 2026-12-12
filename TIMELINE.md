@@ -6,6 +6,19 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 16:35 — The menus become a real full-screen UI, and five packs of 3D models arrive 🎡
+- **New menus, built from zero:** full-screen pages with our own mouse pointer, glowing buttons, a night beach, a crowd and a
+  turning Ferris wheel behind them. No Minecraft windows, no extra mod, and not based on MeridianUI.
+- **Same content as before**, now easier: hover a show to see when and where, hover a pin on the map to read about the place,
+  click to go. **Shift** goes back.
+- Tested with real 26.4 and 26.3 game clients: every page, clicks, settings, teleports, wide and small windows.
+- **3D models**, all in Minecraft's own pixel style: animated Ferris wheel, NEBUNIRU entrance gate, 16 plants, 18 pieces of
+  furniture and the whack-a-mole machine *Dă-i la cap!*.
+- **Not on the server yet:** it needs a restart, and people are testing shows on it right now.
+- Previews: [`references/renders/ui-v2/`](references/renders/ui-v2/) and [`models/`](models/).
+
+![Welcome page](references/renders/ui-v2/welcome.png)
+
 ### 15:15 — The menus are live on the server 🎉
 - Join and you get the **welcome window**; `/menu` or **G** opens the main menu. Say **yes** to the texture pack for the full look (without it, the menus are plain text).
 - Core 0.4.0 went live too, with all 12 teleports moved over. Full backup taken first.
