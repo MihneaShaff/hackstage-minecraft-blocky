@@ -184,6 +184,18 @@ public final class SimpleShowService implements ShowService {
     @Override
     public ShowPlayback play(String showId, ShowAudience audience, Instant startsAt) {
         Show show = get(showId).orElseThrow(() -> new IllegalArgumentException("Show necunoscut: " + showId));
+        return start(show, audience, startsAt);
+    }
+
+    /** Per-rehearsal loop override. Do not change the registered show or scheduled performances. */
+    public ShowPlayback playDemo(String id, ShowAudience audience, boolean loop) {
+        var source = get(id).orElseThrow();
+        return start(new Show(id, source.name(), source.durationTicks(), source.cues(), source.trackId(), loop),
+                audience, EventClock.now());
+    }
+
+    private ShowPlayback start(Show show, ShowAudience audience, Instant startsAt) {
+        String showId = show.id();
         ActivePlayback playback = new ActivePlayback(this, show, audience, startsAt, catchUpTicks);
         active.add(playback);
         analytics.track("show.pornit", Map.of("show", showId, "start", startsAt.toString()));

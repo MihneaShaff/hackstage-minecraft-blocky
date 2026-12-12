@@ -84,6 +84,18 @@ public final class SimpleEventService implements EventService {
         this.analytics = analytics;
     }
 
+    /** Empty for rehearsals started directly through the show service. */
+    public Optional<String> venueOf(ShowPlayback playback) {
+        if (!playbacks.containsValue(playback)) return Optional.empty();
+        for (var event : events.values()) {
+            for (var run : event.runs()) {
+                if (playbacks.get(key(event.id(), run.runId())) == playback)
+                    return Optional.of(event.venueZoneId());
+            }
+        }
+        return Optional.empty();
+    }
+
     public void setAnnounceWarmup(boolean announceWarmup) {
         this.announceWarmup = announceWarmup;
     }

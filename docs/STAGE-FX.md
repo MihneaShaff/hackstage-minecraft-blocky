@@ -69,7 +69,25 @@ fixtures:                     # single fixtures
 - **Targets** in shows and commands: a fixture id (`flames-3`), a row or group (`flames`, `front`, `truss`), a type (`flame`, `laser`...) or `all`. Order = order in the file, which is what `chase` and `bounce` follow.
 - Write `"on"` and `"off"` in quotes in YAML. Unquoted, YAML reads them as `true` and `false`.
 
-The default rig in Arena A has 6 flame jets and 4 CO2 jets on the stage front, 5 firework racks behind the stage, 4 lasers + 1 fan laser + 8 moving heads on the top truss, and 2 blinders facing the crowd. It also has two paper cannons (`paper`), two ribbon cannons (`ribbons`), two smoke machines (`wings`), two spark fountains (`sparks`) and four water jets (`fountains`).
+The original Arena A rig has 6 flame jets and 4 CO2 jets on the stage front, 5 firework racks behind the stage, 4 lasers + 1 fan laser + 8 moving heads on the top truss, and 2 blinders facing the crowd. It also has two paper cannons (`paper`), two ribbon cannons (`ribbons`), two smoke machines (`wings`), two spark fountains (`sparks`) and four water jets (`fountains`).
+
+## Arena A festival rig
+
+Run `/ne show play main-stage-demo` as admin for a 30-second rehearsal for everyone online. [FOH](FOH-CORRIDOR-RUNWAY.md) offers the same rehearsal for the mainstage audience. Warn viewers about short strobe bursts. The demo flashes both IMAG screens on bar nine. Keep the existing 600 global and 150 per-burst display limits. The default configuration now has **132 fixtures**, of which 64 have BetterModel bodies.
+
+| Group | Targets | Suggested actions |
+|---|---|---|
+| `top` | `roof-heads`, `roof-wash`, `roof-flash`, both crowns | `on`, `sweep`, `off` |
+| `towers` | `west-crown`, `east-crown` | `sweep`, `color` |
+| `strobes`, `roof-blinders` | Six roof flash banks | `strobe`, `flash` |
+| `bottom` | `footlights`, `deck-wash`, `underlip`, `floor-beams`, `pit-wash`, `underpass` | `on`, `flash` |
+| `wash`, `beams` | Paired roof and deck rows | `on`, `dimmer`, `move` |
+| `uplights`, `bars` | Footlights and under-lip bars respectively | `flash` with `alternate` or `inside-out` |
+| `pit` | `pit-wash`, `underlip` | `on`, `color` |
+| `runway` | `underpass` lights, `runway-sparks`, `b-sparks`, `runway-ice`, `runway-fire` | Use `off` across the group. Target the light, fountain, blast and fire rows individually. |
+| `foh` | `worklights` | `on`, `off` |
+
+The [overlay upgrade](STAGE-OVERLAY.md) merges missing rows when building the legacy Arena A preset. Existing `truss`, `front`, `pyro` and other show targets remain available. The 17 new arrays use `stage-only: true`. They appear in the fixture list at all times. Their 90 fixtures respond only with the expanded overlay built. Restore stops these effects and removes their 34 BetterModel bodies.
 
 ## Presets and live console
 
@@ -90,7 +108,7 @@ Run `/ne preset rose` once or add a cue to a show.
 
 Each row gets the same audience, beat length, lead and pattern step. Presets start all their rows together. Use separate cues for a delay between rows. The bundled presets are `midnight`, `ignition`, `ice-drop` and `parade`.
 
-`/ne console` opens a chest menu for players with `nibiru.events.admin`. Left-click a star for a preset or a gear icon for an immediate action. Open a chest icon for the actions of each type in a group. Use the compass to go back and the arrows to change pages. The red block blacks out the rig immediately. The timeline keeps running, so later cues can relight it. Use `/ne show stop` to stop playback.
+`/ne console` opens a chest menu for players with `nibiru.events.operator` or `nibiru.events.admin`. Left-click a star for a preset or a gear icon for an immediate action. Open a chest icon for the actions of each type in a group. Use the compass to go back and the arrows to change pages. The red block blacks out the rig immediately. The timeline keeps running, so later cues can relight it. Use `/ne show stop` to stop playback.
 
 Live commands use the operator’s world as the audience. A server-console preset uses online players in the fixtures’ worlds. For a venue audience, use a scheduled show.
 
@@ -204,14 +222,14 @@ Use `on`, `off`, `move`, `sweep`, `color` and `strobe` as above. Set `gobo: true
 | `/ne fixture list` | All fixtures, their anchor (red if missing) and model, plus the groups |
 | `/ne fixture <target> <action> [pattern]` | Test a fixture live, for everyone in your world: `/ne fixture flames fire`, `/ne fixture heads on`, `/ne fixture lasers sweep` |
 | `/ne preset <name>` | Fire a named preset. |
-| `/ne console` | Open the admin controls in game. |
+| `/ne console` | Open the live controls in game as operator or admin. |
 | `/ne blackout` | Stop active FX and clear the client lights. |
 
 ## BetterModel: fixture bodies
 
 [BetterModel](https://github.com/toxicity188/BetterModel) shows Blockbench models (`.bbmodel`) with animations, using display entities and its own generated resource pack. We use it for the **bodies** of the gear. The effects themselves (beams, flames) stay ours.
 
-Copy the [six fixture models](../models/stagefx/README.md) into `plugins/BetterModel/models/` and run `/bm reload`. Follow [Stage overlay deployment](STAGE-OVERLAY.md#deploy) for pack delivery and upgrades. Merge the model keys into any existing `fixtures.yml`, then run `/ne reload`.
+Copy the [six fixture models](../models/stagefx/README.md) into `plugins/BetterModel/models/` and run `/bm reload`. Follow [Stage overlay deployment](STAGE-OVERLAY.md#install-and-rebuild) for pack delivery and upgrades. Merge the model keys into any existing `fixtures.yml`, then run `/ne reload`.
 
 | Fixture array or ID | Model | Action clips in addition to idle |
 |---|---|---|
@@ -222,7 +240,7 @@ Copy the [six fixture models](../models/stagefx/README.md) into `plugins/BetterM
 | heads | `fx_moving_head` | on, sweep, strobe |
 | blinder-left, blinder-right | `fx_blinder` | on, flash |
 
-Every model with a resolvable anchor appears as soon as the fixtures load and loops `idle`. Reload closes the previous trackers before creating replacements. Players joining the world also see the bodies. The stage overlay can be off.
+Models with a resolvable anchor loop `idle` once mounted. The original 30 fixture bodies appear at load, even with the overlay off. Reload closes the previous trackers before creating replacements. Players joining the world also see the bodies.
 
 Actions play the clip with the same name unless remapped with a fixture's `animations` map. For example, a custom model can specify `animations: {"on": spin, "off": park}`. The clips for `on`, `sweep`, `strobe` and `hold` loop until replaced or stopped by `off`. Other action clips play once.
 

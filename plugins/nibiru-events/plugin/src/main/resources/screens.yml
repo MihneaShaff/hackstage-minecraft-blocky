@@ -77,3 +77,25 @@ screens:
     height: 2
     playlist:
       - {type: brand, brand: demo-opa, tagline: "Selfie fulger", duration: 30s}
+
+  imag-west:
+    anchor: imag_west
+    stage-only: true
+    width: 9
+    height: 5
+    fps: 1
+    playlist:
+      - {type: now-playing, duration: 12s}
+      - {type: next-stage, title: "NEXT", empty: "NIBIRU", duration: 8s}
+      - {type: clock, label: "ARENA A", duration: 6s}
+
+  imag-east:
+    anchor: imag_east
+    stage-only: true
+    width: 9
+    height: 5
+    fps: 1
+    playlist:
+      - {type: now-playing, duration: 12s}
+      - {type: next-stage, title: "NEXT", empty: "NIBIRU", duration: 8s}
+      - {type: clock, label: "ARENA A", duration: 6s}

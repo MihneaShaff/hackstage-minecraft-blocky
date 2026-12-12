@@ -117,6 +117,7 @@ public final class EventsCommand {
                                         .suggests(suggest(() -> Patterns.NAMES))
                                         .executes(ctx -> triggerFixture(ctx, StringArgumentType.getString(ctx, "pattern")))))));
         fx.attach(root);
+        StageCommands.attach(plugin, root);
         root.then(Commands.literal("blackout").requires(this::isAdmin).executes(ctx -> {
             plugin.fixtures().blackout();
             reply(ctx, "<yellow>Blackout: toate echipamentele stinse.</yellow>");
@@ -141,11 +142,12 @@ public final class EventsCommand {
         sender.sendMessage(Text.prefixed("<white>NibiruEvents</white> <gray>v" + plugin.getPluginMeta().getVersion() + "</gray>"));
         sender.sendMessage(Text.mm("<gray>/ne progress</gray> <dark_gray>-</dark_gray> progresul tau in campanii"));
         world.help(sender);
+        StageCommands.help(sender);
         if (sender.hasPermission(ADMIN)) {
             sender.sendMessage(Text.mm("<gray>/ne events | event start <id> [secunde] | event cancel <id> <run></gray>"));
             sender.sendMessage(Text.mm("<gray>/ne show play <id> | show stop | show list</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fx <efect> | anchor set <id> | anchor list | zones | reload</gray>"));
-            sender.sendMessage(Text.mm("<gray>/ne fixture list | fixture <tinta> <actiune> [pattern] | console | preset <nume> | blackout | tracks</gray>"));
+            sender.sendMessage(Text.mm("<gray>/ne fixture list | fixture <tinta> <actiune> [pattern] | preset <nume> | blackout | tracks</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne stage build | restore | status | respawn</gray>"));
             sender.sendMessage(Text.mm("<dark_gray>NibiruCore: " + plugin.coreStatus().replace("<", "") + "</dark_gray>"));
         }
