@@ -26,11 +26,11 @@ screens:
       - {type: next-event, title: "Urmeaza", duration: 8s}
       - {type: clock, label: "NIBIRU", duration: 6s}
       - {type: text, text: "Strange puncte la standuri\n/ne puncte", color: "#ffd05a", duration: 8s}
-      - {type: brand, brand: demo-bulbuc, tagline: "Agita sticla!", duration: 6s}
-      - {type: brand, brand: demo-transilvampira, tagline: "Sparge seiful", duration: 6s}
-      - {type: brand, brand: demo-emagie, tagline: "Oferte fulger", duration: 6s}
-      - {type: brand, brand: demo-ladita, tagline: "Lista de cumparaturi", duration: 6s}
-      - {type: brand, brand: demo-opa, tagline: "Selfie fulger", duration: 6s}
+      - {type: brand, brand: demo-bulbuc, tagline: "Banda cu bule", duration: 6s}
+      - {type: brand, brand: demo-transilvampira, tagline: "Aur la miezul noptii", duration: 6s}
+      - {type: brand, brand: demo-emagie, tagline: "Curierul magic", duration: 6s}
+      - {type: brand, brand: demo-ladita, tagline: "Turnul pietei", duration: 6s}
+      - {type: brand, brand: demo-opa, tagline: "Studio OPA!", duration: 6s}
 
   arena-info:
     anchor: screen_arena
@@ -40,7 +40,7 @@ screens:
     playlist:
       - {type: pulse, color: "#8a3ffc", text: "ARENA A", duration: 10s}
       - {type: next-event, title: "Pe scena", duration: 10s}
-      - {type: text, text: "Plaja, te rog!", color: "#43e0ff", duration: 8s}
+      - {type: text, text: "Brand Quest\n/ne brands", color: "#43e0ff", duration: 8s}
 
   # Ecrane mici in spatele standurilor de brand (offset [dreapta, sus, inainte]: -1 = in spatele standului).
   brand-bulbuc:
@@ -102,7 +102,7 @@ screens:
     fps: 1
     playlist:
       - {type: now-playing, duration: 12s}
-      - {type: next-stage, title: "NEXT", empty: "NIBIRU", duration: 8s}
+      - {type: next-stage, title: "NEXT", empty: "ARENA A", duration: 8s}
       - {type: clock, label: "ARENA A", duration: 6s}
 
   imag-east:
@@ -113,5 +113,5 @@ screens:
     fps: 1
     playlist:
       - {type: now-playing, duration: 12s}
-      - {type: next-stage, title: "NEXT", empty: "NIBIRU", duration: 8s}
+      - {type: next-stage, title: "NEXT", empty: "ARENA A", duration: 8s}
       - {type: clock, label: "ARENA A", duration: 6s}

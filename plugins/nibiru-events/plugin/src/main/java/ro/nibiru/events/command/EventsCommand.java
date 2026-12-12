@@ -101,6 +101,13 @@ public final class EventsCommand {
 
         root.then(Commands.literal("zones").requires(this::isAdmin).executes(this::listZones));
 
+        for (String id : java.util.List.of("sports", "food")) {
+            var venue = Commands.literal(id).requires(this::isAdmin);
+            for (String action : java.util.List.of("build", "restore", "status"))
+                venue.then(Commands.literal(action).executes(ctx ->
+                        stageReply(ctx, (id.equals("sports") ? plugin.sports() : plugin.food()).command(action))));
+            root.then(venue);
+        }
         root.then(Commands.literal("hypeplay").requires(this::isAdmin)
                 .then(Commands.literal("build").executes(ctx -> stageReply(ctx, plugin.hypePlay().build())))
                 .then(Commands.literal("restore").executes(ctx -> stageReply(ctx, plugin.hypePlay().restore())))
@@ -147,7 +154,9 @@ public final class EventsCommand {
         sender.sendMessage(Text.mm("<gray>/ne progress</gray> <dark_gray>-</dark_gray> progresul tau in campanii"));
         world.help(sender);
         StageCommands.help(sender);
+        sender.sendMessage(Text.mm("<gold>/ne brands <gray>• Brand Quest"));
         if (sender.hasPermission(ADMIN)) {
+            sender.sendMessage(Text.mm("<gray>/ne brands stats • /ne sports|food build|restore|status"));
             sender.sendMessage(Text.mm("<gray>/ne events | event start <id> [secunde] | event cancel <id> <run></gray>"));
             sender.sendMessage(Text.mm("<gray>/ne show play <id> | show stop | show list</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fx <efect> | anchor set <id> | anchor list | zones | reload</gray>"));

@@ -117,11 +117,11 @@ areas:
       title: "<#ff8a3d><b>Food Corner</b></#ff8a3d>"
       subtitle: "<gray>Mici, langosi, saorma cu de toate</gray>"
       lines:
-        - {at: 1s, text: "<white>48 de tarabe. Una din ele are coada scurta.</white>"}
+        - {at: 1s, text: "<white>Mergi spre vest la X -124, Z -167. Click pe tejghea pentru o portie gratuita!</white>"}
         - {at: 4s, text: "<gray>Nu stii ce sa mananci? Intreaba-l pe Nea Mitica.</gray>"}
     npcs:
       chef: {skin: chef_1, model: wide, offset: [-3, 0, 5], look-at: [-3, 1.6, 0], name: "<#ff8a3d>Nea Mitica</#ff8a3d>", show-name: true, item: "minecraft:cooked_beef",
-             talk: ["Zece mici si o bere? Zece mici si o limonada!", "Mustarul e din partea casei.", "Ai mai mancat azi? Nu conteaza."]}
+             talk: ["O limonada rece?", "Mustarul e din partea casei.", "Ai mai mancat azi? Nu conteaza."]}
       langos: {skin: waiter_2, model: slim, offset: [4, 0, 5], look-at: [4, 1.6, 0], name: "<#ffd05a>Tanti Vali</#ffd05a>", show-name: true, item: "minecraft:bread"}
       customer-1: {skin: parent_1, model: wide, offset: [-3, 0, 2], look-at: [-3, 1.6, 5], item: "minecraft:cooked_beef"}
       customer-2: {skin: parent_2, model: slim, offset: [4, 0, 2], look-at: [4, 1.6, 5], item: "minecraft:bread"}
@@ -279,12 +279,12 @@ areas:
     trigger: {radius: 18}
     intro:
       title: "<#7fd13b><b>Terenurile</b></#7fd13b>"
-      subtitle: "<gray>Baschet, padel si patinoarul pe role</gray>"
+      subtitle: "<gray>Fotbal, baschet si padel</gray>"
     npcs:
       player-1: {skin: teen_1, model: wide, offset: [-2, 0, 6], look-at: [2, 1.6, 6]}
       player-2: {skin: teen_2, model: slim, offset: [2, 0, 6], look-at: [-2, 1.6, 6]}
       coach: {skin: coach_1, model: wide, offset: [5, 0, 3], look-at: [0, 1.6, 6], name: "<#7fd13b>Antrenorul</#7fd13b>", show-name: true,
-              talk: ["Incalzirea e obligatorie!", "Meci la 3 puncte. Cine intra?"]}
+              talk: ["Incalzirea e obligatorie!", "Fotbal? Click pe banca!"]}
     scene:
       every: 8s
       beats:
@@ -304,18 +304,19 @@ areas:
     intro:
       repeat: daily
       title: "<#24dbbe><b>Bulbuc Cola</b></#24dbbe>"
-      subtitle: "<gray>Agita sticla si castiga puncte</gray>"
+      subtitle: "Banda cu bule • /ne brands"
+      sound: "minecraft:ui.toast.in"
       camera:
         - {at: 0s, offset: [4, 2.5, 6], look: [0, 1.5, 0]}
         - {at: 5s, offset: [-4, 2, 5], look: [0, 1.5, 0]}
     npcs:
       promoter: {skin: bulbuc, model: slim, offset: [3.5, 0, 1], look-at: [0, 1.6, 4], name: "<#24dbbe>Promotor Bulbuc</#24dbbe>", show-name: true,
-                 item: "minecraft:honey_bottle", talk: ["Agita sticla de 20 de ori in 8 secunde!", "Bulbuc Cola: bule de la prima inghititura."]}
+                 item: "minecraft:honey_bottle", talk: ["Prinde sticla plina, lasa sticla goala!"]}
     scene:
       every: 12s
       beats:
-        - {at: 0s, npc: promoter, say: "Cine agita cel mai repede?", anim: wave}
-        - {at: 6s, npc: promoter, say: "Puncte NIBIRU pentru fiecare joc!", anim: swing}
+        - {at: 0s, npc: promoter, say: "Cine prinde bulele?", anim: wave}
+        - {at: 6s, npc: promoter, say: "5 standuri! /ne brands", anim: swing}
 
   corner-transilvampira:
     name: "Banca Transilvampira"
@@ -324,18 +325,19 @@ areas:
     intro:
       repeat: daily
       title: "<#b28aff><b>Banca Transilvampira</b></#b28aff>"
-      subtitle: "<gray>Sparge seiful cu colti</gray>"
+      subtitle: "Aur la miezul noptii • /ne brands"
+      sound: "minecraft:ui.toast.in"
       camera:
         - {at: 0s, offset: [4, 2.5, 6], look: [0, 1.5, 0]}
         - {at: 5s, offset: [-4, 2, 5], look: [0, 1.5, 0]}
     npcs:
       banker: {skin: transilvampira, model: wide, offset: [-3.5, 0, 1], look-at: [0, 1.6, 4], name: "<#b28aff>Contele Dobanda</#b28aff>", show-name: true,
-               talk: ["Codul are trei cifre. Restul e intuitie.", "Dobanda mica, colti mari."]}
+               talk: ["Ia aur si depune-l inainte de colti!"]}
     scene:
       every: 12s
       beats:
-        - {at: 0s, npc: banker, say: "Seiful se deschide doar pentru cei curajosi!", anim: bow}
-        - {at: 6s, npc: banker, say: "Trei cifre. Sase incercari.", anim: nod}
+        - {at: 0s, npc: banker, say: "Coltii vin dupa aur!", anim: bow}
+        - {at: 6s, npc: banker, say: "Ia aur. Depune-l cand apar coltii!", anim: nod}
 
   corner-emagie:
     name: "eMagie"
@@ -344,17 +346,18 @@ areas:
     intro:
       repeat: daily
       title: "<#ffa25e><b>eMagie</b></#ffa25e>"
-      subtitle: "<gray>Prinde ofertele fulger</gray>"
+      subtitle: "Curierul magic • /ne brands"
+      sound: "minecraft:ui.toast.in"
       camera:
         - {at: 0s, offset: [4, 2.5, 6], look: [0, 1.5, 1]}
         - {at: 5s, offset: [-4, 2, 5], look: [0, 1.5, 1]}
     npcs:
       courier: {skin: emagie, model: wide, offset: [3.5, 0, 0], look-at: [0, 1.6, 4], name: "<#ffa25e>Curierul Magic</#ffa25e>", show-name: true, item: "minecraft:barrel",
-                talk: ["Livrare in 20 de secunde!", "Coletele aurii valoreaza triplu."]}
+                talk: ["Trimite coletul la cutia de aceeasi culoare!"]}
     scene:
       every: 12s
       beats:
-        - {at: 0s, npc: courier, say: "Oferte fulger! Prinde-le!", anim: wave}
+        - {at: 0s, npc: courier, say: "Unde merge coletul?", anim: wave}
         - {at: 6s, npc: courier, anim: spin}
 
   corner-ladita:
@@ -364,17 +367,18 @@ areas:
     intro:
       repeat: daily
       title: "<#b4de52><b>Ladita</b></#b4de52>"
-      subtitle: "<gray>Tine minte lista de cumparaturi</gray>"
+      subtitle: "Turnul pietei • /ne brands"
+      sound: "minecraft:ui.toast.in"
       camera:
         - {at: 0s, offset: [4, 2.5, 6], look: [0, 1.2, 1.2]}
         - {at: 5s, offset: [-4, 2, 5], look: [0, 1.2, 1.2]}
     npcs:
       cashier: {skin: ladita, model: slim, offset: [-3.5, 0, 0.5], look-at: [0, 1.6, 4], name: "<#b4de52>Casiera Ladita</#b4de52>", show-name: true,
-                talk: ["Lista creste la fiecare runda.", "Ai card de fidelitate? Nu-ti trebuie, ai puncte."]}
+                talk: ["Lasa lada fix peste turn. Cinci sus = bonus!"]}
     scene:
       every: 12s
       beats:
-        - {at: 0s, npc: cashier, say: "Cine tine minte lista?", anim: wave, sound: "minecraft:block.note_block.bell"}
+        - {at: 0s, npc: cashier, say: "Cinci lazi pana sus!", anim: wave, sound: "minecraft:block.note_block.bell"}
         - {at: 6s, npc: cashier, say: "Produse proaspete, puncte proaspete!", anim: swing}
 
   corner-opa:
@@ -384,15 +388,16 @@ areas:
     intro:
       repeat: daily
       title: "<#ff71b6><b>OPA!</b></#ff71b6>"
-      subtitle: "<gray>Selfie fulger: fii mai rapid ca blitul</gray>"
+      subtitle: "Studio OPA! • /ne brands"
+      sound: "minecraft:ui.toast.in"
       camera:
         - {at: 0s, offset: [4, 2.5, 6], look: [0, 2, 0.2]}
         - {at: 5s, offset: [-4, 2, 5], look: [0, 2, 0.2]}
     npcs:
       photographer: {skin: opa, model: slim, offset: [3.5, 0, 1], look-at: [0, 1.6, 0], name: "<#ff71b6>Fotograful OPA!</#ff71b6>", show-name: true,
-                     talk: ["Click doar cand apare ACUM!", "Cinci poze. Fara blur."]}
+                     talk: ["Fa poza ceruta exact cand vine flash-ul!"]}
     scene:
       every: 12s
       beats:
-        - {at: 0s, npc: photographer, say: "Zambeste... OPA!", anim: swing, sound: "minecraft:block.note_block.hat"}
-        - {at: 6s, npc: photographer, say: "Esti mai rapid ca blitul?", anim: wave}
+        - {at: 0s, npc: photographer, say: "Poza la trei!", anim: swing, sound: "minecraft:block.note_block.hat"}
+        - {at: 6s, npc: photographer, say: "Fa poza ceruta exact cand vine flash-ul!", anim: wave}

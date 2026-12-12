@@ -117,7 +117,7 @@ def render():
         draw = ImageDraw.Draw(image)
         def label(x, y, text, size, color, anchor="lm"):
             draw.text((x, y), text, font=ImageFont.load_default(size), fill=color, anchor=anchor)
-        label(84, 55, "NIBIRU    /    ARENA A", 32, "#fff5e3")
+        label(84, 55, "ARENA A", 32, "#fff5e3")
         label(WIDTH-84, 56, "MAIN STAGE    +    " + ("NORTH UP" if angle == 90 else "AUDIENCE VIEW"),
               24, "#43e0ff", "rm")
         draw.line((84, 94, WIDTH-84, 94), "#4d446d", 2)

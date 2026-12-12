@@ -29,6 +29,7 @@ public final class StageService {
     private final StageModels models;
     private final Path config;
     private final StageSnapshots snapshots;
+    private final SiteTitle title;
     private final FohService foh;
     private int positions;
     private boolean editing;
@@ -44,6 +45,7 @@ public final class StageService {
         this.zones = zones;
         this.models = models;
         config = plugin.getDataFolder().toPath().resolve("stage.yml");
+        title = new SiteTitle(config.resolveSibling("data/site-title.txt"));
         snapshots = new StageSnapshots(config.resolveSibling("data/stage-backup.dat"));
         foh = new FohService(plugin);
     }
@@ -67,6 +69,10 @@ public final class StageService {
                 editing = world == null || !snapshots.matches(world.getUID(), plan.footprint());
             }
             lastError = null;
+            if (built && !editing) {
+                World world = Bukkit.getWorld(plan.world());
+                if (world != null) syncTitle(world, yaml.getBoolean("stage.hide-site-title", true));
+            }
             spawnPieces();
         } catch (Exception e) {
             removePieces();
@@ -156,6 +162,7 @@ public final class StageService {
                 }
             }
             start(world, () -> {
+                syncTitle(world, readConfig().getBoolean("stage.hide-site-title", true));
                 saveState(true, false);
                 spawnPieces();
             });
@@ -176,6 +183,7 @@ public final class StageService {
             for (var part : saved) queueRestore(world, part);
             positions = saved.stream().mapToInt(p -> p.box().size()).sum();
             start(world, () -> {
+                syncTitle(world, false);
                 saveState(false, false);
                 snapshots.retire();
             });
@@ -298,6 +306,15 @@ public final class StageService {
                 fail(e);
             }
         }, 1, 1);
+    }
+
+    /** The site title is cosmetic: a missing or broken title never stops a build or a restore. */
+    private void syncTitle(World world, boolean hide) {
+        try {
+            title.sync(world, hide);
+        } catch (Exception e) {
+            plugin.getLogger().log(Level.WARNING, "Site title (" + (hide ? "hide" : "restore") + ")", e);
+        }
     }
 
     private String fail(Exception e) {

@@ -4,8 +4,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Sparse overlay in world block coordinates. Origin is the centre of Kit.modern at foot level. */
-final class HallPlan {
-    record Pos(int x, int y, int z) {
+public final class HallPlan {
+    public record Pos(int x, int y, int z) {
         Pos plus(int dx, int dy, int dz) {
             return new Pos(x + dx, y + dy, z + dz);
         }

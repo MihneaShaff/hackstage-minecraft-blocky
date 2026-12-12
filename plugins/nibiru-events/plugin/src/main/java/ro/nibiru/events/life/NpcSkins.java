@@ -11,7 +11,7 @@ import org.bukkit.entity.Mannequin;
 import org.bukkit.profile.PlayerTextures;
 
 /** All Paper skin-patch references live behind the optional apply call. */
-final class NpcSkins {
+public final class NpcSkins {
     private static final Set<String> SLIM = Set.of("staff_2", "waiter_2", "bartender_1", "dj_1",
             "artist_2", "parent_2", "teen_2", "teen_4", "kid_2", "bulbuc", "ladita", "opa");
     private static boolean warned;
@@ -40,12 +40,16 @@ final class NpcSkins {
     }
 
     static void apply(Mannequin npc, LifeSpec.Npc spec, Logger log) {
+        apply(npc, spec.skin(), spec.slim(), log);
+    }
+
+    public static void apply(Mannequin npc, String skin, boolean slim, Logger log) {
         try {
-            String texture = spec.skin().contains(":") ? spec.skin() : "nibiru:entity/npc/" + spec.skin();
+            String texture = skin.contains(":") ? skin : "nibiru:entity/npc/" + skin;
             npc.setProfile(ResolvableProfile.resolvableProfile()
                     .uuid(UUID.nameUUIDFromBytes(("nibiru-npc:" + texture).getBytes(StandardCharsets.UTF_8)))
                     .skinPatch(patch -> patch.body(Key.key(texture))
-                            .model(spec.slim() ? PlayerTextures.SkinModel.SLIM : PlayerTextures.SkinModel.CLASSIC))
+                            .model(slim ? PlayerTextures.SkinModel.SLIM : PlayerTextures.SkinModel.CLASSIC))
                     .build());
             var parts = npc.getSkinParts();
             parts.setHatsEnabled(true);
