@@ -1,0 +1,621 @@
+package ro.nibiru.events.life;
+
+import io.papermc.paper.datacomponent.item.ResolvableProfile;
+import java.io.File;
+import java.io.IOException;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.sound.Sound;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
+import org.bukkit.Color;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.Particle;
+import org.bukkit.Registry;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Display;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Mannequin;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Pose;
+import org.bukkit.entity.TextDisplay;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.MainHand;
+import org.bukkit.plugin.Plugin;
+import org.bukkit.profile.PlayerTextures;
+import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
+import ro.nibiru.events.api.analytics.AnalyticsService;
+import ro.nibiru.events.api.zone.ZoneEnterEvent;
+import ro.nibiru.events.api.zone.ZoneService;
+import ro.nibiru.events.util.EventClock;
+import ro.nibiru.events.util.Frames;
+import ro.nibiru.events.util.Props;
+import ro.nibiru.events.util.Text;
+
+/**
+ * Makes the zones feel alive. Each area in {@code life.yml} has NPCs (mannequins: player-shaped, with skins from the
+ * resource pack) that play a looping scene (lines in speech bubbles, gestures, sounds), and an intro a player sees
+ * when arriving (title, narration, camera flight). NPCs exist only while a player is near, so empty areas cost
+ * nothing. Format and commands: docs/ZONE-LIFE.md.
+ */
+public final class LifeService implements Listener {
+
+    static final String OWNER = "life";
+    private static final long TICK = 2;
+
+    private final Plugin plugin;
+    private final Logger logger;
+    private final ZoneService zones;
+    private final AnalyticsService analytics;
+    private final ZoneId timezone;
+    private final IntroPlayer intros;
+    private final Map<String, LifeSpec.Area> areas = new LinkedHashMap<>();
+    private final Map<String, Live> live = new HashMap<>();
+    private final Map<UUID, Map<String, String>> seen = new HashMap<>();
+    private final Set<UUID> optOut = new HashSet<>();
+
+    private File seenFile;
+    private boolean introsEnabled = true;
+    private boolean cameraEnabled = true;
+    private boolean dirty;
+    private BukkitTask task;
+    private long ticks;
+
+    /** Runtime state of an area while players are near. */
+    private static final class Live {
+        final Map<String, Mannequin> npcs = new LinkedHashMap<>();
+        final Set<UUID> inside = new HashSet<>();
+        final List<TextDisplay> bubbles = new ArrayList<>();
+        Location center;
+        double sceneStart;
+        double lastSceneTime = -1;
+        boolean spawned;
+    }
+
+    public LifeService(Plugin plugin, ZoneService zones, AnalyticsService analytics, ZoneId timezone) {
+        this.plugin = plugin;
+        this.logger = plugin.getLogger();
+        this.zones = zones;
+        this.analytics = analytics;
+        this.timezone = timezone;
+        this.intros = new IntroPlayer(plugin);
+    }
+
+    // ------------------------------------------------------------------ load / save
+
+    public void load(File file, File seenFile) {
+        despawnAll();
+        areas.clear();
+        live.clear();
+        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
+        ConfigurationSection settings = yaml.getConfigurationSection("settings");
+        introsEnabled = settings == null || settings.getBoolean("intros", true);
+        cameraEnabled = settings == null || settings.getBoolean("intro-camera", true);
+        ConfigurationSection root = yaml.getConfigurationSection("areas");
+        if (root != null) {
+            for (String id : root.getKeys(false)) {
+                try {
+                    areas.put(id, LifeSpec.area(id, root.getConfigurationSection(id)));
+                    live.put(id, new Live());
+                } catch (RuntimeException e) {
+                    logger.severe("Zona vie '" + id + "' din life.yml e invalida: " + e.getMessage());
+                }
+            }
+        }
+        if (this.seenFile == null || !this.seenFile.equals(seenFile)) {
+            this.seenFile = seenFile;
+            loadSeen();
+        }
+        int npcs = areas.values().stream().mapToInt(a -> a.npcs().size()).sum();
+        logger.info("Zone vii: " + areas.size() + " (NPC-uri: " + npcs + ")");
+    }
+
+    private void loadSeen() {
+        seen.clear();
+        optOut.clear();
+        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(seenFile);
+        ConfigurationSection root = yaml.getConfigurationSection("seen");
+        if (root != null) {
+            for (String player : root.getKeys(false)) {
+                ConfigurationSection p = root.getConfigurationSection(player);
+                if (p == null) {
+                    continue;
+                }
+                Map<String, String> map = new HashMap<>();
+                p.getKeys(false).forEach(area -> map.put(area, p.getString(area)));
+                try {
+                    seen.put(UUID.fromString(player), map);
+                } catch (IllegalArgumentException ignored) {
+                    // skip bad keys
+                }
+            }
+        }
+        for (String id : yaml.getStringList("intro-off")) {
+            try {
+                optOut.add(UUID.fromString(id));
+            } catch (IllegalArgumentException ignored) {
+                // skip bad keys
+            }
+        }
+    }
+
+    public void save() {
+        if (!dirty || seenFile == null) {
+            return;
+        }
+        YamlConfiguration yaml = new YamlConfiguration();
+        seen.forEach((player, map) -> map.forEach((area, when) -> yaml.set("seen." + player + "." + area, when)));
+        yaml.set("intro-off", optOut.stream().map(UUID::toString).toList());
+        try {
+            yaml.save(seenFile);
+            dirty = false;
+        } catch (IOException e) {
+            logger.log(Level.WARNING, "Nu am putut salva " + seenFile.getName(), e);
+        }
+    }
+
+    // ------------------------------------------------------------------ lifecycle
+
+    public void start() {
+        Props.removeAll(OWNER);
+        Props.removeAll("intro");
+        Bukkit.getPluginManager().registerEvents(intros, plugin);
+        Bukkit.getOnlinePlayers().forEach(intros::restore);
+        task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, TICK);
+    }
+
+    public void shutdown() {
+        if (task != null) {
+            task.cancel();
+        }
+        intros.stopAll();
+        despawnAll();
+        save();
+    }
+
+    private void tick() {
+        ticks += TICK;
+        double now = ticks / 20.0;
+        for (LifeSpec.Area area : areas.values()) {
+            Live state = live.get(area.id());
+            if (ticks % 20 == 0) {
+                presence(area, state, now);
+            }
+            if (state.spawned) {
+                scene(area, state, now);
+                if (ticks % 10 == 0) {
+                    proximityIntro(area, state);
+                    lookAround(state);
+                }
+            }
+            if (ticks % 20 == 0) {
+                state.bubbles.removeIf(b -> !b.isValid());
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ presence
+
+    /** Where an area is: its anchor or core point, else the {@code at} fallback from life.yml. */
+    public Optional<Location> center(LifeSpec.Area area) {
+        Optional<Location> anchor = zones.anchor(area.center());
+        if (anchor.isPresent()) {
+            return anchor;
+        }
+        double[] at = area.fallback();
+        if (at == null || Bukkit.getWorlds().isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(new Location(Bukkit.getWorlds().getFirst(), at[0], at[1], at[2], (float) at[3], 0));
+    }
+
+    private void presence(LifeSpec.Area area, Live state, double now) {
+        Optional<Location> center = center(area);
+        if (center.isEmpty()) {
+            return;
+        }
+        boolean wanted = Props.anyPlayerNear(center.get(), area.viewDistance()) && Props.loaded(center.get());
+        state.npcs.values().removeIf(npc -> !npc.isValid());
+        if (wanted && (!state.spawned || state.npcs.size() < area.npcs().size())) {
+            despawn(state);
+            state.center = center.get();
+            for (LifeSpec.Npc npc : area.npcs().values()) {
+                try {
+                    state.npcs.put(npc.id(), spawn(npc, state.center));
+                } catch (RuntimeException e) {
+                    logger.warning("NPC '" + npc.id() + "' (" + area.id() + ") nu a putut aparea: " + e.getMessage());
+                }
+            }
+            state.spawned = true;
+            state.sceneStart = now;
+            state.lastSceneTime = -1;
+        } else if (!wanted && state.spawned) {
+            despawn(state);
+        }
+    }
+
+    private Mannequin spawn(LifeSpec.Npc spec, Location center) {
+        Location at = Frames.offset(center, spec.offset());
+        Location look = spec.lookAt() != null ? Frames.offset(center, spec.lookAt())
+                : Frames.offset(center, 0, at.getY() - center.getY() + 1.6, 0);
+        at = Frames.lookingAt(at, look);
+        at.setPitch(0);
+        return at.getWorld().spawn(at, Mannequin.class, m -> {
+            ResolvableProfile.Builder profile = ResolvableProfile.resolvableProfile()
+                    .uuid(UUID.nameUUIDFromBytes(("nibiru-npc:" + spec.id()).getBytes()));
+            if (!spec.skin().isEmpty()) {
+                profile.skinPatch(patch -> patch.body(Key.key(spec.skin()))
+                        .model(spec.slim() ? PlayerTextures.SkinModel.SLIM : PlayerTextures.SkinModel.CLASSIC));
+            }
+            m.setProfile(profile.build());
+            m.setDescription(null);
+            m.setMainHand(MainHand.RIGHT);
+            if (!spec.name().isEmpty()) {
+                m.customName(Text.mm(spec.name()));
+                m.setCustomNameVisible(spec.showName());
+            }
+            m.setInvulnerable(true);
+            m.setSilent(true);
+            m.setCollidable(false);
+            m.setRemoveWhenFarAway(false);
+            equip(m, spec);
+            Pose pose = pose(spec.pose());
+            if (pose != Pose.STANDING) {
+                m.setPose(pose, true);
+            }
+            Props.tag(m, OWNER);
+        });
+    }
+
+    private static void equip(Mannequin m, LifeSpec.Npc spec) {
+        item(spec.mainHand()).ifPresent(i -> m.getEquipment().setItemInMainHand(i));
+        item(spec.offHand()).ifPresent(i -> m.getEquipment().setItemInOffHand(i));
+        item(spec.head()).ifPresent(i -> m.getEquipment().setHelmet(i));
+    }
+
+    /** A vanilla item id ({@code minecraft:cooked_beef}); with {@code @nibiru:prop/mic} after it, a custom item model. */
+    public static Optional<ItemStack> item(String spec) {
+        if (spec == null || spec.isBlank()) {
+            return Optional.empty();
+        }
+        String[] parts = spec.split("@", 2);
+        Material material = Material.matchMaterial(parts[0].trim());
+        if (material == null || !material.isItem()) {
+            return Optional.empty();
+        }
+        ItemStack stack = new ItemStack(material);
+        if (parts.length == 2) {
+            stack.editMeta(meta -> meta.setItemModel(org.bukkit.NamespacedKey.fromString(parts[1].trim())));
+        }
+        return Optional.of(stack);
+    }
+
+    private static Pose pose(String name) {
+        try {
+            Pose pose = Pose.valueOf(name.toUpperCase(Locale.ROOT));
+            return Mannequin.validPoses().contains(pose) ? pose : Pose.STANDING;
+        } catch (IllegalArgumentException e) {
+            return Pose.STANDING;
+        }
+    }
+
+    private void despawn(Live state) {
+        state.npcs.values().forEach(Entity::remove);
+        state.npcs.clear();
+        state.bubbles.forEach(Entity::remove);
+        state.bubbles.clear();
+        state.spawned = false;
+    }
+
+    private void despawnAll() {
+        live.values().forEach(this::despawn);
+    }
+
+    // ------------------------------------------------------------------ scene
+
+    private void scene(LifeSpec.Area area, Live state, double now) {
+        LifeSpec.Scene scene = area.scene();
+        if (scene.beats().isEmpty()) {
+            return;
+        }
+        double time = (now - state.sceneStart) % scene.every();
+        double last = state.lastSceneTime;
+        for (LifeSpec.Beat beat : scene.beats()) {
+            boolean due = last < 0 ? beat.at() <= time : (last <= time ? beat.at() > last && beat.at() <= time
+                    : beat.at() > last || beat.at() <= time);
+            if (due) {
+                play(area, state, beat);
+            }
+        }
+        state.lastSceneTime = time;
+    }
+
+    /** Restarts an area's scene from the first beat (an arriving player sees it from the start). */
+    public void restartScene(String areaId) {
+        Live state = live.get(areaId);
+        if (state != null) {
+            state.sceneStart = ticks / 20.0;
+            state.lastSceneTime = -1;
+        }
+    }
+
+    private void play(LifeSpec.Area area, Live state, LifeSpec.Beat beat) {
+        for (Mannequin npc : select(state, beat.npc())) {
+            if (!beat.say().isEmpty()) {
+                say(state, npc, beat.say());
+            }
+            if (!beat.anim().isEmpty()) {
+                Animations.play(plugin, npc, beat.anim());
+            }
+            if (!beat.particle().isEmpty()) {
+                particle(npc, beat.particle());
+            }
+            if (!beat.sound().isEmpty()) {
+                sound(npc.getLocation(), beat.sound());
+            }
+        }
+    }
+
+    private static List<Mannequin> select(Live state, String selector) {
+        if (selector.equals("*")) {
+            return List.copyOf(state.npcs.values());
+        }
+        if (selector.endsWith("*")) {
+            String prefix = selector.substring(0, selector.length() - 1);
+            return state.npcs.entrySet().stream().filter(e -> e.getKey().startsWith(prefix)).map(Map.Entry::getValue).toList();
+        }
+        Mannequin npc = state.npcs.get(selector);
+        return npc == null ? List.of() : List.of(npc);
+    }
+
+    /** A speech bubble over an NPC's head for a few seconds. */
+    private void say(Live state, Mannequin npc, String text) {
+        Location at = npc.getLocation().add(0, npc.getHeight() + 0.45, 0);
+        TextDisplay bubble = at.getWorld().spawn(at, TextDisplay.class, d -> {
+            d.text(Text.mm(text));
+            d.setBillboard(Display.Billboard.CENTER);
+            d.setBackgroundColor(Color.fromARGB(150, 18, 10, 31));
+            d.setLineWidth(170);
+            d.setSeeThrough(false);
+            d.setShadowed(true);
+            d.setViewRange(0.4f);
+            Props.tag(d, OWNER);
+        });
+        state.bubbles.add(bubble);
+        Bukkit.getScheduler().runTaskLater(plugin, bubble::remove, 70L);
+    }
+
+    private static void particle(Mannequin npc, String name) {
+        try {
+            Particle particle = Particle.valueOf(name.toUpperCase(Locale.ROOT));
+            if (particle.getDataType() != Void.class) {
+                return;
+            }
+            Location at = npc.getLocation().add(0, npc.getHeight() + 0.3, 0);
+            for (Player p : Props.playersNear(at, 32)) {
+                p.spawnParticle(particle, at, 6, 0.3, 0.2, 0.3, 0.02);
+            }
+        } catch (IllegalArgumentException ignored) {
+            // unknown particle name: nothing
+        }
+    }
+
+    private static void sound(Location at, String key) {
+        try {
+            Sound sound = Sound.sound(Key.key(key), Sound.Source.NEUTRAL, 1f, 1f);
+            for (Player p : Props.playersNear(at, 24)) {
+                p.playSound(sound, at.getX(), at.getY(), at.getZ());
+            }
+        } catch (RuntimeException ignored) {
+            // bad key: nothing
+        }
+    }
+
+    /** Idle NPCs turn their heads to a player standing close by. */
+    private static void lookAround(Live state) {
+        for (Mannequin npc : state.npcs.values()) {
+            if (npc.getPose() != Pose.STANDING) {
+                continue;
+            }
+            List<Player> near = Props.playersNear(npc.getLocation(), 6);
+            if (near.isEmpty() || ThreadLocalRandom.current().nextInt(3) != 0) {
+                continue;
+            }
+            Location eye = npc.getEyeLocation();
+            Vector dir = near.getFirst().getEyeLocation().toVector().subtract(eye.toVector());
+            Location turned = eye.clone().setDirection(dir);
+            npc.setRotation(turned.getYaw(), Math.max(-30, Math.min(30, turned.getPitch())));
+        }
+    }
+
+    // ------------------------------------------------------------------ intros
+
+    @EventHandler
+    public void onZoneEnter(ZoneEnterEvent event) {
+        enteredZone(event.getPlayer(), event.zone().id());
+    }
+
+    /** A player entered a zone (ours or NibiruCore's); plays the intro of every area tied to that zone. */
+    public void enteredZone(Player player, String zoneId) {
+        for (LifeSpec.Area area : areas.values()) {
+            if (zoneId.equals(area.zone())) {
+                maybeIntro(player, area);
+            }
+        }
+    }
+
+    private void proximityIntro(LifeSpec.Area area, Live state) {
+        if (area.radius() <= 0 || state.center == null) {
+            return;
+        }
+        Set<UUID> now = new HashSet<>();
+        for (Player player : Props.playersNear(state.center, area.radius())) {
+            now.add(player.getUniqueId());
+            if (!state.inside.contains(player.getUniqueId())) {
+                maybeIntro(player, area);
+            }
+        }
+        state.inside.retainAll(now);
+        state.inside.addAll(now);
+    }
+
+    private void maybeIntro(Player player, LifeSpec.Area area) {
+        LifeSpec.Intro intro = area.intro();
+        if (!introsEnabled || !intro.enabled() || optOut.contains(player.getUniqueId()) || intros.isRunning(player)) {
+            return;
+        }
+        if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {
+            return;
+        }
+        if (!due(player.getUniqueId(), area.id(), intro.repeat())) {
+            return;
+        }
+        playIntro(player, area, cameraEnabled);
+    }
+
+    /** Plays an area's intro now (also used by {@code /ne life intro}). */
+    public boolean playIntro(Player player, LifeSpec.Area area, boolean camera) {
+        Optional<Location> center = center(area);
+        if (center.isEmpty()) {
+            return false;
+        }
+        seen.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(area.id(), EventClock.now().toString());
+        dirty = true;
+        restartScene(area.id());
+        intros.play(player, area, center.get(), camera);
+        analytics.track("zona.intro", player.getUniqueId(), Map.of("zona", area.id(), "camera", camera));
+        return true;
+    }
+
+    private boolean due(UUID player, String areaId, LifeSpec.Repeat repeat) {
+        String last = seen.getOrDefault(player, Map.of()).get(areaId);
+        if (last == null) {
+            return true;
+        }
+        Instant when;
+        try {
+            when = Instant.parse(last);
+        } catch (RuntimeException e) {
+            return true;
+        }
+        Instant now = EventClock.now();
+        return switch (repeat) {
+            case ONCE -> false;
+            case DAILY -> !LocalDate.ofInstant(when, timezone).equals(LocalDate.ofInstant(now, timezone));
+            case ALWAYS -> Duration.between(when, now).toMinutes() >= 10;
+        };
+    }
+
+    public boolean setIntros(Player player, boolean on) {
+        boolean changed = on ? optOut.remove(player.getUniqueId()) : optOut.add(player.getUniqueId());
+        dirty |= changed;
+        return changed;
+    }
+
+    public boolean introsOn(Player player) {
+        return !optOut.contains(player.getUniqueId());
+    }
+
+    // ------------------------------------------------------------------ NPC talk and protection
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onDamage(EntityDamageEvent event) {
+        if (Props.isOurs(event.getEntity(), OWNER)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onTalk(PlayerInteractEntityEvent event) {
+        Entity clicked = event.getRightClicked();
+        if (!(clicked instanceof Mannequin npc) || !Props.isOurs(npc, OWNER)) {
+            return;
+        }
+        event.setCancelled(true);
+        for (Map.Entry<String, LifeSpec.Area> entry : areas.entrySet()) {
+            Live state = live.get(entry.getKey());
+            for (Map.Entry<String, Mannequin> n : state.npcs.entrySet()) {
+                if (n.getValue().equals(npc)) {
+                    List<String> talk = entry.getValue().npcs().get(n.getKey()).talk();
+                    if (!talk.isEmpty()) {
+                        String line = talk.get(ThreadLocalRandom.current().nextInt(talk.size()));
+                        say(state, npc, line);
+                        npc.swingMainHand();
+                        analytics.track("npc.vorbit", event.getPlayer().getUniqueId(),
+                                Map.of("zona", entry.getKey(), "npc", n.getKey()));
+                    }
+                    return;
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ info (commands)
+
+    public Collection<LifeSpec.Area> all() {
+        return Collections.unmodifiableCollection(areas.values());
+    }
+
+    public Optional<LifeSpec.Area> get(String id) {
+        return Optional.ofNullable(areas.get(id));
+    }
+
+    public boolean isActive(String areaId) {
+        Live state = live.get(areaId);
+        return state != null && state.spawned;
+    }
+
+    public int npcCount(String areaId) {
+        Live state = live.get(areaId);
+        return state == null ? 0 : state.npcs.size();
+    }
+
+    /** Offset {@code [right, up, forward]} of a location in an area's frame (for placing NPCs from the game). */
+    public Optional<double[]> offsetOf(LifeSpec.Area area, Location at) {
+        return center(area).map(c -> {
+            Vector d = at.toVector().subtract(c.toVector());
+            Vector right = Frames.right(c.getYaw());
+            Vector forward = Frames.forward(c.getYaw());
+            return new double[]{round(d.dot(right)), round(d.getY()), round(d.dot(forward))};
+        });
+    }
+
+    private static double round(double v) {
+        return Math.round(v * 2) / 2.0;
+    }
+
+    /** Respawns an area's NPCs (after moving them or changing life.yml). */
+    public void respawn(String areaId) {
+        Live state = live.get(areaId);
+        if (state != null) {
+            despawn(state);
+        }
+    }
+}

@@ -12,6 +12,7 @@ On top of the build, NIBIRU becomes an **event platform**. Brands run campaigns 
 - **Core API for modules:** [docs/CORE-API.md](docs/CORE-API.md)
 - **Events module (concerts, artist reveals, brand campaigns):** [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md)
 - **Stage FX, operator console and beat-synced presets:** [docs/STAGE-FX.md](docs/STAGE-FX.md) · [docs/MUSIC-SYNC.md](docs/MUSIC-SYNC.md)
+- **Living site (NPCs and zone intros, LED screens, brand activations, NIBIRU points):** [docs/ZONE-LIFE.md](docs/ZONE-LIFE.md) · [docs/SCREENS.md](docs/SCREENS.md) · [docs/ACTIVATIONS.md](docs/ACTIVATIONS.md) · [docs/POINTS.md](docs/POINTS.md)
 - **[Arena A stage overlay](docs/STAGE-OVERLAY.md)** · [Stage pieces](models/stage/README.md) · [Fixture bodies](models/stagefx/README.md) · [Texture style rules](docs/TEXTURE-STYLE.md)
 
 ## Server

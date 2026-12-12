@@ -100,3 +100,7 @@ Code: `ro.nibiru.events.core` (`CoreBridge`, `EventsModule`). It is the only pac
 - **Deployed on blocky (2026-12-12, 15:49 Romania time):** clean start on Paper 26.4, module `events` enabled in NibiruCore, all fixtures placed ([SERVER.md](SERVER.md#deploy-log)). The in-game checks (beam direction, light on the floor, pyro-demo timing) are still to do, following the checklist in [`plugins/nibiru-events/README.md`](../plugins/nibiru-events/README.md#first-test-on-blocky).
 - The demo anchors sit on the main stage in Arena A (front lip centred at -17 80 128, from the site generator). The scene anchors `scene_space` and `scene_ocean` are placeholders in the void.
 - Next steps: [ROADMAP.md](ROADMAP.md#events-module-nibiruevents).
+
+## Living site
+
+The module also makes the site feel alive: NPCs and zone intros ([ZONE-LIFE.md](ZONE-LIFE.md)), LED screens ([SCREENS.md](SCREENS.md)), and brand activations that pay NIBIRU points ([ACTIVATIONS.md](ACTIVATIONS.md), [POINTS.md](POINTS.md)). An activation counts for campaigns as `INTERACT` with the activation id as target.

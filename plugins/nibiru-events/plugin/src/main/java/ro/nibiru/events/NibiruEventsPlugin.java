@@ -24,6 +24,16 @@ import ro.nibiru.events.show.SimpleShowService;
 import ro.nibiru.events.stage.StageService;
 import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.zone.SimpleZoneService;
+import ro.nibiru.events.activation.ActivationService;
+import ro.nibiru.events.life.LifeService;
+import ro.nibiru.events.points.PointsApi;
+import ro.nibiru.events.points.PointsHud;
+import ro.nibiru.events.points.PointsService;
+import ro.nibiru.events.screen.ScreenCue;
+import ro.nibiru.events.screen.ScreenService;
+import ro.nibiru.events.screen.Slides;
+import ro.nibiru.events.util.EventClock;
+import ro.nibiru.events.util.Props;
 
 /**
  * Pluginul NibiruEvents, modulul {@code events} al NibiruCore. Porneste serviciile, incarca configuratia, expune
@@ -41,6 +51,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "campaigns.yml",
             "tracks.yml",
             "fixtures.yml",
+            "life.yml",
+            "screens.yml",
+            "activations.yml",
             "stage.yml",
             "shows/artist-reveal-demo.yml",
             "shows/concert-demo.yml",
@@ -59,6 +72,12 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private SimpleCampaignService campaigns;
     private SimpleEventService events;
     private ResourcePackService resourcePack;
+    private PointsService points;
+    private PointsHud pointsHud;
+    private PointsApi pointsApi;
+    private ScreenService screens;
+    private LifeService life;
+    private ActivationService activations;
     private EventsCommand command;
     private String coreStatus = "independent (fara NibiruCore)";
     /** Runs after every reload; the NibiruCore module uses it to re-apply the core: section. */
@@ -89,6 +108,16 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
                 new File(getDataFolder(), "data/campaign-progress.yml"));
         events = new SimpleEventService(this, shows, zones, brands, campaigns, analytics);
         resourcePack = new ResourcePackService(analytics);
+        Props.init(this);
+        points = new PointsService(getLogger(), analytics, timezone);
+        pointsHud = new PointsHud(this, points);
+        pointsApi = new PointsApi(this, points);
+        screens = new ScreenService(this, zones);
+        screens.setContext(screenContext());
+        life = new LifeService(this, zones, analytics, timezone);
+        activations = new ActivationService(this, zones, points, campaigns, analytics, timezone);
+        activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
+        ScreenCue.register(shows, screens);
 
         BuiltinEffects.registerAll(fixtures.shots(), effects);
         BuiltinCues.registerAll(shows, effects, getLogger());
@@ -105,11 +134,23 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         getServer().getPluginManager().registerEvents(zones, this);
         getServer().getPluginManager().registerEvents(campaigns, this);
         getServer().getPluginManager().registerEvents(resourcePack, this);
+        getServer().getPluginManager().registerEvents(screens, this);
+        getServer().getPluginManager().registerEvents(life, this);
+        getServer().getPluginManager().registerEvents(activations, this);
+        getServer().getPluginManager().registerEvents(pointsHud, this);
+        screens.start();
+        life.start();
+        activations.start();
 
         shows.start();
         events.start();
         long autosave = 20L * 60 * 5;
         getServer().getScheduler().runTaskTimer(this, campaigns::saveProgress, autosave, autosave);
+        getServer().getScheduler().runTaskTimer(this, () -> {
+            points.save();
+            life.save();
+            activations.save();
+        }, autosave, autosave);
 
         command = new EventsCommand(this);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
@@ -161,6 +202,69 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         return resourcePack;
     }
 
+    public PointsService points() {
+        return points;
+    }
+
+    public PointsHud pointsHud() {
+        return pointsHud;
+    }
+
+    public PointsApi pointsApi() {
+        return pointsApi;
+    }
+
+    public ScreenService screens() {
+        return screens;
+    }
+
+    public LifeService life() {
+        return life;
+    }
+
+    public ActivationService activations() {
+        return activations;
+    }
+
+    /** What the LED screens read from the rest of the plugin: brands, the next event, the clock. */
+    private Slides.Context screenContext() {
+        return new Slides.Context() {
+            @Override
+            public java.util.Optional<String[]> brand(String brandId) {
+                return brands.get(brandId).map(b -> new String[]{b.name(), b.color()});
+            }
+
+            @Override
+            public java.util.Optional<java.util.Map.Entry<String, java.time.Instant>> nextEvent() {
+                java.time.Instant now = EventClock.now();
+                java.util.Map.Entry<String, java.time.Instant> best = null;
+                for (var event : events.all()) {
+                    for (var run : event.runs()) {
+                        if (run.startsAt().isAfter(now) && (best == null || run.startsAt().isBefore(best.getValue()))) {
+                            best = java.util.Map.entry(event.displayName(), run.startsAt());
+                        }
+                    }
+                }
+                return java.util.Optional.ofNullable(best);
+            }
+
+            @Override
+            public java.time.Instant now() {
+                return EventClock.now();
+            }
+
+            @Override
+            public ZoneId zone() {
+                return timezone;
+            }
+
+            @Override
+            public File assets() {
+                return new File(getDataFolder(), "screens");
+            }
+        };
+    }
+
     @Override
     public void onDisable() {
         NibiruEvents.unregister();
@@ -172,6 +276,24 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         }
         if (fixtures != null) {
             fixtures.shutdown();
+        }
+        if (activations != null) {
+            activations.shutdown();
+        }
+        if (life != null) {
+            life.shutdown();
+        }
+        if (screens != null) {
+            screens.shutdown();
+        }
+        if (pointsApi != null) {
+            pointsApi.stop();
+        }
+        if (pointsHud != null) {
+            pointsHud.shutdown();
+        }
+        if (points != null) {
+            points.shutdown();
         }
         if (stage != null) {
             stage.shutdown();
@@ -210,6 +332,15 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         shows.loadDirectory(new File(data, "shows"));
         campaigns.load(new File(data, "campaigns.yml"), timezone);
         events.load(new File(data, "events.yml"), timezone);
+        org.bukkit.configuration.file.YamlConfiguration activationsYaml =
+                org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(new File(data, "activations.yml"));
+        org.bukkit.configuration.ConfigurationSection pointsYaml = activationsYaml.getConfigurationSection("points");
+        points.load(pointsYaml, new File(data, "data/points"));
+        pointsHud.load(pointsYaml == null ? null : pointsYaml.getConfigurationSection("hud"));
+        pointsApi.load(pointsYaml == null ? null : pointsYaml.getConfigurationSection("api"), new File(data, "data/points"));
+        activations.load(activationsYaml, new File(data, "data/activation-plays.yml"));
+        life.load(new File(data, "life.yml"), new File(data, "data/life-seen.yml"));
+        screens.load(new File(data, "screens.yml"), new File(data, "data/screen-maps.yml"));
     }
 
     public void setAfterReload(Runnable hook) {

@@ -28,4 +28,9 @@ public final class Text {
     public static Component prefixed(String text) {
         return MINI.deserialize(PREFIX + text);
     }
+
+    /** Text from players or config shown inside our own MiniMessage, with its tags made harmless. */
+    public static String escape(String text) {
+        return text == null ? "" : MINI.escapeTags(text);
+    }
 }

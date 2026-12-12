@@ -1,0 +1,79 @@
+# Ecrane LED din harti (128 de pixeli pe bloc, merg pe orice client fara moduri).
+# Documentatie: docs/SCREENS.md
+#
+# anchor  = ancora din zones.yml; ecranul priveste in directia yaw-ului ancorei.
+#           Ancora e mijlocul randului de jos al ecranului.
+# width/height = in blocuri (max 16 x 10). Fiecare bloc e o harta.
+# playlist = slide-urile, in ordine, la nesfarsit. Tipuri: text, image, frames, brand, clock, next-event, pulse, color.
+# Imaginile (PNG) stau in plugins/NibiruEvents/screens/; logo-urile de brand in screens/brands/<brand>.png.
+#
+# Atentie la trafic: fiecare bloc schimbat trimite pana la 16 KB fiecarui jucator din apropiere.
+# Slide-urile statice nu costa nimic dupa prima afisare; animatiile (frames, clock) merg cu `fps` (max settings.max-fps).
+
+settings:
+  view-distance: 96   # ramele apar doar cand un jucator e la mai putin de 96 de blocuri
+  max-fps: 4
+
+screens:
+  entrance-board:
+    anchor: screen_entrance
+    width: 6
+    height: 3
+    fps: 1
+    playlist:
+      - {type: text, text: "Bine ai venit la NIBIRU", color: "#ff5fb0", duration: 8s}
+      - {type: next-event, title: "Urmeaza", duration: 8s}
+      - {type: clock, label: "NIBIRU", duration: 6s}
+      - {type: text, text: "Strange puncte la standuri\n/ne puncte", color: "#ffd05a", duration: 8s}
+      - {type: brand, brand: demo-bulbuc, tagline: "Agita sticla!", duration: 6s}
+      - {type: brand, brand: demo-transilvampira, tagline: "Sparge seiful", duration: 6s}
+      - {type: brand, brand: demo-emagie, tagline: "Oferte fulger", duration: 6s}
+      - {type: brand, brand: demo-ladita, tagline: "Lista de cumparaturi", duration: 6s}
+      - {type: brand, brand: demo-opa, tagline: "Selfie fulger", duration: 6s}
+
+  arena-info:
+    anchor: screen_arena
+    width: 8
+    height: 4
+    fps: 2
+    playlist:
+      - {type: pulse, color: "#8a3ffc", text: "ARENA A", duration: 10s}
+      - {type: next-event, title: "Pe scena", duration: 10s}
+      - {type: text, text: "Plaja, te rog!", color: "#43e0ff", duration: 8s}
+
+  # Ecrane mici in spatele standurilor de brand (offset [dreapta, sus, inainte]: -1.5 = in spatele standului).
+  brand-bulbuc:
+    anchor: brand_bulbuc
+    offset: [0, 1, -1.5]
+    width: 3
+    height: 2
+    playlist:
+      - {type: brand, brand: demo-bulbuc, tagline: "Agita sticla!", duration: 30s}
+  brand-transilvampira:
+    anchor: brand_transilvampira
+    offset: [0, 1, -1.5]
+    width: 3
+    height: 2
+    playlist:
+      - {type: brand, brand: demo-transilvampira, tagline: "Seiful cu colti", duration: 30s}
+  brand-emagie:
+    anchor: brand_emagie
+    offset: [0, 1, -1.5]
+    width: 3
+    height: 2
+    playlist:
+      - {type: brand, brand: demo-emagie, tagline: "Oferte fulger", duration: 30s}
+  brand-ladita:
+    anchor: brand_ladita
+    offset: [0, 1, -1.5]
+    width: 3
+    height: 2
+    playlist:
+      - {type: brand, brand: demo-ladita, tagline: "Lista de cumparaturi", duration: 30s}
+  brand-opa:
+    anchor: brand_opa
+    offset: [0, 1, -1.5]
+    width: 3
+    height: 2
+    playlist:
+      - {type: brand, brand: demo-opa, tagline: "Selfie fulger", duration: 30s}
