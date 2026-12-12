@@ -47,6 +47,15 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Zipline:** right click on the start post now works in creative too and from anywhere near the post; if a ride can't start, a message says why.
 - **Central stage** now faces south, toward the crowd; lights, DJ and steward turned with it.
 
+### 22:40 — Brighter green, no sand at the main stage, real DJ booth on the central stage, new venues (0.7.1–0.7.2)
+- **Space Theatre:** reclining seats under the dome and a 2-minute space show (galaxy, Saturn, Earth, comet, nebula); the lights dim while it plays.
+- **The Fool:** a comedy club with 30 seats, tables, an NPC audience that laughs and claps, and a comedian on stage with a mic and spotlight.
+- **Padel** plays like a real match now (serves, glass walls, net, scoring). Football, padel, basketball and Hype Play table football start against an **NPC opponent** if nobody else joins within 5 seconds.
+- **Greener resort:** grass and trees are a brighter, livelier green (new resort biome). If you still see the old colours, rejoin.
+- **Main stage arena:** the sand-coloured floor is paved like the other plazas.
+- **Central stage:** the DJ now has a real DJ booth instead of the FOH desk.
+- Flight case lids in the backstage no longer flicker.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.

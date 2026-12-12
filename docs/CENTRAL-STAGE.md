@@ -19,3 +19,7 @@ Stop shows and clear the site before `/ne central restore`. Wait for status to r
 
 ## Orientation (0.7.0)
  stage faces **south**: lit front edge at Z -174, stairs and the pit barrier at Z -173..-169, crowd area Z -168..-160; LED backdrop at Z -185..-183. Anchors `central_front` and `central_roof` are at Z -174.5 with yaw 0, so the rig, the DJ and the steward (`venue-staff.yml`, offsets in the anchor's frame) turned with it. The overlay now clears and paves Z -201..-160. A server with the old (north-facing) build runs `/ne central restore` with the old plugin first, then `/ne central build`.
+
+## DJ booth (0.7.2)
+
+The deck has the main stage's DJ booth (`stage_dj_booth`: decks and mixer, facing the crowd) on a deeper riser (X 188..196, Z -183..-179). The FOH console (`stage_mixer`) it used before belongs at the front of house, not on stage. The DJ NPC stands behind the booth (`venue-staff.yml`, offset `[0, 1, -7]`).

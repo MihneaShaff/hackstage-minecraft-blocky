@@ -15,7 +15,7 @@ import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 public final class VenueService implements Listener {
-    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool");
+    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool","arena");
     private final Map<String, LandmarkShow> shows=new HashMap<>();
     private final NibiruEventsPlugin plugin;
     private final FixtureModels models;

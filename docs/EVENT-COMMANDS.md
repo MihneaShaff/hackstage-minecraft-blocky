@@ -80,3 +80,11 @@ Every new command goes in this table, in the same commit.
 | `/ne activation list` | admin | Brand activations ([ACTIVATIONS.md](ACTIVATIONS.md)) |
 | `/ne activation test <id>` | admin | Start an activation game for yourself |
 | `/ne activation reset <player>` | admin | Clear a player's cooldowns and daily counts |
+
+## Resort biome and arena floor (0.7.2)
+
+| Command | Who | What |
+|---|---|---|
+| `/ne biome paint [biome]` | admin | Paints a biome over the whole site; the default is `nibiru:resort`, from the `nibiru-resort` datapack ([BIOME.md](BIOME.md)) |
+| `/ne biome status` | admin | Progress of a paint |
+| `/ne arena build\|status\|restore` | admin | Repaves the sand-coloured main stage arena floor ([STAGE-OVERLAY.md](STAGE-OVERLAY.md#arena-floor-ne-arena-072)) |

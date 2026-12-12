@@ -22,6 +22,8 @@ final class VenuePlan {
     static final int VIP_WIDTH = 12, VIP_Z1 = 84, VIP_Z2 = 106, VIP_Y1 = 80, VIP_Y2 = 90;
 
     final Map<Pos,String> blocks = new LinkedHashMap<>();
+    /** Cells written only when the block there is still {@link #sandy}; elsewhere the world block is kept. */
+    final java.util.Set<Pos> onlyOver = new java.util.HashSet<>();
     final List<Piece> pieces = new ArrayList<>();
     final List<Stop> stops = new ArrayList<>();
 
@@ -31,6 +33,7 @@ final class VenuePlan {
             case "fool" -> comedy();
             case "backstage" -> new BackstagePlan(this).build();
             case "central" -> stage();
+            case "arena" -> arenaFloor();
             case "vip" -> DECKS.forEach(this::deck);
             case "ziplines" -> Cable.LINES.forEach(this::towers);
             default -> throw new IllegalArgumentException(name);
@@ -138,13 +141,36 @@ final class VenuePlan {
             box(x-3,84,-183,x+3,91,-183,i==0 ? "pink_stained_glass" : "purple_stained_glass");
             pieces.add(new Piece(i==0 ? "venue_sunset" : "venue_orbit",x+.5,84,-182.95,0));
         }
-        // DJ riser in the middle of the deck.
-        box(188,82,-181,196,82,-179,"black_concrete");
+        // DJ riser in the middle of the deck, with the main stage's DJ booth (decks and mixer) facing the crowd.
+        box(188,82,-183,196,82,-179,"black_concrete");
         box(189,82,-179,195,82,-179,"magenta_concrete");
-        pieces.add(new Piece("stage_mixer",192.5,83,-180,0));
+        pieces.add(new Piece("stage_dj_booth",192.5,83,-179.5,0));
         // Front barrier with a pit behind it.
         box(184,80,-169,200,80,-169,"iron_bars[east=true,west=true]");
         for (int x=184;x<=200;x+=4) put(x,80,-169,"pearlescent_froglight");
+    }
+
+    /**
+     * The main stage arena floor: ey's generator laid a sand-coloured floor (sandstone family and birch planks) across
+     * X -86..52, Z 42..159 at Y 79. Repave it like the resort plazas, but only where the floor is still that sand mix
+     * (the swirl, the palm roundels and everything built into the ground stay as they are).
+     */
+    private void arenaFloor() {
+        for (int x=-86;x<=52;x++) for (int z=42;z<=159;z++) {
+            // The stage overlay owns the four delay tower footprints (stage.yml areas), so leave them alone.
+            if (z>=79 && z<=85 && (x>=-74 && x<=-66 || x>=-39 && x<=-31 || x>=-3 && x<=5 || x>=32 && x<=40)) continue;
+            put(x,79,z,plaza(x,z));
+            onlyOver.add(new Pos(x,79,z));
+        }
+    }
+
+    /** Blocks that {@link #onlyOver} cells may replace: the sand-coloured arena floor mix. */
+    static boolean sandy(String state) {
+        String n=state.startsWith("minecraft:") ? state.substring(10) : state;
+        int i=n.indexOf('[');
+        if (i>=0) n=n.substring(0,i);
+        return n.equals("sand") || n.equals("sandstone") || n.equals("cut_sandstone") || n.equals("smooth_sandstone")
+                || n.equals("birch_planks");
     }
 
     /** The plaza paving around the old stage: mostly smooth stone with calcite and andesite, fixed per block. */

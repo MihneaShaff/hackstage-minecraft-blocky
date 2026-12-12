@@ -108,7 +108,8 @@ final class VenueOverlay {
                     if (!restoring && !before.get(p).equals(b.getBlockData().getAsString()))
                         throw new IOException("Bloc schimbat in timpul editarii " + p);
                     BlockData data = palette.get(cell.getValue());
-                    if (!b.getBlockData().equals(data)) b.setBlockData(data,false);
+                    boolean keep = !restoring && plan.onlyOver.contains(p) && !VenuePlan.sandy(before.get(p));
+                    if (!keep && !b.getBlockData().equals(data)) b.setBlockData(data,false);
                 }
                 if (cold) break;
             }
