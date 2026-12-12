@@ -1,0 +1,91 @@
+# Activari de brand: standuri cu un mini-joc care da puncte NIBIRU.
+# Documentatie: docs/ACTIVATIONS.md   ·   Puncte si site: docs/POINTS.md
+#
+# Brandurile sunt PARODII (brands.yml): numele si logo-urile reale nu au voie fara acordul brandului.
+# anchor = ancora din zones.yml (mutati-o in joc cu /ne anchor set <id>); offset = [dreapta, sus, inainte].
+# Tipuri: clicker, reaction, memory, safe, catch.
+
+points:
+  unit: "puncte"
+  daily-cap: 300            # cate puncte poate strange un jucator pe zi, din toate activarile
+  link-code-minutes: 10     # cat timp e valabil codul de legare cu site-ul (/ne cont)
+
+settings:
+  view-distance: 48         # standul apare cand un jucator e la mai putin de 48 de blocuri
+  leave-distance: 12        # jocul se opreste daca jucatorul se departeaza
+
+activations:
+  bulbuc-shake:
+    type: clicker
+    name: "Agită sticla!"
+    brand: demo-bulbuc
+    anchor: brand_bulbuc
+    prop: "minecraft:honey_bottle"
+    clicks: 20
+    time: 8s
+    verb: "<#e8484f><b>AGITĂ!</b></#e8484f>"
+    points: 30
+    cooldown: 10m
+    daily-limit: 3
+    how-to:
+      - "<white>Agită sticla Bulbuc Cola:</white> <gray>click pe stand de 20 de ori în 8 secunde.</gray>"
+
+  transilvampira-safe:
+    type: safe
+    name: "Seiful cu colți"
+    brand: demo-transilvampira
+    anchor: brand_transilvampira
+    prop: "minecraft:iron_block"
+    attempts: 6
+    time: 90s
+    points: 40
+    cooldown: 15m
+    daily-limit: 2
+    how-to:
+      - "<white>Sparge seiful:</white> <gray>click dreapta +1, click stânga −1 pe fiecare cifră, apoi DESCHIDE.</gray>"
+      - "<gray>▲ = cifra e mai mare, ▼ = mai mică, ✔ = corect.</gray>"
+
+  emagie-flash-deals:
+    type: catch
+    name: "Oferte fulger"
+    brand: demo-emagie
+    anchor: brand_emagie
+    prop: "minecraft:barrel"
+    time: 20s
+    window: 1.2s
+    goal: 12
+    points: 35
+    cooldown: 10m
+    daily-limit: 3
+    how-to:
+      - "<white>Prinde coletele:</white> <gray>click pe ele înainte să dispară. Cele aurii valorează triplu.</gray>"
+
+  ladita-shopping-list:
+    type: memory
+    name: "Lista de cumpărături"
+    brand: demo-ladita
+    anchor: brand_ladita
+    prop: "minecraft:chest"
+    start: 3
+    max: 6
+    products: ["minecraft:apple", "minecraft:bread", "minecraft:carrot", "minecraft:milk_bucket", "minecraft:cookie", "minecraft:melon_slice"]
+    points: 35
+    cooldown: 10m
+    daily-limit: 3
+    how-to:
+      - "<white>Ține minte lista:</white> <gray>produsele se aprind pe rând; apoi dă click pe ele în aceeași ordine.</gray>"
+
+  opa-selfie:
+    type: reaction
+    name: "Selfie fulger"
+    brand: demo-opa
+    anchor: brand_opa
+    prop: "minecraft:spyglass"
+    rounds: 5
+    window: 0.8s
+    cue: "ACUM!"
+    points: 25
+    cooldown: 10m
+    daily-limit: 3
+    how-to:
+      - "<white>Selfie fulger:</white> <gray>dă click pe stand exact când ecranul arată ACUM! Nu mai devreme.</gray>"

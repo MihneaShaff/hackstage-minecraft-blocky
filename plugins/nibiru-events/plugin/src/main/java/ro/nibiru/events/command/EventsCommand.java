@@ -41,9 +41,11 @@ public final class EventsCommand {
     private static final String ADMIN = "nibiru.events.admin";
 
     private final NibiruEventsPlugin plugin;
+    private final WorldCommands world;
 
     public EventsCommand(NibiruEventsPlugin plugin) {
         this.plugin = plugin;
+        this.world = new WorldCommands(plugin);
     }
 
     public LiteralCommandNode<CommandSourceStack> build() {
@@ -113,6 +115,8 @@ public final class EventsCommand {
         }));
         root.then(Commands.literal("tracks").requires(this::isAdmin).executes(this::listTracks));
 
+        world.attach(root);
+
         root.then(Commands.literal("reload").requires(this::isAdmin).executes(ctx -> {
             plugin.reloadContent();
             reply(ctx, "<green>Configuratia a fost reincarcata.</green>");
@@ -127,6 +131,7 @@ public final class EventsCommand {
     private int help(CommandSender sender) {
         sender.sendMessage(Text.prefixed("<white>NibiruEvents</white> <gray>v" + plugin.getPluginMeta().getVersion() + "</gray>"));
         sender.sendMessage(Text.mm("<gray>/ne progress</gray> <dark_gray>-</dark_gray> progresul tau in campanii"));
+        world.help(sender);
         if (sender.hasPermission(ADMIN)) {
             sender.sendMessage(Text.mm("<gray>/ne events | event start <id> [secunde] | event cancel <id> <run></gray>"));
             sender.sendMessage(Text.mm("<gray>/ne show play <id> | show stop | show list</gray>"));

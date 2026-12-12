@@ -49,6 +49,11 @@ The plugin jar bundles the `api` classes, so there is a single jar to deploy.
 | `tracks.yml` | [MUSIC-SYNC.md](../../docs/MUSIC-SYNC.md) |
 | `zones.yml` | zones + anchors (the stage rig sits on `stage_front`, `stage_truss`, `fireworks_line` in Arena A) |
 | `brands.yml`, `campaigns.yml` | [BRANDS-CAMPAIGNS.md](../../docs/BRANDS-CAMPAIGNS.md) |
+| `life.yml` | NPCs, scenes and zone intros: [ZONE-LIFE.md](../../docs/ZONE-LIFE.md) |
+| `screens.yml`, `screens/` | LED screens and their images: [SCREENS.md](../../docs/SCREENS.md) |
+| `activations.yml` | brand activations and the points settings: [ACTIVATIONS.md](../../docs/ACTIVATIONS.md), [POINTS.md](../../docs/POINTS.md) |
+| `data/points/` | balances, the points ledger, website link codes |
+| `data/life-seen.yml`, `data/activation-plays.yml`, `data/screen-maps.yml` | intros seen, paid plays, map ids of the screens |
 | `data/campaign-progress.yml` | saved campaign progress |
 | `analytics/*.jsonl` | [BRANDS-CAMPAIGNS.md#analytics](../../docs/BRANDS-CAMPAIGNS.md#analytics) |
 

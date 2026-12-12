@@ -63,6 +63,15 @@ public final class EventsModule implements NibiruModule {
         plugin.setAfterReload(this::apply);
         if (!listening) {
             plugin.shows().addFinishListener(this::countShow);
+            // Zone intros (life.yml) also start when a player enters one of the core's zones.
+            plugin.getServer().getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+                @org.bukkit.event.EventHandler
+                public void onCoreZoneEnter(ro.nibiru.core.api.zone.ZoneEnterEvent event) {
+                    if (api != null) {
+                        plugin.life().enteredZone(event.getPlayer(), event.getZoneId());
+                    }
+                }
+            }, plugin);
             listening = true;
         }
         try {
