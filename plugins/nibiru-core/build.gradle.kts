@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "ro.nibiru"
-version = "0.1.0"
+version = "0.1.1"
 
 repositories {
     mavenCentral()
@@ -11,8 +11,8 @@ repositories {
 }
 
 dependencies {
-    // Built against the server's version (26.3). 26.4 clients connect through ViaVersion.
-    compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
+    // Built against the server version (26.4). 26.3 clients connect through ViaBackwards.
+    compileOnly("io.papermc.paper:paper-api:26.4.build.64-alpha")
 }
 
 java {
