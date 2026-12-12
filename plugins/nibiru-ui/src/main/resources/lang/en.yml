@@ -37,7 +37,7 @@ settings.title: Settings
 settings.hud: Event bar
 settings.effects: Sounds and titles
 settings.language: Language
-settings.auto: Same as Minecraft
+settings.auto: Automatic
 settings.save: Save
 settings.saved: "<green>Saved.</green>"
 hud.live: "<red><b>LIVE</b></red> <white><title></white> <gray>·</gray> <yellow><place></yellow> <gray>· <left> left</gray>"
@@ -60,3 +60,9 @@ backstage.reset: Back to schedule
 backstage.changed: "<gold>Changed from the schedule</gold>"
 error.travel: "<red>I can't take you there right now.</red>"
 error.gone: "<red>That no longer exists. Try again from the menu.</red>"
+canvas.keys: "<#b68cff><white><key:key.sneak></white> = back</#b68cff>"
+canvas.stamps: stamps
+canvas.stamp.yes: "<green>✔ You have this stamp</green>"
+canvas.stamp.no: "<gray>Stamp still missing</gray>"
+canvas.map.tip: "<gray>Point at a pin to see what's there.</gray>"
+canvas.map.go: "<yellow>Click: take me there</yellow>"

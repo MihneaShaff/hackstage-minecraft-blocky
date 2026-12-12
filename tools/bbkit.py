@@ -3,7 +3,8 @@
     import sys; sys.path.insert(0, "tools")
     from bbkit import Model, noise, tile
     m = Model("palm")
-    m.material("bark", noise("#8a6a45", 14))           # a material is a PIL image, 1 pixel = 1 unit by default
+    m.paint("bark", "bark", "#8a6a45")                 # painted at the exact size of every face, 1 texel = 1 unit
+    m.material("sign", my_pil_image)                   # hand-drawn art: draw it at the size of the face it goes on
     trunk = m.bone("trunk", pivot=(0, 0, 0))
     trunk.cube((-2, 0, -2), (2, 40, 2), "bark", rotation=(0, 0, 5), origin=(0, 0, 0))
     crown = trunk.bone("crown", pivot=(0, 40, 0))
@@ -14,10 +15,11 @@
 
 Units: 16 = one block. +Y up, -Z north. Origin (0,0,0) = the spot the model stands on.
 Faces: material can be one name, or a dict {"north","south","east","west","up","down","side","*": name}; None hides a face.
-`uv="fit"` stretches the material over the face, "tile" (default) crops it 1:1 and repeats by splitting nothing: a face
-larger than the material is stretched by the smallest whole factor, so make materials as large as your big faces.
+Painted materials (`m.paint`) ignore `uv`: every face gets its own texture at 1 texel = 1 unit.
+Drawn materials (`m.material`): "tile" (default) repeats the image 1:1, "fit" puts the whole image on the face, so it must
+already have the size of the face. `save()` checks the Minecraft texture rules of models/README.md and prints what breaks them.
 """
-import base64, io, json, math, random, uuid
+import base64, colorsys, io, json, math, random, uuid, zlib
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -37,16 +39,125 @@ def tile(color, w=16, h=None):
     return Image.new("RGBA", (w, h or w), c if len(c) == 4 else c + (255,))
 
 
+def ramp(color, n=5, contrast=1.0):
+    """`n` tones from shadow to light around `color`. Shadows turn colder and more saturated, lights warmer and paler, in even steps:
+    what vanilla textures do (oak planks: 7 tones, value 40 to 76 %, saturation 57 to 49 %)."""
+    h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb(color)[:3]))
+    grey, out, mid = s < 0.12, [], (n - 1) / 2
+    for i in range(n):
+        k = (i - mid) / max(mid, 1) * contrast            # -1 darkest, 0 the colour itself, 1 lightest
+        goal = 0.70 if k < 0 else 0.14                    # shadows move to blue-purple, lights to yellow
+        turn = (goal - h + 0.5) % 1 - 0.5
+        step = 0.0 if grey else max(-0.035, min(0.035, turn)) * abs(k)
+        value = v * (1 + 0.42 * k) if k < 0 else v + (1 - v) * 0.55 * k + 0.04 * k
+        sat = s * (1 - 0.12 * k) if k < 0 else s * (1 - 0.38 * k)
+        if grey and k < 0:
+            h, sat = 0.68, s + 0.06 * -k                  # greys and whites get a cold shadow, never a dirty one
+        out.append(tuple(round(255 * min(1, max(0, c))) for c in colorsys.hsv_to_rgb((h + step) % 1, min(1, sat), min(1, value))))
+    return out
+
+
+def _streaks(g, r, density, tones, longest=5, across=False):
+    """Runs of 2+ pixels in a neighbouring tone: texture without single-pixel noise."""
+    h, w = g.shape
+    for _ in range(round(w * h * density / 3)):
+        n = r.randint(2, longest)
+        x, y, t = r.randrange(w), r.randrange(h), r.choice(tones)
+        if across:
+            g[y:min(h, y + n), x] = t
+        else:
+            g[y, x:min(w, x + n)] = t
+
+
+def _edges(g, top=3, bottom=1, sides=False):
+    """Light comes from above: lit first row, shaded last row. Skipped on faces too thin to show it."""
+    h, w = g.shape
+    if h >= 4:
+        g[0], g[-1] = top, bottom
+    if sides and w >= 6 and h >= 4:
+        g[1:-1, 0], g[1:-1, -1] = top, bottom
+
+
+def _planks(g, r):
+    h, w = g.shape
+    if h > w * 1.5:                                       # boards run along the long side
+        t = g.T.copy()
+        _planks(t, r)
+        g[:] = t.T
+        return
+    for y in range(0, h, 4):
+        row = g[y:y + 4]
+        row[:] = r.choice((2, 2, 3))
+        _streaks(row[:3] if len(row) > 3 else row, r, 0.5, (1, 3, 2), 6)
+        if h > 4 and len(row) == 4:
+            row[3] = 0
+        if w > 14:
+            x = r.randrange(4, w - 4)
+            row[:3, x] = 0
+    if h <= 4:
+        _edges(g)
+
+
+def _metal(g, r):
+    _streaks(g, r, 0.25, (2, 3), 7)
+    _edges(g, 4, 0, True)
+
+
+def _painted(g, r):
+    _streaks(g, r, 0.16, (1, 3), 4)
+    _edges(g, 3, 1)
+
+
+def _fabric(g, r):
+    for y in range(0, g.shape[0], 2):                     # a loose weave: short stitches, every second row shifted
+        for x in range(y % 4, g.shape[1], 4):
+            g[y, x:x + 2] = 3
+            if r.random() < 0.4 and y + 1 < g.shape[0]:
+                g[y + 1, x + 2:x + 4] = 1
+    _edges(g, 3, 1)
+
+
+def _stone(g, r):
+    _streaks(g, r, 0.6, (1, 1, 3), 5)
+    _edges(g, 3, 1)
+
+
+def _bark(g, r):
+    _streaks(g, r, 1.1, (0, 1, 3), 6, across=True)
+
+
+def _leaves(g, r):
+    for _ in range(round(g.size / 5)):
+        x, y, t = r.randrange(g.shape[1]), r.randrange(g.shape[0]), r.choice((0, 1, 1, 3, 4, -1))
+        g[y, x:x + 2] = t
+        g[y:y + 2, x] = t
+
+
+def _neon(g, r):
+    h, w = g.shape
+    g[:] = 4
+    if h >= 3 and w >= 3:
+        g[0] = g[-1] = 3
+        g[:, 0] = g[:, -1] = 3
+
+
+CONTRAST = dict(painted=0.5, fabric=0.5, stone=0.7, metal=0.8)      # quiet surfaces, like vanilla concrete, wool and iron
+PAINTERS = dict(planks=_planks, metal=_metal, painted=_painted, fabric=_fabric, stone=_stone, bark=_bark, leaves=_leaves, neon=_neon)
+
+
+def texture(kind, color, w, h, seed=0):
+    """One painted texture of w x h texels with the 5 tones of `color` (or a list of 5 tones)."""
+    tones = [rgb(c) for c in color] if isinstance(color, list) else ramp(color, contrast=CONTRAST.get(kind, 1.0))
+    assert len(tones) == 5, "a painted material needs 5 tones, dark to light"
+    g = np.full((h, w), 2)
+    PAINTERS[kind](g, random.Random(zlib.crc32(f"{kind}{seed}{w}x{h}".encode())))
+    table = np.array([t[:3] + (255,) for t in tones] + [(0, 0, 0, 0)], "uint8")
+    return Image.fromarray(table[g])
+
+
 def noise(color, amount=10, w=16, h=None, seed=0):
-    """Flat colour with soft per-pixel variation, the basic vanilla-looking texture."""
-    img, r, px = tile(color, w, h), random.Random(seed), None
-    px = img.load()
-    for y in range(img.height):
-        for x in range(img.width):
-            d = r.randint(-amount, amount)
-            p = px[x, y]
-            px[x, y] = tuple(max(0, min(255, v + d)) for v in p[:3]) + (p[3],)
-    return img
+    """Kept for old scripts. No random noise any more: a calm painted surface in 4 tones. Prefer `Model.paint`."""
+    return texture("stone" if amount > 10 else "painted", color, w, h or w, seed)
 
 
 def _rot(deg):
@@ -121,16 +232,65 @@ class Animation:
         return keys[0][times[-1]]
 
 
+def load(path):
+    """A saved .bbmodel as a Model again, for rendering (its textures are already baked)."""
+    doc = json.loads(Path(path).read_text())
+    m = Model(doc["name"])
+    sheet = Image.open(io.BytesIO(base64.b64decode(doc["textures"][0]["source"].split(",", 1)[1]))).convert("RGBA")
+    cubes, groups = {e["uuid"]: e for e in doc["elements"]}, {g["uuid"]: g for g in doc["groups"]}
+
+    def walk(node, parent):
+        g = groups[node["uuid"]]
+        b = (parent or m).bone(g["name"], g["origin"], g["rotation"])
+        for kid in node["children"]:
+            if isinstance(kid, dict):
+                walk(kid, b)
+                continue
+            e, faces = cubes[kid], {}
+            for f, face in e["faces"].items():
+                if face["texture"] is not None:
+                    u0, v0, u1, v1 = face["uv"]
+                    box = (int(u0), int(v0), max(int(u0) + 1, math.ceil(u1)), max(int(v0) + 1, math.ceil(v1)))
+                    faces[f] = "_".join(map(str, box))
+                    m.materials.setdefault(faces[f], sheet.crop(box))
+            b.cube(e["from"], e["to"], faces, e.get("rotation", (0, 0, 0)), e["origin"], "fit", e["light_emission"], e["inflate"])
+
+    for node in doc["outliner"]:
+        walk(node, None)
+    names = {b.uuid: b.name for b in m.bones.values()}
+    for a in doc["animations"]:
+        anim = m.animation(a["name"], a["length"], a["loop"])
+        for uid, track in a["animators"].items():
+            for k in track["keyframes"]:
+                point = tuple(float(k["data_points"][0][c]) for c in "xyz")
+                keys, _ = anim.tracks.setdefault(names.get(uid, track["name"]), {}).setdefault(k["channel"], ({}, k["interpolation"]))
+                keys[k["time"]] = point
+    return m
+
+
 class Model:
     def __init__(self, name):
         assert name.replace("_", "").isalnum() and name == name.lower(), "model ids are lowercase a-z0-9_"
         self.name, self.bones, self.roots, self.materials, self.animations = name, {}, [], {}, {}
+        self.paints, self.baked = {}, {}
 
     def uid(self, *parts):
         return str(uuid.uuid5(uuid.NAMESPACE_URL, "nebuniru/" + "/".join(map(str, (self.name,) + parts))))
 
     def material(self, name, image):
         self.materials[name] = image.convert("RGBA")
+        return name
+
+    def paint(self, name, kind, color, seed=0):
+        """A material painted to measure for every face. kind: planks, metal, painted, fabric, stone, bark, leaves, neon.
+        `color`: the mid tone (a 5-tone hue-shifted ramp is made from it) or your own list of 5 tones, dark to light."""
+        assert kind in PAINTERS, f"{kind}: use one of {', '.join(PAINTERS)}"
+        self.paints[name] = (kind, color, seed)
+        return name
+
+    def stripes(self, name, kind, colors, width=4, seed=0):
+        """Vertical stripes of several colours (awnings, barriers), each with its own ramp."""
+        self.paints[name] = (kind, tuple(colors), (seed, width))
         return name
 
     def bone(self, name, pivot=(0, 0, 0), rotation=(0, 0, 0)):
@@ -147,9 +307,57 @@ class Model:
 
     # ---------------------------------------------------------------- atlas + uv
 
+    @staticmethod
+    def _size(cube, face):
+        sx, sy, sz = (b - a for a, b in zip(cube["frm"], cube["to"]))
+        return {"north": (sx, sy), "south": (sx, sy), "east": (sz, sy), "west": (sz, sy), "up": (sx, sz), "down": (sx, sz)}[face]
+
+    def _bake(self, cube, face):
+        """Key of the picture for one face, painted or repeated to the exact size of the face."""
+        name = self._material(cube, face)
+        if name is None:
+            return None
+        w, h = (max(1, math.ceil(v - 0.01)) for v in self._size(cube, face))
+        if name in self.paints:
+            key = (name, w, h)
+            if key not in self.baked:
+                kind, color, seed = self.paints[name]
+                if isinstance(color, tuple) and isinstance(color[0], (str, tuple, list)):
+                    seed, width = seed
+                    img = Image.new("RGBA", (w, h))
+                    for x in range(0, w, width):
+                        c = texture(kind, color[x // width % len(color)], width, h, seed + x)
+                        img.paste(c, (x, 0))
+                else:
+                    img = texture(kind, color, w, h, seed)
+                self.baked[key] = img
+            return key
+        src = self.materials[name]
+        if cube["uv"] == "fit":
+            key = (name, 0, 0)
+            self.baked.setdefault(key, src)
+        else:
+            key = (name, w, h)
+            if key not in self.baked:
+                img = Image.new("RGBA", (w, h))
+                for y in range(0, h, src.height):
+                    for x in range(0, w, src.width):
+                        img.paste(src, (x, y))
+                self.baked[key] = img
+        return key
+
     def _atlas(self):
-        """Shelf-packs the materials. 1 px padding keeps neighbours from bleeding."""
-        side, items = 16, sorted(self.materials.items(), key=lambda kv: (-kv[1].height, kv[0]))
+        """Shelf-packs every baked face once. 1 px padding keeps neighbours from bleeding."""
+        for b in self.bones.values():
+            for c in b.cubes:
+                for f in FACES:
+                    self._bake(c, f)
+        # identical pictures share one place
+        same, unique = {}, {}
+        for key, img in self.baked.items():
+            same[key] = unique.setdefault((img.size, img.tobytes()), key)
+        items = sorted(((k, self.baked[k]) for k in unique.values()), key=lambda kv: (-kv[1].height, -kv[1].width, str(kv[0])))
+        side = 16
         while True:
             x = y = shelf = 0
             place, ok = {}, True
@@ -165,11 +373,56 @@ class Model:
             if ok:
                 break
             side *= 2
-            assert side <= 1024, "textures over 1024 px: use smaller materials"
+            assert side <= 2048, "the texture is over 2048 px: split the model or repeat face sizes"
         sheet = Image.new("RGBA", (side, side))
         for name, (x, y) in place.items():
-            sheet.paste(self.materials[name], (x, y))
-        return sheet, place
+            img = self.baked[name]
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (0, 0)):   # the padding repeats the edge pixels
+                sheet.paste(img, (x + dx, y + dy))
+        return sheet, {k: place[v] for k, v in same.items()}
+
+    def lint(self, show=6):
+        """The Minecraft texture rules that can be measured. Returns the problems, worst first."""
+        out, seen = [], set()
+        for b in self.bones.values():
+            for c in b.cubes:
+                dims = [q - p for p, q in zip(c["frm"], c["to"])]
+                if any(0 < d < 1 for d in dims):
+                    out.append((3, f"mixel: {b.name} has a cube thinner than 1 texel ({' x '.join(f'{d:g}' for d in dims)})"))
+                for f in FACES:
+                    key = self._bake(c, f)
+                    if key is None:
+                        continue
+                    (w, h), img = self._size(c, f), self.baked[key]
+                    if key[1] == 0 and (abs(img.width - w) > 1 or abs(img.height - h) > 1):
+                        out.append((1, f"mixel: {key[0]} is {img.width}x{img.height} on a {w:g}x{h:g} face"))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    px = np.asarray(img).astype(int)
+                    solid = px[..., 3] > 25
+                    codes = np.where(solid, px[..., 0] << 16 | px[..., 1] << 8 | px[..., 2], -1)
+                    tones = len(np.unique(codes[solid]))
+                    if 0 < (px[..., 3] < 250).sum() - (px[..., 3] < 5).sum():
+                        out.append((4, f"half-transparent pixels in {key[0]}"))
+                    if tones == 1 and min(img.size) >= 6 and not c["light"]:
+                        out.append((2, f"flat: {key[0]} is one colour on a {img.width}x{img.height} face"))
+                    if tones > 32 or (key[0] in self.paints and tones > 12 and not isinstance(self.paints[key[0]][1], tuple)):
+                        out.append((2, f"palette: {key[0]} uses {tones} colours"))
+                    if min(img.size) >= 8 and solid.all():
+                        pad = np.pad(codes, 1, constant_values=-2)
+                        alone = ((codes != pad[:-2, 1:-1]) & (codes != pad[2:, 1:-1]) & (codes != pad[1:-1, :-2]) & (codes != pad[1:-1, 2:])).mean()
+                        if alone > 0.35:
+                            out.append((2, f"noise: {alone:.0%} single pixels in {key[0]} (vanilla blocks: 10-30 %)"))
+        counts = {}
+        for item in out:
+            counts[item] = counts.get(item, 0) + 1
+        problems = [text + (f"  x{n}" if n > 1 else "") for (_, text), n in sorted(counts.items(), key=lambda kv: (kv[0][0], -kv[1]))]
+        for text in problems[:show]:
+            print("  rule broken:", text)
+        if len(problems) > show:
+            print(f"  ... and {len(problems) - show} more")
+        return problems
 
     @staticmethod
     def _material(cube, face):
@@ -182,18 +435,12 @@ class Model:
         return None
 
     def _uv(self, cube, face, place):
-        name = self._material(cube, face)
-        if name is None:
+        key = self._bake(cube, face)
+        if key is None:
             return None
-        img, (ax, ay) = self.materials[name], place[name]
-        sx, sy, sz = (b - a for a, b in zip(cube["frm"], cube["to"]))
-        w, h = {"north": (sx, sy), "south": (sx, sy), "east": (sz, sy), "west": (sz, sy), "up": (sx, sz), "down": (sx, sz)}[face]
-        if cube["uv"] == "fit":
-            w, h = img.width, img.height
-        else:
-            k = max(1, math.ceil(w / img.width), math.ceil(h / img.height))
-            w, h = max(w / k, 0.5), max(h / k, 0.5)
-        return [ax, ay, ax + min(w, img.width), ay + min(h, img.height)]
+        (ax, ay), img = place[key], self.baked[key]
+        w, h = (img.width, img.height) if key[1] == 0 else self._size(cube, face)
+        return [ax, ay, ax + max(0.5, min(w, img.width)), ay + max(0.5, min(h, img.height))]
 
     # ---------------------------------------------------------------- export
 
@@ -250,6 +497,7 @@ class Model:
         path.write_text(json.dumps(doc, separators=(",", ":")))
         print(f"{path}: {len(elements)} cubes, {len(groups)} bones, texture {sheet.width}px, {path.stat().st_size // 1024} KB, "
               f"animations: {', '.join(self.animations) or 'none'}")
+        return self.lint()
 
     # ---------------------------------------------------------------- preview
 
@@ -288,8 +536,9 @@ class Model:
             walk(b, np.eye(4))
         return out
 
-    def render(self, path, yaw=35, pitch=20, size=900, anim=None, time=0, background="#aecbe8", player=True, zoom=1.0):
-        """Orthographic picture. yaw 0 looks at the north (front) face, 180 at the back. `player` adds a 1.8 m person for scale."""
+    def render(self, path, yaw=35, pitch=20, size=900, anim=None, time=0, background="#aecbe8", player=True, zoom=1.0, camera=None):
+        """Orthographic picture. yaw 0 looks at the north (front) face, 180 at the back. `player` adds a 1.8 m person for scale.
+        Returns the camera (scale, centre); pass it to the next render to keep frames of an animation aligned."""
         sheet, place = self._atlas()
         tex = np.asarray(sheet, float)
         quads = self._quads(place, anim, time)
@@ -308,6 +557,7 @@ class Model:
             low, high = np.minimum(low, p2.min(0)), np.maximum(high, p2.max(0))
         s = size * 0.92 / max(high[0] - low[0], high[1] - low[1]) * zoom
         cx, cy = (low[0] + high[0]) / 2, (low[1] + high[1]) / 2
+        s, cx, cy = camera or (s, cx, cy)
         img = np.ones((size, size, 3)) * np.array(rgb(background))
         depth = np.full((size, size), -1e9)
         sun = np.array([-0.35, 0.8, -0.5])
@@ -352,3 +602,4 @@ class Model:
             depth[y0:y1, x0:x1][solid] = z[solid]
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         Image.fromarray(img.clip(0, 255).astype("uint8")).save(path)
+        return s, cx, cy

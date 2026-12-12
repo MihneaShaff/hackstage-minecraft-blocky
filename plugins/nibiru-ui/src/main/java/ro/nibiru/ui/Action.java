@@ -14,7 +14,7 @@ public record Action(Verb verb, String arg) {
     static final String NAMESPACE = "ui";
 
     enum Verb {
-        OPEN, PLACE, GO, SHOW, REMIND, ROULETTE, TOUR, SAVE, CLOSE,
+        OPEN, PLACE, GO, SHOW, REMIND, ROULETTE, TOUR, SAVE, SET, CLOSE,
         // organisers only
         MANAGE, START, STOP, LATER, EARLIER, RESET, ANNOUNCE;
 

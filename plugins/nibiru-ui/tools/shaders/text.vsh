@@ -1,0 +1,66 @@
+#version 330
+#extension GL_ARB_separate_shader_objects : require
+
+#if @WORLD@
+#include <minecraft:fog.glsl>
+#include <minecraft:sample_lightmap.glsl>
+#endif
+
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:projection.glsl>
+#include <minecraft:globals.glsl>
+
+@CANVAS@
+layout(location = 0) in vec3 Position;
+layout(location = 1) in vec4 Color;
+layout(location = 2) in vec2 UV0;
+#if @WORLD@
+layout(location = 3) in ivec2 UV2;
+
+uniform sampler2D Sampler2;
+layout(location = 0) out float sphericalVertexDistance;
+layout(location = 1) out float cylindricalVertexDistance;
+layout(location = 4) out vec4 nbPlace;              // canvas position, position inside the quad (0..1)
+layout(location = 5) flat out vec4 nbState;         // mouse position, mode + 1 (0 = not ours), brightness
+#endif
+
+layout(location = 2) out vec4 vertexColor;
+layout(location = 3) out vec2 texCoord0;
+
+void main() {
+    gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
+    texCoord0 = UV0;
+
+#if @WORLD@
+    sphericalVertexDistance = fog_spherical_distance(Position);
+    cylindricalVertexDistance = fog_cylindrical_distance(Position);
+    vertexColor = Color * sample_lightmap(Sampler2, UV2);
+    nbPlace = vec4(0.0);
+    nbState = vec4(0.0);
+
+    if (nb_marked(Color)) {
+        int param = (UV2.x >> 4) & 15, mode = (UV2.y >> 4) & 15;
+        vec3 at = (ModelViewMat * vec4(Position, 1.0)).xyz;
+        vec2 mouse = nb_cursor(ModelViewMat);
+        float seconds = GameTime * 1200.0;
+        bool shown = true;
+        if (mode == NB_CURSOR) at.xy += mouse;
+        if (mode == NB_FLOAT) at.y += floor(2.5 * sin(seconds * 1.6 + float(param)) + 0.5);
+        if (mode == NB_PARALLAX) at.xy -= floor(mouse / NB_CANVAS * 2.0 * float(param) + 0.5);
+        if (mode == NB_FRAME) shown = int(seconds * float(2 + 2 * (param >> 2))) % 4 == (param & 3);
+        if (mode == NB_BLINK) shown = fract(seconds * 0.8 + float(param) / 8.0) < 0.6;
+
+        vec2 corner = vec2[4](vec2(0.0, 1.0), vec2(0.0, 0.0), vec2(1.0, 0.0), vec2(1.0, 1.0))[gl_VertexIndex & 3];
+        vec2 screen = at.xy * nb_zoom(ScreenSize) * 2.0 / ScreenSize;
+        if (mode == NB_COVER) screen = (corner * 2.0 - 1.0) * 1.001;
+        // In front of everything in the world, in the order the server gave (z = -1 is the front, -400 the back).
+        float z = -0.0502 - 0.00002 * clamp(-at.z, 0.0, 450.0);
+        gl_Position = shown ? vec4(screen, (ProjMat[2][2] * z + ProjMat[3][2]) / -z, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
+        vertexColor = vec4(Color.rgb, 1.0);
+        nbPlace = vec4(at.xy, corner);
+        nbState = vec4(mouse, float(mode + 1), mode == NB_PULSE ? 0.12 + 0.12 * sin(seconds * 7.0) : 0.0);
+    }
+#else
+    vertexColor = Color;
+#endif
+}

@@ -38,7 +38,7 @@ class ScreensTest {
 
     private static List<Component> texts(Screen s) {
         List<Component> out = new ArrayList<>(List.of(s.title(), s.exit().label()));
-        s.body().forEach(b -> out.add(b.text()));
+        s.body().forEach(b -> out.add(b.all()));
         s.buttons().forEach(b -> out.add(b.label()));
         s.inputs().forEach(i -> out.add(i.label()));
         return out;
@@ -167,7 +167,7 @@ class ScreensTest {
     }
 
     private static String json(Screen s, String lang) {
-        List<String> body = s.body().stream().map(b -> "{\"width\":" + b.width() + ",\"text\":" + gson(b.text()) + "}").toList();
+        List<String> body = s.body().stream().map(b -> "{\"width\":" + b.width() + ",\"text\":" + gson(b.all()) + "}").toList();
         List<String> buttons = s.buttons().stream().map(b -> "{\"width\":" + b.width() + ",\"text\":" + gson(b.label()) + "}").toList();
         List<String> inputs = s.inputs().stream().map(i -> "{\"kind\":\"" + i.getClass().getSimpleName().toLowerCase() + "\",\"text\":" + gson(i.label()) + "}").toList();
         return "{\"id\":\"" + s.id() + "\",\"lang\":\"" + lang + "\",\"title\":" + gson(s.title()) + ",\"columns\":" + s.columns()
