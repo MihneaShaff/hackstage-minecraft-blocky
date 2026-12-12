@@ -9,6 +9,7 @@ from brand_plaza import ROOT, DOC, CAST, palette, word
 blocks = {}
 for row in (ROOT/'build/plaza.tsv').read_text().splitlines():
     x,y,z,name=row.split()
+    if name=='air': continue
     blocks[int(x),int(y),int(z)]=name.split('[')[0]
 layout=json.loads((ROOT/'layouts/brands.json').read_text())
 assert all(114<=x<=230 and 300<=z<=372 for x,y,z in blocks)

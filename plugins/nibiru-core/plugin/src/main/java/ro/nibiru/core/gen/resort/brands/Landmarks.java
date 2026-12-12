@@ -176,4 +176,89 @@ final class Landmarks {
             p.fill(x-1,y+1,z+r,x-1,y+2,z+r,MILK);
         }
     }
+
+
+    static void phone(Pavilion p) {
+        // A portrait handset standing on a low instant-print studio.
+        for(int h=0;h<=8;h++) for(int s:new int[]{-1,1}) for(int t=-8;t<=8;t++) {
+            String id=h==0 || h==7?p.b:h==8?p.a:Math.abs(t)%4==0?MILK:"pink_stained_glass";
+            p.p(8*s,h,t,id);
+            if (s<0 || h>=5 || Math.abs(t)>3) p.p(t,h,s*8,id);
+        }
+        p.fill(-7,8,-8,7,8,7,"magenta_stained_glass");
+        for(int h=7;h<=23;h++) {
+            int w=h==23?6:h==22?7:8;
+            p.fill(-w,h,5,w,h,8,p.b);
+            if(h<23) p.fill(1-w,h,8,w-1,h,8,p.a);
+            if(h<22 && h>8) p.fill(1-w,h,5,w-1,h,5,"light_blue_concrete");
+        }
+        p.fill(9,14,6,9,17,7,p.f);
+        p.fill(-9,17,6,-9,18,7,MILK);
+        // Two nested lens barrels and a star flash.
+        for(int u:new int[]{-4,4}) {
+            int y=u<0?17:13;
+            p.ring(u,y,9,4,0,MILK);
+            p.ring(u,y,10,3.55,0,"black_concrete");
+            p.ring(u,y,11,2.7,0,p.b);
+            p.ring(u,y,11,1.7,0,"blue_concrete");
+            p.fill(u-1,y+1,11,u,y+1,11,LAMP);
+        }
+        p.fill(2,19,9,6,19,9,p.f);
+        p.fill(4,17,9,4,21,9,p.f);
+        p.p(4,19,10,LAMP);
+        p.fill(-1,21,4,1,21,4,"black_concrete");
+        // The seaward face is a full-screen pixel sunset, the sides are vanity mirrors.
+        p.ring(0,15,4,4,0,p.f);
+        for(int u=-7;u<=7;u++) {
+            p.fill(u,9,4,u,11+Math.abs(u)%3,4,"cyan_concrete");
+            p.p(u,10+Math.abs(u)%3,4,MILK);
+        }
+        for(int s:new int[]{-1,1}) for(int v=-5;v<4;v+=4) {
+            p.fill(s*7,0,v,s*7,5,v+2,p.b);
+            p.fill(s*7,1,v,s*7,4,v+2,"light_blue_stained_glass");
+            for(int y=1;y<=5;y+=2) p.p(s*7,y,v,LAMP);
+        }
+    }
+
+    static void signal(Pavilion p) {
+        // A crab-shaped Wi-Fi router. The aerials are eye stalks and the signal is a lit arch.
+        for(int h=0;h<=11;h++) {
+            int r=h<2?8:h<=8?9:h==9?8:h==10?7:5;
+            for(int u=-r;u<=r;u++) for(int v=-r;v<=r;v++) {
+                int d=Math.max(Math.abs(u),Math.abs(v));
+                if (d<r && Math.abs(u)+Math.abs(v)<r+7 && h<11 || Math.abs(u)+Math.abs(v)>r+7 || v>0 && Math.abs(u)<4 && h<5) continue;
+                String skin=h<=1 || h==8 ? p.b : h>=3 && h<=5 ? "light_blue_stained_glass" : p.a;
+                p.p(u,h,v,skin);
+            }
+            if(h==9 || h==10) p.disc(0,h,0,8,p.b);
+        }
+        for (int s:new int[]{-1,1}) {
+            p.fill(4*s,10,4,4*s,15,4,p.f);
+            p.orb(4*s,15,4,2.6,p.f);
+            p.ring(4*s,15,6,1.6,0,"black_concrete");
+            p.p(4*s,16,6,LAMP);
+            for(int v=-6;v<=4;v+=5) {
+                p.fill(s*10,0,v,s*10,3,v+1,p.b);
+                p.p(s*10,3,v,p.f);
+            }
+            p.fill(s*9,4,8,s*9,9,8,p.a);
+            p.orb(s*9,10,8,2.35,p.f);
+            p.fill(s*9,11,6,s*9,13,10,"air");
+            // Four signal bars inside, ascending towards the back.
+            for(int i=0;i<4;i++) {
+                p.fill(s*7,0,2-2*i,s*7,i+1,2-2*i,p.b);
+                p.p(s*7,i+2,2-2*i,LAMP);
+            }
+        }
+        for (int u=-8;u<=8;u++) {
+            for(int y=0;y<10;y++) {
+                double d=Math.hypot(u,y);
+                if (y>=Math.abs(u)*.6 && (d>=7.8 && d<9.3 || d>=4 && d<5.6))
+                    p.fill(u,15+y,-2,u,15+y,-1,d>7?p.a:LAMP);
+            }
+        }
+        p.fill(-1,11,-2,1,15,-1,p.b);
+        p.orb(0,15,-1,1.5,p.f);
+        for (int i=0;i<5;i++) p.p(i*2-4,2,-9,i==4?p.f:LAMP);
+    }
 }
