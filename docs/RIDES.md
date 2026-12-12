@@ -103,3 +103,21 @@ Permission `nibiru.events.admin`.
 8. Roller rink: take the skates, slide, do a lap (`Tura in ...`, points), cut through the middle (`Ai taiat prin mijloc`), and leave through the inside gate. Confirm the speed is back to normal and the floor looks orange again.
 9. Disconnect while riding the wheel near the top, then reconnect: you are on the station deck.
 10. `/ne rides close wheel` while riding: you land at the exit. `/ne reload` with riders: everyone lands.
+
+## BetterModel assets for the ride renderer
+
+The [ride catalogue](../models/rides/README.md) gives model IDs, dimensions, seat transforms, preview images and reversible swaps. These assets require a renderer in NibiruEvents. Loading the files by itself does not change any ride. The new wheel uses the ride clock, a fixed base, a separate rim and 20 level cabins with east-facing benches. Transfer swap ownership from NibiruProps before enabling it.
+
+The coaster pack includes the default spline baked into four fixed bodies, a station, two car types and alternate modular track parts. Re-export the path and regenerate the arcs when the layout changes. The coaster swap removes the old pavilion as well as rails, supports and parked cars.
+
+The carousel replacement includes the raised block deck in its swap. The new disc is a visual surface 0.25 blocks above paving, with the original 1.75 block seat height and 0 to 0.45 block lift. Remove the old wool and end rod displays when showing the mounts.
+
+The chair swing uses one rotating crown with a patterned mast and twelve pivoted chair models. SwingRide controls the outward tilt. Each chair contains its own pair of cutout chains.
+
+The drop tower swap covers both the iron lattice and the parked ring. The replacement mast and beacon are one fixed body. Move the complete eight-seat ring vertically with RideMath.Drop.
+
+For bumper cars, decide whether to retain parked obstacles before constructing BumperCars. The optional car swap leaves the hall intact. Powered cars carry their own roof contact and pennant.
+
+The roller rink uses a single rotating mirror planet at the existing light source. Its swap file is intentionally comment-only. The rink gate and ice overlay remain functional without block edits.
+
+Seven named arches, reusable paired rails and one shared BILETE kiosk are visual additions. Their offsets are in the [placement guide](../models/rides/README.md). Boarding still uses the existing interaction targets.
