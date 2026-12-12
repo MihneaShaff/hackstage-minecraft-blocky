@@ -50,6 +50,7 @@ final class Service {
         a.box(-17, 0, 169, -5, 0, 169, "barrel[facing=up]");
         a.box(-16, 1, 169, -14, 1, 169, "smoker[facing=north]");
         terrace(-20, 152, "orange_wool");
+        village();
     }
 
     private void dock() {
@@ -136,5 +137,93 @@ final class Service {
                     "birch_stairs[facing=" + (s == 1 ? "south" : "north") + ",half=bottom]");
             a.set(x + dx, 1, z + 3, "cake[bites=0]");
         }
+    }
+
+    private void village() {
+        a.fill(5, -1, 150, 72, -1, 174, Palettes.LAWN);
+        a.fill(54, -1, 124, 72, -1, 150, Palettes.LAWN);
+        a.fill(6, -1, 159, 71, -1, 165, Palettes.PAVING);
+        a.fill(8, -1, 150, 15, -1, 158, Palettes.PAVING);
+        a.fill(49, -1, 151, 53, -1, 165, Palettes.PAVING);
+        a.fill(54, -1, 146, 70, -1, 150, Palettes.DECK);
+        a.fill(70, -1, 137, 71, -1, 160, Palettes.DECK);
+        for (int h = 0; h <= 1; h++) {
+            a.rail(5, h, 150, 72, 174, "spruce_fence");
+            a.rail(54, h, 124, 72, 150, "spruce_fence");
+            a.box(55, h, 150, 71, h, 150, "air");
+        }
+        // Single access point from the crew corridor. Two leaves under a staffed pass canopy.
+        for (int x : new int[]{11, 12}) {
+            a.set(x, 1, 150, "air");
+            a.gate(x, 150, "north");
+        }
+        for (int x : new int[]{10, 13}) {
+            a.box(x, 0, 150, x, 3, 150, TIMBER);
+            a.set(x, 2, 150, GOLD);
+        }
+        a.box(9, 3, 150, 14, 3, 151, PLUM);
+        a.label(11.5, 3.2, 149.4, "SATUL ARTIȘTILOR", 1.5f, 180);
+        a.box(13, 0, 152, 15, 0, 152, "barrel[facing=up]");
+        a.set(14, 1, 152, "lantern[hanging=false]");
+        // Marked cart and guest parking alongside the gate.
+        for (int x : new int[]{6, 9, 13, 16}) a.box(x, -1, 154, x, -1, 158, WHITE);
+        for (int x : new int[]{7, 14}) a.box(x, -1, 154, x + 1, -1, 154, TEAL);
+
+        for (int i = 0; i < 3; i++) {
+            int x = 22 + 11 * i;
+            cabin(x, 158, 1, 4, 6, i % 2 == 0 ? TEAL : PLUM, "CABINA 0" + (i + 1));
+            cabin(x, 166, -1, 4, 6, i % 2 == 0 ? PINK : TEAL, "CABINA 0" + (i + 4));
+            a.box(x - 1, -1, 160, x + 1, -1, 164, "cherry_planks");
+        }
+        for (int x : new int[]{17, 28, 39, 50}) {
+            a.box(x - 1, 0, 162, x + 1, 0, 162, HEDGE);
+            a.set(x - 1, 1, 162, "flowering_azalea_leaves[persistent=true]");
+            a.box(x, 0, 162, x, 4, 162, TIMBER);
+            if (x != 50) {
+                a.box(x, 5, 162, x + 11, 5, 162, "iron_chain[axis=x]");
+                for (int dx : new int[]{2, 5, 8}) a.set(x + dx, 4, 162, "lantern[hanging=true]");
+            }
+        }
+        cabin(11, 166, -1, 4, 6, "lime_terracotta", "SALON VERDE");
+        cabin(56, 166, -1, 4, 6, PLUM, "MACHIAJ");
+        cabin(66, 166, -1, 4, 6, TEAL, "GARDEROBĂ");
+        a.box(57, 0, 171, 59, 0, 171, WHITE);
+        a.box(57, 1, 172, 59, 2, 172, "light_gray_stained_glass");
+        a.box(68, 0, 170, 69, 2, 170, "spruce_planks");
+        a.box(68, 1, 169, 69, 1, 169, "spruce_trapdoor[open=true,half=bottom,facing=north]");
+        terrace(54, 152, "cyan_wool");
+        a.label(62, 4.5, 159.55, "POFTĂ DE ENCORE", 1.6f, 0);
+        // Interview backdrop looks east across the paved spur to the terrace.
+        for (int z = 151; z <= 158; z++)
+            for (int h = 0; h <= 3; h++) a.set(49, h, z, (z + h) % 2 == 0 ? PLUM : PINK);
+        a.label(49.55, 2.2, 154.5, "NEBUNIRU", 1.7f, -90);
+        villa();
+    }
+
+    private void villa() {
+        cabin(63, 134, 1, 7, 8, "warped_planks", "VILA · BIS");
+        a.box(56, 5, 126, 70, 5, 127, HEDGE);
+        a.box(58, 5, 127, 68, 5, 127, "flowering_azalea_leaves[persistent=true]");
+        for (int x : new int[]{57, 69}) {
+            a.box(x, 0, 138, x, 4, 138, TIMBER);
+            a.box(x, 4, 135, x, 4, 138, TIMBER);
+            a.set(x, 3, 138, "lantern[hanging=true]");
+        }
+        for (int x = 56; x <= 70; x += 2) a.box(x, 5, 134, x, 5, 138, "birch_slab[type=bottom]");
+        a.box(56, 4, 138, 70, 4, 138, TIMBER);
+        a.box(65, 0, 129, 68, 0, 129, "cherry_stairs[half=bottom,facing=north]");
+        a.box(66, 0, 131, 67, 0, 131, "smooth_quartz_slab[type=bottom]");
+        a.box(55, -1, 135, 71, -1, 146, "birch_planks");
+        a.box(58, -1, 138, 68, -1, 145, WHITE);
+        a.box(59, -2, 139, 67, -2, 144, "light_blue_concrete");
+        a.box(59, -1, 139, 67, -1, 144, "water[level=0]");
+        for (int x : new int[]{60, 66}) {
+            for (int z : new int[]{140, 143}) a.set(x, -2, z, COLD);
+            a.box(x, 0, 147, x + 1, 0, 147, "cherry_slab[type=bottom]");
+            a.box(x, 0, 148, x + 1, 0, 148, "cherry_stairs[facing=south,half=bottom]");
+        }
+        House.palm(a, 58, 146, 9);
+        House.palm(a, 65, 137, 10);
+        for (int z : new int[]{131, 141, 148, 162}) a.lamp(71, z, 3);
     }
 }
