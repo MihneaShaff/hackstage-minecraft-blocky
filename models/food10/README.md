@@ -1,0 +1,19 @@
+# Food boulevard models
+
+Run `python3 models/food10/make.py` after exporting the layout and installing the NibiruFood source and its hand sprites in the checkout. An optional first argument points at an alternate source tree for those two inputs. The menu features the first three dishes per restaurant. All faces look north at yaw 180. Anchors are bottom centres. Sizes are unrotated bounds in blocks.
+
+| ID | X × Y × Z | Cubes | Bones | Animation | Anchor |
+| --- | --- | --- | --- | --- | --- |
+| food_wc | 7.50 × 1.31 × 0.19 | 5 | 1 | – | above doorway |
+| food_up | 4.62 × 1.31 × 0.19 | 5 | 1 | – | above doorway |
+| food_numbers | 4.38 × 1.69 × 0.75 | 12 | 1 | – | counter |
+| food_tray | 1.00 × 0.12 × 0.75 | 6 | 1 | – | table |
+| food_locator | 0.62 × 1.06 × 0.38 | 5 | 2 | idle, blink | table |
+| minedonalds_sign | 11.12 × 2.88 × 0.50 | 17 | 1 | – | fascia |
+| minedonalds_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
+| food_kiosk | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
+| minedonalds_mascot | 7.12 × 5.38 × 2.31 | 24 | 1 | – | rooftop |
+| kmc_sign | 11.12 × 2.88 × 0.50 | 17 | 1 | – | fascia |
+| kmc_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
+| food_kiosk_kmc | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
+| kmc_mascot | 9.75 × 5.69 × 5.25 | 22 | 1 | – | rooftop |

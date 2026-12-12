@@ -1,0 +1,308 @@
+package ro.nibiru.core.gen.resort.food;
+
+import static java.lang.Math.*;
+import static ro.nibiru.core.gen.resort.food.FoodBoulevard.DIR;
+
+/** Depth increases from the entrance towards the kitchen. Local north faces the street. */
+final class Restaurant {
+    final FoodBoulevard world;
+    final String id, main, accent, wood, base, trim;
+    final int cx, front, s, yaw;
+    static final String Q = "smooth_quartz", L = "ochre_froglight", P = "pearlescent_froglight",
+            GOLD = "gold_block", DARK = "black_concrete", LEAF = "flowering_azalea_leaves[persistent=true]";
+
+    Restaurant(FoodBoulevard world, String id, int cx, int front, int s, String main, String accent, String wood) {
+        this.world=world; this.id=id; this.cx=cx; this.front=front; this.s=s;
+        this.main=main; this.accent=accent; this.wood=wood;
+        base=main+"_concrete"; trim=accent+"_concrete"; yaw=s==1 ? 180 : 0;
+    }
+    int x(int u) { return cx+s*u; }
+    int z(int d) { return front+s*d; }
+    String facing(int i) { return DIR[(i+(s==1 ? 0 : 2))%4]; }
+    void p(int u,int h,int d,String block) { world.put(x(u),h,z(d),block); }
+    void fill(int u,int h,int d,int end,int top,int back,String block) {
+        for(int i=u;i<=end;i++) for(int y=h;y<=top;y++) for(int j=d;j<=back;j++) p(i,y,j,block);
+    }
+    void model(String name,int u,double h,double d) {
+        world.model(name,x(u)+.5,h,front+s*d+.5,yaw);
+    }
+    void point(String name,int u,double h,int d,int look) {
+        world.points.add("\""+id+"."+name+"\":["+(x(u)+.5)+","+(80+h)+","+(z(d)+.5)+","+look+"]");
+    }
+    void bounds(String name,int w,int h,int a,int top,int b) {
+        world.boxes.add("\""+id+"."+name+"\":["+(cx-w)+","+(80+h)+","+min(z(a),z(b))+","+
+                (cx+w)+","+(80+top)+","+max(z(a),z(b))+"]");
+    }
+    String stair(String type,int direction) {
+        return type+"_stairs[facing="+facing(direction)+",half=bottom,shape=straight]";
+    }
+    void build() {
+        bounds("inside",14,0,0,6,26);
+        bounds("terrace",16,0,-11,5,-1);
+        bounds("roof",15,7,-1,22,27);
+        shell();
+        room();
+        deck();
+        switch(id) {
+            case "minedonalds" -> arches();
+            case "kmc" -> bucket();
+        }
+    }
+
+    int width(int d) {
+        int edge = min(d,26-d);
+        return switch(id) {
+            case "kmc" -> min(14,8+edge);
+            default -> min(14,12+edge);
+        };
+    }
+
+    void shell() {
+        for(int d=0;d<=26;d++) {
+            int w=width(d);
+            for(int u=-w-1;u<=w+1;u++) {
+                int a=abs(u);
+                boolean rim = a==w+1;
+                if(!rim) {
+                    String floor = (d>=17 ? ((u+d)%2==0 ? "calcite" : Q)
+                        : a<=2 ? (a==2 ? trim : "smooth_sandstone")
+                        : (d/3+abs(u)/4)%3==0 ? "birch_planks" : "bamboo_planks");
+                    p(u,-1,d,floor);
+                    if(a==w || d==0 || d==26) {
+                        boolean frame = a==w && (d%5==3 || w<14) || d%26==0 && (a%5==3 || a==w);
+                        for(int h=0;h<=5;h++) p(u,h,d,frame ? (h==4 ? L : base)
+                                : h==0 || h==5 ? Q : "light_blue_stained_glass_pane");
+                        if(frame) {
+                            int i = d%26==0 ? u : u+Integer.signum(u);
+                            int j = d==0 ? -1 : d==26 ? 27 : d;
+                            fill(i,0,j,i,5,j,"stripped_"+wood+"_wood");
+                            p(i,1,j,trim); p(i,4,j,L);
+                        }
+                    }
+                }
+                p(u,6,d,rim ? base : a%6==0 ? "stripped_oak_wood" : (d/4+u)%3==0 ? "oak_planks" : "birch_planks");
+                if(rim) {
+                    p(u,5,d,trim);
+                    p(u,7,d,d%5==3 ? L : main+"_stained_glass_pane");
+                } else if(a%5==0 && d%5==2) {
+                    p(u,5,d,"sea_lantern");
+                    p(u,6,d,Q);
+                }
+            }
+        }
+        for(int end : new int[]{0,26}) {
+            int dir=end==0 ? -1 : 1;
+            for(int u=-width(end)-1;u<=width(end)+1;u++) {
+                p(u,6,end+dir,base);
+                p(u,7,end+dir,u%5==0 ? L : main+"_stained_glass_pane");
+                p(u,5,end+dir,abs(u)%5==3 ? Q : trim);
+                if(abs(u)>3 && abs(u)<width(end)) {
+                    String cloth = abs(u)%4<2 ? main : "white";
+                    p(u,4,end+dir,cloth+"_wool");
+                    p(u,3,end+2*dir,cloth+"_wool");
+                    p(u,4,end+2*dir,cloth+"_carpet");
+                }
+            }
+        }
+        fill(-2,0,0,2,3,0,null);
+        fill(-2,3,-2,2,3,0,"smooth_quartz_slab[type=top]");
+        fill(-5,4,-2,5,6,-2,base);
+        model(id+"_sign",0,4,-2.62);
+        point("door",0,0,0,180-yaw);
+        for(int i : new int[]{-1,1}) {
+            fill(3*i,0,-2,3*i,3,-2,trim);
+            p(3*i,2,-2,L);
+            for(int d=5;d<=20;d+=5) {
+                int u=i*(width(d)+1);
+                p(u,0,d,"composter[level=6]");
+                p(u,1,d,LEAF);
+                p(u,2,d,"azalea_leaves[persistent=true]");
+            }
+        }
+    }
+
+    void room() {
+        for(int u=-10;u<=10;u++) {
+            if (abs(u)<=7) {
+            p(u,0,17,abs(u)%4==0 ? L : base);
+            p(u,1,17,Q);
+            if(abs(u)>2 && u!=6) fill(u,2,17,u,3,17,"glass_pane");
+            fill(u,4,17,u,5,17,base);
+            }
+            p(u,0,24,abs(u)%3==0 ? "smoker[facing="+facing(0)+",lit=true]" : "barrel[facing="+facing(0)+"]");
+            p(u,1,24,u%3==0 ? "blast_furnace[facing="+facing(0)+"]" : "smooth_quartz_slab");
+            if(u%3==0) {
+                p(u,3,24,"iron_block"); fill(u,4,24,u,5,24,"polished_basalt");
+                p(u,2,24,"iron_trapdoor[half=top]");
+            } else p(u,3,24,"bookshelf");
+            if(abs(u)<=6) {
+                p(u,0,21,u%3==0 ? "water_cauldron[level=3]" : "bamboo_planks");
+                if(u%3!=0) p(u,1,21,u%3==1 ? "cake" : "heavy_weighted_pressure_plate");
+            }
+        }
+        // Open ends into the kitchen. The centre of the counter is one block high.
+        fill(-2,1,17,2,1,17,null);
+        fill(-2,0,17,2,0,17,Q);
+        p(6,1,17,null);
+        model(id+"_menu",0,3.85,16.39);
+        model("food_numbers",6,1,17);
+        point("pass",0,0,16,yaw);
+        point("screen",-5,2.7,16,yaw);
+        point("staff.1",-2,0,15,yaw);
+        point("staff.2",2,0,15,yaw);
+        point("locators",6,0,16,180-yaw);
+        for(int i=1;i<=3;i++) {
+            int u=(i-2)*3;
+            model(id.equals("minedonalds") ? "food_kiosk" : "food_kiosk_"+id,u,0,7);
+            point("kiosk."+i,u,0,5,180-yaw);
+            p(u,-1,7,L);
+            p(u,-1,5,base);
+        }
+        for(int side:new int[]{-1,1}) {
+            int u=side*4;
+            p(u,0,2,"composter[level=1]");
+            p(u,1,2,"iron_trapdoor[half=bottom]");
+            for(int d:new int[]{4,10}) table((side==1 ? 3 : 1)+(d==4 ? 0 : 1),side*7,0,d,d==10);
+            for(int d:new int[]{3,9,15}) {
+                int i=side*12;
+                if(side<0 && d>3) continue;
+                p(i,0,d,"decorated_pot");
+                fill(i,1,d,i,2,d,LEAF);
+            }
+        }
+        // A permanently occupied cubicle.
+        fill(8,0,19,12,4,22,base);
+        fill(9,0,20,11,3,21,null);
+        for(String half:new String[]{"lower","upper"})
+            p(10,half.equals("lower") ? 0 : 1,19,"iron_door[half="+half+",facing="+facing(0)+"]");
+        model("food_wc",10,2,18.39);
+        // Keep a full-height opening over both stair lanes, and two clear blocks at the landing.
+        fill(-10,5,8,-9,6,14,null);
+        for(int i=0;i<7;i++) {
+            for(int u=-10;u<=-9;u++) {
+                fill(u,0,8+i,u,i-1,8+i,base);
+                p(u,i,8+i,stair(wood,2));
+            }
+            for(int u:new int[]{-11,-8}) {
+                fill(u,0,8+i,u,i,8+i,trim);
+                p(u,i+1,8+i,i%3==0 ? L : Q);
+                p(u,7,8+i,main+"_stained_glass_pane");
+            }
+        }
+        fill(-11,7,7,-8,7,7,main+"_stained_glass_pane");
+        model("food_up",-10,2.7,7);
+    }
+
+    void table(int n,int u,int h,int d,boolean booth) {
+        p(u,h,d,wood+"_slab[type=top]");
+        point("table."+n,u,h+1,d,yaw);
+        for(int j:new int[]{-1,1}) {
+            p(u,h,d+j,stair(booth ? wood : "bamboo",j==1 ? 2 : 0));
+            point("seat."+n+"."+(j<0 ? 1 : 2),u,h+.5,d+j,j==1 ? yaw : 180-yaw);
+            if(booth) {
+                p(u+1,h,d+j,stair(wood,j==1 ? 2 : 0));
+                point("seat."+n+"."+(j<0 ? 3 : 4),u+1,h+.5,d+j,j==1 ? yaw : 180-yaw);
+            }
+        }
+        if(booth) p(u+1,h,d,wood+"_slab[type=top]");
+    }
+
+    void shade(int u,int h,int d) {
+        fill(u,h,d,u,h+2,d,wood+"_fence");
+        for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++) {
+            int a=abs(i), b=abs(j);
+            if(a+b==4) continue;
+            p(u+i,h+(max(a,b)==2 ? 3 : 4),d+j,(a==b || i*j==0 ? main : "white")+"_wool");
+        }
+        p(u,h+3,d,L);
+        p(u,h+5,d,wood+"_slab");
+    }
+
+    void deck() {
+        for(int i=-16;i<=16;i++) for(int d=-11;d<=-1;d++)
+            p(i,-1,d,abs(i)<=2 ? (abs(i)==2 ? trim : Q) : abs(i)==16 || d==-11 ? base :
+                    (d+i/4)%3==0 ? "bamboo_mosaic" : "birch_planks");
+        for(int side:new int[]{-1,1}) {
+            for(int i=4;i<=15;i++) {
+                p(side*i,0,-11,i%4==0 ? L : "stripped_"+wood+"_wood");
+                p(side*i,1,-11,i%4==0 ? "potted_cornflower" : LEAF);
+            }
+            fill(side*16,0,-10,side*16,0,-3,wood+"_fence");
+            int n=side==1 ? 52 : 50;
+            table(n,side*6,0,-6,false);
+            table(n+1,side*12,0,-6,true);
+            shade(side*9,0,-6);
+            int k=side==1 ? 102 : 100;
+            table(k,side*5,7,10,false);
+            table(k+1,side*6,7,19,true);
+            shade(side*9,7,20);
+            for(int d=8;d<23;d+=4) {
+                p(side*12,7,d,"composter[level=6]");
+                p(side*12,8,d,LEAF);
+                p(side*12,9,d,"lantern");
+            }
+        }
+        table(104,0,7,22,false);
+    }
+
+    void arches() {
+        for(int side:new int[]{-1,1}) {
+            // Twin golden pixel arches with a darker rear reveal and a running light on the lip.
+            for(int i=0;i<=12;i++) {
+                int a=min(i,12-i);
+                int y=switch(a) { case 0 -> 9; case 1 -> 12; case 2 -> 14; case 3 -> 15; default -> 16; };
+                int low=a<=1 ? 7 : a==2 ? 11 : y-2;
+                fill(side*i,low,0,side*i,y,2,"orange_concrete");
+                fill(side*i,low,-1,side*i,y,0,trim);
+                p(side*i,y,-1,i%2==0 ? L : GOLD);
+            }
+            for(int d=4;d<=24;d+=5) {
+                fill(side*14,7,d,side*14,9,d,base);
+                p(side*14,10,d,L);
+                for(int j=0;j<4;j++) p(side*14,9,d+j,j%2==0 ? "red_wool" : "yellow_wool");
+            }
+        }
+        fill(-3,9,-2,3,15,0,trim);
+        for(int i:new int[]{-2,1}) fill(i,13,-3,i+1,14,-3,DARK);
+        fill(-1,11,-3,1,11,-3,DARK); p(0,12,-3,DARK);
+        p(-1,10,-3,DARK); p(1,10,-3,DARK);
+        model(id+"_mascot",10,15,-1);
+    }
+
+    void bucket() {
+        // A flared octagonal paper tub. The dashed white rim hides a ring of downlights.
+        for(int h=5;h<=10;h++) {
+            int r=14+(h-5)/2;
+            for(int u=-r;u<=r;u++) for(int j=-r;j<=r;j++) {
+                int a=abs(u), b=abs(j);
+                if(a+b>r+8 || max(a,b)<r && a+b<r+8) continue;
+                if(abs(u)<=5 && j<0 && h<8) continue;
+                boolean stripe=(max(a,b)==a ? b : a)%6<3;
+                p(u,h,j+13,h==10 ? Q : h==9 ? ( (a+b)%3==0 ? L : "orange_concrete" ) : stripe ? base : Q);
+            }
+        }
+        // Cut viewing windows into the tub on both sides.
+        for(int side:new int[]{-1,1}) {
+            for(int d=8;d<=18;d++) {
+                p(15*side,8,d,"light_blue_stained_glass");
+                p(16*side,9,d,"light_blue_stained_glass");
+            }
+            for(int j=-9;j<=9;j++) {
+                int h=12+(int)round(4*cos(j*PI/18));
+                fill(16*side,h-1,13+j,16*side,h,13+j,"orange_concrete");
+            }
+            for(int d:new int[]{4,22}) fill(16*side,9,d,16*side,11,d,GOLD);
+            // Drumsticks rising out of the rim, clear of the seating deck.
+            for(int n=0;n<3;n++) {
+                int u=side*(5+n*3), h=14+n%2*2, d=3+n*2;
+                fill(u-1,8,d-1,u+1,h,d+1,"orange_terracotta");
+                fill(u-1,11,d-2,u+1,h-1,d+2,trim);
+                fill(u-2,11,d-1,u+2,h-1,d+1,n==1 ? "yellow_terracotta" : "honeycomb_block");
+                fill(u,h+1,d,u,h+2,d,"bone_block");
+                fill(u-1,h+3,d,u+1,h+3,d,"bone_block");
+            }
+        }
+        fill(-3,7,-1,3,10,2,base);
+        model(id+"_mascot",0,11,0);
+    }
+}
