@@ -10,13 +10,13 @@ import net.kyori.adventure.key.Key;
 import org.bukkit.entity.Mannequin;
 import org.bukkit.profile.PlayerTextures;
 
-/** All Paper skin-patch references live behind the optional apply call. */
-final class NpcSkins {
+/** All Paper skin-patch references live behind the optional apply call. Also used by the cinematic crowd and host. */
+public final class NpcSkins {
     private static final Set<String> SLIM = Set.of("staff_2", "waiter_2", "bartender_1", "dj_1",
             "artist_2", "parent_2", "teen_2", "teen_4", "kid_2", "bulbuc", "ladita", "opa");
     private static boolean warned;
 
-    static String choose(String role, String id) {
+    public static String choose(String role, String id) {
         int n = id.hashCode();
         return switch (role.toLowerCase(Locale.ROOT).replaceFirst("[-_]?[0-9]+$", "")) {
             case "security", "chef", "lifeguard", "coach", "dj", "bartender" ->
@@ -35,11 +35,11 @@ final class NpcSkins {
         };
     }
 
-    static boolean slim(String skin) {
+    public static boolean slim(String skin) {
         return SLIM.contains(skin.substring(skin.lastIndexOf('/') + 1));
     }
 
-    static void apply(Mannequin npc, LifeSpec.Npc spec, Logger log) {
+    public static void apply(Mannequin npc, LifeSpec.Npc spec, Logger log) {
         try {
             String texture = spec.skin().contains(":") ? spec.skin() : "nibiru:entity/npc/" + spec.skin();
             npc.setProfile(ResolvableProfile.resolvableProfile()

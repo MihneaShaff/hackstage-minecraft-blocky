@@ -62,7 +62,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "shows/concert-demo.yml",
             "shows/mega-demo.yml",
             "shows/main-stage-demo.yml",
-            "shows/pyro-demo.yml");
+            "shows/pyro-demo.yml",
+            "cinematics/presentation.yml");
 
     private ZoneId timezone;
     private JsonlAnalyticsService analytics;
@@ -83,6 +84,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private LifeService life;
     private HypePlayService hypePlay;
     private ActivationService activations;
+    private ro.nibiru.events.cinematic.CinematicService cinematics;
     private EventsCommand command;
     private String coreStatus = "independent (fara NibiruCore)";
     /** Runs after every reload; the NibiruCore module uses it to re-apply the core: section. */
@@ -133,6 +135,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
         activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
         ScreenCue.register(shows, screens);
+        cinematics = new ro.nibiru.events.cinematic.CinematicService(this);
 
         BuiltinEffects.registerAll(fixtures.shots(), effects);
         BuiltinCues.registerAll(shows, effects, getLogger());
@@ -153,6 +156,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         getServer().getPluginManager().registerEvents(life, this);
         getServer().getPluginManager().registerEvents(activations, this);
         getServer().getPluginManager().registerEvents(pointsHud, this);
+        getServer().getPluginManager().registerEvents(cinematics, this);
+        cinematics.start();
         screens.start();
         life.start();
         activations.start();
@@ -245,6 +250,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         return activations;
     }
 
+    public ro.nibiru.events.cinematic.CinematicService cinematics() {
+        return cinematics;
+    }
+
     /** What the LED screens read from the rest of the plugin: brands, the next event, the clock. */
     private Slides.Context screenContext() {
         var playback = new StagePlayback(this);
@@ -291,6 +300,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     @Override
     public void onDisable() {
         NibiruEvents.unregister();
+        if (cinematics != null) {
+            cinematics.shutdown(); // first: viewers get their game mode and position back while everything still runs
+        }
         if (events != null) {
             events.shutdown();
         }
@@ -369,6 +381,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         activations.load(activationsYaml, new File(data, "data/activation-plays.yml"));
         life.load(new File(data, "life.yml"), new File(data, "data/life-seen.yml"));
         screens.load(new File(data, "screens.yml"), new File(data, "data/screen-maps.yml"));
+        cinematics.load(new File(data, "cinematics"));
     }
 
     public void setAfterReload(Runnable hook) {

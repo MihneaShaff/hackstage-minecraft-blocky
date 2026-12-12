@@ -30,7 +30,12 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nibiru` because Nibir
 | `/ne stage status` | admin | Shows progress, backup availability and active stage models. |
 | `/ne stage respawn` | admin | Recreates the built stage's displays without editing blocks. |
 | `/ne tracks` | admin | Lists the tracks in `tracks.yml` with BPM and sections ([MUSIC-SYNC.md](MUSIC-SYNC.md)). |
-| `/ne reload` | admin | Stops active shows and FX. Reloads `config.yml`, brands, zones, fixtures, presets, stage layout, tracks, shows, campaigns and events. Recreates fixture bodies and built stage displays. |
+| `/ne cinematic play <id> [player]` | admin | Plays a [cinematic tour](CINEMATIC.md) for you or an online player (spectator camera; SHIFT stops it). |
+| `/ne cinematic stop [player]` | admin | Stops a cinematic and restores game mode, position and flight. |
+| `/ne cinematic list` | admin | Cinematics with shots, length and missing anchors, plus files that failed to load. |
+| `/ne cinematic shot <id> <n>` | admin | Plays only shot `n` (from 1), to check or re-record it. |
+| `/ne cinematic here [anchor\|cinematic]` | admin, player | Prints a keyframe line for where you look, relative to the nearest anchor. Click to copy. |
+| `/ne reload` | admin | Stops active shows and FX. Reloads `config.yml`, brands, zones, fixtures, presets, stage layout, tracks, shows, campaigns, events and cinematics (running cinematics stop and viewers are restored). Recreates fixture bodies and built stage displays. |
 
 Every new command goes in this table, in the same commit.
 
