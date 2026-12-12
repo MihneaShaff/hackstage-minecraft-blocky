@@ -15,7 +15,7 @@ import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 public final class VenueService implements Listener {
-    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool","arena","market","fences","beraria");
+    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool","arena","market","fences","beraria","trampoline");
     private final Map<String, LandmarkShow> shows=new HashMap<>();
     private final NibiruEventsPlugin plugin;
     private final FixtureModels models;
@@ -25,6 +25,7 @@ public final class VenueService implements Listener {
     private final Vip vip=new Vip();
     private final ZipRides rides;
     private final Beraria beraria;
+    private final Trampolines trampolines;
     private World world;
     private int ticks;
 
@@ -33,7 +34,8 @@ public final class VenueService implements Listener {
         this.models=models;
         rides=new ZipRides(plugin,models);
         beraria=new Beraria(plugin);
-        for (Listener listener : List.of(this,vip,rides,beraria)) Bukkit.getPluginManager().registerEvents(listener,plugin);
+        trampolines=new Trampolines(plugin);
+        for (Listener listener : List.of(this,vip,rides,beraria,trampolines)) Bukkit.getPluginManager().registerEvents(listener,plugin);
         Bukkit.getScheduler().runTaskTimer(plugin,this::tick,1,1);
     }
 
@@ -90,6 +92,7 @@ public final class VenueService implements Listener {
         if (name.equals("market") || name.equals("fences")) return;
         if (name.equals("central")) plugin.fixtures().centralBuilt(true);
         if (name.equals("beraria")) beraria.open(world);
+        if (name.equals("trampoline")) trampolines.open(world);
         var config=YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(),"venue-staff.yml"));
         // An older server copy without this venue's crew falls back to the sections shipped in the jar.
         if (config.getKeys(false).stream().noneMatch(id -> id.startsWith(name+"-"))) {
@@ -121,6 +124,7 @@ public final class VenueService implements Listener {
         if (show!=null) show.close();
         if (name.equals("ziplines")) rides.close();
         if (name.equals("beraria")) beraria.close();
+        if (name.equals("trampoline")) trampolines.close();
         plugin.life().closeVenue(name);
         for (var piece : plan.pieces) models.remove(key(name,piece));
         for (var stop : plan.stops) {
@@ -142,6 +146,7 @@ public final class VenueService implements Listener {
         });
         rides.tick();
         if (live.containsKey("beraria")) beraria.tick();
+        if (live.containsKey("trampoline")) trampolines.tick();
         if (ticks%5!=0) return;
         for (String name : List.of("market","fences")) {
             var layout=live.get(name);

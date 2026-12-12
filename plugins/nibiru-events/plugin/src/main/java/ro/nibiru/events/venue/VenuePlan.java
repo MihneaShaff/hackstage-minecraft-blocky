@@ -41,6 +41,7 @@ final class VenuePlan {
             case "vip" -> DECKS.forEach(this::deck);
             case "ziplines" -> Cable.LINES.forEach(this::towers);
             case "beraria" -> new BerariaPlan(this).build();
+            case "trampoline" -> new TrampolinePlan(this).build();
             default -> throw new IllegalArgumentException(name);
         }
     }

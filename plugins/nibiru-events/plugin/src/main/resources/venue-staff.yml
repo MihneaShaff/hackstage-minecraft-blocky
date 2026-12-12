@@ -209,3 +209,18 @@ beraria-guests:
       - {at: 18s, npc: masa-9, say: "Hai la dans!", anim: clap}
       - {at: 18.5s, npc: masa-10, anim: clap}
       - {at: 21s, npc: masa-11, anim: swing, sound: "minecraft:block.glass.hit"}
+
+trampoline-crew:
+  center: trampoline
+  at: [96.5, 80, 43.5, 0]
+  view-distance: 48
+  npcs:
+    instructor: {skin: staff_2, model: slim, offset: [0, 0, 0], path: [[4, 0, 0]], look-at: [0, 1.6, -4], name: "<aqua>Instructor</aqua>", show-name: true,
+                 talk: ["Urca pe saltea si lasa-te sa sari!", "Fiecare saritura e mai sus. SHIFT ca sa te opresti.", "Treci prin toate cele 6 inele si iei puncte!"]}
+    copil: {skin: teen_2, model: slim, offset: [-7, 0, 0], look-at: [-7, 8, -4]}
+  scene:
+    every: 14s
+    beats:
+      - {at: 0s, npc: instructor, anim: wave, say: "Inelul roz e usor. Cel mov e sus de tot!"}
+      - {at: 6s, npc: copil, anim: jump, say: "Am ajuns la inelul auriu!"}
+      - {at: 10s, npc: instructor, anim: clap}

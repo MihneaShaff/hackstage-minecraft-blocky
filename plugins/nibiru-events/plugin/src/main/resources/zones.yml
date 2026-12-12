@@ -118,3 +118,4 @@ anchors:
   # Beraria (/ne beraria build): fata scenei mici, cu fata spre public (est), si fata barului de limonada (spre sud).
   beraria_stage: {world: world, x: -277.5, y: 80, z: -144.5, yaw: -90, pitch: 0}
   beraria_bars: {world: world, x: -247.5, y: 80, z: -170.5, yaw: 0, pitch: 0}
+  trampoline: {world: world, x: 96.5, y: 80, z: 43.5, yaw: 0, pitch: 0}   # aleea dintre randurile de trambuline

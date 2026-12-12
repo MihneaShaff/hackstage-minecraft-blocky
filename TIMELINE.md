@@ -83,6 +83,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 23:27 — Black crew tunnel removed
 - The black tunnel from FOH to the runway is gone. The technical corridor is open again and fenced like the pit: iron bars on both sides, lights every 8 blocks, a gate at FOH and one at the pit. The stage wings stay.
 
+### 23:44 — New trampoline park in Hype Play (0.7.7)
+- The old slime squares are gone. There are now **6 real round trampolines** in 6 colours, with a black mat, padded rim and legs.
+- **You bounce higher with every jump** (6 levels, up to about 11 blocks). SHIFT when you land stops you. No fall damage.
+- **A glowing ring floats over each trampoline**, each one higher. Go up through all 6 within 2 minutes for 3 points (once a day). The first ring of the day gives 1 point.
+- A soft-play floor, a padded wall with two entrances, lights, a rules board, an instructor who explains the game and a kid cheering.
+- `main` on GitHub now has everything from the feature branch, including the new README.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
