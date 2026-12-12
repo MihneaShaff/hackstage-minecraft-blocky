@@ -13,6 +13,8 @@ import com.sk89q.worldedit.function.operation.Operations;
 import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.regions.CuboidRegion;
 import com.sk89q.worldedit.session.ClipboardHolder;
+import ro.nibiru.core.gen.site.Connect;
+import ro.nibiru.core.gen.site.VoxelBuffer;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -46,8 +48,11 @@ final class StructureService {
         BlockArrayClipboard clipboard = new BlockArrayClipboard(region);
         clipboard.setOrigin(BlockVector3.ZERO);
         java.util.Map<String, com.sk89q.worldedit.world.block.BlockState> states = new java.util.HashMap<>();
-        c.forEach((x, h, d, id) -> clipboard.setBlock(BlockVector3.at(-x, h, -d),
-                states.computeIfAbsent(id, k -> BukkitAdapter.adapt(Bukkit.createBlockData(k)))));
+        VoxelBuffer world = new VoxelBuffer();
+        c.forEach((x, h, d, id) -> world.set(-x, h, -d, id));
+        Connect.apply(world);
+        world.forEach((x, y, z, id) -> clipboard.setBlock(BlockVector3.at(x, y, z),
+                states.computeIfAbsent(world.palette().get(id), k -> BukkitAdapter.adapt(Bukkit.createBlockData(k)))));
         return clipboard;
     }
 
