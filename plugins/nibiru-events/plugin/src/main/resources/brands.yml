@@ -16,16 +16,16 @@ brands:
   # Numele se pot schimba oricand aici; organizatorii decid varianta finala.
   demo-bulbuc:
     name: "Bulbuc Cola"
-    color: "#e8484f"
+    color: "#24dbbe"
   demo-transilvampira:
     name: "Banca Transilvampira"
-    color: "#f5b014"
+    color: "#b28aff"
   demo-emagie:
     name: "eMagie"
-    color: "#43a0ff"
+    color: "#ffa25e"
   demo-ladita:
-    name: "Lădița"
-    color: "#ffd05a"
+    name: "Ladita"
+    color: "#b4de52"
   demo-opa:
     name: "OPA!"
-    color: "#3fd18a"
+    color: "#ff71b6"

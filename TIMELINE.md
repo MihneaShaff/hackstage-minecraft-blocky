@@ -6,6 +6,17 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 18:23 — Real-looking NPCs, brands with logos, Hype Play with games inside, no diacritics 🎮
+- **Speech bubbles fixed:** one bubble per NPC (the new line replaces the old one), short lines over 2–3 rows, and bubbles of NPCs that stand close together no longer overlap.
+- **All NPCs have human skins:** 25 original skins for 51 characters (staff, waiters, bartender, security, DJ, artists, families, teens; promoters in t-shirts in their brand's colours). Preview: [docs/img/npc/cast.png](docs/img/npc/cast.png).
+- **Brands:**
+  - an original logo for each of the 5 fictional brands;
+  - animated screens that can be seen from both sides (logo, the game, "play for points", BRAVO! on a win);
+  - each brand has its own booth model. Preview: [docs/img/brand-loops.png](docs/img/brand-loops.png).
+- **Hype Play has games inside, like at a real festival:**
+  - arcade (reflex, memory, high score), a claw machine, table football for 2, a dance pad on the beat, a photo booth, VR seats, a console corner, basketball and a prize counter;
+  - points with daily limits and a daily top 3. Layout: [docs/HYPE-PLAY.md](docs/HYPE-PLAY.md).
+- **No more diacritics** in the texts players see in our plugin. The strings with diacritics from ey's plugins are listed for ey in [docs/EY-DIACRITICS.md](docs/EY-DIACRITICS.md).
 ### 18:14 — The big main stage: more screens, more lights, Front of House, crew corridor and runway 🎪
 - **The stage is about 1.5× bigger:** 149 blocks wide and 44 high, with 4 towers of stacked LED screens, NIBIRU portals in the middle, speaker hangs and 3 layers of depth. Preview: [front](docs/img/stage/front.png), [from above](docs/img/stage/top.png).
 - **Many more screens**, with our own animations (palms and sunset, a planet, an equaliser, stars). Two big side screens show the artist, the track and the BPM.
