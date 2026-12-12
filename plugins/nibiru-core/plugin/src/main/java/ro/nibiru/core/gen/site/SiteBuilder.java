@@ -50,6 +50,7 @@ public final class SiteBuilder {
         Greenery.build(s, terrain);
         s.out.set(0, Draw.GROUND + 1, 0, "minecraft:bedrock"); // the world anchor stays at 0 80 0
         s.out.observer = null;
+        terrain.plant(s.out);
         Connect.apply(s.out);
         System.out.println("[nibiru] site: " + s.out.count() + " blocks, " + s.out.palette().size() + " states, "
                 + s.props.size() + " props in " + (System.currentTimeMillis() - t0) + " ms");

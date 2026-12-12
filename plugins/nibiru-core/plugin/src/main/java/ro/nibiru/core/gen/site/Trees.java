@@ -49,7 +49,7 @@ public final class Trees {
                 for (int dz = -R; dz <= R; dz++) {
                     double d = (dx * dx + dz * dz) / (rh * rh) + (dy * dy) / (rv * rv);
                     double edge = 0.75 + 0.45 * Noise.hash(seed, cx + dx, cy + dy, cz + dz);
-                    if (d <= edge && cy + dy > Draw.GROUND) o.set(cx + dx, cy + dy, cz + dz, leaves);
+                    if (d <= edge && cy + dy > Draw.GROUND && o.get(cx+dx,cy+dy,cz+dz) == null) o.set(cx + dx, cy + dy, cz + dz, leaves);
                 }
     }
 
@@ -66,6 +66,7 @@ public final class Trees {
         for (int i = 2; i < height; i++) {
             double r = (height - i) * 0.35 + (i % 2 == 0 ? 0.6 : 0);
             Draw.disc(o, x, base + i, z, r, m);
+            o.set(x,base+i,z,"minecraft:spruce_log");
         }
         o.set(x, base + height, z, "minecraft:spruce_leaves[persistent=true]");
     }
@@ -81,10 +82,14 @@ public final class Trees {
         double tx = x, tz = z;
         for (int i = 0; i < height; i++) {
             double t = (double) i / height;
+            int lastX = (int)Math.round(tx), lastZ = (int)Math.round(tz);
             tx = x + Math.cos(a) * lean * t * t;
             tz = z + Math.sin(a) * lean * t * t;
             String trunk = i < height - 2 ? "minecraft:stripped_jungle_wood" : "minecraft:jungle_wood";
-            o.set((int) Math.round(tx), base + i, (int) Math.round(tz), trunk);
+            int nextX = (int)Math.round(tx), nextZ = (int)Math.round(tz);
+            o.set(lastX,base+i,lastZ,trunk);
+            o.set(nextX,base+i,lastZ,trunk);
+            o.set(nextX,base+i,nextZ,trunk);
         }
         int cx = (int) Math.round(tx), cy = base + height, cz = (int) Math.round(tz);
         o.set(cx, cy, cz, "minecraft:jungle_leaves[persistent=true]");

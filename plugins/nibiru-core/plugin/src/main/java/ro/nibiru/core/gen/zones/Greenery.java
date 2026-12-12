@@ -30,17 +30,27 @@ public final class Greenery {
         for (int gx = MIN_X; gx <= MAX_X; gx += 6)
             for (int gz = MIN_Z; gz <= MAX_Z; gz += 6) {
                 int x = gx + (int) (Noise.hash(1, gx, gz) * 6), z = gz + (int) (Noise.hash(2, gx, gz) * 6);
-                if (!Terrain.inside(x, z) || t.at(x, z) != T.TREE) continue;
+                if (!Terrain.inside(x, z)) continue;
+                boolean shore = t.at(x,z) == T.BEACH && t.seaDist(x,z) > 10 && x < 280 && Noise.hash(33,x,z)<.18;
+                if (!shore && t.at(x, z) != T.TREE) continue;
                 if (s.isReserved(x, z, 4) || !clear(o, x, z, 3, 10)) continue;
+                VoxelBuffer tree = new VoxelBuffer();
                 double r = Noise.hash(3, x, z);
                 boolean coastal = x > 150;
                 long seed = x * 73856093L ^ z * 19349663L;
-                if (coastal && r < 0.6) Trees.palm(o, x, z, 9 + (int) (r * 8), Noise.hash(4, x, z) * 360, seed);
-                else if (r < 0.12) Trees.broadleaf(o, x, z, 0, Trees.Kind.BUSH, seed);
-                else if (r < 0.32) Trees.broadleaf(o, x, z, 7 + (int) (r * 10), Trees.Kind.BIRCH, seed);
-                else if (r < 0.45) Trees.broadleaf(o, x, z, 6 + (int) (r * 6), Trees.Kind.AZALEA, seed);
-                else if (r < 0.52) Trees.pine(o, x, z, 9 + (int) (r * 6), seed);
-                else Trees.broadleaf(o, x, z, 7 + (int) (r * 6), Trees.Kind.OAK, seed);
+                if (shore || coastal && r < 0.6) Trees.palm(tree, x, z, 9 + (int) (r * 8), Noise.hash(4, x, z) * 360, seed);
+                else if (r < 0.12) Trees.broadleaf(tree, x, z, 0, Trees.Kind.BUSH, seed);
+                else if (r < 0.32) Trees.broadleaf(tree, x, z, 7 + (int) (r * 10), Trees.Kind.BIRCH, seed);
+                else if (r < 0.45) Trees.broadleaf(tree, x, z, 6 + (int) (r * 6), Trees.Kind.AZALEA, seed);
+                else if (r < 0.52) Trees.pine(tree, x, z, 9 + (int) (r * 6), seed);
+                else Trees.broadleaf(tree, x, z, 7 + (int) (r * 6), Trees.Kind.OAK, seed);
+                boolean[] fits = {true};
+                tree.forEach((tx,y,tz,id) -> {
+                    if (!Terrain.inside(tx,tz) || !o.isEmpty(tx,y,tz)) fits[0] = false;
+                });
+                if (!fits[0]) continue;
+                s.object("tree " + x + "," + z);
+                tree.forEach((tx,y,tz,id) -> o.set(tx,y,tz,tree.palette().get(id)));
                 trees++;
             }
         // Lamps on path edges, ~13 m grid; benches beside every third lamp.
@@ -53,12 +63,30 @@ public final class Greenery {
                         if (Terrain.inside(x, z) && t.at(x, z) == T.PAVING && t.edgeDist(x, z) == 2 && nearGreen(t, x, z) && !s.isReserved(x, z, 1) && clear(o, x, z, 1, 5)) { bestX = x; bestZ = z; break; }
                     }
                 if (bestX == Integer.MIN_VALUE) continue;
-                Kit.lamp(o, bestX, bestZ, Noise.hash(5, bestX, bestZ) < 0.5);
+                s.object("lamp " + bestX + "," + bestZ);
+                Kit.lamp(o, bestX, bestZ, bestX < 100);
+                if (lamps % 3 == 0) verge(s,t,bestX,bestZ);
                 lamps++;
             }
+        s.object("anchor");
         Draw.disc(o, 0, Draw.GROUND, 0, 5, ro.nibiru.core.gen.tex.Palettes.PLAZA);       // spawn roundel around the anchor
         Draw.ring(o, 0, Draw.GROUND, 0, 4, 5, ro.nibiru.core.gen.tex.Palettes.INLAY);
         System.out.println("[nibiru] greenery: " + trees + " trees, " + lamps + " lamps");
+    }
+
+    /** Plant the landward edge only. Keep the curb and both walking lanes unobstructed. */
+    private static void verge(Site s, Terrain t, int x, int z) {
+        for (String face : new String[]{"north","south","west","east"}) {
+            int[] d = Kit.dir(face);
+            int bx = x+3*d[0], bz = z+3*d[1];
+            if (t.at(bx,bz) != T.LAWN || s.isReserved(bx,bz,3) || !clear(s.out,bx,bz,1,2)) continue;
+            for (int i = -2; i <= 2; i++) {
+                int px = bx+i*d[1], pz = bz+i*d[0];
+                if (t.at(px,pz) != T.LAWN || !s.out.isEmpty(px,Y,pz)) continue;
+                s.out.set(px,Y,pz,Math.abs(i)==1 ? "minecraft:flowering_azalea_leaves[persistent=true]" : "minecraft:azalea_leaves[persistent=true]");
+            }
+            break;
+        }
     }
 
     private static boolean nearGreen(Terrain t, int x, int z) {

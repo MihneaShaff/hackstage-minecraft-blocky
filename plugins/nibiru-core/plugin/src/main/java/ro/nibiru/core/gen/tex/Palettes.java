@@ -12,21 +12,21 @@ public final class Palettes {
     // ------------------------------------------------------------------ ground
     /** Promenade pavers: warm light grey + cream (real site: light grey pavers with a sand-coloured strip). */
     public static final Mix PAVING = Mix.of(
-            "smooth_stone", 60, "calcite", 40).clump(0.7, 4);
+            "smooth_stone", 65, "polished_diorite", 24, "calcite", 11).clump(0.96, 7);
     /** Darker triangular inlays and kerbs in the paving. */
     public static final Mix INLAY = Mix.of("polished_tuff", 60, "tuff_bricks", 25, "polished_andesite", 15).clump(0.3, 2);
     /** Plaza / feature paving (pale, slightly pink-warm). */
     public static final Mix PLAZA = Mix.of(
-            "smooth_quartz", 30, "calcite", 25, "white_terracotta", 15, "smooth_sandstone", 15, "polished_diorite", 15).clump(0.5, 3);
+            "smooth_quartz", 30, "calcite", 25, "white_terracotta", 15, "smooth_sandstone", 15, "polished_diorite", 15).clump(0.94, 5);
     public static final Mix LAWN = Mix.of("grass_block", 93, "moss_block", 7).clump(0.85, 9);
     public static final Mix TREE_FLOOR = Mix.of(
             "grass_block", 55, "podzol", 15, "coarse_dirt", 10, "rooted_dirt", 8, "moss_block", 12).clump(0.6, 3);
     public static final Mix MEADOW = Mix.of("grass_block", 84, "moss_block", 10, "coarse_dirt", 6).clump(0.7, 6);
-    public static final Mix BEACH = Mix.of("sand", 80, "sandstone", 10, "smooth_sandstone", 5, "white_concrete_powder", 5).clump(0.6, 4);
-    public static final Mix WET_SAND = Mix.of("sand", 55, "sandstone", 25, "gravel", 10, "smooth_sandstone", 10).clump(0.5, 3);
+    public static final Mix BEACH = Mix.of("sand", 80, "sandstone", 10, "smooth_sandstone", 5, "cut_sandstone", 5).clump(0.96, 8);
+    public static final Mix WET_SAND = Mix.of("sand", 55, "sandstone", 25, "gravel", 10, "smooth_sandstone", 10).clump(0.92, 6);
     public static final Mix SEABED = Mix.of("sand", 70, "gravel", 15, "clay", 10, "sandstone", 5).clump(0.6, 5);
     /** Worn centre of wide walkways (darker clusters). */
-    public static final Mix PAVING_WORN = Mix.of("smooth_stone", 50, "light_gray_concrete", 30, "polished_andesite", 20).clump(0.9, 5);
+    public static final Mix PAVING_WORN = Mix.of("smooth_stone", 55, "polished_andesite", 25, "polished_diorite", 20).clump(0.9, 5);
     /** Edge band on the lawn side of a path (grass cannot spread back onto coarse dirt). */
     public static final Mix LAWN_EDGE = Mix.of("grass_block", 50, "coarse_dirt", 30, "rooted_dirt", 20).clump(0.3, 2);
     public static final Mix DEEP_BED = Mix.of("gravel", 40, "sand", 25, "clay", 25, "mud", 10).clump(0.6, 5);

@@ -155,6 +155,25 @@ public final class Terrain {
             "allium", "pink_tulip", "white_tulip", "lily_of_the_valley"};
     private static final String[] FACING = {"north", "east", "south", "west"};
 
+    // Keep vegetation separate from the substrate. A later plaza may replace
+    // soil and an object may occupy just the upper half of a tall plant.
+    private final VoxelBuffer shoots = new VoxelBuffer();
+
+    public void plant(VoxelBuffer out) {
+        shoots.forEach((x,y,z,id) -> {
+            if (y != GROUND+1 || !out.isEmpty(x,y,z) || !out.isEmpty(x,y+1,z)) return;
+            String floor = out.get(x,GROUND,z);
+            if (floor == null) return;
+            String b = shoots.palette().get(id);
+            if (at(x,z) == T.BEACH) {
+                if (!floor.equals("minecraft:sand")) return;
+            } else if (!floor.equals("minecraft:grass_block") && !floor.equals("minecraft:moss_block")
+                    && !floor.endsWith("dirt") && !floor.endsWith("podzol")) return;
+            out.set(x,y,z,b);
+            out.set(x,y+1,z,shoots.get(x,y+1,z));
+        });
+    }
+
     public void paint(Out o) {
         for (int z = MIN_Z; z <= MAX_Z; z++)
             for (int x = MIN_X; x <= MAX_X; x++) column(o, x, z);
@@ -173,6 +192,10 @@ public final class Terrain {
             case PAVING -> {
                 o.set(x, GROUND - 1, z, Palettes.SUB_STONE);
                 if (ed == 1 && neighbourGroup(x, z, 1)) o.set(x, GROUND, z, KERB);
+                else if (ed == 2 && neighbourGroupAtTwo(x,z)) {
+                    boolean stud = Math.floorMod(x+z,12) == 0;
+                    o.set(x,GROUND,z,stud ? "minecraft:ochre_froglight" : "minecraft:cut_sandstone");
+                }
                 else if (ed >= 6 && Noise.value(91, x, z, 13) > 0.72) o.set(x, GROUND, z, Palettes.PAVING_WORN);
                 else o.set(x, GROUND, z, Palettes.PAVING);
             }
@@ -180,14 +203,14 @@ public final class Terrain {
                 o.set(x, GROUND - 1, z, Palettes.SUB_DIRT);
                 boolean pathEdge = ed <= 2 && neighbourGroup(x, z, 0);
                 o.set(x, GROUND, z, pathEdge ? Palettes.LAWN_EDGE : t == T.OUTSIDE ? Palettes.MEADOW : Palettes.LAWN);
-                if (!pathEdge) plants(o, x, z, t == T.OUTSIDE ? 1.6 : 1.0);
+                if (!pathEdge) plants(shoots, x, z, t == T.OUTSIDE ? 1.6 : 1.0);
             }
             case TREE -> {
                 o.set(x, GROUND - 1, z, Palettes.SUB_DIRT);
                 o.set(x, GROUND, z, Palettes.TREE_FLOOR);
-                if (r < 0.18) o.set(x, GROUND + 1, z, "minecraft:leaf_litter[facing=" + FACING[(int) (r * 100) % 4]
+                if (r < 0.18) shoots.set(x, GROUND + 1, z, "minecraft:leaf_litter[facing=" + FACING[(int) (r * 100) % 4]
                         + ",segment_amount=" + (1 + (int) (r * 40) % 4) + "]");
-                else if (r < 0.26) o.set(x, GROUND + 1, z, "minecraft:fern");
+                else if (r < 0.26) shoots.set(x, GROUND + 1, z, "minecraft:fern");
             }
             case BEACH -> beach(o, x, z, r);
             case SEA -> sea(o, x, z, r);
@@ -199,6 +222,11 @@ public final class Terrain {
     /** True if any 4-neighbour belongs to class group {@code g}. */
     private boolean neighbourGroup(int x, int z, int g) {
         return group(at(x + 1, z)) == g || group(at(x - 1, z)) == g || group(at(x, z + 1)) == g || group(at(x, z - 1)) == g;
+    }
+
+    private boolean neighbourGroupAtTwo(int x, int z) {
+        for (int d = 0; d < 4; d++) if (group(at(x + 2*Connect.DX[d], z + 2*Connect.DZ[d])) == 1) return true;
+        return false;
     }
 
     private void plants(Out o, int x, int z, double density) {
@@ -224,23 +252,32 @@ public final class Terrain {
         o.set(x, top, z, sd <= 4 ? Palettes.WET_SAND : Palettes.BEACH);
         if (top < GROUND) o.set(x, GROUND, z, VoxelBuffer.AIR);
         if (sd > 8 && Noise.value(311, x, z, 7) > 0.66 && r < 0.3) {
-            String p = r < 0.1 ? "minecraft:short_dry_grass" : r < 0.17 ? "minecraft:dead_bush" : r < 0.24 ? "minecraft:bush" : null;
-            if (p != null) o.set(x, top + 1, z, p);
+            String p = r < 0.1 ? "minecraft:short_dry_grass" : r < 0.17 ? "minecraft:dead_bush" : null;
+            if (p != null) shoots.set(x, top + 1, z, p);
             else {
-                o.set(x, top + 1, z, "minecraft:tall_dry_grass");
+                shoots.set(x, top + 1, z, "minecraft:tall_dry_grass");
             }
         }
     }
 
+    private static int depth(int x, int z, int distance) {
+        double shelf = Math.min(1, distance / 16.0) * (Noise.fbm(32,x,z,21)-.5)*5;
+        return Math.max(1, Math.min(9, 1 + (int)(distance / 3.0 + shelf)));
+    }
+
     private void sea(Out o, int x, int z, double r) {
         int d = seaDist(x, z);
-        int depth = Math.min(1 + d / 3, 9);
+        int depth = depth(x,z,d);
         int bed = SEA_LEVEL - depth;
         o.set(x, bed - 1, z, "minecraft:stone");
         o.set(x, bed, z, depth > 4 ? Palettes.DEEP_BED : Palettes.SEABED);
         for (int y = bed + 1; y <= SEA_LEVEL; y++) o.set(x, y, z, "minecraft:water");
         for (int y = SEA_LEVEL + 1; y <= GROUND + 2; y++) o.set(x, y, z, VoxelBuffer.AIR); // clean re-pastes
-        if (depth >= 2 && depth <= 4 && Noise.value(612, x, z, 5) > 0.6 && r < 0.5) {
+        if (depth >= 3 && depth <= 6 && Noise.fbm(918,x,z,9) > .72) {
+            o.set(x,bed,z,"minecraft:prismarine");
+            o.set(x,bed+1,z,r < .09 ? "minecraft:sea_lantern" : "minecraft:dark_prismarine");
+            if (r > .78) o.set(x,bed+2,z,"minecraft:sea_pickle[pickles=3,waterlogged=true]");
+        } else if (depth >= 2 && depth <= 4 && Noise.value(612, x, z, 5) > 0.6 && r < 0.5) {
             o.set(x, bed + 1, z, "minecraft:seagrass");
         } else if (depth > 5 && Noise.value(613, x, z, 6) > 0.7 && r < 0.4) {
             int len = 2 + (int) (r * 10) % (depth - 2);
@@ -263,7 +300,7 @@ public final class Terrain {
 
     private void skirtColumn(Out o, int x, int z) {
         T t = at(x, z);
-        int top = t == T.SEA ? SEA_LEVEL - Math.min(1 + seaDist(x, z) / 3, 9) - 2 : GROUND - 2;
+        int top = t == T.SEA ? SEA_LEVEL - depth(x,z,seaDist(x,z)) - 2 : GROUND - 2;
         if (t == T.SEA) {
             // Glass wall keeps the sea in (the edge of the diorama aquarium).
             for (int y = top + 2; y <= SEA_LEVEL; y++) o.set(x, y, z, "minecraft:light_blue_stained_glass");
