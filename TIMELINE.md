@@ -6,6 +6,20 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 11:30 — Beach, Please! main stage, first version, built on the server 🏗️
+- A generator in NibiruCore (`/nibiru gen mainstage`) builds the stage from the measurements in the render: **191 × 229 × 30 blocks, 76,806 blocks placed in 1.4 seconds**.
+- Includes: the green-and-black stage with stepped truss towers (peaks at 28 m), 4 screens, speakers, a catwalk + B-stage, the FOH tower, 5 delay towers, barriers, the lawn with the roundel and paths, the VIP side decks, the service yard with tents.
+- Placement: the front of the stage at **0 80 120**, facing spawn (spawn is in the middle of the audience).
+- It's also saved as a schematic (`nibiru-mainstage.schem`), so anyone can move it with WorldEdit; the area was backed up before placement.
+- Previews: [front](references/renders/mainstage-v1-front.png) · [from above](references/renders/mainstage-v1-top.png)
+
+![Main stage v1 — front view](references/renders/mainstage-v1-front.png)
+
+### 11:25 — FastAsyncWorldEdit back on 26.4
+- The team replaced WorldEdit with FastAsyncWorldEdit, but the uploaded version didn't support 26.4 and the server crashed on restart.
+- Fix: installed the FAWE build with 26.4 support (from the official update still in review). The server is back up, FAWE works.
+- Two players were added to the whitelist.
+
 ### 11:05 — Render described: the main stage has dimensions 📐
 - Astra 6.3 watched the video and wrote the builder's reference → [`references/nibiru-render/DESCRIPTION.md`](references/nibiru-render/DESCRIPTION.md).
 - **Beach, Please! main stage** (likely; there's no visible sign in the clip): about **96 m wide × 24 m deep × 28 m tall**, green-and-black base, stepped truss towers (tallest ~28 m at 20 m from center), 4 vertical screens, a catwalk down to a B-stage, the FOH tower ~45 m in front, a lawn ~180 × 170 m up to the Ferris wheel.
