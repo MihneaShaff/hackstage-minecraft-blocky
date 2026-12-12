@@ -29,3 +29,20 @@ playlist:
 ```
 
 [brands.json](../layouts/brands.json) uses absolute block centres and yaw. The north row reads west to east in table order, then the south row reads west to east. Each `<id>.door` faces in, `.desk` is the promoter, `.queue.1` through `.queue.4` run from the counter to the back of the line, `.play` faces the rear wall, `.screen` is the centre of its bottom row facing the audience and `.photo` looks out. Boxes are inclusive. `.play` reserves 9 x 9 x 5 clear blocks. The two rows open into the same pedestrian square.
+
+## Building the square
+
+Use `/nebuniru gen brands paste` once in the resort world. Its fixed origin is 172 80 336, including when a sender supplies coordinates, so the paste stays on the assigned plot. WorldEdit saves a timestamped backup. Use `/nebuniru gen brands` for the schematic only. A second paste skips air and cannot remove old construction. Restore the backup before replacing a changed structure.
+
+The pavement runs right to the four boundaries. Follow the cyan lanes past the umbrellas to the illuminated central drum. Bulbuc has glass tasting tanks beneath a suspended burst of cola. The bank's four spires frame a toothed vault with a gold reserve under the windows.
+
+### Rehearsal
+
+From the repository root, export the actual canvas on the test host, then check it locally. The checker accepts an optional count of completed pavilions for incremental work.
+
+```sh
+tools/rt sh 'g=plugins/nibiru-core/plugin/src/main/java/ro/nibiru/core/gen; mkdir -p /tmp/bp build && javac -d /tmp/bp "$g"/Canvas.java "$g"/resort/brands/*.java tools/BrandDump.java && java -cp /tmp/bp BrandDump > build/plaza.tsv'
+python3 tools/preview_brands.py
+```
+
+The check floods the plot from its north boundary at standing height, verifies floor coverage and all door, queue, promoter, play and portrait routes, then checks the 405 free cells per court and the backing and clearance of all six frame positions. The offline render omits models and approximates glass as solid.

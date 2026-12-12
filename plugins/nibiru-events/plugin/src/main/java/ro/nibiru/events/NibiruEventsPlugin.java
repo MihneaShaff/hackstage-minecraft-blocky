@@ -173,7 +173,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         }
         try (var index = getTextResource("screens/plaza/files.txt")) {
             if (index != null) {
-                for (String file : index.lines().toList()) {
+                for (String file : new java.io.BufferedReader(index).lines().toList()) {
                     String path = "screens/" + file;
                     if (!new File(getDataFolder(), path).exists()) saveResource(path, false);
                 }
