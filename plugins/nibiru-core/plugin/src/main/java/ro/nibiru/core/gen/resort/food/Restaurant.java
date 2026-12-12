@@ -46,6 +46,7 @@ final class Restaurant {
         switch(id) {
             case "minedonalds" -> arches();
             case "kmc" -> bucket();
+            case "burger_king_kong" -> jungle();
         }
     }
 
@@ -53,6 +54,7 @@ final class Restaurant {
         int edge = min(d,26-d);
         return switch(id) {
             case "kmc" -> min(14,8+edge);
+            case "burger_king_kong" -> min(15,10+edge);
             default -> min(14,12+edge);
         };
     }
@@ -304,5 +306,37 @@ final class Restaurant {
         }
         fill(-3,7,-1,3,10,2,base);
         model(id+"_mascot",0,11,0);
+    }
+
+    void jungle() {
+        // Castle towers, banana leaf sunshades and the king's observation balcony.
+        for(int side:new int[]{-1,1}) {
+            for(int d:new int[]{3,23}) {
+                int u=side*13;
+                for(int h=0;h<=13;h++) {
+                    int r=h==5 || h==11 ? 3 : 2;
+                    for(int i=-r;i<=r;i++) for(int j=-r;j<=r;j++) {
+                        if(abs(i)+abs(j)>r+1 || max(abs(i),abs(j))<r) continue;
+                        if(h==13 && (i+j)%2==0) continue;
+                        p(u+i,h,d+j,h==11 || h==13 ? GOLD : h%5==0 ? trim :
+                                h%4==0 && (i+j)%2==0 ? L : h<6 ? "jungle_planks" : base);
+                    }
+                }
+                fill(u,12,d,u,15,d,"jungle_wood");
+                for(int i=-3;i<=3;i++) for(int j=-3;j<=3;j++) if(abs(i*j)<=2)
+                    p(u+i,17-max(abs(i),abs(j))/2,d+j,"jungle_leaves[persistent=true]");
+            }
+            for(int d=7;d<=19;d+=3) {
+                int u=side*15;
+                fill(u,7,d,u,10,d,"jungle_fence");
+                fill(u-2,11,d,u+2,11,d+1,"jungle_leaves[persistent=true]");
+                p(u,12,d,L);
+                fill(u,3,d,u,4,d,"flowering_azalea_leaves[persistent=true]");
+            }
+        }
+        fill(-5,7,0,5,9,5,"jungle_planks");
+        fill(-6,10,-1,6,10,6,GOLD);
+        for(int u=-5;u<=5;u+=2) p(u,9,-1,L);
+        model(id+"_mascot",0,11,2);
     }
 }

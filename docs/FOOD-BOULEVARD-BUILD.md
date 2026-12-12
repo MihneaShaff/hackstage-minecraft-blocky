@@ -12,3 +12,4 @@ Each restaurant has three kiosks, four indoor tables, four on the street terrace
 | --- | --- |
 | 10 278 | MineDonalds, double gold arch and pixel face |
 | 10 330 | KMC, striped octagonal chicken tub with orange handles |
+| -30 278 | Burger King Kong, four palm turrets and a crowned gorilla |

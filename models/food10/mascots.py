@@ -34,5 +34,30 @@ def sculpt(key,m,c):
             c(side*61-17,20,-11,34,14,26,"white",rotation=(0,0,side*22.5))
             c(side*40-6,32,-35,12,21,3,"main")
             c(side*24-11,54,-34,22,4,2,"cocoa",rotation=(0,0,side*10))
+    elif key=="burger_king_kong":
+        # Waving monarch with a five-point crown and little milk teeth.
+        c(-62,0,-36,124,96,72,"cocoa")
+        c(-39,3,-40,78,66,4,"biscuit")
+        c(-58,73,-46,116,100,92,"cola")
+        for side in (-1,1):
+            c(side*63-12,106,-19,24,40,38,"cocoa")
+            c(side*65-8,112,-21,16,27,2,"biscuit")
+            c(side*28-24,112,-49,48,38,3,"biscuit")
+            c(side*27-20,146,-54,40,10,6,"cocoa",rotation=(0,0,side*12))
+            c(side*76-16,38,-30,32,55,60,"cola")
+            c(side*72-17,0,-49,34,41,71,"cocoa")
+            c(side*29-18,0,-66,36,23,26,"cola")
+        eyes(119,-49,27)
+        c(-39,76,-65,78,36,19,"biscuit")
+        c(-22,99,-71,44,16,6,"cola")
+        for x in (-15,6):
+            c(x,103,-73,9,6,2,"ink")
+        c(-24,81,-68,48,12,3,"ink")
+        c(-19,87,-69,38,6,1,"white")
+        c(-9,81,-69,18,4,1,"pink")
+        c(-55,173,-42,110,15,84,"gold")
+        for i in range(-2,3):
+            c(i*22-9,188,-40,18,24-abs(i)*4,80,"gold")
+            c(i*22-6,177,-44,12,12,2,"red" if i%2 else "cyan",rotation=(0,0,45))
     else:
         raise ValueError(key)

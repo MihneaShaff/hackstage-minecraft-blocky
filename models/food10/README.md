@@ -17,3 +17,7 @@ Run `python3 models/food10/make.py` after exporting the layout and installing th
 | kmc_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
 | food_kiosk_kmc | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
 | kmc_mascot | 9.75 × 5.69 × 5.25 | 22 | 1 | – | rooftop |
+| burger_king_kong_sign | 11.12 × 2.88 × 0.50 | 17 | 1 | – | fascia |
+| burger_king_kong_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
+| food_kiosk_burger_king_kong | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
+| burger_king_kong_mascot | 11.50 × 13.25 × 7.44 | 43 | 1 | – | rooftop |

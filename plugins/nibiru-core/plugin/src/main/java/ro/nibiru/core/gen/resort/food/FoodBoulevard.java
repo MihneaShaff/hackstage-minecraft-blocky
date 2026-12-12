@@ -51,6 +51,7 @@ public final class FoodBoulevard {
         Street.build(this);
         new Restaurant(this,"minedonalds",10,278,-1,"red","yellow","mangrove").build();
         new Restaurant(this,"kmc",10,330,1,"red","white","birch").build();
+        new Restaurant(this,"burger_king_kong",-30,278,-1,"orange","brown","jungle").build();
     }
 
     public static Canvas build() { return new FoodBoulevard().canvas(); }
