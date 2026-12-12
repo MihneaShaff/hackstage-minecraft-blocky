@@ -20,7 +20,7 @@ import ro.nibiru.core.waypoint.WaypointStore;
 public final class NibiruCore extends JavaPlugin {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
-    public static final String PREFIX = "<gradient:#ff4fd8:#a05cff><b>NIBIRU</b></gradient> <dark_gray>»</dark_gray> ";
+    public static final String PREFIX = "<gradient:#ff4fd8:#a05cff><b>NEBUNIRU</b></gradient> <dark_gray>»</dark_gray> ";
 
     private WorldSetup worldSetup;
     private WaypointStore waypoints;

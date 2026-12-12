@@ -43,6 +43,8 @@ public final class Preview {
                 {"central-stage-beach", "140", "-230", "300", "-60"},
                 {"entrance-astronaut", "-343", "-285", "-280", "-220"},
                 {"domes-amphi-wreck", "40", "-70", "360", "180"},
+                {"billboard-north", "40", "-285", "262", "-240"},
+                {"watermelon-beach", "230", "-100", "330", "20"},
         };
         for (String[] w : views) {
             p8.oblique(new File(out, "zone-" + w[0] + ".png"), Integer.parseInt(w[1]), Integer.parseInt(w[2]), Integer.parseInt(w[3]), Integer.parseInt(w[4]));

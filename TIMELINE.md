@@ -6,6 +6,17 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 14:00 — Parody logos in-game, new attractions instead of parkour/spleef 🍉
+- At the team's request, the real names no longer appear in-game. Instead there are **caricatures of the logos**:
+  - **NEBUNIRU** ("nebun" = crazy): a 199 × 46 block billboard on the north meadow. It has the wide geometric wordmark with bouncing letters, a dripping "U" (melting in the heat), and a **planet mascot in sunglasses** with a huge grin. Under it: *"cel mai nebun loc de pe litoral"*.
+  - **PLAJĂ, TE ROG!**: the festival's green triangle turned into a **watermelon slice** (rind, red flesh, seeds), with white letters and a navy shadow like the original. It stands 62 blocks tall on stilts on the beach.
+  - Entrance arches: "NEBUNIRU / ORAȘUL FESTIVAL"; the arena reads "PLAJĂ, TE ROG!".
+- **Hype Play:** parkour and spleef removed. In their place:
+  - **Silent Disco**: a round light-up dance floor of colored glass over froglights, a DJ booth, speakers, and a headphone stand.
+  - **Selfie wall** with the mascot.
+- The logos are drawn as images (1 pixel = 1 block) → [`references/renders/site-v1.1/`](references/renders/site-v1.1/). Generator: [`tools/make_murals.py`](tools/make_murals.py).
+- **Core API v1** (the base for minigame modules: zones, points, brands, telemetry, resource pack) is ready for review in PR #1.
+
 ### 13:40 — ItemsAdder tested: it doesn't run on 26.4 yet; the server stays on 26.4 ⚙️
 - Goal: real custom textures and models (custom blocks, furniture, food items, logo murals).
 - Tried **ItemsAdder** (the Garden build, then **5.0.0-beta-9** + its new dependency **NativePackets**): both stop at startup on Paper 26.4, because their internal tables stop at 26.3.

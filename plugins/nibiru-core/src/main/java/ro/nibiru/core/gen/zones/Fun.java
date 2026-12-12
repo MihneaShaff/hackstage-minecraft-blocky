@@ -1,6 +1,9 @@
 package ro.nibiru.core.gen.zones;
 
+import java.awt.image.BufferedImage;
+
 import ro.nibiru.core.gen.site.Draw;
+import ro.nibiru.core.gen.site.Mural;
 import ro.nibiru.core.gen.site.Out;
 import ro.nibiru.core.gen.site.Prop;
 import ro.nibiru.core.gen.site.Site;
@@ -154,10 +157,10 @@ public final class Fun {
         o.set(72, Y + 11, 46, "minecraft:pearlescent_froglight[axis=y]");
         s.prop(Prop.text(72.5, Y + 14, 46.5, "<bold><light_purple>ARCADE</light_purple></bold>", 2.5f, 0, "VERTICAL"));
         trampolines(s, 92, 36);
-        spleef(s, 78, 82);
+        silentDisco(s, 78, 82);
         chess(s, 94, 72);
         maze(s, 60, 100);
-        parkour(s, 102, 116);
+        selfieWall(s, 104, 118);
         skateBowl(s, 128, 140);
         // Hype-coloured checker plazas tying the zone together (map: magenta/white checker fields).
         for (int x = 100; x <= 112; x++) for (int z = 92; z <= 106; z++) o.set(x, GROUND, z, ((x / 2 + z / 2) % 2 == 0) ? "minecraft:magenta_concrete" : "minecraft:white_concrete");
@@ -267,50 +270,67 @@ public final class Fun {
         o.set(x, Y + h, z, crown);
     }
 
-    /** Spleef arena: snow floor over a 3-deep pit, purple ring wall, stands. */
-    static void spleef(Site s, int cx, int cz) {
+    /**
+     * Silent disco: a round light-up dance floor (stained glass over froglights), a DJ booth, speaker stacks and a
+     * headphone stand. Nobody hears anything, everybody dances.
+     */
+    static void silentDisco(Site s, int cx, int cz) {
         Out o = s.out;
-        int r = 9;
-        for (int dx = -r - 3; dx <= r + 3; dx++)
-            for (int dz = -r - 3; dz <= r + 3; dz++) {
+        int r = 10;
+        String[] glass = {"magenta", "light_blue", "lime", "yellow", "purple", "pink"};
+        String[] glow = {"pearlescent_froglight", "verdant_froglight", "ochre_froglight"};
+        for (int dx = -r - 2; dx <= r + 2; dx++)
+            for (int dz = -r - 2; dz <= r + 2; dz++) {
                 double d = Math.hypot(dx, dz);
                 int x = cx + dx, z = cz + dz;
                 if (d <= r) {
-                    o.set(x, GROUND - 3, z, "minecraft:magenta_concrete");
-                    o.set(x, GROUND - 2, z, "minecraft:air");
-                    o.set(x, GROUND - 1, z, "minecraft:air");
-                    o.set(x, GROUND, z, "minecraft:snow_block");
+                    int tile = Math.floorMod(Math.floorDiv(dx, 2) + Math.floorDiv(dz, 2), glass.length);
+                    o.set(x, GROUND - 1, z, "minecraft:" + glow[Math.floorMod(Math.floorDiv(dx, 2) * 7 + Math.floorDiv(dz, 2) * 3, 3)] + "[axis=y]");
+                    o.set(x, GROUND, z, "minecraft:" + glass[tile] + "_stained_glass");
                 } else if (d <= r + 1) {
-                    for (int y = GROUND - 3; y <= Y; y++) o.set(x, y, z, Palettes.PURPLE);
-                    o.set(x, Y + 1, z, "minecraft:purple_stained_glass_pane");
-                } else if (d <= r + 3) {
-                    int tier = d <= r + 2 ? 1 : 2;
-                    for (int y = Y; y < Y + tier; y++) o.set(x, y, z, "minecraft:smooth_quartz");
+                    o.set(x, GROUND, z, "minecraft:polished_blackstone");
+                    o.set(x, Y, z, "minecraft:smooth_quartz_slab[type=bottom]");
+                } else if (d <= r + 2) {
+                    o.set(x, GROUND, z, Palettes.PAVING);
                 }
             }
-        s.prop(Prop.text(cx + 0.5, Y + 6, cz + 0.5, "<bold><aqua>SPLEEF</aqua></bold>", 3f, 0, "VERTICAL"));
+        // DJ booth on the north rim, facing the floor.
+        Draw.box(o, cx - 3, Y, cz - r - 3, cx + 3, Y, cz - r - 1, "minecraft:black_concrete");
+        Draw.box(o, cx - 3, Y + 1, cz - r - 1, cx + 3, Y + 1, cz - r - 1, "minecraft:magenta_stained_glass_pane[east=true,west=true]");
+        o.set(cx - 1, Y + 1, cz - r - 2, "minecraft:jukebox");
+        o.set(cx + 1, Y + 1, cz - r - 2, "minecraft:note_block");
+        o.set(cx, Y + 1, cz - r - 2, "minecraft:sea_lantern");
+        // Speaker stacks at the four diagonals.
+        for (int[] q : new int[][]{{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) {
+            int x = cx + q[0] * (r + 1), z = cz + q[1] * (r + 1);
+            Draw.box(o, x, Y, z, x, Y + 3, z, "minecraft:black_concrete");
+            o.set(x, Y + 1, z, "minecraft:note_block");
+            o.set(x, Y + 3, z, "minecraft:note_block");
+            o.set(x, Y + 4, z, "minecraft:magenta_carpet");
+        }
+        // Headphone stand (the gag): a rack of "headphones" (heads) next to the entrance.
+        Draw.box(o, cx + r + 3, Y, cz - 2, cx + r + 3, Y + 1, cz + 2, "minecraft:polished_blackstone_wall");
+        for (int k = -2; k <= 2; k++) o.set(cx + r + 3, Y + 2, cz + k, k % 2 == 0 ? "minecraft:wither_skeleton_skull" : "minecraft:skeleton_skull");
+        Kit.stringLights(s, cx - r, cz - r, cx + r, cz + r, 7, Kit.FESTIVAL_BULBS);
+        Kit.stringLights(s, cx + r, cz - r, cx - r, cz + r, 7, Kit.FESTIVAL_BULBS);
+        s.prop(Prop.text(cx + 0.5, Y + 9, cz + 0.5, "<bold><gradient:#ff4fd8:#43e0ff>SILENT DISCO</gradient></bold>\n<gray>pune-ți căștile</gray>", 3f, 0, "VERTICAL"));
     }
 
-    /** Parkour line: rainbow pillars stepping up and down, start/finish pads. */
-    static void parkour(Site s, int x0, int z0) {
+    /** Selfie wall: the planet mascot mural on a pink frame, a lit photo spot and a little queue rail. */
+    static void selfieWall(Site s, int x0, int z) {
         Out o = s.out;
-        String[] rainbow = {"red", "orange", "yellow", "lime", "light_blue", "blue", "purple", "magenta"};
-        Random rnd = new Random(7);
-        int x = x0, z = z0, y = Y;
-        Draw.box(o, x - 1, GROUND, z - 1, x + 1, GROUND, z + 1, Draw.m("minecraft:lime_concrete"));
-        for (int i = 0; i < 18; i++) {
-            x += 2 + rnd.nextInt(2);
-            z += rnd.nextInt(3) - 1;
-            z = Math.max(z0 - 6, Math.min(z0 + 12, z));
-            y += i < 9 ? (rnd.nextInt(3) == 0 ? 0 : 1) : (rnd.nextInt(3) == 0 ? 0 : -1);
-            y = Math.max(Y, Math.min(Y + 9, y));
-            String c = rainbow[i % rainbow.length];
-            Draw.box(o, x, Y, z, x, y - 1, z, Draw.m("minecraft:" + c + "_concrete"));
-            o.set(x, y, z, "minecraft:" + c + "_concrete");
-            if (i % 5 == 4) o.set(x, y - 1, z, "minecraft:sea_lantern");
-        }
-        Draw.box(o, x + 2, GROUND, z - 1, x + 4, GROUND, z + 1, Draw.m("minecraft:gold_block"));
-        s.prop(Prop.text(x0 + 0.5, Y + 4, z0 - 2, "<bold><gradient:#ff4f4f:#ffe14f:#4fff8a>PARKOUR</gradient></bold>", 2.5f, 0, "VERTICAL"));
+        BufferedImage img = Mural.load("mascot");
+        int w = img.getWidth(), h = img.getHeight();
+        // Facing north: the viewer stands at smaller z; column 0 is at the east end.
+        Draw.box(o, x0 - 1, Y, z, x0 + w, Y + h + 1, z, "minecraft:white_concrete");       // backdrop
+        for (int x = x0 - 2; x <= x0 + w + 1; x++) { o.set(x, Y, z, "minecraft:pink_concrete"); o.set(x, Y + h + 2, z, "minecraft:pink_concrete"); }
+        for (int y = Y; y <= Y + h + 2; y++) { o.set(x0 - 2, y, z, "minecraft:pink_concrete"); o.set(x0 + w + 1, y, z, "minecraft:pink_concrete"); }
+        Mural.place(o, img, x0 + w - 1, Y + 1, z - 1, "north", null);
+        for (int x = x0 - 2; x <= x0 + w + 1; x++) o.set(x, Y + h + 3, z, x % 3 == 0 ? "minecraft:pearlescent_froglight[axis=y]" : "minecraft:magenta_concrete");
+        for (int x = x0 + w / 2 - 4; x <= x0 + w / 2 + 4; x++)
+            for (int zz = z - 8; zz <= z - 4; zz++) o.set(x, GROUND, zz, (x + zz) % 2 == 0 ? "minecraft:magenta_concrete" : "minecraft:white_concrete");
+        for (int zz = z - 14; zz <= z - 9; zz++) o.set(x0 + w / 2 + 6, Y, zz, "minecraft:iron_bars");
+        s.prop(Prop.text(x0 + w / 2.0, Y + h + 6, z - 1.5, "<bold><gradient:#ff4fd8:#ffe14f>SELFIE CU NEBUNIRU</gradient></bold>", 3f, 180, "FIXED"));
     }
 
     /** Hedge maze (randomised depth-first, deterministic), 2-high azalea hedges, lit centre goal. */
