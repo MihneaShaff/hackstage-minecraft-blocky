@@ -24,3 +24,21 @@ tools/rt sh 'cd plugins/nibiru-core && bash gradlew :plugin:build'
 ```
 
 The check bounds every emitted block and flood-fills two-block clear paths from the street, allowing height changes on stairs. Mannequins and the wheel sit on display stands and are intentionally excluded.
+
+## Wearables
+
+Run `python3 models/shop/merch.py` for item definitions, textured meshes, equipment layers and [14 transparent 48 px cards](img/shop/cards.png). The card key is the full item path without the namespace. These use vanilla components and work independently of BetterModel.
+
+| item_model (prefix every entry with `nibiru:`) | Slot | Worn display |
+|---|---|---|
+| merch_bucket_hat, merch_cap, merch_sunglasses, merch_headphones | head | head scale 1.6, zero shift and rotation, omit asset_id |
+| merch_glow_crown, merch_alien_antennae, merch_cat_ears, merch_star_visor | head | same head transform |
+| merch_planet_hoodie, merch_floatie, merch_bumbag | chest | equippable.asset_id equals item_model |
+| merch_backpack, merch_towel_cape, merch_flag | chest | same asset_id rule, art on back |
+
+The chest slot uses the vanilla humanoid layer, including the straps and back panels. The full 3D meshes are for hand, inventory and displays. Back pieces share the chest slot. Use a neutral base such as paper. For example, on a test player:
+
+```mcfunction
+item replace entity @s armor.head with paper[item_model="nibiru:merch_cap",equippable={slot:"head"}]
+item replace entity @s armor.chest with paper[item_model="nibiru:merch_backpack",equippable={slot:"chest",asset_id:"nibiru:merch_backpack"}]
+```
