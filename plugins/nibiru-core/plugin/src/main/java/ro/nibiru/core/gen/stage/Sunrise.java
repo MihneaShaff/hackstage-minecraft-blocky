@@ -109,6 +109,7 @@ final class Sunrise {
     private void screen(int x, int z, int bottom, int half, int height) {
         a.box(x - half - 1, 5, z, x + half + 1, bottom + height, z + 1, DARK);
         a.box(x - half, bottom, z, x + half, bottom + height - 1, z, INK);
+        a.box(x - half, bottom - 1, z - 1, x + half, bottom - 1, z - 1, DARK);
         for (int s : SIDES) {
             int edge = x + s * (half + 1);
             a.box(edge, bottom - 1, z - 1, edge, bottom + height, z - 1, TEAL);
@@ -150,7 +151,7 @@ final class Sunrise {
         }
         a.box(-10, 25, 131, 10, 30, 132, INK);
         a.box(-10, 30, 131, 10, 30, 131, PLUM);
-        a.box(-6, 30, 130, 6, 30, 135, DARK);
+        a.box(-6, 30, 128, 6, 30, 135, DARK);
         a.label(0, 27, 130.45, "<gradient:#47ecff:#ff62b9>NEBUNIRU</gradient>", 6, 180);
         a.label(0, 3.45, 127.42, "PLAJĂ, TE ROG!", 2, 180);
     }
@@ -160,7 +161,7 @@ final class Sunrise {
         // Tall inner sail, then two smaller echoes outside the IMAG frame.
         sail(s, 18, 7, 35, 131);
         sail(s, 36, 7, 29, 132);
-        sail(s, 43, 6, 22, 134);
+        sail(s, 43, 6, 22, 133);
         a.box(22 * s, 21, 134, 40 * s, 22, 136, DARK);
         for (int x = 24; x <= 36; x++)
             a.box(x * s, 22, 133, x * s, 22 + (x - 24) / 3, 135,

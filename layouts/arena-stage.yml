@@ -2,7 +2,7 @@
 props:
   - {id: arena-main, model: stage_screen_main, x: -16.5, y: 89, z: 142.5, yaw: 180, scale: 1, animation: "idle"}
   - {id: arena-wordmark, model: stage_logo, x: -16.5, y: 105, z: 130.5, yaw: 180, scale: 1, animation: ""}
-  - {id: arena-sun, model: stage_planet, x: -16.5, y: 111, z: 130, yaw: 180, scale: 1, animation: "idle"}
+  - {id: arena-sun, model: stage_planet, x: -16.5, y: 111, z: 128.5, yaw: 180, scale: 1, animation: "idle"}
   - {id: arena-dj, model: stage_dj_booth, x: -16.5, y: 87, z: 134.5, yaw: 180, scale: 1, animation: ""}
   - {id: arena-west-screen-side, model: stage_screen_side, x: -46.5, y: 87, z: 133.5, yaw: 180, scale: 1, animation: "idle"}
   - {id: arena-west-linearray, model: stage_linearray, x: -31.5, y: 99, z: 131, yaw: 180, scale: 1, animation: ""}
@@ -75,7 +75,7 @@ props:
   - {id: arena-room-5, model: stage_mirror, x: 18.5, y: 80, z: 169.5, yaw: 90, scale: 1, animation: ""}
   - {id: arena-room-6, model: stage_wardrobe, x: 29.5, y: 80, z: 169.5, yaw: 90, scale: 1, animation: ""}
   - {id: arena-room-7, model: stage_mirror, x: 41.5, y: 80, z: 169.5, yaw: 90, scale: 1, animation: ""}
-  - {id: arena-room-8, model: stage_wardrobe, x: 51.5, y: 80, z: 168.5, yaw: 90, scale: 1, animation: ""}
+  - {id: arena-room-8, model: stage_wardrobe, x: 51.5, y: 80, z: 168, yaw: 90, scale: 1, animation: ""}
   - {id: arena-cart-1, model: stage_golfcart, x: -9, y: 80, z: 156.5, yaw: 0, scale: 1, animation: ""}
   - {id: arena-cart-2, model: stage_golfcart, x: -2, y: 80, z: 156.5, yaw: 0, scale: 1, animation: ""}
   - {id: arena-press, model: stage_photowall, x: 33.5, y: 80, z: 155, yaw: -90, scale: 1, animation: ""}

@@ -116,5 +116,5 @@ fixtures:
   heads-side-6: {anchor: stage_front, offset: [28, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
   heads-side-7: {anchor: stage_front, offset: [36, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
   heads-side-8: {anchor: stage_front, offset: [44, 3.2, -1.6], type: light, model: stage_head, groups: [heads-side], pitch: 12, color: cyan}
-  spots-foh-1: {anchor: foh_spots, offset: [5, 0.12, 0.4], type: light, model: stage_head, groups: [spots-foh], yaw: -5.53, pitch: 0.56, length: 52, width: 3, color: warm}
-  spots-foh-2: {anchor: foh_spots, offset: [-5, 0.12, 0.4], type: light, model: stage_head, groups: [spots-foh], yaw: 5.53, pitch: 0.56, length: 52, width: 3, color: warm}
+  spots-foh-1: {anchor: foh_spots, offset: [5, 0.12, 0.4], type: light, model: stage_head, groups: [spots-foh], yaw: -5.53, pitch: 0.45, length: 52, width: 3, color: warm}
+  spots-foh-2: {anchor: foh_spots, offset: [-5, 0.12, 0.4], type: light, model: stage_head, groups: [spots-foh], yaw: 5.53, pitch: 0.45, length: 52, width: 3, color: warm}
