@@ -46,6 +46,14 @@ anchors:
   hp_hall: {world: world, x: 129.5, y: 80, z: 80.5, yaw: 0, pitch: 0}
   hp_lounge: {world: world, x: 129.5, y: 84, z: 80.5, yaw: 0, pitch: 0}
   hp_court: {world: world, x: 111.5, y: 80, z: 72.5, yaw: 180, pitch: 0}
+  # Lunapark (zona F) si roller rink (Q): centrul fiecarei atractii din Fun.java, la sol (rides.yml, docs/RIDES.md)
+  ride_wheel: {world: world, x: -159.5, y: 80, z: -235.5, yaw: 0, pitch: 0}
+  ride_carousel: {world: world, x: -203.5, y: 80, z: -213.5, yaw: 0, pitch: 0}
+  ride_drop: {world: world, x: -225.5, y: 80, z: -239.5, yaw: 0, pitch: 0}
+  ride_bumper: {world: world, x: -185.5, y: 80, z: -203.5, yaw: 0, pitch: 0}
+  ride_coaster: {world: world, x: -204.5, y: 80, z: -257.5, yaw: 0, pitch: 0}
+  ride_swing: {world: world, x: -127.5, y: 80, z: -225.5, yaw: 0, pitch: 0}
+  ride_rink: {world: world, x: -268.5, y: 80, z: -71.5, yaw: 0, pitch: 0}
   # Echipamente de scena (fixtures.yml)
   stage_front: {world: world, x: -16.5, y: 85, z: 128.5, yaw: 180, pitch: 0}   # marginea din fata a puntii
   stage_truss: {world: world, x: -16.5, y: 106, z: 134.5, yaw: 180, pitch: 0}  # trusa de sus (lasere, lumini)
