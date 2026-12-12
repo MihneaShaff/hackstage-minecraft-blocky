@@ -59,66 +59,52 @@ public final class Kit {
 
     // ------------------------------------------------------------------ food
 
-    private static final String[][] AWNINGS = {
-            {"magenta", "white"}, {"pink", "white"}, {"purple", "white"}, {"cyan", "white"}, {"yellow", "white"},
-            {"lime", "white"}, {"orange", "white"}, {"light_blue", "white"}, {"red", "white"}, {"magenta", "purple"}};
-    private static final String[] GOODS = {"minecraft:melon", "minecraft:pumpkin", "minecraft:hay_block", "minecraft:honey_block",
-            "minecraft:dried_kelp_block", "minecraft:barrel[facing=up]", "minecraft:cake", "minecraft:bee_nest[facing=south]"};
+    private static final String[] AWNINGS = {"magenta", "pink", "purple", "pink", "orange", "yellow"};
+    private static final String[] GOODS = {"melon", "pumpkin", "barrel", "cake"};
 
-    /**
-     * Food stall per STYLE.md §3: ~5 wide × 4 deep × 4 high, birch posts, barrel/trapdoor counter with quartz slab top,
-     * smoker + campfire at the back, sloped two-colour awning, hanging lantern, menu sign prop.
-     * (ox, oz) is the centre of the counter line; {@code n} picks colours/goods.
-     */
+    /** Front is w=0. Staff enter through the open side, clear of the hot line. */
     public static void stall(Site s, int ox, int oz, String facing, int n, String name) {
+        s.object("stall " + n);
         Out o = s.out;
-        s.object("stall " + ox + "," + oz);
-        String[] aw = AWNINGS[Math.floorMod(n, AWNINGS.length)];
-        String back = opposite(facing);
-        int halfU = 2;
-        // Floor (timber deck) and back/side walls.
-        for (int u = -halfU; u <= halfU; u++)
-            for (int w = 0; w <= 3; w++) {
-                int[] p = at(ox, oz, facing, u, w);
-                o.set(p[0], GROUND, p[1], Palettes.DECK);
-                boolean post = (Math.abs(u) == halfU) && (w == 0 || w == 3);
-                boolean wall = w == 3 || Math.abs(u) == halfU;
-                for (int y = Y; y <= Y + 2; y++) {
-                    if (post) o.set(p[0], y, p[1], "minecraft:stripped_birch_log[axis=y]");
-                    else if (wall && w > 0) o.set(p[0], y, p[1], y == Y + 2 && w < 3 ? "minecraft:air" : Palettes.WHITE_FACADE.pick(p[0], y, p[1]));
-                }
-                // Flat roof.
-                o.set(p[0], Y + 3, p[1], w == 0 ? "minecraft:smooth_quartz_slab[type=bottom]" : "minecraft:smooth_quartz");
-            }
-        // Counter: barrels with trapdoor fronts, quartz slab top.
-        for (int u = -halfU + 1; u <= halfU - 1; u++) {
-            int[] p = at(ox, oz, facing, u, 0);
-            int[] f = dir(facing);
-            o.set(p[0], Y, p[1], "minecraft:barrel[facing=" + facing + "]");
-            o.set(p[0] + f[0], Y, p[1] + f[1], "minecraft:spruce_trapdoor[facing=" + facing + ",half=bottom,open=true]");
-            o.set(p[0], Y + 1, p[1], "minecraft:smooth_quartz_slab[type=bottom]");
-        }
-        // Back kitchen: smoker, campfire (smoke), goods on shelf.
-        int[] k1 = at(ox, oz, facing, -1, 2), k2 = at(ox, oz, facing, 0, 2), k3 = at(ox, oz, facing, 1, 2);
-        o.set(k1[0], Y, k1[1], "minecraft:smoker[facing=" + facing + ",lit=true]");
-        o.set(k2[0], Y, k2[1], "minecraft:campfire[facing=" + facing + ",lit=true,signal_fire=false]");
-        o.set(k3[0], Y, k3[1], GOODS[Math.floorMod(n, GOODS.length)]);
-        int[] lamp = at(ox, oz, facing, 0, 1);
-        o.set(lamp[0], Y + 2, lamp[1], "minecraft:lantern[hanging=true]");
-        // Awning: sloped two-colour run in front — wool at roof level, then one lower row of wool (the slope).
-        for (int u = -halfU - 1; u <= halfU + 1; u++) {
-            String c = Math.floorMod(u, 2) == 0 ? aw[0] : aw[1];
-            int[] a1 = at(ox, oz, facing, u, -1), a2 = at(ox, oz, facing, u, -2);
-            o.set(a1[0], Y + 3, a1[1], "minecraft:" + c + "_wool");
-            o.set(a2[0], Y + 2, a2[1], "minecraft:" + c + "_wool");
-        }
-        // Brand stripe on the roof edge and a menu sign prop above the awning.
-        int[] top = at(ox, oz, facing, 0, 0);
+        String color = AWNINGS[(n-1) % AWNINGS.length];
         int[] f = dir(facing);
-        double yaw = switch (facing) { case "north" -> 180; case "east" -> -90; case "west" -> 90; default -> 0; };
-        if (name != null)
-            s.prop(Prop.text(top[0] + 0.5 + f[0] * 0.55, Y + 4.25, top[1] + 0.5 + f[1] * 0.55,
-                    "<bold><gradient:#ff4fd8:#a05cff>" + name + "</gradient></bold>", 1.4f, (float) yaw, "FIXED"));
+        for (int u = -2; u <= 2; u++) {
+            boolean end = Math.abs(u) == 2;
+            for (int w = 0; w <= 3; w++) {
+                int[] pos = at(ox, oz, facing, u, w);
+                int x = pos[0], z = pos[1];
+                o.set(x, GROUND, z, "minecraft:birch_planks");
+                if (end && (w == 0 || w == 3))
+                    Draw.box(o,x,Y,z,x,Y+3,z,"minecraft:stripped_spruce_log");
+                else if (w == 3) {
+                    o.set(x,Y,z,"minecraft:cherry_planks");
+                    o.set(x,Y+1,z,"minecraft:light_blue_stained_glass_pane");
+                    o.set(x,Y+2,z,"minecraft:birch_planks");
+                } else if (w == 0) {
+                    o.set(x,Y,z,"minecraft:barrel[facing=" + facing + "]");
+                    o.set(x,Y+1,z,"minecraft:smooth_quartz_slab");
+                    o.set(x+f[0],Y,z+f[1],"minecraft:spruce_trapdoor[open=true,facing=" + facing + "]");
+                } else if (w == 2 && !end) {
+                    o.set(x,Y,z,u == -1 ? "minecraft:smoker[lit=true,facing=" + facing + "]" : "minecraft:cherry_planks");
+                    if (u == 1) o.set(x,Y+1,z,"minecraft:" + GOODS[n%4]);
+                }
+                o.set(x,Y+3,z,w == 0 ? "minecraft:" + color + "_concrete" : "minecraft:smooth_quartz");
+                if (w == 1 && u == 0) o.set(x,Y+2,z,"minecraft:lantern[hanging=true]");
+                if (n%3 == 1 && w == 2 && u == -1) {
+                    o.set(x,Y+4,z,"minecraft:brick_wall");
+                    o.set(x,Y+5,z,"minecraft:brick_slab");
+                } else if (w == 0 || end || w == 3) o.set(x,Y+4,z,"minecraft:smooth_quartz_slab");
+            }
+            int[] edge = at(ox,oz,facing,u,-1);
+            String stripe = u%2 == 0 ? color : "white";
+            o.set(edge[0],Y+3,edge[1],"minecraft:" + stripe + "_wool");
+            o.set(edge[0],Y+2,edge[1],"minecraft:" + (end ? "ochre_froglight" : stripe + "_wool"));
+            o.set(edge[0]+f[0],Y+2,edge[1]+f[1],"minecraft:" + (u%2 == 0 ? "cherry" : "smooth_quartz") + "_slab[type=top]");
+            o.set(edge[0],GROUND,edge[1], "minecraft:cut_sandstone");
+        }
+        int yaw = switch (facing) { case "north" -> 180; case "east" -> -90; case "west" -> 90; default -> 0; };
+        s.prop(Prop.text(ox+.5+f[0]*1.55,Y+3.1,oz+.5+f[1]*1.55,
+                "<bold><gold>" + n + " <white>" + name + "</white></gold></bold>",1.25f,yaw,"FIXED"));
     }
 
     /** Picnic table (3-long spruce slab top on fence legs) with stair benches either side, along X or Z. */
@@ -219,6 +205,36 @@ public final class Kit {
                     o.set(x, y, z, b);
                 }
             }
+        // Through arcade on the centreline. Projected piers and headers frame
+        // recessed shop windows, with seating along the two return walls.
+        int mid = (ax + bx) >> 1;
+        for (int side : new int[]{-1, 1}) {
+            int z = side < 0 ? az : bz;
+            for (int x = ax; x <= bx; x += 5) {
+                if (Math.abs(x-mid) < 3) continue;
+                Draw.box(o, x, Y, z+side, x, topY-1, z+side, "minecraft:quartz_pillar");
+                for (int y = Y+2; y < topY; y += 4) o.set(x, y, z+side, "minecraft:ochre_froglight");
+            }
+            Draw.box(o,mid-1,Y,z,mid+1,Y+2,z,"minecraft:air");
+            for (int x = mid-3; x <= mid+3; x++) {
+                for (int i = 1; i <= 2; i++) o.set(x,Y+3,z+side*i,accent);
+                if (Math.abs(x-mid) == 3) Draw.box(o,x,Y,z+side*2,x,Y+2,z+side*2,"minecraft:polished_tuff");
+            }
+            for (int x = ax+8; x < bx-4; x+=16) {
+                if (Math.abs(x-mid)<5) continue;
+                Draw.box(o,x-1,Y,z,x+1,Y+2,z+side,"minecraft:air");
+            }
+            int x = side < 0 ? ax+2 : bx-2;
+            for (int z0 = az+3; z0 < bz-3; z0+=7) bench(o,x,z0,side < 0 ? "east" : "west",3);
+        }
+        for (int x = ax+3; x < bx; x+=7) for (int z = az+3; z < bz; z+=7)
+            for (int y = Y+3; y < topY; y+=4) o.set(x,y,z,"minecraft:sea_lantern");
+        if (floors > 1) for (int i = 0; i < 4; i++) {
+            int z = az+6+i;
+            Draw.box(o,ax+5,Y,z,ax+7,Y+i,z, "minecraft:polished_tuff");
+            Draw.box(o,ax+5,Y+i+1,z,ax+7,Y+i+3,z,"minecraft:air");
+            Draw.box(o,ax+5,Y+i,z,ax+7,Y+i,z,"minecraft:quartz_stairs[facing=south]");
+        }
         // Overhanging roof slab + accent fascia + parapet.
         for (int x = ax - 1; x <= bx + 1; x++)
             for (int z = az - 1; z <= bz + 1; z++) {
