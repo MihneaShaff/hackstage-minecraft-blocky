@@ -40,6 +40,22 @@ Place at A + (car.x, 0, car.z), yaw car.yaw. BumperCars.place is 0.5 above the m
 
 Use RollerRink.disco's top location and yaw for the mirror planet. Keep the six particle beams, paving, barrier and lamps. No blocks to clear.
 
+## Gates · two extra bodies per ride, plus one shared booth
+
+Gate origins are relative to A, oriented north unless indicated. The sign starts at +3.25, above the 2.35 high interaction label. Keep the existing interaction and exit positions. Place one queue_rails at the same yaw, 2 blocks forward of each gate, with the path down local Z. Place the shared ticket_booth at (−178.5, 80, −225.5), yaw 180. These are decorative, without collisions or new purchase requirements.
+
+| Gate | X | Y | Z | Yaw |
+|---|---:|---:|---:|---:|
+| wheel | 0 | 0 | −4 | 180 |
+| coaster | 31.5 | 0 | 2 | −90 |
+| carousel | 0 | 0 | −9.5 | 180 |
+| swing | 0 | 0 | −8 | 180 |
+| drop | 0.5 | 0 | −5.5 | 180 |
+| bumper | 0 | 0 | −7 | 180 |
+| rink | 0 | 0 | −18 | 180 |
+
+Budget counts visible model bones, excluding existing UI labels and interaction entities. Use audience culling for the complete assembly and close trackers on unload. Keep clock-driven bodies independent of idle animations.
+
 <!-- catalogue -->
 | ID and preview | Origin | Axis / animation | Seat offsets (blocks) | X × Y × Z (blocks) | Cubes |
 |---|---|---|---|---|---:|
@@ -75,3 +91,12 @@ Use RollerRink.disco's top location and yaw for the mirror planet. Keep the six 
 | [rides_bumper_car_mint](preview/rides_bumper_car_mint.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
 | [rides_bumper_car_pink](preview/rides_bumper_car_pink.png) | car floor | driver yaw | (0, 0.5, 0) | 1.438 × 4.969 × 1.438 | 37 |
 | [rides_rink_disco](preview/rides_rink_disco.png) | A + (0,10,0) | Y, yaw 45°/s | — | 3.655 × 2.056 × 3.255 | 39 |
+| [rides_arch_wheel](preview/rides_arch_wheel.png) | gate wheel | fixed | — | 9.500 × 5.468 × 0.812 | 25 |
+| [rides_arch_coaster](preview/rides_arch_coaster.png) | gate coaster | fixed | — | 8.000 × 5.468 × 0.812 | 25 |
+| [rides_arch_carousel](preview/rides_arch_carousel.png) | gate carousel | fixed | — | 5.812 × 5.468 × 0.812 | 25 |
+| [rides_arch_swing](preview/rides_arch_swing.png) | gate swing | fixed | — | 6.250 × 5.468 × 0.812 | 25 |
+| [rides_arch_drop](preview/rides_arch_drop.png) | gate drop | fixed | — | 9.250 × 5.468 × 0.812 | 25 |
+| [rides_arch_bumper](preview/rides_arch_bumper.png) | gate bumper | fixed | — | 5.812 × 5.468 × 0.812 | 25 |
+| [rides_arch_rink](preview/rides_arch_rink.png) | gate rink | fixed | — | 6.750 × 5.468 × 0.812 | 25 |
+| [rides_ticket_booth](preview/rides_ticket_booth.png) | booth foot | fixed | — | 3.750 × 4.000 × 2.625 | 16 |
+| [rides_queue_rails](preview/rides_queue_rails.png) | lane centre | fixed | — | 2.750 × 1.156 × 3.375 | 22 |

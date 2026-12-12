@@ -575,6 +575,89 @@ def rink():
 
 
 
+FONT = dict(A='25755', B='65656', C='34443', D='65556', E='74647', I='72227', K='55655',
+            L='44447', O='75557', P='75744', R='65655', S='74217',
+            T='72222', U='55557')
+SIGNS = dict(wheel=('ROATA PANORAMICA', 'pink'), coaster=('ROLLER COASTER', 'coral'),
+             carousel=('CARUSEL', 'berry'), swing=('LANTISOARE', 'ice'),
+             drop=('TURNUL DE CADERE', 'orange'), bumper=('MASINUTE', 'mint'),
+             rink=('ROLLER RINK', 'violet'))
+
+
+def sign_width(label):
+    return sum(12 if ch in 'NM' else 8 for ch in label)
+
+
+def lettering(b, label, w, c):
+    milk, accent = [ramp(COL[k]) for k in ('milk', c)]
+    im = texture('painted', COL['ink'], w, 20)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, w-1, 19), outline=accent[3], width=2)
+    x = (w-sign_width(label)+2)//2
+    for ch in label:
+        wide = {'N': [17, 25, 21, 19, 17], 'M': [17, 27, 21, 17, 17]}
+        width = 5 if ch in wide else 3
+        for j, bits in enumerate(wide.get(ch, FONT.get(ch, '00000'))):
+            for k in range(width):
+                if int(bits) & (1 << (width-1-k)):
+                    u, v = x+k*2, 5+j*2
+                    d.rectangle((u, v+1, u+1, v+2), accent[1])
+                    d.rectangle((u, v, u+1, v+1), milk[4 if j < 3 else 2])
+        x += 2*width+2
+    return b.model.material('sign', im)
+
+
+def entrances():
+    for key, (title, c) in SIGNS.items():
+        b = model('arch_'+key)
+        w = max(88, sign_width(title)+12)
+        sign = lettering(b, title, w, c)
+        box(b, (0, 62, 0), (w, 20, 7), {'north': sign, 'south': sign, '*': 'ink'}, 15)
+        for s in SIDES:
+            x = s*40
+            box(b, (x, 26, 0), (8, 52, 8), c)
+            box(b, (x, 6, 0), (13, 12, 13), 'ink')
+            box(b, (x, 14, 0), (11, 4, 11), 'gold')
+            box(b, (x, 31, -4), (3, 25, 2), 'milk', 15)
+            box(b, (x, 49, 0), (10, 7, 10), 'violet')
+            beam(b, (x, 38, 0), (s*24, 54, 0), 5, 'gold', 6)
+            beam(b, (s*w/2, 73, 0), (0, 80, 0), 3, c, 5)
+            for i in range(4):
+                box(b, (s*w*(i+1)/8, 80-1.75*(i+1), -3), (4, 4, 4), 'gold', 15)
+        box(b, (0, 79, 0), (12, 12, 7), 'gold', rot=(0, 0, 45))
+        box(b, (0, 79, -4), (7, 7, 3), c, 15, (0, 0, 45))
+        save(b, 'gate '+key, 'fixed', limit=60, view=(12, 6))
+
+    b = model('ticket_booth')
+    sign = lettering(b, 'BILETE', 58, 'gold')
+    b.model.stripes('awning', 'fabric', [COL['pink'], COL['milk']], 6)
+    box(b, (0, 9, 0), (48, 18, 30), 'violet')
+    box(b, (0, 10, -16), (39, 12, 3), 'pink')
+    for s in SIDES:
+        box(b, (s*21, 29, -12), (4, 23, 4), 'gold')
+        box(b, (s*15, 10, -18), (6, 6, 2), 'gold', 15, (0, 0, 45))
+    box(b, (0, 29, 13), (47, 22, 3), 'ocean')
+    box(b, (0, 19, -4), (51, 3, 34), 'gold')
+    box(b, (9, 23, -10), (12, 5, 8), 'ink')
+    box(b, (9, 24, -15), (9, 2, 2), 'ice', 15)
+    for i, c in enumerate(CYCLE):
+        box(b, (-10, 21+i, -14), (9, 1, 5), c)
+    box(b, (0, 41, -2), (60, 6, 42), 'awning')
+    box(b, (0, 54, -13), (58, 20, 5), {'north': sign, 'south': sign, '*': 'ink'}, 15)
+    save(b, 'booth foot', 'fixed', limit=60)
+
+    b = model('queue_rails')
+    for s in SIDES:
+        for z in (-24, 0, 24):
+            box(b, (s*19, 8, z), (3, 16, 3), 'violet')
+            box(b, (s*19, 2, z), (6, 4, 6), 'ink')
+            box(b, (s*19, 17, z), (4, 3, 4), 'gold', 15)
+        for y, c in ((7, 'pink'), (14, 'ice')):
+            box(b, (s*19, y, 0), (2, 2, 48), c)
+    save(b, 'lane centre', 'fixed', limit=60)
+
+
+
 def catalogue():
     path = HERE / 'README.md'
     intro = path.read_text().split('<!-- catalogue -->')[0]
@@ -592,4 +675,5 @@ if __name__ == '__main__':
     drop()
     bumper()
     rink()
+    entrances()
     catalogue()

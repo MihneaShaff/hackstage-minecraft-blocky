@@ -119,3 +119,5 @@ The drop tower swap covers both the iron lattice and the parked ring. The replac
 For bumper cars, decide whether to retain parked obstacles before constructing BumperCars. The optional car swap leaves the hall intact. Powered cars carry their own roof contact and pennant.
 
 The roller rink uses a single rotating mirror planet at the existing light source. Its swap file is intentionally comment-only. The rink gate and ice overlay remain functional without block edits.
+
+Seven named arches, reusable paired rails and one shared BILETE kiosk are visual additions. Their offsets are in the [placement guide](../models/rides/README.md). Boarding still uses the existing interaction targets.
