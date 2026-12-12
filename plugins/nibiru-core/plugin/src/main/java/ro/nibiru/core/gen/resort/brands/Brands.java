@@ -11,6 +11,8 @@ public final class Brands {
         square(c);
         new Pavilion(c, 0, "red", "cyan", "pink").build(Landmarks::bottle);
         new Pavilion(c, 1, "purple", "blue", "yellow").build(Landmarks::castle);
+        new Pavilion(c, 2, "orange", "blue", "light_blue").build(Landmarks::depot);
+        new Pavilion(c, 3, "lime", "green", "red").build(Landmarks::market);
         if (c.minX() < -58 || c.maxX() > 58 || c.minD() < -36 || c.maxD() > 36)
             throw new IllegalStateException("Brand plaza exceeds the land grant");
         return c;

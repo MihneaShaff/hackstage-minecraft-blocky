@@ -46,3 +46,5 @@ python3 tools/preview_brands.py
 ```
 
 The check floods the plot from its north boundary at standing height, verifies floor coverage and all door, queue, promoter, play and portrait routes, then checks the 405 free cells per court and the backing and clearance of all six frame positions. The offline render omits models and approximates glass as solid.
+
+eMagie's opening lid holds three parcels and a luminous star. The belt down the east wall carries packages past the playing floor and a return belt faces the street. The separate [courier kit](../models/courier/README.md) includes the wearable bag and dispatcher furniture. Ladita's orchard rises through a strapped produce crate with a striped valance and two rows of produce bins.
