@@ -15,6 +15,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Mannequin;
 import org.bukkit.entity.Player;
@@ -45,6 +46,7 @@ public final class FoodCourt extends Venue {
     private final Map<UUID, Order> orders = new HashMap<>();
     private final NamespacedKey key;
     private List<MenuItem> menu;
+    private ConfigurationSection crowd;
 
     private record Order(Inventory inventory, MenuItem item, Location counter) {}
 
@@ -59,24 +61,32 @@ public final class FoodCourt extends Venue {
         menu = config.getStringList("menu").stream().map(MenuItem::parse).toList();
         if (menu.size() != 8 || menu.stream().map(MenuItem::id).distinct().count() != 8)
             throw new IllegalArgumentException("Expected eight unique counters");
+        config = new YamlConfiguration();
+        config.load(new File(plugin.getDataFolder(), "life.yml"));
+        crowd = config.getConfigurationSection("food-row");
         origin = anchor("food_row");
         for (int i=0; i<menu.size(); i++) {
             for (int x=-2; x<=2; x++) for (int z=-1; z<=2; z++)
                 block(origin, i*5+x,-1,z, z<0 ? "smooth_quartz" : "cherry_planks");
             block(origin,i*5,-1,-2,"ochre_froglight");
-            keepClear(origin, i*5-2, i*5+2, -1, 2, 4);
-            if (i%2==0) keepClear(origin, i*5+1, i*5+4, -7, -5, 4);
+            keepClear(origin, i*5-2, i*5+2, -2, 2, 5);
+            if (i%2==0) keepClear(origin, i*5, i*5+5, -7, -5, 4);
+            keepClear(origin, i*5-2, i*5+2, -5, -3, 2);
         }
     }
 
     @Override void spawn() {
+        if (crowd != null) plugin.life().venue("food-row", crowd);
         for (int i=0; i<menu.size(); i++) {
             var item = menu.get(i);
             Location at = origin.clone().add(i*5,0,0);
             at.setYaw(180);
             models.place(item.id(),"food_"+item.id(),at);
             label(at.clone().add(0, .35, -1.08), "<gold>" + item.caption() + "\n<white>Click • gratuit");
-            for (int x=-1; x<=1; x++) button(at.clone().add(x,0,-.8), 1f, 1.15f, item.id());
+            for (int x=-2; x<=2; x++) {
+                button(at.clone().add(x*.9,0,-.75), .9f, 1.1f, item.id());
+                button(at.clone().add(x*.9,3.05,-1.4), .9f, 1.75f, item.id());
+            }
             var vendor = world.spawn(at.clone().add(0,0,.26), Mannequin.class, m -> {
                 NpcSkins.apply(m, "chef_1", false, plugin.getLogger());
                 m.setInvulnerable(true);
@@ -173,6 +183,7 @@ public final class FoodCourt extends Venue {
     }
 
     @Override void stop() {
+        plugin.life().closeVenue("food");
         for (UUID id : List.copyOf(orders.keySet())) {
             Player p = Bukkit.getPlayer(id);
             if (p != null) p.closeInventory();

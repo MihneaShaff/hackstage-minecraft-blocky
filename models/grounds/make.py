@@ -117,63 +117,79 @@ def food(i,key,name,price):
     tex.parent.mkdir(exist_ok=True,parents=True)
     im.save(tex)
     m,c = model('food_'+key,accent,'#47325c')
-    board = tile(INK,64,21)
+    m.paint('herbs','leaves','#63ba67')
+    # One luminous face, with a large price and a sprite from the actual order.
+    board = tile(INK,72,24)
     d = ImageDraw.Draw(board)
-    label(d,32,2,name.upper(),1,PAPER)
-    label(d,32,12,price.upper(),1,GOLD)
+    label(d,36,1,name.upper(),1,PAPER)
+    board.alpha_composite(im,(1,8))
+    board.alpha_composite(im,(55,8))
+    digits = price.split()[0]
+    label(d,28,9,digits,2 if len(digits)<=2 else 1,GOLD)
+    label(d,49,14,'LEI',1,PAPER)
     m.material('sign',board)
-    m.material('snack',im)
-    truck = i in (0,1,5,7)
-    if truck:
-        c(-35,3,-10,70,10,32,'edge')
-        for x in (-26,14):
-            c(x,0,-13,12,12,7,'case')
-            c(x+3,3,-14,6,6,1,'trim')
-        c(18,13,-10,17,20,31,'edge')
-        c(19,18,-11,14,12,1,'case')
-        c(19,25,-12,8,4,1,'trim')
-        c(30,12,-12,5,4,2,'bulb')
-        c(-35,13,18,53,22,4,'trim')
-    else:
-        c(-34,0,18,68,35,3,'wood')
-        c(-33,0,-13,66,14,8,'edge')
-        c(-31,3,-14,62,7,1,'wood')
-    for x in (-34,14 if truck else 30):
-        c(x,13,-11,4,22,4,'trim' if truck else 'wood')
-    c(-36,14,-16,51 if truck else 72,2,16,'wood' if truck else 'trim')
-    c(-35,16,-14,15,12,6,'case')
-    c(-33,18,-15,11,7,1,'hot')
-    c(-36,34,-14,72,4,37,'edge')
-    c(-37,33,-19,74,5,7,'awning')
-    c(-34,38,-11,68,23,5,'case')
-    c(-32,39,-12,64,21,1,{'north':'sign'},uv='fit')
-    c(-34,61,-12,68,2,7,'hot')
-    for x in (-36,20):
-        c(x,33,-20,16,16,1,{'north':'snack'},uv='fit')
-    for x in (-27,-14,0,14,27):
-        c(x-1,31,-16,3,2,3,'bulb')
+    # Open sides and a low prep shelf with ceramic jars behind the server.
+    c(-34,0,17,68,16,6,'wood')
+    c(-35,16,12,70,2,12,'trim')
+    for x in (-34,31):
+        c(x,0,13,3,48,3,'wood')
+        c(x,16,-10,3,32,3,'wood')
+    for x,h in [(-28,9),(-21,6),(15,8),(22,11)]:
+        c(x,18,14,6,h,6,'edge' if h%2 else 'body')
+        c(x,18+h,14,6,1,6,'trim')
+    c(-34,0,-14,68,14,10,'wood')
+    c(-34,1,-15,68,2,1,'hot')
+    c(-36,14,-16,72,2,14,'edge')
+    c(-26,16,-12,9,6,6,'case')
+    c(-25,18,-13,7,3,1,'bulb')
+    c(18,16,-12,10,4,7,'body')
+    c(17,20,-13,12,5,9,'herbs')
+    # Striped canvas, scalloped hem and a shallow arc of warm pendants.
+    c(-37,48,-13,74,3,38,'edge')
+    c(-38,46,-25,76,2,18,'awning',rotation=(-12,0,0))
+    c(-38,41,-25,76,4,2,'awning')
+    for x in range(-35,36,10):
+        c(x-2,40,-25,5,1,2,'edge')
+    for x in range(-30,31,10):
+        drop = 4-abs(x)//10
+        c(x,41-drop,-24,1,drop,1,'case')
+        c(x-1,38-drop,-25,3,3,3,'bulb')
+    for x in (-34,31):
+        c(x,48,-20,3,3,10,'case')
+    c(-37,49,-22,74,26,4,'case')
+    c(-36,50,-23,72,24,1,{'north':'sign'},uv='fit')
+    c(-38,75,-23,76,2,6,'hot')
     save(m,'food')
 
 
 def garden():
     m,c = model('food_garden',CYAN,'#564285')
+    m.paint('leaves','leaves','#57b675')
     c(-17,11,-7,34,2,14,'wood')
     for x in (-13,10):
         c(x,0,-4,3,11,8,'case')
         c(x,0,-17,3,6,34,'trim')
     for z in (-18,11):
         c(-18,6,z,36,2,7,'wood')
-    for x in (-28,26):
-        c(x,0,-2,2,53,2,'case')
-    c(-28,53,-2,56,1,2,'trim')
-    for x in range(-24,25,8):
-        h = 5-abs(x)//8
-        c(x,53-h,-1,1,h,1,'case')
-        c(x-1,49-h,-2,3,4,3,'bulb')
-    c(29,0,5,10,14,10,'body')
-    c(28,14,4,12,2,12,'edge')
-    c(30,16,6,8,1,8,'case')
+    c(-1,13,-1,2,39,2,'wood')
+    c(-3,39,-3,6,3,6,'bulb')
+    for side in (-1,1):
+        c(-24 if side<0 else 0,44,-21,24,3,42,'awning',rotation=(0,0,-side*22.5))
+        c(-23 if side<0 else 21,37,-21,2,4,42,'edge')
+    c(-3,49,-3,6,3,6,'hot')
+    for x in (-12,9):
+        c(x,13,-2,4,6,4,'body')
+        c(x,19,-2,4,1,4,'trim')
+        c(x+1,20,-1,1,3,1,'edge')
+    # Keep the eastern end clear for a standing diner.
+    c(-35,0,4,10,14,10,'body')
+    c(-36,14,3,12,2,12,'edge')
+    c(-34,16,5,8,1,8,'case')
+    c(-35,0,-15,10,10,15,'wood')
+    c(-36,10,-16,12,8,17,'leaves')
+    c(-34,18,-13,8,5,9,'leaves')
     save(m,'food')
+
 
 def sport(key):
     m,c = model('sport_'+key,CYAN,'#553c93')
@@ -262,14 +278,18 @@ def sport(key):
 
 
 if __name__=='__main__':
-    for key in BRANDS:
-        sign(key)
     rows = (ROOT/'plugins/nibiru-events/plugin/src/main/resources/food.yml').read_text(encoding='utf8')
     for i, row in enumerate(re.findall(r'"(\w+) \| (.+?) \| (\d+ lei)"',rows)):
         food(i,*row)
     garden()
+    sheet('food',3)
+    from food_preview import render
+    render(HERE, ROOT)
+    if '--food' in sys.argv:
+        sys.exit()
+    for key in BRANDS:
+        sign(key)
     for key in ('goal','hoop','net','board','bench','racket','football','basketball','padel'):
         sport(key)
-    sheet('food',3)
     sheet('sports',3)
     sheet('brands',5)
