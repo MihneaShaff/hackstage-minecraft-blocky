@@ -21,7 +21,8 @@ import org.bukkit.entity.TextDisplay;
  * It is outside the block snapshot, so the full entity snapshot is kept in its own file.
  * The title may already be gone (removed by hand): then there is nothing to hide and nothing to restore.
  */
-record SiteTitle(Path file) {
+public record SiteTitle(Path file, double sx, double sy, double sz, String expected) {
+    SiteTitle(Path file) { this(file, X, Y, Z, TEXT); }
     static final double X = -16.5, Y = 114, Z = 121.5;
     static final String TEXT = "PLAJA, TE ROG!";
 
@@ -67,15 +68,16 @@ record SiteTitle(Path file) {
      * {@code hide}: remove the title, keeping a backup the first time. Not hide: put the backup back, if there is one.
      * Both are no-ops when the title is absent and nothing was saved.
      */
-    void sync(World world, boolean hide) throws IOException {
+    public void sync(World world, boolean hide) throws IOException {
         Backup copy = Files.exists(file) ? Backup.read(file, world.getUID()) : null;
         if (!hide && copy == null) return;
-        Location site = new Location(world, X, Y, Z);
+        Location site = new Location(world, sx, sy, sz);
         // Chunk#getEntities also waits for the entity section on a cold chunk.
         for (var entity : site.getChunk().getEntities()) {
             if (!(entity instanceof TextDisplay title)) continue;
             var at = title.getLocation();
-            if (!matches(at.x(), at.y(), at.z(), PlainTextComponentSerializer.plainText().serialize(title.text()))) continue;
+            if (at.distanceSquared(site) >= .01 || !plain(PlainTextComponentSerializer.plainText()
+                    .serialize(title.text())).equalsIgnoreCase(expected)) continue;
             if (!hide) {
                 // Someone already put it back (for example NibiruCore respawned its props): keep that one.
                 Files.delete(file);

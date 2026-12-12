@@ -62,6 +62,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "shows/central-stage-demo.yml",
             "hypeplay.yml",
             "food.yml",
+            "fences.yml",
             "screens.yml",
             "activations.yml",
             "stage.yml",
