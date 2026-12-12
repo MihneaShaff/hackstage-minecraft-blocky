@@ -132,7 +132,7 @@ public abstract class Venue implements Listener {
         }
     }
 
-    private void presence() {
+    void presence() {
         if (!active) return;
         boolean nearby = Props.loaded(origin) && Props.anyPlayerNear(origin, 56);
         if (!entities.isEmpty() && (!nearby || entities.stream().anyMatch(e -> !e.isValid()))) clear();

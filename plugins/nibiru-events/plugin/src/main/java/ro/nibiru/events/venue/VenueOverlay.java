@@ -26,19 +26,27 @@ final class VenueOverlay {
     private final Map<Pos,String> before = new LinkedHashMap<>();
     private Iterator<Map.Entry<Pos,String>> cursor;
     private VenuePlan plan;
+    private final String id;
+    private final VenueService service;
     private boolean sampling, restoring;
     /** Chunks held loaded while an edit runs, so a build far from players does not crawl one block per tick. */
     private final Set<Long> held = new HashSet<>();
     boolean active;
     String error;
 
-    VenueOverlay(World world, Path dir, String id) {
+    VenueOverlay(World world, Path dir, String id, VenueService service) {
+        this.service=service;
+        this.id=id;
         this.world = world;
         backup = dir.resolve(id + ".gz");
         complete = dir.resolve(id + ".live");
         try {
             if (Files.exists(complete)) {
-                if (!read().keySet().equals(new VenuePlan(id).blocks.keySet())) throw new IOException("Planul s-a schimbat: fa restore, apoi build");
+                plan=service.plan(id);
+                var saved=read().keySet();
+                boolean matches = plan.market==null ? saved.equals(plan.blocks.keySet()) : plan.blocks.keySet().containsAll(saved);
+                if (!matches) throw new IOException("Planul s-a schimbat: fa restore, apoi build");
+                if (plan.market!=null) signs(true);
                 active = true;
             }
         } catch (Exception ex) { error = ex.toString(); }
@@ -52,10 +60,10 @@ final class VenueOverlay {
         return error == null ? state : "<red>" + ro.nibiru.events.util.Text.escape(error) + "</red> - " + state;
     }
 
-    void begin(String name, boolean restore) throws IOException {
+    void begin(String name, boolean restore) throws Exception {
         if (busy()) throw new IOException("Editare in curs");
         if (restore != Files.exists(backup)) throw new IOException(restore ? "Lipseste copia" : "Foloseste restore");
-        plan = new VenuePlan(name);
+        plan = restore ? new VenuePlan(name) : service.plan(name);
         var changes = restore ? read() : plan.blocks;
         for (String id : new HashSet<>(changes.values())) palette.put(id,Bukkit.createBlockData(id));
         if (restore) Files.deleteIfExists(complete);
@@ -73,7 +81,17 @@ final class VenueOverlay {
         }
     }
 
-    private void release() {
+    VenuePlan layout() { return plan; }
+
+    private void signs(boolean hide) throws IOException {
+        int i=0;
+        for (var sign:plan.market.signs) {
+            var file=backup.resolveSibling("market-signs").resolve((i++)+".txt");
+            new ro.nibiru.events.stage.SiteTitle(file,sign.x(),sign.y(),sign.z(),sign.text()).sync(world,hide);
+        }
+    }
+
+    void release() {
         var owner = Bukkit.getPluginManager().getPlugin("NibiruEvents");
         if (owner != null) {
             for (long key : held) world.removePluginChunkTicket((int) (key >> 32), (int) key, owner);
@@ -81,11 +99,60 @@ final class VenueOverlay {
         held.clear();
     }
 
-    /** Never overwrite a block with an inventory or data, except the empty bar barrels of ey's old VIP decks. */
+    // Only the specific generator fixtures, never a generic exception for empty containers.
+    private boolean emptyFixture(Block block, TileState tile) {
+        if (plan.market==null || !tile.getPersistentDataContainer().isEmpty()) return false;
+        var pos=new Pos(block.getX(),block.getY(),block.getZ());
+        if (!plan.market.expected.getOrDefault(pos,Set.of()).contains(block.getType().getKey().getKey())) return false;
+        if (tile instanceof org.bukkit.block.Beehive hive) return hive.getEntityCount()==0 && hive.getFlower()==null;
+        if (tile instanceof org.bukkit.block.Campfire fire) {
+            for (int i=0;i<fire.getSize();i++) {
+                var item=fire.getItem(i);
+                if ((item!=null && !item.getType().isAir()) || fire.isCookingDisabled(i)) return false;
+            }
+            return true;
+        }
+        if (tile instanceof org.bukkit.block.Container c && c.customName()==null && !c.isLocked()
+                && (!(c instanceof org.bukkit.loot.Lootable loot) || loot.getLootTable()==null)
+                && c.getInventory().isEmpty() && c.getInventory().getViewers().isEmpty()) {
+            return c instanceof Barrel || c instanceof org.bukkit.block.Smoker smoker
+                    && smoker.getCookTime()==0 && smoker.getBurnTime()==0 && smoker.getRecipesUsed().isEmpty();
+        }
+        return false;
+    }
+
+    private void checkSite(Block b, Pos p) throws IOException {
+        if (plan.market!=null && p.y()==79 && !plan.market.expected.containsKey(p) && !b.getType().isSolid())
+            throw new IOException("Lipseste solul "+p);
+        if (id.equals("fences")) {
+            if (!b.getType().isAir() && !Set.of("fern","leaf_litter","short_grass").contains(b.getType().getKey().getKey()))
+                throw new IOException("Obstacol "+p);
+            if (!plan.blocks.containsKey(new Pos(p.x(),p.y()-1,p.z())) && !b.getRelative(0,-1,0).getType().isSolid())
+                throw new IOException("Lipseste solul "+p);
+        }
+    }
+
+    // Sample after filtering: only cells scheduled for removal can make room for a model.
+    private void checkMarket() throws IOException {
+        for (var piece : plan.pieces) {
+            int x=(int)Math.floor(piece.x()), z=(int)Math.floor(piece.z());
+            for (int i=x-2;i<=x+2;i++) for (int j=z-2;j<=z+2;j++) {
+                if (!world.getBlockAt(i,79,j).getType().isSolid())
+                    throw new IOException("Lipseste solul "+i+" "+j);
+                for (int y=80;y<=84;y++) {
+                    var p=new Pos(i,y,j);
+                    if (!"air".equals(plan.blocks.get(p)) && !world.getBlockAt(i,y,j).isPassable())
+                        throw new IOException("Obstacol "+p);
+                }
+            }
+        }
+    }
+
     private void protect(Block block) throws IOException {
         if (block.getType().isAir() || !(block.getState(false) instanceof TileState tile)) return;
         int x = block.getX();
-        if (tile instanceof Barrel barrel && (x == -86 || x == 52) && block.getY()==85
+        if (emptyFixture(block,tile)) return;
+        if (id.equals("vip") && tile instanceof Barrel barrel && (x == -86 || x == 52) && block.getY()==85
                 && block.getZ()>=88 && block.getZ()<=102 && barrel.getLootTable()==null
                 && barrel.getInventory().isEmpty() && barrel.customName()==null && !barrel.isLocked()
                 && barrel.getPersistentDataContainer().isEmpty()) return;
@@ -100,6 +167,15 @@ final class VenueOverlay {
                 var p=cell.getKey();
                 boolean cold = !world.isChunkLoaded(p.x()>>4,p.z()>>4);
                 Block b=world.getBlockAt(p.x(),p.y(),p.z());
+                if (sampling && !restoring) {
+                    checkSite(b,p);
+                    if (plan.market!=null && plan.market.expected.containsKey(p)
+                            && !plan.market.expected.get(p).contains(b.getType().getKey().getKey())) {
+                        // Later site passes (e.g. parasols) own these cells.
+                        cursor.remove();
+                        continue;
+                    }
+                }
                 protect(b);
                 if (sampling) {
                     if (!restoring) before.put(p,b.getBlockData().getAsString());
@@ -115,12 +191,20 @@ final class VenueOverlay {
             }
             if (cursor.hasNext()) return;
             if (sampling) {
-                if (!restoring) save();
+                if (!restoring) {
+                    if (before.isEmpty()) throw new IOException("Plan gol");
+                    if (plan.market!=null) checkMarket();
+                    save();
+                    if (plan.market!=null) signs(true);
+                }
                 cursor=(restoring ? before : plan.blocks).entrySet().iterator();
                 sampling=false;
                 return;
             }
-            if (restoring) Files.delete(backup);
+            if (restoring) {
+                if (plan.market!=null) signs(false);
+                Files.delete(backup);
+            }
             else Files.createFile(complete);
             active=!restoring;
         } catch (Exception ex) {
@@ -129,7 +213,7 @@ final class VenueOverlay {
         }
         before.clear();
         cursor=null;
-        plan=null;
+        if (!active) plan=null;
         release();
     }
 
@@ -160,6 +244,8 @@ final class VenueOverlay {
             if (n<1 || n>200000) throw new IOException("Dimensiune invalida");
             for (int i=0;i<n;i++) result.put(new Pos(in.readInt(),in.readInt(),in.readInt()),in.readUTF());
             if (result.size()!=n || in.read()!=-1) throw new IOException("Copie invalida");
+            if ((id.equals("market") || id.equals("fences")) && result.keySet().stream().anyMatch(FencePlan::inGarden))
+                throw new IOException("Copie in zona rezervata");
         }
         return result;
     }

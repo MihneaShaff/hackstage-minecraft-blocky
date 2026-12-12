@@ -27,10 +27,14 @@ final class VenuePlan {
     final List<Piece> pieces = new ArrayList<>();
     final List<Stop> stops = new ArrayList<>();
 
+    MarketPlan market;
+
     VenuePlan(String name) {
         switch (name) {
             case "spacetheatre" -> theatre();
             case "fool" -> comedy();
+            case "market" -> market=new MarketPlan(this);
+            case "fences" -> { } // Loaded from fences.yml
             case "backstage" -> new BackstagePlan(this).build();
             case "central" -> stage();
             case "arena" -> arenaFloor();
