@@ -4,6 +4,7 @@ import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ro.nibiru.core.NibiruCore;
+import ro.nibiru.core.gen.site.Mural;
 
 import java.util.List;
 import java.util.Map;
@@ -18,8 +19,15 @@ import java.util.logging.Level;
  */
 public final class GenCommand {
 
-    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build);
-    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME);
+    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build, "plaja", GenCommand::plaja);
+    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME, "plaja", "nebuniru-plaja");
+
+    /** Only the face of the "PLAJA, TE ROG!" beach sign (Landmarks), to repaint its letters in a world that has the old one. */
+    private static Canvas plaja() {
+        Canvas canvas = new Canvas();
+        Mural.place((x, y, z, id) -> canvas.set(-x, y, -z, id), Mural.load("plaja"), 0, 0, 0, "west", null);
+        return canvas;
+    }
 
     private final NibiruCore plugin;
 
@@ -89,6 +97,7 @@ public final class GenCommand {
             return null;
         }
         List<Integer> list = plugin.getConfig().getIntegerList("structures." + name + ".origin");
+        if (list.isEmpty() && name.equals("plaja")) return new int[]{284, 86, -76}; // where Landmarks puts it
         if (list.size() != 3) {
             sender.sendMessage(NibiruCore.msg("<red>Give x y z or set structures." + name + ".origin in config.yml"));
             return null;

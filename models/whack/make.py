@@ -61,7 +61,6 @@ def cabinet():
     sign = texture("painted", "361455", 76, 15)
     font = dict(
         D="e99999e",
-        Ă="699f999",
         I="e44444e",
         L="888888f",
         C="7888887",
@@ -71,12 +70,11 @@ def cabinet():
     )
     d = ImageDraw.Draw(sign)
     for offset, color in [(1, "#bf2e88"), (0, "#fff198")]:
-        for i, char in enumerate("DĂ-I LA CAP!"):
+        for i, char in enumerate("DA-I LA CAP!"):
             for y, row in enumerate(font.get(char, "")):
                 for x in range(4):
                     if int(row, 16) & (8 >> x):
                         d.point((4 + i * 6 + x, 5 + y + offset), color)
-    d.line([(10, 1), (11, 2), (12, 2), (13, 1)], "#fff198")
     m.material("sign", sign)
     side = texture("painted", "722bd2", 55, 14)
     planet = Image.open(ROOT / "plugins/nibiru-ui/art/mascot.png").convert("RGBA")

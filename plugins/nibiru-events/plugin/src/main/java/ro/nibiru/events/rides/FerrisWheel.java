@@ -133,7 +133,7 @@ final class FerrisWheel extends Ride {
             if (top > .97 && !sawTop.getOrDefault(entry.getKey(), false)) {
                 sawTop.put(entry.getKey(), true);
                 entry.getKey().sendActionBar(Text.mm("<light_purple>Esti in varful roti, la "
-                        + Math.round(hub.getY() + radius - anchor.getY()) + " m. Tot NIBIRU e la picioarele tale!</light_purple>"));
+                        + Math.round(hub.getY() + radius - anchor.getY()) + " m. Toata statiunea e la picioarele tale!</light_purple>"));
             }
         }
         for (var entry : cabins.entrySet()) Seat.move(entry.getValue(), cabin(entry.getKey(), steps));
