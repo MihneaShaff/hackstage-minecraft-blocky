@@ -51,7 +51,8 @@ void main() {
     texCoord0 = UV0;
     // NIBIRU FX glow (docs/STAGE-FX.md): our FX items carry a tint whose low 3 bits per channel are 5,2,6.
     ivec3 nibiruTint = ivec3(round(Color.rgb * 255.0));
-    nibiruFx = ((nibiruTint.r & 7) == 5 && (nibiruTint.g & 7) == 2 && (nibiruTint.b & 7) == 6) ? 1 : 0;    #ifdef GLINT
+    nibiruFx = ((nibiruTint.r & 7) == 5 && (nibiruTint.g & 7) == 2 && (nibiruTint.b & 7) == 6) ? 1 : 0;
+    #ifdef GLINT
     #ifdef GLINT_SPECIAL
     texCoordGlint = (TextureMat * vec4(UV3, 0.0, 1.0)).xy;
     #else

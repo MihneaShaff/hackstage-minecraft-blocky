@@ -257,11 +257,16 @@ Flames, CO2, smoke and mist use **high-resolution flipbooks** made by `tools/mak
 - **Flat two-sided models:** the textures sit on a flat quad (`models/item/fx/*.json`) instead of `item/generated`, which would extrude every pixel at 64 px and be much heavier.
 - **Script order:** run `make_fx_textures.py` first, then `make_fx_hires.py`, which overwrites flame, co2, smoke, mist and their models.
 
-### Glow shader (experimental, test before shipping)
-`resourcepack-experimental/nibiru-fx-glow/` replaces the vanilla `item` core shader. It is built from each client version's own shader:
-- `nibiru_fx_glow_104` for 26.4;
-- `nibiru_fx_glow_97` for 26.3;
-- other versions get nothing (overlays by pack format).
+### How the fire uses the flipbook
+`FlameDriver` draws each burst with **3 large sprites**, not a stack of small ones:
+- a main body, a narrower mirrored inner one, and a short, wide base;
+- billboard `VERTICAL`, so the flame stays upright from every side;
+- the three sway out of step, so they never look like copies.
+
+The tongues and the white-hot core come from the 64 px animation itself. Embers, sparks and the smoke puff at the end are added on top. CO2 works the same way: the textured cloud puffs (2 per tick) carry the look, and only a little snow sparkle comes from vanilla particles.
+
+### Glow shader (in the server pack)
+The overlays `resourcepack/nibiru_fx_glow_104` (26.4) and `resourcepack/nibiru_fx_glow_97` (26.3) replace the vanilla `item` core shader. They are declared in `resourcepack/pack.mcmeta`, and other client versions get nothing. Each one is built from that client version's own shader.
 
 On FX items only, it adds:
 - heat shimmer;
@@ -274,11 +279,12 @@ On FX items only, it adds:
 
 **What vanilla clients can't do.** Bloom across the screen, true additive blending and heat distortion of the scene behind the fire are client-side rendering features of mods. A resource pack can't do them.
 
-**Testing:** a broken core shader makes the client drop the whole server pack, so test it before merging:
-1. Build the test pack. `nibiru-fx-glow.zip` is in `plugins/nibiru-events/build/resourcepack/`. Rebuild it by zipping the folder's contents (pack.mcmeta at the zip root).
-2. Copy it to `%APPDATA%\.minecraft\resourcepacks\` and enable it **above** the server pack, in both 26.4 and 26.3 if you can.
-3. Join and run `/ne show play mega-demo`. Check the flames, CO2 and smoke, and that other items, the hands, item frames and the GUI look normal.
-4. If the screen goes pink or black, or the pack shows an error, remove the zip and send `logs/latest.log` (it names the shader error).
-5. When it works, move the two overlay folders into `resourcepack/`, add the `overlays` entries to `resourcepack/pack.mcmeta`, and rebuild the server pack.
-
+**Check before every change to the shader.** A broken core shader makes clients drop the whole server pack. `tools/validate_shaders.py` compiles our shader on the local GPU in every variant the game builds (plain, alpha cutout, glint, the OIT passes):
+```powershell
+python -m pip install --user moderngl
+python tools/validate_shaders.py <vanilla shaders folder> resourcepack/nibiru_fx_glow_104/assets/minecraft/shaders/core item
+```
+- The vanilla shaders folder is `assets/minecraft/shaders/` extracted from that version's client jar. Those are Mojang's files: don't commit them.
+- Each variant must print `OK`, or `SAME`: some OIT passes need defines only the game injects, so they also fail for vanilla on a desktop driver. Any `FAIL` blocks the change.
+- After a deploy, join once and look at flames, CO2, held items, item frames and the GUI. If the screen goes pink or black, set the overlays aside (remove them from `pack.mcmeta`), rebuild the pack, and read the client's `logs/latest.log`.
 The shader files are modified copies of Mojang's vanilla shaders. Resource packs normally ship these, under Minecraft's usage guidelines.

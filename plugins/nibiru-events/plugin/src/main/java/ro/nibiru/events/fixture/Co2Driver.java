@@ -36,10 +36,10 @@ final class Co2Driver implements FixtureDriver {
         // Retire puffs into a local pool. Even a long hold needs only one flight's worth of displays.
         var pool = new ArrayDeque<ItemDisplay>();
         run.animate(duration, 1, frame -> {
-            FxKit.jet(viewers, Particle.CLOUD, base, axis, height / 9);
-            FxKit.jet(viewers, Particle.SNOWFLAKE, base, axis, height / 12);
+            // The textured puffs are the look; vanilla particles only add a little sparkle at the nozzle.
+            if (frame % 3 == 0) FxKit.jet(viewers, Particle.SNOWFLAKE, base, axis, height / 12);
             var rng = ThreadLocalRandom.current();
-            for (int i = 0; i < Math.ceil(power); i++) {
+            for (int i = 0; i < Math.ceil(power * 2); i++) {
                 boolean reuse = !pool.isEmpty();
                 ItemDisplay puff = reuse ? pool.removeFirst() : FxKit.sprite(run, base, cloud, action);
                 if (puff == null) break;
@@ -53,7 +53,7 @@ final class Co2Driver implements FixtureDriver {
                     Location point = base.clone().add(axis.clone().multiply(reach * u))
                             .add(dx * bloom * 2, bloom, dz * bloom * 2);
                     if (age >= 13 && age < 17) puff.setItemStack(mist);
-                    double w = (0.8 + bloom * 4.5) * Math.sqrt(power);
+                    double w = (1.2 + bloom * 5.5) * Math.sqrt(power);
                     FxKit.pose(puff, point, w, w + 0.6, dx * bloom, 0, 3);
                 });
                 run.later(22, () -> {
