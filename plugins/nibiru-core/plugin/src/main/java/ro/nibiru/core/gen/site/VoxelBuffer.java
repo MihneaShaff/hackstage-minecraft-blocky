@@ -21,6 +21,14 @@ public final class VoxelBuffer implements Out {
     private int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
     private long count;
 
+    // Enabled only by the offline audit. Observe writes before the next object
+    // can erase evidence of a collision (including an intentional air carve).
+    interface Observer {
+        void write(String object, int x, int y, int z, String state);
+    }
+    Observer observer;
+    String object;
+
     private static long key(int sx, int sy, int sz) {
         return ((long) (sx & 0xFFFFF) << 40) | ((long) (sy & 0xFFFFF) << 20) | (sz & 0xFFFFF);
     }
@@ -33,6 +41,7 @@ public final class VoxelBuffer implements Out {
     @Override
     public void set(int x, int y, int z, String blockState) {
         if (blockState == null) return;
+        if (observer != null && y > Draw.GROUND) observer.write(object, x, y, z, blockState);
         short id = index.computeIfAbsent(blockState, s -> {
             palette.add(s);
             if (palette.size() >= Short.MAX_VALUE) throw new IllegalStateException("palette overflow");

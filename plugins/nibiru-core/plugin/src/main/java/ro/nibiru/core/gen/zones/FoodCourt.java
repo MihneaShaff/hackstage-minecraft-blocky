@@ -22,9 +22,13 @@ public final class FoodCourt {
             "SMOOTHIE", "COVRIGI", "FRIES", "KEBAB", "NOODLES", "CHURROS"};
 
     public static void build(Site s) {
+        s.object("northRow");
         northRow(s);
+        s.object("crescent");
         crescent(s);
+        s.object("eastRow");
         eastRow(s);
+        s.object("beerGarden");
         beerGarden(s);
     }
 
@@ -36,6 +40,7 @@ public final class FoodCourt {
         s.reserve(-146, -201, 78, -176);
         Kit.modern(o, -142, -200, 74, -192, 1, Palettes.PINK);
         for (int x = -138; x <= 70; x += 7, n++) Kit.stall(s, x, front, "south", n, NAMES[n % NAMES.length]);
+        s.object("promenade");
         // Walk in front: warm paving band with tuff cross-bands, lamps + benches, string lights zig-zag.
         for (int x = -142; x <= 74; x++)
             for (int z = front + 1; z <= front + 9; z++)
@@ -61,6 +66,7 @@ public final class FoodCourt {
                 Kit.stall(s, x, z, facing, n, NAMES[n % NAMES.length]);
             }
         }
+        s.object("tables");
         // Dining plaza between the arcs: tables under parasols, warm string lights.
         Out o = s.out;
         String[] colors = {"magenta", "purple", "pink", "white"};
@@ -78,6 +84,7 @@ public final class FoodCourt {
         int n = 11;
         s.reserve(122, -110, 138, -8);
         for (int z = -104; z <= -14; z += 7, n++) Kit.stall(s, 132, z, "west", n, NAMES[n % NAMES.length]);
+        s.object("east promenade");
         for (int z = -104; z <= -14; z += 14) Kit.stringLights(s, 124, z, 124, z + 14, 5, Kit.FESTIVAL_BULBS);
         Kit.lamp(s.out, 124, -110, true);
         Kit.lamp(s.out, 124, -8, true);

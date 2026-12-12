@@ -31,17 +31,25 @@ public final class SiteBuilder {
     }
 
     public static Site build(File mapPng) throws IOException {
+        return build(new SiteMap(mapPng), null);
+    }
+
+    static Site build(SiteMap map, VoxelBuffer.Observer observer) {
         long t0 = System.currentTimeMillis();
-        Site s = new Site(new SiteMap(mapPng));
+        Site s = new Site(map);
         Terrain terrain = new Terrain(s.map);
         terrain.paint(s.out);
         clearRemoved(s.out);
+        s.out.observer = observer;
+        s.object("arena");
         Arena.build(s);
         FoodCourt.build(s);
         Fun.build(s);
         Landmarks.build(s);
+        s.object("greenery");
         Greenery.build(s, terrain);
         s.out.set(0, Draw.GROUND + 1, 0, "minecraft:bedrock"); // the world anchor stays at 0 80 0
+        s.out.observer = null;
         Connect.apply(s.out);
         System.out.println("[nibiru] site: " + s.out.count() + " blocks, " + s.out.palette().size() + " states, "
                 + s.props.size() + " props in " + (System.currentTimeMillis() - t0) + " ms");

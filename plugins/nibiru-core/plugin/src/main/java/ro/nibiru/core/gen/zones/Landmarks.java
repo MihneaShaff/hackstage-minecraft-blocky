@@ -22,6 +22,7 @@ public final class Landmarks {
     }
 
     public static void build(Site s) {
+        s.object("planets");
         planets(s);
         s.reserveDisc(-258, 132, 32);
         s.reserveDisc(74, -44, 23);
@@ -30,20 +31,33 @@ public final class Landmarks {
         s.reserveDisc(-306, -270, 6);
         s.reserve(-322, -262, -314, -230);
         s.reserve(200, 162, 228, 170);
+        s.object("bigTop");
         bigTop(s, -258, 132, 22);
+        s.object("entrance");
         entrance(s, -318, -246, true);
+        s.object("south entrance");
         entrance(s, 214, 166, false);
+        s.object("astronaut");
         astronaut(s, -306, -270);
+        s.object("billboard");
         billboard(s, 150, -272);
+        s.object("watermelon");
         watermelon(s, 284, -40);
+        s.object("spaceTheatre");
         spaceTheatre(s, 74, -44);
+        s.object("amphitheatre");
         amphitheatre(s, 86, 14);
+        s.object("centralStage");
         centralStage(s, 192, -184, 37);
+        s.object("wreck");
         wreck(s, 322, 140, 42);
+        s.object("building -326");
         Kit.modern(s.out, -326, -114, -290, -80, 1, Palettes.PURPLE);          // medical point
         s.prop(Prop.text(-308, Y + 6.5, -79.4, "<bold><red>✚</red> <white>PRIM AJUTOR</white></bold>", 2.5f, 0, "FIXED"));
+        s.object("building 210");
         Kit.modern(s.out, 210, -142, 248, -112, 1, Palettes.CYAN);              // supermarket
         s.prop(Prop.text(229, Y + 6.5, -111.4, "<bold><white>MARKET</white></bold>", 3f, 0, "FIXED"));
+        s.object("building 172");
         Kit.dome(s.out, 172, 140, 11, Mix.of("glass", 70, "light_blue_stained_glass", 30), true); // geodesic glass dome
     }
 

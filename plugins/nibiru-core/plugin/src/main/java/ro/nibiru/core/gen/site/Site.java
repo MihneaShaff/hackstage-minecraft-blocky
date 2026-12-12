@@ -14,6 +14,8 @@ public final class Site {
         this.map = map;
     }
 
+    public void object(String name) { out.object = name; }
+
     public void prop(Prop p) {
         props.add(p);
     }

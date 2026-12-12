@@ -29,6 +29,8 @@ public final class SiteMap {
 
     private final BufferedImage img;
 
+    SiteMap(BufferedImage image) { this.img = image; }
+
     public SiteMap(File png) throws IOException {
         this.img = ImageIO.read(png);
         if (img == null || img.getWidth() != 3840) throw new IOException("Expected the full 3840px official map: " + png);

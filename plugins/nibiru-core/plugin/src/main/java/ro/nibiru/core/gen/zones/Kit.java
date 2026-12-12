@@ -72,6 +72,7 @@ public final class Kit {
      */
     public static void stall(Site s, int ox, int oz, String facing, int n, String name) {
         Out o = s.out;
+        s.object("stall " + ox + "," + oz);
         String[] aw = AWNINGS[Math.floorMod(n, AWNINGS.length)];
         String back = opposite(facing);
         int halfU = 2;

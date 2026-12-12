@@ -28,21 +28,32 @@ public final class Fun {
     }
 
     public static void build(Site s) {
+        s.object("ferrisWheel");
         ferrisWheel(s, -160, -236);
+        s.object("carousel");
         carousel(s, -204, -214);
+        s.object("dropTower");
         dropTower(s, -226, -240);
+        s.object("bumperCars");
         bumperCars(s, -186, -204);
+        s.object("coaster");
         coaster(s, -205, -258);
+        s.object("swingRide");
         swingRide(s, -128, -226);
         s.reserve(-240, -275, -125, -195);
         Kit.totem(s, -232, -205, "LUNAPARK", "zona F", 90);
 
+        s.object("hypePlay");
         hypePlay(s);
+        s.object("sports");
         sports(s);
+        s.object("rollerRink");
         rollerRink(s, -269, -72);
         s.reserveDisc(-269, -72, 20);
         s.reserve(-114, -140, -56, -110);
+        s.object("zipline");
         zipline(s, -143, -84, 16, -80, -24, 6);
+        s.object("east zipline");
         zipline(s, 124, -186, 18, 210, -80, 6);
     }
 
@@ -156,11 +167,17 @@ public final class Fun {
         Kit.dome(o, 72, 46, 10, Mix.of("pink_concrete", 50, "magenta_concrete", 30, "pink_terracotta", 20).clump(0.5, 3), true);
         o.set(72, Y + 11, 46, "minecraft:pearlescent_froglight[axis=y]");
         s.prop(Prop.text(72.5, Y + 14, 46.5, "<bold><light_purple>ARCADE</light_purple></bold>", 2.5f, 0, "VERTICAL"));
+        s.object("trampolines");
         trampolines(s, 92, 36);
+        s.object("silentDisco");
         silentDisco(s, 78, 82);
+        s.object("chess");
         chess(s, 94, 72);
+        s.object("maze");
         maze(s, 60, 100);
+        s.object("selfieWall");
         selfieWall(s, 104, 118);
+        s.object("skateBowl");
         skateBowl(s, 128, 140);
         // Hype-coloured checker plazas tying the zone together (map: magenta/white checker fields).
         for (int x = 100; x <= 112; x++) for (int z = 92; z <= 106; z++) o.set(x, GROUND, z, ((x / 2 + z / 2) % 2 == 0) ? "minecraft:magenta_concrete" : "minecraft:white_concrete");
