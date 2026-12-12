@@ -1,26 +1,26 @@
 # Cinematic tours (presentation videos)
 
-An in-game camera tour of the site, made to be screen-recorded with OBS as the project's presentation video. A cinematic is a list of **shots**. Each shot has a smooth camera move between anchors, text on screen (titles, lower thirds, a chapter tag) and timed actions: start a show, fire stage gear, pop a "+50 points" card, spawn a dancing crowd or a stage host.
+An in-game camera tour of the site, made to be screen-recorded with OBS as the project's presentation video. A cinematic is a list of **shots**. Each shot has a smooth camera move between anchors, text on screen (black cinema bars, titles, framed text boxes, a chapter tag) and timed actions: start a show, fire stage gear, spawn a dancing crowd or a stage host.
 
-Code: `ro.nibiru.events.cinematic` (`CinematicService`, `CinematicSession`, `CinematicLoader`, `CameraTrack`, `Spline`, `Timeline`, `DancingCrowd`, `StageHost`, `PointsPopup`) · Files: `plugins/NibiruEvents/cinematics/*.yml` (copied on first start, like `shows/`) · Draft: [`cinematics/presentation.yml`](../plugins/nibiru-events/plugin/src/main/resources/cinematics/presentation.yml).
+Code: `ro.nibiru.events.cinematic` (`CinematicService`, `CinematicSession`, `CinematicLoader`, `CameraTrack`, `Spline`, `Timeline`, `DancingCrowd`, `StageHost`, `Hud`, `PointsPopup`) · Files: `plugins/NibiruEvents/cinematics/*.yml` (copied on first start, like `shows/`) · Draft: [`cinematics/presentation.yml`](../plugins/nibiru-events/plugin/src/main/resources/cinematics/presentation.yml).
 
 ## Recording a take
 
 1. **Server.** Upload the plugin and let it start once, so it copies `cinematics/presentation.yml`. After you edit the file, run `/ne reload`. Check it with `/ne cinematic list`: missing anchors show in red, and files that failed to load show the reason, including the shot.
-2. **Resource pack.** Accept the server pack when you join. It carries the NPC skins, the fixture textures and the music, so it has to be the NIBIRU pack (`resource-pack.mode` in `config.yml`, or the ItemsAdder pack on blocky, see [RESOURCE-PACK.md](RESOURCE-PACK.md)). If you decline it, NPCs show the default skin and the stage FX lose their textures.
+2. **Resource pack.** Accept the server pack when you join. It carries the NPC skins, the fixture textures and the music, so it has to be the server pack (`resource-pack.mode` in `config.yml`, or the ItemsAdder pack on blocky, see [RESOURCE-PACK.md](RESOURCE-PACK.md)). If you decline it, NPCs show the default skin and the stage FX lose their textures.
 3. **Minecraft video settings.**
    - Render distance 16 or more and simulation distance 10 or more, so the aerial shots don't show a fog wall and the dancers keep moving.
    - FOV 70 to 80. Higher looks fish-eyed on the stage.
    - Graphics *Fancy*, smooth lighting on, clouds off (they cut through the aerials).
    - Turn off *View Bobbing* and *Distortion Effects*. Set *Chat* to *Hidden* (Options, Chat Settings) so command replies don't end up in the video.
    - GUI scale 2 at 1080p keeps titles readable without covering the frame.
-4. **HUD.** A spectator watching the camera has no hotbar, hearts or crosshair, so the frame is already clean. **Don't press F1** if you want the titles, the lower thirds and the chapter bar: F1 hides those too. Press F1 only for clean B-roll without text. Turn off your own points counter with `/ne hud off`. Turn it back on with `/ne hud on`.
+4. **HUD: press F1.** The cinematic draws everything it shows (the black bars, the framed text boxes, the titles, the chapter tag, the fades) with display entities in front of the camera, not in the game's HUD. F1 hides the HUD (boss bars from other plugins, the points counter, the action bar, chat) and keeps all of the cinematic's own picture. The layout assumes a 16:9 window and FOV 70; a wider FOV makes the bars thinner, never leaves a gap.
 5. **World.** `/time set 13000` and `/weather clear` for a stable look. The draft also sets time and weather for the viewer only (actions `time` and `weather`) and resets them at the end. `/gamerule doDaylightCycle false` keeps the light identical between takes.
 6. **OBS.** Canvas and output 1920x1080, 60 FPS. Use *Game Capture* (or *Window Capture* for the Minecraft window) and record to MKV, then remux to MP4. Encoder: NVENC/AMF/QuickSync at CQP 18-20, or x264 CRF 18. Cap Minecraft at 120 FPS or *Unlimited* with VSync on: the client glides the camera between server ticks, so a high client frame rate gives a smooth 60 FPS video.
 7. **Play.** Stand anywhere and run `/ne cinematic play presentation`. Your game mode, position and flight are saved. After a short moment (about 0.2s) the camera takes over. At the end everything comes back. **SHIFT** or `/ne cinematic stop` stops it early. From the console, or to record on a second account: `/ne cinematic play presentation <player>`.
 8. **One shot at a time.** `/ne cinematic shot presentation 3` plays only shot 3. Use it to re-record a single shot and cut it in the edit. Note: a crowd, host or show started by an earlier shot doesn't exist in a single-shot preview.
 
-The camera, the overlays, the NPCs, the points cards and the stage gear fired by the cinematic are only for the viewer (`audience: viewer`, the default). Other players online see nothing, so you can record on the live server.
+The camera, the on-screen layer, the NPCs and the stage gear fired by the cinematic are only for the viewer (`audience: viewer`, the default). Other players online see nothing, so you can record on the live server.
 
 ## Authoring shots
 
@@ -92,9 +92,11 @@ How it moves: position follows a Catmull-Rom curve through the keyframes (Hermit
 
 | Entry | Shown as |
 |---|---|
-| `title` / `subtitle` | The big centred title (Adventure `Title`), with `fade-in`, `stay`, `fade-out`. |
-| `lower` | A lower third for `for` seconds (default 4s): the action bar (`style: actionbar`, refreshed every second) or a second boss bar under the chapter tag (`style: bossbar`, `color`: pink, blue, red, green, yellow, purple, white). |
-| shot `chapter` | A boss bar at the top. Its progress shows how far the whole cinematic has gone. |
+| `title` / `subtitle` | The big centred title and its subtitle, drawn in the picture, with `fade-in`, `stay`, `fade-out`. |
+| `lower` | A framed text box (dark violet, semi-transparent) at the bottom of the picture, above the black bar, for `for` seconds (default 4s), fading in and out. `side: left` (default) or `right`. Use `<newline>` for a second line. |
+| shot `chapter` | A small tag at the top left, under the bar. It stays until the next chapter. |
+
+Nothing goes to the boss bar, the action bar or the title HUD. The picture opens from black and closes to black, and a cut to a far part of the site (more than 40 blocks) dips to black for about a second while the new place loads.
 
 All texts are MiniMessage. Player-facing text is Romanian **without diacritics** (a unit test checks every resource file).
 
@@ -106,7 +108,7 @@ All texts are MiniMessage. Player-facing text is Romanian **without diacritics**
 | `show-stop: <id or all>` | Stops shows this cinematic started. |
 | `fixture: <target or [targets]>` | `action`, `pattern` and any driver parameter, exactly like a `type: fixture` cue ([STAGE-FX.md](STAGE-FX.md)). Durations in beats (`4b`) use the running show's BPM, else `bpm`. |
 | `preset: <name>` | A preset from `fixtures.yml`. |
-| `points: <n>` | A "+n puncte NIBIRU" card with an optional `label`, a chime and a rise. It floats in front of the camera, or above `anchor` + `offset` (default `[0, 3, 0]`) when `anchor` is set. It's a demo: no points are given. |
+| `points: <n>` | Only with `show-points: true` at the top of the file (default false). A "+n puncte" card with an optional `label`, a chime and a rise. It floats in front of the camera, or above `anchor` + `offset` (default `[0, 3, 0]`) when `anchor` is set. It's a demo: no points are given. |
 | `crowd: {...}` | A dancing crowd (below). |
 | `host: {...}` | A stage host / hype-man (below). |
 | `drop: <line>` | The drop: every host raises its arms, jumps and says the line (or `drop: true` for no line). Every crowd jumps together. |
@@ -127,6 +129,8 @@ Each dancer gets one move: hops on 1 and 3, knee bounce, fist pump with a head b
 - **Camera, `player` mode (fallback).** The viewer (spectator) is teleported every tick, eyes on the pose. It works on any client, but players don't interpolate their own teleports, so it is 20 updates per second. Use it only if the spectated display doesn't follow rotation on a client version.
 - **Time.** Every tick the session reads the clock (`EventClock`, `Instant`) and works out the shot and the time inside it. A slow tick fires late items on the next tick and never drifts. Tick counts are not used.
 - **Coming back.** Game mode, position and flight are saved on the player before the cinematic starts. They are restored at the end, on SHIFT, `/ne cinematic stop`, quit, world change, `/ne reload` and plugin disable. On death they come back on respawn. After a crash, on the next join. If someone else changes the viewer's game mode mid-cinematic, it stops and keeps that choice.
+- **Chunks.** While a shot plays, the chunks of that shot's camera path and the next shot's are loaded ahead of time (plugin chunk tickets, released behind). A far cut lands in loaded chunks and the camera entity can't be unloaded under the viewer. If the camera entity still dies, a new one is made where the camera should be and the viewer is put back on it; that doesn't count as SHIFT.
+- **On-screen layer.** Black bars (black concrete block displays), text boxes, titles and the fade (a text display with an animated background alpha) are billboarded display entities placed at a fixed distance in front of the pose every tick, with the camera's teleport smoothing, shown only to the viewer.
 - **Clean-up.** Crowds, hosts, bubbles, cards and the camera are tagged entities that are never saved with the world. Leftovers from a crash are removed when the plugin starts.
 
 ## Things to check in-game
@@ -141,17 +145,23 @@ Each dancer gets one move: hops on 1 and 3, knee bounce, fist pump with a head b
 
 | # | Shot | Length | What happens |
 |---|---|---|---|
-| 1 | `deschidere` | 12s | Aerial orbit over the site toward Arena A at sunset. Title NIBIRU. |
+| 1 | `deschidere` | 12s | Aerial orbit over the site toward Arena A at sunset. Title "Festivalul, in Minecraft". |
 | 2 | `scena` | 14s | Approach to the main stage. `mega-demo` starts, two crowds dance, the host walks the deck. |
 | 3 | `drop` | 20s | Orbit in front of the stage. The show's drop at 17s: DROP title, the host's hands up, CO2. |
 | 4 | `foh-runway` | 12s | From the FOH desk along the runway to the stage. The show stops at the end. |
-| 5 | `brand-bulbuc` | 10s | Brand experiences title, a few visitors at the stand, a +25 card. |
-| 6 | `brand-opa-emagie` | 10s | From OPA! to eMagie, about visibility and data for brands. Two cards. |
-| 7 | `hype-play` | 12s | Inside the Hype Play hall. +10 card. |
-| 8 | `puncte` | 14s | Points explainer around the bank's corner: earn, log in on the site, convert into tickets, promenade access or discounts. |
-| 9 | `final` | 14s | Night aerial over Arena A, fireworks, closing title. |
+| 5 | `brand-bulbuc` | 10s | Brand experiences title, a few visitors at the stand, the Bulbuc game. |
+| 6 | `brand-opa-emagie` | 11s | From OPA! to eMagie: the brand games and Brand Quest. |
+| 7 | `branduri-reale` | 14s | Real brands that already ran Minecraft activations with the team: LEGO, NVIDIA, Carrefour, Retele Electrice. Text only, no logos. |
+| 8 | `hype-play` | 12s | Inside the Hype Play hall. |
+| 9 | `sport` | 10s | Orbit over the football pitch: playable sports. |
+| 10 | `food` | 9s | The food court: menu, price, click, non-alcoholic. |
+| 11 | `tiroliana` | 9s | A ride down the west zipline. |
+| 12 | `vip` | 9s | The west VIP deck. |
+| 13 | `scena-centrala` | 11s | The central stage with its own show and a dancing crowd. |
+| 14 | `puncte` | 14s | Points explainer: earn, log in on the site, convert into tickets, promenade access or discounts. |
+| 15 | `final` | 14s | Night aerial over Arena A, fireworks, closing title. |
 
-Brand names are the fictional parody brands from `brands.yml`. Real brands or artists need their agreement first. Add shots for new zones as they land.
+The game brands are the fictional parody brands from `brands.yml`. The festival's name doesn't appear in the video. Shot 7 names real brands as past work of the team (text only); keep it only with their agreement to be named.
 
 ## Commands
 

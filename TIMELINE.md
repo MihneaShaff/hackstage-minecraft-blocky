@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 20:09 — Presentation tour fixed (0.6.1)
+- The tour no longer freezes on the jump to the brand area: the next place is loaded in advance, and far jumps fade through black for a second.
+- Cinema black bars; every text now appears in the picture in a framed box at the bottom left, with titles in the middle and a small chapter tag at the top. Nothing in the boss bar or above the health bar, and no points popups. Record with **F1**: it hides the game HUD and keeps the tour's own picture.
+- The festival's name no longer appears in the tour; in-game texts that said NIBIRU now say NEBUNIRU.
+- New shot: real brands that already ran Minecraft activations with the team (LEGO, NVIDIA, Carrefour, Retele Electrice), as text. The tour now lasts 3:01.
+
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
 - **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.

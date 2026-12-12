@@ -59,7 +59,8 @@ public final class CinematicLoader {
                 shots.add(shot(rawShots.get(i), i + 1));
             }
             return new CinematicSpec(id, yaml.getString("name", id), mode, smoothing, yaml.getDouble("bpm", 0),
-                    yaml.getBoolean("stop-shows", true), yaml.getBoolean("skippable", true), List.copyOf(shots));
+                    yaml.getBoolean("stop-shows", true), yaml.getBoolean("skippable", true),
+                    yaml.getBoolean("show-points", false), List.copyOf(shots));
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(id + ": " + e.getMessage(), e);
         }
@@ -240,12 +241,12 @@ public final class CinematicLoader {
                     seconds(m.get("fade-in"), 0.5), seconds(m.get("stay"), 3), seconds(m.get("fade-out"), 0.8));
         }
         if (m.get("lower") != null) {
-            String style = str(m.get("style"), "actionbar").toLowerCase(Locale.ROOT);
-            if (!style.equals("actionbar") && !style.equals("bossbar")) {
-                throw new IllegalArgumentException("'style' trebuie sa fie actionbar sau bossbar");
+            String side = str(m.get("side"), "left").toLowerCase(Locale.ROOT);
+            if (!side.equals("left") && !side.equals("right")) {
+                throw new IllegalArgumentException("'side' trebuie sa fie left sau right");
             }
             return new CinematicSpec.Lower(at, String.valueOf(m.get("lower")), seconds(m.get("for"), 4),
-                    style.equals("bossbar"), str(m.get("color"), "white"));
+                    side.equals("right"), str(m.get("color"), "white"));
         }
         throw new IllegalArgumentException("are nevoie de 'title', 'subtitle' sau 'lower'");
     }

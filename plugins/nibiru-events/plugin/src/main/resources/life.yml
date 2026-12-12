@@ -21,7 +21,7 @@ areas:
     trigger: {radius: 14}
     intro:
       repeat: once
-      title: "<gradient:#ff4fd8:#7a5cff><b>NIBIRU</b></gradient>"
+      title: "<gradient:#ff4fd8:#7a5cff><b>NEBUNIRU</b></gradient>"
       subtitle: "<gray>Bine ai venit! Arata biletul si intra.</gray>"
       lines:
         - {at: 1s, text: "<white>Bratara se scaneaza aici.</white>"}
@@ -30,7 +30,7 @@ areas:
       directions: {skin: staff_2, model: slim, offset: [2, 0, 0], look-at: [0, 1.6, 6], item: "minecraft:map",
                    talk: ["Spre arena? Urmeaza aleea mare.", "Gasesti harta in /nibiru."]}
       control-1: {skin: staff_1, model: wide, offset: [-3, 0, 18], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
-                  talk: ["Bratara, te rog!", "Bine ai venit la NIBIRU!", "Fara sticla, fara umbrela. Si fara stres."]}
+                  talk: ["Bratara, te rog!", "Bine ai venit la NEBUNIRU!", "Fara sticla, fara umbrela. Si fara stres."]}
       control-2: {skin: staff_2, model: slim, offset: [3, 0, 18], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
                   talk: ["Ai bilet de o zi sau abonament?", "Programul e pe ecranul din dreapta."]}
       fan-1: {skin: teen_1, model: wide, offset: [-2, 0, 16], look-at: [0, 1.6, 10]}

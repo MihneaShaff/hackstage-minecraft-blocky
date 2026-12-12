@@ -133,7 +133,7 @@ final class WorldCommands {
 
     /** Help lines for {@code /ne}. */
     void help(CommandSender sender) {
-        sender.sendMessage(Text.mm("<gray>/ne puncte</gray> <dark_gray>-</dark_gray> punctele tale NIBIRU · <gray>/ne puncte top</gray>"));
+        sender.sendMessage(Text.mm("<gray>/ne puncte</gray> <dark_gray>-</dark_gray> punctele tale NEBUNIRU · <gray>/ne puncte top</gray>"));
         sender.sendMessage(Text.mm("<gray>/ne site</gray> <dark_gray>-</dark_gray> linkul tau personal catre site (puncte, reduceri la bilete)"));
         sender.sendMessage(Text.mm("<gray>/ne hud on|off</gray> <dark_gray>-</dark_gray> contorul de puncte din dreapta sus"));
         sender.sendMessage(Text.mm("<gray>/ne intro on|off</gray> <dark_gray>-</dark_gray> animatiile de intrare in zone"));
@@ -205,8 +205,8 @@ final class WorldCommands {
         }
         // The link goes only to this player's chat: it is their personal key to the website.
         player.sendMessage(Text.prefixed("<gray>Linkul tau personal pentru site:</gray> <click:open_url:'" + link.url()
-                + "'><hover:show_text:'<gray>Deschide site-ul NIBIRU, logat pe contul " + Text.escape(player.getName())
-                + "</gray>'><gold><b><u>[Deschide contul meu NIBIRU]</u></b></gold></hover></click>"));
+                + "'><hover:show_text:'<gray>Deschide site-ul NEBUNIRU, logat pe contul " + Text.escape(player.getName())
+                + "</gray>'><gold><b><u>[Deschide contul meu NEBUNIRU]</u></b></gold></hover></click>"));
         player.sendMessage(Text.mm("<dark_gray>Merge o singura data, doar " + plugin.points().linkLifetime().toMinutes()
                 + " minute, si doar pe contul tau. Nu-l da nimanui: oricine il are intra pe contul tau. Un link nou il anuleaza pe cel vechi.</dark_gray>"));
         return Command.SINGLE_SUCCESS;

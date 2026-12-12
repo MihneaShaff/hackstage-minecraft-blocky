@@ -22,9 +22,9 @@ screens:
     height: 3
     fps: 1
     playlist:
-      - {type: text, text: "Bine ai venit la NIBIRU", color: "#ff5fb0", duration: 8s}
+      - {type: text, text: "Bine ai venit la NEBUNIRU", color: "#ff5fb0", duration: 8s}
       - {type: next-event, title: "Urmeaza", duration: 8s}
-      - {type: clock, label: "NIBIRU", duration: 6s}
+      - {type: clock, label: "NEBUNIRU", duration: 6s}
       - {type: text, text: "Strange puncte la standuri\n/ne puncte", color: "#ffd05a", duration: 8s}
       - {type: brand, brand: demo-bulbuc, tagline: "Banda cu bule", duration: 6s}
       - {type: brand, brand: demo-transilvampira, tagline: "Aur la miezul noptii", duration: 6s}

@@ -51,7 +51,7 @@ resource-pack:
   url: ""
   sha1: ""
   required: true
-  prompt: "<gradient:#ff4fd8:#7a5cff><b>NIBIRU</b></gradient> <gray>foloseste un resource pack pentru efecte speciale, sunete si scene.</gray>"
+  prompt: "<gradient:#ff4fd8:#7a5cff><b>NEBUNIRU</b></gradient> <gray>foloseste un resource pack pentru efecte speciale, sunete si scene.</gray>"
 
 analytics:
   # Scrie masuratorile in plugins/NibiruEvents/analytics/AAAA-LL-ZZ.jsonl

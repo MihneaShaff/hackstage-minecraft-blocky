@@ -17,6 +17,7 @@ public record CinematicSpec(
         double bpm,
         boolean stopShows,
         boolean skippable,
+        boolean showPoints,
         List<Shot> shots) {
 
     /** {@code entity}: the viewer spectates an invisible display entity; {@code player}: the viewer is teleported. */
@@ -112,7 +113,8 @@ public record CinematicSpec(
     }
 
     /** A lower-third line, held for {@code seconds}: in the action bar or a boss bar. */
-    public record Lower(double at, String text, double seconds, boolean bossbar, String color) implements Overlay {
+    /** A framed text box at the bottom of the picture; {@code right} puts it on the right. */
+    public record Lower(double at, String text, double seconds, boolean right, String color) implements Overlay {
     }
 
     // ------------------------------------------------------------------ actions

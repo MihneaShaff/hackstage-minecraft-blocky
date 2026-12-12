@@ -64,12 +64,12 @@ final class CinematicSession {
     private int restoreSmoothingIn;
     private CameraTrack.Pose pose;
 
-    private BossBar chapterBar;
-    private BossBar lowerBar;
-    private long lowerBarUntil;
-    private Component lowerText;
-    private long lowerUntil;
-    private long lowerSent;
+    private Hud hud;
+    private final double[] fadeBefore;
+    private final double[] fadeAfter;
+    private final java.util.Set<Long> ticketed = new java.util.HashSet<>();
+    private final java.util.Map<Integer, java.util.Set<Long>> shotChunks = new java.util.HashMap<>();
+    private long recreateAt;
     private boolean timeSet;
     private boolean weatherSet;
 
@@ -96,6 +96,80 @@ final class CinematicSession {
         }
         this.timeline = new Timeline<>(entries);
         this.world = viewer.getWorld();
+        // Far cuts (another part of the site) dip to black: the client needs a moment to get the new chunks.
+        this.fadeBefore = new double[plans.size()];
+        this.fadeAfter = new double[plans.size()];
+        for (int i = 1; i < plans.size(); i++) {
+            if (plans.get(i).shot().glide()) continue;
+            CameraTrack.Pose a = plans.get(i - 1).track().end();
+            CameraTrack.Pose b = plans.get(i).track().start();
+            double d = Math.sqrt(Math.pow(a.x() - b.x(), 2) + Math.pow(a.y() - b.y(), 2) + Math.pow(a.z() - b.z(), 2));
+            if (d > FAR_CUT) {
+                fadeBefore[i] = 0.4;
+                fadeAfter[i] = 1.2;
+            }
+        }
+    }
+
+    private static final double FAR_CUT = 40;
+
+    /** 0..1 black for the dips: fade in at the start, out at the end, and around far cuts. */
+    private double blackAt(double elapsed) {
+        double total = starts[starts.length - 1];
+        double black = Math.max(0, 1 - elapsed / 0.8);                 // opening fade from black
+        black = Math.max(black, Math.max(0, 1 - (total - elapsed) / 1.0)); // closing fade to black
+        for (int i = 1; i < plans.size(); i++) {
+            double cut = starts[i];
+            if (fadeBefore[i] <= 0) continue;
+            if (elapsed >= cut - fadeBefore[i] && elapsed < cut) {
+                black = Math.max(black, (elapsed - (cut - fadeBefore[i])) / fadeBefore[i]);
+            } else if (elapsed >= cut && elapsed < cut + fadeAfter[i]) {
+                double hold = fadeAfter[i] - 0.4;
+                black = Math.max(black, elapsed < cut + hold ? 1 : 1 - (elapsed - cut - hold) / 0.4);
+            }
+        }
+        return black;
+    }
+
+    // ------------------------------------------------------------------ chunks
+
+    /** The chunks a shot's camera passes through, two chunks around every half-second of the move. */
+    private java.util.Set<Long> chunksOf(int shot) {
+        return shotChunks.computeIfAbsent(shot, s -> {
+            java.util.Set<Long> out = new java.util.HashSet<>();
+            CameraTrack track = plans.get(s).track();
+            double duration = plans.get(s).shot().duration();
+            for (double t = 0; t <= duration + 0.01; t += 0.5) {
+                CameraTrack.Pose p = track.at(Math.min(t, duration));
+                int cx = (int) Math.floor(p.x()) >> 4;
+                int cz = (int) Math.floor(p.z()) >> 4;
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        out.add(((long) (cx + dx) << 32) | ((cz + dz) & 0xffffffffL));
+                    }
+                }
+            }
+            return out;
+        });
+    }
+
+    /** Keeps this shot's and the next shot's chunks loaded; lets go of the ones behind. */
+    private void preload(int shot) {
+        java.util.Set<Long> want = new java.util.HashSet<>(chunksOf(shot));
+        if (shot + 1 < plans.size()) want.addAll(chunksOf(shot + 1));
+        for (long key : List.copyOf(ticketed)) {
+            if (!want.contains(key)) {
+                world.removePluginChunkTicket((int) (key >> 32), (int) key, plugin);
+                ticketed.remove(key);
+            }
+        }
+        for (long key : want) {
+            if (ticketed.add(key)) {
+                world.getChunkAtAsync((int) (key >> 32), (int) key).thenAccept(c -> {
+                    if (state != State.ENDING && ticketed.contains(key)) c.addPluginChunkTicket(plugin);
+                });
+            }
+        }
     }
 
     // ------------------------------------------------------------------ resolving anchors
@@ -162,6 +236,7 @@ final class CinematicSession {
     void begin(long now) {
         CameraTrack.Pose first = plans.getFirst().track().start();
         Location start = location(first);
+        preload(0);
         viewer.setGameMode(org.bukkit.GameMode.SPECTATOR);
         if (spec.camera() == CinematicSpec.CameraMode.PLAYER) {
             viewer.teleport(start.clone().subtract(0, EYE, 0));
@@ -177,7 +252,32 @@ final class CinematicSession {
             Props.tag(d, Actors.OWNER);
         });
         viewer.showEntity(plugin, camera);
+        hud = new Hud(plugin, viewer, start, spec.smoothing(), true);
+        pose = first;
         preparedAt = now;
+    }
+
+    /** The camera entity died (unloaded chunk, another plugin): make a new one where the camera should be. */
+    private void recreateCamera(long now) {
+        Location at = location(pose);
+        if (!world.isChunkLoaded((int) Math.floor(at.getX()) >> 4, (int) Math.floor(at.getZ()) >> 4)) {
+            world.getChunkAtAsync(at);
+            return;
+        }
+        if (camera != null) camera.remove();
+        camera = world.spawn(at, ItemDisplay.class, d -> {
+            d.setVisibleByDefault(false);
+            d.setTeleportDuration(0);
+            d.setPersistent(false);
+            Props.tag(d, Actors.OWNER);
+        });
+        viewer.showEntity(plugin, camera);
+        restoreSmoothingIn = 3;
+        recreateAt = now;
+    }
+
+    boolean recovering() {
+        return camera != null && !camera.isValid();
     }
 
     boolean isCamera(org.bukkit.entity.Entity entity) {
@@ -228,15 +328,22 @@ final class CinematicSession {
         if (camera != null && !cutArmed && shot + 1 < plans.size() && !plans.get(shot + 1).shot().glide()
                 && elapsed + CUT_LOOKAHEAD >= starts[shot + 1]) {
             camera.setTeleportDuration(0); // the next teleport is a cut: no glide between the two shots
+            if (hud != null) hud.teleportTicks(0);
             cutArmed = true;
         }
-        if (camera != null && !skipping && !camera.equals(viewer.getSpectatorTarget()) && now - lastAttach > 1000) {
+        if (camera != null && !camera.isValid()) {
+            recreateCamera(now);
+        } else if (camera != null && !skipping && !camera.equals(viewer.getSpectatorTarget())
+                && now - lastAttach > 500 && now - recreateAt > ATTACH_DELAY_MILLIS) {
             attach(now); // the client dropped the camera (lag, chunk change): look through it again
         }
         crowds.forEach(c -> c.tick(now));
         hosts.forEach(h -> h.tick(now));
         popups.removeIf(p -> p.tick(viewer, pose, now));
-        overlays(now, elapsed);
+        if (hud != null) {
+            hud.black(blackAt(elapsed));
+            hud.tick(pose, world, now);
+        }
         return true;
     }
 
@@ -250,6 +357,7 @@ final class CinematicSession {
     private void enter(int shot) {
         boolean cut = current >= 0 && !plans.get(shot).shot().glide();
         current = shot;
+        preload(shot);
         for (DancingCrowd c : List.copyOf(crowds)) {
             if (shot > c.lastShot) {
                 c.remove();
@@ -270,18 +378,11 @@ final class CinematicSession {
                 restoreSmoothingIn = 2;
             }
             cutArmed = false;
+            if (hud != null) hud.teleportTicks(0);
         }
         String chapter = plans.get(shot).shot().chapter();
-        if (chapter != null) {
-            if (chapter.isBlank()) {
-                if (chapterBar != null) viewer.hideBossBar(chapterBar);
-                chapterBar = null;
-            } else if (chapterBar == null) {
-                chapterBar = BossBar.bossBar(Text.mm(chapter, viewer), 0f, BossBar.Color.PURPLE, BossBar.Overlay.PROGRESS);
-                viewer.showBossBar(chapterBar);
-            } else {
-                chapterBar.name(Text.mm(chapter, viewer));
-            }
+        if (chapter != null && hud != null) {
+            hud.chapter(chapter.isBlank() ? null : Text.mm(chapter, viewer), EventClock.now().toEpochMilli());
         }
     }
 
@@ -292,6 +393,7 @@ final class CinematicSession {
             camera.teleport(at);
             if (restoreSmoothingIn > 0 && --restoreSmoothingIn == 0) {
                 camera.setTeleportDuration(spec.smoothing());
+                if (hud != null) hud.teleportTicks(spec.smoothing());
             }
         } else if (viewer.isOnline()) {
             viewer.teleport(at.subtract(0, EYE, 0));
@@ -304,41 +406,14 @@ final class CinematicSession {
 
     // ------------------------------------------------------------------ texts
 
-    private void overlays(long now, double elapsed) {
-        if (lowerText != null) {
-            if (now >= lowerUntil) {
-                viewer.sendActionBar(Component.empty());
-                lowerText = null;
-            } else if (now - lowerSent >= 1000) {
-                viewer.sendActionBar(lowerText);
-                lowerSent = now;
-            }
-        }
-        if (lowerBar != null && now >= lowerBarUntil) {
-            viewer.hideBossBar(lowerBar);
-            lowerBar = null;
-        }
-        if (chapterBar != null) {
-            chapterBar.progress((float) Math.max(0, Math.min(1, elapsed / starts[starts.length - 1])));
-        }
-    }
-
     private void run(Timeline.Entry<Object> entry, long now) {
         switch (entry.item()) {
-            case CinematicSpec.Title t -> viewer.showTitle(Title.title(Text.mm(t.title(), viewer), Text.mm(t.subtitle(), viewer),
-                    Title.Times.times(millis(t.fadeIn()), millis(t.stay()), millis(t.fadeOut()))));
-            case CinematicSpec.Lower l when l.bossbar() -> {
-                if (lowerBar != null) viewer.hideBossBar(lowerBar);
-                BossBar.Color color = BossBar.Color.NAMES.value(l.color().toLowerCase(java.util.Locale.ROOT));
-                lowerBar = BossBar.bossBar(Text.mm(l.text(), viewer), 1f, color == null ? BossBar.Color.WHITE : color,
-                        BossBar.Overlay.PROGRESS);
-                viewer.showBossBar(lowerBar);
-                lowerBarUntil = now + (long) (l.seconds() * 1000);
+            case CinematicSpec.Title t -> {
+                if (hud != null) hud.title(Text.mm(t.title(), viewer), Text.mm(t.subtitle(), viewer), now,
+                        t.fadeIn(), t.stay(), t.fadeOut());
             }
             case CinematicSpec.Lower l -> {
-                lowerText = Text.mm(l.text(), viewer);
-                lowerUntil = now + (long) (l.seconds() * 1000);
-                lowerSent = 0;
+                if (hud != null) hud.panel(Text.mm(l.text(), viewer), now, l.seconds(), l.right());
             }
             case CinematicSpec.Action a -> action(a, entry.shot(), now);
             default -> {
@@ -378,6 +453,8 @@ final class CinematicSession {
             }
             case CinematicSpec.Preset a -> plugin.fixtures().presets().play(plugin.fixtures(), a.name(),
                     audience(a.audience()).get(), 60_000.0 / beat(0)[1], 0, 0);
+            case CinematicSpec.Points a when !spec.showPoints() -> {
+            }
             case CinematicSpec.Points a -> {
                 Location fixed = a.anchor() == null ? null
                         : plugin.zones().anchor(a.anchor()).map(l -> SimpleFixtureService.offset(l, a.offset())).orElse(null);
@@ -472,10 +549,15 @@ final class CinematicSession {
             shows.forEach(ShowPlayback::stop);
         }
         shows.clear();
+        if (hud != null) {
+            hud.remove();
+            hud = null;
+        }
+        for (long key : ticketed) {
+            world.removePluginChunkTicket((int) (key >> 32), (int) key, plugin);
+        }
+        ticketed.clear();
         if (viewer.isOnline()) {
-            if (chapterBar != null) viewer.hideBossBar(chapterBar);
-            if (lowerBar != null) viewer.hideBossBar(lowerBar);
-            if (lowerText != null) viewer.sendActionBar(Component.empty());
             if (timeSet) viewer.resetPlayerTime();
             if (weatherSet) viewer.resetPlayerWeather();
             if (!completed) viewer.clearTitle();
@@ -483,8 +565,6 @@ final class CinematicSession {
                 viewer.setSpectatorTarget(null);
             }
         }
-        chapterBar = null;
-        lowerBar = null;
         if (camera != null) {
             camera.remove();
         }
