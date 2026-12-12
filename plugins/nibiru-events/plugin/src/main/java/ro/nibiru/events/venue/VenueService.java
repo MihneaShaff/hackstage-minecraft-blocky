@@ -15,7 +15,7 @@ import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 public final class VenueService implements Listener {
-    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool","arena");
+    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage","spacetheatre","fool","arena","market","fences");
     private final Map<String, LandmarkShow> shows=new HashMap<>();
     private final NibiruEventsPlugin plugin;
     private final FixtureModels models;
@@ -40,7 +40,7 @@ public final class VenueService implements Listener {
         world=Bukkit.getWorld(plugin.getConfig().getString("venues.world","world"));
         if (world==null) return;
         for (var name : NAMES) {
-            var overlay=new VenueOverlay(world,plugin.getDataFolder().toPath().resolve("data/venues"),name);
+            var overlay=new VenueOverlay(world,plugin.getDataFolder().toPath().resolve("data/venues"),name,this);
             overlays.put(name,overlay);
             if (overlay.active) open(name);
         }
@@ -48,6 +48,7 @@ public final class VenueService implements Listener {
 
     public void shutdown() {
         for (var name : List.copyOf(live.keySet())) close(name);
+        overlays.values().forEach(VenueOverlay::release);
         overlays.clear();
         models.closeAll();
     }
@@ -64,8 +65,19 @@ public final class VenueService implements Listener {
         } catch (Exception ex) { return "<red>"+Text.escape(ex.getMessage()); }
     }
 
+    VenuePlan plan(String name) throws Exception {
+        if (name.equals("market") && !plugin.food().readyForMarket(world))
+            throw new IllegalStateException("Verifica /ne food status si lumea ancorei food_row");
+        if (!name.equals("fences")) return new VenuePlan(name);
+        return FencePlan.load(new File(plugin.getDataFolder(),"fences.yml"), id -> {
+            Location at=plugin.zones().anchor(id).filter(a -> a.getWorld()==world)
+                    .orElseThrow(() -> new IllegalArgumentException("Ancora: "+id));
+            return new VenuePlan.Pos(at.getBlockX(),at.getBlockY(),at.getBlockZ());
+        }, id -> plugin.brands().get(id).isPresent());
+    }
+
     private void open(String name) {
-        var plan=new VenuePlan(name);
+        var plan=overlays.get(name).layout();
         live.put(name,plan);
         if (name.equals("spacetheatre") || name.equals("fool")) {
             String id=name.equals("fool") ? "fool_mic" : "dome_sky";
@@ -73,6 +85,7 @@ public final class VenueService implements Listener {
                     at -> shows.put(name,new LandmarkShow(plugin,at,plan)),
                     () -> plugin.getLogger().warning("Missing venue anchor in venues.world: "+id));
         }
+        if (name.equals("market") || name.equals("fences")) return;
         if (name.equals("central")) plugin.fixtures().centralBuilt(true);
         var config=YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(),"venue-staff.yml"));
         for (var id : config.getKeys(false)) if (id.startsWith(name+"-"))
@@ -92,6 +105,7 @@ public final class VenueService implements Listener {
         var plan=live.remove(name);
         if (plan==null) return;
         if (name.equals("central")) plugin.fixtures().centralBuilt(false);
+        if (name.equals("market")) plugin.food().closeMarket();
         vip.close(plan,name.equals("vip"));
         var show=shows.remove(name);
         if (show!=null) show.close();
@@ -117,6 +131,19 @@ public final class VenueService implements Listener {
         });
         rides.tick();
         if (ticks%5!=0) return;
+        for (String name : List.of("market","fences")) {
+            var layout=live.get(name);
+            if (layout==null) continue;
+            for (var piece : layout.pieces) {
+                var at=new Location(world,piece.x(),piece.y(),piece.z(),piece.yaw(),0);
+                String key=key(name,piece);
+                boolean near=Props.loaded(at) && Props.anyPlayerNear(at,56);
+                if (near) models.nearby(key,piece.model(),at);
+                else models.remove(key);
+                if (name.equals("market") && !piece.model().equals("food_garden"))
+                    plugin.food().market(key,piece.model().substring(5),at,near);
+            }
+        }
         if (live.containsKey("backstage")) BackstageGate.check(world);
         if (world==null) return;
         vip.tick(world,live.containsKey("vip"),plugin);

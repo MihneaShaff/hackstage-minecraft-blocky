@@ -22,6 +22,8 @@ public interface FixtureModels extends StageModels {
     /** Opt in per venue. Call refreshAudience periodically while active. */
     default void audienceRadius(double radius) { }
     default void refreshAudience() { }
+    /** Refresh a local model for nearby viewers only. */
+    default void nearby(String id, String model, Location at) {}
 
     /** Move an existing display without creating a tracker per frame. */
     default boolean move(String id, Location at) { return false; }
