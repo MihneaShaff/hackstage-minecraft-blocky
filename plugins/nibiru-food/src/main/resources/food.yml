@@ -1,0 +1,258 @@
+# The food boulevard: restaurants, menus, prices, jokes. docs/FOOD-BOULEVARD.md explains every field.
+# Nothing here has diacritics: players see these texts. Prices are in points. After an edit: /nebuniru modules reload food10
+#
+# Dish ids are stable: the model is food_<id> (BetterModel), the item nibiru:food10/<id>, the menu picture food_<id>.
+
+settings:
+  view-distance: 56        # blocks from a restaurant at which staff and guests exist
+  walk-speed: 2.7          # blocks per second, staff and guests
+  cook-seconds: [9, 16]    # shortest and longest time in the kitchen
+  max-items: 5             # dishes in one order
+  max-orders: 12           # open orders per restaurant, then the kitchen says it is full
+  free-tables: 2           # NPC guests always leave at least this many tables free per area
+  guests: 5                # NPC guests per restaurant while somebody is near
+  wait-minutes: 10         # an order nobody picks up is refunded after this long
+  eat-minutes: 4           # food left on a table is cleared after this long
+  special-discount: 30     # percent off the special of the day
+  first-taste: 5           # points for the first meal ever at each restaurant
+  stamps: 10               # paid orders for a free menu
+
+# What can be added to a dish. Every extra makes the effect last 5 seconds longer.
+extras:
+  branza: {name: "Branza in plus", price: 2}
+  sos_iute: {name: "Sos iute", price: 1, effect: [flames]}
+  dublu: {name: "Portie dubla", price: 4}
+  cartofi: {name: "Cartofi langa", price: 3}
+  gheata: {name: "Gheata multa", price: 1}
+  frisca: {name: "Frisca", price: 2}
+  ciocolata: {name: "Topping de ciocolata", price: 2}
+
+# Every effect: speed, jump, glow, slowfall, haste, night, regen, dolphin (seconds), and burp, hearts, flames, sparkle,
+# notes, moo, meow, donkey, yawn (a moment). Good for a laugh, never harmful.
+restaurants:
+  minedonalds:
+    name: "MineDonalds"
+    color: "#ffc72c"
+    accent: "#c8202a"
+    text: "Burgeri patrati, zambete rotunde."
+    staff: [waiter_1, staff_2, chef_1]
+    lines:
+      - "Un {dish}, cald ca lava! Adica aproape."
+      - "Comanda {n}. Am numarat si cartofii: sunt cativa."
+      - "Va place? Nu conteaza, eu doar aduc tava."
+      - "Jucaria din meniu a fugit. Era un creeper."
+    dishes:
+      mac_cub: {name: "Big Mac&Cheese-Cub", price: 14, text: "Sase fete, toate cu branza.", effect: [speed 15, burp], extras: [branza, dublu, cartofi]}
+      creeper_nuggets: {name: "Creeper Nuggets", price: 10, text: "Sasssar in gura. Nu exploadeaza.", effect: [glow 15, sparkle], extras: [sos_iute, dublu]}
+      mcpickaxe: {name: "McPickaxe", price: 12, text: "Burger cu pui, sapat proaspat.", effect: [haste 30], extras: [branza, sos_iute, cartofi]}
+      cartofi_lava: {name: "Cartofi de Lava", price: 6, text: "Crocanti la margine, vulcan la mijloc.", effect: [flames], extras: [sos_iute, branza]}
+      mcfulg: {name: "McFulg de Zapada", price: 7, text: "Inghetata. Masina merge, pe cuvant!", effect: [slowfall 12], extras: [ciocolata, dublu]}
+      cola_redstone: {name: "Cola cu Redstone", price: 5, kind: drink, text: "Pulsatie de 15 blocuri.", effect: [speed 20, burp], extras: [gheata]}
+
+  kmc:
+    name: "KMC Pui de Cub"
+    color: "#e4002b"
+    accent: "#fff4e0"
+    text: "11 ierburi, 12 cuburi, zero secrete."
+    staff: [waiter_2, staff_1, chef_1]
+    lines:
+      - "Galeata dumneavoastra! Nu, nu e de lapte."
+      - "{dish}: crocant de la colt pana la colt."
+      - "Comanda {n}! Puiul a zis ca nu se supara."
+      - "Lingeti-va pe degete. Daca aveti degete."
+    dishes:
+      galeata_cub: {name: "Galeata Colonelului Cub", price: 18, text: "Opt bucati in galeata de fier vopsita.", effect: [regen 8, burp], extras: [sos_iute, dublu, cartofi]}
+      aripi_phantom: {name: "Aripioare de Phantom", price: 11, text: "Se mananca noaptea, dar merg si ziua.", effect: [slowfall 15], extras: [sos_iute, dublu]}
+      strips_crocant: {name: "Strips Cuboid", price: 10, text: "Fasii drepte, la 90 de grade.", effect: [jump 15], extras: [sos_iute, branza]}
+      sandvis_gaina: {name: "Sandvis Gaina Sefa", price: 12, text: "Ea conduce ferma.", effect: [speed 12, sparkle], extras: [branza, sos_iute, cartofi]}
+      porumb_pixel: {name: "Porumb Pixelat", price: 5, text: "Fiecare bob, un pixel.", effect: [glow 10], extras: [branza]}
+      ceai_colonel: {name: "Ceai Rece de Ferma", price: 5, kind: drink, text: "Cu lamaie si gheata cubica.", effect: [haste 20], extras: [gheata]}
+
+  burger_king_kong:
+    name: "Burger King Kong"
+    color: "#f28c28"
+    accent: "#5a3018"
+    text: "Regele junglei gateste pe gratar."
+    staff: [staff_1, waiter_1, chef_1]
+    lines:
+      - "UGH! Adica: pofta buna, {name}!"
+      - "Comanda {n}, coborata direct din turn."
+      - "{dish}. Banana e din partea casei. Am mancat-o eu."
+      - "Coroana se poarta pe cap, nu pe burger."
+    dishes:
+      uapar_kong: {name: "Uapar Kong", price: 16, text: "Burgerul pe care il tii cu doua maini.", effect: [jump 20, burp], extras: [branza, dublu, cartofi]}
+      banana_burger: {name: "Banana Burger", price: 12, text: "Suna ciudat. Este ciudat. E bun.", effect: [speed 15], extras: [ciocolata, branza]}
+      inele_liana: {name: "Inele de Liana", price: 7, text: "Ceapa crocanta, fara maimute.", effect: [sparkle], extras: [sos_iute, dublu]}
+      cartofi_jungla: {name: "Cartofi din Jungla", price: 6, text: "Salbatici, dar cu sare.", effect: [glow 10], extras: [branza, sos_iute]}
+      coroana_dubla: {name: "Coroana Dubla", price: 18, text: "Doua etaje si o terasa.", effect: [regen 8, hearts], extras: [branza, sos_iute, cartofi]}
+      cocos_king: {name: "Shake Cocos Kong", price: 7, kind: drink, text: "Servit in nuca, baut in viteza.", effect: [haste 20], extras: [frisca, gheata]}
+
+  pizza_hat:
+    name: "Pizza Hat"
+    color: "#d8342b"
+    accent: "#2f6b3a"
+    text: "Pizza cu palarie. Palaria e crusta."
+    staff: [waiter_1, waiter_2, chef_1]
+    lines:
+      - "{dish}! Am taiat-o in opt, ca in sase nu puteati manca."
+      - "Comanda {n}. Palaria mea nu e de mancare."
+      - "Atentie, e rotunda. Rar, la noi."
+      - "Ananas? Nu intreb, nu judec."
+    dishes:
+      pizza_palarie: {name: "Pizza Palarie", price: 15, text: "Crusta inalta, branza adanca.", effect: [regen 8], extras: [branza, dublu, sos_iute]}
+      quattro_slime: {name: "Quattro Slime-uri", price: 14, text: "Patru feluri de branza care sar.", effect: [jump 20], extras: [branza, sos_iute]}
+      pizza_ghast: {name: "Pepperoni de Ghast", price: 14, text: "Plange de iute.", effect: [flames, speed 10], extras: [sos_iute, branza]}
+      calzone_creeper: {name: "Calzone Creeper", price: 13, text: "Inchisa ermetic, din motive de siguranta.", effect: [glow 15, sparkle], extras: [branza, sos_iute]}
+      paine_usturoi: {name: "Paine Anti-Vampir", price: 6, text: "Cu usturoi. Transilvampira nu comanda.", effect: [night 20], extras: [branza]}
+      limonada_joben: {name: "Limonada la Joben", price: 5, kind: drink, text: "Servita cu umbrela.", effect: [speed 15], extras: [gheata]}
+
+  subwai:
+    name: "Subwai"
+    color: "#2f9e44"
+    accent: "#ffd43b"
+    text: "Sandvisul care vine la fiecare 4 minute."
+    staff: [staff_2, staff_1, waiter_2]
+    lines:
+      - "Atentie, se deschid chiflele! Comanda {n}."
+      - "{dish}, peronul dumneavoastra."
+      - "Urmatoarea statie: burta."
+      - "Pastrati distanta fata de maioneza."
+    dishes:
+      sub_30: {name: "Sub de 30 de Blocuri", price: 13, text: "Masurat cu rigla.", effect: [speed 20], extras: [branza, dublu, sos_iute]}
+      metrou_ton: {name: "Metrou cu Ton", price: 12, text: "Prins intre doua statii.", effect: [dolphin 20], extras: [branza, gheata]}
+      vagon_veggie: {name: "Vagon Veggie", price: 10, text: "Doar frunze cu bilet.", effect: [jump 15], extras: [branza, sos_iute]}
+      chiftele_express: {name: "Chiftele Express", price: 13, text: "Nu opresc in toate statiile.", effect: [haste 25, burp], extras: [branza, sos_iute, dublu]}
+      fursec_peron: {name: "Fursec de Peron", price: 4, text: "Cu bucati de ciocolata si graba.", effect: [hearts], extras: [ciocolata, dublu]}
+      ceai_abonament: {name: "Ceai cu Abonament", price: 4, kind: drink, text: "Valabil pe toate liniile.", effect: [glow 10], extras: [gheata]}
+
+  taco_bloc:
+    name: "Taco Bloc"
+    color: "#8e3fd1"
+    accent: "#ff6fb5"
+    text: "Se rupe la primul pas, ca nisipul."
+    staff: [waiter_2, waiter_1, chef_1]
+    lines:
+      - "Ding! Comanda {n}. Clopotul sunt eu."
+      - "{dish}! Tineti-l drept. Prea tarziu."
+      - "Iute? Doar cat sa vedeti Netherul."
+      - "Servetelele sunt in contul casei."
+    dishes:
+      taco_bloc_clasic: {name: "Taco Blocul", price: 9, text: "Coaja crocanta, colturi drepte.", effect: [speed 12], extras: [branza, sos_iute, dublu]}
+      burrito_obsidian: {name: "Burrito de Obsidian", price: 14, text: "Se desface in 9 secunde, cu tarnacop de diamant.", effect: [regen 8, burp], extras: [branza, sos_iute, dublu]}
+      nachos_lava: {name: "Nachos cu Lava", price: 9, text: "Branza portocalie care curge incet.", effect: [flames], extras: [branza, sos_iute]}
+      quesadilla_patrata: {name: "Quesadilla Patrata", price: 11, text: "In sfarsit, forma corecta.", effect: [jump 15], extras: [branza, sos_iute]}
+      churros_pixel: {name: "Churros Pixel", price: 6, text: "Zahar, scortisoara si unghiuri.", effect: [sparkle, hearts], extras: [ciocolata, dublu]}
+      apa_jamaica: {name: "Hibiscus Fantoma", price: 5, kind: drink, text: "Mov si putin transparent.", effect: [slowfall 12], extras: [gheata]}
+
+  starbarks:
+    name: "Starbarks"
+    color: "#0b7a4b"
+    accent: "#f3e9d8"
+    text: "Cafea cu ham. Numele gresit e inclus."
+    staff: [bartender_1, staff_2, waiter_2]
+    lines:
+      - "Comanda {n} pentru... {misname}? Ham!"
+      - "{dish}. Coada mi se misca de bucurie."
+      - "Lapte de vaca, de ovaz sau de axolotl?"
+      - "Fara caini la masa. In afara de personal."
+    dishes:
+      latte_latrat: {name: "Latte Latrat", price: 8, kind: drink, text: "Spuma in forma de labuta.", effect: [speed 25], extras: [frisca, ciocolata]}
+      frappuham: {name: "Frappu-Ham", price: 10, kind: drink, text: "Rece, dulce si cu zgarda.", effect: [haste 25, sparkle], extras: [frisca, ciocolata, gheata]}
+      espresso_os: {name: "Espresso Os", price: 5, kind: drink, text: "Mic. Musca.", effect: [speed 12, jump 12], extras: [frisca]}
+      croissant_cuminte: {name: "Croissant Cuminte", price: 6, text: "Sta. Sta... Bravo!", effect: [hearts], extras: [ciocolata, branza]}
+      briosa_labuta: {name: "Briosa Labuta", price: 5, text: "Cu afine si patru pernute.", effect: [glow 10], extras: [ciocolata, frisca]}
+      ciocolata_catel: {name: "Ciocolata Calda Catelus", price: 7, kind: drink, text: "Cu bezele la colturi.", effect: [regen 6, hearts], extras: [frisca]}
+
+  dunkin_donkey:
+    name: "Dunkin' Donkey"
+    color: "#ff5fa2"
+    accent: "#ff8a1f"
+    text: "Gogosi incapatanat de bune."
+    staff: [staff_1, staff_2, waiter_1]
+    lines:
+      - "I-HAAA! Comanda {n}, cu tot cu gaura."
+      - "{dish}. Am refuzat de doua ori, apoi am adus-o."
+      - "Gaura din gogoasa e gratis. Serios."
+      - "Nu merg inapoi pe scari. Principiu de magar."
+    dishes:
+      gogoasa_magar: {name: "Gogoasa Magarusului", price: 6, text: "Glazura roz, urechi optionale.", effect: [speed 12, donkey], extras: [ciocolata, dublu]}
+      gogoasa_galaxie: {name: "Gogoasa Galaxie", price: 8, text: "Se invarte in jurul gaurii.", effect: [slowfall 15, sparkle], extras: [ciocolata, dublu]}
+      boston_bloc: {name: "Boston Bloc", price: 7, text: "Umplutura cu crema, fara gaura. Scandal.", effect: [jump 15], extras: [ciocolata, frisca]}
+      cutie_gogosi: {name: "Cutia Incapatanata", price: 16, text: "Sase gogosi care nu vor sa plece.", effect: [regen 8, burp], extras: [ciocolata, dublu]}
+      cafea_ihaa: {name: "Cafea I-Haaa", price: 5, kind: drink, text: "Te trezeste si pe tine, si magarul.", effect: [haste 25, donkey], extras: [frisca, gheata]}
+      shake_copita: {name: "Shake de Capsuni Copita", price: 7, kind: drink, text: "Batut din picior.", effect: [speed 15], extras: [frisca, gheata]}
+
+  springtimid:
+    name: "SpringTimid"
+    color: "#7ccf3a"
+    accent: "#f7a8c4"
+    text: "Prospat si putin rusinos."
+    staff: [waiter_2, staff_2, waiter_1]
+    lines:
+      - "Scuze... comanda {n}... daca nu deranjez."
+      - "{dish}. Am vrut sa strig, dar mi-e rusine."
+      - "Nu va uitati la mine, uitati-va la salata."
+      - "Pofta buna! Vai, am vorbit prea tare."
+    dishes:
+      sandvis_timid: {name: "Sandvis Timid", price: 11, text: "Se ascunde in servetel.", effect: [speed 12], extras: [branza, sos_iute, cartofi]}
+      salata_rosie: {name: "Salata care Roseste", price: 9, text: "Rosii. De emotie.", effect: [regen 6, hearts], extras: [branza]}
+      wrap_sfios: {name: "Wrap Sfios", price: 10, text: "Infasurat in trei paturi.", effect: [jump 12], extras: [sos_iute, branza, dublu]}
+      falafel_soptit: {name: "Falafel Soptit", price: 9, text: "Crocant, dar in soapta.", effect: [glow 10], extras: [sos_iute, dublu]}
+      supa_discreta: {name: "Supa Discreta", price: 8, text: "Nu sorbiti, va aude.", effect: [night 15], extras: [branza, sos_iute]}
+      limonada_menta: {name: "Limonada cu Menta", price: 5, kind: drink, text: "Verde de timiditate.", effect: [haste 15], extras: [gheata]}
+
+  saorma_cosmica:
+    name: "Saorma Cosmica"
+    color: "#5b4bdb"
+    accent: "#25d6c8"
+    text: "Cu de toate, din toate galaxiile."
+    staff: [chef_1, waiter_1, staff_1]
+    lines:
+      - "Cu de toate? Am pus si doua stele."
+      - "Comanda {n} a intrat in atmosfera!"
+      - "{dish}. Orbita e in sensul sosului."
+      - "Sefu', ai si ceapa de pe Marte."
+    dishes:
+      saorma_mare: {name: "Saorma Cosmica Mare", price: 15, text: "Se vede din spatiu.", effect: [slowfall 15, burp], extras: [sos_iute, dublu, cartofi]}
+      saorma_gaura: {name: "Saorma Gaura Neagra", price: 17, text: "Nimic nu scapa, nici sosul.", effect: [speed 15, night 15], extras: [sos_iute, dublu, branza]}
+      falafel_meteorit: {name: "Falafel Meteorit", price: 10, text: "Ars la intrarea in atmosfera.", effect: [flames, jump 12], extras: [sos_iute, dublu]}
+      cartofi_saturn: {name: "Cartofi Saturn", price: 6, text: "Cu inel de ceapa.", effect: [glow 12], extras: [branza, sos_iute]}
+      baclava_nebuloasa: {name: "Baclava Nebuloasa", price: 7, text: "Straturi de fistic si ani-lumina.", effect: [sparkle, hearts], extras: [ciocolata, dublu]}
+      iaurt_lactee: {name: "Iaurt Calea Lactee", price: 5, kind: drink, text: "Rece si sarat, ca spatiul.", effect: [jump 15], extras: [gheata]}
+
+# What NPC guests say while they wait or eat.
+guest-lines:
+  - "Mmm, colturi crocante!"
+  - "Eu am venit doar pentru cartofi."
+  - "Aici mananc in fiecare zi. Azi de trei ori."
+  - "Locatorul asta suna?"
+  - "Ce numar sunt? Cel flamand."
+  - "Dupa asta, direct la coada."
+
+texts:
+  prefix: "<color>{restaurant}</color> <dark_gray>»</dark_gray> "
+  closed: "<gray>Aici se gateste in curand.</gray>"
+  no_bank: "<gray>Casa de marcat e oprita acum. Incearca mai tarziu.</gray>"
+  no_points: "<gray>Iti lipsesc <yellow>{missing} {unit}</yellow>. Joaca ceva prin statiune si revino!</gray>"
+  no_space: "<gray>Fa loc in inventar pentru locator.</gray>"
+  has_order: "<gray>Ai deja comanda <yellow>{n}</yellow> la {at}. Termina-o pe aceea.</gray>"
+  kitchen_full: "<gray>Bucataria e plina. Mai incearca in cateva momente.</gray>"
+  too_far: "<gray>Apropie-te de ecranul de comanda.</gray>"
+  paid: "<white>Comanda <yellow>{n}</yellow> e platita ({price} {unit}).</white> <gray>Ia locatorul de pe stand.</gray>"
+  paid_free: "<white>Comanda <yellow>{n}</yellow> e din partea casei!</white> <gray>Ia locatorul de pe stand.</gray>"
+  locator: "<white>Ai locatorul <yellow>{n}</yellow>.</white> <gray>Click dreapta pe o masa libera: inauntru, pe terasa sau pe acoperis.</gray>"
+  placed: "<white>Stai jos, venim noi.</white> <gray>Click dreapta pe scaun.</gray>"
+  table_taken: "<gray>Masa asta e ocupata.</gray>"
+  wrong_table: "<gray>Locatorul e de la {at}.</gray>"
+  ready_counter: "<white>Comanda <yellow>{n}</yellow> te asteapta la tejghea.</white> <gray>Pune locatorul pe o masa sau ia tava de aici.</gray>"
+  blocked: "<white>Nu ajungem la masa ta.</white> <gray>Comanda <yellow>{n}</yellow> te asteapta la tejghea.</gray>"
+  served: "<white>Pofta buna!</white> <gray>Click dreapta pe masa, apoi tine apasat ca sa mananci.</gray>"
+  takeaway: "<white>La pachet!</white> <gray>Tine click dreapta apasat ca sa mananci.</gray>"
+  refund: "<white>Ti-am dat inapoi <yellow>{price} {unit}</yellow></white> <gray>pentru comanda {n}.</gray>"
+  refund_free: "<white>Meniul gratuit e din nou pe cardul tau.</white>"
+  stamp: "<gray>Card de fidelitate: <yellow>{stamps}/{of}</yellow></gray>"
+  stamp_full: "<gold>Card plin! Urmatoarea comanda, din orice restaurant, e gratis.</gold>"
+  first_taste: "Prima masa la {restaurant}"
+  blocked_way: "Scuzati, tava fierbinte!"
+  clear_line: "Multumim! Mai veniti."
+  left_food: "Am strans masa. Nu plangeti dupa cartofi."
