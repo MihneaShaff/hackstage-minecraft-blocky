@@ -63,26 +63,56 @@ class StageTest {
         StagePlan plan = StagePlan.parse(yaml);
         assertEquals("world", plan.world());
         assertEquals(new StageBox(-91, 80, 126, 57, 123, 152), plan.clear());
-        var visited = new HashSet<Integer>();
+        record Point(int x, int y, int z) {}
+        var visited = new HashSet<Point>();
         for (StageBox box : plan.footprint()) {
             for (int i = 0; i < box.size(); i++) {
                 int x = box.x(i), y = box.y(i), z = box.z(i);
                 assertTrue(box.contains(x, y, z));
-                assertTrue(visited.add(((z - 70) * 44 + y - 80) * 149 + x + 91));
+                assertTrue(visited.add(new Point(x, y, z)));
             }
         }
-        assertEquals(195693, visited.size());
+        assertEquals(202468, visited.size());
         assertTrue(AccessZones.inside(plan.footprint(), 49, 90, 123)); // east palm crown
         assertTrue(AccessZones.inside(plan.footprint(), -83, 89, 155)); // overhanging rear leaves
+        // The site generator's plaza PA (MainStage.delayTower, barrierRun with site = true): every block
+        // of the four delay towers, their Y 79 pads and every funnel bar is saved and cleared.
+        for (int x : new int[]{18, -18, 53, -53}) {
+            int cx = -17 - x, cz = 128 - 46;
+            for (int dx = -3; dx <= 3; dx++)
+                for (int dz = -3; dz <= 3; dz++)
+                    for (int y = 79; y <= 94; y++)
+                        assertTrue(AccessZones.inside(plan.footprint(), cx + dx, y, cz + dz), cx + dx + " " + y + " " + (cz + dz));
+        }
+        for (int side : new int[]{-1, 1}) {
+            for (int[] run : new int[][]{{48, 3, 23, 46}, {23, 46, 60, 62}, {8, 13, 8, 24}}) {
+                int x1 = side * run[0], d1 = run[1], x2 = side * run[2], d2 = run[3];
+                int steps = Math.max(Math.abs(x2 - x1), Math.abs(d2 - d1));
+                for (int i = 0; i <= steps; i++) {
+                    if (i % 15 >= 13) continue; // the generator's access breaks
+                    double t = (double) i / steps;
+                    int x = -17 - (int) Math.round(x1 + (x2 - x1) * t), z = 128 - (int) Math.round(d1 + (d2 - d1) * t);
+                    assertTrue(AccessZones.inside(plan.footprint(), x, 80, z), x + " 80 " + z);
+                }
+            }
+        }
         for (var fill : plan.floor()) {
             var box = fill.box();
             for (int i = 0; i < box.size(); i++) {
                 assertTrue(AccessZones.inside(plan.footprint(), box.x(i), box.y(i), box.z(i)));
             }
         }
-        assertEquals(24732, plan.floor().stream().mapToInt(f -> f.box().size()).sum());
-        assertEquals(58, plan.pieces().size());
-        assertEquals(19, plan.pieces().stream().map(StagePlan.Piece::model).distinct().count());
+        assertEquals(25096, plan.floor().stream().mapToInt(f -> f.box().size()).sum());
+        assertEquals(70, plan.pieces().size());
+        assertEquals(20, plan.pieces().stream().map(StagePlan.Piece::model).distinct().count());
+        // Delay towers stand mirrored about the stage centre line, each with its hang and subs.
+        var delays = plan.pieces().stream().filter(p -> p.id().startsWith("delay") && !p.id().equals("delay")).toList();
+        assertEquals(12, delays.size());
+        for (var piece : delays) {
+            assertEquals("stage_front", piece.anchor());
+            assertTrue(delays.stream().anyMatch(p -> p.model().equals(piece.model())
+                    && p.offset()[0] == -piece.offset()[0] && p.offset()[2] == piece.offset()[2]));
+        }
         assertEquals(2, plan.gates().size());
         assertEquals(2, plan.edges().size());
         var anchors = resource("zones.yml");
@@ -116,7 +146,7 @@ class StageTest {
             for (int i = 0; i < b.size(); i++)
                 blocks.put(new Point(b.x(i), b.y(i), b.z(i)), fill.block());
         }
-        assertEquals(24546, blocks.size());
+        assertEquals(24910, blocks.size());
         var route = new ArrayList<Point>();
         for (int i = 0; i < 3; i++) {
             route.add(new Point(-17, 81 + i, 71 + i));
@@ -272,7 +302,7 @@ class StageTest {
         StageUpgrade.install(temp);
         var yaml = YamlConfiguration.loadConfiguration(temp.resolve("stage.yml").toFile());
         assertTrue(yaml.getBoolean("stage.built") && yaml.getBoolean("stage.pending"));
-        assertEquals(58, StagePlan.parse(yaml).pieces().size());
+        assertEquals(70, StagePlan.parse(yaml).pieces().size());
         var zones = YamlConfiguration.loadConfiguration(temp.resolve("zones.yml").toFile());
         assertEquals(999, zones.getInt("anchors.screen_arena.x"));
         assertTrue(zones.contains("anchors.runway"));
