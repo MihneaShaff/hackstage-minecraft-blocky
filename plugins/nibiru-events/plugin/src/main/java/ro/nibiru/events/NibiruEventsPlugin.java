@@ -171,6 +171,16 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
                 }
             }
         }
+        try (var index = getTextResource("screens/plaza/files.txt")) {
+            if (index != null) {
+                for (String file : index.lines().toList()) {
+                    String path = "screens/" + file;
+                    if (!new File(getDataFolder(), path).exists()) saveResource(path, false);
+                }
+            }
+        } catch (java.io.IOException e) {
+            getLogger().warning("Nu pot citi lista de imagini din piata: " + e.getMessage());
+        }
         timezone = ZoneId.of(getConfig().getString("timezone", "Europe/Bucharest"));
 
         analytics = new JsonlAnalyticsService(new File(getDataFolder(), "analytics").toPath(), timezone,
