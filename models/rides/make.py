@@ -143,6 +143,116 @@ def wheel():
         save(b, 'hanger', 'upright, yaw 180', '(0, −1.4, ±0.3) east', 60, (42, 9))
 
 
+def car(front):
+    b = model('coaster_car_front' if front else 'coaster_car')
+    paint = 'coral' if front else 'ocean'
+    box(b, (0, 5, 0), (22, 3, 21), 'ink')
+    box(b, (0, 6.6, 0), (19, 2, 11), 'violet')
+    box(b, (0, 9.5, 6), (19, 9, 3), 'ink')
+    for s in SIDES:
+        x = 4.48*s
+        box(b, (x, 7.8, 0), (8, 2, 9), 'milk')
+        box(b, (x, 15, 6), (8, 11, 4), paint)
+        box(b, (x, 20, 6), (7, 4, 5), 'gold')
+        box(b, (s*11, 9, 0), (3, 9, 21), paint)
+        box(b, (s*11, 13, 0), (4, 2, 19), 'milk')
+        box(b, (s*13, 9, 0), (2, 3, 16), 'gold', 15, (-12, 0, 0))
+        box(b, (s*10, 11, -7), (2, 7, 2), 'ink')
+        for z in (-6, 6):
+            box(b, (s*8, 2, z), (4, 4, 4), 'ink')
+            box(b, (s*10.5, 2, z), (2, 3, 3), 'gold')
+    box(b, (0, 14, -7), (21, 2, 2), 'ink')
+    box(b, (0, 8, -10), (20, 6, 4), paint)
+    if front:
+        box(b, (0, 8, -12), (16, 5, 5), 'coral', rot=(-22.5, 0, 0))
+        box(b, (0, 9, -15), (5, 5, 2), 'gold', rot=(0, 0, 45))
+        for s in SIDES:
+            box(b, (s*7, 9, -15), (4, 3, 2), 'ice', 15)
+            box(b, (s*11, 15, 6), (3, 9, 5), 'orange', rot=(22.5, 0, 0))
+    save(b, 'P', 'track frame', '(±0.28, 0.55, 0)', 60)
+
+
+def support(b, p):
+    x, y, z = p
+    box(b, (x, (y-7)/2, z), (8, y-7, 8), 'ocean')
+    box(b, (x, 4, z), (18, 8, 18), 'violet')
+    box(b, (x, 9, z), (13, 3, 13), 'gold')
+    box(b, (x, y-9, z), (12, 5, 12), 'pink')
+    for s in SIDES:
+        box(b, (x, (y-2)/2, z+s*4), (3, y-22, 2), 'ice', 15)
+
+
+def track_beam(b, p, q, size, mat, glow=0, overlap=0):
+    dx, dy, dz = q-p
+    rot = (degrees(atan2(dy, hypot(dx, dz))), degrees(atan2(-dx, -dz)), 0)
+    box(b, (p+q)/2, (*size, dist(p, q)+overlap), mat, glow, rot)
+
+
+def section(b, p, q, right, right2, lift, index, module=False):
+    # Offset both ends independently so even the outer rail meets its neighbour on turns.
+    for sign in SIDES:
+        u, v = p+8*sign*right, q+8*sign*right2
+        track_beam(b, u-[0, 1.5, 0], v-[0, 1.5, 0], (3, 3), 'milk',
+                   overlap=0 if module else .7)
+    track_beam(b, p-[0, 8, 0], q-[0, 8, 0], (5, 5), 'coral',
+               overlap=0 if module else 1.5)
+    if index % 2 == 0:
+        ang = degrees(atan2(-right[2], right[0]))
+        box(b, p-[0, 4.5, 0], (23, 4, 3), 'ocean', rot=(0, ang, 0))
+        box(b, p-[0, 5, 0], (25, 2, 2), CYCLE[index//2 % 4], 15, (0, ang, 0))
+    if lift:
+        track_beam(b, p-[0, 3, 0], q-[0, 3, 0], (3, 2), 'gold')
+        box(b, (p+q)/2-[0, 2.5, 0], (4, 2, 3), 'ink')
+
+
+def coaster():
+    car(True)
+    car(False)
+    b = model('track_segment')
+    unit = np.array([1., 0, 0])
+    section(b, np.array([0., 0, 8]), np.array([0., 0, -8]), unit, unit, False, 1, True)
+    box(b, (0, -4.5, 0), (23, 4, 3), 'ocean')
+    box(b, (0, -5, 0), (25, 2, 2), 'ice', 15)
+    save(b, 'rail midpoint', '−Z along chord', limit=60)
+    b = model('track_support')
+    support(b, (0, 64, 0))
+    save(b, 'foot at Y 80', 'fixed, nominal rail +4', limit=60)
+
+    data = np.loadtxt(HERE / 'track.txt')
+    pts = data[:, 1:4]*16
+    assert len(pts) == 272 and np.max(np.linalg.norm(np.roll(pts, -1, 0)-pts, axis=1)) < 8.01
+    yaw = np.radians(data[:, 4])
+    sides = np.column_stack((-np.cos(yaw), yaw*0, -np.sin(yaw)))
+    for k in range(4):
+        b = model('track_arc_' + str(k))
+        for i in range(68*k, 68*(k+1)):
+            j = (i+1) % len(pts)
+            section(b, pts[i], pts[j], sides[i], sides[j], data[i, 6], i)
+            if i % 16 == 0:
+                support(b, pts[i])
+        save(b, 'A', 'fixed, yaw 180', limit=900, view=(26, 22))
+
+    # Off-track departure building. Leave the incline and the returning train open overhead.
+    b = model('coaster_station')
+    b.model.stripes('awning', 'fabric', [COL['coral'], COL['milk']], 8)
+    for s in SIDES:
+        for x in (23, 66):
+            box(b, (x, 44, s*66), (6, 88, 6), 'ocean')
+            box(b, (x, 7, s*66), (10, 14, 10), 'violet')
+            box(b, (x, 76, s*66), (9, 6, 9), 'gold')
+        box(b, (45, 86, s*69), (56, 6, 5), 'ice', 15)
+    box(b, (45, 89, 0), (56, 6, 150), 'awning')
+    box(b, (45, 94, 0), (40, 4, 137), 'coral')
+    box(b, (74, 87, 0), (5, 8, 148), 'ink')
+    for i in range(-6, 7):
+        box(b, (77, 87, i*11), (3, 5, 5), 'gold' if i % 2 else 'ice', 15)
+    box(b, (23, 21, -22), (6, 42, 75), 'ocean')
+    box(b, (30, 43, -22), (21, 4, 75), 'gold')
+    box(b, (42, 42, -22), (4, 3, 75), 'ice', 15)
+    save(b, 'A + (26,0,0)', 'fixed', view=(64, 18))
+
+
+
 def catalogue():
     path = HERE / 'README.md'
     intro = path.read_text().split('<!-- catalogue -->')[0]
@@ -154,4 +264,5 @@ def catalogue():
 
 if __name__ == '__main__':
     wheel()
+    coaster()
     catalogue()

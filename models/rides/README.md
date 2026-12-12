@@ -12,6 +12,14 @@ H = A + (0, 22.5, 0). Rotate only the rim. Use the same fractional steps (includ
 
 From the repository root, `tools/rt sh 'bash models/rides/sample.sh'` runs individual Fun methods in isolation and exports their final non-air cells above the paving. Each swaps file follows NibiruProps Swap format. Only clear matching materials after persisting and reading back actual live states, including connections. Restore those saved states on removal. Keep originals per world. These are absolute positions for the default layout only. Never clear a bounding box. Keep the existing blocks if the pack is unavailable.
 
+## Coaster · 5 fixed + 4 train bodies + 8 mounts
+
+Place all four track_arc models at A with yaw 180. They include 17 support columns, ties, a continuous illuminated circuit and gold chain up the lift. The station is separate. The default 135.314 m route uses the Java CoasterTrack table exported to track.txt (distance, x, y, z, Bukkit yaw, pitch, lift flag). Adjacent half-block chords share both end points on each rail, including the wrap. Gauge is 1 block. No per-tick track work.
+
+For a custom layout, resample after changing TrackPoints or place track_segment between equal arc-length samples. Align −Z to the chord, stretch Z by chord length plus a little overlap (at least half the yaw change in radians on bends). Strong bends benefit from the baked method, which independently joins each rail. Stretch the optional support in Y by (rail height above ground − 7/16)/(4 − 7/16). Omit modular pieces when using the arcs.
+
+P = A + track.point(track.distanceAt(t) − 2i). Use the front car only at i = 0. For exact upright seats on slopes use a display matrix with columns (−cos yaw, 0, −sin yaw), world up, and the negative unit track tangent, angles converted to radians. This shears the car on grades, keeping its wheels at local Y 0 on the tangent and hips exactly 0.55 vertically above P. If restricted to rigid rotation, rotate about the seat midpoint (translate by 0.55 up before rotation and −0.55 local Y after). This keeps riders aligned but wheel contact will be approximate on grades. The guards sit below eye level. Use the same two-tick interpolation as Seat.
+
 <!-- catalogue -->
 | ID and preview | Origin | Axis / animation | Seat offsets (blocks) | X × Y × Z (blocks) | Cubes |
 |---|---|---|---|---|---:|
@@ -21,3 +29,12 @@ From the repository root, `tools/rt sh 'bash models/rides/sample.sh'` runs indiv
 | [rides_wheel_gondola_gold](preview/rides_wheel_gondola_gold.png) | hanger | upright, yaw 180 | (0, −1.4, ±0.3) east | 2.500 × 2.817 × 2.438 | 23 |
 | [rides_wheel_gondola_ice](preview/rides_wheel_gondola_ice.png) | hanger | upright, yaw 180 | (0, −1.4, ±0.3) east | 2.500 × 2.817 × 2.438 | 23 |
 | [rides_wheel_gondola_violet](preview/rides_wheel_gondola_violet.png) | hanger | upright, yaw 180 | (0, −1.4, ±0.3) east | 2.500 × 2.817 × 2.438 | 23 |
+| [rides_coaster_car_front](preview/rides_coaster_car_front.png) | P | track frame | (±0.28, 0.55, 0) | 1.750 × 1.375 × 1.656 | 33 |
+| [rides_coaster_car](preview/rides_coaster_car.png) | P | track frame | (±0.28, 0.55, 0) | 1.750 × 1.375 × 1.406 | 27 |
+| [rides_track_segment](preview/rides_track_segment.png) | rail midpoint | −Z along chord | — | 1.562 × 0.656 × 1.000 | 5 |
+| [rides_track_support](preview/rides_track_support.png) | foot at Y 80 | fixed, nominal rail +4 | — | 1.125 × 3.594 × 1.125 | 6 |
+| [rides_track_arc_0](preview/rides_track_arc_0.png) | A | fixed, yaw 180 | — | 24.140 × 19.328 × 12.243 | 414 |
+| [rides_track_arc_1](preview/rides_track_arc_1.png) | A | fixed, yaw 180 | — | 27.786 × 16.157 × 8.385 | 296 |
+| [rides_track_arc_2](preview/rides_track_arc_2.png) | A | fixed, yaw 180 | — | 23.714 × 10.001 × 16.009 | 296 |
+| [rides_track_arc_3](preview/rides_track_arc_3.png) | A | fixed, yaw 180 | — | 29.982 × 5.879 × 11.868 | 296 |
+| [rides_coaster_station](preview/rides_coaster_station.png) | A + (26,0,0) | fixed | — | 3.844 × 6.000 × 9.375 | 33 |

@@ -107,3 +107,5 @@ Permission `nibiru.events.admin`.
 ## BetterModel assets for the ride renderer
 
 The [ride catalogue](../models/rides/README.md) gives model IDs, dimensions, seat transforms, preview images and reversible swaps. These assets require a renderer in NibiruEvents. Loading the files by itself does not change any ride. The new wheel uses the ride clock, a fixed base, a separate rim and 20 level cabins with east-facing benches. Transfer swap ownership from NibiruProps before enabling it.
+
+The coaster pack includes the default spline baked into four fixed bodies, a station, two car types and alternate modular track parts. Re-export the path and regenerate the arcs when the layout changes. The coaster swap removes the old pavilion as well as rails, supports and parked cars.
