@@ -58,6 +58,7 @@ Every new command goes in this table, in the same commit.
 | `/ne puncte give <player> <±points>` | admin | Correct a balance (written to the ledger) |
 | `/ne puncte export` | admin | CSV of all balances in `data/points/` |
 | `/ne life check` | admin | List missing centres, invalid NPC homes, bad live positions and blocked paths. |
+| `/ne backstage build`, `status`, `restore` | admin | Install, inspect or restore [backstage and the artist village](BACKSTAGE.md). The gate accepts `nibiru.events.artist` or crew access. |
 | `/ne ziplines build`, `status`, `restore` | admin | Open, inspect or restore both [ziplines](ZIPLINES.md). |
 | `/ne central build`, `status`, `restore` | admin | Open, inspect or restore [Central Stage](CENTRAL-STAGE.md). |
 | `/ne vip build`, `status`, `restore` | admin | Open, inspect or restore both [VIP lounges](VIP.md). Guest access uses `nibiru.events.vip`. |

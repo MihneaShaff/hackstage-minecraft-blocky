@@ -15,7 +15,7 @@ import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 public final class VenueService implements Listener {
-    public static final List<String> NAMES=List.of("central","vip","ziplines");
+    public static final List<String> NAMES=List.of("central","vip","ziplines","backstage");
     private final NibiruEventsPlugin plugin;
     private final FixtureModels models;
     private final Map<String,VenueOverlay> overlays=new LinkedHashMap<>();
@@ -108,6 +108,7 @@ public final class VenueService implements Listener {
         });
         rides.tick();
         if (ticks%5!=0) return;
+        if (live.containsKey("backstage")) BackstageGate.check(world);
         if (live.containsKey("vip")) vip.tick(world);
         for (var entry : live.entrySet()) for (var stop : entry.getValue().stops) {
             var location=at(stop);
@@ -133,6 +134,11 @@ public final class VenueService implements Listener {
                 });
             }
         }
+    }
+
+    @EventHandler(ignoreCancelled=true)
+    public void gate(org.bukkit.event.player.PlayerInteractEvent event) {
+        if (live.containsKey("backstage")) BackstageGate.click(world,event);
     }
 
     @EventHandler(ignoreCancelled=true)
