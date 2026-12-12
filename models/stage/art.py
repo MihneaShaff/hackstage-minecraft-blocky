@@ -34,22 +34,24 @@ FONT = dict(A='25755', B='65656', C='34443', D='65556', E='74647', F='74644',
 
 
 def label(p, text, cx, y, color=WHITE, s=1):
-    x = cx - (len(text)*4-1)*s//2
-    for ch in text:
+    wide = {'M':[17,27,21,17,17], 'N':[9,13,15,11,9]}
+    widths = [5 if ch=='M' else 4 if ch=='N' else 1 if ch in '!, ' else 3 for ch in text]
+    x = cx - (sum(widths)+len(text)-1)*s//2
+    for ch,w in zip(text,widths):
         base = ch.translate(str.maketrans('ÎĂÂȘȚ', 'IAAST'))
-        rows = list(enumerate(FONT[base]))
+        rows = list(enumerate(wide.get(base,FONT[base])))
         if ch in 'ÎÂĂ':
             rows += [(-3, '5' if ch == 'Ă' else '2'), (-2, '2' if ch == 'Ă' else '5')]
         if ch in 'ȘȚ':
             rows += [(6, '2'), (7, '4')]
         if ch == ',':
-            rows.append((5, '4'))
+            rows.append((5, '2'))
         for j, bits in rows:
-            for i in range(3):
-                if int(bits) & (4 >> i):
+            for i in range(w):
+                if int(bits) & (2 if w==1 else 1 << (w-1-i)):
                     a, b = x+i*s, y+j*s
                     p.rectangle((a, b, a+s-1, b+s-1), color)
-        x += 4*s
+        x += (w+1)*s
 
 
 DISPLAY = dict(N=[17,25,29,23,19,17,17], E=[31,16,16,30,16,16,31],
