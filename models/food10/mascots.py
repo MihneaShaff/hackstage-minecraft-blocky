@@ -59,5 +59,19 @@ def sculpt(key,m,c):
         for i in range(-2,3):
             c(i*22-9,188,-40,18,24-abs(i)*4,80,"gold")
             c(i*22-6,177,-44,12,12,2,"red" if i%2 else "cyan",rotation=(0,0,45))
+    elif key=="pizza_hat":
+        # A moustached slice on a pair of green boots.
+        for side in (-1,1):
+            c(side*14-10,0,-13,20,10,26,"trim")
+        c(-23,10,-10,46,46,20,"gold")
+        for side in (-1,1):
+            c(side*30-9,11,-9,18,53,18,"orange",rotation=(0,0,-side*22.5))
+            c(side*32-7,41,-12,14,14,3,"red")
+        c(-48,56,-13,96,14,26,"biscuit")
+        c(-44,66,-10,88,7,20,"cream")
+        eyes(34,-10,12)
+        for side in (-1,1):
+            c(side*11-12,20,-16,24,7,5,"ink",rotation=(0,0,-side*16))
+        c(-5,25,-20,10,8,10,"red")
     else:
         raise ValueError(key)

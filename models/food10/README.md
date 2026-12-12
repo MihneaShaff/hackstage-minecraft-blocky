@@ -21,3 +21,7 @@ Run `python3 models/food10/make.py` after exporting the layout and installing th
 | burger_king_kong_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
 | food_kiosk_burger_king_kong | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
 | burger_king_kong_mascot | 11.50 × 13.25 × 7.44 | 43 | 1 | – | rooftop |
+| pizza_hat_sign | 11.12 × 2.88 × 0.50 | 17 | 1 | – | fascia |
+| pizza_hat_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
+| food_kiosk_pizza_hat | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
+| pizza_hat_mascot | 6.00 × 4.56 × 2.06 | 20 | 1 | – | rooftop |

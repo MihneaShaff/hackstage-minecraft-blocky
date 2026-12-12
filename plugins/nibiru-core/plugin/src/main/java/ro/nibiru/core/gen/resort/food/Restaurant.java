@@ -46,6 +46,7 @@ final class Restaurant {
         switch(id) {
             case "minedonalds" -> arches();
             case "kmc" -> bucket();
+            case "pizza_hat" -> fedora();
             case "burger_king_kong" -> jungle();
         }
     }
@@ -55,6 +56,7 @@ final class Restaurant {
         return switch(id) {
             case "kmc" -> min(14,8+edge);
             case "burger_king_kong" -> min(15,10+edge);
+            case "pizza_hat" -> min(14,8+edge);
             default -> min(14,12+edge);
         };
     }
@@ -338,5 +340,33 @@ final class Restaurant {
         fill(-6,10,-1,6,10,6,GOLD);
         for(int u=-5;u<=5;u+=2) p(u,9,-1,L);
         model(id+"_mascot",0,11,2);
+    }
+
+    void fedora() {
+        // Broad brim with a curled outer edge. A striped hatband wraps the pinched crown.
+        for(int u=-17;u<=17;u++) for(int d=-4;d<=19;d++) {
+            double r=hypot(u,(d-7)*1.5);
+            if(r>17.5) continue;
+            int y=12+(abs(u)>=14 ? (abs(u)-12)/2 : 0);
+            p(u,y,d,r>16 ? "yellow_terracotta" : "red_terracotta");
+            if(r>16) p(u,y-1,d,base);
+            if(r<11) for(int h=13;h<=21;h++) {
+                double edge=11-(h-13)*.38;
+                if(r<edge && (r>edge-1.6 || h==21)) p(u,h,d,h<16 ? trim :
+                        h==16 ? L : h==21 ? "orange_terracotta" : base);
+            }
+            if(r>14 && (u+d)%6==0) p(u,y-1,d,L);
+        }
+        for(int side:new int[]{-1,1}) for(int d:new int[]{3,12}) {
+            int u=side*10;
+            if(u==-10 && d==12) u=-12;
+            fill(u,7,d,u,11,d,"brick_wall[up=true]");
+            p(u,11,d,L);
+        }
+        for(int u=-7;u<=7;u++) if(abs(u)>2) {
+            fill(u,7,0,u,8,0,"bricks");
+            p(u,9,0,u%2==0 ? LEAF : "lantern");
+        }
+        model(id+"_mascot",0,7,0);
     }
 }
