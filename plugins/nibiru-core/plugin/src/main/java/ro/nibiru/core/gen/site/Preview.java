@@ -141,6 +141,7 @@ public final class Preview {
             String singular = m.replace("_bricks", "_bricks");
             return new String[]{m, singular, m.replace("bricks", "brick"), m.replace("tiles", "tile")};
         }
+        if (m.equals("brick")) m = "bricks";
         if (m.equals("stone_brick")) m = "stone_bricks";
         if (m.equals("deepslate_tile")) m = "deepslate_tiles";
         if (m.equals("polished_blackstone_brick")) m = "polished_blackstone_bricks";

@@ -113,9 +113,9 @@ public final class Kit {
         String fa = alongX ? "south" : "east", fb = alongX ? "north" : "west";
         for (int i = -1; i <= 1; i++) {
             int tx = x + dx * i, tz = z + dz * i;
-            o.set(tx, Y, tz, "minecraft:spruce_slab[type=top]");
-            o.set(tx - dz, Y, tz - dx, "minecraft:spruce_trapdoor[half=bottom,facing=" + fa + "]");
-            o.set(tx + dz, Y, tz + dx, "minecraft:spruce_trapdoor[half=bottom,facing=" + fb + "]");
+            o.set(tx, Y, tz, i == 0 ? "minecraft:stripped_spruce_wood" : "minecraft:spruce_slab[type=top]");
+            o.set(tx - dz, Y, tz - dx, "minecraft:spruce_stairs[half=bottom,facing=" + fa + "]");
+            o.set(tx + dz, Y, tz + dx, "minecraft:spruce_stairs[half=bottom,facing=" + fb + "]");
         }
     }
 
@@ -125,7 +125,11 @@ public final class Kit {
         for (int y = Y + 1; y <= Y + 2; y++) o.set(x, y, z, "minecraft:spruce_fence");
         Draw.box(o, x - 1, Y + 3, z - 1, x + 1, Y + 3, z + 1, Draw.m("minecraft:" + color + "_wool"));
         o.set(x, Y + 4, z, "minecraft:" + color + "_carpet");
-        o.set(x, Y + 3, z, "minecraft:white_wool");
+        o.set(x, Y + 3, z, "minecraft:ochre_froglight");
+        for (int d : new int[]{-1,1}) {
+            o.set(x+d,Y+3,z,"minecraft:white_wool");
+            o.set(x,Y+3,z+d,"minecraft:white_wool");
+        }
     }
 
     /** Street lamp per STYLE.md §4: dark post, brand-glow head with slab cap. */
@@ -266,6 +270,12 @@ public final class Kit {
         // Beam ring.
         for (int x = ax; x <= bx; x++) { o.set(x, Y + postH, az, "minecraft:stripped_spruce_log[axis=x]"); o.set(x, Y + postH, bz, "minecraft:stripped_spruce_log[axis=x]"); }
         for (int z = az; z <= bz; z++) { o.set(ax, Y + postH, z, "minecraft:stripped_spruce_log[axis=z]"); o.set(bx, Y + postH, z, "minecraft:stripped_spruce_log[axis=z]"); }
+        // Tie beams support the roof and the pendant lights below.
+        for (int x = ax; x <= bx; x+=4) {
+            Draw.box(o,x,Y+postH,az,x,Y+postH,bz,"minecraft:stripped_spruce_log[axis=z]");
+            for (int z : new int[]{az+1,bz-1})
+                o.set(x,Y+postH-1,z,"minecraft:spruce_stairs[half=top,facing=" + (z == az+1 ? "north" : "south") + "]");
+        }
         // Thatch roof: mass of thatch blocks shaped as a gable, eaves of bamboo mosaic overhanging by 1.
         int cx1 = ax - 1, cx2 = bx + 1, cz1 = az - 1, cz2 = bz + 1;
         int half = ridgeAlongX ? (cz2 - cz1 + 1) / 2 : (cx2 - cx1 + 1) / 2;
@@ -279,8 +289,12 @@ public final class Kit {
                     continue;
                 }
                 // Drip gradient: darker dried kelp toward the eaves.
-                boolean drip = fromEdge <= 1 && Noise.hash(31, x, z) < 0.6;
-                o.set(x, y - 1, z, drip ? "minecraft:dried_kelp_block" : Palettes.THATCH.pick(x, y, z));
+                boolean drip = fromEdge == 1;
+                String timber = ridgeAlongX ? "minecraft:stripped_spruce_log[axis=z]" : "minecraft:stripped_spruce_log[axis=x]";
+                boolean truss = ridgeAlongX ? (x-ax)%8 == 0 : (z-az)%6 == 0;
+                o.set(x,y-2,z,truss ? timber : "minecraft:bamboo_mosaic");
+                if (truss && fromEdge == half) Draw.box(o,x,Y+postH,z,x,y-2,z,"minecraft:stripped_spruce_log");
+                o.set(x, y - 1, z, truss ? timber : drip ? "minecraft:stripped_spruce_wood" : Palettes.THATCH.pick(x, y, z));
                 if (fromEdge >= half) o.set(x, y, z, "minecraft:stripped_bamboo_block[axis=" + (ridgeAlongX ? "x" : "z") + "]");
             }
     }

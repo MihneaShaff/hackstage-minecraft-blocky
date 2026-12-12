@@ -98,7 +98,7 @@ public final class FoodCourt {
         Kit.lamp(s.out, 124, -8, true);
     }
 
-    /** Berăria (C): reed-roof beer hall with bar, 1,000-seat garden of picnic tables, parasols and warm lights. */
+    /** Berăria (C): reed-roof beer hall with bar, garden of picnic tables, parasols and warm lights. */
     private static void beerGarden(Site s) {
         Out o = s.out;
         int x1 = -286, x2 = -228, z1 = -176, z2 = -114;
@@ -117,16 +117,41 @@ public final class FoodCourt {
             if (x % 3 == 0) o.set(x, Y, -194, "minecraft:barrel[facing=south]");
             if (x % 3 == 0) o.set(x, Y + 1, -194, "minecraft:barrel[facing=south]");
         }
-        for (int x = -280; x <= -252; x += 6) o.set(x, Y + 4, -189, "minecraft:lantern[hanging=true]");
-        s.prop(Prop.text(-266, Y + 10.5, -179.4, "<bold><gradient:#ffcf4f:#ff8a3d>BERĂRIA</gradient></bold>\n<white>beer garden</white>", 3.5f, 0, "FIXED"));
+        for (int x = -282; x <= -250; x += 4) {
+            for (int z : new int[]{-190, -183}) {
+                o.set(x,Y+4,z,"minecraft:iron_chain[axis=y]");
+                o.set(x,Y+3,z,"minecraft:lantern[hanging=true]");
+            }
+            o.set(x,Y+1,-185,"minecraft:brewing_stand");
+            o.set(x,Y,-185,"minecraft:barrel[facing=up]");
+        }
+        // A projecting timber gable and back-lit name board above the taps.
+        for (int dx = -6; dx <= 6; dx++) {
+            int peak = Y + 12 - Math.abs(dx);
+            Draw.box(o,-266+dx,Y+5,-179,-266+dx,peak,-179,"minecraft:dark_oak_planks");
+            Draw.box(o,-266+dx,peak,-182,-266+dx,peak,-178,"minecraft:stripped_spruce_log[axis=z]");
+            o.set(-266+dx,Y+5,-178,dx%3 == 0 ? "minecraft:ochre_froglight" : "minecraft:cut_sandstone");
+        }
+        s.prop(Prop.text(-266, Y + 7.2, -177.9, "<bold><gradient:#ffcf4f:#ff8a3d>BERĂRIA</gradient></bold>\n<white>beer garden</white>", 3.5f, 0, "FIXED"));
         // Tables: rows of picnic tables with 3-wide aisles; parasols every second table.
-        String[] colors = {"magenta", "white", "purple", "white"};
+        String[] colors = {"orange", "yellow", "red", "orange"};
         int k = 0;
         for (int x = x1 + 4; x <= x2 - 4; x += 6)
             for (int z = z1 + 4; z <= z2 - 4; z += 5, k++) {
+                if (Math.abs(x + 258) <= 2 || Math.abs(z + 147) <= 2) {
+                    Draw.box(o,x-1,GROUND,z-1,x+1,GROUND,z+1,"minecraft:cut_sandstone");
+                    o.set(x,GROUND,z,"minecraft:ochre_froglight");
+                    continue;
+                }
                 Kit.picnicTable(o, x, z, true);
                 if (k % 2 == 0) Kit.parasol(s, x, z, colors[(k / 2) % colors.length]);
             }
+        for (int x : new int[]{x1,x2}) for (int z = z1+4; z < z2-2; z+=8) {
+            if (Math.abs(z + 145) < 6) continue;
+            Draw.box(o,x,Y,z-2,x,Y,z+2,"minecraft:spruce_planks");
+            Draw.box(o,x,Y+1,z-2,x,Y+1,z+2,"minecraft:azalea_leaves[persistent=true]");
+            o.set(x,Y+1,z,"minecraft:ochre_froglight");
+        }
         // Festoon lights criss-crossing the garden.
         for (int x = x1; x < x2; x += 12) Kit.stringLights(s, x, z1, x + 12, z2, 6, Kit.WARM_BULBS);
         for (int x = x1; x < x2; x += 12) Kit.stringLights(s, x + 12, z1, x, z2, 6, Kit.WARM_BULBS);

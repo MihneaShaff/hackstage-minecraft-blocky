@@ -49,7 +49,7 @@ public final class Palettes {
     /** Timber decks. */
     public static final Mix DECK = Mix.of("birch_planks", 55, "pale_oak_planks", 30, "stripped_birch_wood", 15).clump(0.95, 6);
     /** Reed / thatch roofs (local material). */
-    public static final Mix THATCH = Mix.of("hay_block[axis=x]", 55, "stripped_bamboo_block", 20, "bamboo_block", 10, "dried_kelp_block", 15).clump(0.5, 3);
+    public static final Mix THATCH = Mix.of("hay_block[axis=x]", 60, "stripped_bamboo_block", 25, "bamboo_mosaic", 15).clump(0.94, 5);
 
     // ------------------------------------------------------------------ brand accents (hot pink / purple / cyan)
     public static final Mix PINK = Mix.of("magenta_concrete", 45, "pink_concrete", 30, "magenta_terracotta", 15, "pink_terracotta", 10).clump(0.4, 3);
