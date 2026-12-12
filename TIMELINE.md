@@ -6,11 +6,16 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 16:00 — The stage FX textures are in the server texture pack 🎨
+- The server's texture pack now also has our effects: laser beams, light cones, light lenses, the CO2 cloud, the flame and smoke sprites, and the stage sounds. Players get the new pack the next time they join (or with `/nibiru pack send`).
+- Before the change: a backup of the core and events settings (`backup-pre-pack-…tar.gz` in the server folder). The server was restarted afterwards and started cleanly.
+- All three plugins were rebuilt from the repo. The server already had the latest versions, so no plugin needed replacing.
+
 ### 15:49 — Stage FX and the events module are live on the server 🚀
 - **NibiruEvents 0.2.0 is on blocky.** The server was restarted (Askarion and xScriN_ were online) and started cleanly: the core lists it as the module `events`, all 30 stage fixtures found their place on the main stage, and the demo shows loaded.
 - A full backup of the world and plugins was taken right before (`backup-pre-events-0.2.0-…tar.gz` in the server folder).
 - Try it in-game (op): `/ne fixture flames fire chase`, `/ne fixture heads sweep`, `/ne show play pyro-demo`, `/ne blackout`.
-- **Still missing:** our textures (laser beams, light cones, CO2 cloud) are not in the server texture pack yet, so those show as placeholder blocks until the pack is rebuilt with `/nibiru pack build`. Flames, smoke particles, fireworks and the real light on the floor work without it.
+- Our textures (laser beams, light cones, CO2 cloud) were added to the server texture pack at 16:00.
 - The server really runs **Paper 26.4** (checked in the log). The module is built for 26.3 and runs fine on 26.4.
 
 ### 15:30 — The events module is plugged into the core (NibiruCore 0.4.0) 🔌
