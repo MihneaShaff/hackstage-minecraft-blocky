@@ -309,13 +309,15 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
       e.remove();
     }
 
-    Visual model(String name, Location at) {
+    Visual model(String name, Location at, String action) {
       if (!models) return null;
       Visual v = null;
       try {
         v = Models.create(name, at);
         if (v != null) {
           visuals.add(v);
+          // Queued before the first frame, so a target never flashes at full height.
+          if (action != null) v.animate(action);
           for (Player viewer : viewers) v.show(viewer);
         }
         return v;
@@ -343,7 +345,7 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
     }
 
     void build() {
-      if (model("cabinet", center()) == null) {
+      if (model("cabinet", center(), null) == null) {
         item(at(0, 6, 0), Material.PURPLE_CONCRETE, 5, .75f, 4);
         item(at(0, 36, 28), Material.MAGENTA_CONCRETE, 5, 1, .25f);
         for (int i = 0; i < 9; i++) {
@@ -587,9 +589,9 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
                   case GOLD -> "mole_gold";
                   case BOMB -> "bomb";
                 },
-                pos);
-        if (visual != null) visual.animate("pop");
-        else
+                pos,
+                "pop");
+        if (visual == null)
           fallback =
               item(
                   pos.clone().add(0, .4, 0),
@@ -617,7 +619,7 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
         }
         if (elapsed >= pop.end()) {
           // Still hittable on the way down, which also forgives a slow connection.
-          leave("hide", time, 200, 200);
+          leave("hide", time, 250, 250);
         } else if (!idle && elapsed >= pop.start() + 180) {
           idle = true;
           if (visual != null) visual.animate("idle");
@@ -645,7 +647,7 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
                             case BOMB -> NamedTextColor.RED;
                           }));
                 });
-        leave("hit", time, 340, 600);
+        leave("hit", time, 390, 600);
       }
 
       void leave(String action, long time, long model, long total) {

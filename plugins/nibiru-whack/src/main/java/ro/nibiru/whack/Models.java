@@ -30,8 +30,12 @@ record Models(DummyTracker tracker) implements Visual {
   }
 
   public void animate(String action) {
-    tracker.stopAnimation("pop");
-    tracker.stopAnimation("idle");
-    tracker.animate(action);
+    // BetterModel animates on its own thread. Calling it from ours throws now and then.
+    tracker.task(
+        () -> {
+          tracker.stopAnimation("pop");
+          tracker.stopAnimation("idle");
+          tracker.animate(action);
+        });
   }
 }

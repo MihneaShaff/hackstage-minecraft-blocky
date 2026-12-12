@@ -17,7 +17,7 @@ Locations and the ten highest personal bests per cabinet live in `plugins/Nibiru
 
 ## Play
 
-Right-click the cabinet or marquee. After the three-second countdown, hit targets with either mouse button for 45 seconds. Every hole is in reach from the front edge: players get 2.5 blocks of extra reach during their round only. A mole scores one point, gold scores five and a crab costs three. Every fifth consecutive success adds two. Missing a mole or hitting a crab resets the streak. A target can still be hit while it ducks (200 ms), which forgives a slow connection.
+Right-click the cabinet or marquee. After the three-second countdown, hit targets with either mouse button for 45 seconds. Every hole is in reach from the front edge: players get 2.5 blocks of extra reach during their round only. A mole scores one point, gold scores five and a crab costs three. Every fifth consecutive success adds two. Missing a mole or hitting a crab resets the streak. A target can still be hit while it ducks (a quarter of a second), which forgives a slow connection.
 
 Targets start one second apart and end about a third of a second apart, staying up 1.6 s at first and 0.8 s at the end. Each ten targets hold seven moles, one gold and two crabs, so every round offers the same points. They avoid standing behind each other when a free column exists.
 
