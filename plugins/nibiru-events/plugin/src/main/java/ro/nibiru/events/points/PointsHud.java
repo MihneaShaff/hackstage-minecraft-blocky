@@ -121,7 +121,15 @@ public final class PointsHud implements Listener {
             return Component.text("★ ", GOLD).append(amount);
         }
         // A boss bar title is centred, so a space of 2×shift in front moves the visible text right by shift pixels.
-        return Component.text(spaces(2 * shift) + COIN + "").font(FONT).append(Component.text(" ")).append(amount);
+        // Siblings, not children: a child inherits the parent's font, and nibiru:hud has no digits (they showed as boxes).
+        return hud(spaces(2 * shift), amount);
+    }
+
+    /** The coin in {@code nibiru:hud} after {@code spacer}, then the amount in the default font. */
+    static Component hud(String spacer, Component amount) {
+        return Component.empty()
+                .append(Component.text(spacer + COIN + "\uE000").font(FONT))
+                .append(Component.text(" ").append(amount).font(Key.key("minecraft", "default")));
     }
 
     /** Space glyphs adding up to {@code pixels} (binary: U+E000 = 1 px … U+E009 = 512 px). */

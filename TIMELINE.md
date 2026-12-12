@@ -6,6 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 18:03 — Points in the top-right corner show their digits again 🪙
+- The points showed up as empty squares next to the coin. The digits were drawn in the corner's special font, which only has the coin. Now they're written in the normal Minecraft font.
+- The glow shader loaded with no errors in the client at the first join after the deploy.
+
 ### 17:42 — Fire and CO2 look different now; the glow shader is in the server pack ✨
 - **Why the new fire couldn't be seen:** the new texture was in the pack, but each flame was drawn from up to 24 small stacked pieces, so the animation got lost. Now each flame is **3 large pieces** that stay upright from every side. You can see the tongues and the white-hot core.
 - **CO2:** bigger, denser clouds made from our textures, with far fewer vanilla particles (those hid the clouds).
