@@ -79,13 +79,22 @@ public final class Landmarks {
                 {-269, 54, 11, new String[]{"yellow_terracotta", "white_terracotta", "orange_terracotta", "smooth_sandstone"}},
         };
         long seed = 100;
+        String[] names = {"Miezul Zilei","Rozmarte","Rugină","Lămâia","Valul Rece",
+                "Cozonac","Afina","Oceanu’ Mic","Ardeiul","Saturnel"};
+        int index = 0;
         for (Object[] p : list) {
             int x = (int) p[0], z = (int) p[1], r = (int) p[2];
             String[] bands = (String[]) p[3];
+            s.object("planet " + index);
             double cy = Y + r + 3;
             Draw.disc(o, x, GROUND, z, r * 0.55 + 2, Palettes.PLAZA);
             Draw.ring(o, x, GROUND, z, r * 0.55 + 1, r * 0.55 + 2, Palettes.INLAY);
-            Draw.box(o, x, Y, z, x, (int) (cy - r) + 1, z, "minecraft:polished_blackstone");
+            Draw.disc(o,x,Y,z,3.5,Palettes.STAGE_DECK);
+            Draw.disc(o,x,Y+1,z,2.5,Draw.m("minecraft:pearlescent_froglight"));
+            Draw.disc(o,x,Y+2,z,3.5,Draw.m("minecraft:polished_blackstone"));
+            Draw.disc(o,x,Y+3,z,3,Draw.m("minecraft:polished_deepslate"));
+            Draw.ring(o,x,GROUND,z,4.4,5.3,Draw.m("minecraft:cyan_concrete"));
+            s.prop(Prop.text(x+.5,Y+.6,z+4.1,"<aqua>✦ " + (++index) + " <white>" + names[index-1],1.7f,0,"FIXED"));
             s.reserveDisc(x, z, r + 2);
             Kit.planet(o, x, cy, z, r, seed++, bands);
             o.set(x + (int) (r * 0.55) + 1, Y, z, "minecraft:pearlescent_froglight[axis=y]");
@@ -101,6 +110,19 @@ public final class Landmarks {
                 String b = d < 16 ? "minecraft:yellow_terracotta" : d < 18 ? "minecraft:white_terracotta" : "minecraft:light_gray_terracotta";
                 o.set(sx + dx, (int) Math.round(scy) + dy, sz + dz, b);
             }
+        for (int side : new int[]{-1,1})
+            Draw.box(o,sx+side*10,(int)scy,sz-1,sx+side*15,(int)scy,sz+1,"minecraft:cut_sandstone");
+        // Curved pixel shades on the large planet, with recessed glass lenses.
+        s.object("planet 0");
+        for (int dx = -13; dx <= 13; dx++) for (int dy = -2; dy <= 4; dy++) {
+            int u = Math.abs(dx);
+            if (dy < 3 && (u < 2 || u > 11 || dy == -2 && (u < 4 || u > 9))) continue;
+            int face = -6 + (int)Math.ceil(Math.sqrt(225-dx*dx-dy*dy));
+            boolean lens = u >= 4 && u < 10 && dy >= 0 && dy <= 2;
+            Draw.box(o,-248+dx,Y+18+dy,face-1,-248+dx,Y+18+dy,face+1,
+                    lens ? (u == 8 && dy == 2 ? "minecraft:sea_lantern" : "minecraft:gray_stained_glass") : "minecraft:black_concrete");
+        }
+        s.object("planets");
         Kit.totem(s, -205, -70, "PLANETS MUSEUM", "zona G", 0);
     }
 
@@ -122,9 +144,22 @@ public final class Landmarks {
                 }
                 if (d <= r + 2) {
                     int y = apex - (int) Math.round(d * 12.0 / (r + 2));
-                    o.set(x, y, z, d > r + 1 ? (stripe ? "minecraft:pink_carpet" : "minecraft:white_carpet") : c);
+                    o.set(x,y,z,c);
+                    if (d > r+.6) o.set(x,y-1,z,stripe ? "minecraft:magenta_wool" : "minecraft:ochre_froglight");
+                    if (d > r-8 && d < r-2 && Math.abs(dx)>3 && Math.abs(dz)>2) {
+                        int level = (int)((d-r+8)/2);
+                        Draw.box(o,x,Y,z,x,Y+level,z,"minecraft:spruce_planks");
+                        o.set(x,Y+level,z,"minecraft:cherry_stairs[facing=" + Kit.facingOf(dx,dz) + "]");
+                    }
                 }
             }
+        Draw.disc(o,cx,GROUND,cz,10,Draw.m("minecraft:smooth_sandstone"));
+        Draw.ring(o,cx,GROUND,cz,9,10,Draw.m("minecraft:red_terracotta"));
+        Draw.ring(o,cx,Y+9,cz,5,6.3,Draw.m("minecraft:ochre_froglight"));
+        for (int sign : new int[]{-1,1}) {
+            Draw.box(o,cx+sign*6,Y+9,cz,cx+sign*6,Y+14,cz,"minecraft:iron_chain[axis=y]");
+            Draw.box(o,cx,Y+9,cz+sign*6,cx,Y+14,cz+sign*6,"minecraft:iron_chain[axis=y]");
+        }
         Draw.box(o, cx, Y, cz, cx, apex + 3, cz, "minecraft:stripped_birch_log[axis=y]");
         o.set(cx, apex + 4, cz, "minecraft:magenta_wool");
         o.set(cx + 1, apex + 4, cz, "minecraft:magenta_wool");
@@ -132,8 +167,10 @@ public final class Landmarks {
             double a = k * Math.PI / 4 + Math.PI / 8;
             int ax = cx + (int) Math.round(Math.cos(a) * (r + 9)), az = cz + (int) Math.round(Math.sin(a) * (r + 9));
             o.set(ax, Y, az, "minecraft:stripped_spruce_log[axis=y]");
-            Draw.line(o, ax, Y + 1, az, cx + (int) Math.round(Math.cos(a) * (r + 1)), Y + wallH + 1, cz + (int) Math.round(Math.sin(a) * (r + 1)),
-                    Draw.m("minecraft:iron_chain[axis=y]"));
+            double dx = cx + Math.cos(a)*(r+1) - ax, dz = cz + Math.sin(a)*(r+1) - az;
+            double length = Math.sqrt(dx*dx+dz*dz+wallH*wallH);
+            s.prop(Prop.beam(ax+.5,Y+.8,az+.5,"minecraft:dark_oak_planks",.1f,(float)length,
+                    (float)Math.toDegrees(Math.atan2(dx,dz)),(float)Math.toDegrees(Math.acos(wallH/length)),0,false,2));
         }
         s.prop(Prop.text(cx + 0.5, apex + 7, cz + 0.5, "<bold><gradient:#ff4fd8:#ffffff>BIG TOP</gradient></bold>", 3f, 0, "VERTICAL"));
     }
