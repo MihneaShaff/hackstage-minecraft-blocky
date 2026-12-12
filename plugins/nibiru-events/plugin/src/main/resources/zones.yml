@@ -1,0 +1,48 @@
+# Zonele hartii Nibiru.
+# min/max = colturile opuse ale zonei, [x, y, z], inclusiv.
+#
+# Scena Beach, Please! e in Arena A (generata de NibiruCore: /nibiru gen site paste).
+# Marginea din fata a scenei e centrata la x=-17, z=128 si priveste spre nord (-Z), spre public.
+# Puntea scenei e la y=84 (artistii stau la y=85), corpul scenei intre z=128 si z=152.
+# Arena (scena + piata publicului) ocupa aproximativ x -100..70, z 30..175.
+zones:
+  mainstage:
+    name: "Beach, Please! Main Stage (Arena A)"
+    world: world
+    min: [-100, 60, 30]
+    max: [70, 160, 175]
+    tags: [stage, concert]
+
+  # PROVIZORIU: pozitia reala se alege pe harta site-ului.
+  demo-energy-lounge:
+    name: "Demo Energy Lounge"
+    world: world
+    min: [110, 60, -20]
+    max: [140, 120, 10]
+    brand: demo-energy
+    tags: [brand]
+
+# Ancore = puncte numite unde se intampla lucruri in show-uri (efecte, echipamente, teleportari, sunete).
+# Se pot muta din joc cu: /ne anchor set <id>   (yaw 180 = cu fata spre public / nord)
+# Echipamentele din fixtures.yml stau pe ancore + offset [dreapta, sus, inainte].
+anchors:
+  # Echipamente de scena (fixtures.yml)
+  stage_front: {world: world, x: -16.5, y: 85, z: 128.5, yaw: 180, pitch: 0}   # marginea din fata a puntii
+  stage_truss: {world: world, x: -16.5, y: 106, z: 134.5, yaw: 180, pitch: 0}  # trusa de sus (lasere, lumini)
+  fireworks_line: {world: world, x: -16.5, y: 84, z: 156.5, yaw: 180, pitch: 0} # in spatele scenei
+
+  # Efecte punctuale folosite de show-urile demo
+  stage_center: {world: world, x: -16.5, y: 85, z: 138.5, yaw: 180, pitch: 0}
+  pyro_left: {world: world, x: -37.5, y: 85, z: 129.5, yaw: 180, pitch: 0}
+  pyro_right: {world: world, x: 4.5, y: 85, z: 129.5, yaw: 180, pitch: 0}
+  smoke_left: {world: world, x: -52.5, y: 85, z: 133.5, yaw: 180, pitch: 0}
+  smoke_right: {world: world, x: 19.5, y: 85, z: 133.5, yaw: 180, pitch: 0}
+  laser_rig: {world: world, x: -16.5, y: 104, z: 144.5, yaw: 180, pitch: 0}
+  sky_burst: {world: world, x: -16.5, y: 125, z: 98.5, yaw: 180, pitch: 0}
+  crowd_center: {world: world, x: -16.5, y: 80, z: 68.5, yaw: 180, pitch: 0}
+
+  # Scene pentru concerte cu tranzitii (ca in Fortnite). PROVIZORII: lumea e void in afara site-ului,
+  # asa ca aceste scene trebuie construite inainte de concert (altfel publicul cade si
+  # NibiruCore il readuce la spawn).
+  scene_space: {world: world, x: 1000.5, y: 200, z: 0.5, yaw: 180, pitch: 0}
+  scene_ocean: {world: world, x: 2000.5, y: 81, z: 0.5, yaw: 180, pitch: 0}

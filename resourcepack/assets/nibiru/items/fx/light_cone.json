@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "nibiru:item/fx/light_cone",
+    "tints": [
+      { "type": "minecraft:dye", "default": -1 }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "textures": {
+    "cone": "nibiru:item/fx/light_cone",
+    "particle": "nibiru:item/fx/light_cone"
+  },
+  "elements": [
+    {
+      "from": [8, 0, 8],
+      "to": [8, 16, 16],
+      "shade": false,
+      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": -45 },
+      "faces": {
+        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+      }
+    },
+    {
+      "from": [8, 0, 8],
+      "to": [8, 16, 16],
+      "shade": false,
+      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": -22.5 },
+      "faces": {
+        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+      }
+    },
+    {
+      "from": [8, 0, 8],
+      "to": [8, 16, 16],
+      "shade": false,
+      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": 0 },
+      "faces": {
+        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+      }
+    },
+    {
+      "from": [8, 0, 8],
+      "to": [8, 16, 16],
+      "shade": false,
+      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": 22.5 },
+      "faces": {
+        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+      }
+    },
+    {
+      "from": [8, 0, 8],
+      "to": [8, 16, 16],
+      "shade": false,
+      "rotation": { "origin": [8, 8, 8], "axis": "z", "angle": 45 },
+      "faces": {
+        "east": { "uv": [16, 0, 0, 16], "texture": "#cone", "tintindex": 0 },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#cone", "tintindex": 0 }
+      }
+    }
+  ]
+}

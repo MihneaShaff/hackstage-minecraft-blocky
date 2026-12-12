@@ -1,0 +1,27 @@
+# Programul de evenimente. Fiecare eveniment ruleaza un show din shows/ intr-o zona.
+# Orele fara fus sunt in "timezone" din config.yml (Europe/Bucharest).
+# Pentru repetitii: /ne event start <id> [secunde]
+events:
+  artist-reveal-demo:
+    name: "<gradient:#ff4fd8:#7a5cff>Artist surpriza</gradient>"
+    type: ARTIST_ANNOUNCEMENT
+    show: artist-reveal-demo
+    venue: mainstage
+    brand: demo-energy
+    warmup: 5m
+    runs:
+      - id: premiera
+        start: "2027-07-17T21:00"
+      # A doua rulare, pentru alt fus orar / alt public (ca la concertele din Fortnite):
+      - id: reluare
+        start: "2027-07-18T15:00"
+
+  concert-demo:
+    name: "<gradient:#00e5ff:#7a5cff>Concert demo</gradient>"
+    type: CONCERT
+    show: concert-demo
+    venue: mainstage
+    warmup: 10m
+    runs:
+      - id: seara-1
+        start: "2027-07-19T22:00"

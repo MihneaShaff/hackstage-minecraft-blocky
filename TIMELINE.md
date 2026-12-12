@@ -6,6 +6,37 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 15:30 — The events module is plugged into the core (NibiruCore 0.4.0) 🔌
+- NibiruEvents now **registers itself as the `events` module** of ey's core. `/nibiru modules` lists it, and every `/ne` command also works as `/nibiru events …`.
+- What it shares with the core:
+  - **Stage points:** the core's teleport points (`/wp`). A builder can move a stage point with `/wp set events-stage_front`.
+  - **Areas:** a show can play for everyone in the core's `arena`.
+  - **Clock:** the rehearsal time shift applies to shows too.
+  - **Statistics:** they go into the core's daily log.
+  - **Shows seen per player:** ready for the passport in the menus.
+  - **One texture pack:** sent by the core, so there is never a second pack.
+- Without the core on the server, NibiruEvents works on its own exactly as before.
+- Note: this module builds against Paper 26.3, as Askarion asked, while [SERVER.md](docs/SERVER.md) still lists the server on 26.4. **To confirm which version the server runs before the first deploy.**
+- 23 automatic tests pass. **Not yet tested on the server.** Details: [EVENTS-MODULE.md](docs/EVENTS-MODULE.md#with-nibirucore-the-events-module).
+### 15:22 — Stage FX on the music: flames, fireworks, CO2, lasers, lights (written, not deployed yet) 🔥🎆
+- The main stage now has a festival rig on the stage itself. It is controlled from shows, on the beat of the music:
+  - **6 flame jets** on the stage front. They light up the stage around them for real.
+  - **4 CO2 jets.** A white column that hisses and leaves a cold fog.
+  - **5 firework racks** behind the stage, with 9 shell types: peony, chrysanthemum, willow, palm, ring, crossette, strobe, crackle, salute. They **burst exactly on the beat**: the launch starts early by the flight time.
+  - **5 lasers.** Single beams or fans of 12, sweeping the crowd on the rhythm and stopping on walls.
+  - **8 moving heads + 2 blinders.** Coloured light cones that move and strobe. **The floor really lights up** where they land.
+- **Shows are written on the music**, like in a DAW: "at bar 2 of the drop, beat 1" instead of seconds. The same patterns as a lighting desk: chase, bounce, alternate, inside-out...
+- For realism:
+  - our own textures in the resource pack, animated by the player's game;
+  - beams that look like they glow;
+  - real light only for the audience;
+  - sound that travels at the speed of sound (the back of the crowd hears the boom later).
+- **BetterModel** is wired in for the bodies of the gear (moving heads, flame units), animated from Blockbench. **ItemsAdder** can now deliver our textures and sounds in its single server pack.
+- A **1-minute demo show** with a metronome: `/ne show play pyro-demo`.
+- The module now builds against **Paper 26.3** (switched back from 26.4 for ItemsAdder). The stage anchors moved to the stage's new spot in **Arena A**.
+- The textures and sounds are placeholders, and the demo track is a stand-in for the real one. **Not yet tested on the server.**
+- Docs: [STAGE-FX.md](docs/STAGE-FX.md), [MUSIC-SYNC.md](docs/MUSIC-SYNC.md).
+
 ### 15:15 — The menus are live on the server 🎉
 - Join and you get the **welcome window**; `/menu` or **G** opens the main menu. Say **yes** to the texture pack for the full look (without it, the menus are plain text).
 - Core 0.4.0 went live too, with all 12 teleports moved over. Full backup taken first.
@@ -111,6 +142,21 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 | ![Lunapark + Berăria](references/renders/site-v1/zone-beergarden-lunapark.jpg) | ![Arena A](references/renders/site-v1/zone-arena.jpg) |
 
 More views: [planets](references/renders/site-v1/zone-planets.jpg) · [sports + zipline](references/renders/site-v1/zone-sports-zipline.jpg) · [Central Stage + beach](references/renders/site-v1/zone-central-stage-beach.jpg) · [domes, amphitheatre, wreck](references/renders/site-v1/zone-domes-amphi-wreck.jpg) · [entrance + astronaut](references/renders/site-v1/zone-entrance-astronaut.jpg) · [whole site, 3/4 view](references/renders/site-v1/site-oblique.jpg)
+
+### 12:29 — Decision: modular core with an API 🧩
+- NibiruCore becomes **the** core and exposes an API. Features such as events, minigames and food plug in as **modules** through that API, which keeps the project flexible.
+- NibiruEvents is the first module. It runs on its own until the API ships, then connects to it.
+- What the events module needs from the core API (zones, points/anchors, brands, telemetry, resource pack, commands): [docs/CORE-API-NEEDS.md](docs/CORE-API-NEEDS.md).
+
+### 12:25 — Events module: NibiruEvents 0.1.0 written (not deployed yet) 🎆
+- New plugin [`plugins/nibiru-events/`](plugins/nibiru-events/). It turns NIBIRU into an **event platform**: brand campaigns, plus artist announcements and concerts in the style of Fortnite and Roblox. It runs alongside NibiruCore, which stays the build-tools plugin, and uses its own command, `/ne`.
+- **Events:** a schedule with countdown boss bar, a show that starts on the exact second, attendance tracking, and repeated runs for different audiences.
+- **Show engine:** shows are written in YAML with timestamps from the track, such as `0:35`: "flash + pyro + fireworks". Shows stay in sync even when the server lags.
+- **Stage FX:** flame jets, smoke columns, spark fountains, confetti, fireworks, sweeping lasers and a full-screen flash. Only the audience sees them.
+- **Brands:** campaigns with goals (visit the brand zone, attend the show, collect items) and rewards (cosmetics, messages). Every visit and every attendance is measured for brand reports.
+- **Resource pack** in [`resourcepack/`](resourcepack/): animated flame and smoke textures, the flash font, a brand logo font, show sounds and a demo cosmetic. All placeholders for now.
+- Demo shows: a 90-second **artist reveal** and a 3-minute **concert** with scene transitions. The pyro and laser positions are set on the generated main stage.
+- Builds against Paper 26.4. 10 unit tests pass. **Not yet tested on the server.** Docs: [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md).
 
 ### 11:30 — Beach, Please! main stage, first version, built on the server 🏗️
 - A generator in NibiruCore (`/nibiru gen mainstage`) builds the stage from the measurements in the render: **191 × 229 × 30 blocks, 76,806 blocks placed in 1.4 seconds**.

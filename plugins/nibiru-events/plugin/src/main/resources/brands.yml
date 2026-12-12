@@ -1,0 +1,12 @@
+# Brandurile partenere. Exemplele sunt fictive - inlocuiti-le cu brandurile reale
+# doar dupa ce exista acord cu ele (logo-urile si numele lor sunt marci inregistrate).
+brands:
+  demo-energy:
+    name: "Demo Energy"
+    color: "#ffd166"
+    # Caracterul din fontul nibiru:logos care deseneaza logo-ul (vezi docs/RESOURCE-PACK.md).
+    logo-glyph: ""
+
+  demo-bank:
+    name: "Demo Bank"
+    color: "#3ddc97"
