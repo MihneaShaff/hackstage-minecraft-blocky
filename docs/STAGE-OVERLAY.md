@@ -31,8 +31,6 @@ Build the independent [backstage overlay](BACKSTAGE.md) after the stage. Its sta
 | Stage | −91 80 126 | 57 123 152 | 177,012 | 177,012 |
 | Pit | −91 80 120 | 57 86 125 | 6,258 | 6,258 |
 | Runway, B-stage and old rails | −25 80 97 | −9 87 126 | 4,080 | 3,230 |
-| Covered landing return | -25 80 87 | -22 82 87 | 12 | 12 |
-| Runway stair roof | -26 84 99 | -26 84 101 | 3 | 3 |
 | Crew corridor | −30 80 87 | −26 83 120 | 680 | 660 |
 | FOH and stairs | −31 80 70 | −6 95 86 | 7,072 | 7,072 |
 | West palm crowns | −90 85 124 | −76 93 157 | 4,590 | 885 |
