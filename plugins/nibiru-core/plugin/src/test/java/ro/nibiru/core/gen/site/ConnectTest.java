@@ -71,6 +71,10 @@ class ConnectTest {
         expect(0, 0, 0, "shape=outer_left");
         set(1, 0, 0, "oak_stairs");
         Connect.apply(v);
+        expect(0, 0, 0, "shape=straight"); // eastern guard blocks both turns
+        set(0, 0, -1, "air");
+        set(1, 0, 0, "air");
+        Connect.apply(v);
         expect(0, 0, 0, "shape=inner_right");
         set(0, 0, 1, "stone_stairs[facing=east,half=top]");
         Connect.apply(v);
