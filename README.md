@@ -15,6 +15,7 @@ On top of the build, NIBIRU becomes an **event platform**. Brands run campaigns 
 - [Backstage, artist village and partner fence](docs/BACKSTAGE.md)
 - [Working ziplines](docs/ZIPLINES.md) / [Central Stage](docs/CENTRAL-STAGE.md) / [Arena A VIP lounges](docs/VIP.md)
 - [docs/BIOME.md](docs/BIOME.md): the brighter green resort biome (datapack, `/ne biome paint`).
+- [docs/BLOCK-CONNECTIONS.md](docs/BLOCK-CONNECTIONS.md): `/ne blocks connect` joins glass panes, iron bars, fences and walls.
 - [Space Theatre and The Fool](docs/LANDMARKS.md)
 - **Living site (NPCs and zone intros, LED screens, brand activations, NIBIRU points):** [docs/ZONE-LIFE.md](docs/ZONE-LIFE.md) · [Hype Play hall](docs/HYPE-PLAY.md) · [docs/SCREENS.md](docs/SCREENS.md) · [docs/ACTIVATIONS.md](docs/ACTIVATIONS.md) · [docs/POINTS.md](docs/POINTS.md)
 - **Cinematic tour for the presentation video (camera shots, titles, dancing crowd, stage host, OBS recording guide):** [docs/CINEMATIC.md](docs/CINEMATIC.md)
