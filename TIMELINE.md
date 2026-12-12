@@ -6,6 +6,16 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-12
 
+### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
+- **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.
+- **Sports:** football you can play (ball, goals, teams, timer), basketball and padel.
+- **Food court:** menus with prices; click and you get the food or drink, free and non-alcoholic.
+- **Main stage:** the NIBIRU lettering is replaced by a textless planet emblem; the fast arrows on the screens are replaced by slow orbit, wave, starfield and sunset loops.
+- **NPCs:** all 51 checked; the ones standing in walls, fences or in the air were moved, and each has a role in its zone. `/ne life check` finds 0 problems.
+- **Ziplines** work: board the trolley and ride; **central stage** rebuilt as a real small stage; **VIP decks** rebuilt with ramps, shade, 34 seats and a soft-drinks bar (`nibiru.events.vip`).
+- **Fireworks:** six custom shapes, 20–40 blocks wide, visible from far away.
+- **Presentation tour** for the video: `/ne cinematic play presentation` flies the camera through every zone (2:46) with titles and narration, the full stage show, a hype-man on stage and dancing NPCs. Recording guide: [docs/CINEMATIC.md](docs/CINEMATIC.md).
+
 ### 18:40 — Gentler descriptions in the site menu
 - Three texts in the festival menu (NibiruUI) read as too harsh. Now:
   - **Silent Disco:** "Pune-ti castile si alege-ti canalul. Trei DJ, o singura petrecere."

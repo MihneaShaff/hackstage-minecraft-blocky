@@ -195,7 +195,7 @@ class CinematicLoaderTest {
     void thePresentationDraftParsesAndUsesOnlyExistingAnchors() throws Exception {
         CinematicSpec spec = CinematicLoader.load(Path.of("src/main/resources/cinematics/presentation.yml").toFile());
         assertEquals("presentation", spec.id());
-        assertTrue(spec.shots().size() >= 8 && spec.shots().size() <= 10, "8-10 shots");
+        assertTrue(spec.shots().size() >= 8 && spec.shots().size() <= 16, "8-16 shots");
         YamlConfiguration zones = YamlConfiguration.loadConfiguration(Path.of("src/main/resources/zones.yml").toFile());
         var anchors = zones.getConfigurationSection("anchors").getKeys(false);
         for (String used : spec.anchors()) {
