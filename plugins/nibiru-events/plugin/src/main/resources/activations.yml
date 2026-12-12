@@ -8,7 +8,18 @@
 points:
   unit: "puncte"
   daily-cap: 300            # cate puncte poate strange un jucator pe zi, din toate activarile
-  link-code-minutes: 10     # cat timp e valabil codul de legare cu site-ul (/ne cont)
+  # Site-ul unde punctele devin reduceri sau bilete gratuite. /ne site da fiecarui jucator un link personal:
+  # merge o singura data, expira, si doar cel mai nou link al jucatorului e valabil (docs/POINTS.md).
+  website-url: "https://nibiru.example/cont"   # PLACEHOLDER pana avem site-ul
+  link-minutes: 10
+  link-cooldown-seconds: 30
+  hud:                      # contorul de puncte din dreapta sus (boss bar personal)
+    enabled: true
+    shift: 160              # cat de mult e mutat spre dreapta, in pixeli GUI (0 = centru)
+  api:                      # API-ul pentru site (server la server). Secretul: data/points/api-secret.txt
+    enabled: false
+    bind: "0.0.0.0"
+    port: 8765              # pe Pterodactyl trebuie o alocare (port) in plus
 
 settings:
   view-distance: 48         # standul apare cand un jucator e la mai putin de 48 de blocuri

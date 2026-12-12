@@ -26,6 +26,8 @@ import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.zone.SimpleZoneService;
 import ro.nibiru.events.activation.ActivationService;
 import ro.nibiru.events.life.LifeService;
+import ro.nibiru.events.points.PointsApi;
+import ro.nibiru.events.points.PointsHud;
 import ro.nibiru.events.points.PointsService;
 import ro.nibiru.events.screen.ScreenCue;
 import ro.nibiru.events.screen.ScreenService;
@@ -70,6 +72,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private SimpleEventService events;
     private ResourcePackService resourcePack;
     private PointsService points;
+    private PointsHud pointsHud;
+    private PointsApi pointsApi;
     private ScreenService screens;
     private LifeService life;
     private ActivationService activations;
@@ -105,6 +109,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         resourcePack = new ResourcePackService(analytics);
         Props.init(this);
         points = new PointsService(getLogger(), analytics, timezone);
+        pointsHud = new PointsHud(this, points);
+        pointsApi = new PointsApi(this, points);
         screens = new ScreenService(this, zones);
         screens.setContext(screenContext());
         life = new LifeService(this, zones, analytics, timezone);
@@ -130,6 +136,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         getServer().getPluginManager().registerEvents(screens, this);
         getServer().getPluginManager().registerEvents(life, this);
         getServer().getPluginManager().registerEvents(activations, this);
+        getServer().getPluginManager().registerEvents(pointsHud, this);
         screens.start();
         life.start();
         activations.start();
@@ -196,6 +203,14 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
     public PointsService points() {
         return points;
+    }
+
+    public PointsHud pointsHud() {
+        return pointsHud;
+    }
+
+    public PointsApi pointsApi() {
+        return pointsApi;
     }
 
     public ScreenService screens() {
@@ -270,6 +285,12 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (screens != null) {
             screens.shutdown();
         }
+        if (pointsApi != null) {
+            pointsApi.stop();
+        }
+        if (pointsHud != null) {
+            pointsHud.shutdown();
+        }
         if (points != null) {
             points.shutdown();
         }
@@ -312,7 +333,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         events.load(new File(data, "events.yml"), timezone);
         org.bukkit.configuration.file.YamlConfiguration activationsYaml =
                 org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(new File(data, "activations.yml"));
-        points.load(activationsYaml.getConfigurationSection("points"), new File(data, "data/points"));
+        org.bukkit.configuration.ConfigurationSection pointsYaml = activationsYaml.getConfigurationSection("points");
+        points.load(pointsYaml, new File(data, "data/points"));
+        pointsHud.load(pointsYaml == null ? null : pointsYaml.getConfigurationSection("hud"));
+        pointsApi.load(pointsYaml == null ? null : pointsYaml.getConfigurationSection("api"), new File(data, "data/points"));
         activations.load(activationsYaml, new File(data, "data/activation-plays.yml"));
         life.load(new File(data, "life.yml"), new File(data, "data/life-seen.yml"));
         screens.load(new File(data, "screens.yml"), new File(data, "data/screen-maps.yml"));

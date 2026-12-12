@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardOpenOption;
-import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -15,13 +14,15 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.bukkit.configuration.ConfigurationSection;
@@ -33,19 +34,18 @@ import ro.nibiru.events.util.Text;
 
 /**
  * NIBIRU points: earned at brand activations (and anything else that calls {@link #award}), kept per player with a
- * daily cap, every change written to an append-only ledger. Later a website turns them into ticket discounts;
- * {@link #linkCode} gives the player a one-time code to connect their account there. Format: docs/POINTS.md.
+ * daily cap, every change written to an append-only ledger. A website turns them into ticket discounts: {@link #link}
+ * gives the player a personal one-time link, {@link PointsApi} lets the website read and spend points. docs/POINTS.md.
  */
 public final class PointsService {
-
-    private static final String CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
     private final Logger logger;
     private final AnalyticsService analytics;
     private final ZoneId timezone;
     private final PointsLedger ledger = new PointsLedger(300);
-    private final Map<String, LinkCode> codes = new HashMap<>();
-    private final SecureRandom random = new SecureRandom();
+    private final LinkTokens links = new LinkTokens();
+    private final Map<String, String> orders = new HashMap<>();
+    private final List<Consumer<UUID>> listeners = new CopyOnWriteArrayList<>();
     private final ExecutorService writer = Executors.newSingleThreadExecutor(r -> {
         Thread thread = new Thread(r, "NibiruEvents-points");
         thread.setDaemon(true);
@@ -54,12 +54,8 @@ public final class PointsService {
 
     private File dir;
     private String unit = "puncte";
-    private Duration codeLifetime = Duration.ofMinutes(10);
+    private String websiteUrl = "https://nibiru.example/cont";
     private boolean dirty;
-
-    /** A one-time code that links a Minecraft account to a website account. */
-    public record LinkCode(String code, UUID player, String name, Instant expires) {
-    }
 
     public PointsService(Logger logger, AnalyticsService analytics, ZoneId timezone) {
         this.logger = logger;
@@ -74,7 +70,9 @@ public final class PointsService {
         if (settings != null) {
             ledger.setDailyCap(settings.getInt("daily-cap", 300));
             unit = settings.getString("unit", "puncte");
-            codeLifetime = Duration.ofMinutes(Math.max(1, settings.getInt("link-code-minutes", 10)));
+            links.setTtl(Duration.ofMinutes(Math.max(1, settings.getInt("link-minutes", settings.getInt("link-code-minutes", 10)))));
+            links.setCooldown(Duration.ofSeconds(Math.max(0, settings.getInt("link-cooldown-seconds", 30))));
+            websiteUrl = settings.getString("website-url", websiteUrl);
         }
         ledger.clear();
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(new File(dir, "balances.yml"));
@@ -95,6 +93,7 @@ public final class PointsService {
             }
         }
         dirty = false;
+        loadLinks();
     }
 
     public void save() {
@@ -136,6 +135,7 @@ public final class PointsService {
         if (given > 0) {
             dirty = true;
             record(player.getUniqueId(), player.getName(), given, source, reason);
+            changed(player.getUniqueId());
             player.sendMessage(Text.prefixed("<gold>+" + given + " " + unit + "</gold> <gray>" + Text.escape(reason)
                     + " · total <white>" + ledger.balance(player.getUniqueId()) + "</white></gray>"));
         } else if (amount > 0) {
@@ -152,6 +152,7 @@ public final class PointsService {
         if (change != 0) {
             dirty = true;
             record(player, name, change, source, "ajustare");
+            changed(player);
         }
         return change;
     }
@@ -192,57 +193,151 @@ public final class PointsService {
         return file;
     }
 
-    // ------------------------------------------------------------------ website link codes
+    // ------------------------------------------------------------------ website links
 
-    /** A fresh one-time code (8 characters) for the player to type on the website. Saved to link-codes.yml. */
-    public LinkCode linkCode(Player player) {
-        purgeExpired();
-        codes.values().removeIf(c -> c.player().equals(player.getUniqueId()));
-        String code;
-        do {
-            StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < 8; i++) {
-                sb.append(CODE_ALPHABET.charAt(random.nextInt(CODE_ALPHABET.length())));
-            }
-            code = sb.toString();
-        } while (codes.containsKey(code));
-        LinkCode link = new LinkCode(code, player.getUniqueId(), player.getName(), EventClock.now().plus(codeLifetime));
-        codes.put(code, link);
-        saveCodes();
-        analytics.track("puncte.cod_cont", player.getUniqueId(), Map.of());
-        return link;
+    /** A personal website link (url), or how long to wait before asking again. */
+    public record Link(String url, Duration retryIn) {
     }
 
-    public Duration codeLifetime() {
-        return codeLifetime;
-    }
-
-    private void purgeExpired() {
+    /**
+     * A new personal link for the player: website url + one-time token in the fragment ({@code #t=...}, so it never
+     * reaches web server logs or Referer headers). Only the newest link of a player works. The raw token is never
+     * stored or logged; link-tokens.yml keeps only its hash.
+     */
+    public Link link(Player player) {
         Instant now = EventClock.now();
-        for (Iterator<LinkCode> it = codes.values().iterator(); it.hasNext(); ) {
-            if (it.next().expires().isBefore(now)) {
-                it.remove();
+        Duration wait = links.waitFor(player.getUniqueId(), now);
+        if (!wait.isZero()) {
+            return new Link(null, wait);
+        }
+        String token = links.issue(player.getUniqueId(), player.getName(), now);
+        saveLinks();
+        analytics.track("puncte.link_site", player.getUniqueId(), Map.of());
+        return new Link(websiteUrl + "#t=" + token, Duration.ZERO);
+    }
+
+    public Duration linkLifetime() {
+        return links.ttl();
+    }
+
+    /** The website redeems a link: the account it belongs to (the token is used up). Main thread only. */
+    public Optional<LinkTokens.Entry> redeemLink(String token) {
+        Optional<LinkTokens.Entry> entry = links.redeem(token, EventClock.now());
+        saveLinks();
+        entry.ifPresent(e -> analytics.track("puncte.cont_legat", e.player(), Map.of()));
+        return entry;
+    }
+
+    /** The player's account, if they ever had points. */
+    public Optional<PointsLedger.Account> account(UUID player) {
+        return Optional.ofNullable(ledger.accounts().get(player));
+    }
+
+    public enum SpendStatus { OK, ALREADY_DONE, NOT_ENOUGH, UNKNOWN_PLAYER, BAD_REQUEST }
+
+    public record Spend(SpendStatus status, int balance) {
+    }
+
+    /**
+     * The website spends points for a reward (a discount code, a ticket). {@code order} is the website's unique order
+     * id: repeating the same order never spends twice. Main thread only.
+     */
+    public Spend spend(UUID player, int amount, String order, String reason) {
+        if (amount <= 0 || order == null || order.isBlank() || order.length() > 64) {
+            return new Spend(SpendStatus.BAD_REQUEST, balance(player));
+        }
+        PointsLedger.Account account = ledger.accounts().get(player);
+        if (account == null) {
+            return new Spend(SpendStatus.UNKNOWN_PLAYER, 0);
+        }
+        if (orders.containsKey(order)) {
+            return new Spend(SpendStatus.ALREADY_DONE, account.balance());
+        }
+        if (account.balance() < amount) {
+            return new Spend(SpendStatus.NOT_ENOUGH, account.balance());
+        }
+        ledger.adjust(player, account.name(), -amount, today());
+        dirty = true;
+        orders.put(order, player + ":" + amount);
+        saveOrders();
+        record(player, account.name(), -amount, "site:" + order, reason == null ? "recompensa" : reason);
+        analytics.track("puncte.cheltuit", player, Map.of("puncte", amount));
+        changed(player);
+        return new Spend(SpendStatus.OK, ledger.balance(player));
+    }
+
+    /** Called with the player's id whenever their balance changes (the HUD listens). */
+    public void onChange(Consumer<UUID> listener) {
+        listeners.add(listener);
+    }
+
+    private void changed(UUID player) {
+        listeners.forEach(l -> l.accept(player));
+    }
+
+    private void loadLinks() {
+        links.clear();
+        orders.clear();
+        if (dir == null) {
+            return;
+        }
+        ConfigurationSection root = YamlConfiguration.loadConfiguration(new File(dir, "link-tokens.yml")).getConfigurationSection("links");
+        if (root != null) {
+            for (String hash : root.getKeys(false)) {
+                try {
+                    ConfigurationSection l = root.getConfigurationSection(hash);
+                    links.restore(hash, new LinkTokens.Entry(UUID.fromString(l.getString("player")), l.getString("name", ""),
+                            Instant.parse(l.getString("issued")), Instant.parse(l.getString("expires"))));
+                } catch (RuntimeException e) {
+                    logger.warning("Puncte: linkul '" + hash + "' din link-tokens.yml e invalid, il sar.");
+                }
             }
+        }
+        links.purge(EventClock.now());
+        ConfigurationSection done = YamlConfiguration.loadConfiguration(new File(dir, "orders.yml")).getConfigurationSection("orders");
+        if (done != null) {
+            done.getKeys(false).forEach(k -> orders.put(k, done.getString(k, "")));
         }
     }
 
-    private void saveCodes() {
+    private void saveLinks() {
         if (dir == null) {
             return;
         }
         YamlConfiguration yaml = new YamlConfiguration();
-        yaml.options().setHeader(List.of("Coduri de legare cu website-ul (docs/POINTS.md). Expira singure."));
-        codes.values().forEach(c -> {
-            yaml.set("codes." + c.code() + ".player", c.player().toString());
-            yaml.set("codes." + c.code() + ".name", c.name());
-            yaml.set("codes." + c.code() + ".expires", c.expires().toString());
+        yaml.options().setHeader(List.of("Linkuri personale catre site (docs/POINTS.md): doar hash-ul tokenului, nu tokenul.",
+                "Fiecare merge o singura data si expira singur."));
+        links.entries().forEach((hash, e) -> {
+            yaml.set("links." + hash + ".player", e.player().toString());
+            yaml.set("links." + hash + ".name", e.name());
+            yaml.set("links." + hash + ".issued", e.issued().toString());
+            yaml.set("links." + hash + ".expires", e.expires().toString());
         });
+        saveYaml(yaml, "link-tokens.yml");
+    }
+
+    private void saveOrders() {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.options().setHeader(List.of("Comenzi de pe site deja platite cu puncte (order -> jucator:puncte). Nu stergeti."));
+        orders.forEach((k, v) -> yaml.set("orders." + k, v));
+        saveYaml(yaml, "orders.yml");
+    }
+
+    private void saveYaml(YamlConfiguration yaml, String file) {
+        if (dir == null) {
+            return;
+        }
         try {
             Files.createDirectories(dir.toPath());
-            yaml.save(new File(dir, "link-codes.yml"));
+            yaml.save(new File(dir, file));
         } catch (IOException e) {
-            logger.log(Level.WARNING, "Nu am putut salva codurile de legare", e);
+            logger.log(Level.WARNING, "Nu am putut salva " + file, e);
         }
+    }
+
+    /** The website address players get links to. */
+    public String websiteUrl() {
+        return websiteUrl;
     }
 
     // ------------------------------------------------------------------ ledger
