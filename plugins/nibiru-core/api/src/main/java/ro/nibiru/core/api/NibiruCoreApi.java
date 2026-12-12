@@ -26,7 +26,7 @@ public interface NibiruCoreApi {
     /** API version implemented by the running core, e.g. {@code 1}. Bumped only on breaking changes. */
     int API_VERSION = 1;
 
-    /** Version of the running NibiruCore plugin, e.g. {@code 0.4.0}. */
+    /** Version of the running NibiruCore plugin, e.g. {@code 0.4.1}. */
     String version();
 
     /** The NibiruCore plugin instance (for schedulers and logging context). */
