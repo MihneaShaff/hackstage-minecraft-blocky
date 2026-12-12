@@ -3,9 +3,9 @@
 Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is to the **east (+X)**, matching the official map.
 
 ## Phase 0 — foundation ✅
-- Void build server, anchor at 0 80 0, 26.3 server + 26.4 clients.
+- Void build server, anchor at 0 80 0, 26.4 server + 26.3 clients (ViaBackwards).
 - NibiruCore helpers: `/spawn`, `/wp`, `/fs`, `/nv`, `/bp` (blueprint layers).
-- References: official 2026 map (`plugins/NibiruCore/blueprints/`), render video frames (`references/nibiru-render/`).
+- References: official 2026 map (`plugins/NibiruCore/blueprints/`), render video (`references/nibiru-render/render.mp4`).
 
 ## Phase 1 — Beach, Please! main stage (current)
 - Block out the main stage from the render plus festival photos: silhouette, towers, LED walls, catwalk, VIP platforms.

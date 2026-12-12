@@ -9,13 +9,13 @@ Hackathon project: recreating the **NIBIRU** festival resort (Costinești, home 
 - **Server state and deploy log:** [docs/SERVER.md](docs/SERVER.md)
 
 ## Server
-Paper 26.3 + ViaVersion (26.3 and 26.4 clients), void world, anchor at `0 80 0`.
+Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0`.
 
 ## Repo layout
 | Path | What |
 |---|---|
 | `plugins/nibiru-core/` | NibiruCore plugin (build helpers). Build: `./gradlew build` (JDK 25) |
-| `references/` | Render frames, maps and descriptions used as build references |
+| `references/` | Render video, maps and descriptions used as build references |
 | `docs/` | Roadmap, server notes |
 
 Created in [T3 Code](https://t3.codes).
