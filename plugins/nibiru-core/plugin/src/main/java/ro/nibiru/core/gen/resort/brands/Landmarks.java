@@ -261,4 +261,85 @@ final class Landmarks {
         p.orb(0,15,-1,1.5,p.f);
         for (int i=0;i<5;i++) p.p(i*2-4,2,-9,i==4?p.f:LAMP);
     }
+
+
+    static void shoe(Pavilion p) {
+        // Heel loop, padded ankle and raised tongue, with laces passing from side to side.
+        for(int u=-10;u<=10;u++) {
+            int roof=u<-8?14:u<=-4?15:u<=2?12-u:u<9?9:8;
+            int width=Math.abs(u)==10?6:9;
+            for (int v=-width;v<=width;v++) for (int h=0;h<=roof;h++) {
+                if (Math.abs(v)<width && Math.abs(u)<10 && h<roof && !(Math.abs(u)==9 && Math.abs(v)>=6)) continue;
+                if(v>0 && Math.abs(u)<4 && h<5) continue;
+                String skin=h<=1?(u%3==0?p.b:"black_concrete"):h<=3?MILK:
+                        h==roof || h>=roof-1?p.b:u>=8?MILK:p.a;
+                if (h>4 && h<roof-1 && u%4==0) skin="orange_stained_glass";
+                if (h==6+Math.abs(u+5)%4 && u<0) skin=p.f;
+                p.p(u,h,v,skin);
+            }
+            if (u<=-4) p.fill(u,15,-5,u,15,5,INK);
+        }
+        for (int i=0;i<4;i++) {
+            int u=-3+i*2, h=16-i*2;
+            p.fill(u,h,-9,u,h,9,MILK);
+            for (int s:new int[]{-1,1}) {
+                p.fill(u,h-2,s*9,u,h,s*9,MILK);
+                p.p(u,h-2,s*10,LAMP);
+            }
+        }
+        for(int u:new int[]{-9,-6}) p.fill(u,15,0,u,19,1,p.f);
+        p.fill(-9,19,0,-6,19,1,p.f);
+        p.fill(-2,14,-4,-1,17,4,p.a);
+        p.fill(-2,17,-4,-1,17,4,p.f);
+        for(int s:new int[]{-1,1}) {
+            // Display shelves with miniature pairs and a sprint lane along the floor.
+            for(int v=-5;v<4;v+=3) {
+                p.fill(6*s,0,v,7*s,0,v+1,p.b);
+                p.fill(6*s,1,v,7*s,1,v,LAMP);
+                p.p(7*s,2,v,p.a);
+            }
+            p.fill(6*s,-1,-6,6*s,-1,3,p.f);
+        }
+    }
+
+    static void ride(Pavilion p) {
+        // Side-on taxi, walk through the two central doors.
+        for(int h=0;h<=13;h++) {
+            int width=h<=7?10:h<=9?7:h<=12?6:5;
+            int depth=h<=7?8:h<12?7:6;
+            for(int u=-width;u<=width;u++) for(int v=-depth;v<=depth;v++) {
+                if (Math.abs(u)<width && Math.abs(v)<depth && h!=7 && h!=13) continue;
+                if (v>0 && Math.abs(u)<4 && h<5) continue;
+                String id=h<2?p.b:h<8?p.a:h>11?p.f:
+                        Math.abs(u)==width || u==0 ? p.b : "cyan_stained_glass";
+                if (h==5 || h==6) id=(h+u+v)%2==0?MILK:"black_concrete";
+                if (h==7 && Math.abs(u)<6 && Math.abs(v)<6) id="lime_stained_glass";
+                p.p(u,h,v,id);
+            }
+        }
+        for(int s:new int[]{-1,1}) {
+            for(int u:new int[]{-7,7}) {
+                p.ring(u,3,s*9,3.55,0,"black_concrete");
+                p.ring(u,3,s*10,2.4,0,p.b);
+                p.ring(u,3,s*10,1.55,0,MILK);
+                p.p(u,3,s*10,p.f);
+            }
+            p.fill(10,4,s*4,10,5,s*6,"ochre_froglight");
+            p.fill(-10,4,s*4,-10,5,s*6,"redstone_block");
+            p.fill(7*s,0,-5,8*s,0,3,p.b);
+            p.fill(8*s,1,-5,8*s,2,3,"warped_planks");
+            for(int i=-4;i<=2;i+=3) {
+                p.p(8*s,3,i,p.f);
+                p.p(7*s,5,i,LAMP);
+            }
+        }
+        p.fill(-3,14,-3,3,14,3,p.b);
+        p.fill(-2,15,-2,2,16,2,"ochre_froglight");
+        // Giant app pin painted through both sides, readable above the taxi.
+        for(int v=-1;v<=1;v++) {
+            p.ring(0,22,v,4.4,2.1,p.f);
+            for(int y=16;y<21;y++) p.fill(16-y,y,v,y-16,y,v,p.f);
+        }
+        p.p(0,22,0,LAMP);
+    }
 }
