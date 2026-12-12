@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'tools'))
 from bbkit import Model, texture, ramp, load
 from check import geometry
+from scene import lineup
 from art import (BLACK, INK, PLUM, VIOLET, LILAC, PINK, BERRY, GOLD, SUN, ORANGE,
                  SEA, BLUE, CYAN, WHITE, DARK, SLATE, STEEL, CLEAR, canvas, star,
                  label, planet, wordmark, frame, MODES, coast)
@@ -674,6 +675,7 @@ def build():
         assert not saved.lint()
         geometry(saved,dim)
         render(name,saved)
+    lineup(HERE)
     sheet('fixtures',GEAR,3,410)
     sheet('crowd',['placard_'+str(i) for i in range(1,9)],4,330)
     sheet('textiles',['banner_a','banner_b','banner_c','flag'],4,390)

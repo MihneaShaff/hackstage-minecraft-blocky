@@ -69,6 +69,10 @@ For spectators 90 blocks away, set BetterModel `max-sight: 128` and give the scr
 
 ## Previews
 
+![Stage models arranged at the same scale on a sample riser](preview/lineup.png)
+
+The riser and support rails in this arrangement are for scale only. The block build supplies its own structure.
+
 [Wall cues](preview/video.png) · [Wing cues](preview/wings.png) · [Mascot](preview/stage_planet.png) · [Marquee](preview/stage_logo.png) · [Booth](preview/stage_dj_booth.png) · [DJ view](preview/stage_dj_booth_scale.png) · [Audio](preview/audio.png) · [Cloth](preview/textiles.png) · [Crowd](preview/crowd.png) · [Backstage](preview/backstage.png) · [Fixtures](preview/fixtures.png)
 
 Each model also has a second angle with bbkit’s scale figure in `preview/<id>_scale.png`. Video contact sheets show the first texture frame of each cue.
