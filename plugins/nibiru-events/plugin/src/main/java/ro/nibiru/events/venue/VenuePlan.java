@@ -91,13 +91,13 @@ final class VenuePlan {
                 put(x,79,z,plaza(x,z));
             }
         }
-        box(173,80,-201,211,96,-173,"air");
-        for (int x=173;x<=211;x++) for (int z=-201;z<=-173;z++) put(x,79,z,plaza(x,z));
-        // Deck: 37 x 14, two blocks high (stand at y 82), lit front edge facing the crowd in the north.
+        box(173,80,-201,211,96,-160,"air");
+        for (int x=173;x<=211;x++) for (int z=-201;z<=-160;z++) put(x,79,z,plaza(x,z));
+        // Deck: 37 x 14, two blocks high (stand at y 82), lit front edge facing the crowd in the south.
         box(174,80,-187,210,81,-174,"polished_blackstone");
-        box(174,81,-186,210,81,-174,"polished_deepslate");
+        box(174,81,-187,210,81,-175,"polished_deepslate");
         for (int x=174;x<=210;x++) {
-            put(x,80,-187,x%6==0 ? "pearlescent_froglight" : "purple_concrete");
+            put(x,80,-174,x%6==0 ? "pearlescent_froglight" : "purple_concrete");
         }
         for (int side : new int[]{-1,1}) {
             // Truss towers on the four roof corners, with warm lamps.
@@ -109,40 +109,40 @@ final class VenuePlan {
             }
             // Front stairs, five wide, either side of the pit.
             int stair=192+side*11;
-            box(stair-2,80,-188,stair+2,80,-188,"polished_blackstone");
-            for (int i=0;i<2;i++) box(stair-2,80+i,-189+i,stair+2,80+i,-189+i,"quartz_stairs[facing=south]");
+            box(stair-2,80,-173,stair+2,80,-173,"polished_blackstone");
+            for (int i=0;i<2;i++) box(stair-2,80+i,-172-i,stair+2,80+i,-172-i,"quartz_stairs[facing=north]");
             // Speaker stack on a stand: base, pole, cabinet with a grille front.
             int stack=192+side*14;
-            box(stack-1,82,-185,stack+1,82,-183,"black_concrete");
-            box(stack,83,-184,stack,85,-184,"polished_basalt");
+            box(stack-1,82,-178,stack+1,82,-176,"black_concrete");
+            box(stack,83,-177,stack,85,-177,"polished_basalt");
             for (int y=85;y<91;y++) {
-                box(stack-1,y,-184,stack+1,y,-183,"black_concrete");
-                box(stack-1,y,-185,stack+1,y,-185,"waxed_oxidized_copper_grate");
+                box(stack-1,y,-178,stack+1,y,-177,"black_concrete");
+                box(stack-1,y,-176,stack+1,y,-176,"waxed_oxidized_copper_grate");
             }
-            pieces.add(new Piece("venue_stack",stack+.5,85,-185.05,180));
+            pieces.add(new Piece("venue_stack",stack+.5,85,-175.95,0));
             // Side barriers of the crowd area.
-            box(192+side*16,80,-200,192+side*16,80,-193,"iron_bars[north=true,south=true]");
+            box(192+side*16,80,-168,192+side*16,80,-161,"iron_bars[north=true,south=true]");
         }
         // Roof with a lit front truss.
         box(174,95,-187,210,95,-174,"black_concrete");
-        box(174,94,-187,210,94,-187,"iron_bars[east=true,west=true]");
-        box(174,93,-187,210,93,-187,"purple_concrete");
-        for (int x=176;x<=208;x+=4) put(x,94,-187,"pearlescent_froglight");
+        box(174,94,-174,210,94,-174,"iron_bars[east=true,west=true]");
+        box(174,93,-174,210,93,-174,"purple_concrete");
+        for (int x=176;x<=208;x+=4) put(x,94,-174,"pearlescent_froglight");
         // Backdrop: three 9 x 10 LED panels (models), lit from behind.
         for (int i=-1;i<=1;i++) {
             int x=192+i*9;
-            box(x-4,83,-176,x+4,92,-176,"purple_concrete");
-            box(x-3,84,-177,x+3,91,-177,"sea_lantern");
-            box(x-3,84,-178,x+3,91,-178,i==0 ? "pink_stained_glass" : "purple_stained_glass");
-            pieces.add(new Piece(i==0 ? "venue_sunset" : "venue_orbit",x+.5,84,-178.05,180));
+            box(x-4,83,-185,x+4,92,-185,"purple_concrete");
+            box(x-3,84,-184,x+3,91,-184,"sea_lantern");
+            box(x-3,84,-183,x+3,91,-183,i==0 ? "pink_stained_glass" : "purple_stained_glass");
+            pieces.add(new Piece(i==0 ? "venue_sunset" : "venue_orbit",x+.5,84,-182.95,0));
         }
         // DJ riser in the middle of the deck.
-        box(188,82,-182,196,82,-180,"black_concrete");
-        box(189,82,-182,195,82,-182,"magenta_concrete");
-        pieces.add(new Piece("stage_mixer",192.5,83,-181,180));
+        box(188,82,-181,196,82,-179,"black_concrete");
+        box(189,82,-179,195,82,-179,"magenta_concrete");
+        pieces.add(new Piece("stage_mixer",192.5,83,-180,0));
         // Front barrier with a pit behind it.
-        box(184,80,-192,200,80,-192,"iron_bars[east=true,west=true]");
-        for (int x=184;x<=200;x+=4) put(x,80,-192,"pearlescent_froglight");
+        box(184,80,-169,200,80,-169,"iron_bars[east=true,west=true]");
+        for (int x=184;x<=200;x+=4) put(x,80,-169,"pearlescent_froglight");
     }
 
     /** The plaza paving around the old stage: mostly smooth stone with calcite and andesite, fixed per block. */

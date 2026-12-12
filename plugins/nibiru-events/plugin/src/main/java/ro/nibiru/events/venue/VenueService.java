@@ -148,7 +148,10 @@ public final class VenueService implements Listener {
             event.setCancelled(true);
             var stop=entry.getKey();
             var player=event.getPlayer();
-            if (player.getWorld()!=world || player.getLocation().distanceSquared(at(stop))>25) return;
+            if (player.getWorld()!=world || player.getLocation().distanceSquared(at(stop))>25) {
+                player.sendActionBar(Text.mm("<gold>Vino mai aproape.</gold>"));
+                return;
+            }
             if (stop.line()!=null) rides.board(player,stop.line());
             else vip.click(player,stop,at(stop));
             return;

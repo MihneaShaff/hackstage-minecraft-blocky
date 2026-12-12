@@ -36,8 +36,8 @@ anchors:
   basketball: {world: world, x: -97.5, y: 80, z: -126.5, yaw: 0, pitch: 0}
   padel_north: {world: world, x: -69.5, y: 80, z: -130.5, yaw: 0, pitch: 0}
   padel_south: {world: world, x: -69.5, y: 80, z: -118.5, yaw: 0, pitch: 0}
-  central_front: {world: world, x: 192.5, y: 82, z: -186.5, yaw: 180, pitch: 0}
-  central_roof: {world: world, x: 192.5, y: 96, z: -186.5, yaw: 180, pitch: 0}
+  central_front: {world: world, x: 192.5, y: 82, z: -174.5, yaw: 0, pitch: 0}
+  central_roof: {world: world, x: 192.5, y: 96, z: -174.5, yaw: 0, pitch: 0}
   vip_west: {world: world, x: -84.5, y: 84, z: 95.5, yaw: 180, pitch: 0}
   vip_east: {world: world, x: 45.5, y: 84, z: 95.5, yaw: 180, pitch: 0}
   zip_west: {world: world, x: -143.5, y: 97, z: -84.5, yaw: -46, pitch: 0}   # varful tirolienei de vest, privind in lungul cablului
