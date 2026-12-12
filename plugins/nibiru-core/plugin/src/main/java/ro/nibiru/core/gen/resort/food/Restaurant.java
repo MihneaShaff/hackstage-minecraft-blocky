@@ -53,6 +53,7 @@ final class Restaurant {
         switch(id) {
             case "minedonalds" -> arches();
             case "kmc" -> bucket();
+            case "starbarks" -> coffee();
             case "taco_bloc" -> cantina();
             case "subwai" -> train();
             case "pizza_hat" -> fedora();
@@ -68,6 +69,7 @@ final class Restaurant {
             case "pizza_hat" -> min(14,8+edge);
             case "subwai" -> d<3 || d>23 ? 13 : 14;
             case "taco_bloc" -> min(14,11+edge/2);
+            case "starbarks" -> min(15,9+edge);
             default -> min(14,12+edge);
         };
     }
@@ -448,5 +450,40 @@ final class Restaurant {
             p(u,7,-1,"magenta_glazed_terracotta[facing="+facing((u+8)%4)+"]");
         }
         model(id+"_mascot",0,10,-2);
+    }
+
+    void coffee() {
+        // Giant espresso mug and rising steam, backed by a planted timber arcade.
+        for(int h=7;h<=15;h++) for(int u=-7;u<=7;u++) for(int j=-5;j<=5;j++) {
+            double r=hypot(u,j*1.35);
+            if(r>7.5 || h<15 && r<6.2) continue;
+            p(u,h,3+j,h==15 && r<6.2 ? "brown_terracotta" :
+                    h==7 || h>=14 ? Q : h==10 ? "warped_planks" : base);
+        }
+        for(int h=9;h<=14;h++) {
+            int u=h==9 || h==14 ? 9 : 11;
+            fill(u==9 ? 7 : 10,h,2,u+1,h,4,Q);
+        }
+        for(int i=0;i<3;i++) for(int h=0;h<5;h++)
+            p(-4+i*4+(h/2)%2,16+h+i%2,5,"white_stained_glass");
+        for(int side:new int[]{-1,1}) {
+            for(int d=7;d<=23;d++) {
+                int u=side*14;
+                if(d%4==3) {
+                    fill(u,7,d,u,11,d,post());
+                    p(u-side,10,d,"lantern[hanging=true]");
+                }
+                fill(u-1,11,d,u+1,11,d,post());
+                p(u,12,d,LEAF);
+                if(d%3==0) fill(u-1,12,d,u+1,12,d,LEAF);
+            }
+            for(int d:new int[]{6,12,18}) {
+                int u=side*16;
+                fill(u,0,d,u,3,d,post());
+                fill(u,4,d-1,u,4,d+1,LEAF);
+                p(u,5,d,LEAF);
+            }
+        }
+        model(id+"_mascot",0,8,-2.5);
     }
 }

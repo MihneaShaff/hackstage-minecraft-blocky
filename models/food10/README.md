@@ -33,3 +33,7 @@ Run `python3 models/food10/make.py` after exporting the layout and installing th
 | taco_bloc_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
 | food_kiosk_taco_bloc | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
 | taco_bloc_mascot | 8.75 × 5.38 × 2.50 | 29 | 1 | – | rooftop |
+| starbarks_sign | 11.12 × 2.88 × 0.50 | 17 | 1 | – | fascia |
+| starbarks_menu | 14.50 × 1.88 × 0.19 | 3 | 1 | – | pass |
+| food_kiosk_starbarks | 1.25 × 2.62 × 0.81 | 11 | 1 | – | floor |
+| starbarks_mascot | 7.88 × 6.19 × 3.12 | 24 | 1 | – | rooftop |

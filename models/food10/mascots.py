@@ -106,5 +106,21 @@ def sculpt(key,m,c):
             c(side*55-3,3,-4,6,23,8,"cocoa",rotation=(0,0,-side*22.5))
             c(side*60-9,23,-9,18,18,18,"main")
             c(side*60-10,30,-10,20,5,20,"trim")
+    elif key=="starbarks":
+        # Singing terrier with floppy ears, a tongue and two fins.
+        c(-40,16,-14,80,61,28,"biscuit")
+        c(-12,39,-16,24,38,2,"cream")
+        for side in (-1,1):
+            c(side*41-10,32,-21,20,45,34,"cocoa",rotation=(0,0,side*22.5))
+            c(side*36-15,0,-12,30,18,24,"main",rotation=(0,0,side*22.5))
+            c(side*60-3,18,-7,6,25,8,"gold",rotation=(0,0,-side*45))
+        eyes(45,-16,17)
+        c(-24,17,-29,48,23,15,"cream")
+        c(-10,30,-35,20,12,6,"cola")
+        c(-13,15,-32,26,10,3,"ink")
+        c(-8,5,-36,16,15,4,"pink")
+        c(-26,77,-12,52,6,24,"main")
+        for i in (-1,0,1):
+            c(i*17-6,83,-8,12,16-abs(i)*5,16,"gold")
     else:
         raise ValueError(key)
