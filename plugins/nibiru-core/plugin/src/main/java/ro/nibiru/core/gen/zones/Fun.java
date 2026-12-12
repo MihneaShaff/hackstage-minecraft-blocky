@@ -514,10 +514,26 @@ public final class Fun {
     }
 
     private static void tower(Out o, int x, int z, int h) {
-        for (int dx = -1; dx <= 1; dx += 2) for (int dz = -1; dz <= 1; dz += 2) Draw.box(o, x + dx, Y, z + dz, x + dx, Y + h + 3, z + dz, "minecraft:stripped_spruce_log[axis=y]");
-        for (int y = Y + 3; y < Y + h; y += 4) Draw.walls(o, x - 1, y, z - 1, x + 1, y, z + 1, Draw.m("minecraft:scaffolding[bottom=false,distance=0]"));
-        Draw.box(o, x - 2, Y + h, z - 2, x + 2, Y + h, z + 2, Palettes.DECK);
-        Draw.box(o, x - 2, Y + h + 4, z - 2, x + 2, Y + h + 4, z + 2, "minecraft:magenta_concrete");
-        for (int y = Y; y < Y + h; y++) o.set(x, y, z - 2, "minecraft:ladder[facing=north]");
+        int deck = Y+h;
+        Draw.disc(o,x,GROUND,z,4,Palettes.DECK);
+        for (int dx : new int[]{-2,2}) for (int dz : new int[]{-2,2}) {
+            Draw.box(o,x+dx,Y,z+dz,x+dx,deck+3,z+dz,"minecraft:stripped_spruce_log");
+            o.set(x+dx,Y,z+dz,"minecraft:polished_tuff");
+            o.set(x+dx,deck+3,z+dz,"minecraft:ochre_froglight");
+        }
+        for (int y = Y+3; y < deck; y+=4)
+            Draw.walls(o,x-2,y,z-2,x+2,y,z+2,Draw.m("minecraft:stripped_dark_oak_wood"));
+        Draw.box(o,x-2,deck,z-2,x+2,deck,z+2,Palettes.DECK);
+        Draw.walls(o,x-2,deck+1,z-2,x+2,deck+1,z+2,Draw.m("minecraft:spruce_fence"));
+        Draw.box(o,x,Y,z-2,x,deck,z-2,"minecraft:stripped_spruce_log");
+        Draw.box(o,x,Y,z-3,x,deck,z-3,"minecraft:ladder[facing=north]");
+        o.set(x,deck+1,z-2,"minecraft:air");
+        Draw.box(o,x,deck+3,z,x,deck+4,z,"minecraft:iron_block");
+        o.set(x,deck+2,z,"minecraft:waxed_copper_grate");
+        for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
+            int r = Math.max(Math.abs(dx),Math.abs(dz));
+            o.set(x+dx,deck+4,z+dz,r == 3 ? "minecraft:spruce_slab[type=top]" : "minecraft:magenta_concrete");
+            if (r <= 1) o.set(x+dx,deck+5,z+dz,"minecraft:cherry_slab");
+        }
     }
 }
