@@ -10,3 +10,22 @@ brands:
   demo-bank:
     name: "Demo Bank"
     color: "#3ddc97"
+
+  # ---- Branduri PARODIE pentru colturile de brand (life.yml, activations.yml, screens.yml).
+  # Trimit cu zambetul la partenerii reali ai festivalului, fara numele sau logo-urile lor.
+  # Numele se pot schimba oricand aici; organizatorii decid varianta finala.
+  demo-bulbuc:
+    name: "Bulbuc Cola"
+    color: "#e8484f"
+  demo-transilvampira:
+    name: "Banca Transilvampira"
+    color: "#f5b014"
+  demo-emagie:
+    name: "eMagie"
+    color: "#43a0ff"
+  demo-ladita:
+    name: "Lădița"
+    color: "#ffd05a"
+  demo-opa:
+    name: "OPA!"
+    color: "#3fd18a"

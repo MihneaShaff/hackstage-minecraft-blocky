@@ -1,0 +1,396 @@
+# Zone vii: NPC-uri care joaca o scena in bucla + o animatie scurta cand intri in zona.
+# Documentatie: docs/ZONE-LIFE.md
+#
+# center   = ancora (zones.yml) sau punctul NibiruCore (/wp) al zonei; daca lipseste, se foloseste `at`.
+# at       = [x, y, z, yaw] de rezerva (luate din festival.yml al NibiruUI).
+# offset   = [dreapta, sus, inainte] fata de center, privind in directia yaw-ului (inainte = spre atractie).
+# trigger  = cand porneste intro-ul: zone (id de zona, a noastra sau din NibiruCore) si/sau radius (blocuri).
+# NPC-urile se pot muta din joc: stai unde vrei sa fie si scrie /ne life place <zona> <npc>.
+#
+# PROVIZORIU: pozitiile NPC-urilor sunt estimate dupa harta; verificati-le in joc.
+
+settings:
+  intros: true          # animatiile de intrare in zone
+  intro-camera: true    # zbor de camera (jucatorul trece 7 secunde in spectator, SHIFT = sari peste)
+
+areas:
+  entrance:
+    name: "Intrarea"
+    center: entrance
+    at: [-299.5, 80, -245.5, 90]
+    trigger: {radius: 14}
+    intro:
+      repeat: once
+      title: "<gradient:#ff4fd8:#7a5cff><b>NIBIRU</b></gradient>"
+      subtitle: "<gray>Bine ai venit! Arată biletul și intră.</gray>"
+      lines:
+        - {at: 1s, text: "<white>Brățara se scanează aici.</white>"}
+        - {at: 4s, text: "<gray>Harta și programul: </gray><white>/nibiru</white>"}
+    npcs:
+      control-1: {offset: [-3, 0, 4], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
+                  talk: ["Brățara, te rog!", "Bine ai venit la NIBIRU!", "Fără sticlă, fără umbrelă. Și fără stres."]}
+      control-2: {offset: [3, 0, 4], look-at: [0, 1.6, 0], name: "<#ff7ac0>Staff</#ff7ac0>", show-name: true, item: "minecraft:paper",
+                  talk: ["Ai bilet de o zi sau abonament?", "Programul e pe ecranul din dreapta."]}
+      fan-1: {offset: [-1, 0, 7], look-at: [0, 1.6, 10]}
+      fan-2: {offset: [1, 0, 8], look-at: [0, 1.6, 10]}
+    scene:
+      every: 16s
+      beats:
+        - {at: 0s, npc: control-1, say: "Următorul!", anim: wave}
+        - {at: 1.5s, npc: control-1, anim: swing, sound: "minecraft:block.note_block.bell"}
+        - {at: 3s, npc: fan-1, say: "Am intrat!!!", anim: cheer}
+        - {at: 7s, npc: control-2, say: "Brățara, te rog!", anim: swing}
+        - {at: 8.5s, npc: fan-2, anim: jump, sound: "minecraft:entity.player.levelup"}
+
+  arena:
+    name: "Arena A"
+    center: arena
+    at: [-13.5, 80, 34.5, 0]
+    trigger: {zone: mainstage}
+    intro:
+      title: "<#ff5fb0><b>Arena A</b></#ff5fb0>"
+      subtitle: "<gray>Scena mare: „Plajă, te rog!”</gray>"
+      lines:
+        - {at: 1s, text: "<white>Concertele mari, cu flăcări, lasere și artificii.</white>"}
+        - {at: 4s, text: "<gray>Următorul show apare pe ecrane.</gray>"}
+      camera:
+        - {at: 0s, offset: [-20, 14, 10], look: [0, 6, 92]}
+        - {at: 3.5s, offset: [0, 22, 30], look: [0, 6, 92]}
+        - {at: 7s, offset: [20, 12, 60], look: [-3, 6, 95]}
+    npcs:
+      fan-1: {offset: [-4, 0, 40], look-at: [-3, 6, 95]}
+      fan-2: {offset: [-1, 0, 42], look-at: [-3, 6, 95]}
+      fan-3: {offset: [3, 0, 41], look-at: [-3, 6, 95]}
+      fan-4: {offset: [6, 0, 44], look-at: [-3, 6, 95]}
+      fan-5: {offset: [0, 0, 46], look-at: [-3, 6, 95]}
+      security: {offset: [-10, 0, 50], look-at: [-10, 1.6, 40], name: "<gray>Security</gray>", show-name: true,
+                 talk: ["Fără crowd-surfing pe palmieri.", "Apă găsești la Food Corner."]}
+    scene:
+      every: 8s
+      beats:
+        - {at: 0s, npc: "fan*", anim: jump}
+        - {at: 1s, npc: fan-2, say: "Încă una! Încă una!", anim: cheer}
+        - {at: 2s, npc: "fan*", anim: clap}
+        - {at: 4s, npc: "fan*", anim: jump}
+        - {at: 5s, npc: fan-4, anim: dance}
+
+  standup:
+    name: "Colțul de Stand-up"
+    # PROVIZORIU: scena de stand-up nu e inca pe harta; ancora e langa Beraria. Mutati-o cu /ne anchor set standup_stage.
+    center: standup_stage
+    trigger: {radius: 12}
+    intro:
+      title: "<#ffd05a><b>Stand-up</b></#ffd05a>"
+      subtitle: "<gray>Glume proaste, aplauze sincere</gray>"
+      lines:
+        - {at: 1s, text: "<white>Open mic în fiecare seară. Și tu poți urca.</white>"}
+        - {at: 4s, text: "<gray>Râsul nu e obligatoriu. Dar ajută.</gray>"}
+      camera:
+        - {at: 0s, offset: [5, 3, -6], look: [0, 1.5, 3]}
+        - {at: 6s, offset: [-4, 2.5, -4], look: [0, 1.8, 3]}
+    npcs:
+      comedian: {offset: [0, 0, 3], look-at: [0, 1.6, -3], name: "<#ffd05a>Ionuț Glumă</#ffd05a>", show-name: true,
+                 item: "minecraft:lightning_rod",
+                 talk: ["Ai bilet de VIP? Și eu. La autobuz.", "Merci că ai venit. Erați doi, acum sunteți trei."]}
+      audience-1: {offset: [-2, 0, -1], look-at: [0, 1.6, 3]}
+      audience-2: {offset: [0, 0, -2], look-at: [0, 1.6, 3]}
+      audience-3: {offset: [2, 0, -1], look-at: [0, 1.6, 3]}
+      audience-4: {offset: [1, 0, -4], look-at: [0, 1.6, 3]}
+    scene:
+      every: 24s
+      beats:
+        - {at: 0s, npc: comedian, say: "Știți de ce n-am cort la festival?", anim: swing}
+        - {at: 3.5s, npc: comedian, say: "Pentru că dorm oricum la coada de la mici.", anim: wave}
+        - {at: 5s, npc: "audience*", say: "HAHAHA", anim: clap, sound: "minecraft:entity.villager.celebrate"}
+        - {at: 9s, npc: comedian, say: "Mama zice că am talent. Mama zice multe.", anim: nod}
+        - {at: 12s, npc: audience-2, say: "Bună asta!", anim: jump}
+        - {at: 12.5s, npc: "audience*", anim: clap}
+        - {at: 16s, npc: comedian, say: "Mersi, sunteți minunați! Cel puțin trei din voi.", anim: bow}
+        - {at: 18s, npc: "audience*", anim: cheer, sound: "minecraft:entity.player.levelup"}
+
+  foodcourt:
+    name: "Food Corner"
+    center: foodcourt
+    at: [-29.5, 80, -177.5, 180]
+    trigger: {radius: 18}
+    intro:
+      title: "<#ff8a3d><b>Food Corner</b></#ff8a3d>"
+      subtitle: "<gray>Mici, langoși, șaorma cu de toate</gray>"
+      lines:
+        - {at: 1s, text: "<white>48 de tarabe. Una din ele are coadă scurtă.</white>"}
+        - {at: 4s, text: "<gray>Nu știi ce să mănânci? Întreabă-l pe Nea Mitică.</gray>"}
+    npcs:
+      chef: {offset: [-3, 0, 5], look-at: [-3, 1.6, 0], name: "<#ff8a3d>Nea Mitică</#ff8a3d>", show-name: true, item: "minecraft:cooked_beef",
+             talk: ["Zece mici și o bere? Zece mici și o limonadă!", "Muștarul e din partea casei.", "Ai mai mâncat azi? Nu contează."]}
+      langos: {offset: [4, 0, 5], look-at: [4, 1.6, 0], name: "<#ffd05a>Tanti Vali</#ffd05a>", show-name: true, item: "minecraft:bread"}
+      customer-1: {offset: [-3, 0, 2], look-at: [-3, 1.6, 5], item: "minecraft:cooked_beef"}
+      customer-2: {offset: [4, 0, 2], look-at: [4, 1.6, 5], item: "minecraft:bread"}
+      customer-3: {offset: [0, 0, 0], look-at: [2, 1.6, 4], item: "minecraft:melon_slice"}
+    scene:
+      every: 14s
+      beats:
+        - {at: 0s, npc: chef, say: "Mici calzi! Zece la porție!", anim: swing, sound: "minecraft:block.campfire.crackle"}
+        - {at: 2s, npc: customer-1, anim: eat}
+        - {at: 5s, npc: langos, say: "Langoș cu brânză și smântână!", anim: wave}
+        - {at: 7s, npc: customer-2, anim: eat}
+        - {at: 9s, npc: customer-3, say: "Mai iau unul. Ultimul. Promit.", anim: eat}
+
+  beergarden:
+    name: "Berăria"
+    center: beergarden
+    at: [-225.5, 80, -144.5, 90]
+    trigger: {radius: 16}
+    intro:
+      title: "<#f5c542><b>Berăria</b></#f5c542>"
+      subtitle: "<gray>Acoperiș de stuf, mese lungi, lumini calde</gray>"
+      lines:
+        - {at: 1s, text: "<white>Locul unde se fac prietenii de festival.</white>"}
+    npcs:
+      friend-1: {offset: [-1.5, 0, 4], look-at: [0, 1.4, 4.5], item: "minecraft:honey_bottle"}
+      friend-2: {offset: [1.5, 0, 4], look-at: [0, 1.4, 4.5], item: "minecraft:honey_bottle"}
+      friend-3: {offset: [0, 0, 6], look-at: [0, 1.4, 4.5], item: "minecraft:honey_bottle"}
+      waiter: {offset: [4, 0, 2], look-at: [0, 1.6, 4], name: "<gray>Ospătar</gray>", show-name: true, item: "minecraft:honey_bottle",
+               talk: ["Limonadă de casă? Sigur.", "Masa lungă e pentru toată lumea."]}
+    scene:
+      every: 12s
+      beats:
+        - {at: 0s, npc: friend-2, say: "Hai, noroc!", anim: swing}
+        - {at: 0.6s, npc: "friend*", anim: swing, sound: "minecraft:block.glass.hit"}
+        - {at: 3s, npc: friend-1, say: "Ce cântă diseară?", anim: nod}
+        - {at: 5s, npc: friend-3, say: "50 de Bani! Are rest doar la bis.", anim: clap}
+        - {at: 8s, npc: waiter, say: "Încă o rundă?", anim: wave}
+
+  hypeplay:
+    name: "Hype Play"
+    center: hypeplay
+    at: [98.5, 80, 32.5, 0]
+    trigger: {radius: 18}
+    intro:
+      title: "<#b65cff><b>Hype Play</b></#b65cff>"
+      subtitle: "<gray>Silent disco, șah gigant, labirint, trambuline</gray>"
+      lines:
+        - {at: 1s, text: "<white>Joacă-te: fiecare atracție are ceva de câștigat.</white>"}
+    npcs:
+      dancer-1: {offset: [-3, 0, 6], look-at: [0, 1.6, 6], head: "minecraft:leather_helmet"}
+      dancer-2: {offset: [0, 0, 8], look-at: [0, 1.6, 6], head: "minecraft:leather_helmet"}
+      dancer-3: {offset: [3, 0, 6], look-at: [0, 1.6, 6], head: "minecraft:leather_helmet"}
+      host: {offset: [5, 0, 2], look-at: [0, 1.6, 2], name: "<#b65cff>Gazda</#b65cff>", show-name: true,
+             talk: ["Căștile se iau de la cort.", "La labirint intri din vest. Teoretic."]}
+    scene:
+      every: 10s
+      beats:
+        - {at: 0s, npc: "dancer*", anim: dance, particle: NOTE}
+        - {at: 4s, npc: dancer-2, say: "Pe ce canal ești?", anim: jump}
+        - {at: 5s, npc: "dancer*", anim: dance, particle: NOTE}
+        - {at: 7s, npc: host, say: "Silent disco, intrare liberă!", anim: wave}
+
+  lunapark:
+    name: "Lunapark"
+    center: lunapark
+    at: [-159.5, 80, -211.5, 180]
+    trigger: {radius: 18}
+    intro:
+      title: "<#e8484f><b>Lunapark</b></#e8484f>"
+      subtitle: "<gray>Roata de 40 m, montagne russe, carusel</gray>"
+      lines:
+        - {at: 1s, text: "<white>De sus vezi toată plaja.</white>"}
+    npcs:
+      barker: {offset: [-3, 0, 3], look-at: [0, 1.6, 0], name: "<#e8484f>Domnul Rotiță</#e8484f>", show-name: true,
+               talk: ["Încă o tură? Prima e gratis. Și a doua.", "Mâncarea după roller coaster, nu înainte!"]}
+      kid-1: {offset: [1, 0, 3], look-at: [0, 3, 10]}
+      kid-2: {offset: [2, 0, 4], look-at: [0, 3, 10]}
+    scene:
+      every: 12s
+      beats:
+        - {at: 0s, npc: barker, say: "Poftiți la roată! Poftiți!", anim: wave}
+        - {at: 3s, npc: kid-1, say: "Încă o tură!!", anim: jump}
+        - {at: 4s, npc: kid-2, anim: cheer}
+        - {at: 7s, npc: barker, say: "Țineți-vă de bară!", anim: swing, sound: "minecraft:block.bell.use"}
+
+  beach:
+    name: "Plaja"
+    center: beach
+    at: [280.5, 80, 0.5, -90]
+    trigger: {radius: 22}
+    intro:
+      title: "<#4fc3ff><b>Plaja</b></#4fc3ff>"
+      subtitle: "<gray>Nisip, dune și o epavă în larg</gray>"
+      lines:
+        - {at: 1s, text: "<white>Yoga dimineața, apus seara.</white>"}
+    npcs:
+      sunbather-1: {offset: [-3, 0, 6], pose: sleeping}
+      sunbather-2: {offset: [3, 0, 7], pose: sleeping}
+      lifeguard: {offset: [0, 0, 10], look-at: [0, 1.6, 30], name: "<#ff5f5f>Salvamar</#ff5f5f>", show-name: true,
+                  talk: ["Nu intra după steagul roșu.", "Crema de soare e la tine, nu?"]}
+      volley-1: {offset: [-6, 0, 3], look-at: [-6, 1.6, 8]}
+      volley-2: {offset: [-6, 0, 8], look-at: [-6, 1.6, 3]}
+    scene:
+      every: 10s
+      beats:
+        - {at: 0s, npc: volley-1, anim: jump}
+        - {at: 0.4s, npc: volley-1, anim: swing}
+        - {at: 2s, npc: volley-2, anim: jump}
+        - {at: 2.4s, npc: volley-2, anim: swing}
+        - {at: 5s, npc: lifeguard, say: "Atenție la valuri!", anim: wave, sound: "minecraft:entity.dolphin.play"}
+
+  spacetheatre:
+    name: "Space Theatre"
+    center: spacetheatre
+    at: [74.5, 80, -19.5, 180]
+    trigger: {radius: 14}
+    intro:
+      title: "<#43e0ff><b>Space Theatre</b></#43e0ff>"
+      subtitle: "<gray>Cupola cu proiecții. Te întinzi și pleci în spațiu.</gray>"
+    npcs:
+      guide: {offset: [2, 0, 2], look-at: [0, 1.6, 0], name: "<#43e0ff>Ghid</#43e0ff>", show-name: true,
+              talk: ["Următoarea proiecție începe curând.", "Pe jos e mai bine. Serios."]}
+      viewer-1: {offset: [-2, 0, 8], pose: sleeping}
+      viewer-2: {offset: [1, 0, 9], pose: sleeping}
+    scene:
+      every: 15s
+      beats:
+        - {at: 0s, npc: guide, say: "Ne îmbarcăm spre Nibiru!", anim: wave, particle: END_ROD}
+        - {at: 6s, npc: guide, say: "Telefoanele pe silențios, vă rog.", anim: nod}
+
+  planets:
+    name: "Planetele"
+    center: planets
+    at: [-204.5, 80, -65.5, 0]
+    trigger: {radius: 20}
+    intro:
+      title: "<#d67cff><b>Planetele</b></#d67cff>"
+      subtitle: "<gray>Zece planete uriașe. Da, și aia cu ochelari.</gray>"
+    npcs:
+      astronomer: {offset: [2, 0, 3], look-at: [0, 8, 15], name: "<#d67cff>Astronoma</#d67cff>", show-name: true, item: "minecraft:spyglass",
+                   talk: ["Aia cu ochelari e Nibiru. Nu-i spune că știi.", "Saturn are inele. Eu am rate."]}
+      photographer: {offset: [-3, 0, 2], look-at: [0, 4, 12]}
+    scene:
+      every: 14s
+      beats:
+        - {at: 0s, npc: astronomer, say: "Uite, se vede Nibiru!", anim: swing}
+        - {at: 4s, npc: photographer, say: "Zâmbiți, planetelor!", anim: swing, sound: "minecraft:block.note_block.hat"}
+
+  sports:
+    name: "Terenurile"
+    center: sports
+    at: [-97.5, 80, -143.5, 0]
+    trigger: {radius: 18}
+    intro:
+      title: "<#7fd13b><b>Terenurile</b></#7fd13b>"
+      subtitle: "<gray>Baschet, padel și patinoarul pe role</gray>"
+    npcs:
+      player-1: {offset: [-2, 0, 6], look-at: [2, 1.6, 6]}
+      player-2: {offset: [2, 0, 6], look-at: [-2, 1.6, 6]}
+      coach: {offset: [5, 0, 3], look-at: [0, 1.6, 6], name: "<#7fd13b>Antrenorul</#7fd13b>", show-name: true,
+              talk: ["Încălzirea e obligatorie!", "Meci la 3 puncte. Cine intră?"]}
+    scene:
+      every: 8s
+      beats:
+        - {at: 0s, npc: player-1, anim: jump}
+        - {at: 0.3s, npc: player-1, anim: swing}
+        - {at: 2s, npc: player-2, anim: jump}
+        - {at: 2.3s, npc: player-2, anim: swing}
+        - {at: 4s, npc: coach, say: "Bravo! Încă o dată!", anim: clap, sound: "minecraft:entity.arrow.hit_player"}
+
+  # ------------------------------------------------------------------ colturile de brand (promotori)
+  
+
+  corner-bulbuc:
+    name: "Bulbuc Cola"
+    center: brand_bulbuc
+    trigger: {radius: 8}
+    intro:
+      repeat: daily
+      title: "<#e8484f><b>Bulbuc Cola</b></#e8484f>"
+      subtitle: "<gray>Agită sticla și câștigă puncte</gray>"
+      camera:
+        - {at: 0s, offset: [4, 2.5, 6], look: [0, 1.5, 0]}
+        - {at: 5s, offset: [-4, 2, 5], look: [0, 1.5, 0]}
+    npcs:
+      promoter: {offset: [2, 0, 0.5], look-at: [0, 1.6, 4], name: "<#e8484f>Promotor Bulbuc</#e8484f>", show-name: true,
+                 item: "minecraft:honey_bottle", talk: ["Agită sticla de 20 de ori în 8 secunde!", "Bulbuc Cola: bule de la prima înghițitură."]}
+    scene:
+      every: 12s
+      beats:
+        - {at: 0s, npc: promoter, say: "Cine agită cel mai repede?", anim: wave}
+        - {at: 6s, npc: promoter, say: "Puncte NIBIRU pentru fiecare joc!", anim: swing}
+
+  corner-transilvampira:
+    name: "Banca Transilvampira"
+    center: brand_transilvampira
+    trigger: {radius: 8}
+    intro:
+      repeat: daily
+      title: "<#f5b014><b>Banca Transilvampira</b></#f5b014>"
+      subtitle: "<gray>Sparge seiful cu colți</gray>"
+      camera:
+        - {at: 0s, offset: [4, 2.5, 6], look: [0, 1.5, 0]}
+        - {at: 5s, offset: [-4, 2, 5], look: [0, 1.5, 0]}
+    npcs:
+      banker: {offset: [-2.5, 0, 0.5], look-at: [0, 1.6, 4], name: "<#f5b014>Contele Dobândă</#f5b014>", show-name: true,
+               talk: ["Codul are trei cifre. Restul e intuiție.", "Dobândă mică, colți mari."]}
+    scene:
+      every: 12s
+      beats:
+        - {at: 0s, npc: banker, say: "Seiful se deschide doar pentru cei curajoși!", anim: bow}
+        - {at: 6s, npc: banker, say: "Trei cifre. Șase încercări.", anim: nod}
+
+  corner-emagie:
+    name: "eMagie"
+    center: brand_emagie
+    trigger: {radius: 8}
+    intro:
+      repeat: daily
+      title: "<#43a0ff><b>eMagie</b></#43a0ff>"
+      subtitle: "<gray>Prinde ofertele fulger</gray>"
+      camera:
+        - {at: 0s, offset: [4, 2.5, 6], look: [0, 1.5, 1]}
+        - {at: 5s, offset: [-4, 2, 5], look: [0, 1.5, 1]}
+    npcs:
+      courier: {offset: [3.5, 0, 0], look-at: [0, 1.6, 4], name: "<#43a0ff>Curierul Magic</#43a0ff>", show-name: true, item: "minecraft:barrel",
+                talk: ["Livrare în 20 de secunde!", "Coletele aurii valorează triplu."]}
+    scene:
+      every: 12s
+      beats:
+        - {at: 0s, npc: courier, say: "Oferte fulger! Prinde-le!", anim: wave}
+        - {at: 6s, npc: courier, anim: spin}
+
+  corner-ladita:
+    name: "Lădița"
+    center: brand_ladita
+    trigger: {radius: 8}
+    intro:
+      repeat: daily
+      title: "<#ffd05a><b>Lădița</b></#ffd05a>"
+      subtitle: "<gray>Ține minte lista de cumpărături</gray>"
+      camera:
+        - {at: 0s, offset: [4, 2.5, 6], look: [0, 1.2, 1.2]}
+        - {at: 5s, offset: [-4, 2, 5], look: [0, 1.2, 1.2]}
+    npcs:
+      cashier: {offset: [-3.5, 0, 0.5], look-at: [0, 1.6, 4], name: "<#ffd05a>Casiera Lădița</#ffd05a>", show-name: true,
+                talk: ["Lista crește la fiecare rundă.", "Ai card de fidelitate? Nu-ți trebuie, ai puncte."]}
+    scene:
+      every: 12s
+      beats:
+        - {at: 0s, npc: cashier, say: "Cine ține minte lista?", anim: wave, sound: "minecraft:block.note_block.bell"}
+        - {at: 6s, npc: cashier, say: "Produse proaspete, puncte proaspete!", anim: swing}
+
+  corner-opa:
+    name: "OPA!"
+    center: brand_opa
+    trigger: {radius: 8}
+    intro:
+      repeat: daily
+      title: "<#3fd18a><b>OPA!</b></#3fd18a>"
+      subtitle: "<gray>Selfie fulger: fii mai rapid ca blițul</gray>"
+      camera:
+        - {at: 0s, offset: [4, 2.5, 6], look: [0, 2, 0.2]}
+        - {at: 5s, offset: [-4, 2, 5], look: [0, 2, 0.2]}
+    npcs:
+      photographer: {offset: [2.5, 0, -1], look-at: [0, 1.6, 0], name: "<#3fd18a>Fotograful OPA!</#3fd18a>", show-name: true,
+                     talk: ["Click doar când apare ACUM!", "Cinci poze. Fără blur."]}
+    scene:
+      every: 12s
+      beats:
+        - {at: 0s, npc: photographer, say: "Zâmbește... OPA!", anim: swing, sound: "minecraft:block.note_block.hat"}
+        - {at: 6s, npc: photographer, say: "Ești mai rapid ca blițul?", anim: wave}

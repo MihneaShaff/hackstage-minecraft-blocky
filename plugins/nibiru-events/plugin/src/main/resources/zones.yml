@@ -46,3 +46,15 @@ anchors:
   # NibiruCore il readuce la spawn).
   scene_space: {world: world, x: 1000.5, y: 200, z: 0.5, yaw: 180, pitch: 0}
   scene_ocean: {world: world, x: 2000.5, y: 81, z: 0.5, yaw: 180, pitch: 0}
+
+  # Colturile de brand si scena de stand-up. PROVIZORII: pozitii estimate langa zonele din festival.yml.
+  # Mutati-le in joc: stati in fata standului, cu fata spre vizitatori, si scrieti /ne anchor set <id>.
+  brand_bulbuc: {world: world, x: -17.5, y: 80, z: -170.5, yaw: 0, pitch: 0}           # langa Food Corner
+  brand_transilvampira: {world: world, x: -290.5, y: 80, z: -236.5, yaw: -90, pitch: 0} # langa Intrare
+  brand_emagie: {world: world, x: 110.5, y: 80, z: 40.5, yaw: 180, pitch: 0}            # in Hype Play
+  brand_ladita: {world: world, x: 18.5, y: 80, z: -92.5, yaw: 0, pitch: 0}              # langa Semiluna
+  brand_opa: {world: world, x: 112.5, y: 80, z: 100.5, yaw: 180, pitch: 0}              # langa Zidul de selfie
+  standup_stage: {world: world, x: -212.5, y: 80, z: -152.5, yaw: -90, pitch: 0}       # langa Beraria
+  # Ecrane LED (screens.yml). Ecranul priveste in directia yaw-ului.
+  screen_entrance: {world: world, x: -286.5, y: 81, z: -252.5, yaw: -90, pitch: 0}
+  screen_arena: {world: world, x: -44.5, y: 81, z: 60.5, yaw: 180, pitch: 0}
