@@ -280,31 +280,60 @@ public final class Landmarks {
     /** Diagonal festival stage near the sea: dark deck, pink truss arch, LED wall, line arrays, rotated to the map. */
     private static void centralStage(Site s, int cx, int cz, double angle) {
         VoxelBuffer l = new VoxelBuffer();
-        int hw = 30, depth = 16;
-        // Local axes: x along the stage front, z = backstage (+) / audience (−).
-        Draw.box(l, -hw, GROUND, 0, hw, GROUND, depth, Palettes.STAGE_DECK);
-        Draw.box(l, -hw + 4, Y, 0, hw - 4, Y + 1, depth - 2, Palettes.STAGE_DECK);
-        Draw.box(l, -hw + 4, Y, -1, hw - 4, Y + 1, -1, Palettes.STAGE_FASCIA);
-        // Truss arch: two leaning towers joined by a curved roof truss.
-        for (double t = 0; t <= 1.0001; t += 0.005) {
-            double ax = -hw + t * 2 * hw;
-            int y = Y + 2 + (int) Math.round(Math.sin(t * Math.PI) * 24);
-            for (int dz = 1; dz <= depth - 3; dz += depth - 4) {
-                int x = (int) Math.round(ax);
-                l.set(x, y, dz, "minecraft:magenta_concrete");
-                l.set(x, y + 1, dz, "minecraft:iron_bars");
+        // A continuous folded shell survives the diagonal resampling. Thin
+        // diagonal bars in the source space would turn into detached posts.
+        Draw.box(l,-31,GROUND,-4,31,GROUND,17,Palettes.STAGE_DECK);
+        Draw.box(l,-27,Y,0,27,Y+1,15,Palettes.STAGE_DECK);
+        Draw.box(l,-27,Y,-1,27,Y+1,-1,Palettes.STAGE_FASCIA);
+        Draw.box(l,-25,Y+1,-2,25,Y+1,-2,"minecraft:magenta_concrete");
+        Draw.box(l,-25,Y,-2,25,Y,-2,"minecraft:polished_deepslate");
+        for (int side : new int[]{-1,1}) {
+            Draw.box(l,side*27,Y,-4,side*20,Y,-3,"minecraft:smooth_stone");
+            Draw.box(l,side*29,Y,0,side*32,Y+5,15,Palettes.STEEL_DARK);
+            for (int i = 0; i < 3; i++) {
+                int x = side*(19+i*4), h = 18-i*3;
+                Draw.box(l,x-2,Y+2,5,x+2,Y+h,10,"minecraft:polished_deepslate");
+                Draw.box(l,x-1,Y+3,4,x+1,Y+h-1,5,"minecraft:pearlescent_froglight");
+                Draw.box(l,x-1,Y+3,3,x+1,Y+h-1,3,i==1 ? "minecraft:cyan_stained_glass" : "minecraft:magenta_stained_glass");
+                for (int y = Y+5; y < Y+h; y+=4)
+                    Draw.box(l,x-1,y,3,x+1,y,4,"minecraft:black_concrete");
             }
-            if (Math.round(t * 200) % 8 == 0) Draw.line(l, (int) Math.round(ax), y, 1, (int) Math.round(ax), y, depth - 3, Draw.m("minecraft:iron_bars"));
+            // Stacked cabinets tied into the side towers by a steel yoke.
+            int x = side*21;
+            Draw.box(l,x-2,Y+14,0,x+2,Y+15,6,"minecraft:polished_deepslate");
+            for (int y = Y+6; y <= Y+13; y++) {
+                Draw.box(l,x-1,y,0,x+1,y,2,"minecraft:black_concrete");
+                Draw.box(l,x-1,y,-1,x+1,y,-1,y%3==0 ? "minecraft:gray_concrete" : "minecraft:waxed_oxidized_copper_grate");
+            }
         }
-        // LED wall.
-        for (int x = -16; x <= 16; x++)
-            for (int y = Y + 3; y <= Y + 14; y++) {
-                l.set(x, y, depth - 2, (x + y) % 7 == 0 ? "minecraft:magenta_stained_glass" : "minecraft:black_concrete");
-                l.set(x, y, depth - 1, "minecraft:sea_lantern");
+        // Three nested luminous arches. The soffit tracks the roof down to
+        // the abutments and the screen has a dark surround on every side.
+        for (int x = -31; x <= 31; x++) {
+            double u = Math.abs(x)/31.0;
+            int y = Y + 26 - (int)Math.round(20*u*u);
+            Draw.box(l,x,y-2,0,x,y,15,Palettes.STEEL_DARK);
+            for (int z : new int[]{0,7,14}) {
+                Draw.box(l,x,y-1,z-1,x,y+1,z,"minecraft:purple_concrete");
+                Draw.box(l,x,y,z-1,x,y,z,"minecraft:magenta_concrete");
+                if (x%5 == 0) Draw.box(l,x,y-1,z-1,x,y,z,"minecraft:pearlescent_froglight");
             }
-        for (int x : new int[]{-21, 21})
-            for (int y = Y + 6; y <= Y + 16; y++) l.set(x, y, 2, y % 2 == 0 ? "minecraft:polished_deepslate" : "minecraft:waxed_oxidized_copper_grate");
-        Draw.stamp(s.out, l, cx, cz, angle);
+            if (Math.abs(x)%6 == 0) Draw.box(l,x,y-3,1,x,y-3,13,"minecraft:sea_lantern");
+        }
+        Draw.box(l,-17,Y+2,12,17,Y+18,15,"minecraft:black_concrete");
+        for (int x = -15; x <= 15; x++) for (int h = -7; h <= 7; h++) {
+            double r = Math.hypot(x,h);
+            boolean orbit = Math.abs(h - .24*x) < 1.05 && Math.abs(x)<11;
+            boolean wave = Math.abs(x)>8 && Math.abs(h) < 2+Math.cos(x*1.6)*2;
+            if (r > 6 && !orbit && !wave) continue;
+            int y = Y + 10 + h;
+            Draw.box(l,x,y,11,x,y,12,"minecraft:sea_lantern");
+            String tint = orbit ? "yellow" : wave ? "cyan" : h>1 ? "pink" : h>-3 ? "magenta" : "purple";
+            l.set(x,y,10,"minecraft:" + tint + "_stained_glass");
+        }
+        Draw.box(l,-6,Y+2,3,6,Y+3,5,"minecraft:polished_blackstone");
+        Draw.box(l,-5,Y+2,2,5,Y+2,2,"minecraft:pearlescent_froglight");
+        // Local -Z is the audience. Face the southwest arrival at (165,-150).
+        Draw.stamp(s.out,l,cx,cz,angle+180);
         s.prop(Prop.text(cx + 0.5, Y + 30, cz + 0.5, "<bold><gradient:#ff4fd8:#43e0ff>CENTRAL STAGE</gradient></bold>", 4f, 0, "VERTICAL"));
     }
 

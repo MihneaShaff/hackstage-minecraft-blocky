@@ -30,7 +30,7 @@ public final class Preview {
         Site s = SiteBuilder.build(new File(args[0]));
         File tex = new File(args[1]), out = new File(args[2]);
         out.mkdirs();
-        new Preview(s.out, tex, 2).top(new File(out, "site-top.png"));
+        if (args.length == 3) new Preview(s.out, tex, 2).top(new File(out, "site-top.png"));
         Preview p8 = new Preview(s.out, tex, 8);
         String[][] views = {
                 {"food", "-57", "-204", "-5", "-170"},
@@ -44,6 +44,10 @@ public final class Preview {
                 {"disco", "60", "28", "149", "99"},
                 {"maze", "57", "98", "149", "157"},
                 {"theatre", "48", "-69", "103", "-10"},
+                {"saturn", "-293", "26", "-240", "79"},
+                {"mascot", "-268", "-25", "-227", "10"},
+                {"amphi", "61", "-9", "110", "29"},
+                {"lido", "246", "-7", "319", "60"},
                 {"tent", "-291", "100", "-224", "166"},
                 {"wreck", "284", "106", "360", "177"},
                 {"south-gate", "185", "141", "245", "189"},
@@ -62,7 +66,8 @@ public final class Preview {
                 {"watermelon-beach", "230", "-100", "330", "20"},
         };
         for (String[] w : views) {
-            boolean reverse = java.util.Set.of("maze", "disco", "stage-b").contains(w[0]);
+            if (args.length > 3 && !w[0].matches(args[3])) continue;
+            boolean reverse = java.util.Set.of("maze", "disco").contains(w[0]);
             p8.reverse = reverse;
             p8.oblique(new File(out, "zone-" + w[0] + ".png"), Integer.parseInt(w[1]), Integer.parseInt(w[2]), Integer.parseInt(w[3]), Integer.parseInt(w[4]));
             System.out.println("rendered " + w[0]);
@@ -70,6 +75,7 @@ public final class Preview {
         java.util.Set<String> missing = new java.util.TreeSet<>();
         for (String st : s.out.palette()) if (!st.startsWith("<") && !st.equals(VoxelBuffer.AIR) && p8.tile(st, true) == null) missing.add(base(st));
         System.out.println("no texture for: " + missing);
+        if (args.length > 3) return;
         Preview p3 = new Preview(s.out, tex, 3);
         p3.oblique(new File(out, "site-oblique.png"), SiteMap.MIN_X, SiteMap.MIN_Z, SiteMap.MAX_X, SiteMap.MAX_Z);
     }
