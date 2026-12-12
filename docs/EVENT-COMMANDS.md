@@ -6,6 +6,9 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nebuniru` because Nib
 |---|---|---|
 | `/ne brands` | Everyone | [Brand Quest](BRAND-EXPERIENCES.md) progress, distances, rules and daily records |
 | `/ne brands stats` | Admin | Daily aggregate plays, visitors, average score and payouts |
+| `/ne brands check` | Admin | Check the five booths: floor, game area, crowd space, walking route from the sign; problems with coordinates and the nearest clear spot ([details](BRAND-EXPERIENCES.md#checking-and-moving-a-booth-admin)) |
+| `/ne brands move <brand> here` | Admin | Move a booth to where you stand, facing where you look; saves `brand_<brand>`, rebuilds the booth and checks it |
+| `/ne report <brand\|all> [days \| --from AAAA-LL-ZZ --to AAAA-LL-ZZ]` | Admin | [Campaign report](BRAND-REPORTS.md) per brand: HTML and Markdown in `plugins/NibiruEvents/reports/<brand>/`, with an AI summary when a Claude API key is set |
 | `/ne sports build`, `/ne sports status`, `/ne sports restore` | Admin | Open, inspect or restore the [sports courts](SPORTS.md) |
 | `/ne food build`, `/ne food status`, `/ne food restore` | Admin | Open, inspect or restore [Food Corner](FOOD-COURT.md) |
 | `/ne` | everyone | Help. |

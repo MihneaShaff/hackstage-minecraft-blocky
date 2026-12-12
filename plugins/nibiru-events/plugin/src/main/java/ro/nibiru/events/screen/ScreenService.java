@@ -435,6 +435,18 @@ public final class ScreenService implements Listener {
         return true;
     }
 
+    /** Takes down the screens on an anchor; they come back at the anchor's new place on the next presence check. */
+    public int respawnAt(String anchor) {
+        int hit = 0;
+        for (Screen screen : screens.values()) {
+            if (screen.anchor.equals(anchor)) {
+                despawn(screen);
+                hit++;
+            }
+        }
+        return hit;
+    }
+
     private Collection<Screen> targets(String screenId) {
         if (screenId == null || screenId.equals("all") || screenId.equals("*")) {
             return screens.values();

@@ -30,7 +30,39 @@ public final class LifeSpec {
             double viewDistance,
             Intro intro,
             Map<String, Npc> npcs,
-            Scene scene) {
+            Scene scene,
+            Groove groove,
+            Lights lights) {
+
+        public Area(String id, String name, String center, double[] fallback, String zone, double radius,
+                    double viewDistance, Intro intro, Map<String, Npc> npcs, Scene scene) {
+            this(id, name, center, fallback, zone, radius, viewDistance, intro, npcs, scene, Groove.NONE, Lights.NONE);
+        }
+    }
+
+    /**
+     * NPCs that dance non-stop on the beat of a clock ({@code bpm}); selectors as in scene beats ({@code dancer*}).
+     * An NPC whose id starts with {@code dj} plays the DJ moves (nods, hands on the decks).
+     */
+    public record Groove(double bpm, List<String> npcs) {
+        public static final Groove NONE = new Groove(0, List.of());
+
+        public boolean selects(String npcId) {
+            for (String s : npcs) {
+                if (s.equals("*") || s.equals(npcId) || (s.endsWith("*") && npcId.startsWith(s.substring(0, s.length() - 1)))) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    /**
+     * Fixtures from fixtures.yml the area keeps lit while it is active, seen only by players within {@code radius}:
+     * every {@code every} seconds each target gets the next colour of the list and a new sweep.
+     */
+    public record Lights(List<String> targets, List<String> colors, double radius, double every, double swing) {
+        public static final Lights NONE = new Lights(List.of(), List.of(), 0, 8, 25);
     }
 
     public record Npc(
@@ -105,7 +137,21 @@ public final class LifeSpec {
         }
         return new Area(id, s.getString("name", id), center, fallback, zone, radius,
                 s.getDouble("view-distance", 64), intro(s.getConfigurationSection("intro")), npcs,
-                scene(s.getConfigurationSection("scene")));
+                scene(s.getConfigurationSection("scene")), groove(s.getConfigurationSection("groove")),
+                lights(s.getConfigurationSection("lights")));
+    }
+
+    static Groove groove(ConfigurationSection s) {
+        if (s == null) return Groove.NONE;
+        List<String> npcs = s.isList("npcs") ? s.getStringList("npcs") : List.of(s.getString("npcs", "*"));
+        return new Groove(Math.max(40, Math.min(200, s.getDouble("bpm", 120))), List.copyOf(npcs));
+    }
+
+    static Lights lights(ConfigurationSection s) {
+        if (s == null) return Lights.NONE;
+        List<String> colors = s.getStringList("colors");
+        return new Lights(List.copyOf(s.getStringList("targets")), colors.isEmpty() ? List.of("white") : List.copyOf(colors),
+                s.getDouble("radius", 24), Math.max(2, seconds(s.get("every"), 8)), s.getDouble("swing", 25));
     }
 
     static Npc npc(String id, ConfigurationSection s) {

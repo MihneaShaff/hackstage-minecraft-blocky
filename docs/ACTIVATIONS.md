@@ -101,9 +101,10 @@ activations:
 
 ## Placing the corners
 
-The anchors `brand_bulbuc`, `brand_transilvampira`, `brand_emagie`, `brand_ladita` and `brand_opa` are **provisional** (next to Food Corner, the entrance, Hype Play, the Crescent and the selfie wall). To move a stand:
+The anchors `brand_bulbuc`, `brand_transilvampira`, `brand_emagie`, `brand_ladita` and `brand_opa` sit on open paving by main paths (positions and reasons in [Brand Quest](BRAND-EXPERIENCES.md#walking-route)). To move a stand:
 1. Stand where it should be, **facing the visitors**.
-2. Run `/ne anchor set brand_<name>`. The stand, its screen and its promoter follow.
+2. Run `/ne brands move <name> here`. The stand, its sign, its screen and its promoter follow, and the new spot is checked.
+3. `/ne brands check` lists blocked floor, scenery in the game or crowd area and a missing walking route, with coordinates.
 
 ## Commands (admin)
 
@@ -118,7 +119,10 @@ The anchors `brand_bulbuc`, `brand_transilvampira`, `brand_emagie`, `brand_ladit
 | `event` | `props` |
 |---|---|
 | `activare.start` | `activare`, `brand` |
-| `activare.final` | `activare`, `brand`, `scor`, `puncte` |
+| `activare.final` | `activare`, `brand`, `scor` (0 to 1), `puncte`, `secunde` (length of the round), `complet` (finished, not abandoned), `nume` |
+| `activare.impresie` | `activare`, `brand`: a player came within 10 blocks of the stand (once per visit) |
+| `activare.vizita` | `activare`, `brand`, `secunde`: the player walked away; time spent near the stand |
+| `brand.quest` | `brand`, `activare`, `nume`: this round completed the player's Brand Quest |
 | `puncte.castig` | `sursa`, `cerut`, `primit` |
 
-Per brand, these give the brand report: plays, unique players, average score, and points given. Reports to brands stay aggregated (GDPR).
+Per brand, these give the [campaign report](BRAND-REPORTS.md) (`/ne report`): plays, unique players, dwell time, completion rate, scores, points, peak hours, Brand Quest completions and impressions. Reports to brands stay aggregated (GDPR), except the top 5, which shows player names: share that part only with the players' agreement.

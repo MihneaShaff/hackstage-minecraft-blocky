@@ -16,18 +16,34 @@ Use `/ne brands` for today's personal bests, top three per booth, distance and c
 
 ![Five crossroads signs](img/brands/lineup.png)
 
-All positions use world Y 80. The booth and sign columns give X, Z. Prefix each suffix with `brand_` or `route_` respectively.
+All positions use world Y 80. The booth and sign columns give X, Z. Prefix each suffix with `brand_` or `route_` respectively. Yaw is the direction the booth faces (towards its players and crowd).
 
-| Suffix | Booth | Sign | Approach |
-|---|---|---|---|
-| transilvampira | -294.5, -256.5 | -295.5, -247.5 | Entrance walk |
-| bulbuc | -32.5, -165.5 | -46.5, -172.5 | Across from the north food promenade |
-| ladita | 24.5, -120.5 | 11.5, -120.5 | Outside the crescent stalls |
-| emagie | 116.5, 40.5 | 111.5, 34.5 | North approach to Hype Play |
-| opa | 107.5, 99.5 | 109.5, 89.5 | Selfie walk south of Hype Play |
+| Suffix | Booth | Yaw | Sign | Why here |
+|---|---|---:|---|---|
+| transilvampira | -277.5, -223.5 | 180 | -290.5, -238.5 | On the entrance walk, the first open paving after the gate. Smooth stone floor, nothing in the way. |
+| bulbuc | -53.5, -164.5 | 180 | -53.5, -178.5 | Paved plaza under the Food Corner walk. Everyone going to eat passes the sign. |
+| ladita | 50.5, -167.5 | 0 | 40.5, -158.5 | Plaza between Food Corner and the z -155 path, out of the crescent stalls. |
+| emagie | 124.5, 36.5 | 0 | 118.5, 46.5 | By the north road to Arena A, outside the Hype Play hall. |
+| opa | 157.5, 68.5 | 90 | 147.5, 62.5 | On the east path (x 130 to 200), with room for the photo crowd. |
 
-These positions move the booths towards paths and leave the hall and crescent interiors clear. Walk both directions on the live map. If scenery hides a sign, stand at the path edge facing visitors and run `/ne anchor set route_<suffix>`. Move the booth separately. The sign reports east/west and north/south offsets. Check sight lines to the promoter and rear screen.
+The previous spots were picked by eye and were not all on open paving. The new ones were checked on the generated site map (2026-12-12) with the same rules as `/ne brands check` below: every booth has 0 problems and a walkable route from its sign. On a live server the map can differ, so run the check after moving anything.
 
+## Checking and moving a booth (admin)
+
+| Command | What it does |
+|---|---|
+| `/ne brands check` | Checks the five booths. For each: OK, or the number of problems and up to six of them with block coordinates, the walking distance from its route sign, and the nearest clear spot (click it to get a `/tp` command). |
+| `/ne brands move <brand> here` | Moves a booth to where you stand, facing where you look (rounded to 90 degrees). `<brand>` is `bulbuc`, `demo-bulbuc` or the activation id. Saves the `brand_<brand>` anchor in `zones.yml`, rebuilds the booth, its sign and screen, respawns its promoter, then runs the check for it. |
+
+The check looks at three rectangles in front of the anchor (right = to the booth's right, forward = towards the visitors):
+
+| Area | Right | Forward | Height | Rule |
+|---|---|---|---:|---|
+| Booth (`stand`) | -3..3 | -3..0 | 5 | Solid floor, nothing at feet or above up to 5 blocks |
+| Game area (`joc`) | -3..3 | 1..4 | 2 | Walkable: full floor, feet and head free, no hazard floor |
+| Crowd (`public`) | -4..4 | 5..8 | 2 | Walkable, as above |
+
+The approach test walks from the route sign to the game area (steps of one block, up or down one block allowed, at most 96 blocks away). "nu se poate ajunge pe jos de la indicator" means the sign and booth are not connected by a walkable path. The suggested spot is the nearest anchor (within 16 blocks, same height or one block up/down) where all three rectangles pass. Promoters and other NPCs of the `corner-<brand>` zone follow the anchor; the sign stays where it is, so move it with `/ne anchor set route_<brand>` if it ends up far away.
 ## Opening and reporting
 
 1. Install the [festival booths](../models/festival/) and five [route models](../models/grounds/) in BetterModel. Run `/bm reload` and deliver its merged pack with the NibiruEvents pack.
