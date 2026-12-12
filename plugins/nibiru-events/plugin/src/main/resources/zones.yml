@@ -38,6 +38,9 @@ anchors:
   basketball: {world: world, x: -97.5, y: 80, z: -126.5, yaw: 0, pitch: 0}
   padel_north: {world: world, x: -69.5, y: 80, z: -130.5, yaw: 0, pitch: 0}
   padel_south: {world: world, x: -69.5, y: 80, z: -118.5, yaw: 0, pitch: 0}
+  # Sah Gigant si Labirint (docs/CHESS-MAZE.md): coltul de nord-vest, exact ca in Fun.chess(s, 94, 72) si Fun.maze(s, 60, 100).
+  chess: {world: world, x: 94, y: 80, z: 72, yaw: 0, pitch: 0}
+  maze: {world: world, x: 60, y: 80, z: 100, yaw: 0, pitch: 0}
   central_front: {world: world, x: 192.5, y: 82, z: -174.5, yaw: 0, pitch: 0}
   central_roof: {world: world, x: 192.5, y: 96, z: -174.5, yaw: 0, pitch: 0}
   vip_west: {world: world, x: -84.5, y: 84, z: 95.5, yaw: 180, pitch: 0}
