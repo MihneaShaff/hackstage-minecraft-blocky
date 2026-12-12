@@ -27,6 +27,8 @@ final class VenuePlan {
 
     VenuePlan(String name) {
         switch (name) {
+            case "spacetheatre" -> theatre();
+            case "fool" -> comedy();
             case "backstage" -> new BackstagePlan(this).build();
             case "central" -> stage();
             case "vip" -> DECKS.forEach(this::deck);
@@ -152,6 +154,74 @@ final class VenuePlan {
     }
 
     // ------------------------------------------------------------------ VIP decks
+
+    final List<Pos> lamps = new ArrayList<>();
+
+    private void theatre() {
+        // Dark lining inside Kit.dome's inner radius 12.4. Keep its south doorway open.
+        for (int x=-12;x<=12;x++) for (int z=-12;z<=12;z++) {
+            double r=Math.hypot(x,z);
+            if (r<11.8) put(74+x,79,-44+z,Math.abs(x)<=1 ? "purple_concrete" : "black_concrete");
+            for (int h=0;h<=12;h++) {
+                double d=Math.hypot(r,h);
+                if (d>=11.1 && d<12.4 && !(z>0 && Math.abs(x)<=1 && h<3))
+                    put(74+x,80+h,-44+z,"black_concrete");
+            }
+        }
+        for (int side : new int[]{-1,1}) {
+            for (int z=-45;z<=-36;z+=3) {
+                for (int i=2;i<=(z==-36 ? 5 : 6);i++) {
+                    int x=74+side*i;
+                    seat(x,80,z,"warped_stairs[facing=south]");
+                    put(x,80,z-1,"dark_prismarine_slab");
+                }
+                put(74+side*2,79,z-1,"crying_obsidian");
+            }
+            for (int z : new int[]{-48,-40}) {
+                int x=74+side*7;
+                put(x,80,z,"polished_blackstone");
+                put(x,81,z,"light[level=14]");
+                lamps.add(new Pos(x,81,z));
+            }
+        }
+        box(73,80,-50,75,80,-50,"polished_blackstone");
+        put(74,81,-50,"daylight_detector");
+        for (int x : new int[]{73,75}) put(x,81,-50,"repeater[facing=north]");
+    }
+
+    private void comedy() {
+        for (int side : new int[]{-1,1}) {
+            for (int row : new int[]{9,13,16}) {
+                for (int i=2;i<=8;i++) {
+                    int x=86+side*i, z=14-row;
+                    int y=80+(int)((Math.hypot(i,row)-8)/2);
+                    if (i==5) {
+                        put(x,y,z,"dark_oak_planks");
+                        put(x,y+1,z,"dark_oak_fence");
+                        put(x,y+2,z,"dark_oak_pressure_plate");
+                    } else if (i==3 && row!=16 || i==6 && row==13) {
+                        put(x,y,z,"red_wool"); // full-height reserved cushions for Life
+                        put(x,y+1,z-1,"red_wool");
+                    } else seat(x,y,z,"crimson_stairs[facing=north]");
+                }
+            }
+            for (int z : new int[]{4,9,14}) {
+                int x=86+side*14;
+                int y=81+(int)((Math.hypot(14,14-z)-8)/2);
+                box(x,y,z,x,y+1,z,"dark_oak_fence");
+                put(x,y+2,z,"lantern");
+            }
+            int x=86+side*4;
+            box(x,80,17,x,87,17,"polished_blackstone_wall");
+            put(x,85,16,"lantern[hanging=true]");
+            put(x,86,16,"polished_blackstone");
+        }
+        box(82,88,17,90,88,17,"polished_blackstone");
+        box(86,88,13,86,88,17,"polished_blackstone");
+        put(86,87,13,"ochre_froglight");
+        put(86,86,13,"yellow_stained_glass");
+        put(87,81,13,"end_rod[facing=up]");
+    }
 
     private void seat(int x,int y,int z,String block) {
         put(x,y,z,block);

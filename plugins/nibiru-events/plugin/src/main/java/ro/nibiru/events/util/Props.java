@@ -85,6 +85,15 @@ public final class Props {
         return false;
     }
 
+    /** For hidden-by-default props, revoke visibility as soon as a viewer leaves. */
+    public static void audience(Plugin plugin, Entity entity, List<Player> viewers) {
+        for (Player p : entity.getWorld().getPlayers()) {
+            boolean show = viewers.contains(p);
+            if (show && !p.canSee(entity)) p.showEntity(plugin, entity);
+            if (!show && p.canSee(entity)) p.hideEntity(plugin, entity);
+        }
+    }
+
     /** True when the chunk holding the location is loaded (spawning there is safe and cheap). */
     public static boolean loaded(Location at) {
         return at != null && at.getWorld() != null && at.getWorld().isChunkLoaded(at.getBlockX() >> 4, at.getBlockZ() >> 4);

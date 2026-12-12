@@ -60,6 +60,8 @@ Every new command goes in this table, in the same commit.
 | `/ne life check` | admin | List missing centres, invalid NPC homes, bad live positions and blocked paths. |
 | `/ne backstage build`, `status`, `restore` | admin | Install, inspect or restore [backstage and the artist village](BACKSTAGE.md). The gate accepts `nibiru.events.artist` or crew access. |
 | `/ne ziplines build`, `status`, `restore` | admin | Open, inspect or restore both [ziplines](ZIPLINES.md). |
+| `/ne spacetheatre build`, `status`, `restore` | admin | Open, inspect or restore the [planetarium](LANDMARKS.md). |
+| `/ne fool build`, `status`, `restore` | admin | Open, inspect or restore [The Fool](LANDMARKS.md). |
 | `/ne central build`, `status`, `restore` | admin | Open, inspect or restore [Central Stage](CENTRAL-STAGE.md). |
 | `/ne vip build`, `status`, `restore` | admin | Open, inspect or restore both [VIP lounges](VIP.md). Guest access uses `nibiru.events.vip`. |
 | `/ne show play central-stage-demo` | admin | Run the 20-second central lighting rehearsal. |

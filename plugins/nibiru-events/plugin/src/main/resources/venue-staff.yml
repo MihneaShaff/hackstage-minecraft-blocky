@@ -1,4 +1,52 @@
 # Only registered while the corresponding overlay is open.
+spacetheatre-door:
+  center: dome_sky
+  view-distance: 30
+  npcs:
+    host: {skin: staff_1, model: wide, offset: [-2, 0, -15], look-at: [0, 1.6, -19], talk: ["Click dreapta pe fotoliu. Cu SHIFT te ridici."]}
+  scene:
+    every: 18s
+    beats:
+      - {at: 0s, npc: host, anim: wave, say: "Intrati sub cupola! Zburam pana la Saturn."}
+      - {at: 9s, npc: host, anim: nod, say: "Alegeti un fotoliu si priviti in sus."}
+fool-club:
+  center: fool_mic
+  view-distance: 26
+  npcs:
+    comic: {skin: artist_1, model: wide, offset: [0, 0, 1], look-at: [0, 2, 12]}
+    fan1: {skin: teen_1, model: wide, pose: seated, offset: [-3, 0, 9]}
+    fan2: {skin: parent_2, model: slim, pose: seated, offset: [3, 0, 9]}
+    fan3: {skin: parent_1, model: wide, pose: seated, offset: [-3, 2, 13]}
+    fan4: {skin: teen_1, model: wide, pose: seated, offset: [3, 2, 13]}
+    fan5: {skin: parent_2, model: slim, pose: seated, offset: [-6, 3, 13]}
+    fan6: {skin: parent_1, model: wide, pose: seated, offset: [6, 3, 13]}
+  scene:
+    every: 72s
+    beats:
+      - {at: 0s, npc: comic, anim: wave, say: "Am prins loc in primul rand la festival!"}
+      - {at: 4s, npc: comic, anim: nod, say: "La scena? Nu. La clatite."}
+      - {at: 5.5s, npc: fan1, say: "Ha, ha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 6s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 12s, npc: comic, anim: swing, say: "Mi-am facut castel pe plaja."}
+      - {at: 16s, npc: comic, say: "Marea a dat undo."}
+      - {at: 17s, npc: fan4, anim: nod, say: "Hahaha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 18s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 24s, npc: comic, say: "Am adus un creeper la concert."}
+      - {at: 28s, npc: comic, anim: swing, say: "Acum avem si pista de dans. Cu un etaj mai jos."}
+      - {at: 30s, npc: fan2, say: "Ha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 31s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 36s, npc: fan3, anim: wave, say: "Ai si glume noi?"}
+      - {at: 40s, npc: comic, anim: nod, say: "Da, dar inca se descarca. Cine are Wi-Fi?"}
+      - {at: 42s, npc: fan5, say: "Hahaha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 43s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 48s, npc: comic, say: "Vara asta am invatat sa fac surfing."}
+      - {at: 52s, npc: comic, anim: swing, say: "Eu am stat pe mal. Placa se descurca singura."}
+      - {at: 54s, npc: fan6, anim: nod, say: "Ha, ha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 55s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
+      - {at: 60s, npc: comic, say: "Am pus patul langa boxe. Stiti ce zice jocul?"}
+      - {at: 64s, npc: comic, anim: bow, say: "Nu poti dormi acum. Mai canta o piesa."}
+      - {at: 66s, npc: fan2, say: "Bis!", sound: minecraft:entity.witch.celebrate}
+      - {at: 67s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
 central-booth:
   center: central_front
   npcs:
