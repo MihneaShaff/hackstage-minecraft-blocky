@@ -18,6 +18,7 @@ import ro.nibiru.core.command.FlySpeedCommand;
 import ro.nibiru.core.command.NightVisionCommand;
 import ro.nibiru.core.command.SpawnCommand;
 import ro.nibiru.core.service.CoreApi;
+import ro.nibiru.core.gen.resort.ResortEdits;
 import ro.nibiru.core.waypoint.WaypointCommand;
 
 import java.util.List;
@@ -35,6 +36,9 @@ public final class NibiruCore extends JavaPlugin {
     private BlueprintService blueprints;
     private CoreApi core;
     private SkyTraffic sky;
+    private final ResortEdits edits = new ResortEdits(this);
+
+    public ResortEdits resortEdits() { return edits; }
 
     @Override
     public void onEnable() {

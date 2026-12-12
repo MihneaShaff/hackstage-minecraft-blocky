@@ -30,6 +30,7 @@ public final class GenCommand {
     public static List<String> names() {
         List<String> all = new java.util.ArrayList<>(GENERATORS.keySet());
         all.add("site");
+        all.add("coast");
         return all;
     }
 
@@ -40,6 +41,10 @@ public final class GenCommand {
             return;
         }
         String name = args[1].toLowerCase();
+        if (name.equals("coast")) {
+            plugin.resortEdits().run(sender, name, args.length == 3 ? args[2].toLowerCase(java.util.Locale.ROOT) : "preview");
+            return;
+        }
         if (name.equals("site")) {
             new SiteGen(plugin).run(sender, args.length >= 3 ? args[2].toLowerCase() : "");
             return;
