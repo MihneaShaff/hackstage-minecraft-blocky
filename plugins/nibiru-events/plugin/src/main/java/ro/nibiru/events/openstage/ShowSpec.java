@@ -18,7 +18,8 @@ record ShowSpec(boolean enabled, int price, int tipMost, int queueMost, int call
     private static final List<String> NOTES = List.of("F#", "G", "G#", "A", "A#", "B", "C", "C#", "D", "D#", "E", "F");
     private static final int[] MINOR_PENTATONIC = {0, 3, 5, 7, 10};
 
-    record Instrument(String id, String name, String hold, String mark, String art, String sound, boolean tuned, String text) {
+    /** @param rise blocks the player stands above the mark, on a step only they see */
+    record Instrument(String id, String name, String hold, String mark, String art, String sound, boolean tuned, int rise, String text) {
     }
 
     /** @param key semitones of the root above F#, the lowest note of a note block */
@@ -51,7 +52,7 @@ record ShowSpec(boolean enabled, int price, int tipMost, int queueMost, int call
         for (String id : keys(yaml, "instruments")) {
             ConfigurationSection i = yaml.getConfigurationSection("instruments." + id);
             instruments.put(id, new Instrument(id, i.getString("name", id), i.getString("hold", ""), i.getString("mark", "front"), i.getString("art", "star"),
-                    i.getString("sound", "minecraft:block.note_block.guitar"), i.getBoolean("tuned", true), i.getString("text", "")));
+                    i.getString("sound", "minecraft:block.note_block.guitar"), i.getBoolean("tuned", true), Math.clamp(i.getInt("rise"), 0, 2), i.getString("text", "")));
         }
         Map<String, Song> songs = new LinkedHashMap<>();
         for (String id : keys(yaml, "songs")) {

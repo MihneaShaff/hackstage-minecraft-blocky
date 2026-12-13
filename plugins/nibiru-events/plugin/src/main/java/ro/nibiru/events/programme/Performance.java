@@ -206,7 +206,10 @@ public final class Performance {
         if (path.isEmpty()) {
             at.setYaw(anchor.getYaw());
             at.setPitch(0);
-            if (phase == Phase.LEAVE) body.remove();
+            if (phase == Phase.LEAVE) {
+                body.remove();
+                if (!stage.screens().isEmpty()) releaseScreens(); // the crowd takes longer to go home
+            }
             else body.loop(movement, tempo);
         } else {
             at.setDirection(new Vector(way.getX(), 0, way.getZ()).lengthSquared() < 1.0E-6 ? Frames.forward(anchor.getYaw()) : way.setY(0));

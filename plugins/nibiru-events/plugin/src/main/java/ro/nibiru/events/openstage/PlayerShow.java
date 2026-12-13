@@ -66,6 +66,7 @@ final class PlayerShow {
     private final ShowScore score = new ShowScore();
     private final Set<UUID> heard = new HashSet<>();
     private final Map<String, Integer> variant = new HashMap<>();
+    private Riser riser;
     private final Map<UUID, Integer> cheered = new HashMap<>();
     private String section = "";
     private long lastBeat = -1;
@@ -127,6 +128,7 @@ final class PlayerShow {
             }
             case PLAY -> {
                 stayOnDeck();
+                if (riser != null) riser.tick();
                 if (phase == Phase.PLAY) song();
             }
             case SCORE -> {
@@ -184,6 +186,11 @@ final class PlayerShow {
         return right >= deck[0] && right <= deck[1] && forward >= deck[2] && forward <= deck[3] && d.getY() > -0.6 && d.getY() < 9;
     }
 
+    /** Where the player plays: the mark, or the step above it. */
+    private Location spot() {
+        return mark().add(0, ticket.instrument().rise(), 0);
+    }
+
     private Location mark() {
         return Frames.offset(anchor, stage.mark(ticket.instrument().mark()));
     }
@@ -197,7 +204,7 @@ final class PlayerShow {
             close(null);
             return;
         }
-        Location mark = mark();
+        Location mark = spot();
         mark.setYaw(at.getYaw());
         mark.setPitch(at.getPitch());
         player.leaveVehicle();
@@ -243,8 +250,10 @@ final class PlayerShow {
 
     private void play() {
         enter(Phase.PLAY);
-        Location mark = mark();
-        if (player.getLocation().distanceSquared(mark) > 36) player.teleport(mark);
+        Location mark = spot();
+        int rise = ticket.instrument().rise();
+        if (rise > 0) riser = new Riser(player, mark(), rise);
+        if (rise > 0 || player.getLocation().distanceSquared(mark) > 36) player.teleport(mark);
         host.leave();
         fans.cheer();
         startedAt = System.nanoTime();
@@ -519,6 +528,8 @@ final class PlayerShow {
             if (stack != null) player.setCooldown(stack, 0);
         }
         ShowKit.sweep(player);
+        if (riser != null) riser.remove();
+        riser = null;
         service.wardrobe().restore(player);
         player.setPose(Pose.STANDING, false);
         player.sendExperienceChange(player.getExp(), player.getLevel());

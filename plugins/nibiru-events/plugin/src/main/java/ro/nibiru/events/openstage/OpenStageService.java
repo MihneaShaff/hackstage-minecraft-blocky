@@ -41,6 +41,7 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.scheduler.BukkitTask;
@@ -69,6 +70,8 @@ public final class OpenStageService implements Listener {
     private final Map<UUID, Ticket> queue = new LinkedHashMap<>();
     /** Players who left the server from the deck: they come back between the people. */
     private final Set<UUID> leftTheDeck = new HashSet<>();
+    /** Asked for the best shows while still on stage. */
+    private UUID topAfter;
     private Pages pages = Pages.CHAT;
     private ShowSpec spec;
     private ShowBook book;
@@ -198,7 +201,7 @@ public final class OpenStageService implements Listener {
             int place = List.copyOf(queue.keySet()).indexOf(player.getUniqueId()) + 1;
             Ticket t = queue.get(player.getUniqueId());
             show(player, new Pages.Page("show", "Esti pe locul " + place, "<white>" + t.instrument().name() + ", " + Text.escape(title(t.song())) + "\n<gray>"
-                    + (busy == null ? "Te chemam imediat." : Text.escape(busy)), List.of(), List.of(new Pages.Button("Renunt, vreau punctele", p -> {
+                    + (busy == null ? "Te chemam imediat." : Text.escape(busy)), List.of(), List.of(new Pages.Button("Renunt", p -> {
                 leaveQueue(p);
                 open(p);
             }), new Pages.Button("Topul zilei", this::top)), null));
@@ -249,6 +252,11 @@ public final class OpenStageService implements Listener {
     }
 
     public void top(Player player) {
+        if (onStage(player)) { // the walk off the stage would close the page
+            topAfter = player.getUniqueId();
+            player.sendActionBar(Text.mm("<white>Topul se deschide dupa ce cobori."));
+            return;
+        }
         List<ShowBook.Best> best = book.best(today(), 10);
         List<Pages.Card> cards = new ArrayList<>();
         for (ShowBook.Best b : best) {
@@ -335,6 +343,12 @@ public final class OpenStageService implements Listener {
 
     void closed(PlayerShow s, String refund) {
         if (show == s) show = null;
+        if (s.player.getUniqueId().equals(topAfter) && plugin.isEnabled()) {
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (s.player.isOnline()) top(s.player);
+            }, 20);
+        }
+        topAfter = null;
         if (refund == null) book.settle(s.player.getUniqueId());
         else refund(s.player.getUniqueId(), refund);
     }
@@ -470,6 +484,12 @@ public final class OpenStageService implements Listener {
         }
     }
 
+    /** On the step behind the DJ console the server takes them for flying; a double jump still has to be just a jump. */
+    @EventHandler
+    public void onFly(PlayerToggleFlightEvent event) {
+        if (event.isFlying() && onStage(event.getPlayer()) && event.getPlayer().getGameMode() != org.bukkit.GameMode.CREATIVE) event.setCancelled(true);
+    }
+
     @EventHandler
     public void onSwing(PlayerAnimationEvent event) {
         if (show != null) show.cheer(event.getPlayer());
@@ -544,6 +564,7 @@ public final class OpenStageService implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         if (spec != null) ShowKit.sweep(event.getPlayer());
         boolean crashed = wardrobe.restore(event.getPlayer());
+        if (crashed) Riser.reset(event.getPlayer());
         if (!leftTheDeck.remove(event.getPlayer().getUniqueId()) && !crashed || spec == null) return;
         plugin.programme().stage(ProgrammeService.MAIN).flatMap(stage -> plugin.zones().anchor(stage.anchor()))
                 .ifPresent(anchor -> event.getPlayer().teleport(PlayerShow.landing(anchor, spec)));

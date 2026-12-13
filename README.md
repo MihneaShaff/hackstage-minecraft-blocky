@@ -1,107 +1,71 @@
-<p align="center"><img src="assets/icon.svg" width="72" height="72" alt=""></p>
+<h1 align="center">NEBUNIRU in Minecraft</h1>
+<p align="center"><strong>Blocky Studios · Hackstage.ai · Booth 039</strong><br>
+A playable resort for online creator events and in-person LAN activations.</p>
 
-<h1 align="center">NIBIRU in Minecraft</h1>
+<p align="center"><img src="docs/img/readme/arena-a.jpg" width="100%" alt="Front view of Arena A with a crowd, stage lights, flames and fireworks"></p>
 
-<p align="center"><b>The festival that never closes.</b><br>
-The NIBIRU resort, rebuilt block by block inside the game young people already play every day,<br>
-where brands, artists and creators meet next summer's festival crowd all year round.</p>
+**At Booth 039, try delivering a parcel, then take over the main stage for one song.** Both experiences run in the same Minecraft world. A brand can invite fans to play along with a creator at home, then bring the same challenge to PCs at its booth.
 
-<p align="center"><img src="docs/img/stage/front.png" width="860" alt="The main stage of Arena A, rebuilt in Minecraft"></p>
+We are [Blocky Studios](https://blockystudios.com/). We build in-game brand activations in Minecraft and Roblox. At Hackstage.ai we built **NEBUNIRU**, a Minecraft Java server inspired by the NIBIRU resort. Our team usually writes a story connecting the missions. For this prototype we spent that time on 3D modelling, ride physics, full-screen menus and synchronised shows to see how far we could push the standard game client.
 
----
+**Plug-and-play for visitors.** Join the demo server with Minecraft Java and accept its resource pack. No extra client mods are needed.
 
-## In one minute (no gaming knowledge needed)
+[Try the demo](#a-tour-for-the-judges) · [See the map](#inside-the-resort) · [Campaign results](#brand-activations-we-have-built) · [Build timeline](TIMELINE.md) · [AI and tools](#declarations-hackstage-rules-art-52)
 
-**Minecraft** is one of the most played games in the world, and its core audience is teenagers and young adults: the people who will buy NIBIRU tickets this year and in the years to come. Players walk around a 3D world with friends, build, play mini-games and watch their favourite creators stream it live on YouTube and Twitch.
+## A tour for the judges
 
-We rebuilt the **NIBIRU festival resort** in it, from the official site map: the stages, the beach, the lunapark, the food court, the backstage, the domes and the paths between them. Then we made it **alive**. People walk, eat and dance in it. There are concerts with real stage effects, and there are games where players earn points. Those points turn into **real prizes from NIBIRU**.
-
-It runs on a server anyone can join, any day of the year. Every visit puts a young person inside NIBIRU long before they buy a ticket.
-
-## Why it matters for NIBIRU
-
-```mermaid
-flowchart LR
-    A["Brand activations<br/>& artist moments"] --> B["Creators go live<br/>on the map"]
-    B --> C["Young players join,<br/>explore, play"]
-    C --> D["They earn points<br/>in mini-games"]
-    D --> E["Spin the wheel<br/>on the NIBIRU website"]
-    E --> F["Ticket discounts,<br/>free tickets, VIP access"]
-    F --> G["They come to NIBIRU<br/>in person"]
-```
-
-1. **Brands run activations on the map.** These are their own stands, quests and mini-games, built into the festival.
-2. **YouTubers and content creators stream live from it.** They walk the festival, try every activity and show their audience how much there is to do at NIBIRU.
-3. **Viewers join the server themselves.** They see the NIBIRU experience in-game and want even more to be there in real life.
-4. **Every game pays out NIBIRU points.** Players link their account on the website and spin a prize wheel there: **discount codes for NIBIRU tickets, free tickets, free entry to events inside NIBIRU**, partner rewards and more.
-5. **The next step is the real festival.** The game builds the habit and the desire; the ticket completes it.
-
-It is a marketing channel NIBIRU owns. It works between editions, it speaks the language of 14 to 25 year olds, and every action in it is **measurable**.
-
-## What is already built and running
-
-### A festival you can walk through
-
-The whole resort, at real scale, on a live server. A built-in **menu, live map, programme and festival passport** help a first-time visitor find their way. Click a place on the map and you are there.
+| Stop | What to try | What we built |
+| --- | --- | --- |
+| **1. Find your way** | Open the main menu or type `/warp`. Pick a destination and check the programme. | A live map, a passport and illustrated menus shared by the resort's activities. |
+| **2. Work a shift at eMagie** | Talk to Viorica Viteza, choose a delivery tour and follow the sparks to your first customer. | A visible backpack and a route that recalculates when you go off course. Try five express deliveries against the clock or carry two fragile parcels without breaking them. |
+| **3. Play Arena A** | Spend points with `/scena`. Choose guitar, microphone or the DJ desk and pick one of nine songs. | A backstage queue, playable instruments, a crowd that cheers, player-controlled effects and a daily leaderboard. |
+| **4. Spend your points** | Visit `/magazin`, try on merch and spin the 3D wheel. Check `/inventar` or open the companion wheel with `/ne site`. | Two reward experiences. People nearby can watch the shop wheel spin. The website keeps a personal prize history. |
 
 <p align="center">
-<img src="docs/img/readme/ui-menu.jpg" width="49%" alt="In-game festival menu">
-<img src="docs/img/readme/ui-map.jpg" width="49%" alt="In-game live map of the resort">
+<img src="docs/img/menus/warp.jpg" width="49%" alt="The illustrated destination menu">
+<img src="docs/img/programme/yourshow-dj.jpg" width="49%" alt="A player controlling the main stage from the DJ desk">
 </p>
 
-### Real stages, real shows
+The shop and web wheel use **demo rewards**. Ticket discounts, VIP access and merchandise are examples for a future campaign. A partner would agree the prizes and redemption process before launch. The [web demo](web/README.md) also works without a Minecraft session.
 
-- **Concerts and artist announcements**, in the spirit of the big virtual concerts in Fortnite and Roblox. The stages work: an artist character performs on stage while every player on the server watches together.
-- **Stage effects synced to the music:** flames, CO2 jets, lasers, moving lights, smoke, sparklers, confetti and fireworks (hearts, rings, willows), all run by an operator console with beat-synced presets.
-- **LED screens** for visuals, sponsor loops and announcements.
-- **A cinematic tour mode** films the festival with smooth camera moves, titles and a dancing crowd, ready for trailers and social media.
-- **A backstage with an artist village**: private cabins, a production office, catering and side-stage wings with the next act's gear waiting. Crew and artists get their own access.
+## Inside the resort
 
-<p align="center"><img src="docs/img/fx/bursts.png" width="720" alt="Firework shapes used in the stage shows"></p>
+<p align="center"><img src="docs/img/readme/resort.jpg" width="100%" alt="NEBUNIRU seen from above the audience, with the main stage facing the camera"></p>
 
-### Dozens of things to do
+*We rendered the aerial view and the concert above from the project world and models. The crowd and fireworks illustrate a show. The menu and DJ images are in-game captures.*
 
-| | |
-|---|---|
-| **Lunapark** | Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride: all rideable |
-| **Sports** | Football, basketball and padel, against friends or against computer players when you are alone |
-| **Games** | Giant chess with real rules, a timed hedge maze, a roller rink with lap times, an arcade hall (Hype Play) with tournaments |
-| **Venues** | Central Stage, Silent Disco with headphones, a planetarium show in the Space Theatre, a comedy club at The Fool, VIP lounges, the Beraria garden with live acoustic sets |
-| **Around the site** | Ziplines over the park, a food court where you actually order (burgers, pizza, langos, kurtos, gelato, lemonade...), a photo booth |
+**Between shows**, visitors can explore ten fictional brand pavilions, ride the Ferris wheel and roller coaster, link tricks in the skatepark or take the zipline to the beach. Ten restaurants take kiosk orders and send a waiter to the player's table. The resort also has football, basketball, padel, giant chess, a timed maze and a trampoline park.
 
-<p align="center"><img src="docs/img/food/lineup.png" width="720" alt="Food court stalls"></p>
+**On stage**, performers follow the programme, move from the microphone to the runway and react to each section of a track. The show engine synchronises screens, moving lights, lasers, smoke, flames and fireworks. A host can run a sponsored moment between songs. For an artist reveal, we could hide clues around the resort and bring everyone to Arena A for the premiere.
 
-### A festival full of people
+**Latest playtest changes.** We added illustrated menu cards for food, shopping, skating, deliveries and the programme. In [Your Show](docs/YOUR-SHOW.md) (NibiruEvents 0.8.1), the DJ can see over the console, the scoreboard opens after the player leaves the stage, and the screens return to their playlists when the act ends. See the [build log](TIMELINE.md) for what we deployed and which activities still need live testing.
 
-More than 25 kinds of characters (staff, bartenders, chefs, lifeguards, security, DJs, families, teenagers) walk, queue, cheer, dance and talk across the site, so the festival feels busy even when you play alone.
+## What a sponsor can measure
 
-<p align="center"><img src="docs/img/npc/cast.png" width="520" alt="Festival characters"></p>
+A player who comes back to beat a friend's delivery time has a reason to remember the brand. That shared experience can build a stronger connection than a generic ad.
 
-## For brands
+- **Online.** A creator hosts a challenge and fans join from home. Blocky Studios designs live events for up to **5,000 participants**. The hackathon demo has no published concurrency benchmark.
+- **At a LAN booth.** A visitor can try a 40-second parcel-sorting round while friends watch. Players with more time can explore the resort on a delivery tour.
+- **Afterwards.** Our [campaign reports](docs/BRAND-REPORTS.md) count unique players, repeat players, completed rounds and time near a stand. Organisers can export the results as HTML or Markdown. For a live campaign we would also measure unique viewers, peak concurrent attendance, seven-day returns and sponsor recall before and after the event.
 
-Every brand gets **its own place in the festival**, and its own way to play:
+We would quote a fixed production and integration fee for each campaign. A report would separate sponsorship revenue from sales of virtual items after platform fees.
 
-- **A branded stand or zone** on the map: its look, its colours, its product moments.
-- **Brand mini-games and quests**, such as "find the 5 hidden cans", a skill challenge or a daily brand day. Players earn points for the brand's games.
-- **Partner fences, screens and loops** across the site, like at the real festival.
-- **Creator campaigns:** a streamer plays the brand's activation live in front of their audience.
-- **Measured results:** every campaign has a report with visits, players, plays, points and completions, plus an AI-written summary (`/ne report`).
+## Brand activations we have built
 
-> The brands shown inside the repository are fictional placeholders (`demo-*`). Real partners are added once agreements are signed.
+Our previous work includes **LEGO, eMAG, NVIDIA, OMEN, ASUS, PepsiCo, Mountain Dew, Carrefour, Rețele Electrice and Alka**. These are portfolio examples. The hackathon demo uses fictional brands and artists.
 
-## For artists and labels
+| Previous Blocky Studios project | Result |
+| --- | --- |
+| [Rețele Electrice at Gaming Marathon](https://blockystudios.com/projects/gaming-marathon-play-together-2026/) | The Minecraft livestream with iSilent passed **158,000 YouTube views**. Visitors later played the electricity map on PCs at [Bucharest Gaming Week](https://blockystudios.com/projects/bgw-2026-goo-goo-retele-electrice/). |
+| [eMAG × Caravana iSilent](https://blockystudios.com/projects/emag-isilent/) | We built four Minecraft challenges with a live top-ten leaderboard for **seven cities and 21 days of in-person play**. |
 
-- **Artist reveals** with a countdown, a cinematic camera, titles and fireworks: the line-up announcement becomes an event players attend.
-- **Live in-game concerts** on the main stage, with lights, flames, CO2 and lasers timed to the track.
-- **Backstage stories:** artist cabins, the stage wings and the crew routes, for exclusive content.
+## Why Minecraft and Roblox?
 
-For a label with the reach of **Global Records** (50+ artists on the main roster, more than 6 billion streams and views in 2024 alone, per [globalrecords.com](https://globalrecords.com/about/)), it is a stage that is open 365 days a year.
+**Minecraft** reached a record [155 million monthly active users](https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1) in Microsoft's October 2025 report. [Xbox reported over 425 million copies sold](https://news.xbox.com/en-us/2026/10/08/introducing-xp/) in October 2026. A familiar game makes it easy for visitors to sit down and try the first challenge.
 
-## Who builds it
+**Roblox branded experiences** let a partner build a game of its own. In [Roblox's Warner Bros. case study](https://brands.roblox.com/case-studies/beetlejuice-beetlejuice-reach-fandom), visitors to the Beetlejuice experience showed an 11 percentage point lift in intent to see the film in cinemas. [Roblox reported 138 million daily active users](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf#page=13) on average in Q3 2026. These are platform and campaign figures, measured separately from our demo.
 
-**[Blocky Studios](https://blockystudios.com)** is a gaming production studio from Bucharest that builds Minecraft and Roblox worlds for brands: *"We build the worlds. Brands get the story."* Since 2022 it has delivered **20 campaigns for 13 brands, with 700K+ YouTube views** across its case studies, for brands such as **LEGO, NVIDIA, eMAG, Carrefour, PepsiCo / Mountain Dew, OMEN and Rețele Electrice**. Its work includes creator contests, branded maps, minigame servers, a seven-city mall tour and an award-winning educational campaign. Figures are from [blockystudios.com](https://blockystudios.com).
-
-NIBIRU in Minecraft was built at **Hackstage** as a platform aimed at young people, to bring them to NIBIRU through these activations.
+Our companion project **Hai la Plajă!** explores this idea through a browser prototype with a promenade race, a pier sprint and a rhythm game. For Roblox, we propose a sponsored clue trail, an artist reveal and a collectible avatar accessory. Both concepts are designed for plug-and-play access without extra mods. This repository contains the Minecraft server and its web wheel. The companion prototype is a separate project.
 
 ---
 
@@ -113,13 +77,13 @@ What we used to build this project, and which parts were made by AI or with its 
 
 | Tool | Used for |
 |---|---|
-| **Claude Code** (Anthropic; model Claude Opus 5.5) | The main development agent for the **NibiruEvents** module. It planned, wrote and tested the code; built 3D models, textures and the resource pack; ran server deployments; wrote the documentation and this README. It also coordinated parallel Claude sub-agents (for example rides, chess and maze, Beraria). |
-| **OpenAI Codex CLI** (model gpt-6.3-astra) | Parallel tasks on NibiruEvents, each reviewed and merged by Claude Code. These include the stage overlay and delay towers, brand stands, silent disco, the food court, the backstage, Space Theatre and The Fool, padel and NPC opponents, stage wings and the FOH corridor, and the market and partner fences. |
+| **Claude Code** (Anthropic; model Claude Opus 5.5) | The main development agent for the **NibiruEvents** module. It planned, wrote and tested the code; built 3D models, textures and the resource pack; ran server deployments; wrote the documentation and the first README. It also coordinated parallel Claude sub-agents (for example rides, chess and maze, Beraria). |
+| **OpenAI Codex CLI** (model gpt-6.3-astra) | Parallel tasks on NibiruEvents, each reviewed and merged by Claude Code. These include the stage overlay and delay towers, brand stands, silent disco, the food court, the backstage, Space Theatre and The Fool, padel and NPC opponents, stage wings and the FOH corridor, and the market and partner fences. Codex also helped build the web wheel, prepare the two Blender renders and update this pitch. |
 | **T3 Code** | The coding app the team used for the core plugin (see the footer). |
 | **Claude API** (at runtime, optional) | `/ne report` writes a plain-language summary of a brand campaign. Without an API key it falls back to a fixed template. |
 
 ### How much is AI-generated
-- **NibiruEvents** (`plugins/nibiru-events`), its models (`models/`), generated textures, NPC skins, the resource pack additions, tests and docs were **generated by AI** (Claude Code and Codex). The team directed every feature, playtested it on the live server, reported bugs and decided what shipped.
+- **NibiruEvents** (`plugins/nibiru-events`), its models (`models/`), generated textures, NPC skins, the resource pack additions, tests and docs were **generated by AI** (Claude Code and Codex). The team directed the features, playtested the server, reported bugs and decided what shipped.
 - **NibiruCore, NibiruUI and NibiruWhack** (by teammate ey) were made with AI coding assistance (T3 Code). Their author can detail the split.
 - **Human work:** the concept and the business model, the festival knowledge, the art direction, in-game testing and feedback, and every decision about what goes live.
 
@@ -127,14 +91,15 @@ What we used to build this project, and which parts were made by AI or with its 
 - **Paper** server and `paper-api` (26.3 / 26.4), Adventure / MiniMessage (bundled with Paper), **paperweight-userdev** (NibiruUI build)
 - **BetterModel** (3D models in game, `bettermodel-bukkit-api`), **WorldEdit** (`compileOnly`, NibiruCore), **ItemsAdder** (optional resource pack delivery), **ViaBackwards** (older clients)
 - **JUnit 5** (tests), **Gradle** (build), **JDK 25**
-- Python tools: **Pillow** (textures, previews, renders), **NumPy** and **moderngl** (shader checks), PyYAML
+- **Blender** for the two README renders, **Pillow** for textures and previews, **NumPy**, **moderngl** and **PyYAML** for project tools.
 
 ### Data and reference material
 - No machine-learning datasets were used or trained.
 - Build references: the official NIBIRU 2026 site map and a render video of the main stage (`references/`), used to place zones and stages.
 - Minecraft's own font texture is referenced, not copied, for the cinematic HUD. No textures from third-party mods are used.
-- All in-game brands are fictional placeholders (`demo-*`); figures about Blocky Studios and Global Records come from their public websites.
-## For the team: documentation
+- The demo uses fictional brand identities. Portfolio examples come from Blocky Studios. The platform and campaign figures link to their original reports.
+
+## Documentation for the team
 - **Timeline for organizers:** [TIMELINE.md](TIMELINE.md)
 - **Chat history with the AI:** [chat-history/](chat-history/2026-12-12-blocky-map-and-server.md), how the server and the first map were built
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
@@ -163,7 +128,7 @@ What we used to build this project, and which parts were made by AI or with its 
 ## Server
 Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0`.
 
-## Festival activities
+## Resort activities
 
 - [Brand Quest and the five signature games](docs/BRAND-EXPERIENCES.md) · [Campaign reports per brand (`/ne report`, AI summary)](docs/BRAND-REPORTS.md)
 - [Football, basketball and padel with human or NPC opponents](docs/SPORTS.md)
@@ -187,6 +152,11 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 | `plugins/nibiru-events/` | NibiruEvents module (by Askarion), built on the core API: events, show engine synced to music, stage fixtures (flames, fireworks, CO2, lasers, lights), brand campaigns; command `/ne`. Build: `./gradlew build` (JDK 25). See [its README](plugins/nibiru-events/README.md) |
 | `plugins/nibiru-ui/` | NibiruUI module: welcome window, menus, live map, programme, passport, event bar. [README](plugins/nibiru-ui/README.md) |
 | `plugins/nibiru-shop/` | NibiruShop module: merch, the IRL Rewards wheel, ticket codes, `/inventar`, the points page. Build: `./gradlew build` (JDK 25). [Guide](docs/SHOP.md) |
+| `plugins/nibiru-food/` | Restaurant kiosks and table service. [Guide](docs/FOOD-BOULEVARD.md) |
+| `plugins/nibiru-skate/` | Boards, tricks, timed runs and the skate shop. [Guide](docs/SKATE.md) |
+| `plugins/nibiru-props/` | Furniture, plants and landmarks in the world. |
+| `plugins/nibiru-whack/` | Whack-a-mole minigame. |
+| `web/` | [Companion wheel](web/README.md) and its local demo mode. |
 | `resourcepack/` | Source of the one server resource pack (base for `/nebuniru pack build`) |
 | `references/` | Render video, maps and descriptions used as build references |
 | `docs/` | Roadmap, server notes, style guide, [core API](docs/CORE-API.md), events module docs |

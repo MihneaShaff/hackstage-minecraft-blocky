@@ -20,7 +20,7 @@ manager:
 instruments:
   chitara: {name: Chitara, hold: "minecraft:paper@nibiru:prop/guitar", mark: front, art: show-guitar, sound: minecraft:block.note_block.guitar, tuned: true, text: "Solo la fiecare click."}
   microfon: {name: Microfon, hold: "minecraft:paper@nibiru:prop/mic", mark: front, art: show-mic, sound: minecraft:block.note_block.flute, tuned: true, text: "Tu canti, ei tin minte versurile."}
-  pupitru: {name: Pupitru DJ, hold: "minecraft:paper@nibiru:prop/sticks", mark: booth, art: show-deck, sound: minecraft:block.note_block.snare, tuned: false, text: "De la pupitru, cu toata scena in fata."}
+  pupitru: {name: Pupitru DJ, hold: "minecraft:paper@nibiru:prop/sticks", mark: booth, art: show-deck, sound: minecraft:block.note_block.snare, tuned: false, rise: 1, text: "De la pupitru, cu toata scena in fata."}
 
 # Tracks of programme/tracks.yml, whole. key: root of a minor pentatonic scale that fits the tune.
 songs:
