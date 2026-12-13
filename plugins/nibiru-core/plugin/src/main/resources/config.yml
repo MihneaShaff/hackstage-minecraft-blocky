@@ -95,3 +95,9 @@ path-finder:
   avoid:
     - [-88, 80, 84, -76, 90, 106]      # VIP west (NibiruEvents moves guests without a wristband out)
     - [42, 80, 84, 54, 90, 106]        # VIP east
+    - [-97, 79, 160, 63, 89, 176]      # backstage yard and its two ways up to the stage
+    - [-97, 79, 144, -92, 89, 159]
+    - [58, 79, 144, 63, 89, 159]
+    - [-91, 80, 120, 57, 110, 152]     # main stage and pit
+    - [-30, 80, 87, -26, 86, 120]      # crew lane
+    - [-22, 80, 97, -12, 89, 126]      # runway

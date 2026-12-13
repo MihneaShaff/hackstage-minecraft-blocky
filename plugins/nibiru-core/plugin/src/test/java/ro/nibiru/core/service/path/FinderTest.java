@@ -56,11 +56,11 @@ class FinderTest {
         }
 
         Finder.Answer find(double x, double y, double z, double tx, double ty, double tz) {
-            return find(x, y, z, tx, ty, tz, List.of());
+            return find(x, y, z, tx, ty, tz, false, List.of());
         }
 
-        Finder.Answer find(double x, double y, double z, double tx, double ty, double tz, List<Cuboid> avoid) {
-            Finder.Answer a = Finder.find(this, new double[]{x, y, z}, new double[]{tx, ty, tz}, 0.5, avoid, 2, System.nanoTime() + 5_000_000_000L);
+        Finder.Answer find(double x, double y, double z, double tx, double ty, double tz, boolean gentle, List<Cuboid> avoid) {
+            Finder.Answer a = Finder.find(this, new double[]{x, y, z}, new double[]{tx, ty, tz}, 0.5, gentle, avoid, 2, System.nanoTime() + 5_000_000_000L);
             if (a.status() == Route.Status.FOUND) check(a);
             return a;
         }
@@ -165,6 +165,19 @@ class FinderTest {
     }
 
     @Test
+    void gentleRoutesUseTheStairs() {
+        World w = new World().ground(0, 0, 30, 20).fill(Shape.FULL, 10, 80, 0, 30, 80, 20).fill(STAIR_E, 10, 80, 18, 10, 80, 18);
+        assertTrue(w.find(5.5, 80, 2.5, 17.5, 81, 2.5).points().stream().allMatch(p -> p.z() < 10), "a jump is shorter");
+        for (boolean back : new boolean[]{false, true}) {
+            Finder.Answer a = back ? w.find(17.5, 81, 2.5, 5.5, 80, 2.5, true, List.of()) : w.find(5.5, 80, 2.5, 17.5, 81, 2.5, true, List.of());
+            assertEquals(Route.Status.FOUND, a.status());
+            assertTrue(a.points().stream().anyMatch(p -> Math.abs(p.z() - 18.5) < 0.6), "by the stair: " + a.points());
+        }
+        assertEquals(Route.Status.NO_ROUTE, new World().ground(0, 0, 20, 5).fill(Shape.FULL, 10, 80, 0, 20, 80, 5)
+                .find(2.5, 80, 2.5, 17.5, 81, 2.5, true, List.of()).status());
+    }
+
+    @Test
     void noJumpUnderALowCeiling() {
         World w = new World().ground(0, 0, 20, 5).fill(Shape.FULL, 10, 80, 0, 20, 80, 5).fill(Shape.FULL, 0, 82, 0, 9, 82, 5);
         assertEquals(Route.Status.NO_ROUTE, w.find(2.5, 80, 2.5, 17.5, 81, 2.5).status());
@@ -209,10 +222,10 @@ class FinderTest {
     void closedAreasAreLeftOut() {
         World w = new World().ground(0, 0, 40, 40);
         List<Cuboid> closed = List.of(Cuboid.of(15, 60, 0, 25, 100, 30));
-        Finder.Answer a = w.find(5.5, 80, 5.5, 35.5, 80, 5.5, closed);
+        Finder.Answer a = w.find(5.5, 80, 5.5, 35.5, 80, 5.5, false, closed);
         assertEquals(Route.Status.FOUND, a.status());
         assertTrue(a.points().stream().anyMatch(p -> p.z() > 31));
-        assertEquals(Route.Status.GOAL_BLOCKED, w.find(5.5, 80, 5.5, 20.5, 80, 5.5, closed).status());
+        assertEquals(Route.Status.GOAL_BLOCKED, w.find(5.5, 80, 5.5, 20.5, 80, 5.5, false, closed).status());
     }
 
     @Test

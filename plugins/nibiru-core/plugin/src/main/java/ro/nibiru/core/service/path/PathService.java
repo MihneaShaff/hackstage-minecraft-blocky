@@ -264,7 +264,7 @@ public final class PathService implements PathFinder, Listener {
         long begun = System.nanoTime();
         Finder.Answer a;
         try {
-            a = Finder.find((cx, cz) -> map.chunks.get(Chunk.getChunkKey(cx, cz)), r.from, r.to, r.options.reach(), r.avoid,
+            a = Finder.find((cx, cz) -> map.chunks.get(Chunk.getChunkKey(cx, cz)), r.from, r.to, r.options.reach(), r.options.gentle(), r.avoid,
                     MARGINS[r.round], r.deadline);
         } catch (RuntimeException e) {
             plugin.getLogger().log(Level.SEVERE, "Path finder", e);

@@ -13,11 +13,16 @@ import java.util.List;
  * @param limit the longest you want to wait, loading chunks included
  * @param avoid boxes the route never enters, besides the ones the server closes for everybody
  *              ({@code path-finder.avoid} in the core config and core zones tagged {@code no-route})
+ * @param gentle no jumps and no drops, only slabs and stairs: for somebody who carries a tray or a fragile parcel
  */
-public record RouteOptions(double reach, Duration limit, List<Cuboid> avoid) {
+public record RouteOptions(double reach, Duration limit, List<Cuboid> avoid, boolean gentle) {
 
     /** Ends at most 2.5 blocks from the goal, waits at most 5 seconds. */
     public static final RouteOptions DEFAULT = new RouteOptions(2.5, Duration.ofSeconds(5), List.of());
+
+    public RouteOptions(double reach, Duration limit, List<Cuboid> avoid) {
+        this(reach, limit, avoid, false);
+    }
 
     public RouteOptions {
         if (!(reach >= 0.5 && reach <= 6)) throw new IllegalArgumentException("reach must be 0.5 to 6: " + reach);
@@ -25,14 +30,18 @@ public record RouteOptions(double reach, Duration limit, List<Cuboid> avoid) {
     }
 
     public RouteOptions withReach(double reach) {
-        return new RouteOptions(reach, limit, avoid);
+        return new RouteOptions(reach, limit, avoid, gentle);
     }
 
     public RouteOptions withLimit(Duration limit) {
-        return new RouteOptions(reach, limit, avoid);
+        return new RouteOptions(reach, limit, avoid, gentle);
     }
 
     public RouteOptions withAvoid(List<Cuboid> avoid) {
-        return new RouteOptions(reach, limit, avoid);
+        return new RouteOptions(reach, limit, avoid, gentle);
+    }
+
+    public RouteOptions withGentle(boolean gentle) {
+        return new RouteOptions(reach, limit, avoid, gentle);
     }
 }

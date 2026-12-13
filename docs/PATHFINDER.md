@@ -32,7 +32,8 @@ PathFinder.find().ifPresent(paths ->
 | `TIMED_OUT` | Not ready within `limit`; ask again, what was loaded is kept |
 
 3. `reach` (2.5 blocks by default, 0.5 to 6) is how far from the goal the route may end: use 3 for somebody behind a counter.
-4. After you paste or change many blocks, call `paths.changed(world, x1, z1, x2, z2)`.
+4. `RouteOptions.DEFAULT.withGentle(true)` uses only slabs and stairs, no jumps and no drops: for a waiter with a tray.
+5. After you paste or change many blocks, call `paths.changed(world, x1, z1, x2, z2)`.
 
 To follow a moving player, ask for a new route only when `nearest(...).offset()` grows past a few blocks, not every tick.
 
@@ -48,7 +49,8 @@ To follow a moving player, ask for a new route only when `nearest(...).offset()`
   follow the paths and keep to the middle where there is room. Leaves, barriers, posts and lanterns are a last resort.
 - Entities are not obstacles. Ladders, boats and ziplines are not used.
 
-**Closed areas.** Routes never enter the boxes in `path-finder.avoid` (the two VIP decks by default) or a core zone tagged
+**Closed areas.** Routes never enter the boxes in `path-finder.avoid` (by default the VIP decks, the backstage yard, the main stage with the pit, the
+crew lane and the runway: places where NibiruEvents sends guests back) or a core zone tagged
 `no-route` (`/nebuniru zone tag <id> no-route`). `RouteOptions.withAvoid(...)` adds boxes for one request.
 
 ## How it works

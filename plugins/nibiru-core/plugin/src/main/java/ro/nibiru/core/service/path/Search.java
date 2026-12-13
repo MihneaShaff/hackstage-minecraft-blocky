@@ -30,6 +30,7 @@ final class Search {
     private final byte[][] state;
     private final double gx, gy, gz, reach;
     private final long deadline;
+    private final boolean gentle;
 
     private int[] heap = new int[4096];
     private float[] keys = new float[4096];
@@ -46,13 +47,14 @@ final class Search {
     float total;
 
     /** Goal in world coordinates, {@code deadline} in {@link System#nanoTime()}. */
-    Search(Grid grid, double gx, double gy, double gz, double reach, long deadline) {
+    Search(Grid grid, double gx, double gy, double gz, double reach, boolean gentle, long deadline) {
         this.grid = grid;
         this.gx = gx;
         this.gy = gy;
         this.gz = gz;
         this.reach = reach;
         this.deadline = deadline;
+        this.gentle = gentle;
         this.best = new float[grid.parts.length][];
         this.parent = new int[grid.parts.length][];
         this.state = new byte[grid.parts.length][];
@@ -181,6 +183,7 @@ final class Search {
             for (int i = b.start[c]; i < b.start[c + 1]; i++) {
                 if (!Grid.passable(a, cell, b, i, dir) || grid.closed(q, i, tx, tz) || n >= 36) continue;
                 int up = b.height[i] - ha;
+                if (gentle && rough(a, cell, b, i, dir)) continue;
                 float cost = (a.cost[cell] + b.cost[i]) / 2;
                 if (up > Grid.STEP) cost += (b.flags[i] & 1 << (dir + 2 & 3)) != 0 ? 0.2f : 1;
                 else if (up < -JUMPABLE) cost += 2.5f;
@@ -225,6 +228,13 @@ final class Search {
 
     private static final int JUMPABLE = 20;
 
+    /** A step that needs a jump or ends in a drop, unless it is a stair taken from its low side. */
+    private static boolean rough(WalkChunk a, int ca, WalkChunk b, int cb, int dir) {
+        int up = b.height[cb] - a.height[ca];
+        if (Math.abs(up) <= Grid.STEP) return false;
+        return Math.abs(up) > 16 || (up > 0 ? (b.flags[cb] & 1 << (dir + 2 & 3)) == 0 : (a.flags[ca] & 1 << dir) == 0);
+    }
+
     private static boolean flatPass(WalkChunk a, int ca, WalkChunk b, int cb, int dir) {
         return Grid.flat(a.height[ca], b.height[cb]) && Grid.passable(a, ca, b, cb, dir);
     }
@@ -259,7 +269,8 @@ final class Search {
             int c = Grid.column(tx, tz);
             for (int i = q.chunk.start[c]; i < q.chunk.start[c + 1]; i++) {
                 touch(q.index);
-                if ((state[q.index][i] & 4) != 0 || !Grid.passable(q.chunk, i, p.chunk, cell, dir) || grid.closed(q, i, tx, tz)) continue;
+                if ((state[q.index][i] & 4) != 0 || !Grid.passable(q.chunk, i, p.chunk, cell, dir) || grid.closed(q, i, tx, tz)
+                        || gentle && rough(q.chunk, i, p.chunk, cell, dir)) continue;
                 state[q.index][i] |= 4;
                 if ((state[q.index][i] & 1) != 0) {
                     backOn = false;

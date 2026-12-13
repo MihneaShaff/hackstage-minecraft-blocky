@@ -19,10 +19,11 @@ final class Finder {
     private Finder() {
     }
 
-    static Answer find(Grid.Chunks chunks, double[] from, double[] to, double reach, List<Cuboid> avoid, int margin, long deadline) {
+    static Answer find(Grid.Chunks chunks, double[] from, double[] to, double reach, boolean gentle, List<Cuboid> avoid,
+                       int margin, long deadline) {
         int[] box = box(from, to, margin);
         Grid grid = new Grid(chunks, box[0], box[1], box[2], box[3], avoid);
-        Search search = new Search(grid, to[0], to[1], to[2], reach, deadline);
+        Search search = new Search(grid, to[0], to[1], to[2], reach, gentle, deadline);
         Route.Status status = search.run(from[0], from[1], from[2]);
         if (status != Route.Status.FOUND) return new Answer(status, List.of(), 0, search.outside, search.expanded);
         List<RoutePoint> points = Smoother.smooth(grid, search.cells, from[0], from[1], from[2]);
