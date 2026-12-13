@@ -392,6 +392,18 @@ final class Tours implements Listener {
         else people.say(person, job != null ? "Coletul asta nu e al meu. Urmeaza scanteile!" : "Inca astept coletul. Esti tu curierul?");
     }
 
+    /** Where the parcel is put down: next to the person, on the courier's side but out from under their feet. */
+    private static Location beside(Location person, Location courier) {
+        var to = courier.toVector().subtract(person.toVector()).setY(0);
+        if (to.lengthSquared() < 0.01) to = person.getDirection().setY(0);
+        to.normalize();
+        for (double turn : new double[] {70, -70, 110, -110}) {
+            Location l = person.clone().add(to.clone().rotateAroundY(Math.toRadians(turn)));
+            if (l.getBlock().isPassable() && !l.clone().subtract(0, 0.1, 0).getBlock().isPassable()) return l;
+        }
+        return person.clone().add(to.multiply(0.9));
+    }
+
     private void deliver(Player player, Job job) {
         Address a = job.next();
         double seconds = (now - job.legSince) / 20.0;
@@ -400,10 +412,8 @@ final class Tours implements Listener {
         boolean quick = job.pay.combo > combo;
         people.say(a.id(), quick || !job.pay.bonus() ? a.thanks() : a.late());
         people.cheer(a.id(), quick);
-        Location front = where(a);
-        front.add(player.getLocation().toVector().subtract(front.toVector()).setY(0).normalize().multiply(0.9));
-        front.setYaw(a.at().yaw());
-        if (Double.isFinite(front.getX())) gear.parcel(job.tour.size(), front, world.getNearbyPlayers(front, 48), 60);
+        Location floor = beside(where(a), player.getLocation());
+        gear.parcel(job.tour.size(), floor, world.getNearbyPlayers(floor, 48), 60);
         unmark(job);
         job.stop++;
         sound(player, "entity.experience_orb.pickup", 1, 1);
