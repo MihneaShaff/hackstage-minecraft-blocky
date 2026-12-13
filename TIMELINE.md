@@ -6,6 +6,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 06:17 — Skatepark tested with real keys; small fix ready (NibiruSkate 0.1.1)
+- On the test server a scripted player pushed, carved, did an ollie, a 50-50 on a rail, a fall with the quick restart, the 60 second run and a visit to the board shop. Everything works.
+- One fix: the board a player held floated next to their skater while riding. It now leaves the hand during the ride and comes back when they step off. Not on the live server yet: it needs the new jar and a restart.
+- Pictures in the [skatepark guide](docs/SKATE.md).
+
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
