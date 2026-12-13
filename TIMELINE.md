@@ -6,7 +6,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
-### 07:29 — Busculada, a big bumper car game, and a second "Bate clopotul" (test server only)
+### 07:44 — Busculada, a big bumper car game, and a second "Bate clopotul" (test server only)
 - **Busculada:** a loud, colourful arena on the lawn behind the Ferris wheel, twice the size of the old bumper cars. Up to 8 players drive for 90 seconds. Ram other cars and the tourists walking on the floor, who fly off with a squeak, see stars and walk on. Nobody gets hurt. There is a golden tourist, combos, a boost, three power-ups (giant horn, spring bumper, oil slick), a live ranking and a podium. NPC drivers fill the empty cars.
 - **A second hammer** at the Lunapark gate: a tower 28 blocks high, a mallet that swings, a puck that climbs between lights and a bell on top. The daily limit is shared with the one at the zipline tower.
 - **Each game starts at a person**, like the rides: Nea Busca at the Busculada gate, Tata Ciocanel at the big hammer. They use the same talk-to-people system as the rest of the resort.
