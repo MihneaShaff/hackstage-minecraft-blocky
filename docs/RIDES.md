@@ -1,6 +1,6 @@
 # Lunapark rides and roller rink
 
-The amusement park (Lunapark, zone F) and the roller rink (zone Q) were decoration only. NibiruEvents now runs seven rides on top of ey's generated structures (`Fun.java` in NibiruCore, unchanged): Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride and roller skating. No blocks are changed. Everything a ride adds is a display entity that exists only while someone rides.
+The amusement park (Lunapark, zone F) and the roller rink (zone Q) were decoration only. NibiruEvents now runs seven rides on top of ey's generated structures (`Fun.java` in NibiruCore, unchanged): Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride and roller skating. Each ride has two looks. With the **block look** nothing in the world changes and everything a ride adds is a display entity that exists only while someone rides. With the **model look** ([below](#3d-models)) the generated blocks are put aside and 3D models stand there all the time.
 
 Code: `plugins/nibiru-events/plugin/src/main/java/ro/nibiru/events/rides/`. Settings: `plugins/NibiruEvents/rides.yml`. Tests: `RidesTest`.
 
@@ -48,7 +48,7 @@ The rink's barrier has no gap, so the plugin acts as the gate. Click the gate no
 
 - **Skates:** a +35% speed boost and an ice floor sent only to the skater. The client slides on it; nobody else sees the floor change. Both go away as soon as you leave the rink: through the inside gate (click it to give the skates back), by teleport or flight, by disconnecting, or on reload. The ice is re-sent every 5 s in case the client reloads the chunk.
 - **Laps:** one full turn around the centre on the orange track, in either direction, timed with the clock. Cutting through the infield or leaving the track restarts the lap. Laps under 6 s are ignored. The action bar shows the lap number, the current time, your best lap and the record of the day.
-- **Points:** 3 NIBIRU points per valid lap, at most 10 laps per player per day. Beating the existing record of the day pays a 10-point bonus once per player per day. The [global daily cap](POINTS.md) also applies. Limits are in `data/rides/limits.yml`, the daily records in `data/rides/rink-records.yml`.
+- **Points:** 3 points per valid lap, at most 10 laps per player per day. Beating the existing record of the day pays a 10-point bonus once per player per day. The [global daily cap](POINTS.md) also applies. Limits are in `data/rides/limits.yml`, the daily records in `data/rides/rink-records.yml`.
 - **Disco:** while anyone skates, a turning sea-lantern disco ball floats 10 blocks above the centre, six coloured light beams sweep the floor, and a 124 BPM note block beat (kick, hat, bass, chimes) plays for skaters and spectators within 40 blocks.
 
 ## `rides.yml`
@@ -86,10 +86,12 @@ Permission `nibiru.events.admin`.
 
 | Command | What |
 |---|---|
-| `/ne rides` or `/ne rides status` | Every ride: open or closed, state (free, boarding, running, riders), anchor block, or the reason it is inactive |
+| `/ne rides` or `/ne rides status` | Every ride: open or closed, state (free, boarding, running, riders), look (blocks or models), anchor block, or the reason it is inactive |
 | `/ne rides reload` | Sets every rider down at their exit, reads `rides.yml` and the anchors again |
 | `/ne rides close <ride>` | Sets the riders down and refuses boarding (`... e inchisa acum`); the label says `Inchis momentan` |
 | `/ne rides open <ride>` | Opens it again |
+| `/ne rides swap <ride\|all>` | Saves the ride's generated blocks and puts its [3D models](#3d-models) there instead |
+| `/ne rides restore <ride\|all>` | Takes the models down and puts the saved blocks back |
 
 ## In-game checks
 
@@ -102,22 +104,55 @@ Permission `nibiru.events.admin`.
 7. Coaster: the lift clatter, both laps, speed on the action bar, and the stop at the station.
 8. Roller rink: take the skates, slide, do a lap (`Tura in ...`, points), cut through the middle (`Ai taiat prin mijloc`), and leave through the inside gate. Confirm the speed is back to normal and the floor looks orange again.
 9. Disconnect while riding the wheel near the top, then reconnect: you are on the station deck.
-10. `/ne rides close wheel` while riding: you land at the exit. `/ne reload` with riders: everyone lands.
+10. `/ne rides swap all`, then ride each one: hips on the seat, the model moves with you, nothing jumps at the end. `/ne rides restore all` brings the block look back.
+11. `/ne rides close wheel` while riding: you land at the exit. `/ne reload` with riders: everyone lands.
 
-## BetterModel assets for the ride renderer
+## 3D models
 
-The [ride catalogue](../models/rides/README.md) gives model IDs, dimensions, seat transforms, preview images and reversible swaps. These assets require a renderer in NibiruEvents. Loading the files by itself does not change any ride. The new wheel uses the ride clock, a fixed base, a separate rim and 20 level cabins with east-facing benches. Transfer swap ownership from NibiruProps before enabling it.
+The [41 Blockbench models](../models/rides/README.md) give every ride real cars, horses, gondolas, chairs, rails, masts and canopies, plus a named entrance arch. The seats, the timing and all commands stay the same.
 
-The coaster pack includes the default spline baked into four fixed bodies, a station, two car types and alternate modular track parts. Re-export the path and regenerate the arcs when the layout changes. The coaster swap removes the old pavilion as well as rails, supports and parked cars.
+Pictures from the test server, 2026-12-13:
 
-The carousel replacement includes the raised block deck in its swap. The new disc is a visual surface 0.25 blocks above paving, with the original 1.75 block seat height and 0 to 0.45 block lift. Remove the old wool and end rod displays when showing the mounts.
+| | Outside | Riding |
+|---|---|---|
+| Ferris wheel | ![Wheel](img/rides/wheel.jpg) | ![Riding the wheel](img/rides/wheel-riding.jpg) |
+| Roller coaster | ![Coaster](img/rides/coaster.jpg) | ![Riding the coaster](img/rides/coaster-riding.jpg) |
+| Carousel | ![Carousel](img/rides/carousel.jpg) | ![Riding the carousel](img/rides/carousel-riding.jpg) |
+| Chair swings | ![Swings](img/rides/swings.jpg) | ![Riding the swings](img/rides/swings-riding.jpg) |
+| Whole fairground | ![Blocks, before the swap](img/rides/before.jpg) blocks | ![Models, after the swap](img/rides/after.jpg) models |
 
-The chair swing uses one rotating crown with a patterned mast and twelve pivoted chair models. SwingRide controls the outward tilt. Each chair contains its own pair of cutout chains.
+### Switching a ride to its models
 
-The drop tower swap covers both the iron lattice and the parked ring. The replacement mast and beacon are one fixed body. Move the complete eight-seat ring vertically with RideMath.Drop.
+1. Copy `models/rides/*.bbmodel` to `plugins/BetterModel/models/`, run `/bm reload`, and put BetterModel's assets in the players' pack ([RESOURCE-PACK.md](RESOURCE-PACK.md)).
+2. Run `/ne rides swap <ride>` or `/ne rides swap all`. It saves the ride's blocks, clears them and puts the models up.
+3. Check `/ne rides status`. A ride on models says `modele (n)`, n being the number of models standing.
 
-For bumper cars, decide whether to retain parked obstacles before constructing BumperCars. The optional car swap leaves the hall intact. Powered cars carry their own roof contact and pennant.
+`/ne rides restore <ride|all>` takes the models down and puts the exact old blocks back.
 
-The roller rink uses a single rotating mirror planet at the existing light source. Its swap file is intentionally comment-only. The rink gate and ice overlay remain functional without block edits.
+| State | What players see |
+|---|---|
+| Blocks not swapped | The block look, as before. This is what a server gets after installing the jar: nothing is swapped at startup. |
+| Swapped, BetterModel has the models | The models. They come back by themselves after a restart or `/bm reload`. |
+| Swapped, but BetterModel or a model is missing | The ride still runs, with block displays as seats and without the big structure. Status names what is missing. Install it, or restore the blocks. |
 
-Seven named arches, reusable paired rails and one shared BILETE kiosk are visual additions. Their offsets are in the [placement guide](../models/rides/README.md). Boarding still uses the existing interaction targets.
+The rink has no blocks in the way, so its arch and mirror planet appear as soon as BetterModel has them.
+
+### What a swap may touch
+
+- Only the cells in [`models/rides/swaps/<ride>.txt`](../models/rides/swaps/) (packed in the jar), and only while the cell still holds the material from the list. Paving (Y 79), the bumper hall and everything teammates built nearby stay.
+- The live states are written to `plugins/NibiruEvents/data/rides/swaps/<world id>/<ride>.txt` and read back **before** the first block changes. That file also marks the ride as swapped: keep it with the server backup.
+- Restore only fills cells that are still empty. If something else was built there it stays, and the command says how many cells it skipped. The used copy is kept as `<ride>.txt.restored`.
+- If the server crashes right after a swap and the old blocks are back, run the same swap again: it finishes the job.
+- The lists hold world positions, so a swap is refused if the ride's anchor moved. It is also refused if `rides.yml` changed a size the models were built for (wheel radius, track radii, chair chains and so on), if a model is missing, or if the ride's blocks are not there.
+
+Don't run NibiruProps' own wheel swap at the same time. Use its `unswap` first.
+
+### How the models move
+
+- A ride model is one bone, so it is shown as one item display with the item BetterModel made for it. The ride moves that display in the **same server tick** as the seats, from the same clock time and with the same two-tick interpolation, so riders never drift out of their seats. No BetterModel tracker runs.
+- Code: `Scene` (the models of a ride), `Pose` (how a model is turned), `RideModels` and `BetterModelBodies` (reading the items, loaded by reflection), `RideSwap` (blocks), `RideSite` (default anchors and gates). Each ride says which models it has in `models()`, places them in `build()` and moves them in `pose(t)`.
+- **Coaster:** on a grade the car is sheared, not tipped: its floor follows the rail and its backrests stay upright, like the riders. Tipped backrests would cover the riders' eyes on the way down.
+- **Carousel and swings:** the next run starts where the last one stopped. If everybody gets off in the middle of a run, the ride slows down instead of jumping back. The drop tower and the coaster finish their run empty.
+- **Bumper cars:** the NPC cars stay parked in the hall between sessions. An NPC car makes room for each driver, and the driver's own car stays in the hall when they get off, so the hall never empties. After a swap the old parked block cars are no longer obstacles.
+- With models, riders face the way their seat faces when they sit down. They can look around freely after that.
+- Models have no collision: players can walk through the wheel's legs and the rails.

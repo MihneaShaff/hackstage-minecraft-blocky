@@ -247,9 +247,10 @@ def coaster():
     box(b, (74, 87, 0), (5, 8, 148), 'ink')
     for i in range(-6, 7):
         box(b, (77, 87, i*11), (3, 5, 5), 'gold' if i % 2 else 'ice', 15)
-    box(b, (23, 21, -22), (6, 42, 75), 'ocean')
-    box(b, (30, 43, -22), (21, 4, 75), 'gold')
-    box(b, (42, 42, -22), (4, 3, 75), 'ice', 15)
+    # The platform ends short of the gate, or it covers the last letter of the entrance label.
+    box(b, (23, 21, -26), (6, 42, 67), 'ocean')
+    box(b, (30, 43, -26), (21, 4, 67), 'gold')
+    box(b, (42, 42, -26), (4, 3, 67), 'ice', 15)
     save(b, 'A + (26,0,0)', 'fixed', view=(64, 18))
 
 

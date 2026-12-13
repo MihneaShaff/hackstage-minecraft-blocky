@@ -11,6 +11,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import ro.nibiru.events.util.Text;
 
@@ -22,6 +23,8 @@ import ro.nibiru.events.util.Text;
  */
 final class FerrisWheel extends Ride {
     private static final String[] CABINS = {"magenta", "purple", "cyan", "yellow", "pink"};
+    private static final String[] GONDOLAS = {"rides_wheel_gondola", "rides_wheel_gondola_gold", "rides_wheel_gondola_ice",
+            "rides_wheel_gondola_violet"};
 
     private record Rider(int gondola, long boarded, int place) {}
 
@@ -36,6 +39,8 @@ final class FerrisWheel extends Ride {
     private long base;
     private Instant running;
     private long lastStep = -1;
+    private Scene.Piece rim;
+    private final List<Scene.Piece> gondolas = new ArrayList<>();
 
     FerrisWheel(RidesService service, String id, ConfigurationSection cfg, Location anchor) {
         super(service, id, cfg, anchor);
@@ -44,6 +49,37 @@ final class FerrisWheel extends Ride {
         radius = cfg.getDouble("radius", 19);
         hang = cfg.getDouble("hang", 1.4);
         places = Math.max(1, cfg.getInt("seats-per-gondola", 2));
+    }
+
+    @Override
+    List<String> models() {
+        var all = new ArrayList<>(List.of(GONDOLAS));
+        all.addAll(List.of("rides_wheel_base", "rides_wheel_rim", "rides_ticket_booth"));
+        return all;
+    }
+
+    @Override
+    String misfit() {
+        return changed(Map.of("gondolas", 20.0, "seats-per-gondola", 2.0, "radius", 19.0, "hang", 1.4));
+    }
+
+    @Override
+    void build() {
+        scene.add("rides_wheel_base", anchor, Pose.REST);
+        rim = scene.add("rides_wheel_rim", hub, Pose.REST);
+        gondolas.clear();
+        for (int i = 0; i < wheel.gondolas(); i++)
+            gondolas.add(scene.add(GONDOLAS[i % GONDOLAS.length], hub, Pose.REST));
+        pose(base);
+    }
+
+    /** The rim turns with the gondolas; the gondolas hang straight from it. */
+    private void pose(double steps) {
+        rim.move(hub, Pose.of(new Quaternionf().rotationZ((float) (wheel.angle(0, steps) - 1.5 * Math.PI))));
+        for (int i = 0; i < wheel.gondolas(); i++) {
+            double a = wheel.angle(i, steps);
+            gondolas.get(i).move(hub.clone().add(Math.cos(a) * radius, Math.sin(a) * radius, 0), Pose.REST);
+        }
     }
 
     private double runTime(Instant now) {
@@ -86,9 +122,10 @@ final class FerrisWheel extends Ride {
             seat.remove();
             return "Nu te-am putut aseza. Mai incearca o data.";
         }
+        if (scene != null) player.setRotation(-90, 0);
         seats.put(player, seat);
         riders.put(player, new Rider(gondola, step, place));
-        cabins.computeIfAbsent(gondola, g -> Seat.spawn(cabin(g, step),
+        if (scene == null) cabins.computeIfAbsent(gondola, g -> Seat.spawn(cabin(g, step),
                 "minecraft:" + CABINS[g % CABINS.length] + "_stained_glass",
                 new Vector3f(1.3f, 1.9f, .6f * places + .5f), new Vector3f(-.65f, -.75f, -(.6f * places + .5f) / 2)));
         service.showProps(this);
@@ -106,6 +143,7 @@ final class FerrisWheel extends Ride {
         double steps = steps(now);
         boolean dwell = dwelling(now);
         long whole = Math.round(steps);
+        if (scene != null) pose(steps);
         if (dwell && whole != lastStep) {
             lastStep = whole;
             // A full turn: set down everyone whose gondola is back at the bottom.
@@ -162,6 +200,7 @@ final class FerrisWheel extends Ride {
         cabins.values().forEach(BlockDisplay::remove);
         cabins.clear();
         running = null;
+        if (scene != null) pose(base);
     }
 
     @Override

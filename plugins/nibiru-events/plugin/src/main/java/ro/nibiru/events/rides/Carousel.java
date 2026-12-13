@@ -1,52 +1,96 @@
 package ro.nibiru.events.rides;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /**
  * Carousel ({@code Fun.carousel}): 12 horses at radius 7 on the deck (top at anchor + 1), between ey's block
  * horses at radius 6. They turn with the platform and bob up and down, to a small waltz on note blocks.
  */
-final class Carousel extends CycleRide {
+final class Carousel extends SpinRide {
     private static final String[] HORSES = {"white_wool", "pink_wool", "light_blue_wool", "yellow_wool"};
     /** Our own waltz in 3/4, semitones over F#3 (note block range 0..24); the bass plays on each bar's first beat. */
     private static final int[] TUNE = {12, 16, 19, 16, 19, 24, 21, 19, 17, 16, 17, 19,
             14, 17, 21, 17, 21, 23, 24, 21, 19, 16, 14, 12};
     private static final int[] BASS = {0, 5, 7, 0, 2, 7, 5, 0};
 
+    private static final String[] MOUNTS = {"rides_carousel_horse", "rides_carousel_horse_wave", "rides_carousel_horse_sun",
+            "rides_carousel_horse_star", "rides_carousel_flamingo"};
+
     private final int count;
-    private final double radius, height, omega, ramp, run, bob, beat;
+    private final double radius, height, bob, beat;
+    private Scene.Piece top, floor;
+    private final List<Scene.Piece> mounts = new ArrayList<>();
     private long lastBeat = -1;
 
     Carousel(RidesService service, String id, ConfigurationSection cfg, Location anchor) {
-        super(service, id, cfg, anchor);
+        super(service, id, cfg, anchor, .5, 5);
         count = cfg.getInt("seats", 12);
         radius = cfg.getDouble("radius", 7);
         height = cfg.getDouble("seat-height", 1.75);
-        omega = cfg.getDouble("speed", .5);
-        ramp = cfg.getDouble("ramp", 5);
-        run = cfg.getDouble("run", 45);
         bob = cfg.getDouble("bob", .45);
         beat = cfg.getDouble("beat", .42);
     }
 
     @Override int capacity() { return count; }
 
-    @Override double runSeconds() { return run; }
-
     private double angle(int slot, double t) {
-        return slot * 2 * Math.PI / count + Math.PI / count + RideMath.spinAngle(t, run, ramp, omega);
+        return slot * 2 * Math.PI / count + Math.PI / count + spin(t);
+    }
+
+    private double up(int slot, double t) {
+        return RideMath.bob(t, slot, bob, 2.6) * Math.min(1, speed(t) / omega);
+    }
+
+    @Override
+    List<String> models() {
+        var all = new ArrayList<>(List.of(MOUNTS));
+        all.addAll(List.of("rides_carousel_top", "rides_carousel_floor"));
+        return all;
+    }
+
+    @Override
+    String misfit() {
+        return changed(Map.of("radius", 7.0, "seat-height", 1.75));
+    }
+
+    @Override
+    void build() {
+        top = scene.add("rides_carousel_top", anchor, Pose.REST);
+        floor = scene.add("rides_carousel_floor", anchor, Pose.REST);
+        mounts.clear();
+        for (int i = 0; i < count; i++) mounts.add(scene.add(MOUNTS[i % MOUNTS.length], anchor, Pose.REST));
+        pose(0);
+    }
+
+    @Override
+    void pose(double t) {
+        var turn = Pose.spin(-spin(t));
+        top.move(anchor, turn);
+        floor.move(anchor, turn);
+        // The mounts rock a little around the saddle, so the rider's hips stay where they are.
+        double rock = Math.toRadians(2) * Math.min(1, speed(t) / omega) * Math.sin(t * 2 * Math.PI / 1.2);
+        for (int i = 0; i < count; i++) {
+            double a = angle(i, t);
+            var pose = Pose.of(new Quaternionf().rotationY((float) (Math.PI - a)).rotateX((float) rock));
+            var saddle = pose.apply(new Vector3f(0, (float) height, 0));
+            mounts.get(i).move(anchor.clone().add(Math.cos(a) * radius - saddle.x, up(i, t) + height - saddle.y,
+                    Math.sin(a) * radius - saddle.z), pose);
+        }
     }
 
     @Override
     Location seatAt(int slot, double t) {
         double a = angle(slot, t);
-        double up = RideMath.bob(t, slot, bob, 2.6) * Math.min(1, RideMath.spinSpeed(t, run, ramp, omega) / omega);
-        var at = anchor.clone().add(Math.cos(a) * radius, height + up, Math.sin(a) * radius);
+        var at = anchor.clone().add(Math.cos(a) * radius, height + up(slot, t), Math.sin(a) * radius);
         // Facing along the turn: the platform turns toward increasing angle.
         at.setYaw((float) RideMath.yaw(-Math.sin(a), Math.cos(a)));
         return at;

@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.BlockDisplay;
@@ -23,6 +24,7 @@ final class Coaster extends CycleRide {
     private final int cars;
     private final double spacing, seatHeight;
     private final List<BlockDisplay> train = new ArrayList<>();
+    private final List<Scene.Piece> carriages = new ArrayList<>();
     private long lastClatter = -1, lastHud = -1;
     private boolean windOn;
 
@@ -38,6 +40,35 @@ final class Coaster extends CycleRide {
 
     CoasterTrack track() {
         return track;
+    }
+
+    @Override
+    List<String> models() {
+        return List.of("rides_track_arc_0", "rides_track_arc_1", "rides_track_arc_2", "rides_track_arc_3",
+                "rides_coaster_station", "rides_coaster_car_front", "rides_coaster_car");
+    }
+
+    @Override
+    String misfit() {
+        return changed(Map.of("radius-x", 26.0, "radius-z", 11.0, "seat-height", .55));
+    }
+
+    @Override
+    void build() {
+        for (int i = 0; i < 4; i++) scene.add("rides_track_arc_" + i, anchor, Pose.REST);
+        scene.add("rides_coaster_station", anchor.clone().add(26, 0, 0), Pose.REST);
+        carriages.clear();
+        for (int i = 0; i < cars; i++)
+            carriages.add(scene.add(i == 0 ? "rides_coaster_car_front" : "rides_coaster_car", anchor, Pose.REST));
+        pose(0);
+    }
+
+    @Override
+    void pose(double t) {
+        for (int i = 0; i < cars; i++) {
+            var p = car(i, t);
+            carriages.get(i).move(place(p, 0, 0), Pose.onRail(p.yaw(), p.pitch()));
+        }
     }
 
     @Override int capacity() { return cars * 2; }
@@ -71,7 +102,7 @@ final class Coaster extends CycleRide {
     @Override
     String click(Player player, String button, Instant now) {
         String refused = super.click(player, button, now);
-        if (refused == null && train.isEmpty()) {
+        if (refused == null && scene == null && train.isEmpty()) {
             for (int i = 0; i < cars; i++) {
                 var body = Seat.spawn(place(car(i, 0), 0, 0), "minecraft:" + COLOURS[i % COLOURS.length] + "_concrete",
                         new Vector3f(1.1f, .5f, 1.6f), new Vector3f(-.55f, .05f, -.8f));
@@ -97,7 +128,7 @@ final class Coaster extends CycleRide {
             if (index != lastClatter) {
                 lastClatter = index;
                 for (Player p : service.audience(place(car(0, t), 0, 0), 20))
-                    p.playSound(train.isEmpty() ? anchor : train.getFirst().getLocation(),
+                    p.playSound(place(car(0, t), 0, 0),
                             "minecraft:block.chain.step", .7f, index % 2 == 0 ? .7f : .85f);
             }
             windOn = false;

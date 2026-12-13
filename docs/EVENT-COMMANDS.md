@@ -16,6 +16,7 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nebuniru` because Nib
 | `/ne maze build`, `/ne maze status`, `/ne maze restore` | Admin | Open, inspect or restore the [timed hedge maze](CHESS-MAZE.md) |
 | `/ne rides status`, `/ne rides reload` | Admin | [Lunapark rides and roller rink](RIDES.md): state of each ride, or set riders down and re-read `rides.yml` and the anchors |
 | `/ne rides open <ride>`, `/ne rides close <ride>` | Admin | Open or close one ride (`wheel`, `carousel`, `drop`, `bumper`, `coaster`, `swing`, `rink`); closing sets its riders down at the exit |
+| `/ne rides swap <ride\|all>`, `/ne rides restore <ride\|all>` | Admin | Replace a ride's generated blocks with its [3D models](RIDES.md#3d-models) (originals saved first), or put the blocks back |
 | `/ne market build`, `/ne market status`, `/ne market restore` | Admin | Replace the old north, crescent and east stalls, inspect progress or restore [the original stalls](RESORT.md). |
 | `/ne fences build`, `/ne fences status`, `/ne fences restore` | Admin | Install, inspect or remove [partner panels](RESORT.md) from `fences.yml` and restore the ground cover. |
 | `/ne` | everyone | Help. |
