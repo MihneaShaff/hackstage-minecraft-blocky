@@ -96,6 +96,7 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 | 2026-12-12 22:52 | Port **7010** allocated to the server (panel admin) and opened in the [REDACTED] firewall (by the team). **NibiruEvents 0.7.8**: prize wheel site; restart, then a full stop/start; `Roata norocului pornita pe portul 7010` | panel client API |
 | 2026-12-12 22:57 | **0.7.9**: a first visit no longer says the session expired | panel client API |
 | 2026-12-12 22:58 | **0.7.10**: site files sent with `Cache-Control: no-cache`. Checked from the team PC: `/`, `/app.js`, `/api/wheel` 200, `/api/me` 401, bad login 404, form POST 415, `../` 404, CSP header; life check 0 | panel client API |
+| 2026-12-12 23:42 | Menu texts: the live `modules/ui/{festival,menus}.yml` and `lang/*.yml` were still the 0.1.0/0.2.0 defaults with diacritics (a new jar never overwrites them). Checked that nobody had edited them, backed up to `[REDACTED]`, replaced with the 0.2.2 defaults, `/nebuniru ui reload`, no restart | UI check: 248 screens, 0 notes |
 
 - Private access details [REDACTED]
 - Rollback: stop, then restore the tarball above into the volume.
