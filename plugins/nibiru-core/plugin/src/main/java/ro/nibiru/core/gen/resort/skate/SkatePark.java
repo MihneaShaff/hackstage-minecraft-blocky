@@ -163,11 +163,12 @@ public final class SkatePark {
             box(146,80+i,176-i,148,80+i,176-i,"smooth_quartz_stairs[facing=north]");
         }
         for (int[] p : new int[][]{{100,145},{100,173},{114,198},{120,222},{143,150},{143,175},
-                {179,157},{180,175},{180,216},{138,219},{117,129}}) {
+                {179,157},{180,175},{180,216},{138,219},{117,128}}) {
             int x=p[0],z=p[1];
             box(x,80,z,x,86,z,"polished_blackstone_wall[up=true]");
-            box(x-1,87,z,x+1,87,z,"sea_lantern");
-            box(x-1,88,z,x+1,88,z,"warped_slab[type=bottom]");
+            int left=x==143 ? x : x-1;
+            box(left,87,z,x+1,87,z,"sea_lantern");
+            box(left,88,z,x+1,88,z,"warped_slab[type=bottom]");
             set(x,80,z,INK);
             set(x,81,z,GOLD);
         }

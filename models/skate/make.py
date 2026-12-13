@@ -71,7 +71,7 @@ def transition(name, axis, start, across, width, base, heights, color, sides=Tru
             paint=paint.transpose(Image.Transpose.TRANSPOSE)
         ribbon(b,axis,(j,u),(j+1,v),width,m.material("skin"+str(j),paint))
     if sides:
-        # Transparent cutout fascia, inset one eighth texel so it never coincides with the core.
+        # Transparent cutout fascia, offset outward one eighth texel so it never coincides with the core.
         length, height = (len(heights)-1)*16, int(max(heights)*16)
         art=texture("metal",INK,length,height)
         pen=ImageDraw.Draw(art)
@@ -83,7 +83,7 @@ def transition(name, axis, start, across, width, base, heights, color, sides=Tru
             pen.line((col,top+4,col,top+5),fill=SUN)
         m.material("side",art)
         m.material("reverse",art.transpose(Image.Transpose.FLIP_LEFT_RIGHT))
-        a=width*8-.125
+        a=width*8+.125
         if axis=='z':
             b.cube((-a,0,0),(a,height,length),{"west":"side","east":"reverse"})
         else:

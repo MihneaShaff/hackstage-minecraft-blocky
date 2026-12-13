@@ -15,6 +15,9 @@ def blocks(source):
         assert 99<=x<=181 and 128<=z<=224 and (x<=144 or z>=156)
         if block=="air" or block.startswith("light["):
             continue
+        # The start gate spans the roll-in. Only its uprights obstruct the deck.
+        if 101<x<109 and z==220 and y>=97:
+            continue
         i,j=(z-124)*4,(x-95)*4
         tile=top[i:i+4,j:j+4]
         if "stairs[" in block:
@@ -54,12 +57,13 @@ def data(top,paths):
         ((X>=145)&(X<171)&(Z>=221)&(Z<223)) |
         ((X>=144)&(X<156)&(Z>=187)&(Z<200)) |
         (top==80.5))]=WALL
+    mat[(X>=101)&(X<113)&(Z>=216)&(Z<222)&(top>93)]=WALL
+    mat[(Z>=206)&(Z<207)&(X>=122)&(X<135)]=WALL
     mat[top<0]=OUT
     h[top<0]=0
     packed=np.zeros(X.shape,dtype=DTYPE)
     packed["height"]=np.rint(h*64)
     packed["material"]=mat
-    packed.tofile(GRID)
     def sample(x,z):
         i,j=int((z-124)*4),int((x-95)*4)
         assert mat[i,j]<WALL, (x,z)
@@ -67,29 +71,32 @@ def data(top,paths):
     routes={}
     for n,path in enumerate(paths,1):
         key="skate.npc."+str(n)
+        for a,b in zip(path,path[1:]+path[:1]):
+            for x,z in np.linspace(a,b,math.ceil(math.dist(a,b)*16)+1):
+                sample(x,z)
         routes[key]=[[x,sample(x,z),z] for x,z in path]
         points[key]=routes[key][0]+[round(math.degrees(math.atan2(path[0][0]-path[1][0],path[1][1]-path[0][1])),2)]
     for key,(x,y,z,yaw) in points.items():
-        if ".spawn." in key:
+        if ".spawn." in key or ".trick." in key:
             assert abs(y-sample(x,z))<.125
     meta=dict(models=models,points=points,boxes=boxes,paths=routes,rails=rails,
               surface=dict(file=GRID.name,origin=[95.125,124.125],size=[364,420],spacing=.25,
                            order="z-major, x fastest",record="int16le round(y*64), uint8 material",
                            heightScale=64,materials=dict(floor=FLOOR,ramp=RAMP,coping=COPING,wall=WALL,out=OUT)))
-    META.write_text(json.dumps(meta,indent=2)+"\n")
+    return meta,packed.tobytes()
 
 
-def audit(top):
-    layout=json.loads(META.read_text())
-    g=np.fromfile(GRID,DTYPE).reshape(X.shape)
+def audit(top,layout,raw):
+    g=np.frombuffer(raw,DTYPE).reshape(X.shape)
     actual=np.maximum(0,top)
     railmap={"skate_"+r["name"]:r for r in layout["rails"]}
-    measured=set()
+    measured={}
+    ramps={"skate_"+p[0]:p for p in profiles}
     worst=0
     for entry in layout["models"]:
         key=entry["id"]
         assert entry["yaw"]==180
-        if key not in railmap and key not in {"skate_"+p[0] for p in profiles}:
+        if key not in railmap and key not in ramps and key!="skate_marker":
             continue
         m=load(HERE/(key+".bbmodel"))
         # Intersect vertical rays with each finite top quad, after recovering its saved rotation and pivot.
@@ -113,14 +120,19 @@ def audit(top):
                 err=float(np.max(abs(np.linspace(p[1],(q+r-p)[1],len(s))-np.interp(s,stations,np.array(line)[:,1]))))
                 assert max(abs(p[2-idx]+(u[2-idx]+v[2-idx])/2-line[0][2-idx]),abs(abs(u[2-idx]+v[2-idx])-rail["width"]))<1e-5
                 worst=max(worst,err)
-                measured.add(key)
+                measured.setdefault(key,[]).append([lo,hi])
                 if rail["kind"]!="coping" and not key.startswith("skate_pad_"):
                     continue
             a=((X-p[0])*v[2]-(Z-p[2])*v[0])/det
             b=((Z-p[2])*u[0]-(X-p[0])*u[2])/det
             mask=(a>=0)&(a<1)&(b>=0)&(b<1)
             actual[mask]=np.maximum(actual[mask],p[1]+u[1]*a[mask]+v[1]*b[mask])
-    assert measured==railmap.keys() and worst<=.125
+    assert measured.keys()==railmap.keys() and worst<=.125
+    for key,segments in measured.items():
+        line=railmap[key]["points"]
+        idx=0 if line[0][0]!=line[-1][0] else 2
+        expected=[[a[idx],b[idx]] for a,b in zip(line,line[1:])]
+        assert np.allclose(sorted(segments),expected,rtol=0,atol=1e-6),key
     err=abs(actual-g["height"]/64)
     print(f"{g.size} samples, {len(measured)} lines. Max grid error {err.max():.6f} m, max rail error {worst:.6f} m.")
     assert err.max()<=.125, (np.unravel_index(err.argmax(),X.shape),err.max())
@@ -153,6 +165,11 @@ if __name__=="__main__":
     args=parser.parse_args()
     paths=course()
     top=blocks(args.dump)
+    layout,raw=data(top,paths)
+    if not args.export:
+        assert json.loads(META.read_text())==layout, "Stale skate.json"
+        assert GRID.read_bytes()==raw, "Stale skate-surface.bin"
+    audit(top,layout,raw)
     if args.export:
-        data(top,paths)
-    audit(top)
+        GRID.write_bytes(raw)
+        META.write_text(json.dumps(layout,indent=2)+"\n")

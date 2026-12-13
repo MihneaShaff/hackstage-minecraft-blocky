@@ -39,3 +39,16 @@ The [model catalogue](../models/skate/README.md) lists dimensions, anchors, anim
 In reading order the deck IDs are `skate_board` (Orbit), then the same prefix with `_tide`, `_bolt`, `_kiss`, `_check`, `_bloom`, `_viper` and `_nova`. Each has a stationary deck and two animated axle groups called `front` and `rear`. Loop `roll` while moving. Wheels contact the model origin plane. The grip is 0.25 m above it. The cards use the same IDs in [NibiruUI](../plugins/nibiru-ui/art/cards). Each item uses `minecraft:item_model="nibiru:skate/<id>"` including `skate_helmet`, `skate_pads` and `skate_trophy`. For the wearable appearance set the equippable component's slot and asset_id to `head` and `nibiru:skate_helmet` or `legs` and `nibiru:skate_pads`.
 
 VAL and ZBOR mark the waves and the pool, ROTI identifies the board counter and SUS marks the start tower. The five double-chevron inlays correspond to `skate.trick.1` through `skate.trick.5`.
+
+## Installing and pasting
+
+1. Build NibiruCore with `sh gradlew :plugin:build` under `plugins/nibiru-core`. Its jar embeds the layout and transition table. Give the riding plugin the matching JSON and binary pair.
+2. Install the jar with FAWE or WorldEdit and BetterModel. Copy all 64 `models/skate/*.bbmodel` into `plugins/BetterModel/models/` and merge the skate files from `resourcepack/assets/nibiru/` into the corresponding folder under `plugins/NibiruCore/resourcepack/base/`. Restart, wait for BetterModel to finish and run `/nebuniru pack build`. Update the served pack and SHA-1, reload and reconnect.
+3. Check `build-world`. Run `/nebuniru gen skate paste` once. The command checks for the 54 distinct static models before writing blocks. It saves a timestamped `skate-before-*.schem` and edits only explicit positions, including air for the pool and green belt. It persists `plugins/NibiruCore/skate.world` to restore displays automatically. A repeated paste replaces the trackers.
+4. To roll back, run `/nebuniru gen skate hide` and restore the original backup with `//schem load <backup>` and `//paste -o` in the same world. The backup covers the bounding rectangle, so check for intervening edits. The bare command `/nebuniru gen skate` only saves a schematic. Direct schematic paste cannot distinguish untouched land from explicit air.
+
+The fixed footprint is X 99..181, Z 128..224, excluding X 145..181 at Z 128..155. The north-east dome, counter approach, promenade and outer paths stay clear. Players enter at Y 80. The western start deck is Y 93, the floor of the deep end is Y 76. The display radius is 100 m from each anchor, refreshed every ten ticks. The maximum static budget is 58 single-bone placements with 239 cubes in total. Add three display bones per moving board.
+
+The survey treats the start gate as an overhead span, its uprights as walls and the pedestrian stand and board hut as non-rideable. It checks every spawn and trick point, traces the NPC loops at intervals of at most 1/16 m and checks the endpoints of every grind segment. Export runs the audit before replacing the two files. Running without `--export` also rejects stale files.
+
+The host dump contains 73,446 explicit writes. The largest measured difference is 0.0125 m at the raised chevrons, below the 0.125 m tolerance. The grind lines agree to six decimal places.
