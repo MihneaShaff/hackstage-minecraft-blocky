@@ -445,13 +445,35 @@ def gazda():
     return s, present
 
 
+def deck():
+    """The travelling stage of the small venues: five blocks wide, half a block high, with a lit edge."""
+    m = Model("act_deck")
+    m.paint("planks", "planks", "#6b4a7a")
+    m.paint("frame", "metal", "#3d3a4a")
+    m.paint("pink", "neon", "#ff5fb0")
+    m.paint("cyan", "neon", "#43e0ff")
+    m.paint("front", "painted", "#2a1548")
+    b = m.bone("deck")
+    b.cube((-40, 1, -24), (40, 8, 24), {"up": "planks", "down": "frame", "*": "front"})
+    b.cube((-41, 0, -25), (41, 1, 25), "frame").cube((-41, 6, -25), (41, 8.2, -24), "pink", light=15)
+    for x in (-41, 40):
+        b.cube((x, 6, -24), (x + 1, 8.2, 24), "cyan", light=15)
+    for x in range(-32, 33, 16):
+        b.cube((x - 5, 2, -24.6), (x + 5, 5, -23.6), {"north": "cyan" if x % 32 else "pink", "*": "frame"}, light=15)
+    for x in (-36, 36):                                  # two steps on each side of the front
+        b.cube((x - 6, 0, -31), (x + 6, 4, -25), "frame")
+    m.save(HERE / "act_deck.bbmodel")
+    m.render(HERE / "preview" / "deck.png", yaw=25, pitch=20, size=500)
+    return len(m.lint(0))
+
+
 CAST = {"wiz": wiz, "carti": carti, "tigaia": tigaia, "tolanit": tolanit, "auzi": auzi, "imediat": imediat, "bani": bani, "bunica": bunica, "gazda": gazda}
 
 
 def main():
     preview = HERE / "preview"
     preview.mkdir(exist_ok=True)
-    rows, problems = [], 0
+    rows, problems = [], deck()
     for build in CAST.values():
         artist, dance = build()
         artist.animate(dance)
