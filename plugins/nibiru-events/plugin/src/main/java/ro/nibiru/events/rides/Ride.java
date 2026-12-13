@@ -26,6 +26,8 @@ abstract class Ride {
     final String name;
     final Map<Player, Seat> seats = new LinkedHashMap<>();
     boolean open;
+    /** The ride's 3D models, or null while it runs on ey's blocks and the block displays. */
+    Scene scene;
 
     Ride(RidesService service, String id, ConfigurationSection cfg, Location anchor) {
         this.service = service;
@@ -66,6 +68,53 @@ abstract class Ride {
 
     int riders() {
         return seats.size();
+    }
+
+    // ------------------------------------------------------------------ models (models/rides/README.md)
+
+    /** Every model the ride needs; it only changes its look when BetterModel has all of them. */
+    List<String> models() {
+        return List.of();
+    }
+
+    /** Places the models at rest. Called with {@link #scene} set and nobody on the ride. */
+    void build() {
+    }
+
+    /** The models were built for the default layout. Names the first setting in rides.yml that no longer matches. */
+    String misfit() {
+        return null;
+    }
+
+    final String changed(String key, double made) {
+        return Math.abs(cfg.getDouble(key, made) - made) < 1e-6 ? null : key;
+    }
+
+    final String changed(Map<String, Double> made) {
+        return made.entrySet().stream().map(e -> changed(e.getKey(), e.getValue()))
+                .filter(java.util.Objects::nonNull).findFirst().orElse(null);
+    }
+
+    /** Puts the models up. The entrance arch and its queue rails come with every ride. */
+    void dress(RideModels source, RideSite site) {
+        scene = new Scene(source);
+        var gate = anchor.clone().add(site.gateX(), 0, site.gateZ());
+        var pose = Pose.facing(site.gateYaw());
+        scene.add("rides_arch_" + id, gate, pose);
+        var lane = pose.apply(new org.joml.Vector3f(0, 0, -2));
+        scene.add("rides_queue_rails", gate.clone().add(lane.x, 0, lane.z), pose);
+        if (id.equals("wheel")) scene.add("rides_ticket_booth", anchor.clone().add(-19, 0, 10), Pose.REST);
+        build();
+    }
+
+    void undress() {
+        if (scene != null) scene.close();
+        scene = null;
+    }
+
+    /** An invisible seat: the model around it is the visible part. */
+    static Seat bare(Location at) {
+        return new Seat(at, null, new org.joml.Vector3f(1), new org.joml.Vector3f());
     }
 
     /** Takes a player off the ride and puts them on the exit, safely. */

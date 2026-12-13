@@ -1,0 +1,606 @@
+{
+  "models": [
+    {
+      "id": "decor_charger",
+      "at": [
+        209.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. The octopus offers a phone joke at a resting spot."
+    },
+    {
+      "id": "decor_crab_band",
+      "at": [
+        194.5,
+        80,
+        -318.5
+      ],
+      "yaw": 0,
+      "note": "Outer sand. A miniature concert faces walkers from the outer sand."
+    },
+    {
+      "id": "decor_duck",
+      "at": [
+        163.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. Sailor duck marks a gap in the palms for families."
+    },
+    {
+      "id": "decor_castle",
+      "at": [
+        117.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. The little flag makes a meeting point visible above the sand."
+    },
+    {
+      "id": "decor_stranded",
+      "at": [
+        88.5,
+        80,
+        -307.5
+      ],
+      "yaw": 0,
+      "note": "Flat dune break. The wreck starts a beach scene with the nearby alien."
+    },
+    {
+      "id": "decor_sunbather",
+      "at": [
+        88.5,
+        80,
+        -314.5
+      ],
+      "yaw": 0,
+      "note": "Flat dune break. The alien gets space to stretch out without taking a real lounger."
+    },
+    {
+      "id": "decor_cool_palm",
+      "at": [
+        48.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. Headphones distinguish this mid-walk landmark from the real palms."
+    },
+    {
+      "id": "decor_surf_arch",
+      "at": [
+        2.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. A photo arch sits parallel to the walk with no path through its feet."
+    },
+    {
+      "id": "decor_diver",
+      "at": [
+        -17.5,
+        80,
+        -318.5
+      ],
+      "yaw": 0,
+      "note": "Outer sand. A lost helmet sits on dry sand just inland of the surf."
+    },
+    {
+      "id": "decor_socks",
+      "at": [
+        -43.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. Wayward laundry brightens the gap between trunks."
+    },
+    {
+      "id": "decor_melt",
+      "at": [
+        -69.5,
+        80,
+        -314.5
+      ],
+      "yaw": 0,
+      "note": "Flat dune break. The dripping cone gives the snack stop a sunny punchline."
+    },
+    {
+      "id": "decor_hammock",
+      "at": [
+        -103.5,
+        80,
+        -307.5
+      ],
+      "yaw": 0,
+      "note": "Flat dune break. A shaded rest scene fits the wider gap between fixtures."
+    },
+    {
+      "id": "decor_domino",
+      "at": [
+        -135.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. A crowned game piece marks a meeting place outside the games."
+    },
+    {
+      "id": "decor_gull",
+      "at": [
+        -158.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. A chip thief catches visitors walking back from refreshments."
+    },
+    {
+      "id": "decor_telescope",
+      "at": [
+        -181.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. The scope points out to sea from a clear strip of sand."
+    },
+    {
+      "id": "decor_pond",
+      "at": [
+        -227.5,
+        80,
+        -288.5
+      ],
+      "yaw": -180,
+      "note": "Palm gap. Paired birds give the long walk a quiet stopping point."
+    },
+    {
+      "id": "decor_treasure",
+      "at": [
+        -295.5,
+        80,
+        -307.5
+      ],
+      "yaw": 0,
+      "note": "Flat dune break. A moving lid rewards a detour from the boardwalk."
+    },
+    {
+      "id": "decor_duck",
+      "at": [
+        -346.5,
+        80,
+        -253.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. Sailor duck marks a gap in the palms for families."
+    },
+    {
+      "id": "decor_message",
+      "at": [
+        -376.5,
+        80,
+        -236.5
+      ],
+      "yaw": -90,
+      "note": "Outer sand. A washed-up letter gives beachcombers a find on the sand."
+    },
+    {
+      "id": "decor_selfie",
+      "at": [
+        -346.5,
+        80,
+        -207.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. The frame gives photographers standing room on the sand."
+    },
+    {
+      "id": "decor_cocktail",
+      "at": [
+        -346.5,
+        80,
+        -184.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. The umbrella echoes the shore bar along the walk."
+    },
+    {
+      "id": "decor_dolphin",
+      "at": [
+        -365.5,
+        80,
+        -132.5
+      ],
+      "yaw": -90,
+      "note": "Flat dune break. A low splash silhouette breaks up a dry stretch of sand."
+    },
+    {
+      "id": "decor_charger",
+      "at": [
+        -346.5,
+        80,
+        -115.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. The octopus offers a phone joke at a resting spot."
+    },
+    {
+      "id": "decor_finger",
+      "at": [
+        -346.5,
+        80,
+        -69.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. A foam hand welcomes walkers without obscuring a venue."
+    },
+    {
+      "id": "decor_hermit",
+      "at": [
+        -376.5,
+        80,
+        -45.5
+      ],
+      "yaw": -90,
+      "note": "Outer sand. A bucket crab sits low enough to keep the shore in view."
+    },
+    {
+      "id": "decor_surf_arch",
+      "at": [
+        -346.5,
+        80,
+        -23.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. A photo arch sits parallel to the walk with no path through its feet."
+    },
+    {
+      "id": "decor_melt",
+      "at": [
+        -346.5,
+        80,
+        -0.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. The dripping cone gives the snack stop a sunny punchline."
+    },
+    {
+      "id": "decor_pond",
+      "at": [
+        -365.5,
+        80,
+        59.5
+      ],
+      "yaw": -90,
+      "note": "Flat dune break. Paired birds give the long walk a quiet stopping point."
+    },
+    {
+      "id": "decor_hammock",
+      "at": [
+        -346.5,
+        80,
+        91.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. A shaded rest scene fits the wider gap between fixtures."
+    },
+    {
+      "id": "decor_gull",
+      "at": [
+        -372.5,
+        80,
+        121.5
+      ],
+      "yaw": -90,
+      "note": "Flat dune break. A chip thief catches visitors walking back from refreshments."
+    },
+    {
+      "id": "decor_treasure",
+      "at": [
+        -376.5,
+        80,
+        165.5
+      ],
+      "yaw": -90,
+      "note": "Outer sand. A moving lid rewards a detour from the boardwalk."
+    },
+    {
+      "id": "decor_donut",
+      "at": [
+        -346.5,
+        80,
+        206.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. A low float leaves the palms visible behind it."
+    },
+    {
+      "id": "decor_finger",
+      "at": [
+        -312.5,
+        80,
+        234.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. A foam hand welcomes walkers without obscuring a venue."
+    },
+    {
+      "id": "decor_crab_band",
+      "at": [
+        -296.5,
+        80,
+        264.5
+      ],
+      "yaw": 180,
+      "note": "Outer sand. A miniature concert faces walkers from the outer sand."
+    },
+    {
+      "id": "decor_cool_palm",
+      "at": [
+        -266.5,
+        80,
+        234.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. Headphones distinguish this mid-walk landmark from the real palms."
+    },
+    {
+      "id": "decor_donut",
+      "at": [
+        -220.5,
+        80,
+        234.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. A low float leaves the palms visible behind it."
+    },
+    {
+      "id": "decor_selfie",
+      "at": [
+        -191.5,
+        80,
+        253.5
+      ],
+      "yaw": 180,
+      "note": "Flat dune break. The frame gives photographers standing room on the sand."
+    },
+    {
+      "id": "decor_sunbather",
+      "at": [
+        -174.5,
+        80,
+        234.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. The alien gets space to stretch out without taking a real lounger."
+    },
+    {
+      "id": "decor_melt",
+      "at": [
+        -79.5,
+        80,
+        402.5
+      ],
+      "yaw": 180,
+      "note": "Flat dune break. The dripping cone gives the snack stop a sunny punchline."
+    },
+    {
+      "id": "decor_gull",
+      "at": [
+        -70.5,
+        80,
+        376.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. A chip thief catches visitors walking back from refreshments."
+    },
+    {
+      "id": "decor_diver",
+      "at": [
+        -35.5,
+        80,
+        406.5
+      ],
+      "yaw": 180,
+      "note": "Outer sand. A lost helmet sits on dry sand just inland of the surf."
+    },
+    {
+      "id": "decor_socks",
+      "at": [
+        -1.5,
+        80,
+        376.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. Wayward laundry brightens the gap between trunks."
+    },
+    {
+      "id": "decor_cocktail",
+      "at": [
+        44.5,
+        80,
+        376.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. The umbrella echoes the shore bar along the walk."
+    },
+    {
+      "id": "decor_stranded",
+      "at": [
+        50.5,
+        80,
+        395.5
+      ],
+      "yaw": 180,
+      "note": "Flat dune break. The wreck starts a beach scene with the nearby alien."
+    },
+    {
+      "id": "decor_sunbather",
+      "at": [
+        67.5,
+        80,
+        376.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. The alien gets space to stretch out without taking a real lounger."
+    },
+    {
+      "id": "decor_message",
+      "at": [
+        112.5,
+        80,
+        402.5
+      ],
+      "yaw": 180,
+      "note": "Flat dune break. A washed-up letter gives beachcombers a find on the sand."
+    },
+    {
+      "id": "decor_domino",
+      "at": [
+        136.5,
+        80,
+        376.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. A crowned game piece marks a meeting place outside the games."
+    },
+    {
+      "id": "decor_hermit",
+      "at": [
+        182.5,
+        80,
+        376.5
+      ],
+      "yaw": 0,
+      "note": "Palm gap. A bucket crab sits low enough to keep the shore in view."
+    },
+    {
+      "id": "decor_selfie",
+      "at": [
+        234.5,
+        80,
+        340.5
+      ],
+      "yaw": -90,
+      "note": "Palm gap. The frame gives photographers standing room on the sand."
+    },
+    {
+      "id": "decor_telescope",
+      "at": [
+        260.5,
+        80,
+        315.5
+      ],
+      "yaw": -90,
+      "note": "Flat dune break. The scope points out to sea from a clear strip of sand."
+    },
+    {
+      "id": "decor_duck",
+      "at": [
+        253.5,
+        80,
+        315.5
+      ],
+      "yaw": 90,
+      "note": "Flat dune break. Sailor duck marks a gap in the palms for families."
+    },
+    {
+      "id": "decor_castle",
+      "at": [
+        234.5,
+        80,
+        294.5
+      ],
+      "yaw": -90,
+      "note": "Palm gap. The little flag makes a meeting point visible above the sand."
+    },
+    {
+      "id": "decor_charger",
+      "at": [
+        264.5,
+        80,
+        275.5
+      ],
+      "yaw": 90,
+      "note": "Outer sand. The octopus offers a phone joke at a resting spot."
+    },
+    {
+      "id": "decor_dolphin",
+      "at": [
+        234.5,
+        80,
+        271.5
+      ],
+      "yaw": -90,
+      "note": "Palm gap. A low splash silhouette breaks up a dry stretch of sand."
+    },
+    {
+      "id": "decor_gull",
+      "at": [
+        -103.5,
+        80,
+        273.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. A chip thief catches visitors walking back from refreshments."
+    },
+    {
+      "id": "decor_crab_band",
+      "at": [
+        -133.5,
+        80,
+        290.5
+      ],
+      "yaw": -90,
+      "note": "Outer sand. A miniature concert faces walkers from the outer sand."
+    },
+    {
+      "id": "decor_hammock",
+      "at": [
+        -122.5,
+        80,
+        298.5
+      ],
+      "yaw": -90,
+      "note": "Flat dune break. A shaded rest scene fits the wider gap between fixtures."
+    },
+    {
+      "id": "decor_surf_arch",
+      "at": [
+        -103.5,
+        80,
+        319.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. A photo arch sits parallel to the walk with no path through its feet."
+    },
+    {
+      "id": "decor_message",
+      "at": [
+        -133.5,
+        80,
+        308.5
+      ],
+      "yaw": -90,
+      "note": "Outer sand. A washed-up letter gives beachcombers a find on the sand."
+    },
+    {
+      "id": "decor_cool_palm",
+      "at": [
+        -103.5,
+        80,
+        342.5
+      ],
+      "yaw": 90,
+      "note": "Palm gap. Headphones distinguish this mid-walk landmark from the real palms."
+    }
+  ],
+  "points": {},
+  "boxes": {}
+}

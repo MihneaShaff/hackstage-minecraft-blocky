@@ -91,7 +91,7 @@ def wiz(song):
 
 
 def carti(song):
-    """Playboi Carti: rage over a chess board. A hard synth loop, rolling hats, wooden pieces and a shuffled deck."""
+    """Playboi Cartoane: rage over a chess board. A hard synth loop, rolling hats, wooden pieces and a shuffled deck."""
     roots = [30, 30, 33, 28]
     k, c, h, ho, w = s.kick(50, 190, 9, 3, 0.4), s.clap(), s.hat(0.028), s.hat(0.12, 6500), s.wood(79)
     main = [b for n in ("verse", "drop", "drop2") for b in song.span(n)]
@@ -423,7 +423,7 @@ def bunica(song):
 
 
 # As the line-up writes them; the screens show "artist / song".
-ARTISTS = {"wiz-cafealifa": "Wiz Cafealifa", "playboi-carti": "Playboi Carti", "tigaia": "Tigaia", "don-tolanit": "Don Tolanit", "lil-auzi": "Lil Auzi?", "asap-imediat": "A$AP Imediat", "50-de-bani": "50 de Bani", "bad-bunica": "Bad Bunica"}
+ARTISTS = {"wiz-cafealifa": "Wiz Cafealifa", "playboi-carti": "Playboi Cartoane", "tigaia": "Tigaia", "don-tolanit": "Don Tolanit", "lil-auzi": "Lil Auzi?", "asap-imediat": "A$AP Imediat", "50-de-bani": "50 de Bani", "bad-bunica": "Bad Bunica"}
 
 # id: (composer, title, bpm, bars, swing, sections)
 SONGS = {

@@ -8,7 +8,7 @@ names, not from real people.
 | Model | Who | Recognise by | Cubes |
 |---|---|---|---|
 | `act_wiz_cafealifa` | Wiz Cafealifa | a mug for a hat, beach shirt | 25 |
-| `act_playboi_carti` | Playboi Carti | white king's crown, checked jacket, a fan of cards | 29 |
+| `act_playboi_carti` | Playboi Cartoane | white king's crown, checked jacket, a fan of cards | 29 |
 | `act_tigaia` | Tigaia | chef's hat, moustache, a sausage in the pan | 24 |
 | `act_don_tolanit` | Don Tolanit | pyjamas, nightcap, pillow on his back | 23 |
 | `act_lil_auzi` | Lil Auzi? | headphones twice his size | 27 |

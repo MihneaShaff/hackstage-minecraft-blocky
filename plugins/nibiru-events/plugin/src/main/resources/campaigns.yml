@@ -4,7 +4,7 @@
 campaigns:
   demo-energy-summer:
     brand: demo-energy
-    name: "Demo Energy: Vara pe Nibiru"
+    name: "Demo Energy: Vara la NEBUNIRU"
     starts: "2026-01-01T00:00"
     ends: "2027-12-31T23:59"
     objectives:
@@ -20,7 +20,7 @@ campaigns:
         type: COLLECT
         target: demo-energy-can
         amount: 5
-        description: "Gaseste 5 doze ascunse pe Nibiru"
+        description: "Gaseste 5 doze ascunse prin statiune"
     rewards:
       - type: MESSAGE
         value: "<gold>Felicitari, <player>!</gold> <gray>Ai terminat campania Demo Energy.</gray>"

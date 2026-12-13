@@ -82,10 +82,11 @@ resource-pack:
   # Kick players who decline the pack.
   required: false
   # MiniMessage text on the client's download prompt. Empty = vanilla prompt.
-  prompt: "<light_purple>NIBIRU</light_purple> uses a small resource pack for signs, logos and sounds."
+  prompt: "<light_purple>NEBUNIRU</light_purple> uses a small resource pack for signs, logos and sounds."
 
 # One BetterModel display per ship, sent only to nearby players.
 sky:
   enabled: true
   range: 176
   speed: 1.0
+  scale: 2.5

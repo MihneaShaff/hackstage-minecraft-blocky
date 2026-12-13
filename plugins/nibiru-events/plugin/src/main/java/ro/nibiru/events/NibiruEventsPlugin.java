@@ -292,7 +292,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
         command = new EventsCommand(this);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
-            event.registrar().register(command.build(), "NibiruEvents: evenimente, show-uri, efecte", List.of("nevents"));
+            event.registrar().register(command.build(), "NEBUNIRU: evenimente, show-uri, efecte", List.of("nevents"));
             event.registrar().register(ro.nibiru.events.command.OpenStageCommands.player(this), "Show-ul tau pe scena Arena A");
         });
 

@@ -23,7 +23,7 @@ W, H, FRAMES = 288, 160, 4
 # act: (model, lines of the name, background, main colour, second colour, pattern, frames: (animation, seconds))
 ACTS = {
     "wiz-cafealifa": ("act_wiz_cafealifa", ["WIZ", "CAFEALIFA"], "#1f5c58", "#ffcf8a", "#e0703a", "sun", [("sing", 0), ("sing", 1), ("dance", 1.5), ("sing", 3)]),
-    "playboi-carti": ("act_playboi_carti", ["PLAYBOI", "CARTI"], "#2b2438", "#f5f1ea", "#a6404e", "board", [("sing", .25), ("dance", .5), ("sing", 2.25), ("dance", 1.5)]),
+    "playboi-carti": ("act_playboi_carti", ["PLAYBOI", "CARTOANE"], "#2b2438", "#f5f1ea", "#a6404e", "board", [("sing", .25), ("dance", .5), ("sing", 2.25), ("dance", 1.5)]),
     "tigaia": ("act_tigaia", ["TIGAIA"], "#7a2f2a", "#ffcf5a", "#ff8a3d", "flames", [("dance", 0), ("dance", .6), ("sing", 1), ("dance", 2.6)]),
     "don-tolanit": ("act_don_tolanit", ["DON", "TOLANIT"], "#2a2160", "#ffcf8a", "#ff8a3d", "moon", [("dance", 0), ("dance", 1), ("dance", 2), ("dance", 3)]),
     "lil-auzi": ("act_lil_auzi", ["LIL AUZI?"], "#123f3a", "#43e0ff", "#ff5fb0", "bars", [("dance", .5), ("dance", 1.5), ("dance", 2.5), ("dance", 3)]),

@@ -11,7 +11,7 @@ PREVIEW = ROOT / "docs/img/fx"
 PREVIEW.mkdir(parents=True, exist_ok=True)
 FRAMES = {}
 # Near-neutral dye bases. Cool lilac shade, steel midtone and warm ivory rim.
-PEARL = ["#79699f", "#a9acd2", "#dce6fa", "#fff9e8", "#ffffff"]
+PEARL = ["#79699f", "#a9acd2", "#dce6fa", "#fff9e8", "#fffdf6"]
 BRAND = ["#ff8a3d", "#43e0ff", "#61fc86", "#8a3ffc", "#ff5fb0", "#fff9e8"]
 
 
@@ -194,7 +194,7 @@ def export(name, frames, speed=2):
 def sheet(file, rows, columns):
     image = Image.new("RGBA", (40 + 112 * columns, 72 + 140 * len(rows)), "#100f20")
     draw = ImageDraw.Draw(image)
-    draw.text((24, 21), "NIBIRU   /   " + file.upper(), "#ff5fb0", font=ImageFont.load_default(20))
+    draw.text((24, 21), "NEBUNIRU   /   " + file.upper(), "#ff5fb0", font=ImageFont.load_default(20))
     for row, (title, names, tints) in enumerate(rows):
         y = 60 + row * 140
         draw.text((24, y), title, "#eef4ff", font=ImageFont.load_default(16))

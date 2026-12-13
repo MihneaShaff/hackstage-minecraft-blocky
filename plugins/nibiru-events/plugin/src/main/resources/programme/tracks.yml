@@ -12,7 +12,7 @@ tracks:
     sections: {intro: 1, verse: 5, hook: 9, break: 17, hook2: 21, out: 25}
   act-playboi-carti:
     name: "Sah, septica si table"
-    artist: "Playboi Carti"
+    artist: "Playboi Cartoane"
     sound: nibiru:music.act_playboi_carti
     bpm: 150
     offset: 0ms

@@ -187,7 +187,7 @@ def preview(rows):
     sheet = Image.new("RGBA", (cell * 8 + 40, (cell + 28) * len(rows) + 50), (16, 14, 28, 255))
     from PIL import ImageDraw
     draw = ImageDraw.Draw(sheet)
-    draw.text((20, 14), "NIBIRU / NATURAL FX (64 px, 32 frames, every 4th frame shown)", fill=(255, 95, 176, 255))
+    draw.text((20, 14), "NEBUNIRU / NATURAL FX (64 px, 32 frames, every 4th frame shown)", fill=(255, 95, 176, 255))
     for r, (label, layers) in enumerate(rows):
         y = 44 + r * (cell + 28)
         draw.text((20, y), label, fill=(230, 230, 240, 255))

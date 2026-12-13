@@ -19,12 +19,12 @@ The link is good for one use, expires after 10 minutes and works only for the ne
 | Prize | Chance | Daily stock (all players) |
 |---|---:|---:|
 | 4 bilete gratis pe Promenada NEBUNIRU | 1% | 2 |
-| Bilet gratis la NIBIRU | 2% | 3 |
-| 30% reducere la biletul NIBIRU | 6% | - |
+| Bilet gratis la NEBUNIRU | 2% | 3 |
+| 30% reducere la biletul NEBUNIRU | 6% | - |
 | 20% reducere la biletele de concert | 10% | - |
-| Intrare gratuita la un after party NIBIRU | 4% | 10 |
+| Intrare gratuita la un after party NEBUNIRU | 4% | 10 |
 | O zi cu acces in zona VIP | 2% | 3 |
-| 10% reducere la biletul NIBIRU | 20% | - (the fallback) |
+| 10% reducere la biletul NEBUNIRU | 20% | - (the fallback) |
 | Tricou NEBUNIRU | 5% | 20 |
 | 25 de puncte inapoi in joc | 25% | - |
 | Mai incearca | 25% | - |
