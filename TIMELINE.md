@@ -6,6 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:42 — A tour of the Roblox concert and hoverboard quest
+- Added a [walkthrough of Hai la Plaja!](roblox/README.md) with 12 screenshots from the concept demo. Follow the player from the waterfront stage to three neon triangles, then see how a single-use code takes the reward from Roblox to the website.
+- The tour separates the recorded gameplay from the proposed resort programme and prizes. The Roblox folder contains the guide and screenshots only.
+
 ### 07:40 — The whole server is in the repo, cleaned of secrets
 - [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.
 - Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.
