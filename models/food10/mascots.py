@@ -161,7 +161,7 @@ def sculpt(key,m,c):
         for i in range(12):
             r=14+i
             color=("biscuit","cocoa","orange","lime","biscuit","cream")[i%6]
-            spit.cube((-r,10+8*i,-r),(r,18+8*i,r),color,rotation=(0,i*22.5,0))
+            spit.cube((-r,10+8*i,-r),(r,18+8*i,r),color,rotation=(0,0 if i>=8 else i*22.5,0))
         for x in (-12,6):
             spit.cube((x,85,-25),(x+6,95,-23),"ink")
             spit.cube((x,91,-26),(x+3,95,-25),"bulb",light=15)

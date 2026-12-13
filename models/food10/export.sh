@@ -8,3 +8,4 @@ javac -d "$out" "$source_dir/Canvas.java" "$source_dir"/resort/food/*.java
 mkdir -p layouts
 java -cp "$out" ro.nibiru.core.gen.resort.food.FoodBoulevard layouts/food.json "$out/blocks"
 python3 models/food10/check.py "$out/blocks"
+python3 models/food10/preview.py "$out/blocks"

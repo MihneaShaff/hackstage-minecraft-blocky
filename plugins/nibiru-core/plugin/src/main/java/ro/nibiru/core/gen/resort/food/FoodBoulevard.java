@@ -30,7 +30,8 @@ public final class FoodBoulevard {
             if (b.equals(block) || (!fence && (b.endsWith("_pane") || b.equals("iron_bars")))
                     || b.endsWith("_concrete") || b.endsWith("_planks") || b.endsWith("_wood")
                     || b.endsWith("_glass") || b.endsWith("_froglight") || b.endsWith("_block")
-                    || b.endsWith("_bricks") || b.equals("smooth_quartz") || b.equals("sea_lantern")
+                    || b.endsWith("_hyphae") || b.endsWith("_terracotta") || b.endsWith("_log")
+                    || b.endsWith("_wool") || b.equals("bricks") || b.equals("glass") || b.endsWith("_bricks") || b.equals("smooth_quartz") || b.equals("sea_lantern")
                     || b.equals("quartz_pillar") || b.equals("smooth_sandstone"))
                 sides.add(DIR[i]+"=true");
         }

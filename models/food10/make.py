@@ -89,47 +89,60 @@ def brand(key):
     save(m,"fascia")
     m,c=start(key+"_menu",a,b)
     for i,(dish,text) in enumerate(dishes[:3]):
-        im=tile(INK,76,30)
+        im=tile(INK,96,30)
         d=ImageDraw.Draw(im)
-        d.rectangle((0,0,75,1),a)
-        d.rectangle((0,28,75,29),b)
+        d.rectangle((0,0,95,1),a)
+        d.rectangle((0,28,95,29),b)
         d.rounded_rectangle((2,4,21,25),3,ramp(a)[0])
         im.alpha_composite(sprite(dish),(4,7))
-        # Up to three rows, with room for a long single word under the icon.
+        # Up to three rows, eleven letters per row beside the dish sprite.
         words=text.upper().replace("&"," ").replace("-"," ").split()
         lines=[]
         for word in words:
-            if lines and len(lines[-1])+len(word)<8:
+            if lines and len(lines[-1])+len(word)<11:
                 lines[-1]+=" "+word
             else:
                 lines.append(word)
+        assert len(lines)<=3 and max(map(len,lines))<=11, text
         for k,line in enumerate(lines):
-            label(d,49,15-4*len(lines)+k*8,line,1,PAPER if k!=1 else GOLD)
-        face(m,c,im,40-i*78,0,-2,3,"ink",dish)
+            label(d,59,15-4*len(lines)+k*8,line,1,PAPER if k!=1 else GOLD)
+        face(m,c,im,50-i*98,0,-2,3,"ink",dish)
     save(m,"pass")
     m,c=start("food_kiosk" if key=="minedonalds" else "food_kiosk_"+key,a,b)
     c(-9,0,-6,18,2,12,"ink")
     c(-7,2,-4,14,2,8,"steel")
-    c(-5,4,-3,10,9,6,"main")
-    c(-9,13,-4,18,27,8,"cream")
-    c(-10,14,-3,1,25,6,"trim")
-    c(9,14,-3,1,25,6,"trim")
+    # Keep the header below the floating order prompt at 2.45 m.
+    c(-5,4,-3,10,5,6,"main")
+    c(-9,9,-4,18,27,8,"cream")
+    c(-10,10,-3,1,25,6,"trim")
+    c(9,10,-3,1,25,6,"trim")
     im=tile(INK,16,21)
     im.alpha_composite(sprite(dishes[0][0]),(0,0))
     d=ImageDraw.Draw(im)
     d.rectangle((2,16,13,19),a)
     d.line((5,17,10,17),PAPER)
-    face(m,c,im,-8,18,-5,1)
-    c(-6,15,-5,7,1,1,"ink")
-    c(4,14,-6,3,3,2,"trim")
-    c(4,16,-7,3,1,1,"bulb")
-    c(-8,40,-3,16,2,6,"lit")
+    face(m,c,im,-8,14,-5,1)
+    c(-6,11,-5,7,1,1,"ink")
+    c(4,10,-6,3,3,2,"trim")
+    c(4,12,-7,3,1,1,"bulb")
+    c(-8,36,-3,16,2,6,"lit")
     save(m,"floor")
     m,c=start(key+"_mascot",a,b)
     sculpt(key,m,c)
     save(m,"rooftop")
 
 def service():
+    for name,text,sub,width in [("map","NEBUNIRU","10 RESTAURANTE",94),("snack","GUSTARI","LA PACHET",64)]:
+        m,c=start("food_"+name)
+        im=tile(INK,width,24)
+        stamp(im,text,width//2,3,1,GOLD)
+        stamp(im,sub,width//2,14,1,PAPER)
+        face(m,c,im,-width//2,2,-2)
+        for y in (0,26):
+            c(-width//2,y,-3,width,2,4,"lit")
+        for x in (-width//2-2,width//2):
+            c(x,0,-3,2,28,4,"trim")
+        save(m,"street")
     for name,text,width in [("wc","WC  OCUPAT DIN 1999",120),("up","TERASA  SUS",74)]:
         m,c=start("food_"+name)
         im=tile(INK,width,13)

@@ -26,8 +26,8 @@ final class Restaurant {
     void model(String name,int u,double h,double d) {
         world.model(name,x(u)+.5,h,front+s*d+.5,yaw);
     }
-    void point(String name,int u,double h,int d,int look) {
-        world.points.add("\""+id+"."+name+"\":["+(x(u)+.5)+","+(80+h)+","+(z(d)+.5)+","+look+"]");
+    void point(String name,double u,double h,int d,int look) {
+        world.points.add("\""+id+"."+name+"\":["+(cx+s*u+.5)+","+(80+h)+","+(z(d)+.5)+","+look+"]");
     }
     void bounds(String name,int w,int h,int a,int top,int b) {
         world.boxes.add("\""+id+"."+name+"\":["+(cx-w)+","+(80+h)+","+min(z(a),z(b))+","+
@@ -147,10 +147,10 @@ final class Restaurant {
     void room() {
         for(int u=-10;u<=10;u++) {
             if (abs(u)<=7) {
-            p(u,0,17,abs(u)%4==0 ? L : base);
-            p(u,1,17,Q);
-            if(abs(u)>2 && u!=6) fill(u,2,17,u,3,17,"glass_pane");
-            fill(u,4,17,u,5,17,base);
+                p(u,0,17,abs(u)%4==0 ? L : base);
+                p(u,1,17,Q);
+                if(abs(u)>2 && u!=6) fill(u,2,17,u,3,17,"glass_pane");
+                fill(u,4,17,u,5,17,base);
             }
             p(u,0,24,abs(u)%3==0 ? "smoker[facing="+facing(0)+",lit=true]" : "barrel[facing="+facing(0)+"]");
             p(u,1,24,u%3==0 ? "blast_furnace[facing="+facing(0)+"]" : "smooth_quartz_slab");
@@ -170,7 +170,7 @@ final class Restaurant {
         model(id+"_menu",0,3.85,16.39);
         model("food_numbers",6,1,17);
         point("pass",0,0,16,yaw);
-        point("screen",-5,2.7,16,yaw);
+        point("screen",-5,2.45,16,yaw);
         point("staff.1",-2,0,15,yaw);
         point("staff.2",2,0,15,yaw);
         point("locators",6,0,16,180-yaw);
@@ -188,7 +188,7 @@ final class Restaurant {
             for(int d:new int[]{4,10}) table((side==1 ? 3 : 1)+(d==4 ? 0 : 1),side*7,0,d,d==10);
             for(int d:new int[]{3,9,15}) {
                 int i=side*12;
-                if(side<0 && d>3) continue;
+                if(side<0 && d>3 || width(d)<=12) continue;
                 p(i,0,d,"decorated_pot");
                 fill(i,1,d,i,2,d,LEAF);
             }
@@ -199,6 +199,17 @@ final class Restaurant {
         for(String half:new String[]{"lower","upper"})
             p(10,half.equals("lower") ? 0 : 1,19,"iron_door[half="+half+",facing="+facing(0)+"]");
         model("food_wc",10,2,18.39);
+        // Lit tiled splashback, drinks tap and condiment station, clear of the service lane.
+        for(int u=-10;u<=10;u++) {
+            fill(u,1,25,u,4,25,u%4==0 ? "quartz_pillar" : u%2==0 ? trim : "white_concrete");
+            p(u,2,25,u%4==0 ? L : main+"_glazed_terracotta[facing="+facing(0)+"]");
+        }
+        for(int d=12;d<=16;d++) {
+            p(10,0,d,post());
+            p(10,1,d,d%2==0 ? "brewing_stand" : "flower_pot");
+            p(10,3,d,d%2==0 ? L : trim);
+            fill(10,4,d,10,5,d,post());
+        }
         // Keep a full-height opening over both stair lanes, and two clear blocks at the landing.
         fill(-10,5,8,-9,6,14,null);
         for(int i=0;i<7;i++) {
@@ -218,7 +229,7 @@ final class Restaurant {
 
     void table(int n,int u,int h,int d,boolean booth) {
         p(u,h,d,wood+"_slab[type=top]");
-        point("table."+n,u,h+1,d,yaw);
+        point("table."+n,u+(booth ? .5 : 0),h+1,d,yaw);
         for(int j:new int[]{-1,1}) {
             p(u,h,d+j,stair(booth ? wood : "bamboo",j==1 ? 2 : 0));
             point("seat."+n+"."+(j<0 ? 1 : 2),u,h+.5,d+j,j==1 ? yaw : 180-yaw);
@@ -289,7 +300,7 @@ final class Restaurant {
         for(int i:new int[]{-2,1}) fill(i,13,-3,i+1,14,-3,DARK);
         fill(-1,11,-3,1,11,-3,DARK); p(0,12,-3,DARK);
         p(-1,10,-3,DARK); p(1,10,-3,DARK);
-        model(id+"_mascot",10,15,-1);
+        model(id+"_mascot",10,15,-2);
     }
 
     void bucket() {
@@ -319,7 +330,7 @@ final class Restaurant {
             for(int n=0;n<3;n++) {
                 int u=side*(5+n*3), h=14+n%2*2, d=3+n*2;
                 fill(u-1,8,d-1,u+1,h,d+1,"orange_terracotta");
-                fill(u-1,11,d-2,u+1,h-1,d+2,trim);
+                fill(u-1,11,d-2,u+1,h-1,d+2,"orange_concrete");
                 fill(u-2,11,d-1,u+2,h-1,d+1,n==1 ? "yellow_terracotta" : "honeycomb_block");
                 fill(u,h+1,d,u,h+2,d,"bone_block");
                 fill(u-1,h+3,d,u+1,h+3,d,"bone_block");
@@ -455,7 +466,7 @@ final class Restaurant {
             p(u,8,-1,u%2==0 ? L : base);
             p(u,7,-1,"magenta_glazed_terracotta[facing="+facing((u+8)%4)+"]");
         }
-        model(id+"_mascot",0,10,-2);
+        model(id+"_mascot",0,10,-2.5);
     }
 
     void coffee() {
@@ -554,7 +565,7 @@ final class Restaurant {
             }
         }
         fill(-3,7,-1,3,7,1,LEAF);
-        model(id+"_mascot",0,8,-1);
+        model(id+"_mascot",0,8,-1.7);
     }
 
     void saucer() {
