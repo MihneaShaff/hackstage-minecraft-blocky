@@ -61,3 +61,11 @@ now use 14-pixel capitals. Replaced six pure white icing pixels per copy
 on the Donkey sign, `dunkin_donkey_menu` and `food_kiosk_dunkin_donkey`.
 The generator read food data and sprites from the food plugin branch
 (`5b9c7c3`) in a temporary directory. The source sprites are unchanged.
+
+## Coplanar faces
+
+On `ferris_wheel` each cabin side shared its last pixel row with the
+floor. Made that row transparent on both side prints and kept the dark
+trim immediately above. This cleared 40 conflicting face pairs across
+20 cabins without moving the cars. The audit compares overlapping
+opaque samples and skips matching colours and covered samples.

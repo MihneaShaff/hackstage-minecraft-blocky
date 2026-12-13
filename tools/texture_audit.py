@@ -77,28 +77,47 @@ def facing_groups(doc):
     return groups
 
 
-def overlaps(planes):
-    """Same-facing, unrotated opaque rectangles. Ignore edges and internal joins.
+def samples(frame, side, rect, x, y):
+    """Sample a patch in model coordinates, following bbkit's face directions."""
+    l, t, r, b, (u, v, s, w), lit = rect
+    dx, dy = (x-l)/(r-l), (y-t)/(b-t)
+    if side in ('north', 'east'):
+        dx = 1-dx
+    if side != 'up':
+        dy = 1-dy
+    return frame[(v+dy*(w-v)).astype(int), (u+dx*(s-u)).astype(int)]
 
-    Look for a common texel-sized patch with an exposed centre. A nearer
-    face in the same bone can hide that patch. These are candidates, not a
-    claim of visible flicker (lighting, other bones and camera angle matter).
+
+def overlaps(planes, frame):
+    """Same-facing, unrotated rectangles. Ignore edges and internal joins.
+
+    Compare first-frame texels within the intersection and discard hidden
+    or matching samples. Other bones, rotations and animation need review.
     """
     pairs = 0
-    for depths in planes.values():
+    for (_, side), depths in planes.items():
         nearer = []
         for depth in sorted(depths, reverse=True):
             faces = depths[depth]
-            for i, (x, y, u, v, key) in enumerate(faces):
-                for a, b, c, d, other in faces[:i]:
-                    left, top, right, bottom = max(x, a), max(y, b), min(u, c), min(v, d)
-                    if min(right-left, bottom-top) < 1-EPS:
+            for i, face in enumerate(faces):
+                for other in faces[:i]:
+                    left, top = max(face[0], other[0]), max(face[1], other[1])
+                    right, bottom = min(face[2], other[2]), min(face[3], other[3])
+                    if min(right-left, bottom-top) < 1-EPS or face == other:
                         continue
-                    if key == other and x == a and y == b and u == c and v == d:
-                        continue
-                    px, py = (left+right)/2, (top+bottom)/2
-                    if not any(l < px < r and t < py < s for l, t, r, s, _ in nearer):
-                        pairs += 1
+                    x, y = np.meshgrid(np.arange(left+.5, right, 1), np.arange(top+.5, bottom, 1))
+                    a, b = samples(frame, side, face, x, y), samples(frame, side, other, x, y)
+                    conflict = (a[..., 3] == 255) & (b[..., 3] == 255)
+                    if face[-1] == other[-1]:
+                        conflict &= np.any(a != b, axis=-1)
+                    for cover in nearer:
+                        l, t, r, s = cover[:4]
+                        if r <= left or s <= top or l >= right or t >= bottom:
+                            continue
+                        hit = conflict & (x > l) & (x < r) & (y > t) & (y < s)
+                        if hit.any():
+                            conflict[hit] &= samples(frame, side, cover, x[hit], y[hit])[:, 3] != 255
+                    pairs += int(conflict.any())
             nearer.extend(faces)
     return pairs
 
@@ -136,17 +155,15 @@ def geometry(doc, frames, scale, counts):
                 continue
             lit = bool(e.get('light_emission'))
             key = l, t, r, b
-            if key not in regions:
-                regions[key] = [lit, bool(np.all(frames[0, t:b, l:r, 3] == 255))]
-            regions[key][0] &= lit
-            if not rotated and regions[key][1]:
+            regions[key] = regions.get(key, True) and lit
+            if not rotated and not face.get('rotation'):
                 depth = high[k] if side in ('up', 'east', 'south') else -low[k]
                 planes[groups.get(e.get('uuid')), side][round(depth, 5)].append(
-                    (low[i], low[j], high[i], high[j], (key, lit)))
-    for (l, t, r, b), (lit, _) in regions.items():
+                    (low[i], low[j], high[i], high[j], (x, y, u, v), lit))
+    for (l, t, r, b), lit in regions.items():
         for frame in frames:
             pixel_checks(frame[t:b, l:r], counts, lit)
-    counts['pairs'] = overlaps(planes)
+    counts['pairs'] = overlaps(planes, frames[0])
 
 
 def audit(path):
