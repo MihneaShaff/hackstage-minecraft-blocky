@@ -22,9 +22,13 @@ public final class FacePoster {
             }
         }
         int left = skin == null ? 8 : 124;
-        PixelFont.drawCentered(out.getSubimage(left, 4, 280 - left, 108), line, accent, 0, 4);
-        // In one piece: the font would rather break a name in two than make it smaller.
-        PixelFont.drawCentered(out.getSubimage(0, 114, 288, 44), name, 0xFFF5F1EA, 0, Math.clamp(286 / (PixelFont.width(name) + 2), 1, 5));
+        word(out.getSubimage(left, 4, 280 - left, 108), line, accent);
+        word(out.getSubimage(0, 114, 288, 44), name, 0xFFF5F1EA);
         return out;
+    }
+
+    /** In one piece: the font would rather break a name in two than make it smaller. */
+    private static void word(BufferedImage box, String text, int argb) {
+        PixelFont.drawCentered(box, text, argb, 0, Math.clamp((box.getWidth() - 2) / (PixelFont.width(text) + 2), 1, 5));
     }
 }

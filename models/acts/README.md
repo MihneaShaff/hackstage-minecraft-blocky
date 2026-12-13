@@ -17,6 +17,8 @@ names, not from real people.
 | `act_bad_bunica` | Bad Bunica | flowered headscarf, a ladle for a microphone | 26 |
 | `act_gazda` | the stage host | pink glitter jacket, golden quiff | 18 |
 
+`act_deck` is not an artist but the small travelling stage they stand on outside Arena A and Central Stage: deck, truss and lamps, half a block high.
+
 Animations, the same for all: `idle`, `walk`, `sing`, `hype`, `talk`, `dj`, `photo` (loops), `wave`, `bow` (once) and `dance`, which is different
 for each act. They are written at 120 BPM; the plugin plays them at song tempo / 120.
 

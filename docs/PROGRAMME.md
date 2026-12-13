@@ -1,6 +1,70 @@
 # The programme on stage
 
-The acts of the daily timetable really perform: they walk on, sing their own song, talk to the crowd, bow and leave.
+The acts of the daily timetable really perform: they walk on, sing their own song, talk to the crowd, bow and leave. Between acts the
+stage stays softly lit. On the main stage a host also runs [sponsored moments](#sponsored-moments), and players can buy
+[their own show](YOUR-SHOW.md).
+
+## What happens on a stage
+1. The hours come from NibiruUI: `festival.yml` (`shows:`) and `state.yml`, so Start and End in `/backstage` work here too. This module only
+   reads them, again whenever the files change. The `place` there is the stage id here.
+2. When an act goes live and somebody is near, the artist walks on from the wings, says hello and plays. Nobody within 80 blocks: the act rests
+   and costs nothing. Who arrives later finds the artist already playing.
+3. During the song the artist follows its sections: verse at the microphone, hook or drop out on the runway, break to the side; a DJ stays at
+   the desk. Flames, lights and screens follow the bars of the song, the NPC crowd dances on the beat and jumps on the hooks.
+4. Between two songs there are a few lines as a speech bubble and above the hotbar. Near the end of the slot comes the encore, if there is one,
+   then a bow, a goodbye and the way back.
+5. An organiser's show on Arena A goes first: the act leaves the stage and comes back after it.
+
+| Stage id | Where | Size |
+|---|---|---|
+| `arena` | Arena A, anchor `stage_front` | full rig, LED screens, 26 NPCs |
+| `centralstage` | Central Stage | its six fixtures, 12 NPCs |
+| `beach`, `chess`, `foodcourt`, `ferriswheel`, `planets` | small travelling deck with two speakers, anchors `prog_*` | heads, sparks, paper, 8 NPCs |
+| `disco` | next to Nibi at the silent disco | heard within 22 blocks, 6 NPCs |
+
+Commands, for organisers:
+
+| Command | Effect |
+|---|---|
+| `/ne program status` | what every stage does now and what comes next |
+| `/ne program list` | the next 24 hours, what is on, what was skipped |
+| `/ne program start <act>` | the act goes on now, for as long as the timetable gives it |
+| `/ne program skip <act>` | ends it, or takes its next run out |
+| `/ne program stop [act]` | bow and off; without an act, everybody |
+| `/ne program next` | ends what is on and brings the next act of the timetable |
+| `/ne program on`, `off` | follow the timetable or not. Remembered over restarts |
+
+### Files in `plugins/NibiruEvents/programme/`
+- `programme.yml`: `stages` (anchor, audience zone or radius, marks, way in, speaker, screens, `rig`, `kit`, crowd, calm looks) and `acts` (model,
+  colours, `shows`, `encore`, what they say). An act the timetable has and the file doesn't gets `other-acts`.
+- `fixtures.yml`: the small stages' lamps and sparks, added to the main `fixtures.yml`. `tracks.yml`: written by the composer script.
+- `shows/programme/act-*.yml`: one show per song, in the format of [SHOW-ENGINE.md](SHOW-ENGINE.md).
+
+An act's show names **parts of a rig**, not fixtures: `act-heads`, `act-wash`, `act-sparks`, `act-ice`, `act-fire`, `act-flash`, `act-laser`,
+`act-sky`, `act-paper`. The stage's `rig` says what they are there; a part it doesn't have falls out. Fixtures of Arena A may be named too and
+count only on Arena A. So one file plays on every stage, and moving an act in the timetable needs no other change.
+
+`python3 tools/check_shows.py` checks every act show on every stage: unknown targets, sections the song doesn't have, more than 3 flashes a
+second, more than 12 flames at once. Today: 0 problems, at most 2 flashes a second.
+
+Don't use `dimmer` for a soft light: beams multiply the colour with it and look like dark smoke by day. Pick another colour.
+
+## Sponsored moments
+A host runs on, the brand takes the screens, the crowd plays for points for about 20 seconds, the winners go on the screens, the host runs off.
+20 to 40 seconds together. During an act it waits for the end of the song; the artist steps back and goes on afterwards.
+
+| Mechanic | The crowd | Settings |
+|---|---|---|
+| `rain` | walks into things that fall from the sky | `items`, `size`, `fall`, `per-second`, `length` |
+| `cannon` | stands in the circle where the parcel will land | `items`, `flight`, `shot-every`, `length` |
+| `photo` | strikes the pose before the flash: `jump`, `sneak`, `wave` | `shots` |
+
+Everything is in `programme/moments.yml`; brands are ids of `brands.yml` and no brand is named in the code. `every: 15m` starts the next one by
+itself while somebody is at the stage, `0` only by hand. Points: `points-each` per catch, at most `most` per player and moment, inside the daily
+cap. Our five moments use the fictional brands of the resort.
+
+`/ne moment list`, `/ne moment start <id>`, `/ne moment stop`. What it measured (runs, people there, people who played, catches, points) is a
+section of [`/ne report <brand>`](BRAND-REPORTS.md).
 
 ## Songs
 `tools/make_act_tracks.py` composes nine original loops (75-80 s each), one per act plus "Restul", the encore of 50 de Bani. Every sound is
