@@ -54,3 +54,5 @@ OPA! uses twin lens barrels and a star flash on the plaza side, with a pixel sun
 Talpici's white laces climb a raised tongue above sprint lanes and sample shoes. The VinAcu taxi has a luminous roof pin, checked belt, wheel hubs and two facing bench rows.
 
 The [stage props](img/brands2/drops.png), [signs and spinning drum](../models/brands/README.md) use the same masters as the identity sheets. The ten throwables are separate from the permanent scenery. Each needs one display during flight.
+
+Puf de Plaja's crimped tube wears sunglasses. Climb the ladders behind its west wall at X 185–186, Z 369 and step north onto the paired blue-ice lanes. IncaUnu has two film reels, a glowing projector lens, perforated light strips and tiered seats beside the court. Compare [all ten facades](img/brands2/architecture.png).

@@ -342,4 +342,94 @@ final class Landmarks {
         }
         p.p(0,22,0,LAMP);
     }
+
+    static void sunscreen(Pavilion p) {
+        // Ribbed flip cap around the court. The tube above tapers to a crimped seam.
+        for(int h=0;h<=8;h++) for(int u=-8;u<=8;u++) for(int v=-9;v<=8;v++) {
+            int edge=Math.abs(u)+Math.abs(v);
+            if(edge>15 || (Math.abs(u)<8 && v>-9 && v<8 && edge<15 && h<8)) continue;
+            if(v>0 && Math.abs(u)<4 && h<5) continue;
+            String id=h==0 || h==7?p.b:h==8?p.f:h>1 && h<6 && (u+v)%3!=0?"yellow_stained_glass":p.a;
+            p.p(u,h,v,id);
+        }
+        for(int h=9;h<=26;h++) {
+            int depth=7-(h-9)/3, width=h<=12?7:h<20?8:9;
+            for(int u=-width;u<=width;u++) {
+                int r=depth-Math.max(0,Math.abs(u)-width+2)/2;
+                String id=h==9 || h==10 || h==25?p.f:Math.abs(u)==width?p.b:
+                        h==12+(u+10)/5 || h==13+(u+10)/5?p.a:MILK;
+                p.fill(u,h,-r,u,h,r,id);
+                if (h>24 && u%2==0) p.fill(u,h,-r,u,h,r,p.a);
+            }
+        }
+        // Pufi in sunglasses on the label, a sunburst on the reverse.
+        for(int s:new int[]{-1,1}) {
+            p.ring(0,18,6*s,5.3,0,p.a);
+            p.ring(0,18,7*s,4.5,0,p.f);
+            for (int u:new int[]{-2,2}) {
+                p.fill(u-1,18,8*s,u+1,19,8*s,p.b);
+                p.p(u-1,19,8*s,LAMP);
+            }
+            p.p(0,19,8*s,p.b);
+            p.fill(-1,16,8*s,1,16,8*s,p.b);
+            p.p(2,17,8*s,p.b);
+            for(int v=-5;v<4;v+=4) {
+                p.fill(6*s,0,v,7*s,0,v+2,p.b);
+                p.fill(6*s,1,v,7*s,1,v+2,p.f);
+                p.fill(6*s,2,v,7*s,2,v,MILK);
+                p.p(7*s,5,v,LAMP);
+            }
+        }
+        // Two lanes of blue ice. Climb up the adjacent rear ladder, then walk onto the chute.
+        for(int v=-9;v<=10;v++) {
+            int h=Math.max(-1,8-(v+9)/2);
+            p.fill(9,h,v,10,h,v,"blue_ice");
+            for(int u:new int[]{8,11}) {
+                p.fill(u,h,v,u,h+1,v,v%4==0?LAMP:p.f);
+                if(v%4==0 && h>0) p.fill(u,0,v,u,h-1,v,p.b);
+            }
+        }
+        p.fill(9,0,-9,10,7,-9,p.a);
+        p.fill(9,0,-10,10,8,-10,"ladder[facing=south]");
+    }
+
+    static void cinema(Pavilion p) {
+        // An old twin-reel projector with perforated film wrapped around the room.
+        for(int h=0;h<=10;h++) for(int u=-9;u<=9;u++) for(int v=-9;v<=9;v++) {
+            int edge=Math.abs(u)+Math.abs(v);
+            if(edge>16 || (Math.abs(u)<9 && Math.abs(v)<9 && edge<16 && h<10)) continue;
+            if(v>0 && Math.abs(u)<4 && h<5) continue;
+            String id=h==1 || h==8 ? ((u+v)%2==0?LAMP:INK) :
+                    h<=2 || h>=7 ? p.b : Math.abs(u)==9 ? "purple_stained_glass" : p.a;
+            if(h==10 && Math.abs(u)<6 && Math.abs(v)<6) id="magenta_stained_glass";
+            p.p(u,h,v,id);
+        }
+        for(int s:new int[]{-1,1}) {
+            int x=5*s;
+            p.fill(x-1,10,-2,x+1,17,0,p.b);
+            for(int v:new int[]{-3,1}) {
+                p.ring(x,17,v,5,0,p.a);
+                p.ring(x,17,v+(v>0?1:-1),4.7,4,p.f);
+                for(int[] hole:new int[][]{{0,3},{3,0},{-3,0},{0,-3}}) {
+                    p.ring(x+hole[0],17+hole[1],v,1.2,0,INK);
+                }
+                p.p(x,17,v,LAMP);
+            }
+            p.fill(x-3,11,-7,x+3,11,-6,p.f);
+            for(int v=-5;v<=2;v+=3) {
+                p.fill(6*s,0,v,8*s,0,v+1,p.a);
+                p.fill(8*s,1,v,8*s,2,v+1,p.b);
+                p.p(7*s,1,v,p.f);
+            }
+            // Perforated leaders and glowing dots at the side of the projection booth.
+            for(int h=3;h<=6;h++) p.p(s*7,h,-8,h%2==0?p.f:LAMP);
+        }
+        for(int v=3;v<=11;v++) p.ring(0,12,v,v<8?3.5:4.4,0,v%2==0?p.b:INK);
+        p.ring(0,12,11,3.8,0,p.f);
+        p.ring(0,12,11,2.7,0,"cyan_stained_glass");
+        p.ring(0,12,10,2.7,0,LAMP);
+        for(int i=-2;i<=2;i++) p.fill(-1,12+i,12,1-Math.abs(i),12+i,12,MILK);
+        // An equalizer on the back of the case.
+        for(int i=-6;i<=6;i+=2) p.fill(i,3,-10,i,4+Math.abs(i*3+2)%4,-10,p.f);
+    }
 }
