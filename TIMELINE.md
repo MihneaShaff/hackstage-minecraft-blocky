@@ -6,6 +6,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 04:39 — 47 more people to meet around the resort
+- The beaches, food boulevard, shop, brand plaza, skate stands, zipline tower and Big Top have 21 new conversations. Listen for the corn seller or ask the fisherman what he caught.
+- Five visitors now answer the original brand hosts. Right-click the cast for short replies, including the people waiting in the old food queues.
+- [Cast list and placement checks](docs/ZONE-LIFE.md#ambient-cast-added-on-2026-12-13). Checked offline. The server config merge and in-game walk-through are still pending.
+
 ### 04:13 — Food, shop, skateboards, deliveries and the zipline tower work on the live server
 - **Food street:** right-click a kiosk, order, take a number, sit at any table and a waiter brings the food. Ten restaurants, inside, on the terrace and on the roof.
 - **NEBUNIRU Shop:** clothes to wear, the IRL Rewards wheel with discount codes, all kept in `/inventar`.
