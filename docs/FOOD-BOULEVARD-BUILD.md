@@ -18,3 +18,4 @@ Each restaurant has three kiosks, four indoor tables, four on the street terrace
 | 90 278 | Taco Bloc, twin bell towers and a taco mariachi |
 | -30 330 | Starbarks, singing terrier and steaming espresso mug |
 | 50 330 | Dunkin' Donkey, glazed doughnut arch, bucktoothed donkey and illuminated bakery case |
+| -70 330 | SpringTimid, twin flower conservatories and a shy pastry |

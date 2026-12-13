@@ -138,5 +138,18 @@ def sculpt(key,m,c):
         c(-10,9,-50,9,6,1,"white")
         c(1,9,-50,9,6,1,"white")
         c(-10,76,-17,20,10,40,"cola")
+    elif key=="springtimid":
+        # A blushing pastry hiding behind the folded corners of its wrapper.
+        c(-43,0,-23,86,33,46,"trim")
+        c(-39,33,-21,78,34,42,"biscuit")
+        c(-31,67,-18,62,8,36,"gold")
+        c(-20,75,-14,40,6,28,"cream")
+        eyes(45,-21,17)
+        c(-5,38,-24,10,3,3,"cocoa")
+        for side in (-1,1):
+            c(side*27-17,8,-31,34,36,8,"cream",rotation=(0,0,-side*22.5))
+            c(side*29-9,24,-36,18,16,5,"trim")
+            c(side*12-13,84,-6,26,13,12,"main",rotation=(0,0,side*22.5))
+        c(-4,81,-4,8,10,8,"lime")
     else:
         raise ValueError(key)

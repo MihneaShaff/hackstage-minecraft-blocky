@@ -53,6 +53,7 @@ final class Restaurant {
         switch(id) {
             case "minedonalds" -> arches();
             case "kmc" -> bucket();
+            case "springtimid" -> greenhouse();
             case "dunkin_donkey" -> doughnut();
             case "starbarks" -> coffee();
             case "taco_bloc" -> cantina();
@@ -72,6 +73,7 @@ final class Restaurant {
             case "taco_bloc" -> min(14,11+edge/2);
             case "starbarks" -> min(15,9+edge);
             case "dunkin_donkey" -> min(15,9+edge);
+            case "springtimid" -> min(14,10+edge);
             default -> min(14,12+edge);
         };
     }
@@ -522,5 +524,34 @@ final class Restaurant {
             p(12,4,d,d%2==0 ? "end_rod[facing=down]" : "pink_wool");
         }
         model(id+"_mascot",0,11,-1);
+    }
+
+    void greenhouse() {
+        // Two petal-shaped greenhouse roofs. Their sides stay open towards the sea.
+        for(int side:new int[]{-1,1}) {
+            int mid=side*8;
+            for(int j=-7;j<=7;j++) {
+                int h=12+(int)round(5*cos(j*PI/15));
+                for(int d=1;d<=17;d++) {
+                    boolean rib=d%4==1;
+                    p(mid+j,h,d,rib ? "stripped_pale_oak_wood" : abs(j)%3==0 ? "pink_stained_glass" : "lime_stained_glass");
+                    if(rib && j%4==0) p(mid+j,h-1,d,L);
+                    if(rib && abs(j)==7 && (mid+j)*side>1) fill(mid+j,7,d,mid+j,h-1,d,post());
+                }
+            }
+            // Flower medallions on the two ends of the gables.
+            for(int i=-4;i<=4;i++) for(int j=-4;j<=4;j++) {
+                double r=hypot(i,j), angle=atan2(i,j);
+                if(r<3.6+cos(angle*5)) p(mid+i,14+j,0,r<1.6 ? L : r<2.6 ? Q : trim);
+            }
+            fill(mid,7,1,mid,12,1,base);
+            for(int i=1;i<=3;i++) p(mid+side*i,8+i,1,"moss_block");
+            for(int d=5;d<=15;d++) {
+                p(11,0,d,"moss_block");
+                p(11,1,d,d%3==0 ? "pink_tulip" : d%3==1 ? "lily_of_the_valley" : "allium");
+            }
+        }
+        fill(-3,7,-1,3,7,1,LEAF);
+        model(id+"_mascot",0,8,-1);
     }
 }
