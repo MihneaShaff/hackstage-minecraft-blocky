@@ -4,6 +4,7 @@ import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ro.nibiru.core.NibiruCore;
+import ro.nibiru.core.gen.resort.zipline.ZiplineCorner;
 
 import java.util.List;
 import java.util.Map;
@@ -18,8 +19,8 @@ import java.util.logging.Level;
  */
 public final class GenCommand {
 
-    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build);
-    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME);
+    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build, "zipline", ZiplineCorner::build);
+    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME, "zipline", ZiplineCorner.NAME);
 
     private final NibiruCore plugin;
 
