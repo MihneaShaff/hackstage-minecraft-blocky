@@ -15,8 +15,24 @@ import ro.nibiru.events.life.Walkable;
 public final class Attendant {
     private Attendant() {}
 
+    /**
+     * The spot itself when somebody can stand there, also on a carpet or a slab (a player in adventure mode reaches only 3
+     * blocks, so the attendant must not wander off), else the nearest free floor.
+     */
+    static Location place(Location spot) {
+        var at = spot.clone();
+        at.setY(Math.floor(at.getY()));
+        var feet = at.getBlock();
+        var floor = feet.getRelative(org.bukkit.block.BlockFace.DOWN);
+        var head = feet.getRelative(org.bukkit.block.BlockFace.UP);
+        double top = feet.getCollisionShape().getBoundingBoxes().stream().mapToDouble(org.bukkit.util.BoundingBox::getMaxY).max().orElse(0);
+        if (floor.getType().isSolid() && top <= .5 && !feet.isLiquid() && head.isPassable() && !head.isLiquid())
+            return at.add(0, top, 0);
+        return Walkable.near(at, l -> true).orElse(spot).clone();
+    }
+
     public static Mannequin spawn(Location spot, Location face, String owner, String skin, String name, String hint, Logger log) {
-        var at = Walkable.near(spot.clone().set(spot.getX(), Math.floor(spot.getY()), spot.getZ()), l -> true).orElse(spot).clone();
+        var at = place(spot);
         at.setYaw((float) Math.toDegrees(Math.atan2(-(face.getX() - at.getX()), face.getZ() - at.getZ())));
         at.setPitch(0);
         return at.getWorld().spawn(at, Mannequin.class, m -> {

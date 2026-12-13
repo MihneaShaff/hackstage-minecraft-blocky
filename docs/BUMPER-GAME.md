@@ -97,6 +97,8 @@ striker:
 An older `fair.yml` without `places` gets both hammers with the values from the jar.
 
 ## Every game starts at an attendant
+![Nea Busca at the gate](img/busculada/attendant_gate.jpg)
+
 Organizers' rule (2026-12-13): an action starts at a visible NPC, never at an invisible click spot. Busculada has Nea Busca at the gate,
 each hammer its own attendant beside the player's spot (Nea Ciocan at the zipline tower, Tata Ciocanel at the Lunapark) and the balloon
 gallery Tanti Balonica. Their name says who they are and the line under it says what a right click does. They stand on the nearest free
@@ -112,6 +114,11 @@ They come and go with the rest of the game (`util/Attendant.java`).
 | `/ne rides open busculada`, `close` | Opens or closes the game; riders get out first |
 | `/ne rides reload` | Reads `busculada.yml` again |
 | `/ne reload` | Also reads `fair.yml` again |
+
+## Known issue
+The lamps on the big hammer's tower should light up under the puck, only for the players near. On the test rig the server sends the
+changes, but the client keeps the lamps dark. Everything else on the hammer works. The fallback would be glowing displays in front of
+the lamps.
 
 ## How it works
 - `rides/Busculada.java` is the game. The rules are in small classes without Minecraft in them, with tests: `Smash` (score, combo, boost),
