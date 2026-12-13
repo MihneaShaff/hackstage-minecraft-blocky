@@ -501,6 +501,12 @@ public final class RidesService implements Listener {
         if (rides.values().stream().anyMatch(r -> r.seats.containsKey(event.getPlayer()))) event.setCancelled(true);
     }
 
+    /** Nobody on a ride can be hurt: a hit in creative goes through {@code setInvulnerable}. */
+    @EventHandler(ignoreCancelled = true)
+    public void damage(org.bukkit.event.entity.EntityDamageEvent event) {
+        if (Props.isOurs(event.getEntity(), Seat.TAG)) event.setCancelled(true);
+    }
+
     @EventHandler
     public void dismount(EntityDismountEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
