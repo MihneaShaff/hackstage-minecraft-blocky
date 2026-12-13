@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 03:08 — The rides have real 3D models, and you can ride them (ready, not on the server yet)
+- The Ferris wheel, roller coaster, carousel, chair swings, drop tower and bumper cars now use 3D models instead of blocks, each with its own entrance sign. The roller rink gets a mirror planet.
+- You sit in the real seats: wheel cabins, coaster cars, carousel horses, swing chairs. They move together with you.
+- Tested in the game by riding every ride and looking at the pictures: [before and after](docs/RIDES.md#3d-models).
+- The old block rides are saved first. One command switches to the models (`/ne rides swap all`), one puts the old blocks back (`/ne rides restore all`). Nothing changes on the server until someone runs it.
+
 ### 01:43 — Menu texts on the server have no diacritics any more
 - The gentler descriptions and the texts without diacritics were in the plugin, but the server still used its old text files. They are replaced now, without a restart.
 
@@ -144,7 +150,8 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 18:14 — The big main stage: more screens, more lights, Front of House, crew corridor and runway 🎪
 - **The stage is about 1.5× bigger:** 149 blocks wide and 44 high, with 4 towers of stacked LED screens, NIBIRU portals in the middle, speaker hangs and 3 layers of depth. Preview: [front](docs/img/stage/front.png), [from above](docs/img/stage/top.png).
 - **Many more screens**, with our own animations (palms and sunset, a planet, an equaliser, stars). Two big side screens show the artist, the track and the BPM.
-- **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, unway-sparks...). New demo: `/ne show play main-stage-demo`.
+- **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, 
+unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - **Front of House** in the crowd, 50 blocks from the stage:
   - the lighting console opens the operator panel;
   - the mixer shows what is playing, with PLAY / LOOP / STOP / BLACKOUT buttons.

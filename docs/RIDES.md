@@ -111,6 +111,16 @@ Permission `nibiru.events.admin`.
 
 The [41 Blockbench models](../models/rides/README.md) give every ride real cars, horses, gondolas, chairs, rails, masts and canopies, plus a named entrance arch. The seats, the timing and all commands stay the same.
 
+Pictures from the test server, 2026-12-13:
+
+| | Outside | Riding |
+|---|---|---|
+| Ferris wheel | ![Wheel](img/rides/wheel.jpg) | ![Riding the wheel](img/rides/wheel-riding.jpg) |
+| Roller coaster | ![Coaster](img/rides/coaster.jpg) | ![Riding the coaster](img/rides/coaster-riding.jpg) |
+| Carousel | ![Carousel](img/rides/carousel.jpg) | ![Riding the carousel](img/rides/carousel-riding.jpg) |
+| Chair swings | ![Swings](img/rides/swings.jpg) | ![Riding the swings](img/rides/swings-riding.jpg) |
+| Whole fairground | ![Blocks, before the swap](img/rides/before.jpg) blocks | ![Models, after the swap](img/rides/after.jpg) models |
+
 ### Switching a ride to its models
 
 1. Copy `models/rides/*.bbmodel` to `plugins/BetterModel/models/`, run `/bm reload`, and put BetterModel's assets in the players' pack ([RESOURCE-PACK.md](RESOURCE-PACK.md)).
@@ -143,6 +153,6 @@ Don't run NibiruProps' own wheel swap at the same time. Use its `unswap` first.
 - Code: `Scene` (the models of a ride), `Pose` (how a model is turned), `RideModels` and `BetterModelBodies` (reading the items, loaded by reflection), `RideSwap` (blocks), `RideSite` (default anchors and gates). Each ride says which models it has in `models()`, places them in `build()` and moves them in `pose(t)`.
 - **Coaster:** on a grade the car is sheared, not tipped: its floor follows the rail and its backrests stay upright, like the riders. Tipped backrests would cover the riders' eyes on the way down.
 - **Carousel and swings:** the next run starts where the last one stopped. If everybody gets off in the middle of a run, the ride slows down instead of jumping back. The drop tower and the coaster finish their run empty.
-- **Bumper cars:** the NPC cars stay parked in the hall between sessions. After a swap the old parked block cars are no longer obstacles.
+- **Bumper cars:** the NPC cars stay parked in the hall between sessions. An NPC car makes room for each driver, and the driver's own car stays in the hall when they get off, so the hall never empties. After a swap the old parked block cars are no longer obstacles.
 - With models, riders face the way their seat faces when they sit down. They can look around freely after that.
 - Models have no collision: players can walk through the wheel's legs and the rails.
