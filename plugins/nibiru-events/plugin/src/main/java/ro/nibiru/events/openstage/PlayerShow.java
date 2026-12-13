@@ -250,6 +250,7 @@ final class PlayerShow {
         startedAt = System.nanoTime();
         audience().forEach(this::hear);
         poster("LIVE", "8s");
+        for (Player p : audience()) if (p != player) p.sendActionBar(Text.mm("<white>Click in aer ca sa aplauzi pentru <#ffd05a>" + Text.escape(player.getName()) + "</#ffd05a>!"));
     }
 
     private void hear(Player listener) {
@@ -468,12 +469,14 @@ final class PlayerShow {
         if (result.stars() >= 4) light(spec.finale());
         words("stars-" + result.stars(), result.score());
         int place = service.record(player, result, ticket.song());
+        int record = service.recordOf(player);
         String stars = "*".repeat(result.stars());
         screens(Map.of("type", "text", "text", player.getName() + "\n" + result.score() + " DIN 100\n" + stars, "color", "#ffd05a", "duration", "12s"));
         title("<#ffd05a><b>" + result.score() + " din 100", "<white>" + "★".repeat(result.stars()) + "<dark_gray>" + "★".repeat(5 - result.stars()) + "</dark_gray> <gray>cea mai lunga serie: " + result.bestStreak(), 4000);
         int tip = result.tip(spec.tipMost());
         int got = tip > 0 ? plugin.points().award(player, tip, "scena", "Bacsis de la public, show de " + result.score()) : 0;
-        player.sendMessage(Text.prefixed("<white>Show de <#ffd05a>" + result.score() + "</#ffd05a>, locul <#ffd05a>" + place + "</#ffd05a> azi. <#43e0ff><click:run_command:'/scena top'><u>Topul zilei</u></click>"));
+        player.sendMessage(Text.prefixed("<white>Show de <#ffd05a>" + result.score() + "</#ffd05a>, "
+                + (record > result.score() ? "recordul tau de azi ramane <#ffd05a>" + record + "</#ffd05a>, locul " : "locul ") + "<#ffd05a>" + place + "</#ffd05a> azi. <#43e0ff><click:run_command:'/scena top'><u>Topul zilei</u></click>"));
         plugin.analytics().track("scena.show", player.getUniqueId(), Map.of("scor", result.score(), "stele", result.stars(), "piesa", track.id(),
                 "instrument", ticket.instrument().id(), "bacsis", got, "public", heard.size() - 1));
     }
@@ -487,11 +490,16 @@ final class PlayerShow {
 
     private void stepDown() {
         if (!player.isOnline() || player.isDead() || !onDeck(player.getLocation())) return;
+        if (player.teleport(landing(anchor, spec))) player.setFallDistance(0);
+    }
+
+    /** Between the people, facing the stage: where a player lands after the show. */
+    static Location landing(Location anchor, ShowSpec spec) {
         Location down = Frames.offset(anchor, spec.exit());
         Location ground = Fans.ground(down);
         if (ground == null) ground = down;
         ground.setDirection(anchor.toVector().subtract(ground.toVector()).setY(0.2));
-        if (player.teleport(ground)) player.setFallDistance(0);
+        return ground;
     }
 
     /** Stops the song and everything it lit. */

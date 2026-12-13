@@ -9,9 +9,11 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.logging.Level;
@@ -65,6 +67,8 @@ public final class OpenStageService implements Listener {
     private final ZoneId zone;
     private final Wardrobe wardrobe;
     private final Map<UUID, Ticket> queue = new LinkedHashMap<>();
+    /** Players who left the server from the deck: they come back between the people. */
+    private final Set<UUID> leftTheDeck = new HashSet<>();
     private Pages pages = Pages.CHAT;
     private ShowSpec spec;
     private ShowBook book;
@@ -324,6 +328,11 @@ public final class OpenStageService implements Listener {
         return book.add(today(), new ShowBook.Best(player.getUniqueId(), player.getName(), result.score(), result.stars(), title(song), art(song)));
     }
 
+    /** The player's best score of today. */
+    int recordOf(Player player) {
+        return book.best(today(), Integer.MAX_VALUE).stream().filter(b -> b.player().equals(player.getUniqueId())).mapToInt(ShowBook.Best::score).findFirst().orElse(0);
+    }
+
     void closed(PlayerShow s, String refund) {
         if (show == s) show = null;
         if (refund == null) book.settle(s.player.getUniqueId());
@@ -525,6 +534,7 @@ public final class OpenStageService implements Listener {
         Player player = event.getPlayer();
         if (show != null && show.player == player) {
             boolean before = show.phase() == PlayerShow.Phase.CALL || show.phase() == PlayerShow.Phase.INTRO;
+            if (show.phase() != PlayerShow.Phase.CALL) leftTheDeck.add(player.getUniqueId());
             show.close(before ? "deconectare" : null, true);
         }
         leaveQueue(player);
@@ -533,6 +543,9 @@ public final class OpenStageService implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onJoin(PlayerJoinEvent event) {
         if (spec != null) ShowKit.sweep(event.getPlayer());
-        wardrobe.restore(event.getPlayer());
+        boolean crashed = wardrobe.restore(event.getPlayer());
+        if (!leftTheDeck.remove(event.getPlayer().getUniqueId()) && !crashed || spec == null) return;
+        plugin.programme().stage(ProgrammeService.MAIN).flatMap(stage -> plugin.zones().anchor(stage.anchor()))
+                .ifPresent(anchor -> event.getPlayer().teleport(PlayerShow.landing(anchor, spec)));
     }
 }

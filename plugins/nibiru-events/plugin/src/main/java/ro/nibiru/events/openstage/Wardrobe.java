@@ -42,10 +42,10 @@ final class Wardrobe {
         return true;
     }
 
-    /** Gives everything back, also after a crash. Does nothing if the wardrobe holds nothing of theirs. */
-    void restore(Player player) {
+    /** Gives everything back, also after a crash. False if the wardrobe holds nothing of theirs. */
+    boolean restore(Player player) {
         File file = file(player);
-        if (!file.exists()) return;
+        if (!file.exists()) return false;
         try {
             ItemStack[] items = ItemStack.deserializeItemsFromBytes(Files.readAllBytes(file.toPath()));
             for (int i = 0; i < items.length; i++) if (items[i] != null && items[i].isEmpty()) items[i] = null;
@@ -55,5 +55,6 @@ final class Wardrobe {
         } catch (IOException | RuntimeException e) {
             logger.log(Level.SEVERE, "Lucrurile lui " + player.getName() + " au ramas in " + file, e);
         }
+        return true;
     }
 }

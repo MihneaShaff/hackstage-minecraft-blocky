@@ -41,7 +41,7 @@ final class ShowBook {
         day = yaml.isString("day") ? LocalDate.parse(yaml.getString("day")) : null;
         for (Map<?, ?> b : yaml.getMapList("best")) {
             best.add(new Best(UUID.fromString(String.valueOf(b.get("player"))), String.valueOf(b.get("name")), ((Number) b.get("score")).intValue(),
-                    ((Number) b.get("stars")).intValue(), String.valueOf(b.get("song")), String.valueOf(b.get("art"))));
+                    ((Number) b.get("stars")).intValue(), String.valueOf(b.get("song")), b.get("art") instanceof String art ? art : "show"));
         }
         ConfigurationSection root = yaml.getConfigurationSection("owed");
         if (root != null) for (String id : root.getKeys(false)) {
