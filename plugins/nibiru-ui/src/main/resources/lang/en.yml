@@ -17,7 +17,7 @@ programme.tip: "<gray>Click a show for details and a reminder.</gray>"
 programme.sooner: "in <left>"
 programme.tomorrow: tomorrow
 programme.live: LIVE
-show.when: "<white><start> – <end></white> <gray>at</gray> <yellow><place></yellow>"
+show.when: "<white><start> - <end></white> <gray>at</gray> <yellow><place></yellow>"
 show.remind: Remind me
 show.unremind: Cancel reminder
 show.starts: "<gray>Starts in</gray> <white><left></white>"

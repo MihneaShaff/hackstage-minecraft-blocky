@@ -103,7 +103,7 @@ class ScreensTest {
         for (Screen.Button b : UiBootstrap.launcher().buttons()) values.add(String.valueOf(b.label()));
         for (String value : values) {
             assertFalse(value.toLowerCase().matches("(?s).*(festival|nibiru(?!/)|beach, please|plaja, te rog).*"), value);
-            assertTrue(value.chars().allMatch(c -> c < 0x250 ? c < 0x80 || c == 0xB7 : c >= 0x2000), "diacritics: " + value);
+            assertTrue(value.chars().allMatch(c -> c < 0x250 ? c < 0x80 || c == 0xB7 : c >= 0x2000 && "\u2013\u2014\u201c\u201d\u201e".indexOf(c) < 0), "diacritics: " + value);
         }
     }
 

@@ -17,7 +17,7 @@ programme.tip: "<gray>Apasa pe un eveniment pentru detalii si memento.</gray>"
 programme.sooner: "in <left>"
 programme.tomorrow: maine
 programme.live: LIVE
-show.when: "<white><start> – <end></white> <gray>la</gray> <yellow><place></yellow>"
+show.when: "<white><start> - <end></white> <gray>la</gray> <yellow><place></yellow>"
 show.remind: Anunta-ma
 show.unremind: Nu ma mai anunta
 show.starts: "<gray>Incepe in</gray> <white><left></white>"
