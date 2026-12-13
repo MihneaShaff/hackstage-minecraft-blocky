@@ -44,6 +44,7 @@ def beam(b, p, q, width, mat, depth=None, glow=0, extra=0):
 def save(b, origin, motion, seats='—', limit=150, view=(31, 16)):
     m = b.model
     assert len(m.bones) == 1 and 0 < m.cube_count() <= limit, (m.name, m.cube_count())
+    m.mask_seams()
     issues = m.save(HERE / (m.name + '.bbmodel'))
     if issues:
         raise ValueError(issues)

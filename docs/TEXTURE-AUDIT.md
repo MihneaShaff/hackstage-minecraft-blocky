@@ -80,3 +80,8 @@ The shop now paints the planet at native resolution on `shop_photo`,
 `shop_conveyor`, all three mannequins and all four racks. The ends of
 two sleeves cross the rail posts partway through a texel. Cutting out
 that whole pixel would leave a hole, so those two remain for review.
+
+The rides pass cleared 85 of 88 competing pairs, including station
+posts, car trim, saddle panels and track feet. It also masks a covered
+join on the ticket booth. Three fractional contacts remain on the
+swing chair sides and front coaster car.
