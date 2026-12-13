@@ -78,4 +78,4 @@ Deployed on 2026-12-12 (see [SERVER.md](../../docs/SERVER.md)): steps 1–2 pass
    - `/ne fx nibiru:flame_jet`, `/ne show play artist-reveal-demo`, `/ne event start artist-reveal-demo 20` as before.
 4. Resource pack: either host `nibiru-pack.zip` (`mode: self`, set `url` + `sha1`), or with ItemsAdder copy `build/itemsadder/contents/nibiru` to `plugins/ItemsAdder/contents/`, run `/iazip` and set `mode: itemsadder`. Run `/ne reload`, rejoin, and repeat step 3. Without the pack, beams and cones show as missing-texture blocks.
 5. BetterModel (optional): put a `.bbmodel` in `plugins/BetterModel/models/`, set `model:` on a fixture, `/ne reload`, then `/ne fixture <id> on`.
-6. Log the deploy in [SERVER.md](../../docs/SERVER.md) and the result in [TIMELINE.md](../../TIMELINE.md).
+6. Log the deploy in [SERVER.md](../../docs/SERVER.md) and the result in [TIMELINE.md](../../../TIMELINE.md).
