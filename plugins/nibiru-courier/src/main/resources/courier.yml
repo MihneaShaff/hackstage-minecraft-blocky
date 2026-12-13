@@ -366,3 +366,61 @@ addresses:
     wait: "Pe lista esti? Coletul e pe lista."
     thanks: "Ochelari de soare pentru noapte. Elegant."
     late: "Numele tau e acum pe alta lista."
+
+  # The new district in the south. Where it isn't built yet the check closes these addresses by itself.
+  ronel:
+    name: "Ronel Cartofiorul"
+    place: "Strada foamei"
+    at: [16.5, 80, 282.5, 0]
+    skin: chef_1
+    wait: "Aici, langa arcade!"
+    thanks: "Cartofi cititi online. Astia de aici sunt ai concurentei."
+    late: "Cat am asteptat, mi s-au racit si cartofii, si inima."
+  puiu:
+    name: "Puiu Crocant"
+    place: "Strada foamei"
+    at: [16.5, 80, 326.5, 180]
+    skin: waiter_1
+    wait: "Pssst, curier! Sunt sub acoperire!"
+    thanks: "O galeata mai mare. Pentru mine, nu cu mine."
+    late: "Cotcodac! Scuze, emotii. Ai intarziat rau."
+  taquito:
+    name: "Nea Taquito"
+    place: "Strada foamei"
+    at: [84.5, 80, 282.5, 0]
+    skin: staff_1
+    wait: "Hola, vecine! Incoace!"
+    thanks: "Sombrero nou! Cel vechi l-a mancat un client."
+    late: "Siesta s-a terminat de doua ori pana ai venit."
+  latte:
+    name: "Domnul Latte"
+    place: "Strada foamei"
+    at: [-35.5, 80, 326.5, 180]
+    skin: teen_1
+    wait: "E pentru mine? Scrie Late? Eu sunt."
+    thanks: "Pahare cu numele meu scris corect! In sfarsit!"
+    late: "Acum inteleg de ce scriu toti Late."
+  hanorak:
+    name: "Dora Hanorac"
+    place: "Magazinul NEBUNIRU"
+    at: [143.5, 80, 243.5, 180]
+    skin: teen_2
+    wait: "Stocul! A venit stocul!"
+    thanks: "Trei sute de hanorace in cutia asta? Magie!"
+    late: "S-a schimbat moda de cand astept."
+  pufi:
+    name: "Pufi Nisipescu"
+    place: "Piata de branduri"
+    at: [184.5, 80, 340.5, 90]
+    skin: lifeguard_1
+    wait: "Curier! Pe umbra, pe umbra!"
+    thanks: "Colac de salvare pentru cada. Siguranta inainte!"
+    late: "M-am bronzat doar pe partea asta asteptand."
+  contor:
+    name: "Taxi Contor"
+    place: "Piata de branduri"
+    at: [160.5, 80, 332.5, -90]
+    skin: parent_1
+    wait: "Liber! Adica tu, eu sunt ocupat."
+    thanks: "Un aparat de taxat nou. Asta merge si pe loc."
+    late: "Puteam sa vin eu dupa colet. Cu ocolire."

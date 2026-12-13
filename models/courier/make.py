@@ -1,164 +1,121 @@
-"""eMagie courier gear: the delivery backpack people see on a courier's back, and three parcels.
-
-    python models/courier/make.py
-
-The backpack stands on the courier's feet (origin), facing north like the wearer: the box hangs behind the shoulders,
-the straps come round the chest.
-"""
+"""One-bone delivery equipment. Front is -Z. The bag's print is visible on both sides."""
 from pathlib import Path
 import sys
-from PIL import Image, ImageDraw
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parents[1]/'tools'))
+from bbkit import Model, texture
+from brand_plaza import palette, WHITE, star, label
+from PIL import ImageDraw
 
-OUT = Path(__file__).resolve().parent
-sys.path.insert(0, str(OUT.parents[1] / "tools"))
-from bbkit import Model, ramp, texture
-
-APRICOT, NAVY, TEAL, SPARK, CREAM, CARD, TAPE, RED, STEEL = (
-    "ffa25e", "2a2250", "1f7f8c", "ffd84a", "fff1d6", "c98a52", "f08a3c", "e5484d", "aab4c8")
-
-
-def hexes(color, **kw):
-    return ["#%02x%02x%02x" % c for c in ramp(color, **kw)]
+ink,orange,ice=palette('emagie')
 
 
-def spark(d, x, y, big=True):
-    """The four-pointed star of eMagie, our own sign."""
-    s = hexes(SPARK)
-    d.line((x, y - (3 if big else 2), x, y + (3 if big else 2)), fill=s[3])
-    d.line((x - (3 if big else 2), y, x + (3 if big else 2), y), fill=s[2])
-    if big:
-        for dx, dy in [(-1, -1), (1, -1), (-1, 1), (1, 1)]:
-            d.point((x + dx, y + dy), fill=s[2] if dy < 0 else s[1])
-    d.point((x, y), fill="#fffbe0")
+def start(name):
+    m=Model('courier_'+name)
+    for k,t,c in [('ink','fabric',ink),('strap','fabric','#393354'),('lid','metal',orange),
+                  ('glow','neon',ice),('cloth','fabric',orange),('paper','painted',WHITE),
+                  ('box','painted','#cd884f'),('tape','painted','#ffd687'),('frame','metal',ink),
+                  ('steel','metal','#8294c0'),('wood','planks','#b98a55')]:
+        m.paint(k,t,c)
+    b=m.bone('body')
+    def part(x,y,z,w,h,d,mat,**kw):
+        b.cube((x,y,z),(x+w,y+h,z+d),mat,light=15 if mat=='glow' else 0,uv='fit',**kw)
+    return m,part
 
 
-def parcel(d, x, y):
-    """A 9 x 7 parcel with tape, seen from the front."""
-    c, t = hexes(CARD), hexes(CREAM)
-    d.rectangle((x, y, x + 8, y + 6), fill=c[2])
-    d.line((x, y, x + 8, y), fill=c[4])
-    d.line((x, y + 6, x + 8, y + 6), fill=c[0])
-    d.line((x, y + 2, x + 8, y + 2), fill=c[1])
-    d.rectangle((x + 3, y, x + 5, y + 6), fill=t[2])
-    d.line((x + 3, y + 6, x + 5, y + 6), fill=t[1])
+def save(m):
+    if m.save(HERE/(m.name+'.bbmodel')): raise ValueError(m.name)
+    m.render(HERE/'preview'/(m.name+'.png'),yaw=155 if m.name.endswith('backpack') else 25,
+             pitch=15,size=384,player=False)
 
 
 def backpack():
-    m = Model("courier_backpack")
-    m.paint("bag", "fabric", "#" + APRICOT)
-    m.paint("navy", "fabric", "#" + NAVY)
-    m.paint("lid", "painted", "#" + APRICOT)
-    m.paint("strap", "fabric", "#3a3266")
-    m.paint("buckle", "metal", "#" + STEEL)
-    m.paint("glow", "neon", "#" + SPARK)
-    back = texture("fabric", "#" + APRICOT, 14, 11, 3)
-    d = ImageDraw.Draw(back)
-    n = hexes(NAVY)
-    d.rectangle((1, 1, 12, 9), fill=n[2])
-    d.line((1, 1, 12, 1), fill=n[3])
-    d.line((1, 9, 12, 9), fill=n[1])
-    parcel(d, 2, 3)
-    spark(d, 10, 4)
-    m.material("logo", back)
-    side = texture("fabric", "#" + APRICOT, 10, 11, 5)
-    d = ImageDraw.Draw(side)
-    t = hexes(CREAM)
-    d.rectangle((0, 7, 9, 8), fill=t[2])                       # reflective band
-    d.line((0, 8, 9, 8), fill=t[1])
-    d.line((4, 2, 5, 2), fill=n[2])
-    d.line((3, 3, 6, 3), fill=n[2])                            # pocket with a flap
-    d.rectangle((3, 4, 6, 5), fill=n[1])
-    m.material("side", side)
-    b = m.bone("courier_backpack")
-    c = b.cube
-    c((-7, 10, 3), (7, 12, 13), "navy")                        # base
-    c((-7, 12, 3), (7, 23, 13), {"south": "logo", "east": "side", "west": "side", "*": "bag"}, uv="fit")
-    c((-8, 23, 2), (8, 25, 14), {"up": "lid", "*": "navy"})    # lid
-    c((-3, 25, 7), (3, 26, 9), "strap")                        # handle
-    c((-1, 21, 14), (1, 24, 15), "glow", light=15)             # lamp, so couriers are seen in the evening
-    for x in (-4, 4):                                          # straps over the shoulders and round the chest
-        c((x - 1, 24, -2.4), (x + 1, 25, 3), "strap")
-        c((x - 1, 13, -3.4), (x + 1, 25, -2.4), "strap")
-        c((x - 1, 12, -3.4), (x + 1, 13, 3), "strap")
-    c((-3, 18, -3.4), (3, 19, -2.4), "buckle")
-    return m
+    m,c=start('backpack')
+    patch=texture('fabric',ink,16,14)
+    d=ImageDraw.Draw(patch)
+    d.polygon([(2,7),(7,9),(13,7),(13,11),(7,13),(2,11)],orange)
+    d.line((7,10,7,12),WHITE)
+    star(d,7,4,4,ice)
+    d.line((1,4,3,5),WHITE)
+    d.line((11,5,14,3),WHITE)
+    m.material('patch',patch)
+    c(-8,1,-5,16,14,10,{'north':'patch','south':'patch','*':'cloth'})
+    c(-8,0,-5,16,1,10,'frame')
+    c(-9,15,-6,18,2,12,'lid')
+    c(-9,14,-6,18,1,1,'glow')
+    c(-9,14,5,18,1,1,'glow')
+    for s in (-1,1):
+        x=-10 if s==-1 else 8
+        c(x,2,-4,2,6,8,'ink')
+        c(x,8,-4,2,1,8,'lid')
+        c(s*6-1,2,-6,2,12,1,'strap')
+        c(s*6-1,2,5,2,12,1,'cloth')
+        c(s*6-1,10,6,2,2,1,'glow')
+        c(s*3-1,17,-1,2,1,2,'strap')
+    c(-4,18,-1,8,1,2,'strap')
+    save(m)
 
 
-def box(name, w, h, dep, draw, tape=TAPE, card=CARD):
-    m = Model(name)
-    m.paint("card", "planks", "#" + card)
-    m.paint("tape", "painted", "#" + tape)
-    t = hexes(tape)
-    top = texture("painted", "#" + card, w, dep, 2)
-    d = ImageDraw.Draw(top)
-    d.line((0, dep // 2, w, dep // 2), fill=hexes(card)[0])    # where the flaps meet
-    d.rectangle((0, dep // 2 - 1, w, dep // 2 + 1), fill=t[3])
-    d.line((0, dep // 2 + 1, w, dep // 2 + 1), fill=t[2])
-    m.material("top", top)
-    faces = {}
-    for key, width in (("front", w), ("sideways", dep)):
-        f = texture("painted", "#" + card, width, h, 4 if key == "front" else 6)
-        d = ImageDraw.Draw(f)
-        if key == "sideways":
-            d.rectangle((width // 2 - 1, 0, width // 2 + 1, 2), fill=t[2])
-        draw(d, width, h, key)
-        m.material(key, f)
-        faces[key] = key
-    b = m.bone(name)
-    b.cube((-w / 2, 0, -dep / 2), (w / 2, h, dep / 2),
-           {"north": "front", "south": "front", "side": "sideways", "up": "top", "down": "card"}, uv="fit")
-    return m, b
+def parcel(kind):
+    m,c=start('parcel_'+kind)
+    w,h,d={'small':(10,8,8),'medium':(16,12,12),'fragile':(14,15,12)}[kind]
+    skin=texture('painted','#ce9055',w,h)
+    pen=ImageDraw.Draw(skin)
+    pen.rectangle((w//2-1,0,w//2+1,h-1),'#ffda88')
+    pen.rectangle((1,2,4,5),WHITE)
+    pen.line((2,3,3,3),ink)
+    if kind=='fragile':
+        pen.rectangle((4,4,12,12),'#d53e49')
+        pen.polygon([(6,5),(10,5),(9,8),(8,9),(7,8)],WHITE)
+        pen.line((8,8,8,11),WHITE)
+        pen.line((6,11,10,11),WHITE)
+    m.material('skin',skin)
+    c(-w//2,0,-d//2,w,h,d,{'north':'skin','south':'skin','*':'box'})
+    c(-2, h,-d//2,4,1,d,'tape')
+    for x in (-w//2-1,w//2):
+        c(x,0,-d//2,1,2,d,'lid')
+        c(x,h-2,-d//2,1,2,d,'ink')
+    save(m)
 
 
-def small():
-    def draw(d, w, h, face):
-        if face == "front":
-            spark(d, w // 2, h // 2)
-        else:
-            c = hexes(CREAM)
-            d.rectangle((1, h - 3, 3, h - 2), fill=c[3])
-    return box("courier_parcel_small", 8, 7, 8, draw)[0]
+def furniture():
+    m,c=start('dispatcher_desk')
+    sign=texture('painted',ink,40,12)
+    label(ImageDraw.Draw(sign),20,2,'EMAGIE',1,ice)
+    m.material('sign',sign)
+    c(-19,0,-6,38,2,12,'frame')
+    c(-20,2,-7,40,12,14,{'north':'sign','*':'cloth'})
+    c(-22,14,-8,44,2,16,'lid')
+    c(-21,13,-8,42,1,1,'glow')
+    c(4,16,1,6,6,3,'frame')
+    c(0,20,0,15,10,2,'steel')
+    c(1,21,-1,13,8,1,'ink')
+    for y,w in [(22,8),(24,5),(26,10)]: c(2,y,-2,w,1,1,'glow')
+    c(-16,16,-5,11,8,10,'box')
+    c(-12,24,-5,3,1,10,'tape')
+    c(-12,16,-6,3,8,1,'tape')
+    c(-3,16,-6,14,1,5,'ink')
+    save(m)
+    m,c=start('parcel_shelf')
+    for x in (-23,20):
+        for z in (-7,5): c(x,0,z,3,50,2,'frame')
+    for j in range(4):
+        h=j*15+2
+        c(-20,h,-7,40,2,14,'steel')
+        c(-20,h,-8,40,2,1,'lid')
+        if j==3: continue
+        for i in range(3):
+            if (i,j)==(0,1): continue
+            x=-18+i*13
+            height=7+(i+j)%3*2
+            c(x,h+2,-5,10,height,10,'box')
+            c(x+4,h+2,-6,2,height,1,'tape')
+            c(x+4,h+height+2,-5,2,1,10,'tape')
+            c(x+6,h+4,-6,3,3,1,'paper')
+    save(m)
 
 
-def medium():
-    def draw(d, w, h, face):
-        c, n = hexes(CREAM), hexes(NAVY)
-        if face == "front":
-            d.rectangle((2, 3, 8, 7), fill=c[3])               # address label
-            d.line((2, 7, 8, 7), fill=c[1])
-            d.line((3, 4, 6, 4), fill=n[2])
-            d.line((3, 6, 7, 6), fill=n[3])
-            spark(d, 11, h - 5, big=False)
-        else:
-            for x in (3, 8):                                   # this side up
-                d.line((x, 3, x, 7), fill=n[1])
-                d.line((x - 1, 4, x + 1, 4), fill=n[1])
-    return box("courier_parcel_medium", 14, 10, 12, draw)[0]
-
-
-def fragile():
-    def draw(d, w, h, face):
-        r, c = hexes(RED), hexes(CREAM)
-        d.rectangle((2, 2, w - 3, h - 3), fill=c[3])
-        d.line((2, h - 3, w - 3, h - 3), fill=c[1])
-        x = w // 2 - 1                                         # a wine glass
-        d.rectangle((x - 2, 3, x + 2, 4), fill=r[2])
-        d.line((x - 1, 5, x + 1, 5), fill=r[1])
-        d.line((x, 6, x, 7), fill=r[1])
-        d.line((x - 1, 8, x + 1, 8), fill=r[0])
-    m, b = box("courier_parcel_fragile", 12, 12, 12, draw, tape=RED, card="e0a66c")
-    shake = m.animation("idle", 2.4)
-    shake.rotate(b, {0: (0, 0, 0), 1.9: (0, 0, 0), 2.0: (0, 0, 4), 2.1: (0, 0, -4), 2.2: (0, 0, 3), 2.3: (0, 0, 0), 2.4: (0, 0, 0)})
-    return m
-
-
-if __name__ == "__main__":
-    for build, yaw in ((backpack, 150), (small, 30), (medium, 30), (fragile, 30)):
-        m = build()
-        problems = m.lint()
-        assert not problems, problems
-        m.save(OUT / (m.name + ".bbmodel"))
-        m.render(OUT / "preview" / (m.name + ".png"), yaw=yaw, pitch=18, size=700, background="#96c7da")
-        print(m.name, m.cube_count(), "cubes, 0 rule breaks")
-    m = backpack()
-    m.render(OUT / "preview" / "courier_backpack_front.png", yaw=-30, pitch=12, size=700, background="#96c7da")
+if __name__=='__main__':
+    backpack()
+    for kind in ['small','medium','fragile']: parcel(kind)
+    furniture()

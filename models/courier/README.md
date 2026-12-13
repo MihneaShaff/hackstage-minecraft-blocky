@@ -1,15 +1,16 @@
-# eMagie courier gear
+# eMagie courier kit
 
-`python models/courier/make.py` (needs Pillow and NumPy) writes the BetterModel files and previews, and stops on any rule break of [TEXTURE-STYLE.md](../../docs/TEXTURE-STYLE.md). `python models/courier/cards.py` writes the four menu pictures `courier_*.png` into `plugins/nibiru-ui/art/cards`. The game that uses them: [COURIER.md](../../docs/COURIER.md).
+Run `python3 models/courier/make.py` from the root with Pillow, NumPy and PyYAML. Copy the six bbmodels to BetterModel and rebuild the merged pack. [Previews](preview/) show the bag from behind and the counter from the front. Each model has one static bone, anchors at bottom centre, and faces local -Z. The delivery plugin owns movement, collision and placement.
 
-| Model id | Size in blocks | Cubes | Animation | Where |
-|---|---|---:|---|---|
-| `courier_backpack` | 1 x 1 x 1.1 | 12 | none | On a courier's back |
-| `courier_parcel_small` | 0.5 x 0.4 x 0.5 | 1 | none | In front of who gets it, for 3 seconds |
-| `courier_parcel_medium` | 0.9 x 0.6 x 0.75 | 1 | none | Same |
-| `courier_parcel_fragile` | 0.75 cube | 1 | `idle`: a nervous wobble | Same |
+| ID | Width, height, depth in sixteenths | Cubes | Placement |
+|---|---|---|---|
+| courier_backpack | 20,19,12 plus tabs | 18 | Same yaw as wearer. At scale 1, use feet +0.55 Y and 0.60 blocks behind the torso. Star parcel faces out on +Z. |
+| courier_parcel_small | 12,9,8 | 6 | Light envelope box |
+| courier_parcel_medium | 18,13,12 | 6 | Standard taped box |
+| courier_parcel_fragile | 16,16,12 | 6 | Red glass stamp on both ends |
+| courier_dispatcher_desk | 44,30,16 | 14 | Allow 3 x 1 blocks. Keep the queue on the printed side. |
+| courier_parcel_shelf | 46,50,15 | 44 | Allow 3 x 1 blocks and four blocks of height. The empty slot faces the customer. |
 
-**For a nicer backpack:** keep the id and the origin. The origin is the floor between the wearer's feet, the wearer looks north (-Z), the shoulders are at y 24 and the back at z +2. The box starts at z +3 so it also clears a jacket. Minecraft bends the upper body when sneaking, the model doesn't: leave some room under the box.
+`courier_backpack_worn` is the same backpack with its origin at the wearer's feet (9 up, 9 behind). BetterModel hangs it on the player and it turns with the body. Run `python3 models/courier/worn.py` after every change to the backpack.
 
-![Backpack](preview/courier_backpack.png)
-![Straps](preview/courier_backpack_front.png)
+`python3 models/courier/cards.py` draws the menu pictures of the tours, `courier_*.png` in `plugins/nibiru-ui/art/cards`. The game: [COURIER.md](../../docs/COURIER.md).

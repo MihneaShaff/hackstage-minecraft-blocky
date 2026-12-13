@@ -8,7 +8,7 @@ import java.util.Collection;
 /** The backpack on a courier's back and the parcel in front of who gets it. Everybody around sees them. */
 interface Gear {
 
-    String BACKPACK = "courier_backpack";
+    String BACKPACK = "courier_backpack_worn";
 
     /** Puts the backpack on. Harmless when it is already there; call it again after a respawn. */
     void wear(Player player);

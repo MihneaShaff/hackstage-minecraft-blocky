@@ -4,7 +4,7 @@ main: ro.nibiru.core.NibiruCore
 api-version: '26.3'
 description: NIBIRU core - build helpers, world setup and the core API (points, zones, brands, telemetry, player data, resource pack) for NIBIRU modules.
 authors: [blocky-hackathon]
-softdepend: [WorldEdit, FastAsyncWorldEdit]
+softdepend: [WorldEdit, FastAsyncWorldEdit, BetterModel]
 
 commands:
   spawn:

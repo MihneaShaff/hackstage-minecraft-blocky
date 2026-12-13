@@ -231,7 +231,10 @@ final class Tours implements Listener {
         job.seeking = true;
         job.routedAt = now;
         int stop = job.stop;
-        look(player.getLocation(), where(job.next()), job.tour).thenAccept(route -> {
+        Location from = player.getLocation(), to = where(job.next());
+        // A fragile parcel may have ended up where every way out has a step: then any way is better than none.
+        look(from, to, job.tour).thenCompose(r -> r.found() || job.tour.fragile() == 0
+                ? CompletableFuture.completedFuture(r) : look(from, to, null)).thenAccept(route -> {
             job.seeking = false;
             if (jobs.get(job.player) != job || job.stop != stop) return;
             if (route.found()) adopt(job, route, newLeg || job.legMetres <= 0);
