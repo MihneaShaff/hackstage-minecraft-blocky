@@ -120,17 +120,23 @@ public final class Coast {
             }
         }
         // Keep the meadow. The beach street runs along its southern edge, with a pergola and seats.
-        for (int x = -96; x <= 88; x += 16) {
+        // Gaps in the original wildflowers and tall grass, surveyed on the 26.4 world copy.
+        int[][] bays = {{-94,227}, {-83,224}, {-63,225}, {-48,226}, {-32,227}, {-16,227},
+                {0,226}, {16,228}, {32,227}, {48,227}, {64,228}, {79,228}};
+        for (int n = 0; n < bays.length; n++) {
+            int x = bays[n][0], z = bays[n][1];
             for (int dx : new int[]{0, 6}) {
-                box(out, x + dx, 80, 228, x + dx, 83, 228, "stripped_jungle_log");
-                out.set(x + dx, 84, 228, "minecraft:ochre_froglight");
+                box(out, x + dx, 80, z, x + dx, 83, z, "stripped_jungle_log");
+                out.set(x + dx, 84, z, "minecraft:ochre_froglight");
             }
+            String stripe = n % 2 == 0 ? "pink_wool" : "orange_wool";
             for (int i = -1; i <= 7; i++)
-                box(out, x+i, 85, 227, x+i, 85, 230, i % 2 == 0 ? "white_wool" : (x % 32 == 0 ? "pink_wool" : "orange_wool"));
-            box(out, x+1, 80, 228, x+5, 80, 228, "bamboo_stairs[facing=north]");
-            Trees.palm(out, Math.min(83, x+11), 222, 9 + Math.floorMod(x, 5), 260, x);
+                box(out, x+i, 85, z-1, x+i, 85, z+2, i % 2 == 0 ? "white_wool" : stripe);
+            box(out, x+1, 80, z, x+5, 80, z, "bamboo_stairs[facing=north]");
         }
-        // The public trading lanes are three wide. Lamps hang above them rather than in the aisle.
+        for (int x : new int[]{-85,-68,-53,-37,-22,-5,11,26,42,59,75,83})
+            Trees.palm(out, x, 222, 9 + Math.floorMod(x, 5), 260, x);
+        // Keep two of three paving rows clear past each lamp.
         for (int x : new int[]{112, 162}) {
             for (int z = 244; z <= (x == 112 ? 372 : 296); z += 13) {
                 box(out, x-1, 80, z, x-1, 83, z, "bamboo_fence");

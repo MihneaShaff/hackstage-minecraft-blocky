@@ -10,13 +10,14 @@ final class ResortPalette {
         boolean has(int x,int z) { return x>=x1 && z>=z1 && x<=x2 && z<=z2; }
     }
 
+    private static final Box HALL = new Box(117,57,141,103);
     private static final Box[] KEEP = {
             new Box(95,124,185,228),                  // skate
             new Box(-244,-279,-113,-192), new Box(-291,-94,-247,-50), // rides and rink
             new Box(-115,-163,-56,-109),              // pitches
             new Box(58,98,80,120), new Box(92,70,111,89), // maze and chess
             new Box(64,68,91,96), new Box(81,29,113,56), // disco and trampoline park
-            new Box(103,62,115,82), new Box(117,57,141,103), // Hype courts and stations
+            new Box(103,62,115,82),                   // Hype court
             new Box(-91,120,57,153), new Box(-30,87,-8,126), new Box(-27,70,-7,88),
             new Box(-75,78,-65,86), new Box(-40,78,-30,86),
             new Box(-4,78,6,86), new Box(31,78,41,86), // stage, runway, FOH, delay pads
@@ -32,6 +33,11 @@ final class ResortPalette {
             new Box(56,-62,92,-26), new Box(201,162,227,170),
             new Box(-322,-263,-314,-230)
     };
+
+    static int floor(int x, int z) {
+        // The entire playable interior stays untouched, including both floors and ceiling.
+        return HALL.has(x,z) ? 88 : 79;
+    }
 
     static int ceiling(int x, int z) {
         for (Box b : KEEP) if (b.has(x,z)) return 78;

@@ -177,7 +177,7 @@ public final class ResortEdits {
             for (int x=c.x()*16; x<c.x()*16+16; x++) for (int z=c.z()*16; z<c.z()*16+16; z++) {
                 if (!Terrain.inside(x,z)) continue;
                 int top = ResortPalette.ceiling(x,z);
-                for (int y=79; y<=top; y++) {
+                for (int y=ResortPalette.floor(x,z); y<=top; y++) {
                     String old = world.getBlockAt(x,y,z).getBlockData().getAsString();
                     if (!old.startsWith("minecraft:") || old.indexOf('[')>=0) continue;
                     String next = ResortPalette.replace(x,y,z,old.substring(10));
