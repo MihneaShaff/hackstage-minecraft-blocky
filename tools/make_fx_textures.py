@@ -11,7 +11,7 @@ PREVIEW = ROOT / "docs/img/fx"
 PREVIEW.mkdir(parents=True, exist_ok=True)
 FRAMES = {}
 # Near-neutral dye bases. Cool lilac shade, steel midtone and warm ivory rim.
-PEARL = ["#79699f", "#a9acd2", "#dce6fa", "#fff9e8", "#ffffff"]
+PEARL = ["#79699f", "#a9acd2", "#dce6fa", "#fff9e8", "#fffdf6"]
 BRAND = ["#ff8a3d", "#43e0ff", "#61fc86", "#8a3ffc", "#ff5fb0", "#fff9e8"]
 
 

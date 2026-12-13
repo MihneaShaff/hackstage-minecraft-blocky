@@ -6,6 +6,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 03:02 — Clearer signs and steadier textures around the resort
+- We checked 374 models beside a player and reviewed 116 pictures from the resource pack. Both sides of the gate now say BINE ATI VENIT. We enlarged the small restaurant names and cleaned up stretched and overlapping paint on the rides, shop displays and stage equipment. [What changed and what still needs a look](docs/TEXTURE-AUDIT.md)
+
 ### 03:00 — Big Top games and beach scenes ready for integration
 - The circus has 15 new models, including a human cannon act with three hoops and a scoring net, a strength test and a unicycle bear. The game positions and animation cues are ready for the plugin team.
 - 24 new beach models have 60 planned spots, from a crab band to a seagull stealing chips. Checked in offline previews. Client rehearsal and installation are still ahead. [Big Top](models/circus/README.md) · [Beach scenes](models/decor/README.md)

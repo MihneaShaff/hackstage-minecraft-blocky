@@ -94,6 +94,7 @@ def truss():
         y = 336 if x == 0 else 304
         box(b, (x-6, 288, -6), (x+6, y-2, 6), {"*": "panel", "north": "vent"})
         box(b, (x-9, y-2, -8), (x+9, y, 8), "alloy")
+    m.mask_seams()
     return m
 
 

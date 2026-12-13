@@ -63,6 +63,7 @@ def trolley():
         box(b, (x-1, 5, -3), (x+3, 9, 3), "alloy")
     box(b, (-9, 0, -6), (9, 2, 6), "boot")
     b.cube((-7, 2, 5), (7, 7, 7), "strap")
+    model.mask_seams()
     return model
 
 
