@@ -4,9 +4,11 @@ A playable resort for online creator events and in-person LAN activations.</p>
 
 <p align="center"><img src="docs/img/readme/arena-a.jpg" width="100%" alt="Front view of Arena A with a crowd, stage lights, flames and fireworks"></p>
 
-**At Booth 039, try delivering a parcel, then take over the main stage for one song.** Both experiences run in the same Minecraft world. A brand can invite fans to play along with a creator at home, then bring the same challenge to PCs at its booth.
+**In NEBUNIRU, players deliver parcels for eMagie and earn points they can spend on a turn behind the DJ decks at Arena A.** For one song, they control the lights, smoke and flames while other players cheer from the crowd.
 
-We are [Blocky Studios](https://blockystudios.com/). We build in-game brand activations in Minecraft and Roblox. At Hackstage.ai we built **NEBUNIRU**, a Minecraft Java server inspired by the NIBIRU resort. Our team usually writes a story connecting the missions. For this prototype we spent that time on 3D modelling, ride physics, full-screen menus and synchronised shows to see how far we could push the standard game client.
+We are [Blocky Studios](https://blockystudios.com/). We build in-game brand activations in Minecraft and Roblox. A brand can run a delivery race with a creator and their online community, then invite visitors at a LAN event to beat the creator’s time.
+
+At Hackstage.ai we built **NEBUNIRU**, a Minecraft Java server inspired by the NIBIRU resort. We usually write a story that connects the missions. For this prototype we focused on 3D modelling, ride physics, full-screen menus and synchronised shows to explore what the standard game client can do.
 
 **Plug-and-play for visitors.** Join the demo server with Minecraft Java and accept its resource pack. No extra client mods are needed.
 

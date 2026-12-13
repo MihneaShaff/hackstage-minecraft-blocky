@@ -6,6 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 06:23 — The player journey in NEBUNIRU
+- Updated the [pitch](README.md) to show how an eMagie delivery earns points for a performance at Arena A. Booth 039 identifies our team’s location at Hackstage.
+- Kept the Blocky name visible in the [AI transcripts](chat-history/) and masked internal hostnames in the project history.
+
 ### 06:17 — Skatepark tested with real keys; small fix ready (NibiruSkate 0.1.1)
 - On the test server a scripted player pushed, carved, did an ollie, a 50-50 on a rail, a fall with the quick restart, the 60 second run and a visit to the board shop. Everything works.
 - One fix: the board a player held floated next to their skater while riding. It now leaves the hand during the ride and comes back when they step off. Not on the live server yet: it needs the new jar and a restart.
