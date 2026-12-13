@@ -74,3 +74,9 @@ opaque samples and skips matching colours and covered samples.
 including truss tops under the roof caps. The opt-in bbkit
 `mask_seams()` cuts only whole texels behind a flush opaque face on the
 same bone. The solid cap wins over mesh. Neither box moves.
+
+The shop now paints the planet at native resolution on `shop_photo`,
+`shop_poster` and `shop_poster_blue`. Removed 69 overlaps on
+`shop_conveyor`, all three mannequins and all four racks. The ends of
+two sleeves cross the rail posts partway through a texel. Cutting out
+that whole pixel would leave a hole, so those two remain for review.

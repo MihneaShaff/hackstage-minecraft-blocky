@@ -385,8 +385,10 @@ class Model:
                             u, v = min(b[i], hi[i]), min(b[j], hi[j])
                             left, right = (b[i]-u, b[i]-x) if side in ("north", "east") else (x-a[i], u-a[i])
                             top, bottom = (y-a[j], v-a[j]) if side == "up" else (b[j]-v, b[j]-y)
+                            # A clipped last texel is covered if the cut reaches the edge.
                             box = (math.ceil(left-1e-6), math.ceil(top-1e-6),
-                                   math.floor(right+1e-6), math.floor(bottom+1e-6))
+                                   img.width if right >= b[i]-a[i]-1e-6 else math.floor(right+1e-6),
+                                   img.height if bottom >= b[j]-a[j]-1e-6 else math.floor(bottom+1e-6))
                             if box[0] >= box[2] or box[1] >= box[3]:
                                 continue
                             if mask is None:
