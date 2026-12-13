@@ -42,6 +42,9 @@ locked-time: 160
 structures:
   mainstage:
     origin: [0, 80, 120]
+  # Built in world coordinates already.
+  zipline:
+    origin: [0, 0, 0]
 
 blueprint:
   # Default Y level for blueprint layers (below the build level so you can trace over it).
