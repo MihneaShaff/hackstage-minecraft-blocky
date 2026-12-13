@@ -85,3 +85,5 @@ The rides pass cleared 85 of 88 competing pairs, including station
 posts, car trim, saddle panels and track feet. It also masks a covered
 join on the ticket booth. Three fractional contacts remain on the
 swing chair sides and front coaster car.
+
+The crossbar on `stage_truss_arch` now stops at each solid bracket (three pairs).
