@@ -71,6 +71,22 @@ The font is drawn pixel by pixel: uppercase letters, digits and punctuation. Rom
 
 `show` is any slide type; the other parameters belong to the slide. After `duration`, the playlist continues.
 
+## Your own picture
+
+Another plugin can draw a screen itself, for a live score for example (the [plaza games](PLAZA-GAMES.md) do). NibiruEvents 0.8.2 and later:
+
+```java
+ScreenBoard screens = NibiruEvents.api().screens();      // ScreenBoard.NONE on a server without screens
+BufferedImage picture = new BufferedImage(384, 256, BufferedImage.TYPE_INT_RGB); // 128 pixels per block
+screens.write(picture.getSubimage(0, 0, 384, 64), "SCOR 12", 0xffffffff, 6);     // the pixel font of the screens
+screens.show("plaza-bulbuc", picture, Duration.ofSeconds(4));                   // again for the next picture
+screens.release("plaza-bulbuc");                                                 // the playlist comes back
+```
+
+- The picture stands in for the playlist like a show cue, as an override of type `picture`. After `time` the playlist comes back anyway, so a plugin that stops or crashes never leaves a screen frozen.
+- Call `show` with a new image for every change. Only the pixels that changed go to the players, so a score that ticks costs little.
+- Main thread only. The plugin needs `NibiruEvents: {join-classpath: true}` in its `paper-plugin.yml` and catches `LinkageError` for older versions.
+
 ## Commands (admin)
 
 | Command | What it does |

@@ -178,7 +178,7 @@ final class PlazaModule implements NibiruModule, Listener {
         try {
             return NibiruEvents.api().screens();
         } catch (LinkageError | RuntimeException e) {
-            return ScreenBoard.NONE; // NibiruEvents older than 0.8.1
+            return ScreenBoard.NONE; // NibiruEvents older than 0.8.2
         }
     }
 

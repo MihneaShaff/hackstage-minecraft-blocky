@@ -65,6 +65,8 @@ Puf de Plaja's crimped tube wears sunglasses. Climb the ladders behind its west 
 
 ## Game pitches for the activation team
 
+All ten are built: [PLAZA-GAMES.md](PLAZA-GAMES.md).
+
 These are proposed rounds. The published play box is level in each case. Use temporary lights or particles over the tiles, restore any changes, and use the screen for the public score.
 
 | Court | Round | Stream payoff |

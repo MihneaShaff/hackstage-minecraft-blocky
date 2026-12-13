@@ -18,10 +18,10 @@ dependencies {
     compileOnly(files(betterModel))
     compileOnly(paper)
     compileOnly("ro.nibiru:nibiru-core-api:0.4.6")
-    compileOnly("ro.nibiru.events:api:0.8.1")
+    compileOnly("ro.nibiru.events:api:0.8.2")
     testImplementation(paper)
     testImplementation("ro.nibiru:nibiru-core-api:0.4.6")
-    testImplementation("ro.nibiru.events:api:0.8.1")
+    testImplementation("ro.nibiru.events:api:0.8.2")
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

@@ -6,6 +6,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 06:29 — Every pavilion of the brand plaza has a game (ready, not on the server yet)
+- **Ten one-minute games**, one per pavilion, for 1 to 8 players: jump into Bulbuc bubbles, step the Transilvampira vault code (backwards when the fangs come), sort eMagie parcels without breaking the glass ones, throw Ladita fruit into a sliding crate, freeze for the OPA! flash, carry the AloLO signal across the floor, run the Talpici lace, drive VinAcu passengers through traffic, race to Puf's parasols, find IncaUnu's missing film picture.
+- **Every round starts at the host** behind the counter: click them, then step on the court during the 8-second countdown. Each game has its own host with funny lines.
+- Notes that climb with every good move, the score and the time on the pavilion's LED wall, and a big ending when the team reaches the goal (bubbles, coins, confetti, the brand's prop rising over the court).
+- Points like the other games: up to 10 a round, twice a day per game, plus the best scores of the day in `/nebuniru plaza`.
+- Nothing changes in the world: everything is light, objects and particles that disappear after the round.
+- **Tested** by 45 automatic checks of the rules. **Not tried in the game client yet**: both test slots were busy for 30 minutes. [How each game plays](docs/PLAZA-GAMES.md) · [the LED wall](docs/img/plaza/boards.png)
+
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
