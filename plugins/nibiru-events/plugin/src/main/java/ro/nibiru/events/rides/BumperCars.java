@@ -176,8 +176,15 @@ final class BumperCars extends Ride {
 
     @Override
     void left(Player player) {
-        var body = bodies.remove(driven.remove(player));
-        if (body != null) body.remove();
+        var car = driven.remove(player);
+        var body = bodies.remove(car);
+        if (body != null && npcs.size() + driven.size() < npcCars) {
+            // An NPC car made room for this driver: theirs stays in the hall instead.
+            var parked = new BumperPhysics.Car(car.x, car.z, car.yaw, true);
+            parked.speed = car.speed;
+            npcs.add(parked);
+            bodies.put(parked, body);
+        } else if (body != null) body.remove();
         started.remove(player);
         honked.remove(player);
     }
