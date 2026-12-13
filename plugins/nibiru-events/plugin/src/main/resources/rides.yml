@@ -21,8 +21,24 @@ rides:
     gondolas: 20
     seats-per-gondola: 2
     hang: 1.4                  # de la punctul de prindere al cabinei pana la scaun
-    dwell: 2                   # oprire la fiecare cabina (imbarcare jos)
-    move: 2.5                  # deplasarea la cabina urmatoare; o tura = 20 x (2 + 2.5) = 90 s
+    # Imbarcarea: cine sta in zona luminata cand numaratoarea ajunge la 0 primeste o cabina.
+    zone: [0, 0, -11.5]        # mijlocul zonei
+    zone-size: [10, 6.5]       # est-vest, nord-sud
+    countdown: 30              # secunde de la primul jucator intrat in zona
+    share-distance: 1.5        # doi jucatori atat de aproape unul de altul impart o cabina
+    load-stop: 0.7             # cat sta o cabina jos la imbarcare
+    load-move: 1.5             # deplasarea la cabina urmatoare (impreuna cam 2 s de cabina)
+    # Cursa, fara oprire: fiecare coboara cand cabina lui ajunge jos dupa atatea ture.
+    turn: 75                   # secunde pentru o tura
+    turns: 2
+    ramp: 4                    # secunde pana la viteza intreaga
+    view: 160                  # roata goala se invarte doar daca e cineva la cel mult atatea blocuri
+    # Statia: [x, y, z, yaw]. Pupitrul, dulapul electric si panoul apar doar daca BetterModel are modelele.
+    board: [0, 7.6, -4]        # numaratoarea mare, deasupra arcului
+    panel: [-6, 0, -6.5, 180]
+    cabinet: [-8, 0, -6.5, 180]
+    counter: [6.5, 0, -6.5, 180]
+    operator: {name: Nea Volt, skin: staff_1}
 
   carousel:
     name: Carusel

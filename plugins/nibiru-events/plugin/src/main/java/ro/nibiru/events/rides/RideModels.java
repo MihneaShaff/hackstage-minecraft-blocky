@@ -18,6 +18,11 @@ interface RideModels {
     /** The body of a model, or null while BetterModel does not have it. Main thread. */
     Body body(String model);
 
+    /** The body of one named part of a model that has moving parts; null when it has no such part. */
+    default Body body(String model, String bone) {
+        return null;
+    }
+
     default boolean has(String model) {
         return body(model) != null;
     }
