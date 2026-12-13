@@ -107,6 +107,6 @@ The panel variables are pinned to `MINECRAFT_VERSION=26.4` and `BUILD_NUMBER=64`
 
 ## Local configuration
 
-Keep service addresses, credentials and recovery archives outside Git. Set the player-facing URL in the installed `wheel.yml` as described in [the prize wheel settings](PRIZE-WHEEL.md#settings-wheelyml-site). The [timeline](../TIMELINE.md) summarizes the changes for judges.
+Keep service addresses, credentials and recovery archives outside Git. Set the player-facing URL in the installed `wheel.yml` as described in [the prize wheel settings](PRIZE-WHEEL.md#settings-wheelyml-site). The [timeline](../../TIMELINE.md) summarizes the changes for judges.
 
 The optional remote test helper reads `RT_HOST` or the local Git setting `nebuniru.rtHost`. It requires the team’s existing test environment.
