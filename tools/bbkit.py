@@ -346,6 +346,57 @@ class Model:
                 self.baked[key] = img
         return key
 
+    def mask_seams(self):
+        """For fixed joins in a bone, let the last opaque trim own the shared pixels.
+
+        Work on copies, never the material shared by other faces. Only cut out
+        whole texels covered by an opaque, flush face. Leave partial pixels,
+        rotations, inflated boxes and different bones alone.
+        """
+        axes = {"north": (0, 1, 2), "south": (0, 1, 2), "east": (2, 1, 0),
+                "west": (2, 1, 0), "up": (0, 2, 1), "down": (0, 2, 1)}
+        for bone in self.bones.values():
+            for side, (i, j, k) in axes.items():
+                planes = {}
+                for n, cube in enumerate(bone.cubes):
+                    if any(cube["rotation"]) or cube["inflate"] or self._material(cube, side) is None:
+                        continue
+                    lo, hi = cube["frm"], cube["to"]
+                    if min(hi[i]-lo[i], hi[j]-lo[j]) <= 0:
+                        continue
+                    depth = (hi if side in ("south", "east", "up") else lo)[k]
+                    planes.setdefault(round(depth, 6), []).append((n, cube))
+                for plane in planes.values():
+                    if len(plane) < 2:
+                        continue
+                    faces = [(n, c, self.baked[self._bake(c, side)]) for n, c in plane]
+                    # Cut mesh back to meet solid caps, never punch holes in a cap for mesh.
+                    opaque = [img.getchannel("A").getextrema()[0] == 255 for _, _, img in faces]
+                    for pos, (n, cube, img) in enumerate(faces):
+                        if img.size != tuple(math.ceil(s-1e-6) for s in self._size(cube, side)):
+                            continue
+                        a, b = cube["frm"], cube["to"]
+                        mask = None
+                        for q, (_, other, _) in enumerate(faces):
+                            if not opaque[q] or (opaque[pos] and q <= pos):
+                                continue
+                            lo, hi = other["frm"], other["to"]
+                            x, y = max(a[i], lo[i]), max(a[j], lo[j])
+                            u, v = min(b[i], hi[i]), min(b[j], hi[j])
+                            left, right = (b[i]-u, b[i]-x) if side in ("north", "east") else (x-a[i], u-a[i])
+                            top, bottom = (y-a[j], v-a[j]) if side == "up" else (b[j]-v, b[j]-y)
+                            box = (math.ceil(left-1e-6), math.ceil(top-1e-6),
+                                   math.floor(right+1e-6), math.floor(bottom+1e-6))
+                            if box[0] >= box[2] or box[1] >= box[3]:
+                                continue
+                            if mask is None:
+                                mask = img.copy()
+                            mask.paste((0, 0, 0, 0), box)
+                        if mask is not None:
+                            cube["material"] = {f: self._material(cube, f) for f in FACES}
+                            cube["material"][side] = self.material(f"join_{bone.name}_{n}_{side}", mask)
+        self.baked.clear()
+
     def _atlas(self):
         """Shelf-packs every baked face once. 1 px padding keeps neighbours from bleeding."""
         for b in self.bones.values():

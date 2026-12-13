@@ -69,3 +69,8 @@ floor. Made that row transparent on both side prints and kept the dark
 trim immediately above. This cleared 40 conflicting face pairs across
 20 cabins without moving the cars. The audit compares overlapping
 opaque samples and skips matching colours and covered samples.
+
+`stage_spire`, `stage_wing`, `stage_canopy` and `stage_lane` had 36 pairs,
+including truss tops under the roof caps. The opt-in bbkit
+`mask_seams()` cuts only whole texels behind a flush opaque face on the
+same bone. The solid cap wins over mesh. Neither box moves.
