@@ -49,3 +49,6 @@ their exact inset dimensions. This removes the other 780 UV mismatches.
 Use `models/stage2/wings.py` for these four. The legacy Java fallback
 rounds the spans again. `stage_delay` also gets the lighter tread on its
 ballast plate, clearing two noisy swatches.
+
+`ride_trolley`, `venue_juice` and `venue_stack` use the same feet and
+speaker grilles. Their six dense swatches were the last over the limit.
