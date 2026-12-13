@@ -5,12 +5,17 @@ stage stays softly lit. On the main stage a host also runs [sponsored moments](#
 [their own show](YOUR-SHOW.md).
 
 ## What happens on a stage
+
+| | |
+|---|---|
+| ![50 de Bani on Arena A with the NPC crowd](img/programme/act-50-de-bani-crowd.jpg) | ![On the runway in the hook](img/programme/act-50-de-bani-runway.jpg) |
 1. The hours come from NibiruUI: `festival.yml` (`shows:`) and `state.yml`, so Start and End in `/backstage` work here too. This module only
    reads them, again whenever the files change. The `place` there is the stage id here.
 2. When an act goes live and somebody is near, the artist walks on from the wings, says hello and plays. Nobody within 80 blocks: the act rests
    and costs nothing. Who arrives later finds the artist already playing.
 3. During the song the artist follows its sections: verse at the microphone, hook or drop out on the runway, break to the side; a DJ stays at
    the desk. Flames, lights and screens follow the bars of the song, the NPC crowd dances on the beat and jumps on the hooks.
+   The screens carry the artist's picture while they are on, and go back to their own playlist as soon as the artist has left the deck.
 4. Between two songs there are a few lines as a speech bubble and above the hotbar. Near the end of the slot comes the encore, if there is one,
    then a bow, a goodbye and the way back.
 5. An organiser's show on Arena A goes first: the act leaves the stage and comes back after it.
@@ -52,6 +57,12 @@ Don't use `dimmer` for a soft light: beams multiply the colour with it and look 
 ## Sponsored moments
 A host runs on, the brand takes the screens, the crowd plays for points for about 20 seconds, the winners go on the screens, the host runs off.
 20 to 40 seconds together. During an act it waits for the end of the song; the artist steps back and goes on afterwards.
+
+| | |
+|---|---|
+| ![Bubble rain](img/programme/moment-rain.jpg) | ![Parcel cannon](img/programme/moment-cannon.jpg) |
+| ![Crowd photo](img/programme/moment-photo.jpg) | ![Gold rain](img/programme/moment-gold.jpg) |
+| ![A moment between two songs of an act](img/programme/moment-between-songs.jpg) | |
 
 | Mechanic | The crowd | Settings |
 |---|---|---|
