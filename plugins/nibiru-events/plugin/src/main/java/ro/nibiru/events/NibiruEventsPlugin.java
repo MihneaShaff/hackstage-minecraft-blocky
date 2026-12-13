@@ -75,7 +75,19 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "shows/mega-demo.yml",
             "shows/main-stage-demo.yml",
             "shows/pyro-demo.yml",
-            "cinematics/presentation.yml");
+            "cinematics/presentation.yml",
+            "programme/programme.yml",
+            "programme/fixtures.yml",
+            "programme/tracks.yml",
+            "shows/programme/act-wiz-cafealifa.yml",
+            "shows/programme/act-playboi-carti.yml",
+            "shows/programme/act-tigaia.yml",
+            "shows/programme/act-don-tolanit.yml",
+            "shows/programme/act-lil-auzi.yml",
+            "shows/programme/act-asap-imediat.yml",
+            "shows/programme/act-50-de-bani.yml",
+            "shows/programme/act-restul.yml",
+            "shows/programme/act-bad-bunica.yml");
 
     private ZoneId timezone;
     private JsonlAnalyticsService analytics;
@@ -113,6 +125,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     public Maze maze() { return maze; }
     private ActivationService activations;
     private BrandReports reports;
+    private ro.nibiru.events.programme.ProgrammeService programme;
+
+    public ro.nibiru.events.programme.ProgrammeService programme() { return programme; }
 
     public BrandReports reports() { return reports; }
 
@@ -171,6 +186,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
                 }
             }
         }
+        for (String act : List.of("wiz-cafealifa", "playboi-carti", "tigaia", "don-tolanit", "lil-auzi", "asap-imediat", "50-de-bani", "bad-bunica", "gazda")) {
+            String path = "screens/acts/" + act + ".png";
+            if (!new File(getDataFolder(), path).exists()) saveResource(path, false);
+        }
         timezone = ZoneId.of(getConfig().getString("timezone", "Europe/Bucharest"));
 
         analytics = new JsonlAnalyticsService(new File(getDataFolder(), "analytics").toPath(), timezone,
@@ -208,12 +227,14 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         life.setFixtures(fixtures);
         reports = new BrandReports(this, analytics.directory(), timezone, reportContext());
         ScreenCue.register(shows, screens);
+        programme = new ro.nibiru.events.programme.ProgrammeService(this, createModels(), timezone);
         cinematics = new ro.nibiru.events.cinematic.CinematicService(this);
 
         BuiltinEffects.registerAll(fixtures.shots(), effects);
         BuiltinCues.registerAll(shows, effects, getLogger());
         FixtureCues.register(shows, fixtures);
         shows.addFinishListener(playback -> {
+            if (programme.owns(playback)) return; // acts switch off their own stage
             if (playback.wasStopped() || getConfig().getBoolean("fixtures.blackout-on-show-end", true)) {
                 fixtures.blackout();
             }
@@ -378,6 +399,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (cinematics != null) {
             cinematics.shutdown(); // first: viewers get their game mode and position back while everything still runs
         }
+        if (programme != null) programme.shutdown();
         if (events != null) {
             events.shutdown();
         }
@@ -449,6 +471,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         maze.load();
         venues.load();
         rides.load();
+        programme.load(new File(getDataFolder(), "programme"));
     }
 
     private void loadContent() {
@@ -462,6 +485,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         brands.load(new File(data, "brands.yml"));
         zones.load(new File(data, "zones.yml"));
         music.load(new File(data, "tracks.yml"));
+        music.add(new File(data, "programme/tracks.yml"));
         shows.loadDirectory(new File(data, "shows"));
         campaigns.load(new File(data, "campaigns.yml"), timezone);
         events.load(new File(data, "events.yml"), timezone);

@@ -1,0 +1,29 @@
+# Targets named act-* are parts of the rig of whatever stage the act is on today (docs/PROGRAMME.md).
+id: act-asap-imediat
+name: "Cinci minute"
+music: {track: act-asap-imediat, at: 0s}
+cues:
+  # The clock on his chest: one lamp per bar, round and round.
+  - {beat: intro, type: fixture, target: act-heads, action: flash, pattern: chase, time: 2b, color: gold, repeat: 4, every-beats: 4}
+  - {beat: verse, type: fixture, target: act-wash, action: "on", color: "#7a5cff", dimmer: 0.6}
+  - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -25, to-yaw: 25, period: 16b, duration: 32b, color: "#ffd05a"}
+  - {beat: verse 5, type: fixture, target: act-heads, action: color, color: "#ff5fb0"}
+  - {beat: drop, type: fixture, target: act-ice, action: blast, duration: 2b}
+  - {beat: drop, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: drop, type: fixture, target: act-wash, action: color, color: "#ff5fb0"}
+  - {beat: drop, type: fixture, target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 8b, duration: 64b, color: "#ff5fb0"}
+  - {beat: drop 5, type: fixture, target: act-sparks, action: fountain, pattern: inside-out, duration: 4b, repeat: 4, every-beats: 4}
+  - {beat: drop 5, type: fixture, target: act-heads, action: color, color: cyan}
+  - {beat: drop 9, type: fixture, target: act-ice, action: blast, duration: 2b}
+  - {beat: drop 9, type: fixture, target: act-heads, action: color, color: "#ffd05a"}
+  - {beat: drop 13, type: fixture, target: act-heads, action: color, color: "#ff5fb0"}
+  - {beat: drop 13, type: fixture, target: act-sparks, action: fountain, pattern: outside-in, duration: 4b, repeat: 4, every-beats: 4}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: cold, dimmer: 0.35}
+  - {beat: break, type: fixture, target: act-wash, action: color, color: blue, dimmer: 0.4}
+  - {beat: drop2, type: fixture, target: act-paper, action: burst, colors: ["#ff5fb0", "#ffd05a", "#f5f1ea"]}
+  - {beat: drop2, type: fixture, target: act-ice, action: blast, duration: 3b}
+  - {beat: drop2, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: drop2, type: fixture, target: act-wash, action: color, color: "#ff5fb0"}
+  - {beat: drop2, type: fixture, target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 8b, duration: 48b, color: "#ffd05a"}
+  - {beat: drop2 5, type: fixture, target: act-heads, action: color, color: "#ff5fb0"}
+  - {beat: drop2 9, type: fixture, target: act-sparks, action: fountain, duration: 8b}

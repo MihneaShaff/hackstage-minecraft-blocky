@@ -1,0 +1,45 @@
+# Targets named act-* are parts of the rig of whatever stage the act is on today (docs/PROGRAMME.md).
+# The headliner's own song uses the whole of Arena A; on another stage only the act-* cues run.
+id: act-50-de-bani
+name: "Pret corect"
+music: {track: act-50-de-bani, at: 0s}
+cues:
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: gold, dimmer: 0.4}
+  - {beat: intro, type: fixture, target: wings, action: haze, density: 1.2, duration: 32b}
+  - {beat: intro 1, type: fixture, target: footlights, action: "on", color: gold, dimmer: 0.6}
+  - {beat: intro 3, type: fixture, target: act-sparks, action: fountain, duration: 4b}
+  - {beat: verse, type: fixture, target: act-wash, action: "on", color: "#ff5fb0", dimmer: 0.6}
+  - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -22, to-yaw: 22, period: 8b, duration: 16b, color: gold}
+  - {beat: verse, type: fixture, target: towers, action: sweep, from-yaw: -30, to-yaw: 30, period: 8b, duration: 16b, color: "#ff5fb0"}
+  - {beat: verse 4.3, type: fixture, target: act-ice, action: blast, duration: 2b}
+  # Hook: fire on the first beat of every bar, the coin colours in the air.
+  - {beat: hook, type: fixture, target: act-fire, action: fire, style: classic, pattern: alternate, duration: 0.8b, repeat: 8, every-beats: 4}
+  - {beat: hook, type: fixture, target: act-sky, action: launch, shell: chrysanthemum, color: gold, pattern: alternate, lead: 1.4s}
+  - {beat: hook, type: fixture, target: act-flash, action: flash, pattern: alternate, time: 0.5b, repeat: 4, every-beats: 8}
+  - {beat: hook, type: fixture, target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 4b, duration: 32b, color: "#ffd05a"}
+  - {beat: hook, type: fixture, target: act-wash, action: color, color: gold}
+  - {beat: hook, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: hook 3, type: fixture, target: act-heads, action: color, color: "#ff5fb0"}
+  - {beat: hook 5, type: fixture, target: act-ice, action: blast, duration: 2b}
+  - {beat: hook 5, type: fixture, target: act-laser, action: sweep, color: gold, from-yaw: -20, to-yaw: 20, period: 4b, duration: 16b}
+  - {beat: hook 5, type: fixture, target: act-heads, action: color, color: gold}
+  - {beat: hook 5, type: fixture, target: act-sky, action: launch, shell: peony, color: "#ff5fb0", pattern: alternate, lead: 1.4s}
+  - {beat: hook 7, type: fixture, target: runway-fire, action: fire, duration: 1b, repeat: 2, every-beats: 4}
+  # Second verse: cold and small, he stays alone in the light.
+  - {beat: verse2, type: fixture, target: act-heads, action: "on", color: cyan, dimmer: 0.4}
+  - {beat: verse2, type: fixture, target: act-wash, action: color, color: purple, dimmer: 0.5}
+  - {beat: verse2, type: fixture, target: footlights, action: color, color: cyan}
+  - {beat: verse2 5, type: fixture, target: act-heads, action: sweep, from-yaw: -22, to-yaw: 22, period: 8b, duration: 16b, color: "#ff5fb0"}
+  - {beat: verse2 8, type: fixture, target: act-ice, action: blast, duration: 2b}
+  - {beat: hook2, type: fixture, target: act-fire, action: fire, style: classic, duration: 1b, repeat: 4, every-beats: 8}
+  - {beat: hook2 2, type: fixture, target: act-fire, action: fire, style: classic, pattern: bounce, duration: 0.8b, repeat: 12, every-beats: 2}
+  - {beat: hook2, type: fixture, target: act-sky, action: launch, shell: willow, color: gold, lead: 1.4s}
+  - {beat: hook2, type: fixture, target: act-paper, action: burst, colors: ["#ffd05a", "#ff5fb0", "#f5f1ea"]}
+  - {beat: hook2, type: fixture, target: act-flash, action: flash, time: 0.5b, pattern: alternate, repeat: 8, every-beats: 4}
+  - {beat: hook2, type: fixture, target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 4b, duration: 32b, color: gold}
+  - {beat: hook2, type: fixture, target: towers, action: sweep, from-yaw: -40, to-yaw: 40, period: 4b, duration: 32b, color: "#ff5fb0"}
+  - {beat: hook2, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: hook2 5, type: fixture, target: act-ice, action: blast, duration: 2b}
+  - {beat: hook2 5, type: fixture, target: act-sky, action: launch, shell: crossette, color: "#ff5fb0", pattern: alternate, lead: 1.4s}
+  - {beat: hook2 7, type: fixture, target: b-sparks, action: fountain, duration: 6b}
+  - {beat: hook2 8.4, type: fixture, target: act-fire, action: fire, style: classic, duration: 1b}

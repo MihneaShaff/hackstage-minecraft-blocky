@@ -140,6 +140,7 @@ public final class EventsCommand {
         CinematicCommands.attach(plugin, root, this::isAdmin);
         GameCommands.attach(plugin, root, this::isAdmin);
         RideCommands.attach(plugin, root, this::isAdmin);
+        ProgrammeCommands.attach(plugin, root, this::isAdmin);
         root.then(Commands.literal("blackout").requires(this::isAdmin).executes(ctx -> {
             plugin.fixtures().blackout();
             reply(ctx, "<yellow>Blackout: toate echipamentele stinse.</yellow>");
@@ -169,6 +170,7 @@ public final class EventsCommand {
         sender.sendMessage(Text.mm("<gold>/ne brands <gray>• Brand Quest"));
         if (sender.hasPermission(ADMIN)) {
             sender.sendMessage(Text.mm("<gray>/ne brands stats • /ne sports|food build|restore|status"));
+            sender.sendMessage(Text.mm("<gray>/ne program status | list | start|skip|stop <artist> | next | on | off</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne events | event start <id> [secunde] | event cancel <id> <run></gray>"));
             sender.sendMessage(Text.mm("<gray>/ne show play <id> | show stop | show list</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fx <efect> | anchor set <id> | anchor list | zones | reload</gray>"));

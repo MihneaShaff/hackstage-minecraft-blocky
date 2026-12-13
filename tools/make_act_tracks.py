@@ -422,7 +422,10 @@ def bunica(song):
     return master(b("kick") + b("drums") + song.ducked("kick", 0.45) * (0.8 * b("bass") + 0.9 * music) + b("fx"), drive=1.3)
 
 
-# id: (composer, title, artist id, bpm, bars, swing, sections)
+# As the line-up writes them; the screens show "artist / song".
+ARTISTS = {"wiz-cafealifa": "Wiz Cafealifa", "playboi-carti": "Playboi Carti", "tigaia": "Tigaia", "don-tolanit": "Don Tolanit", "lil-auzi": "Lil Auzi?", "asap-imediat": "A$AP Imediat", "50-de-bani": "50 de Bani", "bad-bunica": "Bad Bunica"}
+
+# id: (composer, title, bpm, bars, swing, sections)
 SONGS = {
     "wiz-cafealifa": (wiz, "A treia cafea", 88, 28, 0.28, {"intro": 1, "verse": 5, "hook": 9, "break": 17, "hook2": 21, "out": 25}),
     "playboi-carti": (carti, "Sah, septica si table", 150, 48, 0, {"intro": 1, "verse": 9, "drop": 17, "break": 33, "drop2": 37}),
@@ -484,8 +487,8 @@ def write_index():
     for song_id, (_, title, bpm, bars, _, sections) in SONGS.items():
         key = f"act_{song_id.replace('-', '_')}"
         sounds[f"music.{key}"] = {"sounds": [{"name": f"nibiru:music/{key}", "stream": True}]}
-        artist = "50-de-bani" if song_id == "restul" else song_id
-        lines += [f"  act-{song_id}:", f"    name: \"{title}\"", f"    artist: {artist}", f"    sound: nibiru:music.{key}", f"    bpm: {bpm}", "    offset: 0ms", "    beats-per-bar: 4",
+        artist = ARTISTS["50-de-bani" if song_id == "restul" else song_id]
+        lines += [f"  act-{song_id}:", f"    name: \"{title}\"", f"    artist: \"{artist}\"", f"    sound: nibiru:music.{key}", f"    bpm: {bpm}", "    offset: 0ms", "    beats-per-bar: 4",
                   f"    length: {round(bars * 240000 / bpm)}ms", "    sections: {" + ", ".join(f"{k}: {v}" for k, v in sections.items()) + "}"]
     SOUNDS.write_text(json.dumps(sounds, indent=2) + "\n")
     TRACKS.parent.mkdir(parents=True, exist_ok=True)

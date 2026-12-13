@@ -1,0 +1,19 @@
+# Targets named act-* are parts of the rig of whatever stage the act is on today (docs/PROGRAMME.md).
+id: act-lil-auzi
+name: "Auzi?"
+music: {track: act-lil-auzi, at: 0s}
+cues:
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: green, dimmer: 0.5}
+  - {beat: groove, type: fixture, target: act-heads, action: sweep, from-yaw: -20, to-yaw: 20, period: 8b, duration: 32b, color: "#5cff8f"}
+  - {beat: groove 5, type: fixture, target: act-heads, action: color, color: "#b57bff"}
+  - {beat: drop, type: fixture, target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 32b, color: "#5cff8f"}
+  - {beat: drop, type: fixture, target: act-paper, action: burst, colors: ["#5cff8f", "#b57bff", "#f5f1ea"]}
+  - {beat: drop, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: drop 3, type: fixture, target: act-heads, action: color, color: "#43e0ff"}
+  - {beat: drop 5, type: fixture, target: act-heads, action: color, color: "#ff5fb0"}
+  - {beat: drop 7, type: fixture, target: act-heads, action: color, color: "#b57bff"}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: blue, dimmer: 0.3}
+  - {beat: drop2, type: fixture, target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 32b, color: "#5cff8f"}
+  - {beat: drop2, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: drop2 3, type: fixture, target: act-heads, action: color, color: "#b57bff"}
+  - {beat: drop2 5, type: fixture, target: act-heads, action: color, color: "#43e0ff"}

@@ -194,6 +194,11 @@ public final class SimpleShowService implements ShowService {
                 audience, EventClock.now());
     }
 
+    /** A show adapted for one performance (other fixtures, other speakers), without registering it. */
+    public ShowPlayback play(Show show, ShowAudience audience, Instant startsAt) {
+        return start(show, audience, startsAt);
+    }
+
     private ShowPlayback start(Show show, ShowAudience audience, Instant startsAt) {
         String showId = show.id();
         ActivePlayback playback = new ActivePlayback(this, show, audience, startsAt, catchUpTicks);

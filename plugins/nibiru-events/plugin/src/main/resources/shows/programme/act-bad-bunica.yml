@@ -1,0 +1,23 @@
+# Targets named act-* are parts of the rig of whatever stage the act is on today (docs/PROGRAMME.md).
+id: act-bad-bunica
+name: "Ciorba la unu"
+music: {track: act-bad-bunica, at: 0s}
+cues:
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: red, dimmer: 0.4}
+  - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -25, to-yaw: 25, period: 8b, duration: 32b, color: "#ff6b6b"}
+  - {beat: verse 5, type: fixture, target: act-heads, action: color, color: "#ffd05a"}
+  - {beat: hook, type: fixture, target: act-sparks, action: fountain, duration: 6b}
+  - {beat: hook, type: fixture, target: act-wash, action: "on", color: "#ff6b6b"}
+  - {beat: hook, type: fixture, target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 32b, color: "#ff5fb0"}
+  # The lid on the pot: a puff on every second bar.
+  - {beat: hook, type: fixture, target: act-ice, action: blast, duration: 1b, repeat: 4, every-beats: 8}
+  - {beat: hook 5, type: fixture, target: act-heads, action: color, color: "#5cff8f"}
+  - {beat: hook 5, type: fixture, target: act-sparks, action: fountain, duration: 6b}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: purple, dimmer: 0.35}
+  - {beat: break, type: fixture, target: act-wash, action: color, color: purple, dimmer: 0.4}
+  - {beat: hook2, type: fixture, target: act-paper, action: burst, colors: ["#ff6b6b", "#ffd05a", "#5cff8f"]}
+  - {beat: hook2, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: hook2, type: fixture, target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 32b, color: "#ff6b6b"}
+  - {beat: hook2 3, type: fixture, target: act-heads, action: color, color: "#ffd05a"}
+  - {beat: hook2 5, type: fixture, target: act-heads, action: color, color: "#ff5fb0"}
+  - {beat: hook2 5, type: fixture, target: act-sparks, action: fountain, duration: 6b}
