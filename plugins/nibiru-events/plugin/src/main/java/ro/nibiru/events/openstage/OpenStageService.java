@@ -286,8 +286,9 @@ public final class OpenStageService implements Listener {
         if (spec.price() > 0) {
             PointsService.Spend paid = plugin.points().spend(id, spec.price(), ticket.order(), "Show pe scena");
             if (paid.status() != PointsService.SpendStatus.OK) {
-                tell(player, "<yellow>Ai " + plugin.points().balance(id) + " " + plugin.points().unit() + ", show-ul costa " + spec.price()
-                        + ". Strangi la jocuri si la standuri.</yellow>");
+                long have = plugin.points().balance(id);
+                tell(player, "<#ffd05a>Paza scenei:</#ffd05a> <white>Scena costa " + spec.price() + " " + plugin.points().unit() + ". Iti mai trebuie <#ffd05a>"
+                        + Math.max(1, spec.price() - have) + "</#ffd05a>. Strangi la jocuri si la standuri.</white>");
                 return;
             }
             book.owe(id, player.getName(), spec.price());
@@ -480,7 +481,9 @@ public final class OpenStageService implements Listener {
             event.setCancelled(true);
             if (event.getHand() == EquipmentSlot.HAND) show.use(event.getPlayer().getInventory().getHeldItemSlot());
         } else if (event.getHand() == EquipmentSlot.HAND && plugin.life().is(event.getRightClicked(), MANAGER)) {
-            open(event.getPlayer());
+            event.setCancelled(true);
+            if (show != null && show.player == event.getPlayer() && show.phase() == PlayerShow.Phase.CALL) show.climb();
+            else open(event.getPlayer());
         }
     }
 

@@ -1,0 +1,110 @@
+# Light shows for Your show (docs/YOUR-SHOW.md#light-shows). Every show on the main stage draws the next one: shuffled, none twice
+# before all have run, never the same twice in a row. They follow the song's sections and beat, so each fits every song.
+#
+# looks:   fixture actions at the start of a section, by the start of its name (hook = hook, hook2...); other = the rest
+# pulses:  on the beat grid. in: sections (empty = all), every: beats, offset: first beat, lights / preset (fixtures.yml) / screen,
+#          colors: a list the lights go through, one per pulse
+# sky:     night = the sky goes dark for the audience while the song plays and comes back after
+# end:     when the song ends (after the blackout)
+# Targets act-heads, act-wash, act-sparks, act-ice, act-fire, act-flash, act-laser, act-sky, act-paper are the parts of the
+# stage's rig (programme.yml). Photosensitivity: a pulse with a flash or a preset needs every: 2 or more; the file is refused otherwise.
+
+playlist: [clasic, neon-val, foc-si-gheata, lasere-la-miezul-noptii, parada, disco-retro, artificii]
+
+shows:
+  clasic:                       # the looks Your show had before the playlist
+    name: Clasic
+    looks:
+      intro: [{target: act-wash, action: "on", color: "#7a5cff"}, {target: act-heads, action: "on", color: "#43e0ff"}]
+      hook: [{target: act-wash, action: "on", color: "#ff5fb0"}, {target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 5s, duration: 40s, color: "#ffd05a"}]
+      drop: [{target: act-wash, action: "on", color: "#ff5fb0"}, {target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4s, duration: 40s, color: "#43e0ff"}]
+      break: [{target: act-wash, action: color, color: purple}, {target: act-heads, action: "on", color: purple}]
+      other: [{target: act-wash, action: "on", color: "#43e0ff"}, {target: act-heads, action: sweep, from-yaw: -20, to-yaw: 20, period: 8s, duration: 60s, color: "#ff5fb0"}]
+    pulses:
+      - {in: [drop], every: 8, lights: [{target: act-sparks, action: fountain, duration: 2b}]}
+
+  neon-val:
+    name: Neon pe val
+    looks:
+      intro: [{target: act-wash, action: "on", color: "#43e0ff"}, {target: act-heads, action: "on", color: "#7a5cff"}]
+      verse: [{target: act-heads, action: sweep, from-yaw: -20, to-yaw: 20, period: 8b, duration: 64b, color: "#43e0ff"}]
+      hook: [{target: act-wash, action: "on", color: "#ff5fb0"}, {target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 64b, color: "#ffd05a"}]
+      drop: [{target: act-wash, action: "on", color: "#ff5fb0"}, {target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 2b, duration: 64b, color: "#43e0ff"}]
+      break: [{target: act-wash, action: color, color: purple}, {target: act-heads, action: "on", color: purple}]
+      other: [{target: act-wash, action: "on", color: "#43e0ff"}]
+    pulses:
+      - {in: [hook, drop], every: 4, lights: [{target: act-sparks, action: fountain, duration: 1b}]}
+      - {in: [drop], every: 2, lights: [{target: act-heads, action: color}], colors: ["#43e0ff", "#ff5fb0"]}
+      - {in: [hook], every: 16, lights: [{target: act-paper, action: burst, colors: ["#43e0ff", "#ff5fb0", "#f5f1ea"]}]}
+    end: [{target: act-paper, action: burst, colors: ["#43e0ff", "#ff5fb0", "#f5f1ea"]}]
+
+  foc-si-gheata:
+    name: Foc si gheata
+    looks:
+      intro: [{target: act-wash, action: "on", color: "#ff8a3d"}, {target: act-heads, action: "on", color: "#ff8a3d"}]
+      hook: [{target: act-wash, action: "on", color: "#ff3d2e"}, {target: act-heads, action: sweep, from-yaw: -30, to-yaw: 30, period: 4b, duration: 64b, color: "#ffb347"}]
+      drop: [{target: act-wash, action: "on", color: "#ff3d2e"}, {target: act-heads, action: color, color: "#43e0ff"}]
+      break: [{target: act-wash, action: color, color: "#43e0ff"}, {target: act-heads, action: "on", color: "#bfefff"}]
+      other: [{target: act-wash, action: "on", color: "#ff8a3d"}]
+    pulses:
+      - {in: [hook, drop], every: 2, lights: [{target: act-fire, action: fire, style: classic, pattern: alternate, duration: 0.5b}]}
+      - {in: [drop], every: 8, lights: [{target: act-ice, action: blast, duration: 2b}]}
+      - {in: [drop], every: 16, offset: 8, preset: ignition}
+      - {in: [break], every: 8, lights: [{target: act-ice, action: blast, duration: 1.5b}]}
+    end: [{target: act-ice, action: blast, duration: 1.3s}]
+
+  lasere-la-miezul-noptii:
+    name: Lasere la miezul noptii
+    sky: night
+    looks:
+      intro: [{target: act-heads, action: "on", color: purple}]
+      verse: [{target: act-laser, action: sweep, color: cyan, from-yaw: -25, to-yaw: 25, period: 8b, duration: 32b}]
+      hook: [{target: act-laser, action: sweep, color: green, from-yaw: 30, to-yaw: -30, period: 4b, duration: 32b}, {target: act-heads, action: sweep, from-yaw: -30, to-yaw: 30, period: 4b, duration: 64b, color: "#7a5cff"}]
+      drop: [{target: act-laser, action: sweep, color: cyan, from-yaw: -35, to-yaw: 35, period: 2b, duration: 32b}]
+      break: [{target: act-heads, action: "on", color: "#2a2160"}]
+      other: [{target: act-heads, action: "on", color: purple}]
+    pulses:
+      - {in: [intro], every: 64, preset: midnight}
+      - {in: [drop], every: 16, preset: ice-drop}
+      - {in: [hook], every: 8, lights: [{target: act-heads, action: color}], colors: ["#7a5cff", "#43e0ff", "#3dff8a"]}
+    end: [{target: act-sky, action: launch, shell: chrysanthemum, color: cyan}]
+
+  parada:
+    name: Parada de confetti
+    looks:
+      intro: [{target: act-wash, action: "on", color: "#ffd05a"}, {target: act-heads, action: "on", color: "#ff5fb0"}]
+      hook: [{target: act-wash, action: "on", color: "#ffd05a"}, {target: act-heads, action: sweep, from-yaw: -30, to-yaw: 30, period: 4b, duration: 64b, color: "#ff5fb0"}]
+      drop: [{target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 2b, duration: 64b, color: "#ffd05a"}]
+      other: [{target: act-wash, action: "on", color: "#ff5fb0"}]
+    pulses:
+      - {in: [verse], every: 4, lights: [{target: act-wash, action: color}], colors: ["#ff5fb0", "#ffd05a", "#43e0ff", "#7a5cff"]}
+      - {in: [hook, drop], every: 8, lights: [{target: act-paper, action: burst, colors: ["#ffd05a", "#ff5fb0", "#43e0ff"]}]}
+      - {in: [drop], every: 16, offset: 4, preset: parade}
+      - {in: [hook], every: 16, screen: {type: text, text: "{name}\nPARADA!", color: "#ffd05a", duration: 4s}}
+    end: [{target: act-paper, action: burst, colors: ["#ffd05a", "#ff5fb0", "#43e0ff", "#f5f1ea"]}]
+
+  disco-retro:
+    name: Disco retro
+    looks:
+      intro: [{target: act-wash, action: "on", color: "#ff5fb0"}, {target: act-heads, action: "on", color: "#ffd05a"}]
+      break: [{target: act-wash, action: color, color: "#7a5cff"}, {target: act-heads, action: "on", color: "#7a5cff"}]
+      other: [{target: act-heads, action: sweep, from-yaw: -25, to-yaw: 25, period: 4b, duration: 64b, color: "#ffd05a"}]
+    pulses:
+      - {in: [hook, drop], every: 1, lights: [{target: act-heads, action: color}], colors: ["#ff5fb0", "#ffd05a", "#43e0ff", "#3dff8a"]}
+      - {in: [verse], every: 2, lights: [{target: act-wash, action: color}], colors: ["#ff5fb0", "#7a5cff"]}
+      - {in: [drop], every: 8, lights: [{target: act-sparks, action: fountain, duration: 1b}]}
+    end: [{target: act-paper, action: burst, colors: ["#ff5fb0", "#ffd05a"]}]
+
+  artificii:
+    name: Cer de artificii
+    sky: night
+    looks:
+      intro: [{target: act-wash, action: "on", color: "#2a2160"}, {target: act-heads, action: "on", color: "#ffd05a"}]
+      hook: [{target: act-heads, action: sweep, from-yaw: -30, to-yaw: 30, period: 4b, duration: 64b, color: "#ffd05a"}]
+      drop: [{target: act-wash, action: "on", color: "#ff5fb0"}]
+      other: [{target: act-wash, action: "on", color: "#2a2160"}]
+    pulses:
+      - {in: [drop], every: 8, lights: [{target: act-sky, action: launch, shell: chrysanthemum, color: gold}]}
+      - {in: [hook], every: 16, preset: skyline}
+      - {in: [drop], every: 4, offset: 2, lights: [{target: act-sparks, action: fountain, duration: 1b}]}
+    end: [{target: act-sky, action: launch, shell: willow, color: gold}, {target: act-paper, action: burst, colors: ["#ffd05a", "#f5f1ea"]}]

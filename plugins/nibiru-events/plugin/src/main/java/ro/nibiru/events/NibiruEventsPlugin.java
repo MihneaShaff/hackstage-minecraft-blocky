@@ -83,6 +83,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "programme/tracks.yml",
             "programme/moments.yml",
             "programme/yourshow.yml",
+            "programme/arena.yml",
+            "programme/lightshows.yml",
             "shows/programme/act-wiz-cafealifa.yml",
             "shows/programme/act-playboi-carti.yml",
             "shows/programme/act-tigaia.yml",
@@ -138,6 +140,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private ro.nibiru.events.openstage.OpenStageService openStage;
 
     public ro.nibiru.events.openstage.OpenStageService openStage() { return openStage; }
+    private ro.nibiru.events.arena.ArenaService arena;
+    public ro.nibiru.events.arena.ArenaService arena() { return arena; }
 
     public BrandReports reports() { return reports; }
 
@@ -255,6 +259,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         programme = new ro.nibiru.events.programme.ProgrammeService(this, createModels(), timezone);
         moments = new ro.nibiru.events.sponsor.MomentService(this);
         openStage = new ro.nibiru.events.openstage.OpenStageService(this, timezone);
+        arena = new ro.nibiru.events.arena.ArenaService(this);
         cinematics = new ro.nibiru.events.cinematic.CinematicService(this);
 
         BuiltinEffects.registerAll(fixtures.shots(), effects);
@@ -429,6 +434,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             cinematics.shutdown(); // first: viewers get their game mode and position back while everything still runs
         }
         if (openStage != null) openStage.shutdown(); // players get their own things back before anything else stops
+        if (arena != null) arena.shutdown();
         if (moments != null) moments.shutdown();
         if (programme != null) programme.shutdown();
         if (events != null) {
@@ -508,6 +514,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         programme.load(new File(getDataFolder(), "programme"));
         moments.load(new File(getDataFolder(), "programme/moments.yml"));
         openStage.load(new File(getDataFolder(), "programme/yourshow.yml"));
+        arena.load(new File(getDataFolder(), "programme"));
     }
 
     private void loadContent() {

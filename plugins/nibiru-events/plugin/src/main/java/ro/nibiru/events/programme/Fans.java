@@ -33,13 +33,63 @@ public final class Fans {
         int style;
         boolean low;
         boolean leaving;
+        boolean carries;     // somebody sits on their shoulders: no hops, they would drop them
+        boolean rides;
     }
 
     private final List<Fan> fans = new ArrayList<>();
+    private final boolean stays;
     private double lastBeat = Double.NaN;
+
+    /**
+     * The crowd that lives in front of a stage: already in place, it stays when an act or a show ends ({@link #leave()} and
+     * {@link #remove()} only calm it down); {@link #dispose()} takes it away.
+     *
+     * @param spots  where they stand
+     * @param items  what some of them hold up, one in {@code every} of them
+     * @param riders how many sit on somebody's shoulders
+     */
+    public static Fans standing(List<Location> spots, Location face, List<ItemStack> items, int every, int riders, long seed, Logger logger) {
+        return new Fans(spots, face, items, every, riders, seed, logger);
+    }
+
+    private Fans(List<Location> spots, Location face, List<ItemStack> items, int every, int riders, long seed, Logger logger) {
+        stays = true;
+        SplittableRandom random = new SplittableRandom(seed);
+        for (int i = 0; i < spots.size(); i++) {
+            Fan fan = new Fan();
+            fan.to = Frames.lookingAt(spots.get(i), face);
+            fan.to.setPitch(-8);
+            fan.from = fan.to.clone();
+            fan.length = 0.1;
+            fan.walked = fan.length;
+            fan.style = random.nextInt(4);
+            fan.npc = mannequin(fan.to, SKINS[random.nextInt(SKINS.length)], logger);
+            if (!items.isEmpty() && every > 0 && i % every == 1) fan.npc.getEquipment().setItemInMainHand(items.get(random.nextInt(items.size())).clone());
+            fans.add(fan);
+        }
+        // Shoulders: the ones furthest back, so nobody's view is blocked.
+        for (int i = fans.size() - 1, made = 0; i >= 0 && made < riders; i -= 3, made++) {
+            Fan carrier = fans.get(i);
+            carrier.carries = true;
+            carrier.style = 3;
+            Fan rider = new Fan();
+            rider.to = carrier.to.clone();
+            rider.from = rider.to;
+            rider.length = 0.1;
+            rider.walked = rider.length;
+            rider.rides = true;
+            rider.style = 2;
+            rider.npc = mannequin(carrier.to, SKINS[random.nextInt(SKINS.length)], logger);
+            if (!items.isEmpty()) rider.npc.getEquipment().setItemInMainHand(items.get(random.nextInt(items.size())).clone());
+            carrier.npc.addPassenger(rider.npc);
+            fans.add(rider);
+        }
+    }
 
     /** @param face what they look at */
     public Fans(ProgrammeSpec.Stage stage, Location anchor, Location face, String hold, long seed, Logger logger) {
+        stays = false;
         SplittableRandom random = new SplittableRandom(seed);
         List<Location> spots = spots(stage, anchor, random);
         ItemStack item = LifeService.item(hold).orElse(null);
@@ -152,6 +202,10 @@ public final class Fans {
     }
 
     private static void hop(Fan fan, double power) {
+        if (fan.carries || fan.rides) {
+            fan.npc.swingMainHand();
+            return;
+        }
         // No gravity on them, so a hop is a short visit upwards and back.
         Location up = fan.to.clone().add(0, power, 0);
         fan.npc.teleport(up);
@@ -161,6 +215,7 @@ public final class Fans {
     }
 
     private static void stand(Fan fan) {
+        if (fan.rides) return;
         fan.low = false;
         fan.npc.setPose(Pose.STANDING, false);
     }
@@ -176,8 +231,12 @@ public final class Fans {
         }
     }
 
-    /** Everybody walks off the way they came and disappears. */
+    /** Everybody walks off the way they came and disappears; a crowd that {@link #standing stays} only stops dancing. */
     public void leave() {
+        if (stays) {
+            fans.forEach(Fans::stand);
+            return;
+        }
         for (Fan fan : fans) {
             if (fan.leaving) continue;
             stand(fan);
@@ -191,12 +250,26 @@ public final class Fans {
         }
     }
 
+    /** Nobody left to wait for: a crowd that stays never has to walk home. */
     public boolean isEmpty() {
-        return fans.isEmpty();
+        return stays || fans.isEmpty();
     }
 
     public void remove() {
+        if (stays) {
+            fans.forEach(Fans::stand);
+            return;
+        }
+        dispose();
+    }
+
+    /** Takes them all away, also a crowd that stays. */
+    public void dispose() {
         fans.forEach(f -> f.npc.remove());
         fans.clear();
+    }
+
+    public int size() {
+        return fans.size();
     }
 }
