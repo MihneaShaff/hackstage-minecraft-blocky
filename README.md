@@ -35,10 +35,14 @@ At Hackstage.ai we built **NEBUNIRU**, a Minecraft Java server inspired by the N
 | **3. Play Arena A** | Spend points with `/scena`. Choose guitar, microphone or the DJ desk and pick one of nine songs. | A backstage queue, playable instruments, a crowd that cheers, player-controlled effects and a daily leaderboard. |
 | **4. Spend your points** | Visit `/magazin`, try on merch and spin the 3D wheel. Check `/inventar` or open the companion wheel with `/ne site`. | Two reward experiences. People nearby can watch the shop wheel spin. The website keeps a personal prize history. |
 
+<details><summary><b>Screenshots: the menus and the DJ desk</b></summary>
+
 <p align="center">
 <img src="minecraft/docs/img/menus/warp.jpg" width="49%" alt="The illustrated destination menu">
 <img src="minecraft/docs/img/programme/yourshow-dj.jpg" width="49%" alt="A player controlling the main stage from the DJ desk">
 </p>
+
+</details>
 
 The shop and web wheel use **demo rewards**. Ticket discounts, VIP access and merchandise are examples for a future campaign. A partner would agree the prizes and redemption process before launch. The [web demo](minecraft/web/README.md) also works without a Minecraft session.
 
@@ -236,10 +240,14 @@ Our previous work includes **LEGO, eMAG, NVIDIA, OMEN, ASUS, PepsiCo, Mountain D
 
 **Hai la Plaja!** is our Roblox concept for a concert on the water. While the artist performs, players fly a hoverboard along the shore and back to the stage to collect three neon triangles. The third unlocks the Lucky Wheel, which awards spins on the companion website through a single-use code. The [illustrated walkthrough](roblox/README.md) follows one player from the opening light show to the website’s prize wheel.
 
+<details><summary><b>Roblox screenshots</b></summary>
+
 <p align="center">
 <img src="roblox/docs/img/hoverboard-prompt.jpg" width="49%" alt="The artist performs as the prompt to ride a hoverboard and find three triangles appears">
 <img src="roblox/docs/img/shoreline-triangle.jpg" width="49%" alt="A player on a hoverboard approaches a glowing pink triangle on the beach">
 </p>
+
+</details>
 
 ---
 

@@ -6,6 +6,8 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 08:42 — README: every screenshot is in a spoiler
+- The in-game pictures in the judges' tour and the Roblox pictures now open from a spoiler too, like the 83 in "In-game screenshots". Only the cover picture and the aerial render stay visible.
 ### 07:58 — 83 in-game screenshots and 8 GIFs in the README
 - The README now has an "In-game screenshots" spoiler under "Inside the resort": 14 areas, from the gates and menus to the rides, skatepark, circus, beaches and Arena A. Captions: [showcase](minecraft/docs/img/showcase/README.md).
 - The GIFs are time-lapses (the test client records about 5 frames a second).
