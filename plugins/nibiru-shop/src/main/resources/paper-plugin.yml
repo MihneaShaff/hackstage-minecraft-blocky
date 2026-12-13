@@ -1,0 +1,14 @@
+name: NibiruShop
+version: '${version}'
+main: ro.nibiru.shop.ShopPlugin
+api-version: '26.3'
+description: NEBUNIRU Shop, IRL Rewards and /inventar.
+authors: [blocky-hackathon]
+dependencies:
+  server:
+    NibiruCore: {load: BEFORE, required: true, join-classpath: true}
+    BetterModel: {load: BEFORE, required: false, join-classpath: true}
+permissions:
+  nibiru.shop.admin:
+    description: Check and mark codes, export them, see the shop's state
+    default: op
