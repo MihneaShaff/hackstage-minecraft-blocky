@@ -288,6 +288,18 @@ class ShopTest {
         assertEquals(2, earnings.of(ana, maze).rounds());
     }
 
+    /** The organisers' file only holds what they change; it starts empty. */
+    @Test
+    void ownSettingsGoOnTopOfTheDefaults() throws Exception {
+        String bundled = new String(ShopTest.class.getResourceAsStream("/shop.yml").readAllBytes(), StandardCharsets.UTF_8);
+        assertEquals(shelf.items(), Shelf.read(ShopModule.overlay(bundled, "# nothing yet\n")).items());
+        Shelf changed = Shelf.read(ShopModule.overlay(bundled, "items:\n  flag: {price: 75}\nwheel: {price: 55}\n"));
+        assertEquals(75, changed.items().get("flag").price());
+        assertEquals(shelf.items().get("flag").name(), changed.items().get("flag").name());
+        assertEquals(55, changed.wheel().price());
+        assertEquals(shelf.items().size(), changed.items().size());
+    }
+
     @Test
     void layoutHasWhatTheShopNeeds() throws Exception {
         Store.Layout layout = Store.Layout.read(new String(ShopTest.class.getResourceAsStream("/shop.json").readAllBytes(), StandardCharsets.UTF_8));

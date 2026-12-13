@@ -219,7 +219,7 @@ final class Store implements Listener {
                 return;
             }
             if (model == null) return;
-            if (prop.id().equals("shop_wheel") && !model.turn("disc", wheelAngle)) plugin.getLogger().warning("shop_wheel has no bone 'disc'");
+            if (prop.id().equals("shop_wheel") && !model.turn("disc", "turn", wheelAngle)) plugin.getLogger().warning("shop_wheel needs the bone 'disc' and the animation 'turn'");
             models.put(prop, model);
         }
         Location at = prop.at().in(world);

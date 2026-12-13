@@ -283,7 +283,7 @@ def games():
                 c.flat(2 + x * 4, 2 + y * 4, 4, 4, MILK, 2)
             else:
                 c.flat(2 + x * 4, 2 + y * 4, 4, 1, LEAF, 3)
-    c.star(44, 23, GOLD, 3)
+    c.star(41, 23, GOLD, 3)
     c.save('g_maze')
     c = Card()
     c.box(12, 4, 16, 26, ICE).box(12, 20, 29, 12, ICE).box(12, 4, 16, 6, MILK).flat(29, 21, 11, 2, ICE, 4).box(10, 32, 33, 4, INK)

@@ -95,6 +95,8 @@ def wheel():
     pointer.cube((-5, 84, -5), (5, 91, 4), 'ink')
     pointer.cube((-4, 82, -6), (4, 90, -5), 'peach', rotation=(0,0,45), light=15)
     pointer.cube((-2, 85, -7), (2, 89, -6), 'light', light=15)
+    # BetterModel only looks at a bone again when a keyframe passes: one every tick lets the shop turn the disc itself.
+    m.animation('turn', 1).rotate('disc', {i/20: (0, 0, i % 2 / 100) for i in range(21)})
     save(m, 0, 2)
 
 

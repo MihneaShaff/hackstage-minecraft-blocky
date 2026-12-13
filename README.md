@@ -144,7 +144,7 @@ What we used to build this project, and which parts were made by AI or with its 
 - **Stage FX, operator console and beat-synced presets:** [docs/STAGE-FX.md](docs/STAGE-FX.md) · [docs/MUSIC-SYNC.md](docs/MUSIC-SYNC.md)
 - [Backstage, artist village and partner fence](docs/BACKSTAGE.md)
 - [Working ziplines](docs/ZIPLINES.md) / [Central Stage](docs/CENTRAL-STAGE.md) / [Arena A VIP lounges](docs/VIP.md)
-- [NEBUNIRU Shop](docs/SHOP-BUILD.md) — store generation, IRL Rewards and merch.
+- **[NEBUNIRU Shop](docs/SHOP.md):** merch to wear, the IRL Rewards wheel with ticket codes, `/inventar`, `/castiga` · [its building, models and merch art](docs/SHOP-BUILD.md)
 - [docs/BIOME.md](docs/BIOME.md): the brighter green resort biome (datapack, `/ne biome paint`).
 - [docs/BLOCK-CONNECTIONS.md](docs/BLOCK-CONNECTIONS.md): `/ne blocks connect` joins glass panes, iron bars, fences and walls.
 - [Space Theatre and The Fool](docs/LANDMARKS.md)
@@ -175,6 +175,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 | `plugins/nibiru-core/plugin/` | The implementation (commands, generators, services); its jar bundles the api classes |
 | `plugins/nibiru-events/` | NibiruEvents module (by Askarion), built on the core API: events, show engine synced to music, stage fixtures (flames, fireworks, CO2, lasers, lights), brand campaigns; command `/ne`. Build: `./gradlew build` (JDK 25). See [its README](plugins/nibiru-events/README.md) |
 | `plugins/nibiru-ui/` | NibiruUI module: welcome window, menus, live map, programme, passport, event bar. [README](plugins/nibiru-ui/README.md) |
+| `plugins/nibiru-shop/` | NibiruShop module: merch, the IRL Rewards wheel, ticket codes, `/inventar`, the points page. Build: `./gradlew build` (JDK 25). [Guide](docs/SHOP.md) |
 | `resourcepack/` | Source of the one server resource pack (base for `/nebuniru pack build`) |
 | `references/` | Render video, maps and descriptions used as build references |
 | `docs/` | Roadmap, server notes, style guide, [core API](docs/CORE-API.md), events module docs |

@@ -90,7 +90,7 @@ final class Pages {
         cards.add(card("shop_wheel", "IRL Rewards", "Roata cu reduceri la bilete, de la -10% la -99%.", points(shop.shelf().wheel().price()), true, this::rewards));
         cards.add(card("shop_inventory", "Inventarul meu", "Codurile, merch-ul si tot ce ai strans.", "", true, x -> inventory(x, Reward.Kind.VOUCHER)));
         open(p, "shop", "NEBUNIRU Shop", purse(p) + ". Dai puncte, pleci imbracat.", cards,
-                List.of(button("Cum castig puncte?", this::earn), button("Inchide", Pages::close)), null);
+                List.of(button("Cum castig?", this::earn), button("Inchide", Pages::close)), null);
     }
 
     private String stock(Item limited) {
@@ -112,10 +112,15 @@ final class Pages {
         List<MenuButton> others = new ArrayList<>();
         shop.shelf().collections().values().stream().filter(o -> !o.id().equals(id)).limit(4).forEach(o -> others.add(button(o.name(), x -> collection(x, o.id()))));
         if (others.size() < 5) others.add(button("Inventar", x -> inventory(x, Reward.Kind.MERCH)));
-        open(p, "shop-" + id.replace('_', '-'), c.name(), c.text() + " " + purse(p) + ".", cards, others, this::hub);
+        open(p, "shop-" + id.replace('_', '-'), c.name(), c.text(), cards, others, this::hub);
     }
 
     void item(Player p, Item i, String from) {
+        item(p, i, from, null);
+    }
+
+    /** {@code note}: what just went wrong, instead of the usual text. */
+    private void item(Player p, Item i, String from, String note) {
         UUID id = p.getUniqueId();
         boolean mine = shop.book().owns(id, i.id());
         List<MenuButton> buttons = new ArrayList<>();
@@ -125,15 +130,15 @@ final class Pages {
                 item(x, i, from);
             }));
         } else {
-            buttons.add(button("<#ffd05a>Cumpara - " + points(i.price()), x -> buy(x, i, from)));
-            buttons.add(button("Probeaza in cabina", x -> tryOn(x, i)));
+            buttons.add(button("<#ffd05a>Cumpara: " + i.price(), x -> buy(x, i, from)));
+            buttons.add(button("Probeaza", x -> tryOn(x, i)));
         }
         buttons.add(button("Inapoi", x -> collection(x, from)));
         int missing = i.price() - shop.balance(p);
         String line = mine ? "<green>E al tau.</green> Il pui si din /inventar."
-                : missing > 0 ? purse(p) + ", iti mai trebuie <white>" + missing + "</white>." : purse(p) + ".";
+                : missing > 0 ? "Iti mai trebuie <#ffd05a>" + points(missing) + "</#ffd05a>." : "Probeaza gratis, se vede si in oglinda.";
         String left = i.limited() && !mine ? " Azi: " + stock(i) + "." : "";
-        open(p, "shop-item", i.name(), Say.safe(i.text()) + " " + line + left,
+        open(p, "shop-item", i.name(), note != null ? note : Say.safe(i.text()) + "\n" + line + left,
                 List.of(card(i.reward(), i.name(), i.text(), mine ? "<green>AL TAU" : points(i.price()), true, null)), buttons, x -> collection(x, from));
     }
 
@@ -147,21 +152,24 @@ final class Pages {
                 shop.track("shop.buy", p, java.util.Map.of("item", i.id(), "price", i.price()));
             }
             case OWNED -> { }
-            case SOLD_OUT -> Say.chat(p, "<gray>S-a epuizat chiar acum. Maine vine alt drop.");
-            default -> refuse(p, sale.answer(), i.price());
+            default -> {
+                item(p, i, from, refusal(p, sale.answer(), i.price()));
+                return;
+            }
         }
         item(p, i, from);
     }
 
-    private void refuse(Player p, Till.Answer answer, int price) {
+    private String refusal(Player p, Till.Answer answer, int price) {
         Say.sound(p, "block.note_block.bass", 0.7f, 0.7f);
-        Say.chat(p, switch (answer) {
-            case POOR -> "<gray>Nu ai destule puncte: costa <white>" + price + "</white>, ai <white>" + shop.balance(p) + "</white>. <click:run_command:'/castiga'><u>Vezi cum castigi</u></click>.";
-            case LIMIT -> "<gray>Ai folosit toate rotirile de azi. Maine ai altele.";
-            case DISK -> "<gray>Casa are o problema tehnica. Nu ti-am luat niciun punct, incearca mai tarziu.";
-            case BUSY -> "<gray>E coada la roata. Incearca peste cateva momente.";
-            default -> "<gray>Casa e inchisa acum. Nu ti-am luat niciun punct.";
-        });
+        return switch (answer) {
+            case POOR -> "<#ff9db5>Nu ai destule puncte: costa <white>" + price + "</white>, ai <white>" + shop.balance(p) + "</white>.\nJocurile din statiune le aduc repede.";
+            case SOLD_OUT -> "<#ff9db5>S-a epuizat chiar acum. Maine vine alt drop.";
+            case LIMIT -> "<#ff9db5>Ai folosit toate rotirile de azi. Maine ai altele.";
+            case DISK -> "<#ff9db5>Casa are o problema tehnica. Nu ti-am luat niciun punct, incearca mai tarziu.";
+            case BUSY -> "<#ff9db5>E coada la roata. Incearca peste cateva momente.";
+            default -> "<#ff9db5>Casa e inchisa acum. Nu ti-am luat niciun punct.";
+        };
     }
 
     private void tryOn(Player p, Item i) {
@@ -192,6 +200,10 @@ final class Pages {
     // ------------------------------------------------------------------ IRL Rewards
 
     void rewards(Player p) {
+        rewards(p, null);
+    }
+
+    private void rewards(Player p, String note) {
         Shelf s = shop.shelf();
         List<MenuCard> cards = new ArrayList<>();
         for (int i = 0; i < s.wheel().segments().size(); i++) {
@@ -203,11 +215,13 @@ final class Pages {
         }
         int left = shop.till().spinsLeft(p.getUniqueId()), line = shop.show().waiting();
         boolean mine = shop.show().has(p.getUniqueId());
-        String go = mine ? "Esti la rand" : left == 0 ? "<gray>Gata pe azi" : "<#ffd05a><b>INVARTE</b> - " + points(s.wheel().price());
-        open(p, "shop-rewards", "IRL Rewards",
-                "Dai " + points(s.wheel().price()) + ", roata alege un premiu. Codurile ajung in /inventar.\nSub fiecare premiu e sansa lui reala. "
-                        + purse(p) + ". Azi mai ai " + left + " rotiri." + (line > 0 ? " La rand: " + line + "." : ""),
-                cards, List.of(button(go, this::spin), button("Codurile mele", x -> inventory(x, Reward.Kind.VOUCHER)), button("Cum castig puncte?", this::earn)), null);
+        boolean near = shop.nearWheel(p);
+        String go = mine ? "Esti la rand" : left == 0 ? "<gray>Gata pe azi" : near ? "<#ffd05a><b>INVARTE</b>: " + s.wheel().price() : "<#ffd05a>Du-ma la roata";
+        open(p, "shop-rewards", "IRL Rewards", note != null ? note
+                        : "O rotire costa " + points(s.wheel().price()) + ". Sub fiecare premiu e sansa lui reala.\nAzi mai ai <#ffd05a>" + left + "</#ffd05a> rotiri."
+                        + (line > 0 ? " La rand: " + line + "." : " Codurile ajung in /inventar."),
+                cards, List.of(button(go, near ? this::spin : x -> shop.teleport(x, shop.wheelSide())), button("Codurile mele", x -> inventory(x, Reward.Kind.VOUCHER)),
+                        button("Cum castig?", this::earn)), null);
     }
 
     static String percent(int weight, int total) {
@@ -217,18 +231,16 @@ final class Pages {
     private void spin(Player p) {
         if (shop.show().has(p.getUniqueId())) return;
         if (!shop.nearWheel(p)) {
-            Say.chat(p, "<gray>Roata e in spatele magazinului. Vino langa ea ca sa o invarti.");
+            rewards(p);
             return;
         }
         if (shop.show().waiting() >= shop.shelf().queue()) {
-            refuse(p, Till.Answer.BUSY, 0);
-            rewards(p);
+            rewards(p, refusal(p, Till.Answer.BUSY, 0));
             return;
         }
         Till.Sale sale = shop.till().spin(p);
         if (sale.answer() != Till.Answer.DONE) {
-            refuse(p, sale.answer(), shop.shelf().wheel().price());
-            rewards(p);
+            rewards(p, refusal(p, sale.answer(), shop.shelf().wheel().price()));
             return;
         }
         close(p);
@@ -246,7 +258,7 @@ final class Pages {
         String text;
         if (o.code != null) {
             text = "<white>Codul tau e <#ffd05a>" + o.code + "</#ffd05a>. Il gasesti oricand in /inventar.";
-            shop.owned().reward(o).ifPresent(r -> buttons.add(button("<#ffd05a>Vezi cum il folosesti", x -> voucher(x, r))));
+            shop.owned().reward(o).ifPresent(r -> buttons.add(button("<#ffd05a>Cum folosesc", x -> voucher(x, r))));
         } else if (o.item != null) {
             text = "<white>E in garderoba ta. Il pui si il dai jos din /inventar.";
             Item i = shop.shelf().items().get(o.item);
@@ -259,10 +271,10 @@ final class Pages {
         } else {
             text = "<white>Roata a zis nu. Nu-i bai, plaja e tot acolo.";
         }
-        buttons.add(button("Inapoi la roata", this::rewards));
+        buttons.add(button("La roata", this::rewards));
         buttons.add(button("Inchide", Pages::close));
         boolean luck = o.code != null || o.item != null || o.back > 0;
-        open(p, "shop-won", luck ? "Ai castigat!" : "Mai incearca", text, List.of(card(o.item != null ? Shelf.PREFIX + o.item : "shop_" + o.prize, o.title, "", "", true, null)), buttons, null);
+        open(p, "shop-won", luck ? "Ai castigat!" : "Mai incearca", text, List.of(card(o.item != null ? Shelf.PREFIX + o.item : "shop_" + o.prize, o.title, text, "", true, null)), buttons, null);
     }
 
     // ------------------------------------------------------------------ /inventar
@@ -296,6 +308,11 @@ final class Pages {
             case GEAR -> "Nimic aici inca. Echipamentul vine din jocuri.";
             case SOUVENIR -> "Niciun suvenir inca. Plimba-te prin statiune.";
         };
+        if (mine.isEmpty()) {        // an empty tab shows the way
+            if (tab == Reward.Kind.VOUCHER) cards.add(card("shop_wheel", "IRL Rewards", "Roata cu reduceri la bilete. Apasa ca sa vezi premiile.", points(shop.shelf().wheel().price()), true, this::rewards));
+            else if (tab == Reward.Kind.MERCH) cards.add(card("merch_bucket_hat", "NEBUNIRU Shop", "Palarii, haine si dropul zilei.", "", true, this::hub));
+            else cards.add(card("shop_g_arcade", "Jocuri", "Toate jocurile din statiune, cu ce platesc.", "", true, this::earn));
+        }
         List<MenuButton> tabs = new ArrayList<>();
         for (Reward.Kind k : Reward.Kind.values()) tabs.add(button((k == tab ? "<#ffd05a>" : "") + name(k), x -> inventory(x, k)));
         tabs.add(button("Castiga puncte", this::earn));
@@ -360,12 +377,11 @@ final class Pages {
             long now = playing(g);
             if (now > 0) text.append(" <green>").append(now == 1 ? "Un om e acolo acum." : now + " oameni sunt acolo acum.").append("</green>");
             if (t.points() > 0) text.append(" Azi ai luat ").append(t.points()).append('.');
-            if (g.at() != null) text.append(" Apasa ca sa ajungi.");
             cards.add(card(g.art(), g.name(), text.toString(), over ? "<green>GATA" : pause ? "<#ffd05a>" + Math.max(1, wait.toMinutes() + 1) + " min" : t.points() > 0 ? "azi +" + t.points() : g.pays(), !over,
                     g.at() == null ? null : x -> go(x, g.at())));
         }
         int total = shop.earnings().total(p.getUniqueId()), cap = shop.dailyCap();
-        open(p, "castiga", "Cum castigi puncte", "Azi ai strans <#ffd05a>" + total + "</#ffd05a> din cel mult " + cap + ". " + purse(p) + ".", cards,
+        open(p, "castiga", "Cum castigi puncte", "Azi ai strans <#ffd05a>" + total + "</#ffd05a> din cel mult " + cap + ".\nApasa pe un joc ca sa ajungi la el.", cards,
                 List.of(button("<#ffd05a>Ce fac cu ele?", this::spend), button("Inventar", x -> inventory(x, Reward.Kind.VOUCHER)), button("Inchide", Pages::close)), null);
     }
 
@@ -395,7 +411,7 @@ final class Pages {
                 card("shop_wheel", "IRL Rewards", "Roata cu reduceri la bilete.", points(shop.shelf().wheel().price()), true, x -> {
                     if (shop.inShop(x)) rewards(x);
                     else shop.travel(x);
-                })), List.of(button("Cum castig puncte?", this::earn), button("Inchide", Pages::close)), this::earn);
+                })), List.of(button("Cum castig?", this::earn), button("Inchide", Pages::close)), this::earn);
     }
 
     private void go(Player p, double[] at) {

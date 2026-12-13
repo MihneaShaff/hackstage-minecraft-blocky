@@ -1,6 +1,8 @@
 package ro.nibiru.shop;
 
 import kr.toxicity.model.api.BetterModel;
+import kr.toxicity.model.api.animation.AnimationIterator;
+import kr.toxicity.model.api.animation.AnimationModifier;
 import kr.toxicity.model.api.bone.RenderedBone;
 import kr.toxicity.model.api.bukkit.platform.BukkitAdapter;
 import kr.toxicity.model.api.tracker.DummyTracker;
@@ -33,11 +35,15 @@ final class Models {
         else tracker.remove(BukkitAdapter.adapt(p));
     }
 
-    /** Turns a bone clockwise, seen from the front, to {@code degrees}; asked on BetterModel's thread for every frame. */
-    boolean turn(String bone, DoubleSupplier degrees) {
+    /**
+     * Turns a bone clockwise, seen from the front, to {@code degrees}. Asked on BetterModel's thread whenever a keyframe
+     * passes, so {@code animation} must have one every tick.
+     */
+    boolean turn(String bone, String animation, DoubleSupplier degrees) {
         RenderedBone found = tracker.bone(bone);
         if (found == null) return false;
-        return found.addLocalRotModifier(b -> true, q -> q.rotateZ((float) Math.toRadians(degrees.getAsDouble())));
+        return found.addLocalRotModifier(b -> true, q -> q.rotateZ((float) Math.toRadians(degrees.getAsDouble())))
+                && tracker.animate(animation, AnimationModifier.builder().type(AnimationIterator.Type.LOOP).build());
     }
 
     void close() {

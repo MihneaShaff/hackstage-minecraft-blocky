@@ -37,7 +37,6 @@ import ro.nibiru.shop.Book.State;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -146,14 +145,21 @@ final class ShopModule implements NibiruModule, Listener {
         Files.write(folder.resolve(name + ".defaults.yml"), bundled);
         Path own = folder.resolve(name + ".yml");
         if (Files.notExists(own)) Files.writeString(own, "# Only what differs from " + name + ".defaults.yml goes in here. Guide: docs/SHOP.md\n");
-        YamlConfiguration yaml = new YamlConfiguration();
         try {
-            yaml.load(own.toFile());
+            return overlay(new String(bundled, StandardCharsets.UTF_8), Files.readString(own));
         } catch (org.bukkit.configuration.InvalidConfigurationException e) {
             throw new IllegalArgumentException(own + ": " + e.getMessage(), e);
         }
-        yaml.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(new java.io.ByteArrayInputStream(bundled), StandardCharsets.UTF_8)));
-        yaml.options().copyDefaults(true);
+    }
+
+    /** Every value of {@code own} replaces the one in {@code bundled}. Not setDefaults(): getString(path, "") ignores those. */
+    static YamlConfiguration overlay(String bundled, String own) throws org.bukkit.configuration.InvalidConfigurationException {
+        YamlConfiguration yaml = new YamlConfiguration(), changes = new YamlConfiguration();
+        yaml.loadFromString(bundled);
+        changes.loadFromString(own);
+        changes.getValues(true).forEach((path, value) -> {
+            if (!(value instanceof org.bukkit.configuration.ConfigurationSection)) yaml.set(path, value);
+        });
         return yaml;
     }
 
@@ -325,6 +331,12 @@ final class ShopModule implements NibiruModule, Listener {
     boolean nearWheel(Player p) {
         Location wheel = store.at("shop.wheel");
         return p.getWorld() == wheel.getWorld() && p.getLocation().distance(wheel) < WHEEL_REACH;
+    }
+
+    /** In front of the wheel, looking at it. */
+    Location wheelSide() {
+        Store.Spot wheel = store.layout().point("shop.wheel"), side = wheel.ahead(8);
+        return new Location(store.world(), side.x(), side.y(), side.z(), wheel.yaw() + 180, 0);
     }
 
     void track(String event, Player p, Map<String, Object> props) {
