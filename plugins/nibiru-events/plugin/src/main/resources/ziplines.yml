@@ -1,0 +1,26 @@
+# Tirolienele. Documentatie: docs/ZIPLINES.md. Dupa modificari: /ne reload
+#
+# start, end: blocul pe care sta jucatorul [x, y, z] in mijlocul platformei de plecare, respectiv de sosire (5 x 5 libere).
+# height:     la cate blocuri deasupra platformelor trece cablul. Cu 2.75 sau mai mult carligul asteapta deasupra platformei,
+#             mai jos atarna imediat dupa marginea ei.
+# venue:      linia merge doar cat timp overlay-ul acesta e construit (/ne <venue> build). Fara venue merge mereu, daca
+#             exista un bloc solid sub start.
+# rope:       true = cablul il desenam noi. Pe liniile vechi cablul vine din generatorul hartii.
+lines:
+  west:
+    start: [-143, 97, -84]
+    end: [-80, 87, -24]
+    height: 1.5
+    venue: ziplines
+  east:
+    start: [124, 99, -186]
+    end: [210, 87, -80]
+    height: 1.5
+    venue: ziplines
+  # Cartierul nou: din turnul colorat din coltul de jocuri, peste piata brandurilor, pana pe plaja.
+  # Turnul: /nebuniru gen zipline paste
+  beach:
+    start: [207, 104, 262]
+    end: [207, 88, 400]
+    height: 2.75
+    rope: true

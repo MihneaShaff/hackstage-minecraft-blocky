@@ -1,4 +1,4 @@
-# NEBUNIRU UI. Apply changes with /nibiru ui reload.
+# NEBUNIRU UI. Apply changes with /nebuniru ui reload.
 
 welcome:
   # first = only until the player has seen it once, always = every join, never
@@ -22,7 +22,7 @@ passport:
 # auto = custom art once the player has loaded the server pack, never = plain text menus for everyone.
 art: auto
 
-# Serves the pack built by /nibiru pack build at http://<host>:<port>/nibiru-pack.zip, for servers with a spare port.
+# Serves the pack built by /nebuniru pack build at http://<host>:<port>/nibiru-pack.zip, for servers with a spare port.
 # Then set resource-pack.url and sha1 in plugins/NibiruCore/config.yml.
 pack-host:
   enabled: false

@@ -142,13 +142,16 @@ What we used to build this project, and which parts were made by AI or with its 
 - **Words players see, the checker and `/ne texts fix`:** [docs/TEXTS.md](docs/TEXTS.md)
 - **Server state and deploy log:** [docs/SERVER.md](docs/SERVER.md)
 - **Core API for modules:** [docs/CORE-API.md](docs/CORE-API.md)
+- **Full-screen menus for any module:** [docs/MENUS.md](docs/MENUS.md)
+- **Path finder** (walkable routes for couriers, waiters and guides): [docs/PATHFINDER.md](docs/PATHFINDER.md)
+- **eMagie deliveries** (tours on foot with a backpack, parcels and a trail of sparks): [docs/COURIER.md](docs/COURIER.md)
 - **Events module (concerts, artist reveals, brand campaigns):** [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md)
 - **Stage FX, operator console and beat-synced presets:** [docs/STAGE-FX.md](docs/STAGE-FX.md) · [docs/MUSIC-SYNC.md](docs/MUSIC-SYNC.md)
 - [Backstage, artist village and partner fence](docs/BACKSTAGE.md)
+- [Ziplines, the games corner, balloon gallery and high striker](docs/ZIPLINES.md) / [Central Stage](docs/CENTRAL-STAGE.md) / [Arena A VIP lounges](docs/VIP.md)
 - [The programme: artists who perform on their stages by the timetable, and sponsored moments on the main stage](docs/PROGRAMME.md)
 - [Your show: a player buys the main stage for one song with points and plays it](docs/YOUR-SHOW.md)
-- [Working ziplines](docs/ZIPLINES.md) / [Central Stage](docs/CENTRAL-STAGE.md) / [Arena A VIP lounges](docs/VIP.md)
-- [NEBUNIRU Shop](docs/SHOP-BUILD.md) — store generation, IRL Rewards and merch.
+- **[NEBUNIRU Shop](docs/SHOP.md):** merch to wear, the IRL Rewards wheel with ticket codes, `/inventar`, `/castiga` · [its building, models and merch art](docs/SHOP-BUILD.md)
 - [docs/BIOME.md](docs/BIOME.md): the brighter green resort biome (datapack, `/ne biome paint`).
 - [docs/BLOCK-CONNECTIONS.md](docs/BLOCK-CONNECTIONS.md): `/ne blocks connect` joins glass panes, iron bars, fences and walls.
 - [Big Top game and placement contract](docs/CIRCUS-BUILD.md)
@@ -165,10 +168,12 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 - [Brand Quest and the five signature games](docs/BRAND-EXPERIENCES.md) · [Campaign reports per brand (`/ne report`, AI summary)](docs/BRAND-REPORTS.md)
 - [Football, basketball and padel with human or NPC opponents](docs/SPORTS.md)
 - [Giant chess (real rules, NPC opponent) and the timed hedge maze](docs/CHESS-MAZE.md)
+- [Food boulevard: ten restaurants, kiosks, table service](docs/FOOD-BOULEVARD.md)
 - [Food Corner stalls and free orders](docs/FOOD-COURT.md)
 - [Lunapark rides (Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride) and the roller rink](docs/RIDES.md)
 - [Resort food counters and partner fences](docs/RESORT.md)
 - [Beraria: alcohol-free bars, a small concert stage with a house band, tables and guests](docs/BERARIA.md)
+- [Skatepark: ride a board, tricks and combos, the 60 second run, the board shop and the skaters who ride there](docs/SKATE.md) · [how the park is built](docs/SKATEPARK-BUILD.md)
 - [Trampoline park: six trampolines, bounces that climb higher, six rings to fly through for points](docs/TRAMPOLINES.md)
 - [Prize wheel website: spend in-game points on tickets, discounts, VIP days and merch](docs/PRIZE-WHEEL.md)
 
@@ -176,10 +181,12 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 | Path | What |
 |---|---|
 | `plugins/nibiru-core/` | NibiruCore, the project core: build helpers, world setup, generators and the module API. Build: `./gradlew build` (JDK 25) → `plugin/build/libs/NibiruCore-<version>.jar` |
+| `plugins/nibiru-courier/` | NibiruCourier, the eMagie delivery tours (core module `courier`). Build: `./gradlew build` → `build/libs/NibiruCourier-<version>.jar` |
 | `plugins/nibiru-core/api/` | `ro.nibiru.core.api`: interfaces, records and events that modules compile against (`compileOnly`) |
 | `plugins/nibiru-core/plugin/` | The implementation (commands, generators, services); its jar bundles the api classes |
 | `plugins/nibiru-events/` | NibiruEvents module (by Askarion), built on the core API: events, show engine synced to music, stage fixtures (flames, fireworks, CO2, lasers, lights), brand campaigns; command `/ne`. Build: `./gradlew build` (JDK 25). See [its README](plugins/nibiru-events/README.md) |
 | `plugins/nibiru-ui/` | NibiruUI module: welcome window, menus, live map, programme, passport, event bar. [README](plugins/nibiru-ui/README.md) |
+| `plugins/nibiru-shop/` | NibiruShop module: merch, the IRL Rewards wheel, ticket codes, `/inventar`, the points page. Build: `./gradlew build` (JDK 25). [Guide](docs/SHOP.md) |
 | `resourcepack/` | Source of the one server resource pack (base for `/nebuniru pack build`) |
 | `references/` | Render video, maps and descriptions used as build references |
 | `docs/` | Roadmap, server notes, style guide, [core API](docs/CORE-API.md), events module docs |

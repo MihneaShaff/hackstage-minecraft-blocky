@@ -70,6 +70,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "activations.yml",
             "stage.yml",
             "rides.yml",
+            "ziplines.yml",
+            "fair.yml",
             "shows/artist-reveal-demo.yml",
             "shows/concert-demo.yml",
             "shows/mega-demo.yml",
@@ -174,6 +176,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     }
     private ro.nibiru.events.cinematic.CinematicService cinematics;
     private ro.nibiru.events.venue.BrandPlaza brandPlaza;
+    private ro.nibiru.events.fair.Fair fair;
     private EventsCommand command;
     private String coreStatus = "independent (fara NibiruCore)";
     /** Runs after every reload; the NibiruCore module uses it to re-apply the core: section. */
@@ -242,6 +245,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         maze = new Maze(this, FixtureModels.none(), timezone);
         venues = new VenueService(this, createModels());
         rides = new ro.nibiru.events.rides.RidesService(this, timezone);
+        fair = new ro.nibiru.events.fair.Fair(this, createModels(), timezone);
         hypePlay = new HypePlayService(this, createModels(), timezone);
         activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
         activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
@@ -449,6 +453,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (brandPlaza != null) brandPlaza.close();
         if (venues != null) venues.shutdown();
         if (rides != null) rides.shutdown();
+        if (fair != null) fair.close();
         if (hypePlay != null) {
             hypePlay.shutdown();
         }
@@ -499,6 +504,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         maze.load();
         venues.load();
         rides.load();
+        fair.load();
         programme.load(new File(getDataFolder(), "programme"));
         moments.load(new File(getDataFolder(), "programme/moments.yml"));
         openStage.load(new File(getDataFolder(), "programme/yourshow.yml"));

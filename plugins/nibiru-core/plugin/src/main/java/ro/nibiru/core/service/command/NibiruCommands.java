@@ -53,7 +53,7 @@ import static ro.nibiru.core.NibiruCore.raw;
 public final class NibiruCommands implements CommandService {
 
     private static final Set<String> RESERVED = Set.of("info", "help", "reload", "anchor", "gen", "recolor", "modules", "module",
-            "zone", "zones", "brand", "brands", "pack", "point", "points", "wp");
+            "zone", "zones", "brand", "brands", "pack", "point", "points", "wp", "path");
     private static final String ADMIN = "nibiru.admin";
 
     private record ModuleCommand(String moduleId, LiteralArgumentBuilder<CommandSourceStack> node) {
@@ -124,7 +124,8 @@ public final class NibiruCommands implements CommandService {
                 .then(modules())
                 .then(zone())
                 .then(brand())
-                .then(pack());
+                .then(pack())
+                .then(new PathCommand(plugin, api.paths()).tree());
         for (ModuleCommand c : moduleCommands.values()) {
             try {
                 root.then(c.node());

@@ -106,10 +106,26 @@ The anchors `brand_bulbuc`, `brand_transilvampira`, `brand_emagie`, `brand_ladit
 2. Run `/ne brands move <name> here`. The stand, its sign, its screen and its promoter follow, and the new spot is checked.
 3. `/ne brands check` lists blocked floor, scenery in the game or crowd area and a missing walking route, with coordinates.
 
-## Commands (admin)
+## A stand that opens another menu (0.7.12)
+
+With `command`, a click on the stand runs that command as the player instead of starting the game. eMagie uses it for the delivery tours ([COURIER.md](COURIER.md)); the sorting game is a button in that menu.
+
+```yaml
+    command: "nebuniru courier"
+    command-plugin: NibiruCourier          # only while this plugin runs; otherwise the stand starts its own game
+    command-title: "Devino curier!"        # on the stand's sign instead of the game's name
+    command-hint: "Click: ia colete si du-le prin statiune"
+```
+
+`/ne play <id>` (everybody, standing at the stand) starts the stand's own game, with the usual limits.
+
+## Commands
+
+All but the first are for admins.
 
 | Command | What it does |
 |---|---|
+| `/ne play <id>` | Play the game of the stand you are standing at |
 | `/ne activation list` | Activations, type, points, missing anchors, who is playing |
 | `/ne activation test <id>` | Start a game for yourself |
 | `/ne activation reset <player>` | Clear a player's cooldowns and daily counts |

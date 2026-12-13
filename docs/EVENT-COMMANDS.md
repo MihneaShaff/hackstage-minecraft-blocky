@@ -71,7 +71,7 @@ Every new command goes in this table, in the same commit.
 | `/ne puncte export` | admin | CSV of all balances in `data/points/` |
 | `/ne life check` | admin | List missing centres, invalid NPC homes, bad live positions and blocked paths. |
 | `/ne backstage build`, `status`, `restore` | admin | Install, inspect or restore [backstage and the artist village](BACKSTAGE.md). The gate accepts `nibiru.events.artist` or crew access. |
-| `/ne ziplines build`, `status`, `restore` | admin | Open, inspect or restore both [ziplines](ZIPLINES.md). |
+| `/ne ziplines build`, `status`, `restore` | admin | Open, inspect or restore the two old [ziplines](ZIPLINES.md). Lines are in `ziplines.yml`, the games next to the tower in `fair.yml`. |
 | `/ne spacetheatre build`, `status`, `restore` | admin | Open, inspect or restore the [planetarium](LANDMARKS.md). |
 | `/ne fool build`, `status`, `restore` | admin | Open, inspect or restore [The Fool](LANDMARKS.md). |
 | `/ne central build`, `status`, `restore` | admin | Open, inspect or restore [Central Stage](CENTRAL-STAGE.md). |
@@ -91,6 +91,7 @@ Every new command goes in this table, in the same commit.
 | `/ne hypeplay build` | admin | Save the original blocks and open the [Hype Play hall](HYPE-PLAY.md). |
 | `/ne hypeplay status` | admin | Show the overlay, backup, model and game status. |
 | `/ne hypeplay restore` | admin | Stop play and restore the saved blocks before moving anchors. |
+| `/ne play <id>` | everybody | Play the game of the brand stand you are standing at |
 | `/ne activation list` | admin | Brand activations ([ACTIVATIONS.md](ACTIVATIONS.md)) |
 | `/ne activation test <id>` | admin | Start an activation game for yourself |
 | `/ne activation reset <player>` | admin | Clear a player's cooldowns and daily counts |

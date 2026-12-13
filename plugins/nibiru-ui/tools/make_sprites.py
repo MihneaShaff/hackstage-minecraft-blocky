@@ -7,7 +7,7 @@ Run it after a model in models/ changed, then make_ui_pack.py. The sprites are c
 """
 import sys
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "tools"))
@@ -70,6 +70,26 @@ def sprite(model, size, yaw, pitch, anim=None, time=0, only=None, spin=0, edge=T
     return outline(im) if edge else im
 
 
+LETTERS = {"S": "01111 10000 01110 00001 11110", "T": "11111 00100 00100 00100 00100", "A": "01110 10001 11111 10001 10001", "I": "111 010 010 010 111",
+           "U": "10001 10001 10001 10001 01110", "N": "10001 11001 10101 10011 10001", "E": "11111 10000 11110 10000 11111"}
+
+
+def gate_sign(im):
+    """The strip under the name still has the old slogan on the model; here it says what the place is."""
+    d = ImageDraw.Draw(im)
+    for x in range(60, 151):                                        # the strip leans: 1 px down every 24
+        top = 92 + (x - 60) // 24
+        d.line((x, top, x, top + 9), fill=(26, 14, 48, 255))
+    x = 78
+    for c in "STATIUNE":
+        rows = LETTERS[c].split()
+        for j, row in enumerate(rows):
+            for i, v in enumerate(row):
+                if v == "1": im.putpixel((x + i, 95 + (x - 60) // 24 + j), (255, 226, 122, 255))
+        x += len(rows[0]) + 2
+    return im
+
+
 SPRITES = {f"wheel{i}": ("ferris_wheel/ferris_wheel", 176, 10, 2, dict(spin=4.5 * i, edge=False)) for i in range(4)}
 SPRITES |= {
     "gate": ("entrance/nebuniru_entrance", 236, -14, 5, {}), "planet": ("entrance/nebuniru_entrance", 104, -18, 8, dict(only="ne_planet")),
@@ -95,5 +115,6 @@ if __name__ == "__main__":
             print("skipped, no model:", name)
             continue
         im = sprite(model, size, yaw, pitch, **more)
+        if name == "gate": gate_sign(im)
         im.save(OUT / f"{name}.png")
         print(name, im.size)

@@ -125,7 +125,7 @@ final class BerariaPlan {
             p.box(x - 2, 79, BACK_Z + 1, x + 2, 79, COUNTER_Z - 1, "spruce_planks");
             for (int dx : new int[]{-2, 2})
                 p.stops.add(new VenuePlan.Stop(new VenuePlan.Pos(x + dx, 81, COUNTER_Z),
-                        bar.title() + " - click dreapta pentru meniu", null, true));
+                        bar.title() + " - click dreapta pentru meniu", true));
             p.pieces.add(new VenuePlan.Piece("beraria_bar_" + bar.id(), x + .5, 80, COUNTER_Z + 1, 0));
         }
     }
@@ -144,7 +144,7 @@ final class BerariaPlan {
 
     private void seat(int x, int z, String stairs) {
         p.put(x, 80, z, stairs);
-        p.stops.add(new VenuePlan.Stop(new VenuePlan.Pos(x, 80, z), "Loc de stat - click dreapta, SHIFT ca sa te ridici", null, false));
+        p.stops.add(new VenuePlan.Stop(new VenuePlan.Pos(x, 80, z), "Loc de stat - click dreapta, SHIFT ca sa te ridici", false));
     }
 
     /** Stump table with four hay bales around it; the guests of beraria-guests sit on the bales. */
