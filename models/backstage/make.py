@@ -19,11 +19,16 @@ def build(name, parts):
                 assert image.size == (w, h)
                 model.material('print', image)
             surface = {'north': 'print', 'south': 'print', '*': surface}
-        frame.cube((x, y, z), (x+w, y+h, z+d), surface, uv='fit', light=light)
-    assert not model.save(HERE / (name + '.bbmodel'))
+        # Match the shipped clearances on the fruit and flight case bodies.
+        inset = .1 if rgb == '#e74155' or (name == 'bs_cases' and w == 22) else 0
+        frame.cube((x, y+inset, z), (x+w, y+h-inset, z+d), surface,
+                   uv='fit' if printed else 'tile', light=light)
+    if model.save(HERE / (name + '.bbmodel'), repaint=True):
+        raise ValueError(name)
 
 
 if __name__ == '__main__':
     for key, geometry in json.loads((HERE / 'parts.json').read_text()).items():
-        build(key, geometry)
+        if len(sys.argv) == 1 or key in sys.argv[1:]:
+            build(key, geometry)
 

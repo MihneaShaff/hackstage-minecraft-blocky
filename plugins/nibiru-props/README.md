@@ -1,6 +1,6 @@
 # NibiruProps
 
-Puts the models from [`models/`](../../models) into the festival world: furniture, plants, signs, the Ferris wheel and the entrance gates. It is a NibiruCore module (`props`). The models are drawn by BetterModel 3.9 or newer.
+Puts the models from [`models/`](../../models) into the resort world: furniture, plants, signs, the Ferris wheel and the entrance gates. It is a NibiruCore module (`props`). The models are drawn by BetterModel 3.9 or newer.
 
 ## Build
 
@@ -65,12 +65,14 @@ The Ferris wheel takes passengers too. Right-click its foot to board the lowest 
 
 | Group | Props | Where |
 |---|---:|---|
-| `beach` | 37 | Sunbeds, parasols, chairs, lifeguards, flamingos, palms and dune plants, plus two mascots by the PLAJĂ logo |
+| `beach` | 37 | Sunbeds, parasols, chairs, lifeguards, flamingos, palms and dune plants, plus two mascots by the PLAJA logo |
 | `food` | 18 | Stalls, menus, bins and picnic tables in the Crescent and along the northern stall street |
 | `bar` | 12 | Three high tables with stools by the eastern stall row |
 | `chill` | 17 | DJ booth, speakers, sofas, beanbags and festoons on the lawn north of the arena |
 | `arrows` | 7 | Junctions between the zones |
 | `green` | 29 | Lavender, oleanders, palms, vines and other plants on lawns and path edges |
+
+The resort update took some of these spots. Run `plan` first and skip the groups it reports as taken. The `wheel` swap is replaced by `/ne rides swap wheel`: use only one of them.
 
 The spots come from the world generator, not from guesses. The tests run `SiteBuilder`, which builds the same 1,799,051 blocks as the live ground, and check every prop against it:
 

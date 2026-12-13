@@ -36,6 +36,11 @@ import ro.nibiru.events.util.Text;
  * note block beat for the audience.
  */
 final class RollerRink extends Ride {
+    @Override
+    List<String> models() {
+        return List.of("rides_rink_disco");
+    }
+
     private final class Skater {
         final LapCounter laps = new LapCounter(inner, outer, minLapMs);
         long iceAt;
@@ -52,6 +57,7 @@ final class RollerRink extends Ride {
     private final Limit limits;
     private final File records;
     private BlockDisplay ball;
+    private Scene.Piece planet;
     private Instant musicStart;
     private long lastBeat = -1, lastHud = -1, lastLight = -1;
 
@@ -263,12 +269,16 @@ final class RollerRink extends Ride {
 
     private void disco(double t) {
         var top = anchor.clone().add(0, cfg.getDouble("ball-height", 10), 0);
-        if (ball == null || !ball.isValid()) {
+        if (scene != null) {
+            var turn = Pose.spin(-Math.toRadians(t * 45 % 360));
+            if (planet == null) planet = scene.add("rides_rink_disco", top, turn);
+            else planet.move(top, turn);
+        } else if (ball == null || !ball.isValid()) {
             ball = Seat.spawn(top, "minecraft:sea_lantern", new Vector3f(1.4f), new Vector3f(-.7f));
             service.showProps(this);
         }
         top.setYaw((float) (t * 45 % 360));
-        Seat.move(ball, top);
+        if (ball != null) Seat.move(ball, top);
         var audience = service.audience(anchor, 40);
         for (Player p : skaters.keySet()) if (!audience.contains(p)) audience.add(p);
         double beat = 60 / bpm;
@@ -312,7 +322,9 @@ final class RollerRink extends Ride {
 
     private void stopDisco() {
         if (ball != null) ball.remove();
+        if (planet != null) planet.remove();
         ball = null;
+        planet = null;
         musicStart = null;
         lastBeat = lastHud = lastLight = -1;
     }

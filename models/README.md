@@ -32,7 +32,7 @@ Python needs `numpy` and `pillow`.
 - No two faces in the same plane (z-fighting): offset by at least 0.1.
 - Palette: pink `#ff5fb0`, magenta `#e03ac8`, purple `#8a3ffc`, deep purple `#2a1548`, orange `#ff8a3d`, gold `#f5b014`,
   cyan `#43e0ff`, white `#f5f1ea`, steel `#8d93a6`, wood `#b98a55`.
-- Parody only: no real festival, artist or brand names or logos. Our names: NEBUNIRU, PLAJĂ, TE ROG!. The mascot is a purple planet with
+- Parody only: no real festival, artist or brand names or logos. Our names: NEBUNIRU, PLAJA, TE ROG!. The mascot is a purple planet with
   a gold ring, sunglasses and a grin (`plugins/nibiru-ui/art/mascot.png`).
 - `light=15` on cubes that glow (bulbs, neon, screens).
 - Animations: name the always-on one `idle`. Loops must end on the pose they start from.

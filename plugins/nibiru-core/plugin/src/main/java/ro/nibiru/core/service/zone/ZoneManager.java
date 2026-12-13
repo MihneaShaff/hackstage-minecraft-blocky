@@ -41,12 +41,12 @@ public final class ZoneManager implements ZoneService, Listener {
             # Ids (zone, tag, brand): a-z 0-9 - _ ; modules reference them from their own YAML, so keep them stable.
             # zones:
             #   arena:
-            #     name: Arena A - Beach, Please!
+            #     name: Arena A
             #     world: world
             #     min: [-95, 60, 120]
             #     max: [95, 140, 350]
             #     tags: [stage]
-            #     brand: beach-please
+            #     brand: demo-brand
             #     priority: 0        # higher wins where zones overlap
             """;
 

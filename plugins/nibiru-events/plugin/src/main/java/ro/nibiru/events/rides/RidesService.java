@@ -1,6 +1,8 @@
 package ro.nibiru.events.rides;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -50,6 +52,8 @@ public final class RidesService implements Listener {
 
     private final NibiruEventsPlugin plugin;
     private final ZoneId zone;
+    private final RideModels models;
+    private final Map<String, RideSwap> swaps = new HashMap<>();
     private final NamespacedKey recovery;
     private final Map<String, Ride> rides = new LinkedHashMap<>();
     private final Map<String, String> errors = new LinkedHashMap<>();
@@ -65,6 +69,12 @@ public final class RidesService implements Listener {
         this.plugin = plugin;
         this.zone = zone;
         recovery = new NamespacedKey(plugin, "ride_exit");
+        models = RideModels.load(plugin);
+        models.onReload(() -> {
+            if (plugin.isEnabled()) Bukkit.getScheduler().runTask(plugin, () -> {
+                for (Ride ride : rides.values()) if (ride.scene != null) ride.scene.refresh();
+            });
+        });
         Bukkit.getPluginManager().registerEvents(this, plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 1, 1);
     }
@@ -87,46 +97,65 @@ public final class RidesService implements Listener {
         audience = yaml.getDouble("audience", 64);
         File data = new File(plugin.getDataFolder(), "data/rides");
         data.mkdirs();
-        for (String id : IDS) {
-            ConfigurationSection cfg = yaml.getConfigurationSection("rides." + id);
-            if (cfg == null) {
-                errors.put(id, "lipseste din rides.yml");
-                continue;
-            }
-            String anchorId = cfg.getString("anchor", "ride_" + id);
-            var anchor = plugin.zones().anchor(anchorId);
-            if (anchor.isEmpty() || anchor.get().getWorld() == null) {
-                errors.put(id, "lipseste ancora " + anchorId);
-                continue;
-            }
-            Location at = anchor.get().clone();
-            try {
-                Ride ride = switch (id) {
-                    case "wheel" -> new FerrisWheel(this, id, cfg, at);
-                    case "carousel" -> new Carousel(this, id, cfg, at);
-                    case "drop" -> new DropTower(this, id, cfg, at);
-                    case "bumper" -> new BumperCars(this, id, cfg, at);
-                    case "coaster" -> new Coaster(this, id, cfg, at);
-                    case "swing" -> new SwingRide(this, id, cfg, at);
-                    default -> new RollerRink(this, id, cfg, at, data);
-                };
-                rides.put(id, ride);
-            } catch (Exception ex) {
-                errors.put(id, ex.toString());
-                plugin.getLogger().log(Level.WARNING, "Ride " + id, ex);
-            }
+        for (String id : IDS) load(yaml, id, data);
+    }
+
+    private void load(YamlConfiguration yaml, String id, File data) {
+        ConfigurationSection cfg = yaml.getConfigurationSection("rides." + id);
+        if (cfg == null) {
+            errors.put(id, "lipseste din rides.yml");
+            return;
         }
+        String anchorId = cfg.getString("anchor", "ride_" + id);
+        var anchor = plugin.zones().anchor(anchorId);
+        if (anchor.isEmpty() || anchor.get().getWorld() == null) {
+            errors.put(id, "lipseste ancora " + anchorId);
+            return;
+        }
+        Location at = anchor.get().clone();
+        try {
+            Ride ride = switch (id) {
+                case "wheel" -> new FerrisWheel(this, id, cfg, at);
+                case "carousel" -> new Carousel(this, id, cfg, at);
+                case "drop" -> new DropTower(this, id, cfg, at);
+                case "bumper" -> new BumperCars(this, id, cfg, at);
+                case "coaster" -> new Coaster(this, id, cfg, at);
+                case "swing" -> new SwingRide(this, id, cfg, at);
+                default -> new RollerRink(this, id, cfg, at, data);
+            };
+            swaps.put(id, swap(id, at, data));
+            rides.put(id, ride);
+        } catch (Exception ex) {
+            errors.put(id, ex.toString());
+            plugin.getLogger().log(Level.WARNING, "Ride " + id, ex);
+        }
+    }
+
+    /** Reads one ride again after its blocks changed (the bumper arena scans them). */
+    private void reload(String id) {
+        Ride ride = rides.remove(id);
+        boolean open = ride == null || ride.open;
+        if (ride != null) {
+            removeButtons(ride);
+            ride.stop();
+            ride.undress();
+        }
+        load(YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), "rides.yml")), id,
+                new File(plugin.getDataFolder(), "data/rides"));
+        if (rides.get(id) != null) rides.get(id).open = open;
     }
 
     public void shutdown() {
         for (Ride ride : rides.values()) {
             try {
                 ride.stop();
+                ride.undress();
             } catch (RuntimeException ex) {
                 plugin.getLogger().log(Level.WARNING, "Stopping ride " + ride.id, ex);
             }
         }
         rides.clear();
+        swaps.clear();
         clearButtons();
         pending.clear();
         Props.removeAll(Seat.TAG);
@@ -140,9 +169,75 @@ public final class RidesService implements Listener {
         hits.clear();
     }
 
+    // ------------------------------------------------------------------ models and the blocks they replace
+
+    /** The saved originals are kept per world, next to the ride records. */
+    private RideSwap swap(String id, Location anchor, File data) throws IOException {
+        try (var in = plugin.getResource("rides/swaps/" + id + ".txt")) {
+            if (in == null) throw new IOException("lipseste rides/swaps/" + id + ".txt din jar");
+            var list = RideSwap.read(new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().toList());
+            return new RideSwap(list, data.toPath().resolve("swaps").resolve(anchor.getWorld().getUID().toString())
+                    .resolve(id + ".txt"));
+        }
+    }
+
+    /** What keeps a ride from using its models, or null. */
+    private String unmodelled(Ride ride) {
+        if (!models.present()) return "BetterModel nu e pe server";
+        if (!RideSite.ALL.get(ride.id).at(ride.anchor)) return "ancora nu mai e la locul din harta generata";
+        String setting = ride.misfit();
+        if (setting != null) return "modelele nu se potrivesc cu " + setting + " din rides.yml";
+        var needed = new ArrayList<>(ride.models());
+        needed.add("rides_arch_" + ride.id);
+        needed.add("rides_queue_rails");
+        needed.removeIf(models::has);
+        return needed.isEmpty() ? null : "lipsesc din BetterModel: " + String.join(", ", needed);
+    }
+
+    /** Puts the models up as soon as the blocks are out of the way and BetterModel has loaded them. */
+    private void dress(Ride ride) {
+        if (ride.scene != null) ride.scene.keep();
+        else if (ride.riders() == 0 && swaps.get(ride.id).done() && unmodelled(ride) == null)
+            ride.dress(models, RideSite.ALL.get(ride.id));
+    }
+
+    private String swap(Ride ride) {
+        var swap = swaps.get(ride.id);
+        String reason = unmodelled(ride);
+        if (reason != null) return "<red>" + ride.id + " • blocurile raman: " + Text.escape(reason);
+        if (swap.size() == 0) return "<aqua>" + ride.id + " • nu are blocuri de inlocuit";
+        try {
+            boolean before = swap.done();
+            ride.stop();
+            int cleared = swap.swap(RideSwap.grid(ride.anchor.getWorld()));
+            if (cleared == 0) return before ? "<aqua>" + ride.id + " • e deja pe modele"
+                    : "<red>" + ride.id + " • nu am gasit blocurile atractiei, nu am schimbat nimic";
+            reload(ride.id);
+            return "<green>" + ride.id + " • modele in loc de " + cleared + " blocuri; originalele sunt salvate";
+        } catch (IOException | RuntimeException ex) {
+            plugin.getLogger().log(Level.WARNING, "Swap of ride " + ride.id, ex);
+            return "<red>" + ride.id + " • schimbul a esuat: " + Text.escape(String.valueOf(ex.getMessage()));
+        }
+    }
+
+    private String restore(Ride ride) {
+        var swap = swaps.get(ride.id);
+        if (swap.size() == 0 || !swap.done()) return "<aqua>" + ride.id + " • nu are blocuri de pus la loc";
+        try {
+            ride.stop();
+            var back = swap.restore(RideSwap.grid(ride.anchor.getWorld()));
+            reload(ride.id);
+            return "<green>" + ride.id + " • " + back.blocks() + " blocuri puse la loc"
+                    + (back.kept() == 0 ? "" : ", " + back.kept() + " lasate (acolo e altceva acum)");
+        } catch (IOException | RuntimeException ex) {
+            plugin.getLogger().log(Level.WARNING, "Restore of ride " + ride.id, ex);
+            return "<red>" + ride.id + " • refacerea a esuat: " + Text.escape(String.valueOf(ex.getMessage()));
+        }
+    }
+
     // ------------------------------------------------------------------ admin
 
-    /** {@code /ne rides status|reload|open <ride>|close <ride>}. */
+    /** {@code /ne rides status|reload|open <ride>|close <ride>|swap <ride|all>|restore <ride|all>}. */
     public List<String> command(String action, String id) {
         List<String> out = new ArrayList<>();
         switch (action) {
@@ -162,6 +257,15 @@ public final class RidesService implements Listener {
                 out.add("<aqua>" + ride.name + " • " + (ride.open ? "deschisa" : "inchisa"));
                 return out;
             }
+            case "swap", "restore" -> {
+                for (String rideId : IDS) {
+                    Ride ride = rides.get(rideId);
+                    if (ride == null || !"all".equals(id) && !rideId.equals(id)) continue;
+                    out.add(action.equals("swap") ? swap(ride) : restore(ride));
+                }
+                if (out.isEmpty()) out.add("<red>Atractie necunoscuta sau inactiva: " + Text.escape(String.valueOf(id)));
+                return out;
+            }
             default -> {
             }
         }
@@ -173,10 +277,17 @@ public final class RidesService implements Listener {
             }
             var a = ride.anchor;
             out.add((ride.open ? "<aqua>" : "<gray>") + rideId + " • " + ride.name + " • "
-                    + (ride.open ? "deschisa" : "inchisa") + " • " + ride.state()
+                    + (ride.open ? "deschisa" : "inchisa") + " • " + ride.state() + " • " + look(ride)
                     + " <dark_gray>(" + a.getBlockX() + " " + a.getBlockY() + " " + a.getBlockZ() + ")");
         }
         return out;
+    }
+
+    private String look(Ride ride) {
+        if (ride.scene != null) return "modele (" + ride.scene.size() + ")";
+        if (!swaps.get(ride.id).done()) return "blocuri";
+        String reason = unmodelled(ride);
+        return reason == null ? "modelele apar acum" : "<red>fara modele: " + Text.escape(reason) + "</red>";
     }
 
     public List<String> ids() {
@@ -257,6 +368,7 @@ public final class RidesService implements Listener {
 
     private void presence() {
         for (Ride ride : rides.values()) {
+            dress(ride);
             for (var button : ride.buttons()) {
                 String key = ride.id + "/" + button.id();
                 var at = button.at();

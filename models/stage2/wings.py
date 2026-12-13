@@ -17,7 +17,7 @@ def build(name, parts):
         material = model.paint(rgb, 'neon' if light else 'metal', '#' + rgb)
         frame.cube((x+.1, y+.1, z+.1), (x+w-.1, y+h-.1, z+d-.1),
                    material, rotation=(angle, 0, 0), uv='fit', light=light)
-    errors = model.save(HERE / (name + '.bbmodel'))
+    errors = model.save(HERE / (name + '.bbmodel'), repaint=True)
     if errors:
         raise ValueError(errors)
 
