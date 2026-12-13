@@ -109,7 +109,7 @@ The default file has 104 NPCs in 38 ordinary areas, plus 13 customers in the sep
 
 ### Ambient cast added on 2026-12-13
 
-The 21 new areas add 42 people. Each pair has a short exchange and a 36-block activation radius. They have no intro or game action. Each of the five older brand corners also gains a spectator, bringing the addition to **47 people**. The first click line doubles as a nearby greeting. References to dawn, the programme, the wheel and food are scripted. The dialogue system does not query the clock or the running show.
+The 21 new areas add 42 people. Each pair has a short exchange. They are seen from 36 blocks (`view-distance`) and start their scene when a player comes within 14 blocks (`trigger: {radius: 14}`). They have no intro or game action. Each of the five older brand corners also gains a spectator, bringing the addition to **47 people**. The first click line doubles as a nearby greeting. References to dawn, the programme, the wheel and food are scripted. The dialogue system does not query the clock or the running show.
 
 | Area | New NPCs / new scenes | Cast and scene IDs |
 |---|---:|---|
@@ -127,6 +127,13 @@ The 21 new areas add 42 people. Each pair has a short exchange and a 36-block ac
 | Original stands | 5 / 0 | Suciu, Fina, Riri, Puiu and Marcel answer the existing hosts in `corner-bulbuc`, `corner-transilvampira`, `corner-emagie`, `corner-ladita` and `corner-opa`. They use the outer edge of the crowd rectangle. |
 
 The old beach, dome, sports courts and burger queue also have reply beats. The two lifeguards use a flute note as a whistle. The overlay file `venue-staff.yml` adds dialogue to the dome host, comedy club cast and trampoline spectator, keeping their original homes and registration.
+
+**Fixed before going live (06:20).** The first version of these 21 areas had no `trigger`, and `LifeSpec` never starts an area without a radius or a zone, so they would have stood still. Each now has `trigger: {radius: 14}`, and `tools/validate_life.py` fails on any area without a trigger. Seen on the test server, a copy of the live map:
+
+| | |
+|---|---|
+| ![Doru and Mira at the sand castle](img/resort/life_castel.jpg) | ![Gica and Ana on the food boulevard](img/resort/life_foame.jpg) |
+| ![Pufi and Beni at the brand plaza](img/resort/life_bule.jpg) | ![Dana on the skate stands](img/resort/life_skate.jpg) |
 
 Run `python3 tools/validate_life.py` with PyYAML installed, then `python3 tools/check_texts.py`. The first checks the default cast and the three edited staff sections, including duplicate keys, selectors, skin files, bubble length, repeated lines, home spacing and courier conflicts. It compares new placements with layout points, models, activity boxes and clear strips surveyed in the generators. Revisit those strips when the coast or buildings change. After merging both YAML files with server overrides, use `/ne life check` with the overlays active. In the client check the west lookout roof, seated pair on the sand, sightlines from the skate seats and the two eMagie locations.
 

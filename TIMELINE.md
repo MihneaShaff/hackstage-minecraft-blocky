@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 06:16 — On the server now: 47 new people around the resort and the new Ferris wheel
+- **47 new people** on the beaches, the food boulevard, in front of the shop, at the brand plaza, on the skate stands, at the zipline tower and at the Big Top. They chat with each other when you come close and answer when you right-click them. Before going up we found that they would have stood still (they had no "start when a player comes" distance), fixed it, and added a check so it cannot happen again. [Pictures](docs/ZONE-LIFE.md#ambient-cast-added-on-2026-12-13).
+- **Ferris wheel:** stand in the lit zone, 30 seconds, then two turns without stopping, with Nea Volt at the control desk (see 05:56 below). Ridden on the test server, on a copy of the live map, just before.
+- **Courier:** the trail goes around benches and kerbs, and an upper floor no longer counts as being on the trail. **Food:** take-away is asked from a waiter; there is no invisible click spot at the pass any more.
+- Restart of about 2 minutes. Everything checked after it: no errors, 42 of 42 courier addresses, no old words or diacritics anywhere in the world. [Deploy log](docs/SERVER.md).
+
 ### 05:56 — Ferris wheel: stand in the zone, 30 seconds, then two turns without stopping (ready, not on the server yet)
 - **No click any more.** In front of the wheel there is a lit zone on the ground. Stand in it and a 30 second counter starts, shown big above the entrance, on a small board and on screen. Step out and you are out.
 - At 0 the wheel stops once and seats everybody who waited, about 2 seconds per cabin. Two friends standing together share a cabin. Then it does **two full turns without any stop** (about 2:30), and each rider steps off when their cabin passes the bottom.
