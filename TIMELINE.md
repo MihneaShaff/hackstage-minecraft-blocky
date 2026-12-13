@@ -6,12 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
-### 05:56 — Shop wheel: it stops on the prize you really get, a spin costs 1500 points (NibiruShop 0.1.1, not on the live server yet)
-- **Bug fixed:** the wheel in the NEBUNIRU Shop turned the wrong way, so it stopped on the mirror image of the prize (you saw -20% and got "Inca o data"). The prize itself was always the right one; now the wheel shows it too. A test checks this for 4800 spins.
+### 06:31 — Shop wheel: it stops on the prize you really get, a spin costs 1500 points (NibiruShop 0.1.1, not on the live server yet)
+- **Bug fixed:** the wheel in the NEBUNIRU Shop turned the wrong way, so it stopped on the mirror image of the prize (you saw -20% and got "Inca o data"). The prize itself was always the right one; now the wheel shows it too. A test checks this for 4800 spins. Not tried in the game yet: no free test slot for 30 minutes.
 - **A spin costs 1500 points** (five days of games), at most 3 a day. Without enough points you see how many are missing and nothing is taken.
 - **Every spin gives something:** a ticket code from -10% to -99%, 500 points back, a piece of merch, or "Inca o data", which now really means one more spin, free.
 - **Talk to the wheel's host**, the NPC next to the wheel, to spin. The host announces every spin to the people around.
 - Same name and colour for each prize on the wheel, the menu, the chat and in /inventar. [Odds and details](docs/SHOP.md).
+
 ### 06:23 — The player journey in NEBUNIRU
 - Updated the [pitch](README.md) to show how an eMagie delivery earns points for a performance at Arena A. Booth 039 identifies our team’s location at Hackstage.
 - Kept the Blocky name visible in the [AI transcripts](chat-history/) and masked internal hostnames in the project history.
