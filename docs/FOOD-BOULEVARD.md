@@ -115,7 +115,7 @@ restaurants:
 ## Install
 
 1. `cd plugins/nibiru-food && ./gradlew build`: `build/libs/NibiruFood-<version>.jar` (the repo's `layouts/food.json` is inside; a `food.json` in the module folder wins over it).
-2. Needs NibiruCore 0.4.4. Uses NibiruEvents (points), NibiruUI (menus) and BetterModel (models) when they are there.
+2. Needs NibiruCore 0.4.5. Uses NibiruEvents (points), NibiruUI (menus) and BetterModel (models) when they are there.
 3. Copy `resourcepack/assets/nibiru/*/food10` into the base pack, `models/food10/*.bbmodel` into BetterModel, then `/nebuniru pack build`.
 
 Test blocks without the real houses: `python3 plugins/nibiru-food/tools/test_site.py OUT` writes a layout with three plain restaurants and the console commands that build them.

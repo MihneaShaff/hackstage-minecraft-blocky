@@ -609,7 +609,7 @@ final class Place {
     private boolean toTable(Npc npc, Layout.Table t) {
         for (double reach : new double[]{1.5, 2.1, 2.9})
             if (npc.go(t.at().x(), t.at().y() - 1, t.at().z(), reach)) return true;
-        return false;
+        return npc.ask();
     }
 
     /** The pass may be given on the floor or on top of the counter. */

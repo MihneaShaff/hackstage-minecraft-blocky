@@ -2,6 +2,8 @@ package ro.nibiru.food;
 
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -19,6 +21,9 @@ import org.bukkit.entity.TextDisplay;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.profile.PlayerTextures;
+import ro.nibiru.core.api.path.PathFinder;
+import ro.nibiru.core.api.path.RouteOptions;
+import ro.nibiru.core.api.path.RoutePoint;
 
 /** A member of staff or a guest: walks, carries, sits and talks. */
 final class Npc {
@@ -34,7 +39,9 @@ final class Npc {
     private int next;
     private double[] goal;
     private double reach, stuck, ghost, look;
-    private int detours;
+    private int detours, question;
+    /** Waiting for the answer of the resort's route finder. */
+    private boolean asking;
     /** The last {@link #go} found no way, or the way was closed while walking. */
     boolean lost;
     private ItemDisplay chair;
@@ -105,7 +112,7 @@ final class Npc {
     }
 
     boolean walking() {
-        return path != null;
+        return path != null || asking;
     }
 
     /** Starts walking; false (and {@link #lost}) when there is no way there. */
@@ -114,7 +121,40 @@ final class Npc {
         this.reach = reach;
         detours = 0;
         ghost = 0;
+        question++;
+        asking = false;
         return plan();
+    }
+
+    /**
+     * Second choice, when the search inside the building finds nothing: the resort's own route finder, which also knows
+     * the long way round. It doesn't know chairs and people, so it is never the first choice. False without one.
+     */
+    boolean ask() {
+        var finder = PathFinder.find().orElse(null);
+        if (finder == null || goal == null) return false;
+        int mine = ++question;
+        path = null;
+        asking = true;
+        lost = false;
+        var to = new Location(place.world, goal[0], goal[1], goal[2]);
+        finder.route(location(), to, new RouteOptions(Math.clamp(reach, .5, 6), Duration.ofSeconds(3), List.of(), true)).thenAccept(route -> {
+            if (mine != question || !body.isValid()) return;
+            asking = false;
+            lost = !route.found();
+            if (lost) return;
+            var steps = new ArrayList<double[]>();
+            for (double at = 0; at < route.length(); at += .5) steps.add(array(route.at(at)));
+            steps.add(array(route.at(route.length())));
+            path = steps;
+            next = 1;
+            stuck = 0;
+        });
+        return true;
+    }
+
+    private static double[] array(RoutePoint p) {
+        return new double[]{p.x(), p.y(), p.z()};
     }
 
     boolean go(Layout.Spot to, double reach) {
@@ -132,6 +172,8 @@ final class Npc {
     }
 
     void stop() {
+        question++;
+        asking = false;
         path = null;
     }
 
@@ -183,7 +225,7 @@ final class Npc {
         double h = floorAhead(dx, dz, flat, Math.min(step, flat));
         if (Double.isNaN(h)) {   // somebody built a wall here since the route was made
             place.grid.forget();
-            if (++detours > 4 || !plan()) {
+            if (++detours > 4 || !plan() && !ask()) {
                 path = null;
                 lost = true;
             }
