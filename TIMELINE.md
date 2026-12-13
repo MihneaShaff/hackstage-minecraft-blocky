@@ -6,6 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 06:50 — New server list text, icon and corner display on the way
+- The server list will show two lines: "NEBUNIRU » statiunea de pe plaja" and "Roata • Zipline • Skate • Mancare • Scena". It is written on the server and appears at the next restart, together with the new server icon.
+- In the works: the server icon (a pixel picture of the resort) and a display in the top-left corner with NEBUNIRU, your points and how many players are online.
+
 ### 06:37 — The resort is open to everyone, and protected
 - **No whitelist any more.** Anyone can join on the public address. The server list now says "NEBUNIRU statiune". For a short name, add an SRV record: [how](docs/PUBLIC-SERVER.md#dns-srv-record).
 - **Nothing can be broken.** Players arrive in adventure mode, and WorldGuard covers the whole map: no breaking or placing blocks, no damage, no PvP, no monsters, no fire or explosions. Trying to build shows "Asta e decor: in statiune nu se strica si nu se construieste." NPCs, rides, the skate board and all clicks still work; this was checked as a normal player on the test server first.
