@@ -30,6 +30,10 @@ class CoastTest {
                 }
             }
         }
+        for (int x=200; x<=214; x++) for (int z=373; z<=414; z++) {
+            assertFalse(out.isEmpty(x,79,z));
+            for (int y=80; y<=110; y++) assertTrue(out.isEmpty(x,y,z), "zipline landing "+x+" "+y+" "+z);
+        }
         for (int z=130; z<=235; z++) for (int y=80; y<=82; y++)
             assertTrue(out.isEmpty(195,y,z));
         for (int x=-100; x<=200; x++) {

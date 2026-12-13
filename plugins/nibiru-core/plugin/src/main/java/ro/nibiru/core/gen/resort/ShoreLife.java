@@ -51,8 +51,15 @@ final class ShoreLife {
         return b != null && b.contains("sand") && world.isEmpty(s.x(u, v), 80, s.z(u, v));
     }
 
+    /** The zipline lands here (X 200..214, Z 373..414): only sand and boardwalk. reach = how far the object spreads. */
+    private boolean landing(int u, int v, int reach) {
+        int x = s.x(u, v), z = s.z(u, v);
+        return x >= 200-reach && x <= 214+reach && z >= 373-reach && z <= 414+reach;
+    }
+
     private void dress(int side) {
         for (int u = 6; u < s.length; u += 13) {
+            if (landing(u, 7, 0)) continue;
             box(o, u, 80, 7, u, 82, 7, "bamboo_fence");
             o.set(u, 83, 7, "minecraft:ochre_froglight");
             o.set(u, 84, 7, "minecraft:warped_slab");
@@ -65,7 +72,8 @@ final class ShoreLife {
         for (int start = 0; start + 30 < s.length; start += 96) {
             int n = start / 96 + side;
             String c = COLOURS[n % 6];
-            if (n % 2 == 0) bar(start+17, c);
+            if (landing(start+17, 22, 8)) { /* beach landing of the zipline */ }
+            else if (n % 2 == 0) bar(start+17, c);
             else guard(start+17);
             if (start + 64 < s.length && side < 4) {
                 if (start % 192 == 0) pier(start+51, side == 3 && start == 0);
@@ -82,6 +90,7 @@ final class ShoreLife {
                 if (u >= s.length-5 || i == 3 || i == 4) continue;
                 int v = 36 + (int)(Noise.hash(23, n, u)*6);
                 if (!sand(u-4,v+4) || !sand(u+4,v+4) || !sand(u,v)) continue;
+                if (landing(u, v, 4)) continue;
                 if ((i+n)%5 == 0) castle(u, v);
                 else parasol(u, v, COLOURS[(i+n)%6]);
             }
@@ -89,7 +98,7 @@ final class ShoreLife {
     }
 
     private void palm(int u, int v, int height, int tilt) {
-        if (!sand(u,v)) return;
+        if (!sand(u,v) || landing(u,v,6)) return;
         // Trunks are drawn in world space so the cocoa retains its true facing.
         Trees.palm((x,y,z,b) -> {
             if (!Terrain.inside(x,z) && !Coast.plot(x,z)) world.set(x,y,z,b);
