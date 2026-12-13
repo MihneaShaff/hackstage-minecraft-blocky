@@ -38,11 +38,11 @@ A player's show starts only when no act is on and none is due within `margin` (4
 
 ## Score
 
-The crowd meter starts at 25 of 100 and falls by itself: 1.5 a second plus 2 % of what it has.
+The crowd meter starts at 25 of 100 and falls by itself: 1 a second plus 2 % of what it has.
 
 | Action | Meter |
 |---|---|
-| Note within 90 ms of the beat / 170 ms / later | +3.5 / +2 / -2.5 |
+| Note within 90 ms of the beat / 170 ms / later | +3.5 / +2 / -1.5 |
 | Effect or pose on the beat / off the beat | +5 / +1.5 |
 | First use of an effect | +3 |
 | A real viewer hits the air (once every 1.5 s each) | +1 |

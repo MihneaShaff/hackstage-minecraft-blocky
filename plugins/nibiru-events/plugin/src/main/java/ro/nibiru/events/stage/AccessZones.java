@@ -30,8 +30,13 @@ public final class AccessZones {
         else GUESTS.remove(player.getUniqueId());
     }
 
+    /** The player has a pass: their own show is on. */
+    public static boolean guest(Player player) {
+        return GUESTS.contains(player.getUniqueId());
+    }
+
     public static boolean admitted(Player player) {
-        return crew(player) || GUESTS.contains(player.getUniqueId());
+        return crew(player) || guest(player);
     }
 
     record Exit(int x, int z) {}

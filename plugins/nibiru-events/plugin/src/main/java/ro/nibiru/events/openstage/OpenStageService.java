@@ -232,22 +232,26 @@ public final class OpenStageService implements Listener {
     }
 
     private void help(Player player) {
-        show(player, new Pages.Page("show-help", "Cum merge", "<white>1.</white> Platesti si intri la rand. Te chemam cand scena e libera.\n"
-                + "<white>2.</white> Slotul 1: click cand se aprinde punctul galben.\n"
-                + "<white>3.</white> Sloturile 2-8: foc, fum, confetti, lasere, lumini, ecrane, miscari. Pe bataie fac mai mult.\n"
-                + "<white>4.</white> La final: scor, bacsis pana la " + spec.tipMost() + " " + plugin.points().unit() + " si topul zilei.", List.of(),
+        show(player, new Pages.Page("show-help", "Cum merge", "Patru pasi. Tine mouse-ul pe unul.", List.of(
+                step("clock", "1. La rand", "Platesti si intri la rand. Te chemam cand scena e libera."),
+                step("show-guitar", "2. Pe bataie", "Slotul 1: click cand se aprinde punctul galben."),
+                step("disco", "3. Efecte", "Sloturile 2-8: foc, fum, confetti, lasere, lumini, ecrane, miscari. Pe bataie fac mai mult."),
+                step("star", "4. Scorul", "La final: scor, bacsis pana la " + spec.tipMost() + " " + plugin.points().unit() + " si topul zilei.")),
                 List.of(new Pages.Button("Inapoi", this::open)), this::open));
+    }
+
+    private static Pages.Card step(String art, String title, String text) {
+        return new Pages.Card(art, title, text, "", true, null);
     }
 
     public void top(Player player) {
         List<ShowBook.Best> best = book.best(today(), 10);
-        StringBuilder text = new StringBuilder(best.isEmpty() ? "<gray>Inca nimeni. Fii primul!" : "");
-        for (int i = 0; i < best.size(); i++) {
-            ShowBook.Best b = best.get(i);
-            text.append(i == 0 ? "" : "\n").append("<#ffd05a>").append(i + 1).append(".</#ffd05a> <white>").append(Text.escape(b.name())).append("</white> <#ff5fb0>").append(b.score())
-                    .append("</#ff5fb0> <gray>").append(Text.escape(b.song()));
+        List<Pages.Card> cards = new ArrayList<>();
+        for (ShowBook.Best b : best) {
+            cards.add(new Pages.Card(b.art(), cards.size() + 1 + ". " + Text.escape(b.name()), "★".repeat(b.stars()) + " <gray>" + Text.escape(b.song()), b.score() + " din 100", true, null));
         }
-        show(player, new Pages.Page("show-top", "Cele mai bune show-uri de azi", text.toString(), List.of(), List.of(new Pages.Button("Inapoi", this::open)), this::open));
+        show(player, new Pages.Page("show-top", "Topul zilei", best.isEmpty() ? "Inca nimeni azi. Fii primul!" : "Cele mai bune show-uri de azi pe Arena A.", cards,
+                List.of(new Pages.Button("Inapoi", this::open)), this::open));
     }
 
     private void show(Player player, Pages.Page page) {
@@ -316,8 +320,8 @@ public final class OpenStageService implements Listener {
         book.settle(s.player.getUniqueId());
     }
 
-    int record(Player player, ShowScore.Result result, String song) {
-        return book.add(today(), new ShowBook.Best(player.getUniqueId(), player.getName(), result.score(), result.stars(), song));
+    int record(Player player, ShowScore.Result result, ShowSpec.Song song) {
+        return book.add(today(), new ShowBook.Best(player.getUniqueId(), player.getName(), result.score(), result.stars(), title(song), art(song)));
     }
 
     void closed(PlayerShow s, String refund) {

@@ -109,9 +109,9 @@ class OpenStageTest {
         LocalDate day = LocalDate.of(2026, 12, 13);
         ShowBook book = new ShowBook(file, Logger.getAnonymousLogger());
         book.owe(ana, "Ana", 80);
-        assertEquals(1, book.add(day, new ShowBook.Best(ana, "Ana", 60, 3, "Restul")));
-        assertEquals(1, book.add(day, new ShowBook.Best(dan, "Dan", 90, 5, "Restul")));
-        assertEquals(2, book.add(day, new ShowBook.Best(ana, "Ana", 40, 2, "Auzi?")));
+        assertEquals(1, book.add(day, new ShowBook.Best(ana, "Ana", 60, 3, "Restul", "star")));
+        assertEquals(1, book.add(day, new ShowBook.Best(dan, "Dan", 90, 5, "Restul", "star")));
+        assertEquals(2, book.add(day, new ShowBook.Best(ana, "Ana", 40, 2, "Auzi?", "star")));
 
         ShowBook again = new ShowBook(file, Logger.getAnonymousLogger());
         assertEquals(80, again.owed().get(ana).price());
@@ -119,6 +119,6 @@ class OpenStageTest {
         assertTrue(again.best(day.plusDays(1), 10).isEmpty());
         again.settle(ana);
         assertTrue(new ShowBook(file, Logger.getAnonymousLogger()).owed().isEmpty());
-        assertEquals(1, again.add(day.plusDays(1), new ShowBook.Best(ana, "Ana", 10, 1, "Auzi?")));
+        assertEquals(1, again.add(day.plusDays(1), new ShowBook.Best(ana, "Ana", 10, 1, "Auzi?", "star")));
     }
 }

@@ -64,7 +64,7 @@ public final class Speech {
     }
 
     private Location head(Location feet) {
-        Location head = feet.clone().add(0, 2.35 * scale, 0);
+        Location head = feet.clone().add(0, 2.6 * scale, 0);
         head.setPitch(0);
         return head;
     }

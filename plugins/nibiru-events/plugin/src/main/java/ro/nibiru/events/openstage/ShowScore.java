@@ -39,7 +39,7 @@ final class ShowScore {
             }
             case MISS -> {
                 miss++;
-                add(-2.5);
+                add(-1.5);
                 streak = 0;
             }
             case IGNORED -> {
@@ -61,7 +61,7 @@ final class ShowScore {
 
     /** Once a second: a crowd left alone calms down, a wild one faster. */
     void second() {
-        add(-1.5 - meter * 0.02);
+        add(-1 - meter * 0.02);
         meterSum += meter;
         seconds++;
     }

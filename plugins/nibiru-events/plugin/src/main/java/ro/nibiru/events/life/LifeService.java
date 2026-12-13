@@ -773,7 +773,8 @@ public final class LifeService implements Listener {
 
     private void maybeIntro(Player player, LifeSpec.Area area) {
         LifeSpec.Intro intro = area.intro();
-        if (player.isInsideVehicle() || !introsEnabled || !intro.enabled() || optOut.contains(player.getUniqueId()) || intros.isRunning(player)) {
+        // Somebody on their way to their own show has no time for the welcome camera of the zone around the stage.
+        if (ro.nibiru.events.stage.AccessZones.guest(player) || player.isInsideVehicle() || !introsEnabled || !intro.enabled() || optOut.contains(player.getUniqueId()) || intros.isRunning(player)) {
             return;
         }
         if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {

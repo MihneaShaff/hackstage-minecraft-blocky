@@ -146,7 +146,8 @@ final class PlayerShow {
     }
 
     private void call() {
-        if (onDeck(player.getLocation())) {
+        // A spectator is a camera (a zone's welcome tour, an open menu), not somebody who arrived.
+        if (player.getGameMode() != org.bukkit.GameMode.SPECTATOR && onDeck(player.getLocation())) {
             intro();
             return;
         }
@@ -219,7 +220,7 @@ final class PlayerShow {
         words("intro", 0);
         light(spec.look("intro"));
         poster("LIVE", "40s");
-        title("<#ff5fb0><b>Click pe bataie", "<white>Sloturile 2-8: foc, fum, confetti, lasere, lumini, ecrane, miscari", 5000);
+        title("<#ff5fb0><b>Click pe bataie", "<white>Sloturile 2-8: efecte si miscari", 5000);
         var text = Text.mm("<white>Pe scena urca <#ffd05a><b>" + name + "</b></#ffd05a>! Loveste aerul ca sa strigi.");
         for (Player p : audience()) if (p != player) p.sendActionBar(text);
         enter(Phase.INTRO);
@@ -466,7 +467,7 @@ final class PlayerShow {
         fans.cheer();
         if (result.stars() >= 4) light(spec.finale());
         words("stars-" + result.stars(), result.score());
-        int place = service.record(player, result, track.name());
+        int place = service.record(player, result, ticket.song());
         String stars = "*".repeat(result.stars());
         screens(Map.of("type", "text", "text", player.getName() + "\n" + result.score() + " DIN 100\n" + stars, "color", "#ffd05a", "duration", "12s"));
         title("<#ffd05a><b>" + result.score() + " din 100", "<white>" + "★".repeat(result.stars()) + "<dark_gray>" + "★".repeat(5 - result.stars()) + "</dark_gray> <gray>cea mai lunga serie: " + result.bestStreak(), 4000);

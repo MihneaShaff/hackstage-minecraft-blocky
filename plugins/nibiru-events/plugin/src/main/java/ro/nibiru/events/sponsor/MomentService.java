@@ -180,7 +180,7 @@ public final class MomentService implements Listener {
             color = plugin.brands().get(moment.brand()).map(b -> b.color()).filter(c -> c.matches("#[0-9a-fA-F]{6}")).orElse("#ff5fb0");
             mechanic = Mechanic.of(moment, this);
             bar = BossBar.bossBar(Text.mm("<" + color + "><b>" + Text.escape(brandName) + "</b> <white>" + Text.escape(moment.title())), 1,
-                    BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
+                    BossBar.Color.PINK, BossBar.Overlay.PROGRESS);
             programme.hold(ProgrammeService.MAIN, true);
             programme.on(ProgrammeService.MAIN).ifPresent(p -> p.pause());
         }

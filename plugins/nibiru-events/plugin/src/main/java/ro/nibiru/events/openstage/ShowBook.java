@@ -20,7 +20,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
  */
 final class ShowBook {
 
-    record Best(UUID player, String name, int score, int stars, String song) {
+    record Best(UUID player, String name, int score, int stars, String song, String art) {
     }
 
     record Owed(String name, int price) {
@@ -41,7 +41,7 @@ final class ShowBook {
         day = yaml.isString("day") ? LocalDate.parse(yaml.getString("day")) : null;
         for (Map<?, ?> b : yaml.getMapList("best")) {
             best.add(new Best(UUID.fromString(String.valueOf(b.get("player"))), String.valueOf(b.get("name")), ((Number) b.get("score")).intValue(),
-                    ((Number) b.get("stars")).intValue(), String.valueOf(b.get("song"))));
+                    ((Number) b.get("stars")).intValue(), String.valueOf(b.get("song")), String.valueOf(b.get("art"))));
         }
         ConfigurationSection root = yaml.getConfigurationSection("owed");
         if (root != null) for (String id : root.getKeys(false)) {
@@ -97,7 +97,7 @@ final class ShowBook {
         YamlConfiguration yaml = new YamlConfiguration();
         if (enabled != null) yaml.set("enabled", enabled);
         if (day != null) yaml.set("day", day.toString());
-        yaml.set("best", best.stream().map(b -> Map.of("player", b.player().toString(), "name", b.name(), "score", b.score(), "stars", b.stars(), "song", b.song())).toList());
+        yaml.set("best", best.stream().map(b -> Map.of("player", b.player().toString(), "name", b.name(), "score", b.score(), "stars", b.stars(), "song", b.song(), "art", b.art())).toList());
         owed.forEach((id, o) -> {
             yaml.set("owed." + id + ".name", o.name());
             yaml.set("owed." + id + ".price", o.price());
