@@ -17,7 +17,7 @@ val betterModel = providers.gradleProperty("betterModelJar").orElse(
 dependencies {
     compileOnly(files(betterModel))
     compileOnly(paper)
-    compileOnly("ro.nibiru:nibiru-core-api:0.4.5")
+    compileOnly("ro.nibiru:nibiru-core-api:0.4.6")
     testImplementation(paper)
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

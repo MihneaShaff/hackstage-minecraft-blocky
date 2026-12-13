@@ -121,7 +121,7 @@ restaurants:
 ## Install
 
 1. `cd plugins/nibiru-food && ./gradlew build`: `build/libs/NibiruFood-<version>.jar` (the repo's `layouts/food.json` is inside; a `food.json` in the module folder wins over it).
-2. Needs NibiruCore 0.4.5. Uses NibiruEvents (points), NibiruUI (menus) and BetterModel (models) when they are there.
+2. Needs NibiruCore 0.4.6. Uses NibiruEvents (points), NibiruUI (menus) and BetterModel (models) when they are there.
 3. Copy `models/food10/*.bbmodel` into BetterModel's `models`. The sprites and menu cards are in the jar.
 4. Restart, `/nebuniru pack build`, put the new sha1 in the core config, `/nebuniru reload`.
 5. `/nebuniru food10 check` has to end with `Probleme: 0`.

@@ -50,6 +50,25 @@ class FoodTest {
         }));
     }
 
+    /** The boulevard as it is built: every restaurant of the menu is open and every tray lies on its table. */
+    @Test
+    void theRealLayoutFitsTheMenu() throws Exception {
+        Layout real;
+        try (var in = java.nio.file.Files.newBufferedReader(java.nio.file.Path.of("../../layouts/food.json"))) {
+            real = Layout.parse(in);
+        }
+        for (String id : menu().restaurants().keySet()) {
+            var site = real.sites().get(id);
+            assertNotNull(site, id);
+            assertTrue(site.open(), id + " " + site.missing());
+            for (var t : site.tables()) for (var s : t.seats()) {
+                double a = Math.toRadians(s.yaw());
+                double ahead = -(t.at().x() - s.x()) * Math.sin(a) + (t.at().z() - s.z()) * Math.cos(a);
+                assertTrue(ahead > .4, id + " table " + t.number() + ": a seat looks away");
+            }
+        }
+    }
+
     @Test
     void namesCanBeReadOnDark() {
         for (var r : menu().restaurants().values()) {
