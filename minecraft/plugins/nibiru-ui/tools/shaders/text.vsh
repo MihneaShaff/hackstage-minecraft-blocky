@@ -28,11 +28,13 @@ layout(location = 6) flat out vec4 nbQuad;          // one corner of the quad, s
 layout(location = 2) out vec4 vertexColor;
 layout(location = 3) out vec2 texCoord0;
 
-// NEBUNIRU top-left HUD (NibiruEvents PointsHud, docs/HUD.md). The panel is the name of the first boss bar, built with
+// NEBUNIRU top-left HUD (NibiruEvents PointsHud, docs/HUD.md). Each line is the name of a boss bar, built with
 // zero width so the game starts it exactly in the middle of the screen. Its glyphs carry HUD colours (every channel
 // 3 modulo 8, never a named colour) and no shadow; here they move from the middle to the top left corner.
 const float NB_HUD_LEFT = 4.0;      // GUI px from the left edge
 const float NB_HUD_TOP = 4.0;       // GUI px further down than the boss bar row (the plate starts at the row's y 0)
+const float NB_HUD_TIGHTEN = 4.0;   // each further row moves up this much: boss bar rows are 19 px apart, HUD lines 15
+const float NB_HUD_ROWS = 6.0;      // HUD lines in the first rows of boss bars only
 
 bool nb_hud(vec4 color) {
     ivec4 c = ivec4(round(color * 255.0));
@@ -84,12 +86,15 @@ void main() {
     }
 #else
     vertexColor = Color;
-    // GUI only (orthographic projection), first boss bar row only (its name is at y 3, the next row's at y 22).
+    // GUI only (orthographic projection). Boss bar row n has its name at y 3 + 19n and the plate of a HUD line from
+    // y 19n to 19n + 13; the lines go to the left edge and stack 15 px apart (13 px plate + 2 px gap): dy = 4 - 4n.
     if (ProjMat[2][3] == 0.0 && nb_hud(Color)) {
         vec4 gui = ModelViewMat * vec4(Position, 1.0);
         float middle = floor(ceil(2.0 / ProjMat[0][0] - 0.01) * 0.5);   // the game's guiScaledWidth / 2
-        if (gui.y < 19.0 && gui.x >= middle - 0.5) {
-            gl_Position.xy += vec2(NB_HUD_LEFT - middle, NB_HUD_TOP) * vec2(ProjMat[0][0], ProjMat[1][1]) * gl_Position.w;
+        float row = floor(gui.y / 19.0);
+        if (row >= 0.0 && row < NB_HUD_ROWS && gui.x >= middle - 0.5) {
+            gl_Position.xy += vec2(NB_HUD_LEFT - middle, NB_HUD_TOP - NB_HUD_TIGHTEN * row)
+                    * vec2(ProjMat[0][0], ProjMat[1][1]) * gl_Position.w;
         }
     }
 #endif

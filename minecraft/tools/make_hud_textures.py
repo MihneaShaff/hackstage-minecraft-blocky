@@ -1,5 +1,5 @@
 """Generates the top-left HUD assets (docs/HUD.md): coin, NEBUNIRU wordmark, separator, online dot, the plate pieces,
-the space glyphs of the nibiru:hud font and the transparent WHITE boss bar sprites.
+the meter pieces of the boss bar lines, the space glyphs of the nibiru:hud font and the transparent WHITE boss bar sprites.
 Run: python tools/make_hud_textures.py  (from the repo root). Prints the advances PointsHud.java must use."""
 import json, os, sys
 from PIL import Image
@@ -88,6 +88,19 @@ plate(2, right=True).save(os.path.join(out, "plate_right.png"))
 for k in range(8):
     plate(1 << k).save(os.path.join(out, f"plate_{1 << k}.png"))
 
+# Meter of the boss bar lines (docs/HUD.md), 3 px tall level with the middle of the capitals: pink fill with a light
+# top row, a dim track for the rest. Pieces 2^k px wide (k = 0..5), two empty rows below (ascent 5 <= height 5).
+ON_TOP, ON, OFF = (255, 159, 208, 255), (255, 95, 176, 255), (255, 255, 255, 70)
+def meter(wide, on):
+    im = Image.new("RGBA", (wide, 5), (0, 0, 0, 0))
+    for x in range(wide):
+        for y in range(3):
+            im.putpixel((x, y), (ON_TOP if y == 0 else ON) if on else OFF)
+    return im
+for k in range(6):
+    meter(1 << k, True).save(os.path.join(out, f"meter_on_{1 << k}.png"))
+    meter(1 << k, False).save(os.path.join(out, f"meter_off_{1 << k}.png"))
+
 advances = {chr(0xE000 + i): 1 << i for i in range(10)}
 advances.update({chr(0xE010 + i): -(1 << i) for i in range(10)})
 def bitmap(name, ascent, height, char):
@@ -100,7 +113,9 @@ font = {"providers": [
     bitmap("dot", 6, 7, "\ue032"),
     bitmap("plate_left", 10, 13, "\ue040"),
     bitmap("plate_right", 10, 13, "\ue041"),
-] + [bitmap(f"plate_{1 << k}", 10, 13, chr(0xE042 + k)) for k in range(8)]}
+] + [bitmap(f"plate_{1 << k}", 10, 13, chr(0xE042 + k)) for k in range(8)]
+  + [bitmap(f"meter_on_{1 << k}", 5, 5, chr(0xE050 + k)) for k in range(6)]
+  + [bitmap(f"meter_off_{1 << k}", 5, 5, chr(0xE058 + k)) for k in range(6)]}
 os.makedirs(os.path.join(ROOT, "nibiru", "font"), exist_ok=True)
 with open(os.path.join(ROOT, "nibiru", "font", "hud.json"), "w", encoding="utf-8") as f:
     json.dump(font, f, indent=2, ensure_ascii=True)

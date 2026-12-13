@@ -6,6 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 08:55 — The bar at the top joins the panel: "Next" and countdowns now sit under it, top left (ready, not on the server yet)
+- The bar that said what is on next ("Next Wiz Cafealifa · The Beach · in 1 h 10 min") is no longer in the middle of the screen. It is a **second line right under the NEBUNIRU panel**, in the same style, with a small pink meter at the end.
+- The same goes for every bar of our resort: event countdowns, sponsored moments on the main stage, Your Show and the Busculada timer. Each gets its own line, one under the other. When there is nothing to show, there is no empty line.
+- All lines disappear while a menu is open and come back in the same order.
+- Checked on the test server on a copy of the live map: the panel, the "Next" line and a concert countdown on the main stage, at two screen sizes and with the menu open. [Pictures](minecraft/docs/HUD.md#the-lines-under-the-panel). We also took a burst of frames while the countdown ticked: no flicker. Not yet seen in the game: the Busculada, sponsored moment and Your Show lines (they use the same code as the countdown).
+- Going live needs NibiruEvents 0.8.6, NibiruUI 0.3.3, the new pack files and a pack rebuild.
+
 ### 07:58 — 83 in-game screenshots and 8 GIFs in the README
 - The README now has an "In-game screenshots" spoiler under "Inside the resort": 14 areas, from the gates and menus to the rides, skatepark, circus, beaches and Arena A. Captions: [showcase](minecraft/docs/img/showcase/README.md).
 - The GIFs are time-lapses (the test client records about 5 frames a second).

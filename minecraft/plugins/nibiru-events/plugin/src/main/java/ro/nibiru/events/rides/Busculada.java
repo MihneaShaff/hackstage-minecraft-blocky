@@ -501,7 +501,7 @@ final class Busculada extends Ride {
         r.clean();
         line(r);
         r.bar = BossBar.bossBar(Text.mm(""), 1, BossBar.Color.PINK, BossBar.Overlay.PROGRESS);
-        player.showBossBar(r.bar);
+        ro.nibiru.events.points.PointsHud.show(player, r.bar);
         seats.put(player, seat);
         waiting.remove(player.getUniqueId());
         player.sendMessage(Text.prefixed("<aqua>W/S/A/D:</aqua> conduci incotro te uiti. <aqua>SPACE:</aqua> boost. <aqua>Click stanga:</aqua> folosesti puterea. <aqua>SHIFT:</aqua> cobori."));
@@ -521,7 +521,7 @@ final class Busculada extends Ride {
         Racer r = racer(player);
         if (r == null) return;
         r.player = null;
-        if (r.bar != null) player.hideBossBar(r.bar);
+        if (r.bar != null) ro.nibiru.events.points.PointsHud.hide(player, r.bar);
         r.bar = null;
         player.clearTitle();
         // An NPC takes the car over and starts from nothing.

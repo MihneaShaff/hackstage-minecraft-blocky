@@ -94,6 +94,10 @@ class HudLayoutTest {
         for (int k = 0; k < 8; k++) {
             assertEquals((1 << k) + 1, advance(new File(dir, "plate_" + (1 << k) + ".png")));
         }
+        for (int k = 0; k < 6; k++) {
+            assertEquals((1 << k) + 1, advance(new File(dir, "meter_on_" + (1 << k) + ".png")));
+            assertEquals((1 << k) + 1, advance(new File(dir, "meter_off_" + (1 << k) + ".png")));
+        }
     }
 
     @Test
@@ -106,7 +110,52 @@ class HudLayoutTest {
             bitmaps++;
             assertTrue(Integer.parseInt(m.group(1)) <= Integer.parseInt(m.group(2)), m.group());
         }
-        assertEquals(14, bitmaps);
+        assertEquals(26, bitmaps);
+    }
+
+    @Test
+    void bossBarNamesBecomeZeroWidthLinesInHudColours() {
+        var mm = net.kyori.adventure.text.minimessage.MiniMessage.miniMessage();
+        String[] names = {
+            "<yellow><b>BUSCULADA</b></yellow> <white>pornim in 9 s, 3 jucatori",
+            "<yellow><b>Locul 1</b></yellow> <gray>|</gray> <white>scor <b>120</b> <gray>|</gray> 0:42",
+            "<#ff5fb0><b>Demo Energy</b> <white>Ridica mainile",
+            "Concert demo <gray>prezentat de</gray> <color:#43e0ff>Demo</color> <gray>»</gray> <white>04:59",
+            "<#ffd05a><b>Vlad</b></#ffd05a> <white>Piesa</white> <gray>Publicul: · ★ ok",
+            "",
+        };
+        for (String name : names) {
+            for (float progress : new float[] {-1f, 0f, 0.37f, 1f}) {
+                Component line = HudLine.of(mm.deserialize(name), progress);
+                assertEquals(0, PointsHud.advance(line), name + " @ " + progress);
+                List<TextComponent> drawn = new ArrayList<>();
+                collect(line, drawn);
+                for (TextComponent t : drawn) {
+                    assertTrue(shaderMarks(t.color()), "'" + t.content() + "' in " + name);
+                    assertEquals(ShadowColor.none(), t.shadowColor());
+                }
+            }
+        }
+    }
+
+    @Test
+    void markerColoursAreTheNearestHudColours() {
+        assertEquals(TextColor.color(0xFBFBFB), HudLine.marker(TextColor.color(0xFFFFFF)));
+        assertEquals(TextColor.color(0x030303), HudLine.marker(TextColor.color(0x000000)));
+        assertEquals(TextColor.color(0xFB5BB3), HudLine.marker(TextColor.color(0xFF5FB0)));
+        assertEquals(HudLine.INK, HudLine.marker(null));
+        for (int v = 0; v < 256; v++) {
+            int m = HudLine.marker(TextColor.color(v, v, v)).red();
+            assertEquals(3, m & 7);
+            assertTrue(Math.abs(m - v) <= 4, v + " -> " + m);
+        }
+    }
+
+    @Test
+    void meterChangesOnlyWhenItsPixelChanges() {
+        Component name = Component.text("Busculada");
+        assertEquals(HudLine.of(name, 0.500f), HudLine.of(name, 0.505f));
+        assertFalse(HudLine.of(name, 0.5f).equals(HudLine.of(name, 0.6f)));
     }
 
     /** Same rule as NB_HUD in the pack's text shader: every channel is 3 modulo 8. */

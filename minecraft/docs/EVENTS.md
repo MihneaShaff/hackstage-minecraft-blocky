@@ -20,7 +20,7 @@ stateDiagram-v2
 | State | What happens |
 |---|---|
 | `SCHEDULED` | Nothing visible yet. |
-| `WARMUP` | A chat announcement goes to everyone (can be turned off). A **boss bar countdown** shows for players in the venue zone, with the event name, the sponsor brand and the time left. The show is **armed**: it waits and fires its first cue exactly at `startsAt`. |
+| `WARMUP` | A chat announcement goes to everyone (can be turned off). A **boss bar countdown** shows for players in the venue zone, with the event name, the sponsor brand and the time left. With the pack it is a line under the top-left panel ([HUD.md](HUD.md)). The show is **armed**: it waits and fires its first cue exactly at `startsAt`. |
 | `LIVE` | The show runs for everyone in the venue zone. Anyone who walks in mid-show sees it from that point. **Attendance** is checked every 5s, and each player is counted once per run. |
 | `ENDED` / `CANCELLED` | The boss bar is removed. A cancelled run also stops its show. Final attendance goes to analytics. |
 

@@ -294,7 +294,7 @@ public final class MomentService implements Listener {
             if (run == this) run = null;
             mechanic.clean();
             if (host != null) host.remove();
-            barViewers.forEach(p -> p.hideBossBar(bar));
+            barViewers.forEach(p -> ro.nibiru.events.points.PointsHud.hide(p, bar));
             barViewers.clear();
             programme.hold(ProgrammeService.MAIN, false);
             if (host != null) programme.dark(stage);
@@ -312,10 +312,10 @@ public final class MomentService implements Listener {
             host.seen();
             barViewers.removeIf(p -> {
                 boolean gone = !now.contains(p);
-                if (gone) p.hideBossBar(bar);
+                if (gone) ro.nibiru.events.points.PointsHud.hide(p, bar);
                 return gone;
             });
-            for (Player p : now) if (barViewers.add(p)) p.showBossBar(bar);
+            for (Player p : now) if (barViewers.add(p)) ro.nibiru.events.points.PointsHud.show(p, bar);
         }
 
         private void screens() {

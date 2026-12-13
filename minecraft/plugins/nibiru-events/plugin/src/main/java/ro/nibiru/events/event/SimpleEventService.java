@@ -321,7 +321,7 @@ public final class SimpleEventService implements EventService {
             for (Player player : players) {
                 now.add(player.getUniqueId());
                 if (viewers.add(player.getUniqueId())) {
-                    player.showBossBar(bar);
+                    ro.nibiru.events.points.PointsHud.show(player, bar);
                 }
             }
             for (UUID uuid : List.copyOf(viewers)) {
@@ -329,7 +329,7 @@ public final class SimpleEventService implements EventService {
                     viewers.remove(uuid);
                     Player player = Bukkit.getPlayer(uuid);
                     if (player != null) {
-                        player.hideBossBar(bar);
+                        ro.nibiru.events.points.PointsHud.hide(player, bar);
                     }
                 }
             }
@@ -339,7 +339,7 @@ public final class SimpleEventService implements EventService {
             for (UUID uuid : viewers) {
                 Player player = Bukkit.getPlayer(uuid);
                 if (player != null) {
-                    player.hideBossBar(bar);
+                    ro.nibiru.events.points.PointsHud.hide(player, bar);
                 }
             }
             viewers.clear();

@@ -73,6 +73,7 @@ final class UiModule implements NibiruModule, Listener {
 
     private final JavaPlugin plugin;
     private final Glyphs glyphs = new Glyphs();
+    private final Text hudText = new Text(glyphs);
     private final Cards cards = new Cards();
     private final ModuleMenus menus = new ModuleMenus(this);
     private final Map<UUID, Long> lastClick = new HashMap<>();
@@ -529,25 +530,35 @@ final class UiModule implements NibiruModule, Listener {
     private void updateBar(Player player) {
         UUID id = player.getUniqueId();
         Viewer v = guests.viewer(player);
-        Slot slot = content.config().getBoolean("hud.enabled") && v.settings().hud() && !canvas.isOpen(player)
+        Slot slot = content.config().getBoolean("hud.enabled") && v.settings().hud()
                 ? screens.headline(v.now(), content.config().getInt("hud.next-within-minutes")).orElse(null) : null;
         if (slot == null) {
             BossBar old = bars.remove(id);
             if (old != null) player.hideBossBar(old);
             return;
         }
+        if (canvas.isOpen(player)) {
+            // Blank while a menu covers the screen, but keep the bar: it keeps its place among the HUD lines.
+            BossBar bar = bars.get(id);
+            if (bar != null && !Component.empty().equals(bar.name())) bar.name(Component.empty());
+            return;
+        }
         Component name = screens.headline(slot, v);
         if (v.art()) name = Component.text().append(glyphs.icon(slot.live(v.now()) ? "live" : slot.show().icon()), glyphs.space(4), name).build();
         float progress = progress(slot, v.now());
+        // With the pack the bar is a line of the top-left HUD under the NibiruEvents panel (docs/HUD.md): a WHITE bar,
+        // which the pack draws invisible, named with a zero-width line in HUD colours. Without the pack: the pink bar.
+        BossBar.Color color = v.art() ? BossBar.Color.WHITE : BossBar.Color.PINK;
+        if (v.art()) name = HudLine.of(hudText.marked(name), progress);
         BossBar bar = bars.get(id);
         if (bar == null) {
-            // The pack restyles the pink bar; without the pack it's the vanilla pink one.
-            bar = BossBar.bossBar(name, progress, BossBar.Color.PINK, BossBar.Overlay.PROGRESS);
+            bar = BossBar.bossBar(name, progress, color, BossBar.Overlay.PROGRESS);
             bars.put(id, bar);
             player.showBossBar(bar);
         } else {
-            bar.name(name);
-            bar.progress(progress);
+            if (!name.equals(bar.name())) bar.name(name);      // the same text again sends nothing
+            if (bar.progress() != progress) bar.progress(progress);
+            if (bar.color() != color) bar.color(color);
         }
     }
 

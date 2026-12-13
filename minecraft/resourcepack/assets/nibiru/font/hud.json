@@ -150,6 +150,114 @@
       "chars": [
         "\ue049"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_on_1.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue050"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_on_2.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue051"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_on_4.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue052"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_on_8.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue053"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_on_16.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue054"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_on_32.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue055"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_off_1.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue058"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_off_2.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue059"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_off_4.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue05a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_off_8.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue05b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_off_16.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue05c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/meter_off_32.png",
+      "ascent": 5,
+      "height": 5,
+      "chars": [
+        "\ue05d"
+      ]
     }
   ]
 }

@@ -6,6 +6,7 @@ import net.kyori.adventure.text.KeybindComponent;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.ShadowColor;
 import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextDecoration;
 
@@ -111,6 +112,16 @@ final class Text {
     /** Without any styling, to be coloured by the caller. */
     Component plain(Component text) {
         return line(flatten(text).stream().map(p -> new Piece(p.part, p.text, Style.empty(), width(p.text, Style.empty()))).toList()).text;
+    }
+
+    /**
+     * The same text in HUD colours (every channel 3 modulo 8) and without shadows, for a line of the top-left HUD:
+     * the pack's text shader moves only glyphs in those colours (docs/HUD.md). Line breaks are dropped.
+     */
+    Line marked(Component text) {
+        return line(flatten(text).stream().filter(p -> !p.text.equals("\n"))
+                .map(p -> new Piece(p.part, p.text, p.style.color(HudLine.marker(p.style.color())).shadowColor(ShadowColor.none()), p.width))
+                .toList());
     }
 
     Component pixel() {

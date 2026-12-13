@@ -399,11 +399,11 @@ final class PlayerShow {
         Set<Player> here = new HashSet<>(audience());
         barViewers.removeIf(p -> {
             boolean gone = !here.contains(p);
-            if (gone) p.hideBossBar(bar);
+            if (gone) ro.nibiru.events.points.PointsHud.hide(p, bar);
             return gone;
         });
         here.forEach(p -> {
-            if (barViewers.add(p)) p.showBossBar(bar);
+            if (barViewers.add(p)) ro.nibiru.events.points.PointsHud.show(p, bar);
             sky(p);
         });
         int level = score.meter() >= 90 ? 2 : score.meter() >= 60 ? 1 : 0;
@@ -592,7 +592,7 @@ final class PlayerShow {
     private void quiet() {
         SoundStop stop = SoundStop.named(Key.key(track.sound()));
         heard.stream().map(Bukkit::getPlayer).filter(java.util.Objects::nonNull).forEach(p -> p.stopSound(stop));
-        barViewers.forEach(p -> p.hideBossBar(bar));
+        barViewers.forEach(p -> ro.nibiru.events.points.PointsHud.hide(p, bar));
         barViewers.clear();
         plugin.programme().dark(stage);
         day();

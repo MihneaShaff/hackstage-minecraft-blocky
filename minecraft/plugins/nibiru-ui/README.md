@@ -82,7 +82,7 @@ After changing a text file in `src/main/resources` run `python3 tools/text_histo
 4. Put the address and sha1 in NibiruCore's `config.yml` (`resource-pack.url`, `sha1`) and reload.
 5. `/nebuniru ui check` should say `0 note(s)`.
 
-The pack also restyles every vanilla button and the pink boss bar while it is loaded.
+The pack also restyles every vanilla button while it is loaded. With the pack, the programme bar ("Next ... / LIVE ...") is a line under the top-left panel in the panel's style (0.3.3, [HUD.md](../../docs/HUD.md)); without it, the pink boss bar.
 
 ## Change the art
 - `tools/canvas_art.py` draws the sunrise, the sea, the ships, panels and buttons.
