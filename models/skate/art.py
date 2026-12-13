@@ -43,6 +43,9 @@ def signage(save,place,points):
         ("zbor","ZBOR",16,4,"east",[100.02,80,158],PUNCH),
         ("shop","ROTI",6,2,"south",[105,85,139.02],MINT),
         ("start","SUS",7,2,"north",[105.5,97,219.98],PUNCH)]:
+        place(name,at)
+        if not save:
+            continue
         m=Model("skate_"+name)
         a=w*8
         m.material("ink",tag(text,w*16,h*16,accent))
@@ -50,7 +53,12 @@ def signage(save,place,points):
                "east":((-1,0,-a),(0,h*16,a))}[face]
         m.bone("wall").cube(lo,hi,{face:"ink"},uv="fit")
         save(m)
-        place(name,at)
+    for n,(x,z) in enumerate([(105.5,219.5),(129.5,188.5),(150.5,180.5),(162.5,166.5),(128.5,144.5)],1):
+        y=93 if n==1 else 76 if n==5 else 80
+        place("marker",[x,y-.05,z])
+        points["skate.trick."+str(n)]=[x,y,z,180]
+    if not save:
+        return
     m=Model("skate_marker")
     mark=texture("metal",INK,16,16)
     d=ImageDraw.Draw(mark)
@@ -59,11 +67,6 @@ def signage(save,place,points):
     m.material("chevron",mark)
     m.bone("plate").cube((-8,0,-8),(8,1,8),{"up":"chevron"},light=15)
     save(m)
-    for n,(x,z) in enumerate([(105.5,219.5),(129.5,188.5),(150.5,180.5),(162.5,166.5),(128.5,144.5)],1):
-        y=93 if n==1 else 76 if n==5 else 80
-        place("marker",[x,y-.055,z])
-        points["skate.trick."+str(n)]=[x,y,z,180]
-
 
 # Graphics run from nose to tail. Two contrasting inks over maple, one symbol per colourway.
 PRINTS=[
@@ -124,6 +127,9 @@ def inventory(m):
 
 
 def decks(save,place):
+    place("rack",[105,81.6,133.07])
+    if not save:
+        return
     CARDS.mkdir(exist_ok=True,parents=True)
     rack=Model("skate_rack")
     shelf=rack.bone("decks")
@@ -140,8 +146,8 @@ def decks(save,place):
         roll=m.animation("roll",length=.6)
         for sign,part in [(-1,"front"),(1,"rear")]:
             z=sign*5
-            b.cube((-3,3,7*sign-(2 if sign<0 else 0)),(3,4,7*sign+(2 if sign>0 else 0)),
-                   {"up":"cap","*":"tip"},rotation=(-22.5*sign,0,0),origin=(0,4,7*sign))
+            b.cube((-2.875,3,7*sign-(2 if sign<0 else 0)),(2.875,4,7*sign+(2 if sign>0 else 0)),
+                   {"up":"cap","*":"tip"},rotation=(-22.5*sign,0,0),origin=(0,3,7*sign))
             b.cube((-2,1,z-.5),(2,2,z+.5),"axle")
             b.cube((-1,2,z-.5),(1,3,z+.5),"axle")
             ax=b.bone(part,pivot=(0,1,z))
@@ -168,11 +174,13 @@ def decks(save,place):
         x=i*11-42
         shelf.cube((x,0,0),(x+6,14,1),{"south":key,"*":label+"_rim"})
     save(rack)
-    place("rack",[105,81.6,133.07])
     gallery.save(ROOT/"docs/img/skate/decks.png")
 
 
 def gear(save,place):
+    place("trophy",[102.5,81,138.5])
+    if not save:
+        return
     for item in ["helmet","pads","trophy"]:
         m=Model("skate_"+item)
         for key,color in [("ink",INK),("gold",MANGO),("mint",MINT),("pink",PUNCH),("light",FOAM)]:
@@ -200,7 +208,6 @@ def gear(save,place):
                 b.cube((x,9,-1),(x+1,12,1),"gold")
                 b.cube((min(x,-4) if x<0 else 4,8,-1),(-4 if x<0 else 7,9,1),"gold")
             b.cube((-1,9,-4),(1,11,-3),"mint")
-            place("trophy",[102.5,81,138.5])
         save(m)
         inventory(m)
     for layer,item in [("humanoid","helmet"),("humanoid_leggings","pads")]:

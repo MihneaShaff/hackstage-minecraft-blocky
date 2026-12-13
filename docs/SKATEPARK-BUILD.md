@@ -29,3 +29,13 @@ python3 models/skate/surface.py /tmp/skate-blocks.txt
 The Python builder writes the profile table consumed by the Java generator. Each row gives the model suffix, axis, first station, transverse start, width, base Y and successive rises at one-metre intervals. The survey independently intersects vertical rays with the saved model faces over the Java block dump, including slab and stair heights, then checks the decoded binary at all 152,880 cell centres. Narrow rails are also sampled along their centrelines every 1/16 m. Red marks errors over 1/8 m. This checks geometry at the samples, not interpolation across a discontinuity.
 
 ![Block and model surface beside the decoded binary](img/skate/survey.png)
+
+## Graphics and equipment
+
+The [model catalogue](../models/skate/README.md) lists dimensions, anchors, animation names and costs. Run `python3 models/skate/preview.py` after the survey to check the saved kit and regenerate [player-scale renders](../models/skate/preview). Running the survey alone leaves art and inventory files untouched.
+
+![The eight deck card illustrations](img/skate/decks.png)
+
+In reading order the deck IDs are `skate_board` (Orbit), then the same prefix with `_tide`, `_bolt`, `_kiss`, `_check`, `_bloom`, `_viper` and `_nova`. Each has a stationary deck and two animated axle groups called `front` and `rear`. Loop `roll` while moving. Wheels contact the model origin plane. The grip is 0.25 m above it. The cards use the same IDs in [NibiruUI](../plugins/nibiru-ui/art/cards). Each item uses `minecraft:item_model="nibiru:skate/<id>"` including `skate_helmet`, `skate_pads` and `skate_trophy`. For the wearable appearance set the equippable component's slot and asset_id to `head` and `nibiru:skate_helmet` or `legs` and `nibiru:skate_pads`.
+
+VAL and ZBOR mark the waves and the pool, ROTI identifies the board counter and SUS marks the start tower. The five double-chevron inlays correspond to `skate.trick.1` through `skate.trick.5`.

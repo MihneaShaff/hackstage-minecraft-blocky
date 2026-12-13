@@ -169,7 +169,7 @@ def course():
                    "skate.spawn.3":[105.5,93,219.5,180],"skate.spawn.4":[150,80,178,0],
                    "skate.spawn.5":[128.5,80,188.5,0]})
     from art import signage, decks, gear
-    writer = save if BUILD else lambda m: None
+    writer = save if BUILD else None
     signage(writer,place,points)
     decks(writer,place)
     gear(writer,place)
@@ -182,6 +182,7 @@ def course():
 
 BUILD = "--build" in sys.argv
 if __name__=="__main__":
+    IMG.mkdir(parents=True,exist_ok=True)
     paths=course()
     if BUILD:
         LAY.mkdir(exist_ok=True)
