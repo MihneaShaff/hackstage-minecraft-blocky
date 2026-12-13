@@ -4,13 +4,10 @@ import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ro.nibiru.core.NibiruCore;
-<<<<<<< HEAD
 import ro.nibiru.core.gen.resort.food.FoodBoulevard;
 import ro.nibiru.core.gen.resort.shop.Shop;
 import ro.nibiru.core.gen.resort.brands.Brands;
-=======
 import ro.nibiru.core.gen.resort.skate.SkatePark;
->>>>>>> origin/t3/advanced-skatepark-design
 
 import java.util.List;
 import java.util.Map;
@@ -37,11 +34,8 @@ public final class GenCommand {
     public static List<String> names() {
         List<String> all = new java.util.ArrayList<>(GENERATORS.keySet());
         all.add("site");
-<<<<<<< HEAD
         all.add("coast");
-=======
         all.add("skate");
->>>>>>> origin/t3/advanced-skatepark-design
         return all;
     }
 
@@ -52,13 +46,12 @@ public final class GenCommand {
             return;
         }
         String name = args[1].toLowerCase();
-<<<<<<< HEAD
         if (name.equals("coast")) {
             plugin.resortEdits().run(sender, name, args.length == 3 ? args[2].toLowerCase(java.util.Locale.ROOT) : "preview");
-=======
+            return;
+        }
         if (name.equals("skate")) {
             skate(sender, args);
->>>>>>> origin/t3/advanced-skatepark-design
             return;
         }
         if (name.equals("site")) {
