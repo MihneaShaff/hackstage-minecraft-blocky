@@ -120,7 +120,7 @@ final class WheelStation {
         var size = cfg.getDoubleList("zone-size");
         width = size.size() == 2 ? size.get(0) : 10;
         depth = size.size() == 2 ? size.get(1) : 6.5;
-        board = ride.at("board", 0, 7.6, -4);
+        board = ride.at("board", 0, 6.5, -7);
         panel = placed(cfg, "panel", -6, -6.5);
         cabinet = placed(cfg, "cabinet", -8, -6.5);
         counter = placed(cfg, "counter", 6.5, -6.5);
@@ -220,7 +220,7 @@ final class WheelStation {
             sign = null;
         }
         if (gone(number)) {
-            number = text(board, 0, 7, Display.Billboard.VERTICAL, new Quaternionf());
+            number = text(board, 0, 6, Display.Billboard.VERTICAL, new Quaternionf());
             line = text(board.clone().add(0, -.7, 0), 0, 1.8f, Display.Billboard.VERTICAL, new Quaternionf());
             sign = null;
         }
@@ -346,7 +346,7 @@ final class WheelStation {
         if (gone(number) || gone(floor)) return;
         String color = shown.text;
         number.text(Text.mm(color + "<bold>" + sign.big()));
-        size(number, sign.big().length() > 3 ? 5 : 7, new Quaternionf());
+        size(number, sign.big().length() > 3 ? 4.5f : 6, new Quaternionf());
         line.text(Text.mm("<white>" + sign.small()));
         floor.text(Text.mm(color + "<bold>ZONA DE IMBARCARE"));
         if (gone(screen)) return;

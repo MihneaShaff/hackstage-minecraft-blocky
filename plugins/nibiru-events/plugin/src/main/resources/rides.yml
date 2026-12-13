@@ -34,7 +34,7 @@ rides:
     ramp: 4                    # secunde pana la viteza intreaga
     view: 160                  # roata goala se invarte doar daca e cineva la cel mult atatea blocuri
     # Statia: [x, y, z, yaw]. Pupitrul, dulapul electric si panoul apar doar daca BetterModel are modelele.
-    board: [0, 7.6, -4]        # numaratoarea mare, deasupra arcului
+    board: [0, 6.5, -7]        # numaratoarea mare, deasupra arcului, in fata barei rotii
     panel: [-6, 0, -6.5, 180]
     cabinet: [-8, 0, -6.5, 180]
     counter: [6.5, 0, -6.5, 180]
