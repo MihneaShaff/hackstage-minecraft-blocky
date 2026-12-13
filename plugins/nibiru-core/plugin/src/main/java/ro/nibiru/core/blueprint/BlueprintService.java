@@ -93,7 +93,7 @@ public final class BlueprintService {
         save(records);
 
         sender.sendMessage(NibiruCore.msg("<gray>Placing blueprint <light_purple>#" + id + "</light_purple> (" + width + "x" + depth
-                + ") at x " + minX + "..." + (minX + width - 1) + ", z " + minZ + "..." + (minZ + depth - 1) + ", y " + y + "…"));
+                + ") at x " + minX + "..." + (minX + width - 1) + ", z " + minZ + "..." + (minZ + depth - 1) + ", y " + y + "..."));
         run(sender, world, minX, minZ, width, depth, y, key, (x, z) -> {
             int argb = scaled[z * width + x];
             return (argb >>> 24) < 128 ? null : palette.nearest(argb);
@@ -113,7 +113,7 @@ public final class BlueprintService {
         if (!busy.add(key)) return "Another blueprint job is running on that layer";
         records.set("placed." + id, null);
         save(records);
-        sender.sendMessage(NibiruCore.msg("<gray>Clearing blueprint <light_purple>#" + id + "</light_purple>…"));
+        sender.sendMessage(NibiruCore.msg("<gray>Clearing blueprint <light_purple>#" + id + "</light_purple>..."));
         run(sender, world, s.getInt("min-x"), s.getInt("min-z"), s.getInt("width"), s.getInt("depth"), y, key,
                 (x, z) -> Material.AIR, "Blueprint #" + id + " cleared.");
         return null;

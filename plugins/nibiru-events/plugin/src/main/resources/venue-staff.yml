@@ -23,7 +23,7 @@ fool-club:
   scene:
     every: 72s
     beats:
-      - {at: 0s, npc: comic, anim: wave, say: "Am prins loc in primul rand la festival!"}
+      - {at: 0s, npc: comic, anim: wave, say: "Am prins loc in primul rand la NEBUNIRU!"}
       - {at: 4s, npc: comic, anim: nod, say: "La scena? Nu. La clatite."}
       - {at: 5.5s, npc: fan1, say: "Ha, ha!", sound: minecraft:entity.witch.celebrate}
       - {at: 6s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}

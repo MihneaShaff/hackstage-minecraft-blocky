@@ -1,0 +1,68 @@
+# Texts of the built-in screens. Edit plugins/NibiruCore/modules/ui/lang/ro.yml, then /nibiru ui reload.
+back: Inapoi
+close: Inchide
+map.title: Harta
+map.here: "<white>Esti langa <yellow><place></yellow></white>"
+map.tip: "<gray>Alege un loc de mai jos ↓</gray>"
+place.go: Du-ma acolo
+place.next: "<gray>Urmeaza aici:</gray> <white><title></white> <gray>la <time></gray>"
+place.live: "<red><b>LIVE</b></red> <white><title></white> <gray>pana la <time></gray>"
+place.travel: "<gray>Ai ajuns</gray>"
+programme.title: Program
+programme.none: "<gray>Nimic programat. Improvizeaza.</gray>"
+programme.tip: "<gray>Apasa pe un eveniment pentru detalii si memento.</gray>"
+programme.sooner: "in <left>"
+programme.tomorrow: maine
+programme.live: LIVE
+show.when: "<white><start> – <end></white> <gray>la</gray> <yellow><place></yellow>"
+show.remind: Anunta-ma
+show.unremind: Nu ma mai anunta
+show.starts: "<gray>Incepe in</gray> <white><left></white>"
+passport.title: Pasaport
+passport.progress: "<white><stamps> din <total> stampile</white>"
+passport.hint: "<gray>Mergi la un loc si stampila vine singura.</gray>"
+passport.missing: "<gray>Iti mai lipsesc:</gray>"
+passport.done: "<gradient:#ff5fb0:#f5b014><b>EXPLORATOR CU ACTE IN REGULA</b></gradient>\n<gray>Ai fost peste tot. Respect.</gray>"
+passport.new: "<yellow>Stampila noua:</yellow> <white><place></white> <gray>(<stamps>/<total>)</gray>"
+passport.complete: "<gradient:#ff5fb0:#f5b014><b>Pasaport complet!</b></gradient> <white>Esti explorator cu acte in regula.</white>"
+roulette.title: Azi mananci
+roulette.again: Altceva
+tour.title: "Tur <n>/<total>"
+tour.next: Urmatoarea oprire
+tour.finish: Gata, am vazut tot
+tour.stop: Opresc turul
+tour.hint: "<gray>Uita-te in jur, turul continua imediat.</gray>"
+tour.done: "<yellow>Gata turul!</yellow> <white>Restul descoperi tu. Meniul e la</white> <aqua>/menu</aqua>"
+settings.title: Setari
+settings.hud: Bara de evenimente
+settings.effects: Sunete si titluri
+settings.language: Limba
+settings.auto: Automat
+settings.save: Salveaza
+settings.saved: "<green>Salvat.</green>"
+hud.live: "<red><b>LIVE</b></red> <white><title></white> <gray>·</gray> <yellow><place></yellow> <gray>· inca <left></gray>"
+hud.next: "<yellow>Urmeaza</yellow> <white><title></white> <gray>·</gray> <yellow><place></yellow> <gray>· in <left></gray>"
+hub.quiet: "<gray>Acum e liniste. Suspect de liniste.</gray>"
+remind.on: "<green>Te anunt cu <minutes> min inainte de</green> <white><title></white>"
+remind.off: "<gray>Nu te mai anunt pentru</gray> <white><title></white>"
+remind.soon: "<yellow><title></yellow> <white>incepe in <minutes> min la <place>.</white> <aqua><u>Vezi detalii</u></aqua>"
+remind.now: "<yellow><title></yellow> <white>a inceput la <place>!</white> <aqua><u>Vezi detalii</u></aqua>"
+backstage.title: Backstage
+backstage.body: "<gray>Alege un eveniment ca sa-l pornesti, opresti sau muti.</gray>"
+backstage.announce: Anunt pentru toti
+backstage.message: Mesajul
+backstage.send: Trimite
+backstage.start: Porneste acum
+backstage.stop: Opreste acum
+backstage.later: "+5 minute"
+backstage.earlier: "-5 minute"
+backstage.reset: Inapoi la program
+backstage.changed: "<gold>Modificat fata de program</gold>"
+error.travel: "<red>Nu te pot duce acolo acum.</red>"
+error.gone: "<red>Nu mai exista. Incearca din nou din meniu.</red>"
+canvas.keys: "<#b68cff><white><key:key.sneak></white> = inapoi</#b68cff>"
+canvas.stamps: stampile
+canvas.stamp.yes: "<green>✔ Ai stampila</green>"
+canvas.stamp.no: "<gray>Iti lipseste stampila</gray>"
+canvas.map.tip: "<gray>Pune mouse-ul pe un pin ca sa vezi ce e acolo.</gray>"
+canvas.map.go: "<yellow>Click: du-ma acolo</yellow>"

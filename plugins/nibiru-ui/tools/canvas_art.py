@@ -30,77 +30,105 @@ def notch(im, n=3):
     return im
 
 
-def sky():
-    """One pixel wide, stretched over the whole window: a band every two or three rows."""
-    stops = [(0, "#0d0620"), (.35, "#2a1260"), (.6, "#6a1f8a"), (.78, "#c93a8f"), (.9, "#ff7a4a"), (1, "#ffb04a")]
+SKY = [(0, "#1f9fb8"), (.2, "#4cc8cc"), (.38, "#a6e4d6"), (.47, "#ffeed4"), (.56, "#ffd0c4"), (.66, "#ff9fb8"), (.78, "#ff8a7a"), (.9, "#ffb058"), (1, "#ffe08a")]
+
+
+def sunrise():
+    """One pixel wide, stretched over the whole window: turquoise above, pink, orange at the horizon (row 66 of 90)."""
     im = new(1, 90)
     for y in range(90):
-        t = y / 89
-        for (a, ca), (b, cb) in zip(stops, stops[1:]):
+        t = min(1, y // 2 * 2 / 66)                                  # two rows a tone: bands, not a smooth gradient
+        for (a, ca), (b, cb) in zip(SKY, SKY[1:]):
             if t <= b:
                 im.putpixel((0, y), mix(ca, cb, (t - a) / (b - a)))
                 break
     return im
 
 
-def dusk():
-    """Calmer sky behind pages with a lot of text."""
-    im = new(1, 90)
-    for y in range(90):
-        im.putpixel((0, y), mix("#0d0620", "#3a1a6e", (y / 89) ** 1.4))
+def sun():
+    """Half out of the sea: disc in four tones with a halo of blocks."""
+    w, h = 148, 84                                                  # the last 8 rows are behind the sea, which moves a little
+    im, cx, cy = new(w, h), w / 2 - .5, h - 2
+    for y in range(h):
+        for x in range(w):
+            r = math.hypot(x // 2 * 2 + .5 - cx, y // 2 * 2 + .5 - cy)        # 2 x 2 blocks
+            c = "#fffbe0" if r < 38 else "#fff0a0" if r < 47 else "#ffdc6a" if r < 54 else None
+            if c is None and r < 66: c = "#ffcf7a" if r < 60 or (x // 2 + y // 2) % 2 else None
+            elif c is None and r < 78 and (x // 2) % 2 == 0 and (y // 2) % 2 == 0: c = "#ffc08a"
+            if c: im.putpixel((x, y), rgb(c))
     return im
 
 
-def stars(seed, w=250, h=130):
+def cloud(seed, w, h):
+    """Flat Minecraft clouds made of blocks, lit from below by the sun."""
     r, im = random.Random(seed), new(w, h)
-    for _ in range(46):
-        x, y, c = r.randrange(2, w - 2), r.randrange(2, h - 2), rgb(r.choice([WHITE, WHITE, LILAC, SUN, CYAN]))
-        im.putpixel((x, y), c)
-        if r.random() < .18:
-            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)): im.putpixel((x + a, y + b), mix("#6a1f8a", WHITE, .45))
+    d, x = ImageDraw.Draw(im), 0
+    d.rectangle((4, h - 10, w - 5, h - 5), fill=rgb("#fff4ee"))
+    while x < w - 20:
+        n, top = r.randrange(3, 7) * 4, r.randrange(0, max(1, (h - 10) // 4 + 1)) * 4
+        d.rectangle((x + 4, top, min(w - 5, x + n + 8), h - 6), fill=rgb("#fff4ee")); x += n
+    px = im.load()
+    for x in range(w):                                              # pink belly
+        low = max((y for y in range(h) if px[x, y][3]), default=-1)
+        for k, c in ((0, "#ff9fb8"), (1, "#ff9fb8"), (2, "#ffc4c8"), (3, "#ffc4c8")):
+            if low - k >= 0 and px[x, low - k][3]: px[x, low - k] = rgb(c)
+    return im
+
+
+SHIPS = {
+    "saucer": ("............gggg............", "..........ggwwcccg..........", ".........gwwccccccg.........", "........gwccccccccbg........",
+               ".....llllllllllllllllll.....", "...llllvvvvvvvvvvvvvvvvvv...", ".lllvvvvvvvvvvvvvvvvvvvvddd.", "lvvyyvvvyyvvvyyvvvyyvvvyyddd",
+               ".dddddddddddddddddddddddddd.", "...kkkkkkkkkkkkkkkkkkkkkk...", "........kkooookkooookk......", ".........fyyf..fyyf........."),
+    "shuttle": ("..pp........................", "..ppp.......................", "..mppp......................", "..mmppp.....................",
+                "yo.wwwwwwwwwwwwwww..........", "yyowwwwwwwwwwwwwwwww........", "fyyosssbbwwbbwwbbwwwgcc.....", "yyoosssbbssbbssbbsswgccss...",
+                "yo.ssssssssssssssssssssssss.", "...kkmmmmmmmmkkkkkkkkkkkk...", "....mmmmmm..................", "...mmmm....................."),
+    "pod": ("......kkkk......", "....kmmmmppk....", "...kmmmwwmppk...", "..kmmgccccgppk..", "..kmgcwwcccgpk..", "..kmgcwccccgpk..", "..kmmgccccgppk..",
+            "..kkmmggggppkk..", ".koo.kkkkkk.ook.", ".ky..........yk.", "..f..........f.."),
+}
+
+
+def ship(rows):
+    tones = {"l": "#e0d4ff", "v": "#a98ae8", "d": "#6a48b8", "k": "#3d2070", "g": "#2a7fa0", "c": "#7ae8ff", "w": "#ffffff", "y": SUN, "o": ORANGE, "f": "#fff6c8",
+             "p": "#c42a8a", "m": PINK, "s": "#c8cce0", "b": "#2f7bff"}
+    im = new(max(map(len, rows)) + 2, len(rows) + 2)
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ".": im.putpixel((x + 1, y + 1), rgb(tones[c]))
+    px, src = im.load(), im.copy().load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if not src[x, y][3] and any(0 <= x + a < im.width and 0 <= y + b < im.height and src[x + a, y + b][3] for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                px[x, y] = rgb("#4a2a6a")
     return im
 
 
 def sea():
-    """Sea and beach at the bottom: two tiles side by side, 512 px."""
+    """Morning sea and sand at the bottom: two tiles side by side, 512 px."""
     im, d, r = new(512, 74), None, random.Random(4)
     d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, 511, 73), fill=rgb("#2b1763"))
-    for y in range(0, 34):
-        d.line((0, y, 511, y), fill=mix("#4a2a9a", "#22115a", y / 33))
-    for _ in range(150):
-        y = r.randrange(1, 33); x, n = r.randrange(512), 2 + y // 4 + r.randrange(4)
-        d.line((x, y, x + n, y), fill=rgb(r.choice(["#ff8a5a", "#e0609a", "#7a4ad0", "#7a4ad0", "#43a0e0"])))
-    shore = [34 + round(3 * math.sin(x / 37) + 2 * math.sin(x / 13)) for x in range(512)]
+    for y in range(0, 40, 2): d.rectangle((0, y, 511, y + 1), fill=mix("#ff9f8a", "#2aa8c0", min(1, y / 12)) if y < 12 else mix("#2aa8c0", "#1a86a8", (y - 12) / 28))
+    for _ in range(210):
+        y = r.randrange(1, 36); x, n = r.randrange(512), 2 + y // 4 + r.randrange(5)
+        d.line((x, y, x + n, y), fill=rgb(r.choice(["#ffe6a8", "#ffd0c4", "#7ae0e0", "#7ae0e0", "#4cc8cc", "#167a9c"])))
+    shore = [36 + round(3 * math.sin(x / 512 * math.tau * 2) + 2 * math.sin(x / 512 * math.tau * 6)) for x in range(512)]
     for x, y in enumerate(shore):
-        d.line((x, y - 2, x, y - 1), fill=rgb("#e8d8ff"))
-        d.line((x, y, x, 73), fill=rgb("#7a4a78"))
-        d.line((x, y, x, y + 2), fill=rgb("#b87a8a"))
-    for _ in range(170):
-        x, y = r.randrange(511), r.randrange(42, 73)
-        d.line((x, y, x + r.randrange(1, 4), y), fill=rgb(r.choice(["#8a5a84", "#693e6c", "#693e6c"])))
+        d.line((x, y - 4, x, y - 3), fill=rgb("#7ae8e0")); d.line((x, y - 2, x, y - 1), fill=rgb(WHITE))
+        d.line((x, y, x, 73), fill=rgb("#f4d8a0")); d.line((x, y, x, y + 2), fill=rgb("#d8b074"))
+    for _ in range(190):
+        x, y = r.randrange(511), r.randrange(44, 73)
+        d.line((x, y, x + r.randrange(1, 4), y), fill=rgb(r.choice(["#ffe8bc", "#e2c084", "#e2c084"])))
     return im
 
 
-def crowd():
-    """People from behind at the very front, hands up. 512 px."""
-    im, r = new(512, 44), random.Random(11)
+def glitter():
+    """The road of light from the sun to the beach."""
+    im, r = new(90, 34), random.Random(9)
     d = ImageDraw.Draw(im)
-    x = -4
-    while x < 512:
-        h, c = r.randrange(16, 27), rgb(r.choice([INK, "#1a0c2c", "#170a28"]))
-        top = 44 - h
-        d.rectangle((x + 2, top, x + 9, top + 7), fill=c)
-        d.rectangle((x, top + 9, x + 11, 43), fill=c)
-        d.line((x + 2, top, x + 9, top), fill=rgb(r.choice([PINK, VIOLET, ORANGE, BERRY])))
-        pose = r.random()
-        for side, ax in ((0, x - 2), (1, x + 11)):
-            if pose < .3 or pose < .55 and side:
-                lift = r.randrange(8, 13)
-                d.rectangle((ax, top - lift + 8, ax + 2, top + 12), fill=c)
-                if r.random() < .3:
-                    d.rectangle((ax, top - lift + 2, ax + 3, top - lift + 7), fill=rgb(INK)); d.rectangle((ax + 1, top - lift + 3, ax + 2, top - lift + 6), fill=rgb(CYAN))
-        x += r.randrange(12, 17)
+    for y in range(0, 34, 2):
+        half = 12 + y
+        for _ in range(5):
+            x = 45 + r.randrange(-half, half) // 2 * 2
+            d.line((max(0, x - r.randrange(2, 7)), y, min(89, x + r.randrange(2, 7)), y), fill=rgb(r.choice(["#fff6c8", "#ffe27a", "#ffcf7a"])))
     return im
 
 
@@ -180,6 +208,18 @@ def logo(scale_word):
         for dy in range(5): ghost(INK, dx, dy)
     for dx, dy in ((2, 4), (3, 4), (2, 3), (3, 3)): ghost(BERRY, dx, dy)
     im.alpha_composite(word, (1, 1))
+    return im
+
+
+def tile(look):
+    """A destination. The normal one is grey, because the colour of the neighbourhood tints it."""
+    w, h, im = 56, 62, new(56, 62)
+    d = ImageDraw.Draw(im)
+    body, shine, foot, low = ("#8a8a8a", "#ffffff", "#4a4a4a", "#2a2a2a") if look == "normal" else ("#8f3fd0", SUN, BERRY, "#7a1458")
+    d.rectangle((1, 0, w - 2, h - 2), fill=rgb(INK if look == "normal" else GOLD)); d.rectangle((2, 1, w - 3, h - 3), fill=rgb(body))
+    for y in range(1, 42, 2): d.rectangle((2, y, w - 3, y + 1), fill=mix(body, "#c8c8c8" if look == "normal" else "#c86ae0", y / 42))
+    d.rectangle((2, 42, w - 3, h - 4), fill=rgb(foot)); d.line((2, h - 3, w - 3, h - 3), fill=rgb(low)); d.line((2, 1, w - 3, 1), fill=rgb(shine))
+    for x, y in ((1, 0), (w - 2, 0), (1, h - 2), (w - 2, h - 2)): im.putpixel((x, y), (0, 0, 0, 0))
     return im
 
 
@@ -278,17 +318,21 @@ def equalizer(frame):
 
 def everything(wordmark):
     """name -> picture. Pictures wider or taller than a font glyph (256) are split by the caller."""
-    art = {"sky": sky(), "dusk": dusk(), "stars0": stars(1), "stars1": stars(2), "stars2": stars(3), "sea": sea(), "crowd": crowd(),
+    art = {"sky": sunrise(), "sun": sun(), "glitter": glitter(), "cloud0": cloud(3, 96, 26), "cloud1": cloud(8, 72, 22), "cloud2": cloud(15, 120, 30), "sea": sea(),
            "cursor": cursor(), "logo": logo(wordmark), "pixel": new(1, 1, WHITE), "site": site(300, 203),
            "you": you(), "pin": pin("normal"), "pin.hover": pin("hover"), "toggle.on": toggle(True), "toggle.off": toggle(False),
-           "card_map": map_card(), "card_passport": pass_card()}
-    for name, size in {"page": (440, 222), "side": (124, 206), "tag": (248, 22), "note": (214, 78)}.items():
+           "tile": tile("normal"), "tile.hover": tile("hover"), "card_warp": Image.open(ART / "cards/arrows.png").convert("RGBA"), "card_map": map_card(), "card_passport": pass_card()}
+    for name, size in {"page": (440, 222), "side": (124, 206), "tag": (248, 22), "note": (214, 78),
+                       "head": (326, 50), "coin": (98, 22), "part": (50, 22), "keys": (140, 20), "greet": (222, 38), "name": (236, 24), "warp": (438, 30)}.items():
         art[f"panel.{name}"] = panel(*size, head=24 if name == "page" else 0)
-    for name, (w, h) in {"big": (200, 26), "mid": (134, 22), "small": (100, 22), "row": (248, 20), "wide": (248, 22), "chip": (60, 20)}.items():
+    for name, (w, h) in {"big": (200, 26), "mid": (134, 22), "small": (100, 22), "row": (248, 20), "wide": (248, 22), "chip": (60, 20), "five": (88, 22), "key": (22, 22), "back": (25, 50)}.items():
         looks = ("row", "hover") if name == "row" else ("normal", "main", "hover")
         for look in looks: art[f"button.{name}.{look}"] = button(w, h, look)
-    for look in ("normal", "hover"): art[f"card.{look}"] = card(104, 84, look)
+    for look in ("normal", "hover"):
+        art[f"card.{look}"] = card(104, 84, look)
+        art[f"card.small.{look}"] = card(84, 84, look)
     for look in ("empty", "full", "hover"): art[f"slot.{look}"] = slot(64, 48, look)
+    for name, rows in SHIPS.items(): art[f"ship.{name}"] = ship(rows); art[f"ship.{name}.left"] = ship([row.ljust(max(map(len, rows)), ".")[::-1] for row in rows])
     for i in range(4): art[f"eq{i}"] = equalizer(i)
     for f in sorted((ART / "sprites").glob("*.png")): art[f"sprite.{f.stem}"] = Image.open(f).convert("RGBA")
     return art

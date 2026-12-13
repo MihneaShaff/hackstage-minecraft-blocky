@@ -11,14 +11,14 @@ import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.rides.RidesService;
 import ro.nibiru.events.util.Text;
 
-/** {@code /ne rides status|reload|open <ride>|close <ride>}: the Lunapark rides and the roller rink (docs/RIDES.md). */
+/** {@code /ne rides status|reload|open|close <ride>|swap|restore <ride|all>}: the Lunapark rides and the roller rink (docs/RIDES.md). */
 final class RideCommands {
 
     private RideCommands() {
     }
 
     static void help(CommandSender sender) {
-        sender.sendMessage(Text.mm("<gray>/ne rides status | reload | open <atractie> | close <atractie></gray>"));
+        sender.sendMessage(Text.mm("<gray>/ne rides status | reload | open|close <atractie> | swap|restore <atractie|all></gray>"));
     }
 
     static void attach(NibiruEventsPlugin plugin, LiteralArgumentBuilder<CommandSourceStack> root,
@@ -27,10 +27,12 @@ final class RideCommands {
                 .executes(ctx -> run(ctx.getSource().getSender(), plugin, "status", null));
         for (String action : new String[]{"status", "reload"})
             rides.then(Commands.literal(action).executes(ctx -> run(ctx.getSource().getSender(), plugin, action, null)));
-        for (String action : new String[]{"open", "close"})
+        for (String action : new String[]{"open", "close", "swap", "restore"})
             rides.then(Commands.literal(action).then(Commands.argument("ride", StringArgumentType.word())
                     .suggests((ctx, builder) -> {
-                        RidesService.IDS.stream().filter(id -> id.startsWith(builder.getRemainingLowerCase()))
+                        java.util.stream.Stream.concat(RidesService.IDS.stream(),
+                                        action.equals("swap") || action.equals("restore") ? java.util.stream.Stream.of("all")
+                                                : java.util.stream.Stream.empty()).filter(id -> id.startsWith(builder.getRemainingLowerCase()))
                                 .forEach(builder::suggest);
                         return builder.buildFuture();
                     })

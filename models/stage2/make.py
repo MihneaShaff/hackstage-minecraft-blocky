@@ -187,6 +187,7 @@ def tower(wing):
     for i in range(-6, 7):
         x = i*18
         box(b, (x-6, height-23, -42), (x+6, height-11, -41), {"north": "bulb"}, lit=True)
+    m.mask_seams()
     return m
 
 
@@ -393,6 +394,7 @@ def lane():
     for z in [-70, 58]:
         box(b, (-24, 0, z), (24, 4, z+12), "hazard")
         box(b, (-22, 4, z+1), (22, 5, z+11), "panel")
+    m.mask_seams()
     return m
 
 
@@ -404,6 +406,7 @@ def canopy():
             box(b, (x-5, 77, z-1), (x+5, 80, z+10), "ice", lit=True)
     for x in [-156, 124]:
         truss(b, x, 0, -80, 80, True)
+    m.mask_seams()
     return m
 
 

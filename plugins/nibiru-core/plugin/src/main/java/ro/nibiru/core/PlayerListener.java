@@ -7,6 +7,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerCommandSendEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
@@ -40,6 +41,12 @@ final class PlayerListener implements Listener {
         player.sendMessage(NibiruCore.msg("<gray>Welcome to the build server. <white>/nebuniru</white> for helpers."));
     }
 
+    /** The old name of the command still works for operators, but nobody sees it: not /nibiru, not nibirucore:nebuniru. */
+    @EventHandler
+    public void onCommandList(PlayerCommandSendEvent event) {
+        event.getCommands().removeIf(c -> c.startsWith("nibiru"));
+    }
+
     @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
     public void onMove(PlayerMoveEvent event) {
         if (event.getFrom().getBlockY() == event.getTo().getBlockY()) return;
@@ -62,6 +69,6 @@ final class PlayerListener implements Listener {
         player.setFallDistance(0);
         player.setVelocity(player.getVelocity().zero());
         player.teleportAsync(plugin.worldSetup().spawn(target), PlayerTeleportEvent.TeleportCause.PLUGIN);
-        player.sendActionBar(NibiruCore.raw("<light_purple>Caught you — back to spawn."));
+        player.sendActionBar(NibiruCore.raw("<light_purple>Caught you! Back to spawn."));
     }
 }

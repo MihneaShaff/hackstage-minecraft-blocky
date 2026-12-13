@@ -374,7 +374,7 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
     void display() {
       String s =
           player == null
-              ? "§e▶ 45s  §f+1  §6★ +5  §c! −3"
+              ? "§e▶ 45s  §f+1  §6★ +5  §c! -3"
                   + (board.isEmpty()
                       ? ""
                       : "\n§b♛ " + board.getFirst().name() + " • " + board.getFirst().score())
@@ -406,8 +406,8 @@ public final class WhackPlugin extends JavaPlugin implements NibiruModule, Liste
         p.sendMessage(
             tr(
                 p,
-                "Da-i la cap! Cartita +1, aur +5, crab −3. La fiecare 5 la rand primesti +2!",
-                "Bonk away! Mole +1, gold +5, crab −3. Every 5 in a row earns +2!"));
+                "Da-i la cap! Cartita +1, aur +5, crab -3. La fiecare 5 la rand primesti +2!",
+                "Bonk away! Mole +1, gold +5, crab -3. Every 5 in a row earns +2!"));
         update(now());
       } else if (player != p) {
         p.sendActionBar(

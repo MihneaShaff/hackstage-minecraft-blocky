@@ -51,7 +51,7 @@ areas:
     trigger: {zone: mainstage}
     intro:
       title: "<#ff5fb0><b>Arena A</b></#ff5fb0>"
-      subtitle: "<gray>Scena mare: „Plaja, te rog!”</gray>"
+      subtitle: '<gray>Scena mare: "Plaja, te rog!"</gray>'
       lines:
         - {at: 1s, text: "<white>Concertele mari, cu flacari, lasere si artificii.</white>"}
         - {at: 4s, text: "<gray>Urmatorul show apare pe ecrane.</gray>"}
@@ -99,7 +99,7 @@ areas:
     scene:
       every: 24s
       beats:
-        - {at: 0s, npc: comedian, say: "Stiti de ce n-am cort la festival?", anim: swing}
+        - {at: 0s, npc: comedian, say: "Stiti de ce n-am camera in statiune?", anim: swing}
         - {at: 3.5s, npc: comedian, say: "Pentru ca dorm oricum la coada de la mici.", anim: wave}
         - {at: 5s, npc: "audience*", say: "HAHAHA", anim: clap, sound: "minecraft:entity.villager.celebrate"}
         - {at: 9s, npc: comedian, say: "Mama zice ca am talent. Mama zice multe.", anim: nod}
@@ -144,7 +144,7 @@ areas:
       title: "<#f5c542><b>Beraria</b></#f5c542>"
       subtitle: "<gray>Acoperis de stuf, mese lungi, lumini calde</gray>"
       lines:
-        - {at: 1s, text: "<white>Locul unde se fac prietenii de festival.</white>"}
+        - {at: 1s, text: "<white>Locul unde se fac prietenii de vacanta.</white>"}
     npcs:
       friend-1: {look-at: [3, 1.5, 10], skin: teen_1, model: wide, offset: [1, 0, 10], item: "minecraft:honey_bottle"}
       friend-2: {look-at: [1, 1.5, 10], skin: teen_2, model: slim, offset: [3, 0, 10], item: "minecraft:honey_bottle"}
@@ -286,7 +286,7 @@ areas:
     scene:
       every: 15s
       beats:
-        - {at: 0s, npc: guide, say: "Ne imbarcam spre Nibiru!", anim: wave, particle: END_ROD}
+        - {at: 0s, npc: guide, say: "Ne imbarcam spre planeta NEBUNIRU!", anim: wave, particle: END_ROD}
         - {at: 6s, npc: guide, say: "Telefoanele pe silentios, va rog.", anim: nod}
 
   planets:
@@ -299,12 +299,12 @@ areas:
       subtitle: "<gray>Zece planete uriase. Da, si aia cu ochelari.</gray>"
     npcs:
       astronomer: {skin: artist_2, model: slim, offset: [2, 0, 3], look-at: [0, 8, 15], name: "<#d67cff>Astronoma</#d67cff>", show-name: true, item: "minecraft:spyglass",
-                   talk: ["Aia cu ochelari e Nibiru. Nu-i spune ca stii.", "Saturn are inele. Eu am rate."]}
+                   talk: ["Aia cu ochelari e NEBUNIRU. Nu-i spune ca stii.", "Saturn are inele. Eu am rate."]}
       photographer: {skin: teen_3, model: wide, offset: [-3, 0, 2], look-at: [0, 4, 12]}
     scene:
       every: 14s
       beats:
-        - {at: 0s, npc: astronomer, say: "Uite, se vede Nibiru!", anim: swing}
+        - {at: 0s, npc: astronomer, say: "Uite, se vede NEBUNIRU!", anim: swing}
         - {at: 4s, npc: photographer, say: "Zambiti, planetelor!", anim: swing, sound: "minecraft:block.note_block.hat"}
 
   sports:

@@ -3,14 +3,14 @@ version: '${version}'
 main: ro.nibiru.ui.NibiruUiPlugin
 bootstrapper: ro.nibiru.ui.UiBootstrap
 api-version: '26.3'
-description: NEBUNIRU menus, programme, live event bar and festival passport.
+description: NEBUNIRU menus, programme, warp page, live event bar and passport.
 authors: [blocky-hackathon]
 dependencies:
   server:
     NibiruCore: {load: BEFORE, required: true, join-classpath: true}
 permissions:
   nibiru.ui.use:
-    description: Open the festival menus
+    description: Open the NEBUNIRU menus
     default: true
   nibiru.ui.travel:
     description: Teleport to places from the menus

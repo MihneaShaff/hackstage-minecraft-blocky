@@ -228,7 +228,7 @@ public final class LifeService implements Listener {
     /** Reuse intro recovery (including SHIFT, logout and crash handling) for the lounge simulator. */
     public void simulator(Player player, Location seat) {
         var intro = new LifeSpec.Intro(true, LifeSpec.Repeat.ALWAYS, "<aqua>HYPE VR</aqua>",
-                "Zbor peste festival", List.of(new LifeSpec.Line(3, "Tine-te bine!")),
+                "Zbor peste statiune", List.of(new LifeSpec.Line(3, "Tine-te bine!")),
                 List.of(new LifeSpec.CameraKey(0, new double[]{0, 10, 0}, new double[]{-6, 9, 15}),
                         new LifeSpec.CameraKey(2, new double[]{-6, 12, 8}, new double[]{-14, 8, 22}),
                         new LifeSpec.CameraKey(4, new double[]{-18, 15, 23}, new double[]{-32, 1, 36}),

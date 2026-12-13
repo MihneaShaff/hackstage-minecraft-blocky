@@ -43,5 +43,6 @@ if __name__ == "__main__":
     models = [balloon("pink", "#ff5fb0"), balloon("cyan", "#43e0ff"), balloon("orange", "#ff8a3d"),
               balloon("gold", "#f5b014", light=15), puck()]
     for m in models:
+        m.mask_seams()
         m.save(HERE / f"{m.name}.bbmodel")
         m.render(HERE / "preview" / f"{m.name}.png", yaw=35, pitch=15, size=500, player=False)

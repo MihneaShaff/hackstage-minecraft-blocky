@@ -373,7 +373,7 @@ for i in range(4):
             "heart",
         )
 
-b = start("nebun", "PLAJĂ photo spots, shades face north")
+b = start("nebun", "Beach photo spots, shades face north")
 tuft(b, (0, 0.3, 0), 8, 16, 5, ["lime", "jade"])
 tones = ramp("#9ac338")
 skin = tile(tones[2], 13, 17)
