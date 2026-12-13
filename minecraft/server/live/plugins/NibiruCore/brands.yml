@@ -1,0 +1,6 @@
+# NibiruCore brands, shared by all modules. Edit here or with /nibiru brand.
+# color: #RRGGBB ; logo: optional resource-pack font glyph (e.g. "").
+brands:
+  nibiru:
+    name: "NEBUNIRU"
+    color: '#FF4FD8'

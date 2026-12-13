@@ -1,0 +1,233 @@
+# Demo: echipamentele de scena pe muzica (128 BPM, 32 de bare = 1 minut).
+# Repetitie: /ne show play pyro-demo
+# Documentatie: docs/STAGE-FX.md (echipamente) si docs/MUSIC-SYNC.md (beat-uri, sectiuni, lead).
+#
+# "beat: drop 2.1" = bara 2 din sectiunea drop, beat-ul 1 (sectiunile sunt in tracks.yml).
+# "metronome: true" pune un tic pe fiecare beat: piesa demo e provizorie si nu e la 128 BPM,
+# asa ca metronomul e referinta pentru sincronizare pana vine piesa reala.
+
+id: pyro-demo
+name: "Pyro, CO2, lasere si lumini pe muzica (demo 128 BPM)"
+music:
+  track: demo-128
+  at: 1s
+  metronome: true
+
+cues:
+  # ------------------------------------------------------------------ INTRO (barele 1-8)
+  - beat: 1.1
+    type: time
+    value: 18000
+
+  - beat: 1.1
+    type: fixture
+    target: heads
+    action: "on"
+    color: uv
+    pitch: 35
+
+  - beat: 1.1
+    type: fixture
+    target: heads
+    action: sweep
+    from-yaw: -25
+    to-yaw: 25
+    period: 4b
+    duration: 64b
+
+  - beat: 5.1
+    type: fixture
+    target: heads
+    action: color
+    color: blue
+
+  # ------------------------------------------------------------------ BUILD (barele 9-16): strobe care accelereaza
+  - beat: build 1.1
+    type: fixture
+    target: heads
+    action: strobe
+    rate: 1b
+    duration: 16b
+
+  - beat: build 5.1
+    type: fixture
+    target: heads
+    action: strobe
+    rate: 0.5b
+    duration: 8b
+
+  - beat: build 7.1
+    type: fixture
+    target: heads
+    action: strobe
+    rate: 0.25b
+    duration: 8b
+
+  # CO2 scurt, din margini spre centru, la fiecare 2 bare.
+  - beat: build 1.1
+    type: fixture
+    target: co2
+    action: blast
+    pattern: outside-in
+    repeat: 4
+    every-beats: 8
+    duration: 0.4s
+    height: 6
+
+  # Artificiile pleaca inainte de drop si explodeaza fix pe "drop 1.1" (lead = timpul de zbor).
+  - beat: drop 1.1
+    type: fixture
+    target: fireworks
+    action: launch
+    shell: chrysanthemum
+    colors: [pink, purple]
+    lead: 1.4s
+
+  # ------------------------------------------------------------------ DROP (barele 17-24)
+  - beat: drop 1.1
+    type: fixture
+    target: co2
+    action: blast
+
+  - beat: drop 1.1
+    type: fixture
+    target: flames
+    action: fire
+    height: 10
+
+  - beat: drop 1.1
+    type: fixture
+    target: blinders
+    action: flash
+    time: 1b
+
+  - beat: drop 1.1
+    type: fx
+    effect: nibiru:screen_flash
+    anchor: stage_center
+
+  - beat: drop 1.1
+    type: fixture
+    target: heads
+    action: color
+    color: magenta
+
+  - beat: drop 1.1
+    type: fixture
+    target: laser-center
+    action: "on"
+
+  - beat: drop 1.1
+    type: fixture
+    target: laser-center
+    action: sweep
+    from-yaw: 0
+    to-yaw: 0
+    from-pitch: -6
+    to-pitch: 8
+    period: 2b
+    duration: 32b
+
+  - beat: drop 1.1
+    type: fixture
+    target: lasers
+    action: "on"
+    beams: 3
+    spread: 20
+
+  - beat: drop 1.1
+    type: fixture
+    target: lasers
+    action: sweep
+    from-yaw: -40
+    to-yaw: 40
+    period: 1b
+    duration: 32b
+
+  # Flacari "bounce" pe fiecare beat: stanga -> dreapta -> stanga...
+  - beat: drop 2.1
+    type: fixture
+    target: flames
+    action: fire
+    pattern: bounce
+    repeat: 24
+    every-beats: 1
+
+  # Lumini: magenta / cyan, alternand la fiecare bara.
+  - beat: drop 2.1
+    type: fixture
+    target: heads
+    action: color
+    color: cyan
+    repeat: 4
+    every-beats: 8
+
+  - beat: drop 3.1
+    type: fixture
+    target: heads
+    action: color
+    color: magenta
+    repeat: 3
+    every-beats: 8
+
+  # O artificie pe fiecare bara, de la stanga la dreapta, explodand pe primul beat.
+  - beat: drop 3.1
+    type: fixture
+    target: fireworks
+    action: launch
+    shell: palm
+    pattern: chase
+    repeat: 6
+    every-beats: 4
+    lead: 1.4s
+
+  # ------------------------------------------------------------------ OUTRO (barele 25-32): finala
+  - beat: outro 1.1
+    type: fixture
+    target: lasers
+    action: "off"
+
+  - beat: outro 1.1
+    type: fixture
+    target: heads
+    action: color
+    color: warm
+
+  - beat: outro 1.1
+    type: fixture
+    target: fireworks
+    action: launch
+    shell: willow
+    lead: 1.4s
+
+  - beat: outro 3.1
+    type: fixture
+    target: fireworks
+    action: launch
+    shell: crossette
+    colors: [cyan, white]
+    pattern: alternate
+    repeat: 4
+    every-beats: 2
+    lead: 1.4s
+
+  - beat: outro 5.1
+    type: fixture
+    target: flames
+    action: hold
+    duration: 4b
+    height: 12
+
+  - beat: outro 5.1
+    type: fixture
+    target: fireworks
+    action: launch
+    shell: salute
+    lead: 1.4s
+
+  - beat: outro 7.1
+    type: blackout
+
+  - beat: outro 8.4
+    type: time
+    reset: true

@@ -1,0 +1,142 @@
+# Anunt de artist - demo (~1m30s)
+# Structura: intuneric + teaser -> countdown -> REVEAL (flash, pyro, artificii) -> call-to-action.
+# Timpii pot fi scrisi ca in piesa audio: "0:36.5" = minutul 0, secunda 36.5.
+# Documentatie: docs/SHOW-ENGINE.md
+
+id: artist-reveal-demo
+name: "Anunt artist - demo"
+duration: 1:30
+
+cues:
+  # ---------------------------------------------------------------- intro
+  - at: 0
+    type: time
+    value: 18000            # miezul noptii, doar pentru public
+  - at: 0
+    type: stopsound         # oprim muzica de ambient
+  - at: 0.5
+    type: sound
+    sound: nibiru:show.reveal_intro
+    source: record
+  - at: 1
+    type: title
+    title: "<gradient:#ff4fd8:#7a5cff><b>NEBUNIRU</b></gradient>"
+    subtitle: "<gray>prezinta...</gray>"
+    stay: 4s
+
+  # ---------------------------------------------------------------- teaser
+  - at: 6
+    type: fx
+    effect: nibiru:smoke_column
+    anchors: [smoke_left, smoke_right]
+    duration: 20s
+    height: 10
+  - at: 8
+    type: fx
+    effect: nibiru:laser
+    anchor: laser_rig
+    yaw: 150
+    sweep-yaw: 210
+    pitch: 15
+    color: "#ff4fd8"
+    duration: 3s
+    repeat: 6
+    every: 3s
+  - at: 10
+    type: actionbar
+    text: "<gray>Cine urca pe scena in seara asta?</gray>"
+  - at: 18
+    type: actionbar
+    text: "<gray>Un indiciu:</gray> <white>a umplut deja o arena...</white>"
+
+  # ---------------------------------------------------------------- countdown
+  - at: 0:30
+    type: title
+    title: "<white><b>5</b></white>"
+    fade-in: 0s
+    stay: 0.8s
+    fade-out: 0.2s
+  - at: 0:31
+    type: title
+    title: "<white><b>4</b></white>"
+    fade-in: 0s
+    stay: 0.8s
+    fade-out: 0.2s
+  - at: 0:32
+    type: title
+    title: "<white><b>3</b></white>"
+    fade-in: 0s
+    stay: 0.8s
+    fade-out: 0.2s
+  - at: 0:33
+    type: title
+    title: "<white><b>2</b></white>"
+    fade-in: 0s
+    stay: 0.8s
+    fade-out: 0.2s
+  - at: 0:34
+    type: title
+    title: "<white><b>1</b></white>"
+    fade-in: 0s
+    stay: 0.8s
+    fade-out: 0.2s
+
+  # ---------------------------------------------------------------- REVEAL
+  - at: 0:35
+    type: fx
+    effect: nibiru:screen_flash
+    color: "#ffffff"
+  - at: 0:35
+    type: sound
+    sound: nibiru:show.reveal_drop
+    source: record
+  - at: 0:35.5
+    type: title
+    title: "<gradient:#ffd166:#ff4fd8><b>NUMELE ARTISTULUI</b></gradient>"
+    subtitle: "<white>LIVE pe NEBUNIRU Arena</white> <gray>• 17 iulie</gray>"
+    fade-in: 0.2s
+    stay: 6s
+    fade-out: 1s
+  - at: 0:35.5
+    type: fx
+    effect: nibiru:flame_jet
+    anchors: [pyro_left, pyro_right]
+    height: 9
+    duration: 1s
+    repeat: 4
+    every: 1.5s
+  - at: 0:36
+    type: fx
+    effect: nibiru:firework_burst
+    anchor: sky_burst
+    color: "#ff4fd8"
+    fade: "#ffd166"
+    shape: BALL_LARGE
+    repeat: 8
+    every: 0.75s
+  - at: 0:36
+    type: fx
+    effect: nibiru:confetti
+    anchor: crowd_center
+    radius: 14
+    height: 12
+    duration: 6s
+  - at: 0:37
+    type: fx
+    effect: nibiru:spark_fountain
+    anchors: [pyro_left, pyro_right]
+    duration: 8s
+
+  # ---------------------------------------------------------------- call to action
+  - at: 0:50
+    type: message
+    text: "<gradient:#ff4fd8:#7a5cff><b>NEBUNIRU</b></gradient> <white>Biletele pentru concertul real sunt pe</white> <click:open_url:'https://example.com/bilete'><u><aqua>site</aqua></u></click><white>!</white>"
+  # Exemplu de integrare: un alt plugin poate da o recompensa fiecarui jucator din public.
+  # - at: 0:52
+  #   type: command
+  #   command: "give {player} minecraft:firework_rocket 3"
+
+  # ---------------------------------------------------------------- final
+  - at: 1:25
+    type: time
+    reset: true

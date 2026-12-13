@@ -1,0 +1,110 @@
+# Concert - demo cu tranzitii intre scene (~3 minute)
+# Ideea concertelor din Fortnite/Roblox: publicul e mutat intre lumi diferite in ritmul piesei.
+# Teleportarile au "always: true" ca sa nu ramana nimeni intr-o scena gresita daca serverul are lag.
+# Documentatie: docs/SHOW-ENGINE.md
+
+id: concert-demo
+name: "Concert - demo"
+duration: 3:00
+
+cues:
+  # ---------------------------------------------------------------- scena 1: Arena
+  - at: 0
+    type: time
+    value: 18000
+  - at: 0
+    type: sound
+    sound: nibiru:show.concert_track
+    source: record
+  - at: 0:02
+    type: title
+    title: "<gradient:#00e5ff:#7a5cff><b>CONCERT DEMO</b></gradient>"
+    subtitle: "<gray>Scena 1 · Arena</gray>"
+  - at: 0:08
+    type: fx
+    effect: nibiru:laser
+    anchor: laser_rig
+    yaw: 140
+    sweep-yaw: 220
+    pitch: 10
+    color: "#00e5ff"
+    duration: 2s
+    repeat: 10
+    every: 2s
+  - at: 0:16
+    type: fx
+    effect: nibiru:flame_jet
+    anchors: [pyro_left, pyro_right]
+    repeat: 8
+    every: 2s
+
+  # ---------------------------------------------------------------- tranzitie -> spatiu
+  - at: 0:44
+    type: fx
+    effect: nibiru:screen_flash
+    color: "#000000"
+    fade-in: 0.5s
+    stay: 1s
+    fade-out: 1s
+  - at: 0:45
+    type: teleport
+    anchor: scene_space
+    spread: 8
+    always: true
+  - at: 0:46
+    type: title
+    title: ""
+    subtitle: "<gray>Scena 2 · Spatiu</gray>"
+  - at: 0:50
+    type: fx
+    effect: nibiru:firework_burst
+    anchor: scene_space
+    shape: STAR
+    color: "#ffffff"
+    fade: "#00e5ff"
+    repeat: 20
+    every: 1s
+
+  # ---------------------------------------------------------------- tranzitie -> ocean
+  - at: 1:29
+    type: fx
+    effect: nibiru:screen_flash
+    color: "#0a2a6b"
+    fade-in: 0.5s
+    stay: 1s
+    fade-out: 1s
+  - at: 1:30
+    type: teleport
+    anchor: scene_ocean
+    spread: 8
+    always: true
+  - at: 1:31
+    type: title
+    title: ""
+    subtitle: "<gray>Scena 3 · Ocean</gray>"
+
+  # ---------------------------------------------------------------- final in Arena
+  - at: 2:14
+    type: fx
+    effect: nibiru:screen_flash
+    color: "#ffffff"
+  - at: 2:15
+    type: teleport
+    anchor: crowd_center
+    spread: 12
+    always: true
+  - at: 2:16
+    type: fx
+    effect: nibiru:firework_burst
+    anchor: sky_burst
+    repeat: 30
+    every: 0.5s
+  - at: 2:16
+    type: fx
+    effect: nibiru:confetti
+    anchor: crowd_center
+    radius: 16
+    duration: 10s
+  - at: 2:55
+    type: time
+    reset: true

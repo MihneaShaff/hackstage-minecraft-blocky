@@ -1,0 +1,75 @@
+{
+  "textures": {
+    "beam": "nibiru:item/fx/beam",
+    "particle": "nibiru:item/fx/beam"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "east": {
+          "texture": "#beam",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#beam",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#beam",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#beam",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#beam",
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

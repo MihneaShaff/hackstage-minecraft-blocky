@@ -1,0 +1,28 @@
+# Campaniile brandurilor: obiective -> recompense.
+# Tipuri de obiective: VISIT_ZONE, ATTEND_EVENT, INTERACT, COLLECT, CUSTOM
+# Tipuri de recompense: MESSAGE, COMMAND ({player} = numele jucatorului), COSMETIC (item model din pack)
+campaigns:
+  demo-energy-summer:
+    brand: demo-energy
+    name: "Demo Energy: Vara la NEBUNIRU"
+    starts: "2026-01-01T00:00"
+    ends: "2027-12-31T23:59"
+    objectives:
+      - id: lounge
+        type: VISIT_ZONE
+        target: demo-energy-lounge
+        description: "Viziteaza Demo Energy Lounge"
+      - id: reveal
+        type: ATTEND_EVENT
+        target: artist-reveal-demo
+        description: "Fii la anuntul artistului surpriza"
+      - id: doze
+        type: COLLECT
+        target: demo-energy-can
+        amount: 5
+        description: "Gaseste 5 doze ascunse prin statiune"
+    rewards:
+      - type: MESSAGE
+        value: "<gold>Felicitari, <player>!</gold> <gray>Ai terminat campania Demo Energy.</gray>"
+      - type: COSMETIC
+        value: "nibiru:cosmetic/demo_cap"

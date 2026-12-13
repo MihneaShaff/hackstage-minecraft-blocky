@@ -1,0 +1,161 @@
+# The games of the brand plaza (docs/PLAZA-GAMES.md). Player texts: Romanian, no diacritics.
+# The courts come from layouts/brands.json, names and colours from layouts/brands.yml, both inside the jar.
+# After editing: /nebuniru plaza reload
+
+world: world
+
+rules:
+  lobby-seconds: 8          # from the first player on the court to the start
+  result-seconds: 7         # the ending and the ranking
+  most-players: 8           # on one court; the rest wait for the next round
+  start: host               # host: a round starts only by clicking the host (organizers' rule: every action starts
+                            # at a visible person); once it counts down, stepping on the court joins. court: standing is enough
+  step-on-seconds: 0.8      # with start: court, so nobody starts a game by walking through
+  leave-seconds: 4          # off the court for longer = out of the round
+  near: 40                  # blocks; farther away from a pavilion nothing of it runs
+  best-size: 5              # names on the list of the day
+
+# title and how: shown big at the start. points: most for the own score, bonus: for everybody when the team reaches the
+# big ending, daily: paid rounds a day, after that it is for fun. sound: an instrument of the note block.
+# art: the picture in the menu (docs/MENUS.md). skin: docs/ZONE-LIFE.md, "Cast". open: false closes a court.
+games:
+  bulbuc:
+    title: "Sari in bula!"
+    how: "Sari cand cele doua umbre se ating"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: shop_g_bubbles
+    sound: xylophone
+    host: "Sifonel Bulbuc"
+    skin: bulbuc
+    lines:
+      - "Poc! Scuze, ma antrenez."
+      - "Sari dupa bule! Ele nu sar dupa tine."
+      - "Regula casei: ragaitul e un compliment."
+  transilvampira:
+    title: "Cifrul cu colti"
+    how: "Calca patratele in ordinea in care s-au aprins"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: shop_g_vault
+    sound: harp
+    host: "Contele Maruntis"
+    skin: transilvampira
+    lines:
+      - "Seiful are patru cifre. Eu am patru canini."
+      - "Cand apar coltii, mergi de-a-ndaratelea."
+      - "Dobanda se plateste dupa apus."
+  emagie:
+    title: "Banda nebuna"
+    how: "Ia coletul si du-l pe banda de culoarea lui"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: shop_g_parcel
+    sound: bit
+    host: "Plici Expediatul"
+    skin: emagie
+    lines:
+      - "Daca zornaie, e fragil. Daca nu mai zornaie, era."
+      - "Albastru la albastru, roz la roz. Restul e magie."
+      - "Pe sticla scrie fragil. Pe mine scrie obosit."
+  ladita:
+    title: "Arunca-n lada!"
+    how: "Ia fructul cerut, tinteste lada si da click"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: shop_g_crates
+    sound: banjo
+    host: "Nea Marcel Mar"
+    skin: ladita
+    lines:
+      - "Proaspete! Le-am cules azi de pe jos."
+      - "Lada fuge, dar fuge cinstit."
+      - "Daca miroase, nu-l arunca in lada. Te rog."
+  opa:
+    title: "Nu clipi!"
+    how: "Intra in rama si ingheata cand vine blitzul"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: shop_g_photo
+    sound: pling
+    host: "Fani Blitz"
+    skin: opa
+    lines:
+      - "Zambeste cu tot corpul, dar nemiscat!"
+      - "Ai clipit? Perfect, o numim arta."
+      - "Filtrul se numeste Vacanta. E gratis."
+  alolo:
+    title: "Nu pierde semnalul!"
+    how: "Fugi cu lumina si stai pe fiecare patrat"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: shop_g_star
+    sound: cow_bell
+    host: "Cipriana Semnal"
+    skin: teen_4
+    lines:
+      - "Alo? Ma auzi? Muta-te un pas. Acum?"
+      - "Am cinci liniute si niciun prieten. Suna-ma!"
+      - "Semnalul fuge lateral. E crab, ce sa-i faci."
+  talpici:
+    title: "Leaga siretul!"
+    how: "Alearga de la o gaura la alta, pe unde lumineaza"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: shop_g_spring
+    sound: didgeridoo
+    host: "Trop Siretescu"
+    skin: coach_1
+    lines:
+      - "Stanga, dreapta, stanga, buf! Asta era nodul."
+      - "Legat dublu, ca la bunica."
+      - "Daca te impiedici, zici ca e dans."
+  vinacu:
+    title: "Taxi, taxi!"
+    how: "Ia clientul, fereste-te de masini, du-l la statia lui"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: arrows
+    sound: iron_xylophone
+    host: "Nelu Vinacu"
+    skin: parent_1
+    lines:
+      - "Sunt la colt. Care colt? Toate colturile."
+      - "Doua minute! Asa zic de ieri."
+      - "Clientul are dreptate. Masina are prioritate."
+  puf:
+    title: "Fuga la umbra!"
+    how: "Atinge apa, apoi fugi sub umbrela pana nu te prajesti"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: sunglasses
+    sound: flute
+    host: "Pufi cel Alb"
+    skin: lifeguard_1
+    lines:
+      - "Factor o mie. Nu ma bronzez, ma luminez."
+      - "Ultima umbrela e pentru doi. Faceti cunostinta!"
+      - "La noi se prajeste doar porumbul."
+  incaunu:
+    title: "Cadrul lipsa"
+    how: "Vezi ce imagine lipseste, apoi fugi pe ea"
+    points: 8
+    bonus: 2
+    daily: 2
+    art: stage
+    sound: bell
+    host: "Bufi Inca-Unul"
+    skin: artist_2
+    lines:
+      - "Ssst! Incepe. Adica s-a terminat. Inca unul?"
+      - "Stiu finalul. Nu spun. Ba da, spun."
+      - "Popcornul e inclus in imaginatie."

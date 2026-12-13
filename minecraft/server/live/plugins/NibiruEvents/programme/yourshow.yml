@@ -1,0 +1,104 @@
+# "Show-ul tau": a player buys the main stage for one song and plays it (docs/YOUR-SHOW.md). Page and queue: /scena.
+settings:
+  enabled: true        # /ne scena on|off wins over this
+  price: 80            # points, taken when the player joins the queue, given back if the show does not happen
+  tip-most: 60         # points for a show of 100; counts towards the daily cap like everything earned
+  queue-most: 8
+  call: 75s            # how long we wait for the player at the stage once it is their turn
+  margin: 4m           # an act of the timetable that starts sooner than this goes first
+  fans: "minecraft:paper@nibiru:prop/bubble"   # what some of the NPC crowd hold up
+  deck: [-23, 23, -22, 12]     # right from, right to, forward from, forward to (from stage_front): the player stays inside
+  exit: [0, -5, 17]            # where the player lands after the show, between the people
+
+# The stage manager at the backstage gate: an NPC as in venue-staff.yml. A click opens the page.
+manager:
+  center: backstage
+  npcs:
+    manager: {skin: staff_1, model: wide, item: minecraft:paper, offset: [3, 0, -5], look-at: [2, 1.6, -9], name: "<#ffd05a>Urca pe scena</#ffd05a>", show-name: true, talk: ["Vrei pe scena? Alege instrumentul, te trec pe lista.", "O piesa, un show. Focul il dai tu."]}
+
+# mark: a place of stage "arena" in programme.yml. sound: played on your hits, in the key of the song if tuned.
+instruments:
+  chitara: {name: Chitara, hold: "minecraft:paper@nibiru:prop/guitar", mark: front, art: show-guitar, sound: minecraft:block.note_block.guitar, tuned: true, text: "Solo la fiecare click."}
+  microfon: {name: Microfon, hold: "minecraft:paper@nibiru:prop/mic", mark: front, art: show-mic, sound: minecraft:block.note_block.flute, tuned: true, text: "Tu canti, ei tin minte versurile."}
+  pupitru: {name: Pupitru DJ, hold: "minecraft:paper@nibiru:prop/sticks", mark: booth, art: show-deck, sound: minecraft:block.note_block.snare, tuned: false, text: "De la pupitru, cu toata scena in fata."}
+
+# Tracks of programme/tracks.yml, whole. key: root of a minor pentatonic scale that fits the tune.
+songs:
+  act-don-tolanit: {key: A, level: usor}
+  act-wiz-cafealifa: {key: E, level: usor}
+  act-tigaia: {key: D, level: usor}
+  act-50-de-bani: {key: D, level: mediu}
+  act-bad-bunica: {key: A, level: mediu}
+  act-lil-auzi: {key: A, level: mediu}
+  act-restul: {key: F, level: greu}
+  act-asap-imediat: {key: G, level: greu}
+  act-playboi-carti: {key: F#, level: greu}
+
+# The lights that run by themselves, by the part of the song (what its name starts with). Quiet on purpose: the rest is yours.
+looks:
+  intro: [{target: act-wash, action: "on", color: "#7a5cff"}, {target: act-heads, action: "on", color: "#43e0ff"}]
+  hook: [{target: act-wash, action: "on", color: "#ff5fb0"}, {target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 5s, duration: 40s, color: "#ffd05a"}]
+  drop: [{target: act-wash, action: "on", color: "#ff5fb0"}, {target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4s, duration: 40s, color: "#43e0ff"}]
+  break: [{target: act-wash, action: color, color: purple}, {target: act-heads, action: "on", color: purple}]
+  other: [{target: act-wash, action: "on", color: "#43e0ff"}, {target: act-heads, action: sweep, from-yaw: -20, to-yaw: 20, period: 8s, duration: 60s, color: "#ff5fb0"}]
+
+# Slots 2 to 7 of the hotbar. Every click is the next variant. Cooldowns keep the rig inside the limits of docs/STAGE-FX.md
+# and flashes far below three a second; a flash without a cooldown of at least 2 s is refused.
+tools:
+  flacari:
+    name: Flacari
+    icon: minecraft:blaze_powder
+    cooldown: 4s
+    variants:
+      - [{target: act-fire, action: fire, style: classic, duration: 0.9s}]
+      - [{target: act-fire, action: fire, style: pink, pattern: alternate, duration: 0.9s}]
+      - [{target: act-sparks, action: fountain, duration: 3s}]
+  fum:
+    name: "Fum CO2"
+    icon: minecraft:wind_charge
+    cooldown: 5s
+    variants:
+      - [{target: act-ice, action: blast, duration: 1.3s}]
+  confetti:
+    name: Confetti
+    icon: minecraft:firework_star
+    cooldown: 9s
+    variants:
+      - [{target: act-paper, action: burst, colors: ["#ffd05a", "#ff5fb0", "#43e0ff"]}]
+      - [{target: act-paper, action: burst, colors: ["#f5f1ea", "#7a5cff", "#ff5fb0"]}]
+  lasere:
+    name: Lasere
+    icon: minecraft:end_rod
+    cooldown: 8s
+    variants:
+      - [{target: act-laser, action: sweep, color: cyan, from-yaw: -25, to-yaw: 25, period: 3s, duration: 6s}]
+      - [{target: act-laser, action: sweep, color: green, from-yaw: 25, to-yaw: -25, period: 3s, duration: 6s}]
+  lumini:
+    name: Lumini
+    icon: minecraft:glowstone_dust
+    cooldown: 3s
+    variants:
+      - [{target: act-wash, action: "on", color: gold}, {target: act-heads, action: color, color: gold}, {target: act-flash, action: flash, time: 0.4s}]
+      - [{target: act-wash, action: "on", color: "#ff5fb0"}, {target: act-heads, action: color, color: "#ff5fb0"}]
+      - [{target: act-wash, action: "on", color: "#43e0ff"}, {target: act-heads, action: color, color: "#43e0ff"}, {target: act-flash, action: flash, time: 0.4s}]
+      - [{target: act-wash, action: "on", color: "#7a5cff"}, {target: act-heads, action: color, color: white}]
+  ecran:
+    name: Ecrane
+    icon: minecraft:painting
+    cooldown: 6s
+    screens:           # slides of docs/SCREENS.md; {name} is the player
+      - {type: pulse, text: "{name}", color: "#ff5fb0"}
+      - {type: text, text: "MAINILE SUS!", color: "#ffd05a"}
+      - {type: pulse, text: "SARITI!", color: "#43e0ff"}
+      - {type: text, text: "{name}\nLIVE", color: "#f5f1ea"}
+poses: [jump, spin, slide, bow]   # slot 8, one after the other
+
+finale: [{target: act-paper, action: burst, colors: ["#ffd05a", "#ff5fb0", "#43e0ff"]}, {target: act-sky, action: launch, shell: chrysanthemum, color: gold}]   # from 4 stars
+
+words:                 # what the host says; {name}, {song}, {score}
+  intro: ["Faceti loc in fata, urca {name}!", "{song}. Sa va aud!"]
+  stars-5: ["{score} din 100! Cine l-a lasat pana acum in public?", "{name}, te sunam noi!"]
+  stars-4: ["{score} din 100! Asta a fost show!", "Aplauze pentru {name}!"]
+  stars-3: ["{score} din 100. Vecinii de la camping au batut din palme!", "Mai vrem, {name}!"]
+  stars-2: ["{score} din 100. Curaj a fost, ritmul vine si el.", "Aplauze pentru {name}!"]
+  stars-1: ["{score} din 100. Scena e intreaga, asta conteaza.", "Aplauze pentru {name}!"]
