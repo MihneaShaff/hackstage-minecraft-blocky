@@ -41,15 +41,17 @@ def beam(b, p, q, width, mat, depth=None, glow=0, extra=0):
     box(b, np.mean([p, q], axis=0), (dist(p, q)+extra, width, depth or width), mat, glow, rot)
 
 
-def save(b, origin, motion, seats='—', limit=150, view=(31, 16)):
+def save(b, origin, motion, seats='—', limit=150, view=(31, 16), bones=1):
     m = b.model
-    assert len(m.bones) == 1 and 0 < m.cube_count() <= limit, (m.name, m.cube_count())
+    assert len(m.bones) == bones and 0 < m.cube_count() <= limit, (m.name, m.cube_count())
+    assert not any(any(part.rotation) for part in m.bones.values())  # rest bounds use cube rotations
     m.mask_seams()
     issues = m.save(HERE / (m.name + '.bbmodel'))
     if issues:
         raise ValueError(issues)
     corners = []
-    for c in b.cubes:
+    cubes = [c for part in m.bones.values() for c in part.cubes]
+    for c in cubes:
         pts = np.array(list(product(*zip(c['frm'], c['to']))))
         corners.extend((pts-c['origin']) @ _rot(c['rotation']).T + c['origin'])
     dims = ' × '.join(f'{v:.3f}' for v in np.ptp(corners, axis=0)/16)
@@ -57,7 +59,7 @@ def save(b, origin, motion, seats='—', limit=150, view=(31, 16)):
     if '--fast' not in sys.argv:
         # Ground the preview figure beside the lowest point of hanging pieces.
         lift = max(0, -min(v[1] for v in corners))
-        for c in b.cubes:
+        for c in cubes:
             for field in ('frm', 'to', 'origin'):
                 c[field] = np.add(c[field], (0, lift, 0))
         m.render(HERE / 'preview' / (m.name+'.png'), yaw=view[0], pitch=view[1],
@@ -142,6 +144,216 @@ def wheel():
             box(b, (0, -25, s*18.5), (5, 5, 2), 'milk', 15, (0, 0, 45))
             box(b, (0, 0, s*17), (10, 10, 4), 'ink', rot=(0, 0, 45))
         save(b, 'hanger', 'upright, yaw 180', '(0, −1.4, ±0.3) east', 60, (42, 9))
+
+
+def lens(b, name, color, lit):
+    # A five-pixel glass dome with a glint. The dark socket stays on the housing.
+    tones = ramp(color)
+    im = Image.new('RGBA', (5, 5))
+    d = ImageDraw.Draw(im)
+    d.ellipse((0, 0, 4, 4), tones[2 if lit else 0])
+    d.ellipse((1, 0, 3, 3), tones[3 if lit else 1])
+    d.line((1, 1, 2, 1), '#fff4d4' if lit else tones[2])
+    if lit:
+        d.point((2, 2), '#fffbea')
+    return b.model.material(name, im)
+
+
+def wheel_panel():
+    b = model('wheel_panel')
+    m = b.model
+    m.paint('steel', 'metal', '8d93a6')
+    m.paint('button', 'metal', 'e62836')
+    m.stripes('awning', 'fabric', [COL['pink'], COL['milk']], 4)
+    # Sunset over the water on the enamel access hatch.
+    im = texture('metal', COL['ocean'], 18, 10)
+    d = ImageDraw.Draw(im)
+    d.ellipse((5, 1, 12, 8), '#ff9b40')
+    d.rectangle((2, 6, 15, 8), '#2651a5')
+    for x, y, w in [(2, 5, 5), (10, 5, 6), (5, 7, 5), (13, 7, 3)]:
+        d.line((x, y, x+w-1, y), '#67ebfa')
+    d.line((6, 3, 11, 3), '#ffda65')
+    m.material('sunset', im)
+    box(b, (0, 1, 0), (22, 2, 14), 'ink')
+    box(b, (0, 2.5, 0), (20, 1, 12), 'gold')
+    box(b, (0, 8, 0), (18, 10, 10), {'north': 'sunset', '*': 'ocean'})
+    box(b, (0, 13, 3), (21, 5, 7), 'violet')
+    box(b, (0, 19, 6), (24, 8, 3), 'ink')
+    # All parts on the tilted deck share its pivot, including the switch row.
+    def deck(x, y, z, size, mat):
+        box(b, (x, 16+y, z), size, mat, rot=(-22.5, 0, 0), origin=(0, 16, 0))
+
+    deck(0, -1.5, 0, (24.5, 3, 14), 'ocean')
+    deck(0, .5, -2, (22, 1, 9), 'steel')
+    deck(-7, 1.5, -3, (7, 1, 6), 'gold')
+    deck(-7, 2.5, -3, (3, 1, 3), 'ink')
+    deck(-7, 4, -3, (5, 2, 5), 'button')
+    for i, x in enumerate((-2, 0, 2)):
+        deck(x, 1.5, -3, (1, 1, 5), 'ink')
+        deck(x, 2.5, -2 if i == 1 else -4, (1, 1, 2), 'milk')
+
+    deck(7, 1.5, -2, (5, 1, 8), 'ink')
+    pivot = (7, 17, -3)
+    lever = b.bone('lever', pivot)
+    for y, size, mat in [(21, (2, 9, 2), 'gold'), (26, (7, 3, 3), 'ink'),
+                         (26, (5, 3.5, 3.5), 'pink')]:
+        box(lever, (7, y, -3), size, mat, rot=(-30, 0, 0), origin=pivot)
+    for name, start, end in [('run', 0, 60), ('stop', 60, 0)]:
+        m.animation(name, .3, 'hold').rotate(lever, {0: (start, 0, 0), .3: (end, 0, 0)})
+
+    for x, name, color in [(9, 'green', '36e68b'), (3.5, 'amber', 'ffb421'), (-2, 'red', 'ff394b')]:
+        key = 'lamp_' + name
+        dim = lens(b, name, color, False)
+        bright = lens(b, name+'_lit', color, True)
+        box(b, (x, 20.25, 4.75), (5, 5, 1), {'north': dim})
+        lamp = b.bone(key, (x, 20.25, 4))
+        box(lamp, (x, 20.25, 4.5), (5, 5, 1), {'north': bright}, 15)
+
+    im = Image.new('RGBA', (7, 7))
+    d = ImageDraw.Draw(im)
+    d.ellipse((0, 0, 6, 6), '#ffedca', '#9eaacc')
+    for x, y in [(0, 3), (1, 1), (3, 0), (5, 1), (6, 3)]:
+        d.point((x, y), '#304673' if x < 5 else '#ed3549')
+    m.material('dial', im)
+    box(b, (-8.5, 20, 4), (7, 7, 1), {'north': 'dial', '*': 'ink'})
+    needle = b.bone('needle', (-8.5, 20, 3.25))
+    box(needle, (-7.5, 20, 3.75), (3, 1, 1), {'north': 'button'})
+    # Talkback mic and a short striped sunshade above the operator's sight line.
+    box(b, (-10, 24.5, 6), (1, 4, 1), 'steel')
+    beam(b, (-10, 26, 6), (-7, 27, 2), 1, 'steel')
+    grille = texture('metal', '78889e', 4, 4)
+    d = ImageDraw.Draw(grille)
+    for y in (1, 3):
+        d.line((1, y, 3, y), '#272142')
+    m.material('grille', grille)
+    box(b, (-7, 27, 1), (3, 3, 4), 'ink', rot=(22.5, 0, 0))
+    box(b, (-7, 27.9, -1), (4, 4, 2), {'north': 'grille', '*': 'steel'}, rot=(22.5, 0, 0))
+    for s in SIDES:
+        box(b, (s*10, 28.5, 8), (2, 13, 2), 'gold')
+    box(b, (0, 34, 3), (26, 2, 14), 'awning')
+    box(b, (0, 32.5, -3), (26, 1, 2), 'gold')
+    save(b, 'desk foot', 'run / stop, 0.3 s', limit=60, view=(-32, 18), bones=6)
+
+
+def wheel_cabinet():
+    b = model('wheel_cabinet')
+    m = b.model
+    sage = '79958b'
+    m.paint('sage', 'metal', sage)
+    m.paint('rubber', 'painted', '343650')
+    m.paint('copper', 'metal', 'da7131')
+    # Two armoured feeds with brass collars, above-ground bends and buried ends.
+    for s in SIDES:
+        box(b, (s*6, 2.5, 3.5), (2, 5, 2), 'sage')
+        box(b, (s*6, .5, 3.5), (3, 1, 3), 'rubber')
+        box(b, (s*4, 4, 0), (4, 2, 4), 'rubber')
+        box(b, (s*4, 2.75, 0), (3, 1, 3), 'gold')
+        beam(b, (s*4, 3, 0), (s*6, 1.5, -5), 2, 'rubber')
+        box(b, (s*6, 1, -5), (3, 2, 3), 'rubber')
+    box(b, (0, 18, 2), (16, 26, 6), 'sage')
+    for s in SIDES:
+        box(b, (s*7.5, 18, -2.5), (1, 26, 3), 'sage')
+        box(b, (0, 18+s*12, -2.5), (14, 2, 3), 'sage')
+    box(b, (0, 31.5, 0), (17, 1, 11), 'sage')
+
+    # Wiring looms on the recessed backplate, porcelain fuses and copper windings.
+    im = texture('painted', '32354b', 14, 22)
+    d = ImageDraw.Draw(im)
+    for i, c in enumerate(('#ff4855', '#ffc649', '#4ceaff')):
+        x = i*2+8
+        d.line([(x, 0), (x, 7), (x-2, 9), (x-2, 17), (x, 19), (x, 21)], c)
+        d.line([(i+1, 1), (i+1, 8+i), (x-3, 8+i), (x-3, 21)], c)
+    m.material('looms', im)
+    box(b, (0, 18, -1), (14, 22, 1), {'north': 'looms'})
+    for x in (-5.5, -2.5, .5, 3.5):
+        box(b, (x, 24, -2.5), (2.5, 6, 2), 'rubber')
+        box(b, (x, 24, -3), (2, 4, 2), 'milk')
+    coil = b.bone('cabinet_coil', (-4, 13, -3))
+    box(b, (-4, 13, -2.5), (3, 9, 2), 'rubber')
+    for y in (10, 12, 14, 16):
+        box(coil, (-4, y, -3), (5, 1, 2), 'copper')
+
+    # Folded metal door. The warning triangle and fried mascot are painted at 1:1.
+    im = texture('metal', sage, 16, 26)
+    d = ImageDraw.Draw(im)
+    dark, yellow = '#25213b', '#ffcf32'
+    d.polygon([(7, 1), (14, 11), (1, 11)], yellow, dark)
+    d.polygon([(8, 3), (6, 7), (8, 7), (7, 10), (10, 6), (8, 6)], dark)
+    for y in (13, 15, 17):
+        d.line((1, y, 3, y), dark)
+    # Tiny ringed planet wearing shades, with a second bolt in its hair.
+    d.ellipse((4, 15, 12, 23), '#9052e6', '#ffecd2')
+    d.line([(2, 22), (4, 22), (10, 20), (14, 18)], yellow)
+    d.rectangle((5, 17, 7, 18), dark)
+    d.rectangle((9, 17, 11, 18), dark)
+    d.point((8, 17), dark)
+    d.line((7, 20, 9, 20), '#ffecd2')
+    d.line([(11, 12), (9, 14), (11, 14), (10, 16)], yellow)
+    m.material('door', im)
+    hinge = (8, 18, -5)
+    box(b, (0, 18, -5), (16, 26, 1), {'north': 'door', '*': 'sage'},
+        rot=(0, -37.5, 0), origin=hinge)
+    box(b, (-6.5, 17, -6), (1, 5, 1), 'rubber', rot=(0, -37.5, 0), origin=hinge)
+    for y in (9, 27):
+        box(b, (8, y, -4.5), (2, 4, 2), 'rubber')
+
+    lamp = b.bone('cabinet_lamp', (-5, 30, -4.5))
+    box(b, (-5, 30, -4.5), (3, 2, 1), 'rubber')
+    box(lamp, (-5, 30, -5), (2, 1, 1), {'north': 'mint_lit'}, 15)
+    im = Image.new('RGBA', (5, 5))
+    d = ImageDraw.Draw(im)
+    d.line([(3, 0), (1, 2), (3, 2), (1, 4)], '#64edff')
+    d.line((2, 1, 2, 3), '#fff4cc')
+    m.material('flash', im)
+    spark = b.bone('cabinet_spark', (-4, 19, -4.5))
+    box(spark, (-4, 19, -4), (5, 5, 1), {'north': 'flash'}, 15)
+    # Park each lit face inside opaque metal between pulses.
+    idle = m.animation('idle', 6)
+    idle.move(coil, {i/10: (0, .15*(i%2), 0) for i in range(61)})
+    on, off = (0, 0, 0), (0, 0, 4)
+    idle.move(lamp, {0: on, 1: on, 1.05: off, 1.35: off, 1.4: on,
+                     4: on, 4.05: off, 4.35: off, 4.4: on, 6: on})
+    idle.move(spark, {0: off, 4: off, 4.05: on, 4.15: on, 4.2: off, 6: off})
+    save(b, 'cabinet foot', 'idle, 6 s', limit=60, view=(-23, 9), bones=4)
+
+
+def wheel_counter():
+    b = model('wheel_counter')
+    m = b.model
+    box(b, (0, 1, 0), (16, 2, 12), 'ink')
+    box(b, (0, 3, 0), (13, 2, 10), 'violet')
+    box(b, (0, 5, 0), (10, 2, 8), 'gold')
+    box(b, (0, 16.5, 0), (6, 21, 6), 'ocean')
+    box(b, (0, 16.5, -3.5), (2, 19, 1), 'ice', 15)
+    for s in SIDES:
+        beam(b, (s*2, 20, 0), (s*12, 28, 0), 2, 'violet')
+    box(b, (0, 26, 0), (11, 2, 8), 'gold')
+    # The glass occupies the entire 32 x 18 inset. Leave all artwork outside it.
+    box(b, (0, 40, 0), (40, 26, 4), 'violet')
+    box(b, (0, 40, -2.25), (34, 20, 1), 'gold')
+    glass = Image.new('RGBA', (32, 18), '#17152f')
+    d = ImageDraw.Draw(glass)
+    d.line([(0, 17), (0, 0), (31, 0)], '#121028')
+    d.line([(1, 17), (31, 17), (31, 1)], '#302653')
+    m.material('glass', glass)
+    box(b, (0, 40, -2.5), (32, 18, 1), {'north': 'glass'})
+    for c in ('ice', 'gold', 'pink'):
+        im = Image.new('RGBA', (3, 3))
+        d = ImageDraw.Draw(im)
+        d.ellipse((0, 0, 2, 2), ramp(COL[c])[3])
+        d.point((1, 1), '#fff9da')
+        m.material('bulb_'+c, im)
+    for s in SIDES:
+        for i in range(-4, 5):
+            if s > 0 and i == 0:
+                continue
+            mat = 'bulb_gold' if i%2 else 'bulb_pink'
+            box(b, (i*4.5, 40+s*11.5, -2.5), (3, 3, 1), {'north': mat}, 15)
+        for i in range(-1, 2):
+            box(b, (18.5*s, 40+i*6, -2.5), (3, 3, 1), {'north': 'bulb_ice'}, 15)
+    box(b, (0, 53, 0), (4, 4, 5), 'gold', rot=(0, 0, 45))
+    box(b, (0, 53, -3), (2, 2, 2), 'pink', 15, (0, 0, 45))
+    save(b, 'post foot', 'fixed', limit=60, view=(13, 7))
 
 
 def car(front):
@@ -671,6 +883,9 @@ def catalogue():
 
 if __name__ == '__main__':
     wheel()
+    wheel_panel()
+    wheel_cabinet()
+    wheel_counter()
     coaster()
     carousel()
     swing()

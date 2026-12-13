@@ -16,7 +16,7 @@ import org.bukkit.entity.Player;
  * up, south, in blocks) from the ride's anchor in {@code zones.yml}. Docs: docs/RIDES.md.
  */
 abstract class Ride {
-    /** A click target at the ride: the entrance, or the rink's inside gate. */
+    /** A click target at the ride: the entrance, the rink's inside gate, the wheel's control desk. No label: null. */
     record Button(String id, Location at, float width, float height, String label) {}
 
     final RidesService service;
@@ -52,6 +52,20 @@ abstract class Ride {
     List<Button> buttons() {
         return List.of(new Button("entrance", at("entrance", 0, 0, -3), 1.6f, 2f,
                 "<gold><bold>" + name.toUpperCase() + "</bold></gold>\n<white>Click dreapta: urca"));
+    }
+
+    /** True for a button that is not a way onto the ride: it also works while the ride is closed. */
+    boolean control(String button) {
+        return false;
+    }
+
+    /** {@code /ne rides start|stop}, for rides with an operator. */
+    String start() {
+        return "<red>" + name + " nu are panou de comanda; doar roata are.";
+    }
+
+    String halt() {
+        return "<red>" + name + " nu are panou de comanda; foloseste /ne rides close " + id + ".";
     }
 
     /** A click on one of the buttons. Returns null when boarded, otherwise the reason (action bar). */
@@ -105,6 +119,11 @@ abstract class Ride {
         scene.add("rides_queue_rails", gate.clone().add(lane.x, 0, lane.z), pose);
         if (id.equals("wheel")) scene.add("rides_ticket_booth", anchor.clone().add(-19, 0, 10), Pose.REST);
         build();
+    }
+
+    /** New model items after BetterModel reloaded. */
+    void refresh() {
+        if (scene != null) scene.refresh();
     }
 
     void undress() {

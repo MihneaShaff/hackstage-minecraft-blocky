@@ -1,12 +1,21 @@
 # Lunapark model placements
 
 Run `python3 models/rides/make.py` with NumPy and Pillow. Use `--fast` to skip PNG renders.
-All pieces use one bone named like the model. The table links to scale previews. Sizes are rotated-cube bounds at rest, rounded to 0.001 blocks.
+Each piece has a root bone named like the model. Only the wheel panel and cabinet have child bones. The table links to scale previews. Sizes are rotated-cube bounds at rest, rounded to 0.001 blocks.
 A is the ride anchor from [the installation table](../../docs/RIDES.md). Coordinates are east, up, south. Default BetterModel yaw 180 preserves these axes. An authored north-facing vehicle takes its actual Bukkit yaw. Rotations below are right-handed in world space, applied about the model origin. Keep passenger displays invisible and synchronize their interpolation with the visuals.
 
 ## Wheel · 22 visual bodies + up to 40 occupied mounts
 
 H = A + (0, 22.5, 0). Rotate only the rim. Use the same fractional steps (including base) as FerrisWheel. For gondola i, a = 1.5π + 2π(i − steps)/20. The hanger is H + 19(cos a, sin a, 0). Keep the cabin level, never inherit rim roll. The two hips face yaw −90. The unsuffixed cabin is pink. Alternate it with gold, ice and violet. Bottom hips are at world Y 82.1. Do not run NibiruProps' old wheel model, seats or swap concurrently. Reuse its saved originals or unswap before changing owner.
+
+### Wheel station · 3 additional trackers, 11 bones and one text display
+
+All three stand on Y 0 and face north (−Z) at yaw 180. Suggested positions in blocks relative to A are **panel (−6, 0, −6.5)**, **cabinet (−8, 0, −6.5)** and **counter (+6.5, 0, −6.5)**. These sit north of the platform rails at Z −4.875 and outside the arch span (X ±4.75). Keep the central queue at Z −6, boarding at (0, 0, −2) and the exit at (+3, 0, −2) clear. Allow a block in front of the cabinet for its open door.
+
+- **rides_wheel_panel** has a 1.53-block-wide sloping desk, indicators at +1.266 and a striped shade reaching +2.188. The `lever` pivots at (7, 17, −3) in sixteenths. Its authored tilt is −30° at stop and +30° at run. Apply **local X offsets 0° / +60°** or play the matching `stop` / `run` clip (0.3 s, hold last pose, replace the previous clip). Drive `needle` around local Z from 0° at zero speed through +90° at half speed to +180° at full speed.
+- **Lamp state** uses `lamp_green`, `lamp_amber` and `lamp_red` from left to right as seen from the north. Each child is just the lit lens. Show it for on, hide it to expose the dark lens on the root. All three are visible in the file for inspection. Set visibility at spawn and on state changes.
+- **rides_wheel_cabinet** has a fixed door open 37.5°. Loop `idle` (6 s) to vibrate `cabinet_coil`, blink `cabinet_lamp` twice and flash `cabinet_spark` once. The preview shows the spark.
+- **rides_wheel_counter** is static, with 23 lit bulbs. The unobstructed screen is **2 × 1.125 blocks**, centred at **(0, 2.5, −0.1875)**, normal **(0, 0, −1)**. In model units it spans X −16…16, Y 31…49 at Z −3. Centre the countdown glyphs at (0, 2.5, −0.203125) in blocks, 1/64 block in front of the glass. Use a fixed north-facing text display with a transparent background.
 
 ## Reversible replacements
 
@@ -65,6 +74,9 @@ Budget counts visible model bones, excluding existing UI labels and interaction 
 | [rides_wheel_gondola_gold](preview/rides_wheel_gondola_gold.png) | hanger | upright, yaw 180 | (0, −1.4, ±0.3) east | 2.500 × 2.817 × 2.438 | 23 |
 | [rides_wheel_gondola_ice](preview/rides_wheel_gondola_ice.png) | hanger | upright, yaw 180 | (0, −1.4, ±0.3) east | 2.500 × 2.817 × 2.438 | 23 |
 | [rides_wheel_gondola_violet](preview/rides_wheel_gondola_violet.png) | hanger | upright, yaw 180 | (0, −1.4, ±0.3) east | 2.500 × 2.817 × 2.438 | 23 |
+| [rides_wheel_panel](preview/rides_wheel_panel.png) | desk foot | run / stop, 0.3 s | — | 1.625 × 2.188 × 1.243 | 36 |
+| [rides_wheel_cabinet](preview/rides_wheel_cabinet.png) | cabinet foot | idle, 6 s | — | 1.094 × 2.000 × 1.301 | 39 |
+| [rides_wheel_counter](preview/rides_wheel_counter.png) | post foot | fixed | — | 2.500 × 3.489 × 0.750 | 36 |
 | [rides_coaster_car_front](preview/rides_coaster_car_front.png) | P | track frame | (±0.28, 0.55, 0) | 1.750 × 1.375 × 1.656 | 33 |
 | [rides_coaster_car](preview/rides_coaster_car.png) | P | track frame | (±0.28, 0.55, 0) | 1.750 × 1.375 × 1.406 | 27 |
 | [rides_track_segment](preview/rides_track_segment.png) | rail midpoint | −Z along chord | — | 1.562 × 0.656 × 1.000 | 5 |

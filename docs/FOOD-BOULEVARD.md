@@ -2,7 +2,7 @@
 
 Ten caricature fast-food restaurants. You order on a kiosk, pay with points, put a number on any free table, and a waiter walks out of the kitchen with your tray. Plugin: [plugins/nibiru-food](../plugins/nibiru-food), core module `food10`. The houses, interiors and models come from the boulevard builder (`gen/resort/food`, `models/food10`, `layouts/food.json`).
 
-![The ordering page](img/food10/menu.jpg)
+![The ordering page, in its dialog version (Pizza Hat, special of the day first)](img/food10/menu.jpg)
 
 ## What a player does
 
@@ -16,11 +16,17 @@ Ten caricature fast-food restaurants. You order on a kiosk, pay with points, put
 
 ![Served on the roof](img/food10/roof.jpg)
 
+![Served inside, at a booth](img/food10/inside.jpg)
+
+![Locator 57 on a terrace table, the waiter on the way](img/food10/terrace.jpg)
+
 Two friends can share a table: each seat has its own tray and its own number.
 
 The action bar shows the order all the time, the screen in the restaurant shows every number ("GATA 42").
 
-**To go:** don't put the number down. When the order is ready, click the pass, the number stand or a member of staff to get everything in your hand.
+**To go:** don't put the number down. When the order is ready, click a member of staff (or the number stand) to get everything in your hand.
+
+Every action starts at something you can see: a kiosk, the number stand, a table, a chair or a member of staff. There are no invisible click spots (since 0.1.1).
 
 | If | Then |
 |---|---|
@@ -98,7 +104,7 @@ restaurants:
 |---|---|
 | `<id>.kiosk.N` | where the customer stands, yaw towards the kiosk. The kiosk is the nearest `food_kiosk*` model within 2.6 blocks, otherwise the block right ahead |
 | `<id>.locators` | in front of the number stand (nearest `food_numbers` model). Without it the number comes straight into the hand |
-| `<id>.pass` | where trays are picked up, on the floor or on the counter |
+| `<id>.pass` | where waiters pick trays up, on the floor or on the counter (players can't click it: take-away goes through staff) |
 | `<id>.screen` | optional: the middle of the order screen and where it looks. Otherwise it floats over the pass |
 | `<id>.staff.N` | where each member of staff waits |
 | `<id>.door` | outside the entrance: guests come and go here |
@@ -121,7 +127,7 @@ restaurants:
 ## Install
 
 1. `cd plugins/nibiru-food && ./gradlew build`: `build/libs/NibiruFood-<version>.jar` (the repo's `layouts/food.json` is inside; a `food.json` in the module folder wins over it).
-2. Needs NibiruCore 0.4.6. Uses NibiruEvents (points), NibiruUI (menus) and BetterModel (models) when they are there.
+2. Needs NibiruCore 0.5.0. Uses NibiruEvents (points), NibiruUI (menus) and BetterModel (models) when they are there.
 3. Copy `models/food10/*.bbmodel` into BetterModel's `models`. The sprites and menu cards are in the jar.
 4. Restart, `/nebuniru pack build`, put the new sha1 in the core config, `/nebuniru reload`.
 5. `/nebuniru food10 check` has to end with `Probleme: 0`.

@@ -105,7 +105,37 @@ The `silentdisco` zone sits on NibiruCore's silent disco floor (glass ring of ra
 
 ## Zones in the default file
 
-The entrance, Arena A, stand-up, Food Corner, Beer Garden, Hype Play, Lunapark, the beach, Space Theatre, the Planets and the sports courts. It also has the five brand corners (a promoter NPC each, see [ACTIVATIONS.md](ACTIVATIONS.md)) and the silent disco (below).
+The default file has 104 NPCs in 38 ordinary areas, plus 13 customers in the separate `food-row` overlay. Each has a visible name and three or four click replies. The original areas include the entrance, Arena A, stand-up, Food Corner, Beer Garden, Hype Play, Silent Disco, Lunapark, the beach, Space Theatre, Planets, sports and the five [brand corners](ACTIVATIONS.md).
+
+### Ambient cast added on 2026-12-13
+
+The 21 new areas add 42 people. Each pair has a short exchange. They are seen from 36 blocks (`view-distance`) and start their scene when a player comes within 14 blocks (`trigger: {radius: 14}`). They have no intro or game action. Each of the five older brand corners also gains a spectator, bringing the addition to **47 people**. The first click line doubles as a nearby greeting. References to dawn, the programme, the wheel and food are scripted. The dialogue system does not query the clock or the running show.
+
+| Area | New NPCs / new scenes | Cast and scene IDs |
+|---|---:|---|
+| North beach | 6 / 3 | Doru and Mira build a castle (`nord-castel`). Vera and Gelu wave at the wheel (`nord-terasa`). Mimi and Vivi take a fish portrait (`nord-ponton`). |
+| West beach | 4 / 2 | Sandu and Lili spot a runaway float (`vest-foisor`). Nea Fir Intins and Ica catch a slipper (`vest-ponton`). |
+| Southwest and west of the boulevard | 4 / 2 | DJ Sambure and Costel take requests (`sud-vest-radio`). Nelu and Maricica haggle over boiled corn (`sud-porumb`). |
+| South beach | 4 / 2 | Titi and Dora argue about sunscreen (`sud-umbra`). Bibi and Nicu juggle summer snacks (`sud-bar`). |
+| East beach by the plaza | 2 / 1 | DJ Felie and Ina mix a citrus request (`est-radio`). |
+| Food boulevard | 6 / 3 | Gica and Ana order a small bite (`bulevard-foame`). Radu and Didi review lunch (`bulevard-critic`). Tavi and Lia look for the right striped towel (`bulevard-livrare`). |
+| Shop forecourt | 2 / 1 | Iris frames a selfie while Dad holds both bags (`shop-poze`). |
+| Brand plaza | 6 / 3 | Pufi and Beni bank a bubble (`plaza-bule`). Dan and Lulu open an eMagie parcel (`plaza-colete`). Nina and Oana photograph fruit (`plaza-poze`). |
+| Skatepark | 4 / 2 | Dinu and Oana applaud a turn (`tribuna-skate`). Ion and Nela time a jump (`tribuna-sud`). Both pairs stand on the east terraces. |
+| Zipline tower | 2 / 1 | Bia tries to persuade Vali to go up (`turn-curaj`). They stay east of the stairs. |
+| Big Top | 2 / 1 | Teo and his mother count hoops east of the mast (`circ-public`). |
+| Original stands | 5 / 0 | Suciu, Fina, Riri, Puiu and Marcel answer the existing hosts in `corner-bulbuc`, `corner-transilvampira`, `corner-emagie`, `corner-ladita` and `corner-opa`. They use the outer edge of the crowd rectangle. |
+
+The old beach, dome, sports courts and burger queue also have reply beats. The two lifeguards use a flute note as a whistle. The overlay file `venue-staff.yml` adds dialogue to the dome host, comedy club cast and trampoline spectator, keeping their original homes and registration.
+
+**Fixed before going live (06:20).** The first version of these 21 areas had no `trigger`, and `LifeSpec` never starts an area without a radius or a zone, so they would have stood still. Each now has `trigger: {radius: 14}`, and `tools/validate_life.py` fails on any area without a trigger. Seen on the test server, a copy of the live map:
+
+| | |
+|---|---|
+| ![Doru and Mira at the sand castle](img/resort/life_castel.jpg) | ![Gica and Ana on the food boulevard](img/resort/life_foame.jpg) |
+| ![Pufi and Beni at the brand plaza](img/resort/life_bule.jpg) | ![Dana on the skate stands](img/resort/life_skate.jpg) |
+
+Run `python3 tools/validate_life.py` with PyYAML installed, then `python3 tools/check_texts.py`. The first checks the default cast and the three edited staff sections, including duplicate keys, selectors, skin files, bubble length, repeated lines, home spacing and courier conflicts. It compares new placements with layout points, models, activity boxes and clear strips surveyed in the generators. Revisit those strips when the coast or buildings change. After merging both YAML files with server overrides, use `/ne life check` with the overlays active. In the client check the west lookout roof, seated pair on the sand, sightlines from the skate seats and the two eMagie locations.
 
 ## Placement and movement
 
@@ -117,7 +147,7 @@ Write `path: [[5, 0, 18]]` for a single waypoint. Each triple is right, up and f
 
 ## Cast audit
 
-The audit compared all 51 original homes against the generated site using the shipped anchors and fallback coordinates. The original scenes used gestures and jumps without walking routes. The revised file has 49 actors and five short patrols. Six more staff appear with the [central](CENTRAL-STAGE.md) and [VIP](VIP.md) overlays, including two walking bartenders. Run the live check for local anchor overrides and subsequent builds.
+The audit compared all 51 original homes against the generated site using the shipped anchors and fallback coordinates. The original scenes used gestures and jumps without walking routes. That revision had 49 actors and five short patrols, before Silent Disco and the ambient expansion. Six more staff appear with the [central](CENTRAL-STAGE.md) and [VIP](VIP.md) overlays, including two walking bartenders. Run the live check for local anchor overrides and subsequent builds.
 
 | Area | Finding and change |
 |---|---|

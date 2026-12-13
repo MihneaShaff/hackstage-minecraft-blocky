@@ -168,6 +168,22 @@ class BoardTest {
         assertTrue(b.z > rail[1][2]);
     }
 
+    /** As in the game: W held, SPACE held for half a second, let go somewhere before the rail. */
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(doubles = {.5, 1, 2, 3})
+    void fullOllieOntoTheFlatRail(double before) {
+        var rail = PARK.rails.stream().filter(r -> r.name().equals("flat_161")).findFirst().orElseThrow().points();
+        Board b = at(rail[0][0], rail[0][2] - 12, 0);
+        double pop = rail[0][2] - before;
+        boolean[] released = {false};
+        var e = ride(b, 4, 20, (t, r) -> {
+            if (r.mode == Mode.GRIND) return keys(false, false, r.balance > 0, r.balance < 0, false);
+            if (released[0] || r.z >= pop) { released[0] = true; return Controls.NONE; }
+            return keys(true, false, false, false, r.z > pop - 3.5);
+        });
+        assertTrue(has(e, Happening.GRIND), before + " m before: " + e);
+    }
+
     @Test
     void unfinishedFlipIsABail() {
         Board b = at(120, 209.5, -90);
