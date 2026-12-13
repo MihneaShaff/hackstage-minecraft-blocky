@@ -6,6 +6,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 09:54 — README: the two tour pictures are visible, the screenshot gallery is easier to find
+- The menu and DJ desk pictures in the judges' tour are no longer hidden in a spoiler.
+- The 83 screenshots and 8 GIFs now have their own heading, "Check out the screenshots here", with a short list of what they show and a clear "Click here to open" button.
 ### 09:50 — The server address is back at the top of the README
 - The first line of the README again says where to play: `hackstage.shaff.dev`, Minecraft Java 26.3 or newer.
 ### 09:45 — A shared guide for building new resort experiences

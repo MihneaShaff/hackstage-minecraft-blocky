@@ -35,14 +35,10 @@ At Hackstage.ai we built **NEBUNIRU**, a Minecraft Java server inspired by the N
 | **3. Play Arena A** | Spend points with `/scena`. Choose guitar, microphone or the DJ desk and pick one of nine songs. | A backstage queue, playable instruments, a crowd that cheers, player-controlled effects and a daily leaderboard. |
 | **4. Spend your points** | Visit `/magazin`, try on merch and spin the 3D wheel. Check `/inventar` or open the companion wheel with `/ne site`. | Two reward experiences. People nearby can watch the shop wheel spin. The website keeps a personal prize history. |
 
-<details><summary><b>Screenshots: the menus and the DJ desk</b></summary>
-
 <p align="center">
 <img src="minecraft/docs/img/menus/warp.jpg" width="49%" alt="The illustrated destination menu">
 <img src="minecraft/docs/img/programme/yourshow-dj.jpg" width="49%" alt="A player controlling the main stage from the DJ desk">
 </p>
-
-</details>
 
 The shop and web wheel use **demo rewards**. Ticket discounts, VIP access and merchandise are examples for a future campaign. A partner would agree the prizes and redemption process before launch. The [web demo](minecraft/web/README.md) also works without a Minecraft session.
 
@@ -58,7 +54,11 @@ The shop and web wheel use **demo rewards**. Ticket discounts, VIP access and me
 
 **Latest playtest changes.** We added illustrated menu cards for food, shopping, skating, deliveries and the programme. In [Your Show](minecraft/docs/YOUR-SHOW.md) (NibiruEvents 0.8.1), the DJ can see over the console, the scoreboard opens after the player leaves the stage, and the screens return to their playlists when the act ends. See the [build log](TIMELINE.md) for what we deployed and which activities still need live testing.
 
-<details><summary><b>In-game screenshots</b></summary>
+## Check out the screenshots here
+
+**83 in-game screenshots and 8 GIFs** of the whole resort: gates, beaches, food, the shop, the brand plaza, eMagie deliveries, the skatepark, the Lunapark, the ziplines, the circus, the stages and the menus.
+
+<details><summary><b>▶ Click here to open all 83 screenshots and 8 GIFs</b></summary>
 
 <p><i>Captured in game on a copy of the live map, 2026-12-13. GIFs are time-lapses. Captions: <a href="minecraft/docs/img/showcase/README.md">minecraft/docs/img/showcase/README.md</a>.</i></p>
 
