@@ -34,6 +34,7 @@ import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.fixture.model.FixtureModels;
 import ro.nibiru.events.grounds.Limit;
 import ro.nibiru.events.util.EventClock;
+import ro.nibiru.events.life.Duty;
 import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
@@ -83,25 +84,27 @@ public final class Fair implements Listener {
             return Math.min(.4, player.getPing()/1000.0 + .1);
         }
 
-        void click(Player p) {
+        /** The stall keeper was clicked (or the playing player clicked the counter). True when a round started. */
+        boolean click(Player p) {
             if (player == p) {
                 act();
-                return;
+                return false;
             }
-            if (p.getGameMode() == GameMode.SPECTATOR) return;
+            if (p.getGameMode() == GameMode.SPECTATOR) return false;
             if (player != null) {
                 p.sendActionBar(Text.mm("<gold>Acum joaca "+Text.escape(player.getName())+". Urmezi tu!</gold>"));
-                return;
+                return false;
             }
-            if (booths.stream().anyMatch(b -> b.player == p)) return;
+            if (booths.stream().anyMatch(b -> b.player == p)) return false;
             if (p.getLocation().distanceSquared(play) > 25) {
-                p.sendActionBar(Text.mm("<gold>Vino mai aproape.</gold>"));
-                return;
+                p.sendActionBar(Text.mm("<gold>Vino mai aproape de joc.</gold>"));
+                return false;
             }
             player = p;
             start = EventClock.now();
             swung = start;
             begin();
+            return true;
         }
 
         /** A click of the player who is playing. One click can arrive twice (as a swing and on the button). */
@@ -207,6 +210,10 @@ public final class Fair implements Listener {
             limits = new Limit(new File(plugin.getDataFolder(),"data/fair/limits.yml"),zone);
             booths.add(new Balloons(this,section("balloons")));
             booths.add(new Striker(this,section("striker")));
+            // The stall keepers (life.yml, operators: op-fair-balloons, op-fair-striker) start a round.
+            for (Booth b : booths)
+                plugin.life().duty("op-fair-"+b.id,"*",Duty.of(b::click).when(() -> !boards.isEmpty())
+                        .label(() -> "<b><yellow>"+b.settings.getString("title","")+"</yellow></b>\n<white>Click dreapta: joaca"));
         } catch (Exception e) {
             booths.clear();
             plugin.getLogger().log(Level.WARNING,"Jocurile de langa tiroliana nu au pornit",e);
@@ -280,7 +287,10 @@ public final class Fair implements Listener {
         if (e.getHand() != EquipmentSlot.HAND) return;
         for (Booth b : booths) if (e.getRightClicked().equals(b.button)) {
             e.setCancelled(true);
-            b.click(e.getPlayer());
+            // The counter only takes the shots of the round; a round starts at the stall keeper.
+            if (b.player == e.getPlayer()) b.act();
+            else if (b.player == null) e.getPlayer().sendActionBar(Text.mm("<gold>Vorbeste cu omul de la taraba ca sa incepi.</gold>"));
+            else b.click(e.getPlayer());
             return;
         }
     }

@@ -95,6 +95,8 @@ public final class LifeService implements Listener {
         final Map<String, Route> routes = new HashMap<>();
         final Map<UUID, Long> greeting = new HashMap<>();
         final Map<String, Float> facing = new HashMap<>();
+        final Map<String, TextDisplay> labels = new HashMap<>();
+        final Map<String, Integer> talkNext = new HashMap<>();
         Location center;
         double sceneStart;
         double lastSceneTime = -1;
@@ -124,6 +126,50 @@ public final class LifeService implements Listener {
     // ------------------------------------------------------------------ load / save
 
     private final Set<String> venueAreas = new HashSet<>();
+    /** Operator areas ({@code operators:} in life.yml, else the copy in the jar) and what their NPCs do. */
+    private final Set<String> operatorAreas = new HashSet<>();
+    private final Map<String, Duty> duties = new HashMap<>();
+    private final Set<String> warnedHomes = new HashSet<>();
+
+    public boolean isOperator(String id) { return operatorAreas.contains(id); }
+
+    /**
+     * Makes an NPC of an area do something when clicked. {@code npc} is an id, {@code prefix*} or {@code *}. Kept
+     * across reloads of life.yml; the system that owns the action calls this again when it reloads.
+     */
+    public void duty(String area, String npc, Duty duty) {
+        duties.put(area + "/" + npc, duty);
+    }
+
+    Duty dutyOf(String area, String npc) {
+        Duty exact = duties.get(area + "/" + npc);
+        if (exact != null) return exact;
+        for (var e : duties.entrySet()) if (Duty.covers(e.getKey(), area, npc)) return e.getValue();
+        return null;
+    }
+
+    /** False while a duty of the area says its system is not there (no ride, overlay not built...). */
+    private boolean present(String area) {
+        for (var e : duties.entrySet())
+            if (e.getKey().startsWith(area + "/") && !e.getValue().present().getAsBoolean()) return false;
+        return true;
+    }
+
+    /** The shipped copy of an operator, for {@code /ne life place} on a server whose life.yml has none yet. */
+    public Optional<ConfigurationSection> shippedOperator(String id) {
+        return Optional.ofNullable(shippedOperators().getConfigurationSection(id));
+    }
+
+    private ConfigurationSection shippedOperators() {
+        var in = plugin.getResource("life.yml");
+        if (in == null) return new YamlConfiguration();
+        try (var reader = new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)) {
+            var section = YamlConfiguration.loadConfiguration(reader).getConfigurationSection("operators");
+            return section == null ? new YamlConfiguration() : section;
+        } catch (IOException e) {
+            return new YamlConfiguration();
+        }
+    }
 
     public boolean isVenue(String id) { return venueAreas.contains(id); }
 
@@ -163,12 +209,30 @@ public final class LifeService implements Listener {
                 }
             }
         }
+        operatorAreas.clear();
+        // New operators ship in the jar: a server copy of life.yml is never overwritten, so the ones it lacks come from there.
+        ConfigurationSection own = yaml.getConfigurationSection("operators");
+        ConfigurationSection shipped = shippedOperators();
+        Set<String> ids = new java.util.LinkedHashSet<>(shipped.getKeys(false));
+        if (own != null) ids.addAll(own.getKeys(false));
+        for (String id : ids) {
+            ConfigurationSection section = own != null && own.isConfigurationSection(id)
+                    ? own.getConfigurationSection(id) : shipped.getConfigurationSection(id);
+            if (section == null || section.getBoolean("off", false) || areas.containsKey(id)) continue;
+            try {
+                areas.put(id, LifeSpec.area(id, section));
+                live.put(id, new Live());
+                operatorAreas.add(id);
+            } catch (RuntimeException e) {
+                logger.severe("Operatorul '" + id + "' din life.yml e invalid: " + e.getMessage());
+            }
+        }
         if (this.seenFile == null || !this.seenFile.equals(seenFile)) {
             this.seenFile = seenFile;
             loadSeen();
         }
         int npcs = areas.values().stream().mapToInt(a -> a.npcs().size()).sum();
-        logger.info("Zone vii: " + areas.size() + " (NPC-uri: " + npcs + ")");
+        logger.info("Zone vii: " + areas.size() + " (NPC-uri: " + npcs + ", operatori: " + operatorAreas.size() + ")");
     }
 
     private void loadSeen() {
@@ -273,6 +337,7 @@ public final class LifeService implements Listener {
                 if (ticks % 10 == 0) {
                     proximityIntro(area, state);
                     lookAround(area, state);
+                    labels(area, state);
                 }
             }
             state.bubbles.values().removeIf(b -> b.update(ticks));
@@ -299,7 +364,8 @@ public final class LifeService implements Listener {
         if (center.isEmpty()) {
             return;
         }
-        boolean wanted = Props.anyPlayerNear(center.get(), area.viewDistance()) && Props.loaded(center.get());
+        boolean wanted = Props.anyPlayerNear(center.get(), area.viewDistance()) && Props.loaded(center.get())
+                && present(area.id());
         if (wanted) {
             if (!state.spawned) {
                 state.center = center.get();
@@ -323,6 +389,12 @@ public final class LifeService implements Listener {
                 try {
                     Walkable.near(Frames.offset(state.center, spec.offset()), at -> state.npcs.values().stream()
                             .noneMatch(other -> other.getLocation().distanceSquared(at) < .81)).ifPresent(at -> {
+                        Location home = Frames.offset(state.center, spec.offset());
+                        if (operatorAreas.contains(area.id()) && at.distanceSquared(home) > .01
+                                && warnedHomes.add(area.id() + "/" + spec.id()))
+                            logger.warning("Operatorul " + area.id() + "/" + spec.id() + " nu incape la " + home.getBlockX() + " "
+                                    + home.getBlockY() + " " + home.getBlockZ() + ", sta la " + at.getBlockX() + " " + at.getBlockY()
+                                    + " " + at.getBlockZ() + ". Muta-l cu /ne life place.");
                         Mannequin npc = spawn(spec, state.center, at, state.local);
                         if ("seated".equals(spec.pose())) {
                             var chair = at.getWorld().spawn(npc.getLocation(), org.bukkit.entity.ArmorStand.class, a -> {
@@ -493,6 +565,9 @@ public final class LifeService implements Listener {
         state.greeting.clear();
         state.bubbles.values().forEach(b -> b.display.remove());
         state.bubbles.clear();
+        state.labels.values().forEach(Entity::remove);
+        state.labels.clear();
+        state.talkNext.clear();
         state.spawned = false;
     }
 
@@ -594,7 +669,11 @@ public final class LifeService implements Listener {
             return;
         }
         Location at = npc.getLocation();
-        at.setY(BubbleLayout.bottom(at.getX(), at.getY(), at.getZ(),
+        // Above an operator's label, when it has one.
+        int rows = state.labels.entrySet().stream().filter(e -> e.getValue().isValid() && npc.equals(state.npcs.get(e.getKey())))
+                .mapToInt(e -> Duty.rows(MiniMessage.miniMessage().serialize(e.getValue().text()))).findFirst().orElse(0);
+        double lift = rows == 0 ? 0 : LABEL_UP + rows * LABEL_ROW + .08 - 2.62;
+        at.setY(lift + BubbleLayout.bottom(at.getX(), at.getY(), at.getZ(),
                 state.bubbles.values().stream().map(Bubble::spot).toList()));
         TextDisplay bubble = at.getWorld().spawn(at, TextDisplay.class, d -> {
             d.setVisibleByDefault(false);
@@ -734,7 +813,7 @@ public final class LifeService implements Listener {
             UUID id = npc.getUniqueId();
             if (guest.isPresent() && !spec.talk().isEmpty() && !state.bubbles.containsKey(id)
                     && ticks >= state.greeting.getOrDefault(id, 0L)) {
-                say(state, npc, spec.talk().getFirst());
+                say(state, npc, operatorAreas.contains(area.id()) ? nextTalk(state, key, spec) : spec.talk().getFirst());
                 state.greeting.put(id, ticks + 600);
             }
         });
@@ -850,6 +929,11 @@ public final class LifeService implements Listener {
             Live state = live.get(entry.getKey());
             for (Map.Entry<String, Mannequin> n : state.npcs.entrySet()) {
                 if (n.getValue().equals(npc)) {
+                    Duty duty = dutyOf(entry.getKey(), n.getKey());
+                    if (duty != null) {
+                        operate(event.getPlayer(), entry.getValue(), state, n.getKey(), npc, duty);
+                        return;
+                    }
                     List<String> talk = entry.getValue().npcs().get(n.getKey()).talk();
                     if (!talk.isEmpty()) {
                         String line = talk.get(ThreadLocalRandom.current().nextInt(talk.size()));
@@ -868,6 +952,79 @@ public final class LifeService implements Listener {
     public boolean is(Entity npc, String areaId) {
         Live state = live.get(areaId);
         return state != null && npc instanceof Mannequin m && state.npcs.containsValue(m);
+    }
+
+    // ------------------------------------------------------------------ operators
+
+    static final double LABEL_UP = 2.5, LABEL_ROW = .2;
+
+    /** A click on an NPC with a duty: it turns to the player, runs the action and says the start or closed line. */
+    private void operate(Player player, LifeSpec.Area area, Live state, String id, Mannequin npc, Duty duty) {
+        if (player.getGameMode() == GameMode.SPECTATOR) return;
+        if (player.getWorld() != npc.getWorld() || player.getLocation().distanceSquared(npc.getLocation()) > 36) {
+            player.sendActionBar(Text.mm("<gold>Vino mai aproape.</gold>"));
+            return;
+        }
+        Location turned = Frames.lookingAt(npc.getEyeLocation(), player.getEyeLocation());
+        npc.setRotation(turned.getYaw(), Math.clamp(turned.getPitch(), -30f, 30f));
+        npc.swingMainHand();
+        boolean open = duty.open().getAsBoolean();
+        boolean started;
+        try {
+            started = duty.use().test(player);
+        } catch (RuntimeException e) {
+            logger.log(Level.WARNING, "Operator " + area.id() + "/" + id, e);
+            started = false;
+        }
+        String line = duty.line(open, started, area.npcs().get(id));
+        if (!line.isEmpty()) say(state, npc, line);
+        state.greeting.put(npc.getUniqueId(), ticks + 600);
+        analytics.track("npc.operator", player.getUniqueId(), Map.of("zona", area.id(), "npc", id,
+                "pornit", String.valueOf(open && started)));
+    }
+
+    private static String nextTalk(Live state, String id, LifeSpec.Npc spec) {
+        int i = state.talkNext.merge(id, 1, Integer::sum) - 1;
+        return spec.talk().get(Math.floorMod(i, spec.talk().size()));
+    }
+
+    /** Keeps the label of each operator over its head, with the text its system gives right now. */
+    private void labels(LifeSpec.Area area, Live state) {
+        if (!operatorAreas.contains(area.id()) && duties.keySet().stream().noneMatch(k -> k.startsWith(area.id() + "/"))) return;
+        for (var entry : state.npcs.entrySet()) {
+            Duty duty = dutyOf(area.id(), entry.getKey());
+            String text = duty == null ? null : duty.label().get();
+            TextDisplay label = state.labels.get(entry.getKey());
+            Mannequin npc = entry.getValue();
+            if (text == null || text.isBlank() || !npc.isValid()) {
+                if (label != null) label.remove();
+                state.labels.remove(entry.getKey());
+                continue;
+            }
+            Location at = npc.getLocation().add(0, LABEL_UP, 0);
+            at.setPitch(0);
+            if (label == null || !label.isValid()) {
+                label = at.getWorld().spawn(at, TextDisplay.class, d -> {
+                    d.setVisibleByDefault(false);
+                    d.setBillboard(Display.Billboard.VERTICAL);
+                    d.setBrightness(new Display.Brightness(15, 15));
+                    d.setShadowed(true);
+                    d.setLineWidth(200);
+                    d.setBackgroundColor(Color.fromARGB(150, 18, 10, 31));
+                    var transform = d.getTransformation();
+                    transform.getScale().set(LABEL_ROW / .25f);
+                    d.setTransformation(transform);
+                    d.setViewRange(.5f);
+                    Props.tag(d, OWNER);
+                });
+                state.labels.put(entry.getKey(), label);
+            } else if (label.getLocation().distanceSquared(at) > .0025) {
+                label.teleport(at);
+            }
+            var component = Text.mm(text);
+            if (!component.equals(label.text())) label.text(component);
+            Props.audience(plugin, label, Props.playersNear(at, area.viewDistance()));
+        }
     }
 
     // ------------------------------------------------------------------ info (commands)

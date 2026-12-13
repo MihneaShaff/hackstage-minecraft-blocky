@@ -19,7 +19,7 @@ The real festival has corners for partner brands. We may not use their names or 
 The names are proposals and the organizers decide the final ones. Change live labels in `brands.yml`. To rename printed artwork, edit the generator below and rebuild the art and models. Logos are our own drawings (`screens/brands/<id>.png`), never the real ones.
 
 Each corner has:
-- the stand: a prop, a sign, and the click area;
+- the stand: a prop, a sign, and the click area (only where no promoter stands: the corner promoters of `life.yml` run the game, see [ZONE-LIFE.md](ZONE-LIFE.md#operators-npcs-that-do-the-action));
 - a promoter NPC ([ZONE-LIFE.md](ZONE-LIFE.md));
 - a small LED screen ([SCREENS.md](SCREENS.md)).
 
@@ -46,7 +46,7 @@ To regenerate, run `python tools/make_brand_art.py` and then `python models/fest
 ## How a play goes
 
 1. The stand appears when a player is within 48 blocks: a sign with the brand, the game and the points, plus the prop.
-2. **Clicking the stand** starts the game for that player. Private game controls appear for the player. Others see the booth effects and get a busy message if they click.
+2. **Clicking the promoter** (Bianca Bulbuc, Contele Dobanda, Curierul Magic, Lidia Ladita, Olga OPA!) starts the game for that player; a stand without a promoter in `life.yml` still takes the click itself. Private game controls appear for the player. Others see the booth effects and get a busy message if they click.
 3. The game reports a score from 0 to 1 and the player gets `points × score`, at least 1 point for a positive result.
 4. Moving more than 12 blocks away, or leaving the server, ends the game with 0.
 5. A finished game with a score above 0 also counts for campaigns: `INTERACT`, target = activation id ([BRANDS-CAMPAIGNS.md](BRANDS-CAMPAIGNS.md)).

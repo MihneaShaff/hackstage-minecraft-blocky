@@ -41,7 +41,7 @@ for everybody. When you leave the park the board goes back by itself.
 
 ### The shop
 
-Click Bogdan or his counter, or type `/skate`. Seven boards, a helmet and pads, paid with resort points, plus the free board. What you buy
+Click Bogdan (he turns to you and says a line), or type `/skate`. The counter has no invisible click box any more. Seven boards, a helmet and pads, paid with resort points, plus the free board. What you buy
 stays yours and shows in `/inventar`. Helmet: you get up faster after a fall (0.85 s instead of 1.3 s). Pads: you survive harder landings.
 Boards only change the look.
 

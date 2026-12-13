@@ -13,7 +13,7 @@ Follow the [venue installation steps](CENTRAL-STAGE.md). Empty the old bar barre
 - Pass the steward and use the four-wide stairs or the three-wide ramp. Each ramp step rises half a block. Walk straight up without jumping.
 - At Y 84, follow the glass to the drink rail. The canopy shades the counter and high tables. Festoon lanterns mark the way to the front seats. The lower lounge has two sofas.
 - Right-click a free seat and sneak to stand. Each deck has 17 places including stools, a sofa and two tiers of seats upstairs.
-- Right-click the counter at X -85 or 45, Z 96. Left-click honey lemonade, mint lemonade or water for a free non-alcoholic item. A full inventory gives a reminder. No points or payment are involved.
+- Right-click the bartender at the counter (X -85 or 45, Z 96). Left-click honey lemonade, mint lemonade or water for a free non-alcoholic item. A full inventory gives a reminder. No points or payment are involved.
 
 Test each entrance, an occupied seat and a full inventory before opening. Move guests out before `/ne vip restore`. This restores both original platforms.
 

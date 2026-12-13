@@ -50,6 +50,18 @@ public final class Sports extends Venue {
         super(plugin, models, zone, "sports");
         models.audienceRadius(40);
         plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 20, 1);
+        // Referees (life.yml, operators: op-sports-football, op-sports-basketball). The benches still take clicks too.
+        plugin.life().duty("op-sports-football", "*", ro.nibiru.events.life.Duty.of(p -> use(p, joined(p) ? "west" : smallerTeam()))
+                .when(() -> active && !entities.isEmpty())
+                .label(() -> "<aqua>FOTBAL</aqua> <white>" + teams.size() + " in joc</white>\n<white>Click dreapta: intra / iesi"));
+        plugin.life().duty("op-sports-basketball", "*", ro.nibiru.events.life.Duty.of(p -> use(p, "basketball"))
+                .when(() -> active && !entities.isEmpty())
+                .label(() -> "<gold>BASCHET</gold>\n<white>Click dreapta: tinteste un cos"));
+    }
+
+    private String smallerTeam() {
+        long w = teams.values().stream().filter(side -> side < 0).count();
+        return w <= teams.size() - w ? "west" : "east";
     }
 
     private static long now() { return EventClock.now().toEpochMilli(); }
@@ -116,9 +128,9 @@ public final class Sports extends Venue {
                 model(id,"net",centre.clone().add(0,0,-.5),90);
                 model(id+"bat","racket",centre.clone().add(-7,0,1),90);
             }
-            Location start = centre.clone().add(basket ? 0 : -7,0,basket ? 0 : 1);
-            label(start.clone().add(0,2.1,0), basket ? "<gold>BASCHET • click\n<white>Tinteste un cos" :
-                    "<aqua>PADEL • click\n<white>1v1 sau NPC");
+            if (basket) continue;   // the basketball referee starts it (op-sports-basketball)
+            Location start = centre.clone().add(-7,0,1);
+            label(start.clone().add(0,2.1,0), "<aqua>PADEL • click\n<white>1v1 sau NPC");
             button(start,1.45f,1.9f,id);
         }
     }
@@ -154,14 +166,20 @@ public final class Sports extends Venue {
         String id = hits.get(e.getRightClicked().getUniqueId());
         if (id == null) return;
         e.setCancelled(true);
-        Player p = e.getPlayer();
+        use(e.getPlayer(), id);
+    }
+
+    /** A bench, a racket stand or a referee: joins (true) or leaves the game. */
+    boolean use(Player p, String id) {
         if (joined(p)) {
             leave(p);
             p.sendActionBar(Text.mm("<gray>Ai iesit din joc."));
-            return;
+            return false;
         }
         if (courts.containsKey(id)) {
-            matches.computeIfAbsent(id, Court::new).join(p);
+            var court = matches.computeIfAbsent(id, Court::new);
+            court.join(p);
+            return court.has(p);
         } else if (end == 0 || now() < end - MATCH) {
             int side = id.equals("west") ? -1 : 1;
             teams.put(p,side);
@@ -176,7 +194,10 @@ public final class Sports extends Venue {
             p.sendMessage(Text.prefixed("Start in " + ((kickoff-now()+999)/1000)
                     + "s. Fara adversar intra un NPC. Click din nou pentru iesire."));
             scoreboard(now());
-        } else p.sendActionBar(Text.mm("<yellow>Meci in curs"));
+            return true;
+        }
+        p.sendActionBar(Text.mm("<yellow>Meci in curs"));
+        return false;
     }
 
     @EventHandler(ignoreCancelled = true)

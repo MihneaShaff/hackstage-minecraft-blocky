@@ -539,7 +539,7 @@ public final class FoodModule implements NibiruModule, Listener {
             if (other.guest(clicked.getUniqueId(), seconds())) return;
             if (other.staff(clicked.getUniqueId(), seconds())) {
                 var open = open(e.getPlayer().getUniqueId());   // a tray that waits can be had from anybody behind the counter
-                if (open != null && open.place == other) other.takeAway(open.order, e.getPlayer());
+                if (open != null && open.place == other) click(e.getPlayer(), other, new Place.Hit(Place.What.STAND, null, 0));   // take-away or the number, as at the stand
                 return;
             }
         }

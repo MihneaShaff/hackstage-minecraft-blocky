@@ -10,6 +10,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - The server list will show two lines: "NEBUNIRU » statiunea de pe plaja" and "Roata • Zipline • Skate • Mancare • Scena". It is written on the server and appears at the next restart, together with the new server icon.
 - In the works: the server icon (a pixel picture of the resort) and a display in the top-left corner with NEBUNIRU, your points and how many players are online.
 
+### 06:09 — A person at every action, no more clicking the air
+- Every ride except the Ferris wheel (you board it by standing in its zone) now has an attendant at its entrance: right-click **Tanti Lili Calut** at the carousel, **Costel Gravitatie** at the drop tower ("Centura pusa? Hai sus!"), **Roxana Rotila** at the roller rink, and so on. A closed ride: the attendant tells you.
+- Attendants on the three zipline decks, stall keepers at the balloon gallery and the bell hammer, a referee at football and basketball, **Nea Rege** at the giant chess and **Pusa Premiu** at the Hype Play prize desk.
+- People who were already there now do the job: the brand promoters start their stand's game, the bartenders at VIP and the Beraria open the menu, the Food Corner cooks, the food street staff and Bogdan at the skate shop.
+- Chairs, tables, kiosks, game machines and the zipline harness stay clickable as before. [Full list and install steps](docs/ZONE-LIFE.md#operators-npcs-that-do-the-action). Not on the live server yet.
 ### 06:37 — The resort is open to everyone, and protected
 - **No whitelist any more.** Anyone can join on the public address. The server list now says "NEBUNIRU statiune". For a short name, add an SRV record: [how](docs/PUBLIC-SERVER.md#dns-srv-record).
 - **Nothing can be broken.** Players arrive in adventure mode, and WorldGuard covers the whole map: no breaking or placing blocks, no damage, no PvP, no monsters, no fire or explosions. Trying to build shows "Asta e decor: in statiune nu se strica si nu se construieste." NPCs, rides, the skate board and all clicks still work; this was checked as a normal player on the test server first.

@@ -37,6 +37,7 @@ import org.bukkit.util.Vector;
 import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.life.Walkable;
 import ro.nibiru.events.util.EventClock;
+import ro.nibiru.events.life.Duty;
 import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
@@ -102,6 +103,23 @@ public final class RidesService implements Listener {
         File data = new File(plugin.getDataFolder(), "data/rides");
         data.mkdirs();
         for (String id : IDS) load(yaml, id, data);
+        // Attendants (life.yml, operators: op-<ride>) let players on; the wheel boards from its zone instead.
+        for (String id : IDS) {
+            if (id.equals("wheel")) continue;
+            plugin.life().duty("op-" + id, "*", Duty.of(player -> use(player, id))
+                    .when(() -> rides.containsKey(id))
+                    .open(() -> rides.containsKey(id) && rides.get(id).open)
+                    .label(() -> {
+                        Ride ride = rides.get(id);
+                        return ride == null ? null : ride.buttons().getFirst().label()
+                                + (ride.open ? "" : "\n<red>Inchis momentan</red>");
+                    }));
+        }
+    }
+
+    /** Buttons an attendant took over: every button of the rides with an attendant (all but the wheel). */
+    private static boolean attended(Ride ride) {
+        return !(ride instanceof FerrisWheel);
     }
 
     private void load(YamlConfiguration yaml, String id, File data) {
@@ -398,7 +416,7 @@ public final class RidesService implements Listener {
             for (var button : ride.buttons()) {
                 String key = ride.id + "/" + button.id();
                 var at = button.at();
-                boolean near = Props.loaded(at) && Props.anyPlayerNear(at, proximity);
+                boolean near = Props.loaded(at) && Props.anyPlayerNear(at, proximity) && !attended(ride);
                 Interaction hit = buttons.get(key);
                 if (!near) {
                     if (hit != null) {
@@ -410,7 +428,8 @@ public final class RidesService implements Listener {
                     if (label != null) label.remove();
                     continue;
                 }
-                if (hit == null || !hit.isValid()) {
+                // Only a control desk (a visible model) takes a click; the wheel's entrance is just its label.
+                if (ride.control(button.id()) && (hit == null || !hit.isValid())) {
                     if (hit != null) hits.remove(hit.getUniqueId());
                     hit = at.getWorld().spawn(at, Interaction.class, i -> {
                         Props.tag(i, Seat.TAG);
@@ -454,6 +473,32 @@ public final class RidesService implements Listener {
     }
 
     // ------------------------------------------------------------------ events
+
+    /**
+     * A click on the ride's attendant. On the rink, a skater who clicks gives the skates back (the old inside gate).
+     * True when the player got on (or off the rink); otherwise the reason is in the action bar.
+     */
+    boolean use(Player player, String id) {
+        Ride ride = rides.get(id);
+        if (ride == null) return false;
+        String button = ride instanceof RollerRink && ride.has(player) ? "inside" : "entrance";
+        String refused;
+        if (player.getGameMode() == GameMode.SPECTATOR) refused = "Atractiile nu merg in modul spectator.";
+        else if (!ride.open) refused = ride.name + " e inchisa acum.";
+        else if (player.isInsideVehicle()) refused = "Coboara intai (SHIFT).";
+        else if (rides.values().stream().anyMatch(r -> r != ride && r.has(player)))
+            refused = "Esti deja la alta atractie.";
+        else refused = ride.click(player, button, EventClock.now());
+        if (refused != null) {
+            player.sendActionBar(Text.mm("<gold>" + refused + "</gold>"));
+            return false;
+        }
+        if (ride.seats.containsKey(player)) {
+            remember(player, ride.exit());
+            showProps(ride);
+        }
+        return true;
+    }
 
     @EventHandler(ignoreCancelled = true)
     public void click(PlayerInteractEntityEvent event) {

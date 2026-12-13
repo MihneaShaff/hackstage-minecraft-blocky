@@ -87,6 +87,11 @@ final class ZipRides implements Listener {
         } catch (IllegalArgumentException ex) {
             plugin.getLogger().warning(ex.getMessage());
         }
+        // The attendant on each start deck (life.yml, operators: op-zip-<line>) sends players down the line.
+        if (plugin instanceof ro.nibiru.events.NibiruEventsPlugin events) for (Line line : lines)
+            events.life().duty("op-zip-"+line.cable.id(),"*",ro.nibiru.events.life.Duty.of(p -> board(p,line))
+                    .when(() -> world!=null && Props.loaded(location(line.cable,line.cable.seat(line.cable.board()))) && line.open())
+                    .label(() -> "<gold><b>TIROLIANA</b></gold>\n<white>Click dreapta: zbori"));
     }
 
     /** Called when an overlay opens or closes: its lines follow it. */
@@ -244,36 +249,38 @@ final class ZipRides implements Listener {
         }
     }
 
-    private void board(Player p, Line line) {
+    /** From the trolley or from the deck's attendant. True when the player is on the cable. */
+    private boolean board(Player p, Line line) {
         if (ignored(p)) {
             p.sendActionBar(Text.mm("<gold>Tiroliana nu merge in modul spectator.</gold>"));
-            return;
+            return false;
         }
-        if (p.isInsideVehicle()) return;
-        if (p.getLocation().distanceSquared(line.hit.getLocation())>36) {
+        if (p.isInsideVehicle()) return false;
+        if (p.getWorld()!=world || p.getLocation().distanceSquared(location(line.cable,line.cable.seat(line.cable.board())))>64) {
             p.sendActionBar(Text.mm("<gold>Vino mai aproape.</gold>"));
-            return;
+            return false;
         }
         if (line.ride!=null || cooldown.getOrDefault(p.getUniqueId(),Instant.MIN).isAfter(EventClock.now())) {
             p.sendActionBar(Text.mm("<gold>Asteapta putin pana la urmatoarea cursa.</gold>"));
-            return;
+            return false;
         }
         p.setFlying(false);
         Ride ride=new Ride(p,line);
         if (!ride.mount()) {
             ride.stand.remove();
             p.sendActionBar(Text.mm("<gold>Nu te-am putut prinde de cablu. Mai incearca o data.</gold>"));
-            return;
+            return false;
         }
         p.getPersistentDataContainer().set(recovery,PersistentDataType.STRING,world.getUID()+"/"+line.cable.id());
         line.ride=ride;
-        line.hit.remove();
+        if (line.hit!=null) line.hit.remove();
         // A modest FOV change on clients with speed effects enabled. Leave potion effects intact.
         var speed=p.getAttribute(Attribute.MOVEMENT_SPEED);
         if (speed!=null) speed.addTransientModifier(new AttributeModifier(rush,.18,
                 AttributeModifier.Operation.MULTIPLY_SCALAR_1));
         p.playSound(p.getLocation(),"minecraft:block.chain.place",.8f,.8f);
         p.sendActionBar(Text.mm("<aqua>Tine-te bine! SHIFT: cobori direct la sosire</aqua>"));
+        return true;
     }
 
     /** Puts the rider on the edge of the landing deck they arrive at, still looking along the cable. */

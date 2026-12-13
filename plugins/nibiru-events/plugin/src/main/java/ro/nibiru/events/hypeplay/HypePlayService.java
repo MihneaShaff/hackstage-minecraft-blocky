@@ -157,6 +157,18 @@ public final class HypePlayService implements Listener {
         photos = new PhotoBooth(new File(folder, "photos"));
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 1, 1);
+        // The host behind the prize desk (life.yml, operators: op-hypeplay): balance and today's tournament board.
+        plugin.life().duty("op-hypeplay", "*", ro.nibiru.events.life.Duty.of(this::desk).when(() -> active)
+                .label(() -> "<gold>Premii si clasament</gold>\n<white>Click dreapta: vezi punctele")
+                .says("Uite cate puncte ai si cine conduce azi!"));
+    }
+
+    private boolean desk(Player player) {
+        var points = plugin.points();
+        player.sendMessage(Text.prefixed("<gold>" + points.balance(player.getUniqueId()) + " " + points.unit()
+                + "</gold> | azi " + points.earnedToday(player.getUniqueId()) + "/" + points.dailyCap() + " | /ne site"));
+        if (tournament != null) player.sendMessage(Text.mm(tournament.board(EventClock.now())));
+        return true;
     }
 
     private Location anchor(String key) {
@@ -265,24 +277,26 @@ public final class HypePlayService implements Listener {
             remove(s);
             return;
         }
-        if (s.sign == null || !s.sign.isValid() || s.hit == null || !s.hit.isValid()) {
+        // The tournament board is only a sign: the prize desk host reads it out (no click box in the air).
+        boolean clickable = s.game != Game.BOARD;
+        if (s.sign == null || !s.sign.isValid() || clickable && (s.hit == null || !s.hit.isValid())) {
             remove(s);
             if (!s.model.equals("none")) models.place(s.id, "hp_" + s.model, s.at);
-            s.hit = world.spawn(s.at, Interaction.class, i -> {
+            if (clickable) s.hit = world.spawn(s.at, Interaction.class, i -> {
                 i.setVisibleByDefault(false);
                 i.setInteractionWidth(s.game == Game.DANCE || s.game == Game.FOOTBALL ? 2.6f : 1.55f);
                 i.setInteractionHeight(s.game == Game.DANCE ? 0.6f : 2.1f);
                 i.setResponsive(true);
                 Props.tag(i, OWNER);
             });
-            hits.put(s.hit.getUniqueId(), s);
+            if (clickable) hits.put(s.hit.getUniqueId(), s);
             boolean board = s.game == Game.BOARD;
             s.sign = display(s.at.clone().add(0, board ? 0.35 : s.game == Game.HOOP ? 2.9 : 2.3, 0),
                     board ? 0.93f : 0.7f);
             if (board) s.sign.setBillboard(Display.Billboard.FIXED);
         }
         MatchNpc.audience(plugin,s.sign,40);
-        MatchNpc.audience(plugin,s.hit,40);
+        if (s.hit != null) MatchNpc.audience(plugin,s.hit,40);
         String text = switch (s.game) {
             case BOARD -> tournament.board(EventClock.now());
             case HOOP -> "<gold>Baschet | Top azi</gold>\n" + tournament.top(EventClock.now(), s.game, 3);
@@ -296,8 +310,8 @@ public final class HypePlayService implements Listener {
             hits.remove(s.hit.getUniqueId());
             s.hit.remove();
             s.hit = null;
-            models.remove(s.id);
         }
+        models.remove(s.id);
         if (s.sign != null) {
             s.sign.remove();
             s.sign = null;

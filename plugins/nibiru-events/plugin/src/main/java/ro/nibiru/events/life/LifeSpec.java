@@ -77,7 +77,9 @@ public final class LifeSpec {
             String offHand,
             String head,
             String pose,
-            List<String> talk, List<double[]> path, String pickup) {
+            List<String> talk, List<double[]> path, String pickup,
+            /* Operators only: the line when the action starts, and the line while it is closed. */
+            String start, String closed) {
     }
 
     public record Beat(double at, String npc, String say, String anim, String sound, String particle) {
@@ -180,7 +182,8 @@ public final class LifeSpec {
                     if (!(point instanceof List<?> triple) || triple.size()!=3)
                         throw new IllegalArgumentException(s.getCurrentPath() + ".path: foloseste [[x, y, z]]");
                     return vec(point, 3);
-                }).toList(), s.getString("pickup", ""));
+                }).toList(), s.getString("pickup", ""),
+                s.getString("start", ""), s.getString("closed", ""));
     }
 
     static Scene scene(ConfigurationSection s) {

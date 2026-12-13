@@ -5,6 +5,7 @@ import java.util.*;
 import org.bukkit.*;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Interaction;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
@@ -104,8 +105,13 @@ public final class VenueService implements Listener {
                 config=YamlConfiguration.loadConfiguration(in);
             } catch (java.io.IOException ignored) {}
         }
-        for (var id : config.getKeys(false)) if (id.startsWith(name+"-"))
+        for (var id : config.getKeys(false)) if (id.startsWith(name+"-")) {
             plugin.life().venue(id,config.getConfigurationSection(id));
+            // The bartenders pour: a click on one opens the menu of the nearest bar (no click box over the counter).
+            for (String staff : List.of("bartender*","barman*"))
+                plugin.life().duty(id,staff,ro.nibiru.events.life.Duty.of(p -> bar(p,name)).when(() -> live.containsKey(name))
+                        .says("Ce iti torn? Alege din meniu!"));
+        }
         for (var piece : plan.pieces) {
             var at=new Location(world,piece.x(),piece.y(),piece.z(),piece.yaw(),0);
             models.place(key(name,piece),piece.model(),at);
@@ -168,6 +174,7 @@ public final class VenueService implements Listener {
         vip.tick(world,live.containsKey("vip"),plugin);
         shows.values().forEach(LandmarkShow::tick);
         for (var entry : live.entrySet()) for (var stop : entry.getValue().stops) {
+            if (stop.bar() && !barless(entry.getKey())) continue;   // a bartender serves this bar
             var location=at(stop);
             boolean local=shows.containsKey(entry.getKey());
             if (!Props.loaded(location) || !Props.anyPlayerNear(location,local ? 8 : 40)) {
@@ -200,6 +207,30 @@ public final class VenueService implements Listener {
     @EventHandler(ignoreCancelled=true)
     public void gate(org.bukkit.event.player.PlayerInteractEvent event) {
         if (live.containsKey("backstage")) BackstageGate.click(world,event);
+    }
+
+    /** True for a venue without a bartender in venue-staff.yml: its bars keep their click box. */
+    private boolean barless(String venue) {
+        return plugin.life().all().stream().noneMatch(area -> area.id().startsWith(venue+"-")
+                && area.npcs().keySet().stream().anyMatch(id -> id.startsWith("bartender") || id.startsWith("barman")));
+    }
+
+    /** A bartender was clicked: the menu of the bar nearest to the player. */
+    private boolean bar(Player player, String venue) {
+        var plan=live.get(venue);
+        if (plan==null || player.getWorld()!=world) return false;
+        var stop=plan.stops.stream().filter(VenuePlan.Stop::bar)
+                .min(java.util.Comparator.comparingDouble(s -> at(s).distanceSquared(player.getLocation()))).orElse(null);
+        if (stop==null || at(stop).distanceSquared(player.getLocation())>100) {
+            player.sendActionBar(Text.mm("<gold>Vino la bar.</gold>"));
+            return false;
+        }
+        var location=at(stop);
+        if (venue.equals("beraria") && beraria.click(player,stop,location,plan)) return true;
+        var show=shows.get(venue);
+        if (show!=null) show.face(location);
+        vip.click(player,stop,location,venue,plugin);
+        return true;
     }
 
     @EventHandler(ignoreCancelled=true)

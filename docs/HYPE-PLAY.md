@@ -36,7 +36,7 @@ Positions are X, Y, Z in `world`. Each X and Z ends in .5 at the block centre. S
 | Basketball | 111.5, 80, 72.5 | Aim at the rim and click when the diamond crosses O. Five shots in 16 seconds. An accurate shot scores two or three. The hoop shows the daily leaders. |
 | Consoles | 123.5 and 135.5, Y 84, Z 71.5 | Match the arrows for eight seconds. Each correct click adds five, each miss loses five. Both consoles share a tournament. |
 | VR | 132.5 and 137.5, Y 84, Z 90.5 | Click a seat for a seven-second aerial ride. SHIFT exits early. The intro system restores position and game mode. |
-| Tournament board | 129.5, 84, 62.5 | Read the top three for every scored game, or click for chat. |
+| Tournament board | 129.5, 84, 62.5 | Read the top three for every scored game. Pusa Premiu, the host behind the prize desk (129.5, 80, 97.5), sends it to chat with your balance. |
 
 ## Scores and daily limits
 

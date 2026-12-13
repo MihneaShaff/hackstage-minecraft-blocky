@@ -26,7 +26,7 @@ All positions are in ey's garden: deck x -286..-228, z -176..-114 with an inlay 
 
 | Area | Where | What |
 |---|---|---|
-| Bars | north edge, centred on x -262, -248, -234 (counter row z -172) | Bar Halba, Limonaderie, Fresh si ceai rece. Each has a seven-block counter, a back wall, a floor for the bartender and a `beraria_bar_<id>` model (lit name sign, valance, festoon bulbs, taps or jars, menu board with prices). Right click the counter to order. |
+| Bars | north edge, centred on x -262, -248, -234 (counter row z -172) | Bar Halba, Limonaderie, Fresh si ceai rece. Each has a seven-block counter, a back wall, a floor for the bartender and a `beraria_bar_<id>` model (lit name sign, valance, festoon bulbs, taps or jars, menu board with prices). Right click the bartender behind the counter to order (no click box over the counter). |
 | Bar forecourt | packed mud, z -171..-168 | The NPC queues, with a walk down to the tables (x -250..-246). |
 | Stage | west edge, riser x -284..-279, z -151..-139, standing level y 81 | Wooden riser with a glowing front edge, stairs at both ends, a dark back wall with froglight caps and a `beraria_backdrop` (curtain of bulbs, BERARIA LIVE sign, truss with two warm spots). Two `beraria_speaker`, two `beraria_mic`, a `beraria_drums` kit with its cymbals moving at 120 BPM. Invisible light blocks warm the band. |
 | Dance floor | x -278..-269 in front of the riser | Cherry and spruce squares with froglight studs and lantern posts on the corners. |
@@ -54,7 +54,7 @@ menu:
 - **Brands:** only fictional `demo-*` ones (Bulbuc Cola is `demo-bulbuc`).
 
 **How an order works:**
-1. Right click a counter. A one-row menu opens with the drinks centred.
+1. Right click a bartender. The menu of the nearest bar, a one-row menu, with the drinks centred.
 2. Left click a drink. The player gets a drinkable item (drink animation, a little food).
 3. The bartender line and a receipt (`platit 0 lei`) go to chat.
 
@@ -97,7 +97,7 @@ Every area has an `at` fallback, so the crew works on a server whose `zones.yml`
 **In-game checks:**
 1. Run `/ne beraria build`, then `/ne beraria status`.
 2. Run `/ne life check`. It should report 0 problems.
-3. Right click each counter and order a drink.
+3. Right click each bartender and order a drink.
 4. Sit at a picnic bench.
 5. Stand by the dance floor for one 36-second loop.
 6. Run `/ne beraria restore`.
