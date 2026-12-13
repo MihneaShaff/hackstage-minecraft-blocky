@@ -6,11 +6,44 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:25 — Repo reorganised: `minecraft/` and `roblox/`
+- Everything for the Minecraft resort (plugins, models, pack, docs, tools, website) is now in [`minecraft/`](minecraft). The new [`roblox/`](roblox) folder is for the Roblox side. The root keeps only the README, this timeline, the license, the AI conversations and the logo.
+- All 3,234 files moved with their history. All links in the docs were rewritten and checked, and all 11 plugins build from the new place. No change on the server.
+
+### 07:08 — Talk to people instead of clicking the air, a fair prize wheel, 10 new games, 100 places
+- **At every ride, game and bar there is now a person to talk to.** Right-click Tanti Lili at the carousel, Costel at the drop tower, Roxana at the rink, the zipline staff, the referees, the bartenders and the cooks. The invisible click spots are gone. We checked every ride in the game and moved the five ride operators out of the entrance arches, where the arch was catching the click.
+- **The shop's prize wheel now stops on the prize you actually get.** A spin costs 1,500 points, "Inca o data" is a real free spin, and you start it by talking to the wheel host.
+- **Ten pavilion games** in the brand plaza: jump, sequence, sort, aim, freeze, run. Talk to the pavilion's host to start a round.
+- The server now takes **100 players**, has its own **icon** in the server list, and shows the two-line text. [Deploy log](minecraft/docs/SERVER.md).
+
+### 07:03 — The Big Top games and 60 funny beach scenes are ready to install (test server only)
+- **Human cannon:** click *Tunarul Bum*, aim with the mouse, hold SPACE for the power, fly through three hoops into the net. Up to 9 points a shot, the best shot of the day stands on the podium with the player's skin.
+- **Hammer tower** (*Nea Ciocan*), **trapeze** (*Acrobata Lili*) and free **popcorn** (*Porumbita*). Every game starts at a person you can see.
+- **Beaches:** 60 funny scenes (a duck captain, a crab band, a dolphin, a telescope...) that hop and say a line when clicked. `/nebuniru circus check` tested all 60 places on the test copy of the beaches: none needed moving.
+- Tried with a real player on the test server: [cannon](minecraft/docs/img/circus/flight-hoop.jpg), [net](minecraft/docs/img/circus/net.jpg), [hammer](minecraft/docs/img/circus/hammer.jpg), [trapeze](minecraft/docs/img/circus/trapeze.jpg), [duck](minecraft/docs/img/circus/decor-click.jpg). Not on the live server yet. How it works: [CIRCUS.md](minecraft/docs/CIRCUS.md).
+### 06:50 — New server list text, icon and corner display on the way
+- The server list will show two lines: "NEBUNIRU » statiunea de pe plaja" and "Roata • Zipline • Skate • Mancare • Scena". It is written on the server and appears at the next restart, together with the new server icon.
+- In the works: the server icon (a pixel picture of the resort) and a display in the top-left corner with NEBUNIRU, your points and how many players are online.
+
+### 06:09 — A person at every action, no more clicking the air
+- Every ride except the Ferris wheel (you board it by standing in its zone) now has an attendant at its entrance: right-click **Tanti Lili Calut** at the carousel, **Costel Gravitatie** at the drop tower ("Centura pusa? Hai sus!"), **Roxana Rotila** at the roller rink, and so on. A closed ride: the attendant tells you.
+- Attendants on the three zipline decks, stall keepers at the balloon gallery and the bell hammer, a referee at football and basketball, **Nea Rege** at the giant chess and **Pusa Premiu** at the Hype Play prize desk.
+- People who were already there now do the job: the brand promoters start their stand's game, the bartenders at VIP and the Beraria open the menu, the Food Corner cooks, the food street staff and Bogdan at the skate shop.
+- Chairs, tables, kiosks, game machines and the zipline harness stay clickable as before. [Full list and install steps](minecraft/docs/ZONE-LIFE.md#operators-npcs-that-do-the-action). Not on the live server yet.
+### 06:49 — NEBUNIRU server icon ready, not on the server yet
+- We chose the sunglasses-wearing planet from the resort entrance and Ferris wheel. [See how it looks in the multiplayer list](minecraft/server/icon/serverlist-mock.png) or [compare the three designs](minecraft/server/icon/README.md).
+
 ### 06:37 — The resort is open to everyone, and protected
-- **No whitelist any more.** Anyone can join on the public address. The server list now says "NEBUNIRU statiune". For a short name, add an SRV record: [how](docs/PUBLIC-SERVER.md#dns-srv-record).
+- **No whitelist any more.** Anyone can join on the public address. The server list now says "NEBUNIRU statiune". For a short name, add an SRV record: [how](minecraft/docs/PUBLIC-SERVER.md#dns-srv-record).
 - **Nothing can be broken.** Players arrive in adventure mode, and WorldGuard covers the whole map: no breaking or placing blocks, no damage, no PvP, no monsters, no fire or explosions. Trying to build shows "Asta e decor: in statiune nu se strica si nu se construieste." NPCs, rides, the skate board and all clicks still work; this was checked as a normal player on the test server first.
 - The pack and the prize wheel site are also reachable from outside, so new players get the models and menus.
 - Also on the server: the skate board no longer floats next to you while you ride (NibiruSkate 0.1.1), and only the team can change shared waypoints.
+### 06:31 — Shop wheel: it stops on the prize you really get, a spin costs 1500 points (NibiruShop 0.1.1, not on the live server yet)
+- **Bug fixed:** the wheel in the NEBUNIRU Shop turned the wrong way, so it stopped on the mirror image of the prize (you saw -20% and got "Inca o data"). The prize itself was always the right one; now the wheel shows it too. A test checks this for 4800 spins. Not tried in the game yet: no free test slot for 30 minutes.
+- **A spin costs 1500 points** (five days of games), at most 3 a day. Without enough points you see how many are missing and nothing is taken.
+- **Every spin gives something:** a ticket code from -10% to -99%, 500 points back, a piece of merch, or "Inca o data", which now really means one more spin, free.
+- **Talk to the wheel's host**, the NPC next to the wheel, to spin. The host announces every spin to the people around.
+- Same name and colour for each prize on the wheel, the menu, the chat and in /inventar. [Odds and details](minecraft/docs/SHOP.md).
 
 ### 06:23 — The player journey in NEBUNIRU
 - Updated the [pitch](README.md) to show how an eMagie delivery earns points for a performance at Arena A. Booth 039 identifies our team’s location at Hackstage.
@@ -19,13 +52,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 06:17 — Skatepark tested with real keys; small fix ready (NibiruSkate 0.1.1)
 - On the test server a scripted player pushed, carved, did an ollie, a 50-50 on a rail, a fall with the quick restart, the 60 second run and a visit to the board shop. Everything works.
 - One fix: the board a player held floated next to their skater while riding. It now leaves the hand during the ride and comes back when they step off. Not on the live server yet: it needs the new jar and a restart.
-- Pictures in the [skatepark guide](docs/SKATE.md).
+- Pictures in the [skatepark guide](minecraft/docs/SKATE.md).
 
 ### 06:16 — On the server now: 47 new people around the resort and the new Ferris wheel
-- **47 new people** on the beaches, the food boulevard, in front of the shop, at the brand plaza, on the skate stands, at the zipline tower and at the Big Top. They chat with each other when you come close and answer when you right-click them. Before going up we found that they would have stood still (they had no "start when a player comes" distance), fixed it, and added a check so it cannot happen again. [Pictures](docs/ZONE-LIFE.md#ambient-cast-added-on-2026-12-13).
+- **47 new people** on the beaches, the food boulevard, in front of the shop, at the brand plaza, on the skate stands, at the zipline tower and at the Big Top. They chat with each other when you come close and answer when you right-click them. Before going up we found that they would have stood still (they had no "start when a player comes" distance), fixed it, and added a check so it cannot happen again. [Pictures](minecraft/docs/ZONE-LIFE.md#ambient-cast-added-on-2026-12-13).
 - **Ferris wheel:** stand in the lit zone, 30 seconds, then two turns without stopping, with Nea Volt at the control desk (see 05:56 below). Ridden on the test server, on a copy of the live map, just before.
 - **Courier:** the trail goes around benches and kerbs, and an upper floor no longer counts as being on the trail. **Food:** take-away is asked from a waiter; there is no invisible click spot at the pass any more.
-- Restart of about 2 minutes. Everything checked after it: no errors, 42 of 42 courier addresses, no old words or diacritics anywhere in the world. [Deploy log](docs/SERVER.md).
+- Restart of about 2 minutes. Everything checked after it: no errors, 42 of 42 courier addresses, no old words or diacritics anywhere in the world. [Deploy log](minecraft/docs/SERVER.md).
 
 ### 06:09 — Booth 039 submission records and reuse terms
 - Added the [UI and resort conversation](chat-history/2026-12-12-13-event-ui-and-menus.md) with the team's requests, playtests and revisions. Marked private details in both [chat transcripts](chat-history/) with `[REDACTED]`.
@@ -37,7 +70,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - At 0 the wheel stops once and seats everybody who waited, about 2 seconds per cabin. Two friends standing together share a cabin. Then it does **two full turns without any stop** (about 2:30), and each rider steps off when their cabin passes the bottom.
 - While it runs, the counter shows the real time until the next boarding. With more than 40 players, the rest are first next time.
 - New at the wheel: the operator Nea Volt at a control desk with lamps (green: come in, yellow: boarding, red: running) and a lever, plus a sparking electric cabinet. Click the desk for a joke; admins get "start now" and "emergency stop".
-- Tested in the game on the test server: [zone](docs/img/rides/wheel-zone.jpg), [counter](docs/img/rides/wheel-counter.jpg), [desk](docs/img/rides/wheel-desk.jpg).
+- Tested in the game on the test server: [zone](minecraft/docs/img/rides/wheel-zone.jpg), [counter](minecraft/docs/img/rides/wheel-counter.jpg), [desk](minecraft/docs/img/rides/wheel-desk.jpg).
+### 06:29 — Every pavilion of the brand plaza has a game (ready, not on the server yet)
+- **Ten one-minute games**, one per pavilion, for 1 to 8 players: jump into Bulbuc bubbles, step the Transilvampira vault code (backwards when the fangs come), sort eMagie parcels without breaking the glass ones, throw Ladita fruit into a sliding crate, freeze for the OPA! flash, carry the AloLO signal across the floor, run the Talpici lace, drive VinAcu passengers through traffic, race to Puf's parasols, find IncaUnu's missing film picture.
+- **Every round starts at the host** behind the counter: click them, then step on the court during the 8-second countdown. Each game has its own host with funny lines.
+- Notes that climb with every good move, the score and the time on the pavilion's LED wall, and a big ending when the team reaches the goal (bubbles, coins, confetti, the brand's prop rising over the court).
+- Points like the other games: up to 10 a round, twice a day per game, plus the best scores of the day in `/nebuniru plaza`.
+- Nothing changes in the world: everything is light, objects and particles that disappear after the round.
+- **Tested** by 45 automatic checks of the rules. **Not tried in the game client yet**: both test slots were busy for 30 minutes. [How each game plays](minecraft/docs/PLAZA-GAMES.md) · [the LED wall](minecraft/docs/img/plaza/boards.png)
 
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
@@ -46,10 +86,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 04:39 — 47 more people to meet around the resort
 - The beaches, food boulevard, shop, brand plaza, skate stands, zipline tower and Big Top have 21 new conversations. Listen for the corn seller or ask the fisherman what he caught.
 - Five visitors now answer the original brand hosts. Right-click the cast for short replies, including the people waiting in the old food queues.
-- [Cast list and placement checks](docs/ZONE-LIFE.md#ambient-cast-added-on-2026-12-13). Checked offline. The server config merge and in-game walk-through are still pending.
+- [Cast list and placement checks](minecraft/docs/ZONE-LIFE.md#ambient-cast-added-on-2026-12-13). Checked offline. The server config merge and in-game walk-through are still pending.
 
 ### 04:13 — Ferris wheel station models ready for integration
-- The [operator’s desk, electrical cabinet and countdown board](models/rides/README.md#wheel-station--3-additional-trackers-11-bones-and-one-text-display) are ready for the ride team. The lever moves, the cabinet sparks and the board leaves room for the live countdown. These models have not been deployed.
+- The [operator’s desk, electrical cabinet and countdown board](minecraft/models/rides/README.md#wheel-station--3-additional-trackers-11-bones-and-one-text-display) are ready for the ride team. The lever moves, the cabinet sparks and the board leaves room for the live countdown. These models have not been deployed.
 
 ### 04:13 — Food, shop, skateboards, deliveries and the zipline tower work on the live server
 - **Food street:** right-click a kiosk, order, take a number, sit at any table and a waiter brings the food. Ten restaurants, inside, on the terrace and on the roof.
@@ -58,7 +98,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **eMagie deliveries:** click Viorica Viteza at the eMagie stand. A trail of sparks leads you around the walls.
 - **Zipline tower** next to the shop, with a line down to the beach, a balloon gallery and the "ring the bell" hammer game.
 - **Stage:** the line-up artists perform by the timetable, brands can sponsor a moment, and a player can buy the stage for one song with points.
-- **Not played by a person yet:** riding the skateboard with the keys, the two games by the tower and the water lift. Pictures: [food street](docs/img/resort/live_food.jpg), [inside](docs/img/resort/live_foodin.jpg), [shop](docs/img/resort/live_shopin.jpg), [tower](docs/img/resort/live_towerb.jpg), [skatepark](docs/img/resort/live_skate.jpg).
+- **Not played by a person yet:** riding the skateboard with the keys, the two games by the tower and the water lift. Pictures: [food street](minecraft/docs/img/resort/live_food.jpg), [inside](minecraft/docs/img/resort/live_foodin.jpg), [shop](minecraft/docs/img/resort/live_shopin.jpg), [tower](minecraft/docs/img/resort/live_towerb.jpg), [skatepark](minecraft/docs/img/resort/live_skate.jpg).
 - **Coming:** a 30-second boarding counter and an electric panel for the Ferris wheel, bumper cars you crash into people with, the Lunapark hammer, the Big Top cannon.
 
 ### 03:56 — New menus on the live server
@@ -71,11 +111,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Join and look:** the 3D NEBUNIRU gate on both entrances, seven rideable 3D rides in the Lunapark, a beach on every side, the street with 10 restaurants, the shop, the brand plaza, the skatepark, the recoloured map, sunrise and spaceships.
 - Everything that was there is still there. The map is saved from before the update, and each part can be undone by itself.
 - **Not working yet:** ordering food, buying clothes, riding skateboards and the parcel game. Those buildings are only scenery until their plugins are tested and installed.
-- Rejoin and accept the new resource pack, otherwise the models look wrong. Pictures: [gate from the beach](docs/img/resort/gate_view.jpg), [Lunapark](docs/img/resort/fairground.jpg).
+- Rejoin and accept the new resource pack, otherwise the models look wrong. Pictures: [gate from the beach](minecraft/docs/img/resort/gate_view.jpg), [Lunapark](minecraft/docs/img/resort/fairground.jpg).
 
 ### 03:31 — The NEBUNIRU gate model is back
 - Our big 3D entrance gate (the planet with sunglasses and the gold ring) was finished on 12 December, but the plugin that places it was never installed on the server, so the old block gate stayed.
-- It now stands on both entrances of the test server and says BINE ATI VENIT on both sides. The old blocks are saved and one command puts them back. [Picture](docs/img/resort/gates.jpg)
+- It now stands on both entrances of the test server and says BINE ATI VENIT on both sides. The old blocks are saved and one command puts them back. [Picture](minecraft/docs/img/resort/gates.jpg)
 - Also joined into one build: the seven rideable rides and the new wording (no diacritics, resort instead of festival).
 
 ### 03:28 — The AI chat behind the map is in the repo
@@ -85,29 +125,29 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 03:08 — The rides have real 3D models, and you can ride them (ready, not on the server yet)
 - The Ferris wheel, roller coaster, carousel, chair swings, drop tower and bumper cars now use 3D models instead of blocks, each with its own entrance sign. The roller rink gets a mirror planet.
 - You sit in the real seats: wheel cabins, coaster cars, carousel horses, swing chairs. They move together with you.
-- Tested in the game by riding every ride and looking at the pictures: [before and after](docs/RIDES.md#3d-models).
+- Tested in the game by riding every ride and looking at the pictures: [before and after](minecraft/docs/RIDES.md#3d-models).
 - The old block rides are saved first. One command switches to the models (`/ne rides swap all`), one puts the old blocks back (`/ne rides restore all`). Nothing changes on the server until someone runs it.
 
 ### 03:02 — Clearer signs and steadier textures around the resort
-- We checked 374 models beside a player and reviewed 116 pictures from the resource pack. Both sides of the gate now say BINE ATI VENIT. We enlarged the small restaurant names and cleaned up stretched and overlapping paint on the rides, shop displays and stage equipment. [What changed and what still needs a look](docs/TEXTURE-AUDIT.md)
+- We checked 374 models beside a player and reviewed 116 pictures from the resource pack. Both sides of the gate now say BINE ATI VENIT. We enlarged the small restaurant names and cleaned up stretched and overlapping paint on the rides, shop displays and stage equipment. [What changed and what still needs a look](minecraft/docs/TEXTURE-AUDIT.md)
 
 ### 03:00 — Big Top games and beach scenes ready for integration
 - The circus has 15 new models, including a human cannon act with three hoops and a scoring net, a strength test and a unicycle bear. The game positions and animation cues are ready for the plugin team.
-- 24 new beach models have 60 planned spots, from a crab band to a seagull stealing chips. Checked in offline previews. Client rehearsal and installation are still ahead. [Big Top](models/circus/README.md) · [Beach scenes](models/decor/README.md)
+- 24 new beach models have 60 planned spots, from a crab band to a seagull stealing chips. Checked in offline previews. Client rehearsal and installation are still ahead. [Big Top](minecraft/models/circus/README.md) · [Beach scenes](minecraft/models/decor/README.md)
 
 ### 02:57 — The new district stands on the test server (not on the live server yet)
 - All new areas were built together on a copy of our live map, without errors and without touching what was there: a **beach on every side** with bars, piers and a lighthouse, a **street with 10 caricature fast-food restaurants**, the **NEBUNIRU Shop**, a **brand plaza with 10 pavilions** and a big **skatepark**.
 - **The map is more colourful:** 146,000 grey ground and wall blocks became pink, gold, coral and blue. It can be undone with one command.
 - **Sky:** it is always sunrise, and four spaceships cross the sky.
 - 214 new 3D models are in, including the new Lunapark rides. The code that makes you order, buy, skate and ride is finished next.
-- Pictures: [food street](docs/img/resort/food_street.jpg), [from above](docs/img/resort/food_high.jpg), [shop](docs/img/resort/shop_front.jpg), [brands](docs/img/resort/brands_high.jpg), [skatepark](docs/img/resort/skate_high.jpg), [beach](docs/img/resort/beach_s.jpg).
+- Pictures: [food street](minecraft/docs/img/resort/food_street.jpg), [from above](minecraft/docs/img/resort/food_high.jpg), [shop](minecraft/docs/img/resort/shop_front.jpg), [brands](minecraft/docs/img/resort/brands_high.jpg), [skatepark](minecraft/docs/img/resort/skate_high.jpg), [beach](minecraft/docs/img/resort/beach_s.jpg).
 
 ### 01:43 — Menu texts on the server have no diacritics any more
 - The gentler descriptions and the texts without diacritics were in the plugin, but the server still used its old text files. They are replaced now, without a restart.
 
 ### 01:38 — The big resort update starts: a plan everyone builds from
 - **What is on the server stays.** New things are added on top: a street with 10 caricature fast-food restaurants, the NEBUNIRU Shop, a brand plaza, a big skatepark, beach on all sides, better rides, a working eMagie delivery game and more.
-- [The plan](docs/RESORT-PLAN.md) says where each part goes and which plugin does what, so several AI agents can work at once without getting in each other's way.
+- [The plan](minecraft/docs/RESORT-PLAN.md) says where each part goes and which plugin does what, so several AI agents can work at once without getting in each other's way.
 - Points, menus and the player's inventory now have one shared interface that every game and shop uses.
 - **Words:** NEBUNIRU is a resort, not a festival, and no text has diacritics.
 
@@ -212,7 +252,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **NPCs:** all 51 checked; the ones standing in walls, fences or in the air were moved, and each has a role in its zone. `/ne life check` finds 0 problems.
 - **Ziplines** work: board the trolley and ride; **central stage** rebuilt as a real small stage; **VIP decks** rebuilt with ramps, shade, 34 seats and a soft-drinks bar (`nibiru.events.vip`).
 - **Fireworks:** six custom shapes, 20–40 blocks wide, visible from far away.
-- **Presentation tour** for the video: `/ne cinematic play presentation` flies the camera through every zone (2:46) with titles and narration, the full stage show, a hype-man on stage and dancing NPCs. Recording guide: [docs/CINEMATIC.md](docs/CINEMATIC.md).
+- **Presentation tour** for the video: `/ne cinematic play presentation` flies the camera through every zone (2:46) with titles and narration, the full stage show, a hype-man on stage and dancing NPCs. Recording guide: [docs/CINEMATIC.md](minecraft/docs/CINEMATIC.md).
 
 ### 18:40 — Gentler descriptions in the site menu
 - Three texts in the festival menu (NibiruUI) read as too harsh. Now:
@@ -228,17 +268,17 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ### 18:23 — Real-looking NPCs, brands with logos, Hype Play with games inside, no diacritics 🎮
 - **Speech bubbles fixed:** one bubble per NPC (the new line replaces the old one), short lines over 2–3 rows, and bubbles of NPCs that stand close together no longer overlap.
-- **All NPCs have human skins:** 25 original skins for 51 characters (staff, waiters, bartender, security, DJ, artists, families, teens; promoters in t-shirts in their brand's colours). Preview: [docs/img/npc/cast.png](docs/img/npc/cast.png).
+- **All NPCs have human skins:** 25 original skins for 51 characters (staff, waiters, bartender, security, DJ, artists, families, teens; promoters in t-shirts in their brand's colours). Preview: [docs/img/npc/cast.png](minecraft/docs/img/npc/cast.png).
 - **Brands:**
   - an original logo for each of the 5 fictional brands;
   - animated screens that can be seen from both sides (logo, the game, "play for points", BRAVO! on a win);
-  - each brand has its own booth model. Preview: [docs/img/brand-loops.png](docs/img/brand-loops.png).
+  - each brand has its own booth model. Preview: [docs/img/brand-loops.png](minecraft/docs/img/brand-loops.png).
 - **Hype Play has games inside, like at a real festival:**
   - arcade (reflex, memory, high score), a claw machine, table football for 2, a dance pad on the beat, a photo booth, VR seats, a console corner, basketball and a prize counter;
-  - points with daily limits and a daily top 3. Layout: [docs/HYPE-PLAY.md](docs/HYPE-PLAY.md).
-- **No more diacritics** in the texts players see in our plugin. The strings with diacritics from ey's plugins are listed for ey in [docs/EY-DIACRITICS.md](docs/EY-DIACRITICS.md).
+  - points with daily limits and a daily top 3. Layout: [docs/HYPE-PLAY.md](minecraft/docs/HYPE-PLAY.md).
+- **No more diacritics** in the texts players see in our plugin. The strings with diacritics from ey's plugins are listed for ey in [docs/EY-DIACRITICS.md](minecraft/docs/EY-DIACRITICS.md).
 ### 18:14 — The big main stage: more screens, more lights, Front of House, crew corridor and runway 🎪
-- **The stage is about 1.5× bigger:** 149 blocks wide and 44 high, with 4 towers of stacked LED screens, NIBIRU portals in the middle, speaker hangs and 3 layers of depth. Preview: [front](docs/img/stage/front.png), [from above](docs/img/stage/top.png).
+- **The stage is about 1.5× bigger:** 149 blocks wide and 44 high, with 4 towers of stacked LED screens, NIBIRU portals in the middle, speaker hangs and 3 layers of depth. Preview: [front](minecraft/docs/img/stage/front.png), [from above](minecraft/docs/img/stage/top.png).
 - **Many more screens**, with our own animations (palms and sunset, a planet, an equaliser, stars). Two big side screens show the artist, the track and the BPM.
 - **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, 
 unway-sparks...). New demo: `/ne show play main-stage-demo`.
@@ -247,7 +287,7 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
   - the mixer shows what is playing, with PLAY / LOOP / STOP / BLACKOUT buttons.
 - **Crew corridor** from FOH to the stage, with gates that open only for the team, plus the **security pit** in front of the stage. Anyone not on the team who walks in is gently pushed back out.
 - **The runway** goes from the stage into the crowd, 23 blocks, and ends in a small B-stage. Its LED edges light up in time with the music.
-- Permissions: `nibiru.events.crew` and `nibiru.events.operator`. Everything is explained in [docs/FOH-CORRIDOR-RUNWAY.md](docs/FOH-CORRIDOR-RUNWAY.md).
+- Permissions: `nibiru.events.crew` and `nibiru.events.operator`. Everything is explained in [docs/FOH-CORRIDOR-RUNWAY.md](minecraft/docs/FOH-CORRIDOR-RUNWAY.md).
 - **Safety:** before building, the world is put back exactly as it was (from the old copy), and the whole new area is saved first. `/ne stage restore` takes everything back.
 ### 18:03 — Points in the top-right corner show their digits again 🪙
 - The points showed up as empty squares next to the coin. The digits were drawn in the corner's special font, which only has the coin. Now they're written in the normal Minecraft font.
@@ -261,11 +301,11 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
   - If anyone's screen turns pink or black, tell the team right away.
 - Fixed a few missing line breaks in the shader that would have broken it.
 ### 17:23 — More natural fire, CO2 and smoke on the server; a glow shader to test 🔥
-- **New flame textures**, 4× sharper (64 px) and moving like real fire: tongues that curl and flicker, with a **white-hot core** that stays white whatever the flame colour (blue, purple, pink...). CO2 and smoke are now churning clouds lit from above. Preview: [docs/img/fx/natural.png](docs/img/fx/natural.png).
+- **New flame textures**, 4× sharper (64 px) and moving like real fire: tongues that curl and flicker, with a **white-hot core** that stays white whatever the flame colour (blue, purple, pink...). CO2 and smoke are now churning clouds lit from above. Preview: [docs/img/fx/natural.png](minecraft/docs/img/fx/natural.png).
 - All the art is our own, generated from scratch. We can't use the textures from the StageExperience mod: they belong to its author.
 - **Glow shader (experimental):** makes only our effects shimmer and glow, without touching anything else in the game.
   - It is not in the server pack yet: one shader error would break the texture pack for everyone.
-  - It needs a test in the game first. How to test it: [docs/STAGE-FX.md](docs/STAGE-FX.md#natural-fx-textures-and-the-glow-shader).
+  - It needs a test in the game first. How to test it: [docs/STAGE-FX.md](minecraft/docs/STAGE-FX.md#natural-fx-textures-and-the-glow-shader).
 - The stage models now appear by themselves after a restart.
 ### 17:12 — Everything is live on the server: new stage, big effects, living zones, points 🚀
 - **The new Arena A stage is built in the world:**
@@ -274,7 +314,7 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - **The new effects are on**, with all the new textures in the server pack: flames, lasers, CO2, confetti, streamers, haze, water and sparks. Try /ne show play mega-demo or /ne console.
 - **Living zones, LED screens, brand stands with games, NIBIRU points** and the points counter are all live.
   - **Rejoin the server** to download the new texture pack. Without it, the effects and the stage look wrong.
-- A full server backup was taken first (see [docs/SERVER.md](docs/SERVER.md)).
+- A full server backup was taken first (see [docs/SERVER.md](minecraft/docs/SERVER.md)).
 ### 17:02 — Much bigger stage effects: real flames, layered lasers, CO2, confetti, streamers, haze, water, sparks 🔥
 - **The effects now look like a real festival stage**, inspired by what stage-effect mods do, but built for normal Minecraft (no mods needed):
   - **Flames:** tall animated columns in 6 colours (orange, blue, green, purple, pink, white-hot) that flicker and end in a smoke puff.
@@ -293,22 +333,22 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
   - **presets** (/ne preset <name>) and looping shows.
 - **New 60-second demo show** with everything synced to 128 BPM: /ne show play mega-demo.
 - **Performance cap:** at most 150 effect pieces per burst and 600 at once, so the server stays smooth.
-- Details: [docs/STAGE-FX.md](docs/STAGE-FX.md). Still to check in-game: how it looks on players' screens and performance with a full crowd.
+- Details: [docs/STAGE-FX.md](minecraft/docs/STAGE-FX.md). Still to check in-game: how it looks on players' screens and performance with a full crowd.
 
 ### 16:52 — NIBIRU points on screen and a personal link to the website 🪙
 - **Points counter at the top right:** a gold coin with your points, always visible, updated live. Players can hide it with `/ne hud off`.
 - **`/ne site`** gives every player a link in their own chat that opens the NIBIRU website already signed in to *their* Minecraft account. Rewards there: ticket discount codes and free tickets.
   - Nobody else can get into your account. The link is only in your chat, works only once, expires in 10 minutes, and a new link cancels the old one.
   - The server never stores the link itself, only an unreadable fingerprint of it.
-- **Ready for the website:** a small private API lets the website check a link, read your points and spend them on a reward, never twice for the same order. It is off until the website exists. Details: [docs/POINTS.md](docs/POINTS.md).
+- **Ready for the website:** a small private API lets the website check a link, read your points and spend them on a reward, never twice for the same order. It is off until the website exists. Details: [docs/POINTS.md](minecraft/docs/POINTS.md).
 
 ### 16:50 — The site comes alive: characters in every zone, LED screens, brand stands with games 🎭
-- **Every zone has something going on** ([docs/ZONE-LIFE.md](docs/ZONE-LIFE.md)):
+- **Every zone has something going on** ([docs/ZONE-LIFE.md](minecraft/docs/ZONE-LIFE.md)):
   - when you arrive, a short intro flies the camera around the place and tells you what happens there (SHIFT skips it);
   - then characters keep the place alive: a comedian tells jokes at the stand-up corner, the grill man shouts at Food Corner, fans jump at the Arena, and more;
   - right-click a character to talk to it.
-- **LED screens** ([docs/SCREENS.md](docs/SCREENS.md)) at the entrance, the Arena and every brand stand: welcome texts, what's next on stage, the clock, brand ads. Shows can flash them in sync with the music.
-- **5 brand corners with games** ([docs/ACTIVATIONS.md](docs/ACTIVATIONS.md)), with parody brands, because we can't use the real names:
+- **LED screens** ([docs/SCREENS.md](minecraft/docs/SCREENS.md)) at the entrance, the Arena and every brand stand: welcome texts, what's next on stage, the clock, brand ads. Shows can flash them in sync with the music.
+- **5 brand corners with games** ([docs/ACTIVATIONS.md](minecraft/docs/ACTIVATIONS.md)), with parody brands, because we can't use the real names:
   - **Bulbuc Cola**: shake the bottle;
   - **Banca Transilvampira**: crack the safe;
   - **eMagie**: catch the flash deals;
@@ -318,12 +358,12 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - **To check in-game:** the positions of the brand corners, the stand-up corner and the screens are estimates. Move them with `/ne anchor set <id>`.
 
 ### 16:38 — New stage gear and a modern main stage, made with Codex (GPT-6.3-Astra) 🏗️
-- **New style rules for textures:** [docs/TEXTURE-STYLE.md](docs/TEXTURE-STYLE.md). They are built from the Blockbench and Faithful guides and the Minecraft look: 16 pixels per block, 3–5 shades per colour, light from above, no noise or gradients.
-- **6 models for the stage gear** ([models/stagefx/](models/stagefx/README.md)), each with its animations:
+- **New style rules for textures:** [docs/TEXTURE-STYLE.md](minecraft/docs/TEXTURE-STYLE.md). They are built from the Blockbench and Faithful guides and the Minecraft look: 16 pixels per block, 3–5 shades per colour, light from above, no noise or gradients.
+- **6 models for the stage gear** ([models/stagefx/](minecraft/models/stagefx/README.md)), each with its animations:
   - flame unit, CO2 jet, firework rack, laser box, moving head and blinder.
   - The gear now has a visible body on stage from the start, not only when it fires.
-- **7 pieces for a modern main stage** ([models/stage/](models/stage/README.md)): black deck with an LED edge, aluminium truss arch, animated LED wall, side screens, hanging speakers, subwoofers and a DJ booth.
-- **The new stage goes on top of the old one; ey's generator is not changed** ([docs/STAGE-OVERLAY.md](docs/STAGE-OVERLAY.md)):
+- **7 pieces for a modern main stage** ([models/stage/](minecraft/models/stage/README.md)): black deck with an LED edge, aluminium truss arch, animated LED wall, side screens, hanging speakers, subwoofers and a DJ booth.
+- **The new stage goes on top of the old one; ey's generator is not changed** ([docs/STAGE-OVERLAY.md](minecraft/docs/STAGE-OVERLAY.md)):
   - `/ne stage build` saves the old stage blocks, clears them and puts up the new stage.
   - `/ne stage restore` brings the old stage back exactly.
 - Not yet on the server: the models still have to be copied into BetterModel and the stage built in-game.
@@ -337,9 +377,9 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - **3D models**, all in Minecraft's own pixel style: animated Ferris wheel, NEBUNIRU entrance gate, 16 plants, 18 pieces of
   furniture and the whack-a-mole machine *Dă-i la cap!*.
 - **Not on the server yet:** it needs a restart, and people are testing shows on it right now.
-- Previews: [`references/renders/ui-v2/`](references/renders/ui-v2/) and [`models/`](models/).
+- Previews: [`references/renders/ui-v2/`](minecraft/references/renders/ui-v2/) and [`models/`](minecraft/models/).
 
-![Welcome page](references/renders/ui-v2/welcome.png)
+![Welcome page](minecraft/references/renders/ui-v2/welcome.png)
 
 ### 16:00 — The stage FX textures are in the server texture pack 🎨
 - The server's texture pack now also has our effects: laser beams, light cones, light lenses, the CO2 cloud, the flame and smoke sprites, and the stage sounds. Players get the new pack the next time they join (or with `/nibiru pack send`).
@@ -364,7 +404,7 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
   - **One texture pack:** sent by the core, so there is never a second pack.
 - Without the core on the server, NibiruEvents works on its own exactly as before.
 - Note: this module builds against Paper 26.3; the server runs 26.4 (confirmed at the 15:49 deploy), where it works too.
-- 23 automatic tests pass. **Not yet tested on the server.** Details: [EVENTS-MODULE.md](docs/EVENTS-MODULE.md#with-nibirucore-the-events-module).
+- 23 automatic tests pass. **Not yet tested on the server.** Details: [EVENTS-MODULE.md](minecraft/docs/EVENTS-MODULE.md#with-nibirucore-the-events-module).
 ### 15:22 — Stage FX on the music: flames, fireworks, CO2, lasers, lights (written, not deployed yet) 🔥🎆
 - The main stage now has a festival rig on the stage itself. It is controlled from shows, on the beat of the music:
   - **6 flame jets** on the stage front. They light up the stage around them for real.
@@ -382,7 +422,7 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - A **1-minute demo show** with a metronome: `/ne show play pyro-demo`.
 - The module now builds against **Paper 26.3** (switched back from 26.4 for ItemsAdder). The stage anchors moved to the stage's new spot in **Arena A**.
 - The textures and sounds are placeholders, and the demo track is a stand-in for the real one. **Not yet tested on the server.**
-- Docs: [STAGE-FX.md](docs/STAGE-FX.md), [MUSIC-SYNC.md](docs/MUSIC-SYNC.md).
+- Docs: [STAGE-FX.md](minecraft/docs/STAGE-FX.md), [MUSIC-SYNC.md](minecraft/docs/MUSIC-SYNC.md).
 
 ### 15:15 — The menus are live on the server 🎉
 - Join and you get the **welcome window**; `/menu` or **G** opens the main menu. Say **yes** to the texture pack for the full look (without it, the menus are plain text).
@@ -401,13 +441,13 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - Everything is in **Romanian and English** and works on 26.4 without mods.
 - **The line-up is a caricature**, like the logos: *Wiz Cafealifa* (yoga after the third coffee), *Playboi Cărți* (giant chess), *Tigaia* (rap off the grill), *Don Tolănit* (sunset in the Ferris wheel), *Lil Auzi?* (silent disco), *A$AP Imediat*, headliner **50 de Bani**, and the after-party with *Bad Bunica*. All names are invented. **Times and stages are placeholders** until the team picks them.
 - Tested on a copy of our world: all 248 screens build and all 20 teleports land safely.
-- Previews: [`references/renders/ui-v1/`](references/renders/ui-v1/). Plugin: [`plugins/nibiru-ui/`](plugins/nibiru-ui/).
+- Previews: [`references/renders/ui-v1/`](minecraft/references/renders/ui-v1/). Plugin: [`plugins/nibiru-ui/`](minecraft/plugins/nibiru-ui/).
 
-![Main menu](references/renders/ui-v1/hub.en.png)
+![Main menu](minecraft/references/renders/ui-v1/hub.en.png)
 
 ### 14:40 — BetterModel installed: animated 3D models on 26.4 🧊
 - **BetterModel 3.9.0** compiled from source (commit `2f3a960`) and running on the server: Blockbench models (`.bbmodel`) with animations, shown through item displays, with no client mods.
-- Two small local fixes so it runs on 26.4 (kept in [`patches/`](patches/)): we skip the modules for old versions (1.21.4–1.21.8), and the command system uses the classic registration (the library's new Brigadier mode doesn't know 26.4 yet).
+- Two small local fixes so it runs on 26.4 (kept in [`patches/`](minecraft/patches/)): we skip the modules for old versions (1.21.4–1.21.8), and the command system uses the classic registration (the library's new Brigadier mode doesn't know 26.4 yet).
 - It generates its own resource pack (`build.zip`). Next step: host the pack, then make our own models (food stalls, the mascot, Ferris wheel gondolas).
 
 ### 14:00 — Parody logos in-game, new attractions instead of parkour/spleef 🍉
@@ -418,7 +458,7 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - **Hype Play:** parkour and spleef removed. In their place:
   - **Silent Disco**: a round light-up dance floor of colored glass over froglights, a DJ booth, speakers, and a headphone stand.
   - **Selfie wall** with the mascot.
-- The logos are drawn as images (1 pixel = 1 block) → [`references/renders/site-v1.1/`](references/renders/site-v1.1/). Generator: [`tools/make_murals.py`](tools/make_murals.py).
+- The logos are drawn as images (1 pixel = 1 block) → [`references/renders/site-v1.1/`](minecraft/references/renders/site-v1.1/). Generator: [`tools/make_murals.py`](minecraft/tools/make_murals.py).
 - **Core API v1** (the base for minigame modules: zones, points, brands, telemetry, resource pack) is ready for review in PR #1.
 
 ### 13:45 — NibiruCore becomes the "core" every feature plugs into 🧩
@@ -433,7 +473,7 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
   - **Show rules:** effects only reach the players they are meant for (for example, everyone in the arena), never the whole server. Shows run on the real clock, so a slow server never makes them drift.
 - **For builders, nothing changes:** `/spawn`, `/wp`, `/fs`, `/nv`, `/bp` and `/nibiru gen` work as before. The 12 zone teleports (arena, foodcourt, lunapark…) move over automatically on the next restart.
 - **New for admins:** `/nibiru zone define <name>` turns a WorldEdit selection into a zone. `/nibiru modules` shows which modules are running.
-- How to write a module: [`docs/CORE-API.md`](docs/CORE-API.md). It is built and tested (54 automatic tests) but **not on the server yet**: it goes live with the next deploy.
+- How to write a module: [`docs/CORE-API.md`](minecraft/docs/CORE-API.md). It is built and tested (54 automatic tests) but **not on the server yet**: it goes live with the next deploy.
 
 ### 13:40 — ItemsAdder tested: it doesn't run on 26.4 yet; the server stays on 26.4 ⚙️
 - Goal: real custom textures and models (custom blocks, furniture, food items, logo murals).
@@ -466,7 +506,7 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
   - the Space Theatre dome, the amphitheatre (The Fool) and the Central Stage (B), turned to match the map
   - the beach with dunes and the sea, plus the rusty shipwreck offshore
 - **Arena A:** the Beach, Please! stage on a sand-coloured plaza with the pink swirl logo, palm roundels and VIP decks.
-- **Professional style rules** in [`docs/STYLE.md`](docs/STYLE.md), researched from professional build teams' guides:
+- **Professional style rules** in [`docs/STYLE.md`](minecraft/docs/STYLE.md), researched from professional build teams' guides:
   - textures in gradients and clusters, not random speckle
   - worn path centres, kerbs, and coarse-dirt edges where lawn meets path
   - the shoreline steps through dry sand, wet sand, shallows and deep water
@@ -481,38 +521,38 @@ unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - **Teleports:** `/wp arena`, `/wp foodcourt`, `/wp crescent`, `/wp beergarden`, `/wp lunapark`, `/wp hypeplay`, `/wp planets`, `/wp sports`, `/wp centralstage`, `/wp spacetheatre`, `/wp entrance`, `/wp beach`.
 - A full world backup was taken before the build. Previews (rendered from the real block textures):
 
-![Site from above](references/renders/site-v1/site-top.jpg)
+![Site from above](minecraft/references/renders/site-v1/site-top.jpg)
 
 | | |
 |---|---|
-| ![Hype Play](references/renders/site-v1/zone-hypeplay.jpg) | ![Food court](references/renders/site-v1/zone-foodcourt-crescent.jpg) |
-| ![Lunapark + Berăria](references/renders/site-v1/zone-beergarden-lunapark.jpg) | ![Arena A](references/renders/site-v1/zone-arena.jpg) |
+| ![Hype Play](minecraft/references/renders/site-v1/zone-hypeplay.jpg) | ![Food court](minecraft/references/renders/site-v1/zone-foodcourt-crescent.jpg) |
+| ![Lunapark + Berăria](minecraft/references/renders/site-v1/zone-beergarden-lunapark.jpg) | ![Arena A](minecraft/references/renders/site-v1/zone-arena.jpg) |
 
-More views: [planets](references/renders/site-v1/zone-planets.jpg) · [sports + zipline](references/renders/site-v1/zone-sports-zipline.jpg) · [Central Stage + beach](references/renders/site-v1/zone-central-stage-beach.jpg) · [domes, amphitheatre, wreck](references/renders/site-v1/zone-domes-amphi-wreck.jpg) · [entrance + astronaut](references/renders/site-v1/zone-entrance-astronaut.jpg) · [whole site, 3/4 view](references/renders/site-v1/site-oblique.jpg)
+More views: [planets](minecraft/references/renders/site-v1/zone-planets.jpg) · [sports + zipline](minecraft/references/renders/site-v1/zone-sports-zipline.jpg) · [Central Stage + beach](minecraft/references/renders/site-v1/zone-central-stage-beach.jpg) · [domes, amphitheatre, wreck](minecraft/references/renders/site-v1/zone-domes-amphi-wreck.jpg) · [entrance + astronaut](minecraft/references/renders/site-v1/zone-entrance-astronaut.jpg) · [whole site, 3/4 view](minecraft/references/renders/site-v1/site-oblique.jpg)
 
 ### 12:29 — Decision: modular core with an API 🧩
 - NibiruCore becomes **the** core and exposes an API. Features such as events, minigames and food plug in as **modules** through that API, which keeps the project flexible.
 - NibiruEvents is the first module. It runs on its own until the API ships, then connects to it.
-- What the events module needs from the core API (zones, points/anchors, brands, telemetry, resource pack, commands): [docs/CORE-API-NEEDS.md](docs/CORE-API-NEEDS.md).
+- What the events module needs from the core API (zones, points/anchors, brands, telemetry, resource pack, commands): [docs/CORE-API-NEEDS.md](minecraft/docs/CORE-API-NEEDS.md).
 
 ### 12:25 — Events module: NibiruEvents 0.1.0 written (not deployed yet) 🎆
-- New plugin [`plugins/nibiru-events/`](plugins/nibiru-events/). It turns NIBIRU into an **event platform**: brand campaigns, plus artist announcements and concerts in the style of Fortnite and Roblox. It runs alongside NibiruCore, which stays the build-tools plugin, and uses its own command, `/ne`.
+- New plugin [`plugins/nibiru-events/`](minecraft/plugins/nibiru-events/). It turns NIBIRU into an **event platform**: brand campaigns, plus artist announcements and concerts in the style of Fortnite and Roblox. It runs alongside NibiruCore, which stays the build-tools plugin, and uses its own command, `/ne`.
 - **Events:** a schedule with countdown boss bar, a show that starts on the exact second, attendance tracking, and repeated runs for different audiences.
 - **Show engine:** shows are written in YAML with timestamps from the track, such as `0:35`: "flash + pyro + fireworks". Shows stay in sync even when the server lags.
 - **Stage FX:** flame jets, smoke columns, spark fountains, confetti, fireworks, sweeping lasers and a full-screen flash. Only the audience sees them.
 - **Brands:** campaigns with goals (visit the brand zone, attend the show, collect items) and rewards (cosmetics, messages). Every visit and every attendance is measured for brand reports.
-- **Resource pack** in [`resourcepack/`](resourcepack/): animated flame and smoke textures, the flash font, a brand logo font, show sounds and a demo cosmetic. All placeholders for now.
+- **Resource pack** in [`resourcepack/`](minecraft/resourcepack/): animated flame and smoke textures, the flash font, a brand logo font, show sounds and a demo cosmetic. All placeholders for now.
 - Demo shows: a 90-second **artist reveal** and a 3-minute **concert** with scene transitions. The pyro and laser positions are set on the generated main stage.
-- Builds against Paper 26.4. 10 unit tests pass. **Not yet tested on the server.** Docs: [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md).
+- Builds against Paper 26.4. 10 unit tests pass. **Not yet tested on the server.** Docs: [docs/EVENTS-MODULE.md](minecraft/docs/EVENTS-MODULE.md).
 
 ### 11:30 — Beach, Please! main stage, first version, built on the server 🏗️
 - A generator in NibiruCore (`/nibiru gen mainstage`) builds the stage from the measurements in the render: **191 × 229 × 30 blocks, 76,806 blocks placed in 1.4 seconds**.
 - Includes: the green-and-black stage with stepped truss towers (peaks at 28 m), 4 screens, speakers, a catwalk + B-stage, the FOH tower, 5 delay towers, barriers, the lawn with the roundel and paths, the VIP side decks, the service yard with tents.
 - Placement: the front of the stage at **0 80 120**, facing spawn (spawn is in the middle of the audience).
 - It's also saved as a schematic (`nibiru-mainstage.schem`), so anyone can move it with WorldEdit; the area was backed up before placement.
-- Previews: [front](references/renders/mainstage-v1-front.png) · [from above](references/renders/mainstage-v1-top.png)
+- Previews: [front](minecraft/references/renders/mainstage-v1-front.png) · [from above](minecraft/references/renders/mainstage-v1-top.png)
 
-![Main stage v1 — front view](references/renders/mainstage-v1-front.png)
+![Main stage v1 — front view](minecraft/references/renders/mainstage-v1-front.png)
 
 ### 11:25 — FastAsyncWorldEdit back on 26.4
 - The team replaced WorldEdit with FastAsyncWorldEdit, but the uploaded version didn't support 26.4 and the server crashed on restart.
@@ -520,7 +560,7 @@ More views: [planets](references/renders/site-v1/zone-planets.jpg) · [sports + 
 - Two players were added to the whitelist.
 
 ### 11:05 — Render described: the main stage has dimensions 📐
-- Astra 6.3 watched the video and wrote the builder's reference → [`references/nibiru-render/DESCRIPTION.md`](references/nibiru-render/DESCRIPTION.md).
+- Astra 6.3 watched the video and wrote the builder's reference → [`references/nibiru-render/DESCRIPTION.md`](minecraft/references/nibiru-render/DESCRIPTION.md).
 - **Beach, Please! main stage** (likely; there's no visible sign in the clip): about **96 m wide × 24 m deep × 28 m tall**, green-and-black base, stepped truss towers (tallest ~28 m at 20 m from center), 4 vertical screens, a catwalk down to a B-stage, the FOH tower ~45 m in front, a lawn ~180 × 170 m up to the Ferris wheel.
 - Also mapped: the circular black stage by the sea, the **NIBIRU FESTIVAL CITY** arch with the astronaut holding the pink planet, the 30 m Ferris wheel, the fair, the shop market, the courts, the silver dome, the *DARE TO DREAM* wall, the coastline with the breakwater.
 - Included: color palette + Minecraft blocks for every material.
@@ -535,7 +575,7 @@ More views: [planets](references/renders/site-v1/zone-planets.jpg) · [sports + 
 - The project is now on GitHub (`hackstage-minecraft-blocky`); this timeline updates with every step.
 
 ### 10:43 — Nibiru render video under analysis
-- Downloaded the Nibiru promo render from Facebook (46 s, 1080p) → [`references/nibiru-render/render.mp4`](references/nibiru-render/render.mp4).
+- Downloaded the Nibiru promo render from Facebook (46 s, 1080p) → [`references/nibiru-render/render.mp4`](minecraft/references/nibiru-render/render.mp4).
 - An AI model (Astra 6.3) is watching the video and describing it: structures, dimensions, the main stage, layout, block palette → `references/nibiru-render/DESCRIPTION.md`.
 
 ### 10:42 — Server ready for building ✅
@@ -548,7 +588,7 @@ More views: [planets](references/renders/site-v1/zone-planets.jpg) · [sports + 
 ### 10:39 — NibiruCore 0.1.0 plugin built
 - `/spawn`, `/wp` (shared waypoints), `/fs` (fly speed), `/nv` (night vision).
 - `/bp` — lays an image (the official map, renders) on the ground as colored blocks, to build over it at 1 block ≈ 1 m.
-- Source: [`plugins/nibiru-core/`](plugins/nibiru-core/).
+- Source: [`plugins/nibiru-core/`](minecraft/plugins/nibiru-core/).
 
 ### 10:35 — Server reconfigured
 - Full backup before any change.
@@ -564,4 +604,4 @@ More views: [planets](references/renders/site-v1/zone-planets.jpg) · [sports + 
 
 ---
 
-Plan by phase: [`docs/ROADMAP.md`](docs/ROADMAP.md) · Technical server state: [`docs/SERVER.md`](docs/SERVER.md)
+Plan by phase: [`docs/ROADMAP.md`](minecraft/docs/ROADMAP.md) · Technical server state: [`docs/SERVER.md`](minecraft/docs/SERVER.md)

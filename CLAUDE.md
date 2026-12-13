@@ -4,15 +4,16 @@ NIBIRU in Minecraft (blocky): recreating the NIBIRU festival resort, then runnin
 
 ## Mandatory: document every change in `.md`
 The team asked for this. **Every addition or change ships with `.md` documentation in the same commit:**
-- a new system or feature gets a doc in `docs/`, or a new section in an existing one, linked from `README.md`;
-- a changed behavior, YAML format or command updates its doc (`docs/SHOW-ENGINE.md`, `docs/EFFECTS.md`, `docs/EVENT-COMMANDS.md`, ...);
+- a new system or feature gets a doc in `minecraft/docs/`, or a new section in an existing one, linked from `README.md`;
+- a changed behavior, YAML format or command updates its doc (`minecraft/docs/SHOW-ENGINE.md`, `minecraft/docs/EFFECTS.md`, `minecraft/docs/EVENT-COMMANDS.md`, ...);
 - every change gets an entry at the top of [TIMELINE.md](TIMELINE.md), in Romania time, written for organizers;
-- server deploys are logged in [docs/SERVER.md](docs/SERVER.md).
+- server deploys are logged in [docs/SERVER.md](minecraft/docs/SERVER.md).
 
 ## Layout
-- `plugins/nibiru-core/`: NibiruCore, the build helpers (`/nibiru`, `/wp`, `/bp`, structure generators). Package `ro.nibiru.core`.
-- `plugins/nibiru-events/`: NibiruEvents, the events module (`/ne`, also `/nibiru events`), registered as the core module `events` when NibiruCore is on the server (only package `ro.nibiru.events.core` touches the core API; it builds against `plugins/nibiru-core/api` through `includeBuild`). Modules `api` (`ro.nibiru.events.api`) and `plugin` (`ro.nibiru.events`). Design: [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md).
-- `resourcepack/`: the resource pack source, zipped by `plugins/nibiru-events` → `.\gradlew.bat packZip`.
+Everything Minecraft lives in `minecraft/`; `roblox/` is for the Roblox side. The root keeps only `README.md`, `TIMELINE.md`, `CLAUDE.md`, `license.md`, `.gitignore`, `assets/` and `chat-history/`. The test tool is `minecraft/tools/rt`; it syncs the whole repo, so commands run from the repo root (`minecraft/tools/rt sh 'cd minecraft/plugins/nibiru-core && ./gradlew build'`).
+- `minecraft/plugins/nibiru-core/`: NibiruCore, the build helpers (`/nibiru`, `/wp`, `/bp`, structure generators). Package `ro.nibiru.core`.
+- `minecraft/plugins/nibiru-events/`: NibiruEvents, the events module (`/ne`, also `/nibiru events`), registered as the core module `events` when NibiruCore is on the server (only package `ro.nibiru.events.core` touches the core API; it builds against `minecraft/plugins/nibiru-core/api` through `includeBuild`). Modules `api` (`ro.nibiru.events.api`) and `plugin` (`ro.nibiru.events`). Design: [docs/EVENTS-MODULE.md](minecraft/docs/EVENTS-MODULE.md).
+- `minecraft/resourcepack/`: the resource pack source, zipped by `minecraft/plugins/nibiru-events` → `.\gradlew.bat packZip`.
 
 ## Build
 - JDK 25 and Gradle through each plugin's wrapper: `.\gradlew.bat build` inside the plugin folder.
@@ -28,4 +29,4 @@ The team asked for this. **Every addition or change ships with `.md` documentati
 ## Words players see (organizers' request, 2026-12-13)
 - The place is NEBUNIRU, a **resort** (`statiune`): never "festival", "NIBIRU" or "Beach, Please!" in chat, signs, menus, screens, models, NPC lines or the website.
 - No diacritics in any text a player sees. Code names (`ro.nibiru`, `/ne`) stay.
-- Plan, land and interfaces of the current update: [docs/RESORT-PLAN.md](docs/RESORT-PLAN.md).
+- Plan, land and interfaces of the current update: [docs/RESORT-PLAN.md](minecraft/docs/RESORT-PLAN.md).
