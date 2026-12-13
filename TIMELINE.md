@@ -6,16 +6,23 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:42 — Live: circus, points panel top left, skating with clicks, textures before you enter
+- **Circus** on the server: cannon, hammer, trapeze and popcorn, plus 60 small scenes on the beaches.
+- **Top-left panel** for every player: NEBUNIRU logo, your points, players online. It hides while a menu is open.
+- **Skatepark:** left or right click pushes the board; a controls panel shows on the right while you ride (`/skate ui` turns it off).
+- **Textures at login:** the download screen now shows while you connect, before the world appears. Tried on a copy of the server with a test client first.
+- **Arena A:** music between acts, a crowd in front of the stage, "Paza scenei" (500 points to go on stage), 7 light shows.
+- Checks after the restart: 0 errors, 19 TPS, all NPCs and routes in place. Restart took about 2 minutes. Log: [SERVER.md](minecraft/docs/SERVER.md).
 ### 07:45 — README pitch shows the whole resort; companion concept removed
 - The opening line now lists what players actually do: eMagie deliveries, skatepark tricks, ten plaza games, circus stunts, the Ferris wheel, zipline and fair rides, and what points buy (merch, the prize wheel, a turn at the DJ decks in Arena A).
 - Removed the companion browser prototype and the proposed Roblox concepts from the README (the team dropped that idea).
 - The licence now lists Shaff.dev next to Blocky Studios as a contact for permission requests.
-### 07:30 — The resource pack downloads before you enter the resort (NibiruCore 0.5.3, not live yet)
+### 07:30 — The resource pack downloads before you enter the resort (NibiruCore 0.5.3, live since 07:42)
 - Players now get the download screen **while they log in**, before the world appears, the way vanilla servers do it. Nobody walks around the resort without the models, menus and sounds while the download runs.
 - A very slow download (over 2 minutes) lets the player in and finishes in the game. Players who already have the pack aren't sent it a second time.
 - After a new pack build, the next logins get the new pack; `/nebuniru pack send @a` still pushes it to players already online.
 - Built and unit-tested; not yet tried with a game client (no free test slot). How it works: [RESOURCE-PACK.md](minecraft/docs/RESOURCE-PACK.md).
-### 07:30 — New panel in the top-left corner: logo, your points, players online (ready, not on the server yet)
+### 07:30 — New panel in the top-left corner: logo, your points, players online (live since 07:42)
 - Every player now sees a small panel in the **top-left corner**: the NEBUNIRU logo, their points and how many players are online (for example "12 online"). It replaces the points counter at the top right, which covered the top of the menus.
 - Points change the moment they are earned. The online number changes when someone joins or leaves.
 - The panel **disappears while a menu or the cinematic tour is on screen** and comes back after. `/ne hud off` hides it, `/ne hud on` brings it back.
