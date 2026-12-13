@@ -1,6 +1,6 @@
 # In-game screenshots
 
-Captured on 2026-12-13 on the test server, on a copy of the live map and plugins (NibiruCore 0.5.2, NibiruEvents 0.8.2, the live modules) plus NibiruCircus 0.1.0, which is on main but not on the live server yet. Paper 26.4, the server resource pack, the game's own sunrise sky.
+Captured on 2026-12-13 on the test server, on a copy of the live map and plugins (NibiruCore 0.5.2, NibiruEvents 0.8.2, the live modules) plus NibiruCircus 0.1.0 (live since 07:42). Paper 26.4, the server resource pack, the game's own sunrise sky.
 
 83 stills (1280x720 JPG, quality 82) and 8 GIFs (640 px wide). The GIFs are time-lapses: the test client renders with software OpenGL at about 5 frames a second, so the frames are 0.2 to 0.5 s apart and play faster than real time.
 

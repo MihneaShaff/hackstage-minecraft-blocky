@@ -6,6 +6,15 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:58 — 83 in-game screenshots and 8 GIFs in the README
+- The README now has an "In-game screenshots" spoiler under "Inside the resort": 14 areas, from the gates and menus to the rides, skatepark, circus, beaches and Arena A. Captions: [showcase](minecraft/docs/img/showcase/README.md).
+- The GIFs are time-lapses (the test client records about 5 frames a second).
+### 07:57 — 83 screenshots and 8 GIFs of the whole resort, ready for the README
+- Taken in the game on a test copy of the live map: the gates, the beaches on every side, the food boulevard, the shop and its prize wheel, the brand plaza, eMagie deliveries, the skatepark, every Lunapark ride with its attendant, the ziplines, the fair games, the Big Top, the stages and a show, Hype Play, chess, the courts, the people chatting around the resort, and the full-screen menus.
+- GIFs: the Ferris wheel, a carousel ride, the beach zipline, the human cannon, a skate ollie, the stage lasers, a chat between two kids, and the menus opening.
+- In [`minecraft/docs/img/showcase/`](minecraft/docs/img/showcase/README.md) with a caption for each picture. The block for the README is ready in [snippet.md](minecraft/docs/img/showcase/snippet.md).
+- One sign to change on the food boulevard: a restaurant is called "Burger King Kong", which contains a real brand name. It is left out of the pictures.
+
 ### 07:53 — Live: Busculada bumper cars and the big hammer at the Lunapark
 - **Busculada:** right-click Nea Busca at the gate to get in a car (W forward, S back, SPACE turbo). Bump the other players and the tourists, then the podium and the points.
 - **Big hammer at the Lunapark:** Tata Ciocanel starts a round; hit the bell for points (three paid rounds a day, shared with the zipline hammer).
@@ -33,12 +42,6 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Textures at login:** the download screen now shows while you connect, before the world appears. Tried on a copy of the server with a test client first.
 - **Arena A:** music between acts, a crowd in front of the stage, "Paza scenei" (500 points to go on stage), 7 light shows.
 - Checks after the restart: 0 errors, 19 TPS, all NPCs and routes in place. Restart took about 2 minutes. Log: [SERVER.md](minecraft/docs/SERVER.md).
-### 08:27 — 83 screenshots and 8 GIFs of the whole resort, ready for the README
-- Taken in the game on a test copy of the live map: the gates, the beaches on every side, the food boulevard, the shop and its prize wheel, the brand plaza, eMagie deliveries, the skatepark, every Lunapark ride with its attendant, the ziplines, the fair games, the Big Top, the stages and a show, Hype Play, chess, the courts, the people chatting around the resort, and the full-screen menus.
-- GIFs: the Ferris wheel, a carousel ride, the beach zipline, the human cannon, a skate ollie, the stage lasers, a chat between two kids, and the menus opening.
-- In [`minecraft/docs/img/showcase/`](minecraft/docs/img/showcase/README.md) with a caption for each picture. The block for the README is ready in [snippet.md](minecraft/docs/img/showcase/snippet.md).
-- One sign to change on the food boulevard: a restaurant is called "Burger King Kong", which contains a real brand name. It is left out of the pictures.
-
 ### 07:40 — The whole server is in the repo, cleaned of secrets
 - [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.
 - Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.

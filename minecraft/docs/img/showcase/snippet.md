@@ -1,6 +1,6 @@
 <details><summary><b>In-game screenshots</b></summary>
 
-<p><i>Captured in game on a copy of the live map, 2026-12-13. The Big Top is on main but not on the live server yet. GIFs are time-lapses. Captions: <a href="minecraft/docs/img/showcase/README.md">minecraft/docs/img/showcase/README.md</a>.</i></p>
+<p><i>Captured in game on a copy of the live map, 2026-12-13. GIFs are time-lapses. Captions: <a href="minecraft/docs/img/showcase/README.md">minecraft/docs/img/showcase/README.md</a>.</i></p>
 
 <h3>Arrival and gates</h3>
 <p>
