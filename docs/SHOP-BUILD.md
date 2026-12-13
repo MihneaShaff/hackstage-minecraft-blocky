@@ -14,7 +14,7 @@ Regenerate with `python3 models/shop/make.py` (Pillow and NumPy). [Wheel preview
 
 The ground floor opens onto the reception queue on the west, a central runway, the photo booth in the southwest and the wheel to the south. The west stairs climb south to the gallery. Enter the east flume at its south end. All three changing capsules look north over the rear bridge.
 
-[Floor check](img/shop/plan.png) shows the street at the top and the upper floor at right. Dots mark layout points. Reproduce from the root with the following commands.
+[Floor check](img/shop/plan.png) shows the street at the top and the upper floor at right. Gold marks show which way to face at each rack. Blue dots locate the three fitting rooms. Cream dots mark other layout points. Reproduce from the root with the following commands.
 
 ```sh
 tools/rt sh 'G=plugins/nibiru-core/plugin/src/main/java/ro/nibiru/core/gen; javac -d /tmp/shop "$G/Canvas.java" "$G/resort/shop/Shop.java" models/shop/ShopPreview.java && java -cp /tmp/shop ShopPreview > /rig/blocks.txt'
