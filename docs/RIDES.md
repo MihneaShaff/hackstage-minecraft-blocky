@@ -2,6 +2,8 @@
 
 The amusement park (Lunapark, zone F) and the roller rink (zone Q) were decoration only. NibiruEvents now runs seven rides on top of ey's generated structures (`Fun.java` in NibiruCore, unchanged): Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride and roller skating. Each ride has two looks. With the **block look** nothing in the world changes and everything a ride adds is a display entity that exists only while someone rides. With the **model look** ([below](#3d-models)) the generated blocks are put aside and 3D models stand there all the time.
 
+The bigger bumper car game, **Busculada**, has its own arena and its own doc: [BUMPER-GAME.md](BUMPER-GAME.md). It shares the seats, the car models and the physics with the ride below, and it appears in `/ne rides status`.
+
 Code: `plugins/nibiru-events/plugin/src/main/java/ro/nibiru/events/rides/`. Settings: `plugins/NibiruEvents/rides.yml`. Tests: `RidesTest`.
 
 ## Installing on a live server

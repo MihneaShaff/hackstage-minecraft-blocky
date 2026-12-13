@@ -24,6 +24,8 @@ The site on the server is X -343..420, Z -285..230. Beyond it is void, and that 
 | Food boulevard, 10 restaurants | -90..110 | 236..372 | food |
 | NEBUNIRU Shop with IRL Rewards | 114..160 | 236..296 | shop |
 | Games corner and zipline tower | 164..230 | 236..296 | rides |
+| Busculada, bumper car game ([BUMPER-GAME.md](BUMPER-GAME.md)) | -137..-94 | -277..-245 | rides |
+| Big hammer at the Lunapark | -239..-230 | -222..-209 | rides |
 | Brand plaza | 114..230 | 300..372 | brands |
 | Skatepark, around the bowl at 128 140 | 95..185 | 124..228 | skate |
 | Promenade that links Hype Play with the new district | 188..200 | 130..235 | coast |
@@ -74,6 +76,7 @@ Card pictures: `plugins/nibiru-ui/art/cards/<art>.png`, 48 x 48, hard pixels.
 | Brand plaza and new brand identities | `gen/resort/brands`, `models/brands`, `layouts/brands.json` | NibiruEvents |
 | eMagie parcels | `models/courier` | `plugins/nibiru-courier` |
 | Lunapark rides | `models/rides` | NibiruEvents `rides` |
+| Busculada and the big hammer | `gen/resort/lunapark`, `models/busculada`, `models/fair`, `layouts/lunapark.json` | NibiruEvents `rides`, `fair` |
 | Stage programme, sponsored moments, your own show | | NibiruEvents, NibiruUI |
 | Menus, sky in the menus, `/warp` | `plugins/nibiru-ui/art` | NibiruUI |
 | Big Top and quiet zones | `models/circus`, `models/decor` | `plugins/nibiru-circus` |

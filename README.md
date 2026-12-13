@@ -161,6 +161,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 - [Football, basketball and padel with human or NPC opponents](docs/SPORTS.md)
 - [Giant chess (real rules, NPC opponent) and the timed hedge maze](docs/CHESS-MAZE.md)
 - [Food Corner stalls and free orders](docs/FOOD-COURT.md)
+- [Busculada, the bumper car game, and the big high striker](docs/BUMPER-GAME.md)
 - [Lunapark rides (Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride) and the roller rink](docs/RIDES.md)
 - [Resort food counters and partner fences](docs/RESORT.md)
 - [Beraria: alcohol-free bars, a small concert stage with a house band, tables and guests](docs/BERARIA.md)
