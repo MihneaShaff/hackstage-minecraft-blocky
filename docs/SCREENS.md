@@ -36,6 +36,8 @@ The anchor is the middle of the screen's bottom row. Use a block centre and a ca
 
 The [brand screens](ACTIVATIONS.md) use three illustrated image slides with eight seconds per slide. A win overrides both sides for three seconds. The plugin installs the bundled art in `screens/brands/` on first use.
 
+Pictures for a moment come in with `takeOver`: the [artists](PROGRAMME.md) (`screens/acts/*.png`, four frames each), the brand of a sponsored moment and the [player on stage](YOUR-SHOW.md), whose poster with the face of their skin is drawn into `screens/yourshow/` and cleared at every start.
+
 ### Arena A live side screens
 
 `imag-west` and `imag-east` use `stage-only: true`, so their frames disappear during edits and after restore. Each 9 × 5 panel uses 45 maps. A complete change of both panels can cost 1,440 KB per nearby viewer. The playlist runs for 12, 8 and 6 seconds at 1 fps. Unchanged track, next act and clock text skip redraws. Updated tiles only repaint changed pixels. Long animated loops use BetterModel. See the [FOH guide](FOH-CORRIDOR-RUNWAY.md) for rehearsal controls.

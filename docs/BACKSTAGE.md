@@ -14,7 +14,7 @@ The service lane replaces the old marquees south of the deck. Enter through the 
 
 ## Pass check
 
-Right-click the bars at X 46 to 48, Z 176. The gate moves one person across, leaving the bars closed. Entry requires `nibiru.events.artist` (default false) or existing crew access, including operators and admins. Artists receive no FOH controls. Players can leave without a pass. Every five ticks the gate checks feet in the yard and wing approaches at Y 79 through 89 and returns visitors without access to the apron.
+Right-click the bars at X 46 to 48, Z 176. The gate moves one person across, leaving the bars closed. Entry requires `nibiru.events.artist` (default false) or existing crew access, including operators and admins. Artists receive no FOH controls. A player whose [own show](YOUR-SHOW.md) is on is let through for exactly that time (`AccessZones.pass`); the stage manager who sells it stands outside the gate at X 50. Players can leave without a pass. Every five ticks the gate checks feet in the yard and wing approaches at Y 79 through 89 and returns visitors without access to the apron.
 
 ## Artist village
 

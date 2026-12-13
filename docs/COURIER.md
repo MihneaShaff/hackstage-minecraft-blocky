@@ -15,7 +15,7 @@ A game on foot through the whole resort. At the eMagie stand the player takes pa
 | Tura usoara | 1 | Close to the stand | 9 |
 | Tura normala | 3 | Through the whole resort | 25 |
 | Tura express | 5 | One clock for all five | 47 |
-| Colet fragil | 2 | Three knocks and it breaks: a jump is one, a fall of 1.2 blocks is one, of 3 blocks two | 22 |
+| Colet fragil | 2 | Three knocks and it breaks: a jump is one, a fall of 2 blocks is one, of 3 blocks two | 22 |
 
 The older sorting game (`emagie-flash-deals`) is still there as the button **Sortarea coletelor** in the same menu.
 
@@ -45,6 +45,7 @@ The route comes from the [path finder](PATHFINDER.md): it goes where a player ca
 | Death | The tour goes on after the respawn. A fragile parcel breaks |
 | Leaving the server | The tour waits 5 minutes (`reconnect-minutes`). Later than that, delivered parcels are paid at the next join |
 | Teleport or warp | New route from there, no speed bonus |
+| A zone intro or a cinematic takes the camera | The tour and its clocks wait, the tip stays |
 | Another world | The trail waits until the player is back |
 | Reload or restart | Every tour ends, delivered parcels are paid |
 | The path finder finds no way to somebody | Somebody else gets the parcel, chosen before the tour starts |

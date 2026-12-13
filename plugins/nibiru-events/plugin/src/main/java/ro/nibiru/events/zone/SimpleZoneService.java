@@ -159,6 +159,11 @@ public final class SimpleZoneService implements ZoneService, Listener {
         }
     }
 
+    /** An anchor another file brings along. Anything already known under this name (zones.yml, a core point) wins. */
+    public void addDefaultAnchor(String anchorId, Location location) {
+        if (anchor(anchorId).isEmpty()) anchors.put(anchorId, location.clone());
+    }
+
     /** Salveaza (sau muta) o ancora in zones.yml. Folosit de {@code /ne anchor set}. */
     public void setAnchor(String anchorId, Location location) {
         anchors.put(anchorId, location.clone());

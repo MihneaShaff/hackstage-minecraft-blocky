@@ -43,6 +43,7 @@ public final class VenueService implements Listener {
         shutdown();
         world=Bukkit.getWorld(plugin.getConfig().getString("venues.world","world"));
         if (world==null) return;
+        rides.load(world,new File(plugin.getDataFolder(),"ziplines.yml"));
         for (var name : NAMES) {
             var overlay=new VenueOverlay(world,plugin.getDataFolder().toPath().resolve("data/venues"),name,this);
             overlays.put(name,overlay);
@@ -54,6 +55,7 @@ public final class VenueService implements Listener {
         for (var name : List.copyOf(live.keySet())) close(name);
         overlays.values().forEach(VenueOverlay::release);
         overlays.clear();
+        rides.close();
         models.closeAll();
     }
 
@@ -83,6 +85,7 @@ public final class VenueService implements Listener {
     private void open(String name) {
         var plan=overlays.get(name).layout();
         live.put(name,plan);
+        rides.venue(name,true);
         if (name.equals("spacetheatre") || name.equals("fool")) {
             String id=name.equals("fool") ? "fool_mic" : "dome_sky";
             plugin.zones().anchor(id).filter(a -> a.getWorld()==world).ifPresentOrElse(
@@ -110,8 +113,7 @@ public final class VenueService implements Listener {
     }
 
     private static String key(String name,VenuePlan.Piece piece) {
-        return piece.model().equals("ride_trolley") ? "trolley-"+(int)Math.floor(piece.x()) :
-                name+"-"+piece.model()+"-"+piece.x()+"-"+piece.z();
+        return name+"-"+piece.model()+"-"+piece.x()+"-"+piece.z();
     }
 
     private void close(String name) {
@@ -122,7 +124,7 @@ public final class VenueService implements Listener {
         vip.close(plan,name.equals("vip"));
         var show=shows.remove(name);
         if (show!=null) show.close();
-        if (name.equals("ziplines")) rides.close();
+        rides.venue(name,false);
         if (name.equals("beraria")) beraria.close();
         if (name.equals("trampoline")) trampolines.close();
         plugin.life().closeVenue(name);
@@ -177,8 +179,8 @@ public final class VenueService implements Listener {
                 hits.put(stop,world.spawn(location,Interaction.class,i -> {
                     Props.tag(i,entry.getKey());
                     if (local) i.setVisibleByDefault(false);
-                    i.setInteractionWidth(stop.bar() ? 3f : stop.line()!=null ? 1.5f : .96f);
-                    i.setInteractionHeight(stop.line()!=null ? 2f : 1.15f);
+                    i.setInteractionWidth(stop.bar() ? 3f : .96f);
+                    i.setInteractionHeight(1.15f);
                 }));
             }
             if (local)
@@ -211,16 +213,13 @@ public final class VenueService implements Listener {
                 player.sendActionBar(Text.mm("<gold>Vino mai aproape.</gold>"));
                 return;
             }
-            if (stop.line()!=null) rides.board(player,stop.line());
-            else {
-                var location=at(stop);
-                String venue=live.entrySet().stream().filter(e -> e.getValue().stops.contains(stop))
-                        .map(Map.Entry::getKey).findFirst().orElse("vip");
-                if (venue.equals("beraria") && beraria.click(player,stop,location,live.get(venue))) return;
-                var show=shows.get(venue);
-                if (show!=null) show.face(location);
-                vip.click(player,stop,location,venue,plugin);
-            }
+            var location=at(stop);
+            String venue=live.entrySet().stream().filter(e -> e.getValue().stops.contains(stop))
+                    .map(Map.Entry::getKey).findFirst().orElse("vip");
+            if (venue.equals("beraria") && beraria.click(player,stop,location,live.get(venue))) return;
+            var show=shows.get(venue);
+            if (show!=null) show.face(location);
+            vip.click(player,stop,location,venue,plugin);
             return;
         }
     }

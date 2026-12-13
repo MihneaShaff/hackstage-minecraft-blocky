@@ -284,7 +284,9 @@ public final class PathService implements PathFinder, Listener {
             return;
         }
         finish(r, a.status(), a.points());
-        if (a.status() == Route.Status.FOUND) recheck(r, a.points());
+        // Without a route the two ends are what may have changed: something was built there, or taken away.
+        recheck(r, a.status() == Route.Status.FOUND ? a.points()
+                : List.of(new RoutePoint(r.from[0], r.from[1], r.from[2], 0), new RoutePoint(r.to[0], r.to[1], r.to[2], 8)));
     }
 
     private void finish(Request r, Route.Status status, List<RoutePoint> points) {
@@ -304,7 +306,7 @@ public final class PathService implements PathFinder, Listener {
             for (int x = cx - 1; x <= cx + 1; x++) {
                 for (int z = cz - 1; z <= cz + 1; z++) {
                     WalkChunk c = map.chunks.get(Chunk.getChunkKey(x, z));
-                    if (c != null && c != WalkChunk.EMPTY && now - c.checkedAt > RECHECK) old.add(Chunk.getChunkKey(x, z));
+                    if (c != null && now - c.checkedAt > RECHECK) old.add(Chunk.getChunkKey(x, z));
                 }
             }
         }
@@ -312,7 +314,7 @@ public final class PathService implements PathFinder, Listener {
     }
 
     private void compile(World world, long key, ChunkSnapshot snapshot) {
-        WalkChunk chunk = WalkChunk.EMPTY;
+        WalkChunk chunk = WalkChunk.nothing();
         if (snapshot != null) {
             Set<BlockData> unknown = new HashSet<>();
             int min = world.getMinHeight(), max = world.getMaxHeight();
@@ -327,7 +329,7 @@ public final class PathService implements PathFinder, Listener {
             }
             BlockData[] last = new BlockData[1];
             Shape[] lastShape = new Shape[1];
-            WalkChunk built = low >= high ? WalkChunk.EMPTY : WalkChunk.build((x, y, z) -> {
+            WalkChunk built = low >= high ? WalkChunk.nothing() : WalkChunk.build((x, y, z) -> {
                 if (empty[(y - min) >> 4]) return Shape.AIR;
                 BlockData data = snapshot.getBlockData(x, y, z);
                 if (data.equals(last[0])) return lastShape[0];
@@ -352,7 +354,7 @@ public final class PathService implements PathFinder, Listener {
         }
         WorldMap map = map(world);
         WalkChunk before = map.chunks.get(key);
-        if (before != null && before.hash == chunk.hash && before != WalkChunk.EMPTY) before.checkedAt = System.nanoTime();
+        if (before != null && before.hash == chunk.hash) before.checkedAt = System.nanoTime();
         else map.chunks.put(key, chunk);
         main(() -> queued.remove(new Key(world.getUID(), key)));
         for (Request r : List.copyOf(open)) {

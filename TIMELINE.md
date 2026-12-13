@@ -6,6 +6,20 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 05:33 — Booth 039 guide for Hackstage.ai judges
+- Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
+- Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
+
+### 04:13 — Food, shop, skateboards, deliveries and the zipline tower work on the live server
+- **Food street:** right-click a kiosk, order, take a number, sit at any table and a waiter brings the food. Ten restaurants, inside, on the terrace and on the roof.
+- **NEBUNIRU Shop:** clothes to wear, the IRL Rewards wheel with discount codes, all kept in `/inventar`.
+- **Skatepark:** a board appears in your hand; right-click to ride. `/skate` opens the board shop.
+- **eMagie deliveries:** click Viorica Viteza at the eMagie stand. A trail of sparks leads you around the walls.
+- **Zipline tower** next to the shop, with a line down to the beach, a balloon gallery and the "ring the bell" hammer game.
+- **Stage:** the line-up artists perform by the timetable, brands can sponsor a moment, and a player can buy the stage for one song with points.
+- **Not played by a person yet:** riding the skateboard with the keys, the two games by the tower and the water lift. Pictures: [food street](docs/img/resort/live_food.jpg), [inside](docs/img/resort/live_foodin.jpg), [shop](docs/img/resort/live_shopin.jpg), [tower](docs/img/resort/live_towerb.jpg), [skatepark](docs/img/resort/live_skate.jpg).
+- **Coming:** a 30-second boarding counter and an electric panel for the Ferris wheel, bumper cars you crash into people with, the Lunapark hammer, the Big Top cannon.
+
 ### 03:56 — New menus on the live server
 - **Fixed:** the sky behind the menu no longer jumps when you move the mouse.
 - **New:** a sunrise with small spaceships behind every menu, and `/warp` with 24 destinations in 7 neighbourhoods, the new quarter included.

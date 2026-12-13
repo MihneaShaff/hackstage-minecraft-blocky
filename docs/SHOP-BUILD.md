@@ -4,7 +4,7 @@
 
 ## IRL Rewards
 
-The wheel faces north at (137.5, 80, 288.5), yaw 180. Its spindle is 46/16 above the anchor. Rotate `disc` around local Z. Viewed from the front, sector zero starts at twelve under the separate `pointer`. Clockwise at 36 degree intervals the baked sectors read -10%, -20%, -30%, -40%, -50%, -80%, -99%, PUNCTE, MERCH, INCA O DATA. No text entities needed. Index n lands with a counterclockwise turn of n × 36 degrees from rest.
+The wheel faces north at (137.5, 80, 288.5), yaw 180. Its spindle is 46/16 above the anchor. Rotate `disc` around local Z. Viewed from the front, sector zero starts at twelve under the separate `pointer`. Clockwise at 36 degree intervals the baked sectors read -10%, -20%, -30%, -40%, -50%, -80%, -99%, PUNCTE, MERCH, INCA O DATA. No text entities needed. Index n lands with a counterclockwise turn of n × 36 degrees from rest. The animation `turn` only gives BetterModel a keyframe every tick, so the plugin's rotation of `disc` is drawn; keep it.
 
 Regenerate with `python3 models/shop/make.py` (Pillow and NumPy). [Wheel preview](../models/shop/preview/shop_wheel.png).
 

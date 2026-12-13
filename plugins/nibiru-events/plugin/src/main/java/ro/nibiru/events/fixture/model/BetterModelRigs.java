@@ -240,6 +240,16 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     }
 
     @Override
+    public boolean attach(String model, org.bukkit.entity.Entity entity) {
+        try {
+            return BetterModel.model(model).map(renderer -> renderer.getOrCreate(BukkitAdapter.adapt(entity))).isPresent();
+        } catch (RuntimeException | LinkageError e) {
+            if (missing.add("attach " + model)) logger.warning("BetterModel: nu pot pune " + model + " pe o entitate (" + e + ")");
+            return false;
+        }
+    }
+
+    @Override
     public void remove(String fixtureId) {
         positions.remove(fixtureId);
         local.remove(fixtureId);

@@ -70,12 +70,28 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "activations.yml",
             "stage.yml",
             "rides.yml",
+            "ziplines.yml",
+            "fair.yml",
             "shows/artist-reveal-demo.yml",
             "shows/concert-demo.yml",
             "shows/mega-demo.yml",
             "shows/main-stage-demo.yml",
             "shows/pyro-demo.yml",
-            "cinematics/presentation.yml");
+            "cinematics/presentation.yml",
+            "programme/programme.yml",
+            "programme/fixtures.yml",
+            "programme/tracks.yml",
+            "programme/moments.yml",
+            "programme/yourshow.yml",
+            "shows/programme/act-wiz-cafealifa.yml",
+            "shows/programme/act-playboi-carti.yml",
+            "shows/programme/act-tigaia.yml",
+            "shows/programme/act-don-tolanit.yml",
+            "shows/programme/act-lil-auzi.yml",
+            "shows/programme/act-asap-imediat.yml",
+            "shows/programme/act-50-de-bani.yml",
+            "shows/programme/act-restul.yml",
+            "shows/programme/act-bad-bunica.yml");
 
     private ZoneId timezone;
     private JsonlAnalyticsService analytics;
@@ -113,6 +129,15 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     public Maze maze() { return maze; }
     private ActivationService activations;
     private BrandReports reports;
+    private ro.nibiru.events.programme.ProgrammeService programme;
+
+    public ro.nibiru.events.programme.ProgrammeService programme() { return programme; }
+    private ro.nibiru.events.sponsor.MomentService moments;
+
+    public ro.nibiru.events.sponsor.MomentService moments() { return moments; }
+    private ro.nibiru.events.openstage.OpenStageService openStage;
+
+    public ro.nibiru.events.openstage.OpenStageService openStage() { return openStage; }
 
     public BrandReports reports() { return reports; }
 
@@ -144,12 +169,14 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
             @Override
             public java.util.List<String> brandIds() {
-                return activations.all().stream().map(ro.nibiru.events.activation.Activation::brand).distinct().toList();
+                return java.util.stream.Stream.concat(activations.all().stream().map(ro.nibiru.events.activation.Activation::brand),
+                        moments.brands().stream()).distinct().toList();
             }
         };
     }
     private ro.nibiru.events.cinematic.CinematicService cinematics;
     private ro.nibiru.events.venue.BrandPlaza brandPlaza;
+    private ro.nibiru.events.fair.Fair fair;
     private EventsCommand command;
     private String coreStatus = "independent (fara NibiruCore)";
     /** Runs after every reload; the NibiruCore module uses it to re-apply the core: section. */
@@ -171,6 +198,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
                     saveResource(path, false);
                 }
             }
+        }
+        for (String act : List.of("wiz-cafealifa", "playboi-carti", "tigaia", "don-tolanit", "lil-auzi", "asap-imediat", "50-de-bani", "bad-bunica", "gazda")) {
+            String path = "screens/acts/" + act + ".png";
+            if (!new File(getDataFolder(), path).exists()) saveResource(path, false);
         }
         try (var index = getTextResource("screens/plaza/files.txt")) {
             if (index != null) {
@@ -214,18 +245,23 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         maze = new Maze(this, FixtureModels.none(), timezone);
         venues = new VenueService(this, createModels());
         rides = new ro.nibiru.events.rides.RidesService(this, timezone);
+        fair = new ro.nibiru.events.fair.Fair(this, createModels(), timezone);
         hypePlay = new HypePlayService(this, createModels(), timezone);
         activations = new ActivationService(this, zones, points, campaigns, analytics, timezone, createModels(), screens);
         activations.setBrands(id -> brands.get(id).map(b -> new String[]{b.name(), b.color()}));
         life.setFixtures(fixtures);
         reports = new BrandReports(this, analytics.directory(), timezone, reportContext());
         ScreenCue.register(shows, screens);
+        programme = new ro.nibiru.events.programme.ProgrammeService(this, createModels(), timezone);
+        moments = new ro.nibiru.events.sponsor.MomentService(this);
+        openStage = new ro.nibiru.events.openstage.OpenStageService(this, timezone);
         cinematics = new ro.nibiru.events.cinematic.CinematicService(this);
 
         BuiltinEffects.registerAll(fixtures.shots(), effects);
         BuiltinCues.registerAll(shows, effects, getLogger());
         FixtureCues.register(shows, fixtures);
         shows.addFinishListener(playback -> {
+            if (programme.owns(playback)) return; // acts switch off their own stage
             if (playback.wasStopped() || getConfig().getBoolean("fixtures.blackout-on-show-end", true)) {
                 fixtures.blackout();
             }
@@ -259,8 +295,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         }, autosave, autosave);
 
         command = new EventsCommand(this);
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
-                event.registrar().register(command.build(), "NEBUNIRU: evenimente, show-uri, efecte", List.of("nevents")));
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            event.registrar().register(command.build(), "NEBUNIRU: evenimente, show-uri, efecte", List.of("nevents"));
+            event.registrar().register(ro.nibiru.events.command.OpenStageCommands.player(this), "Show-ul tau pe scena Arena A");
+        });
 
         NibiruEvents.register(this);
         connectCore();
@@ -390,6 +428,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (cinematics != null) {
             cinematics.shutdown(); // first: viewers get their game mode and position back while everything still runs
         }
+        if (openStage != null) openStage.shutdown(); // players get their own things back before anything else stops
+        if (moments != null) moments.shutdown();
+        if (programme != null) programme.shutdown();
         if (events != null) {
             events.shutdown();
         }
@@ -412,6 +453,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (brandPlaza != null) brandPlaza.close();
         if (venues != null) venues.shutdown();
         if (rides != null) rides.shutdown();
+        if (fair != null) fair.close();
         if (hypePlay != null) {
             hypePlay.shutdown();
         }
@@ -462,6 +504,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         maze.load();
         venues.load();
         rides.load();
+        fair.load();
+        programme.load(new File(getDataFolder(), "programme"));
+        moments.load(new File(getDataFolder(), "programme/moments.yml"));
+        openStage.load(new File(getDataFolder(), "programme/yourshow.yml"));
     }
 
     private void loadContent() {
@@ -475,6 +521,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         brands.load(new File(data, "brands.yml"));
         zones.load(new File(data, "zones.yml"));
         music.load(new File(data, "tracks.yml"));
+        music.add(new File(data, "programme/tracks.yml"));
         shows.loadDirectory(new File(data, "shows"));
         campaigns.load(new File(data, "campaigns.yml"), timezone);
         events.load(new File(data, "events.yml"), timezone);

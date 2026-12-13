@@ -11,7 +11,7 @@ final class WalkChunk {
     /** Body height in sixteenths (1.8 blocks, rounded up). */
     static final int BODY = 29;
     static final int MAX_CELLS = 8192;
-    static final WalkChunk EMPTY = new WalkChunk(new short[257], new int[0], new float[0], new byte[0], new byte[0]);
+    static final WalkChunk EMPTY = nothing();
 
     interface Blocks {
         /** @param x 0 to 15, {@code z} 0 to 15, {@code y} a world height; null is air */
@@ -37,6 +37,11 @@ final class WalkChunk {
         this.flags = flags;
         this.room = room;
         this.hash = 31 * (31 * Arrays.hashCode(height) + Arrays.hashCode(room)) + Arrays.hashCode(cost);
+    }
+
+    /** Nowhere to stand. A new one each time: it has its own {@link #checkedAt}, as somebody may build there later. */
+    static WalkChunk nothing() {
+        return new WalkChunk(new short[257], new int[0], new float[0], new byte[0], new byte[0]);
     }
 
     boolean door(int cell) {
@@ -86,7 +91,7 @@ final class WalkChunk {
             }
         }
         start[256] = (short) n;
-        if (n == 0) return EMPTY;
+        if (n == 0) return nothing();
         return new WalkChunk(start, Arrays.copyOf(height, n), Arrays.copyOf(cost, n), Arrays.copyOf(flags, n),
                 Arrays.copyOf(room, n * 5));
     }

@@ -212,6 +212,7 @@ public final class ResortEdits {
             task.cancel();
             job = null;
             sender.sendMessage(message+status());
+            ro.nibiru.core.api.path.PathFinder.find().ifPresent(p -> p.changed(world, -800, -800, 800, 800));
             if (sender instanceof org.bukkit.entity.Player) plugin.getLogger().info(message+status());
         }
     }

@@ -1,5 +1,6 @@
 package ro.nibiru.core.gen;
 
+import ro.nibiru.core.api.path.PathFinder;
 import com.sk89q.worldedit.EditSession;
 import com.sk89q.worldedit.WorldEdit;
 import com.sk89q.worldedit.WorldEditException;
@@ -97,6 +98,7 @@ final class StructureService {
 
         var builder = WorldEdit.getInstance().newEditSessionBuilder().world(weWorld);
         if (player != null) builder.actor(BukkitAdapter.adapt(player));
+        Result result;
         try (EditSession edit = builder.build()) {
             if (explicit) {
                 for (BlockVector3 pos : clipboard.getRegion()) {
@@ -108,7 +110,10 @@ final class StructureService {
             if (player != null) {
                 WorldEdit.getInstance().getSessionManager().get(BukkitAdapter.adapt(player)).remember(edit);
             }
-            return new Result(schematic, backupFile, edit.getBlockChangeCount());
+            result = new Result(schematic, backupFile, edit.getBlockChangeCount());
         }
+        BlockVector3 low = target.getMinimumPoint(), high = target.getMaximumPoint();
+        PathFinder.find().ifPresent(p -> p.changed(world, low.x(), low.z(), high.x(), high.z()));
+        return result;
     }
 }

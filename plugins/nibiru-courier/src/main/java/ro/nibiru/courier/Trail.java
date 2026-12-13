@@ -20,7 +20,7 @@ final class Trail {
 
     /** Ticks between two beats, and how far a spark gets in one. */
     static final int BEAT = 8;
-    private static final double STEP = 1.6, AHEAD = 26, UP = 0.28;
+    private static final double STEP = 1.6, AHEAD = 26, UP = 0.28, DOT = 0.8;
 
     /** One spark: from, to and ticks. */
     record Piece(RoutePoint from, RoutePoint to, int ticks) {
@@ -50,17 +50,24 @@ final class Trail {
         return out;
     }
 
-    static void draw(Player player, Route route, double at, Color color, Color light) {
+    /** @param beat counts up by one each time: the dots on the floor move on with it */
+    static void draw(Player player, Route route, double at, long beat, Color color, Color light) {
         Location me = player.getLocation();
         List<Piece> pieces = pieces(route, at);
         for (int i = 0; i < pieces.size(); i++) {
             Piece p = pieces.get(i);
             Location target = new Location(me.getWorld(), p.to().x(), p.to().y() + UP, p.to().z());
-            Color c = i % 3 == 2 ? light : color;
-            player.spawnParticle(Particle.TRAIL, p.from().x(), p.from().y() + UP, p.from().z(), 1, 0, 0, 0, 0,
-                    new Particle.Trail(target, c, p.ticks()), true);
-            player.spawnParticle(Particle.DUST, p.from().x(), p.from().y() + 0.12, p.from().z(), 1, 0, 0, 0, 0,
-                    new Particle.DustOptions(c, 0.9f), true);
+            player.spawnParticle(Particle.TRAIL, p.from().x(), p.from().y() + UP, p.from().z(), 3, 0.08, 0.06, 0.08, 0,
+                    new Particle.Trail(target, i % 3 == 2 ? light : color, p.ticks()), true);
+        }
+        // The line itself: thick dots that step towards the goal, every third one light.
+        double end = Math.min(route.length(), at + AHEAD);
+        long first = (long) Math.ceil((at + 0.8) / DOT);
+        for (long n = first; n * DOT < end; n++) {
+            RoutePoint q = route.at(n * DOT);
+            boolean bright = Math.floorMod(n - beat, 3) == 0;
+            player.spawnParticle(Particle.DUST, q.x(), q.y() + 0.15, q.z(), 1, 0, 0, 0, 0,
+                    new Particle.DustOptions(bright ? light : color, bright ? 1.5f : 1.1f), true);
         }
     }
 }
