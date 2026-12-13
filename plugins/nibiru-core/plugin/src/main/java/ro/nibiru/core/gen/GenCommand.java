@@ -4,6 +4,7 @@ import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ro.nibiru.core.NibiruCore;
+import ro.nibiru.core.gen.resort.food.FoodBoulevard;
 
 import java.util.List;
 import java.util.Map;
@@ -18,8 +19,8 @@ import java.util.logging.Level;
  */
 public final class GenCommand {
 
-    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build);
-    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME);
+    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build, "food", FoodBoulevard::build);
+    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME, "food", "nebuniru-food");
 
     private final NibiruCore plugin;
 
@@ -85,6 +86,7 @@ public final class GenCommand {
     }
 
     private int[] origin(CommandSender sender, String name, String[] args) {
+        if (name.equals("food")) return new int[]{0, 80, 0};
         try {
             if (args.length >= 6) {
                 return new int[]{Integer.parseInt(args[3]), Integer.parseInt(args[4]), Integer.parseInt(args[5])};
