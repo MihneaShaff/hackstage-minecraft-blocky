@@ -1,13 +1,10 @@
 package ro.nibiru.events.fair;
 
-import io.papermc.paper.math.Position;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
-import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Lightable;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Display;
@@ -34,6 +31,8 @@ final class Striker extends Fair.Booth {
     private static final int BAR = 24;
     /** The big mallet stands on the end of its handle, this far to the left of the target, and falls on it. */
     private static final double MALLET = 2.1;
+    /** The bell is drawn 2.2 blocks tall; on the tall tower it hangs half as big again, down to the top of the puck's run. */
+    private static final float BELL_SIZE = 1.6f;
 
     private final Fair fair;
     private final ConfigurationSection place;
@@ -101,7 +100,7 @@ final class Striker extends Fair.Booth {
             d.setBrightness(new Display.Brightness(15,15));
             d.setInterpolationDuration(2);
             d.setViewRange(2);
-            d.setTransformation(Pose.of(facing()).transformation(bellBody.pivot(),bellBody.scale()));
+            d.setTransformation(bellPose(facing()));
         }));
         findLamps();
         idle = "<b><yellow>"+settings.getString("title","")+"</yellow></b>\n<white>Click dreapta pe tinta</white>";
@@ -133,17 +132,23 @@ final class Striker extends Fair.Booth {
         var on = (Lightable)Material.REDSTONE_LAMP.createBlockData();
         on.setLit(true);
         var off = Material.REDSTONE_LAMP.createBlockData();
-        var changes = new HashMap<Position,BlockData>();
-        for (int i=Math.min(lit,count); i<Math.max(lit,count); i++) for (Location at : lamps.get(i)) changes.put(at,i < count ? on : off);
+        var near = Props.playersNear(play,radius);
+        // One by one: a batch of changes did not reach the client on the test rig.
+        for (int i=Math.min(lit,count); i<Math.max(lit,count); i++) for (Location at : lamps.get(i))
+            for (Player p : near) p.sendBlockChange(at,i < count ? on : off);
         lit = count;
-        for (Player p : Props.playersNear(play,radius)) p.sendMultiBlockChange(changes);
+    }
+
+    private Transformation bellPose(Quaternionf turn) {
+        var t = Pose.of(turn).transformation(bellBody.pivot(),bellBody.scale());
+        return new Transformation(t.getTranslation().mul(BELL_SIZE),t.getLeftRotation(),t.getScale().mul(BELL_SIZE),t.getRightRotation());
     }
 
     private void ring(double seconds) {
         if (bell == null || rang < 0) return;
         double t = seconds-rang;
         bell.setInterpolationDelay(0);
-        bell.setTransformation(Pose.of(facing().rotateX((float)(.55*Math.exp(-t*1.3)*Math.sin(t*9)))).transformation(bellBody.pivot(),bellBody.scale()));
+        bell.setTransformation(bellPose(facing().rotateX((float)(.55*Math.exp(-t*1.3)*Math.sin(t*9)))));
     }
 
     private void raise(boolean up) {
@@ -234,7 +239,7 @@ final class Striker extends Fair.Booth {
     void end() {
         light(0,80);
         rang = -1;
-        if (bell != null && bell.isValid()) bell.setTransformation(Pose.of(facing()).transformation(bellBody.pivot(),bellBody.scale()));
+        if (bell != null && bell.isValid()) bell.setTransformation(bellPose(facing()));
         if (puck != null && puck.isValid()) puck.teleport(track(0));
         if (hammer != null && hammer.isValid()) raise(true);
         if (meter != null && meter.isValid()) meter.text(Text.mm(idle));

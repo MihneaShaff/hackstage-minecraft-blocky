@@ -64,7 +64,7 @@ damage and no blood, and they cannot die. Real players on foot are never hit: th
 seconds it sets them down at the exit.
 
 ### NEBUNIRU points
-One point for every 80 score, plus 5, 3 or 2 for the podium, **at most 15 a round, 3 rounds a day, 5 minutes apart**. Playing on for fun
+One point for every 200 score (a strong round scores about 3000), plus 5, 3 or 2 for the podium, **at most 15 a round, 3 rounds a day, 5 minutes apart**. Playing on for fun
 is always possible. Points go through the points service behind `PointsBank`, so the daily cap of [POINTS.md](POINTS.md) holds too.
 
 ## The big hammer

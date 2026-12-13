@@ -17,7 +17,7 @@ golden:
   every: 18           # secunde pana apare turistul de aur
   lasts: 12
 points:
-  score-per-point: 80 # scor din arena pentru un punct in cont
+  score-per-point: 200 # scor din arena pentru un punct in cont
   max: 15             # cele mai multe puncte dintr-o runda, cu tot cu bonusul de podium (5, 3, 2)
   per-day: 3          # de cate ori pe zi primeste un jucator puncte (de jucat poate oricat)
   cooldown: 300

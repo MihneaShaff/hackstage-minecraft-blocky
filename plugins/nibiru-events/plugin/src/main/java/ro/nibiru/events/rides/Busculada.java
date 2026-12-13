@@ -385,7 +385,7 @@ final class Busculada extends Ride {
             r.body = scene.add(CARS.get(r.slot % CARS.size()), floor(r.car.x, 0, r.car.z), Pose.facing(r.car.yaw));
             hireNpc(r);
         }
-        for (String b : List.of("north", "west")) boards.add(text(layout.at(anchor.getWorld(), "busculada.board." + b), 1.25f, ""));
+        for (String b : List.of("north", "west")) boards.add(text(layout.at(anchor.getWorld(), "busculada.board." + b), 2.3f, ""));
         text(layout.at(anchor.getWorld(), "busculada.title"), 2.6f, "<b><yellow>INTRARE</yellow></b>");
         nextPower = clock + 2;
         nextGolden = clock + 8;
@@ -1095,7 +1095,7 @@ final class Busculada extends Ride {
                 case PLAY -> {
                     int combo = r.combo.alive(clock);
                     r.bar.name(Text.mm("<yellow><b>Locul " + (i + 1) + "</b></yellow> <gray>|</gray> <white>scor <b>" + r.score + "</b> <gray>|</gray> "
-                            + (left <= 10 ? "<red>" : "<aqua>") + time(left) + "</aqua>" + (combo > 1 ? " <light_purple><b>x" + combo : "")));
+                            + (left <= 10 ? "<red>" : "<aqua>") + time(left) + "<reset>" + (combo > 1 ? " <light_purple><b>x" + combo : "")));
                     r.bar.progress((float) Math.clamp(left / cfg.getDouble("round", 90), 0, 1));
                 }
                 default -> r.bar.name(Text.mm("<yellow><b>Pregatiti masinutele!"));
@@ -1107,7 +1107,7 @@ final class Busculada extends Ride {
         var s = new StringBuilder();
         switch (round.phase()) {
             case IDLE -> {
-                s.append("<b><yellow>BUSCULADA</yellow></b>\n<white>Intra pe la poarta verde\n<gray>90 de secunde, 8 masini\n<light_purple>Loveste masini si turisti");
+                s.append("<b><yellow>BUSCULADA</yellow></b>\n<white>Intra pe la poarta verde\n<light_purple>Loveste masini si turisti");
                 if (bestScore > 0) s.append("\n<gold>Campion: <white>").append(Text.escape(best)).append(" <yellow>").append(bestScore);
             }
             case LOBBY, COUNTDOWN -> s.append("<b><yellow>BUSCULADA</yellow></b>\n<white>Pornim in <b>").append((int) Math.ceil(round.left(now)))
@@ -1115,11 +1115,11 @@ final class Busculada extends Ride {
             case PLAY -> {
                 s.append("<b><yellow>").append(time(round.left(now))).append("</yellow></b>");
                 var order = ranked();
-                for (int i = 0; i < Math.min(7, order.size()); i++) row(s, i, order.get(i).name(), order.get(i).score, order.get(i).player != null);
+                for (int i = 0; i < Math.min(5, order.size()); i++) row(s, i, order.get(i).name(), order.get(i).score, order.get(i).player != null);
             }
             case PODIUM -> {
                 s.append("<b><gold>PODIUM</gold></b>");
-                for (int i = 0; i < Math.min(7, podium.size()); i++) {
+                for (int i = 0; i < Math.min(5, podium.size()); i++) {
                     String[] p = podium.get(i).split("\n");
                     row(s, i, p[0], Integer.parseInt(p[1]), false);
                 }
@@ -1142,6 +1142,7 @@ final class Busculada extends Ride {
 
     @Override
     String state() {
+        if (!Props.loaded(layout.at(anchor.getWorld(), "busculada.board.north"))) return "doarme (nu e nimeni aproape)";
         if (!built()) return "neconstruita (/nebuniru gen busculada paste)";
         return !awake ? "doarme (nu e nimeni aproape)" : switch (round.phase()) {
             case IDLE -> "libera";
