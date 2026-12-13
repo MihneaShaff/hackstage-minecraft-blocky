@@ -404,7 +404,7 @@ addresses:
   hanorak:
     name: "Dora Hanorac"
     place: "Magazinul NEBUNIRU"
-    at: [143.5, 80, 243.5, 180]
+    at: [143.5, 80, 241.5, 180]
     skin: teen_2
     wait: "Stocul! A venit stocul!"
     thanks: "Trei sute de hanorace in cutia asta? Magie!"

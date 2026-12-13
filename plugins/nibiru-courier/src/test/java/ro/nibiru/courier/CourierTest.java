@@ -109,6 +109,15 @@ class CourierTest {
     }
 
     @Test
+    void theFloorBelowIsNotTheWay() {
+        Route r = new Route(Route.Status.FOUND, List.of(new RoutePoint(0, 80, 0, 0), new RoutePoint(20, 80, 0, 20)), 20, Duration.ZERO);
+        assertTrue(Tours.on(r, r.nearest(5, 81.25, 1), 81.25), "a jump");
+        assertTrue(Tours.on(r, r.nearest(5, 80, 4), 80), "a little aside");
+        assertFalse(Tours.on(r, r.nearest(5, 84, 0), 84), "upstairs");
+        assertFalse(Tours.on(r, r.nearest(5, 80, 6), 80), "astray");
+    }
+
+    @Test
     void sparksTurnAtCorners() {
         // 5 blocks east, then 5 south, then a step up.
         Route r = new Route(Route.Status.FOUND, List.of(new RoutePoint(0, 80, 0, 0), new RoutePoint(5, 80, 0, 5),
