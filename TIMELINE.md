@@ -6,6 +6,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 03:31 — The NEBUNIRU gate model is back
+- Our big 3D entrance gate (the planet with sunglasses and the gold ring) was finished on 12 December, but the plugin that places it was never installed on the server, so the old block gate stayed.
+- It now stands on both entrances of the test server and says BINE ATI VENIT on both sides. The old blocks are saved and one command puts them back. [Picture](docs/img/resort/gates.jpg)
+- Also joined into one build: the seven rideable rides and the new wording (no diacritics, resort instead of festival).
+
 ### 03:02 — Clearer signs and steadier textures around the resort
 - We checked 374 models beside a player and reviewed 116 pictures from the resource pack. Both sides of the gate now say BINE ATI VENIT. We enlarged the small restaurant names and cleaned up stretched and overlapping paint on the rides, shop displays and stage equipment. [What changed and what still needs a look](docs/TEXTURE-AUDIT.md)
 
@@ -20,13 +25,6 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - 214 new 3D models are in, including the new Lunapark rides. The code that makes you order, buy, skate and ride is finished next.
 - Pictures: [food street](docs/img/resort/food_street.jpg), [from above](docs/img/resort/food_high.jpg), [shop](docs/img/resort/shop_front.jpg), [brands](docs/img/resort/brands_high.jpg), [skatepark](docs/img/resort/skate_high.jpg), [beach](docs/img/resort/beach_s.jpg).
 
-# Timeline — NIBIRU in Minecraft (blocky)
-
-Live log for the organizers. Newest entries at the top. Times are Romania time (EET, UTC+2).
-
----
-
-## 2026-12-13
 
 ### 03:08 — The rides have real 3D models, and you can ride them (ready, not on the server yet)
 - The Ferris wheel, roller coaster, carousel, chair swings, drop tower and bumper cars now use 3D models instead of blocks, each with its own entrance sign. The roller rink gets a mirror planet.
