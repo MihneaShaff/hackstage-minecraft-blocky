@@ -44,29 +44,30 @@ items:
   glow_crown: {name: "Coroana", text: "Lumineaza. O vad si cei din spate.", price: 350, collection: drop, slot: head, color: "#f5b014"}
 
 # IRL Rewards. Segments clockwise from the pointer, in the order painted on the model shop_wheel: never reorder.
+# label: the word painted on the segment; every prize is named after it.
 # chance = weight / sum of the weights. daily-stock: how many a day for everybody; when it is gone its chance goes to
 # the fallback and the page shows 0% for it.
 wheel:
-  price: 40
-  daily-spins: 5
+  price: 1500                # a player earns at most 300 a day: a spin is a big decision
+  daily-spins: 3
   queue: 5
   fallback: d10
-  merch-points: 30           # for who already owns everything the wheel can give
+  merch-points: 500          # for who already owns everything the wheel can give
   segments:
-    - {id: d10, label: "-10%", discount: 10, weight: 2000}
-    - {id: d20, label: "-20%", discount: 20, weight: 1100}
-    - {id: d30, label: "-30%", discount: 30, weight: 600}
-    - {id: d40, label: "-40%", discount: 40, weight: 300}
-    - {id: d50, label: "-50%", discount: 50, weight: 150, daily-stock: 5}
-    - {id: d80, label: "-80%", discount: 80, weight: 45, daily-stock: 2}
+    - {id: d10, label: "-10%", discount: 10, weight: 3000}
+    - {id: d20, label: "-20%", discount: 20, weight: 1800}
+    - {id: d30, label: "-30%", discount: 30, weight: 1000}
+    - {id: d40, label: "-40%", discount: 40, weight: 500}
+    - {id: d50, label: "-50%", discount: 50, weight: 200, daily-stock: 5}
+    - {id: d80, label: "-80%", discount: 80, weight: 50, daily-stock: 2}
     - {id: d99, label: "-99%", discount: 99, weight: 5, daily-stock: 1}
-    - {id: points, label: "25 de puncte", points: 25, weight: 2000}
-    - {id: merch, label: "Merch", merch: true, weight: 800}
-    - {id: again, label: "Mai incearca", weight: 3000}
+    - {id: points, label: "Puncte", points: 500, weight: 1445}
+    - {id: merch, label: "Merch", merch: true, weight: 1000}
+    - {id: again, label: "Inca o data", again: true, weight: 1000}
 
 npcs:                        # skins of our pack: assets/nibiru/textures/entity/npc
   reception: {name: "Receptie", skin: staff_2, slim: true, says: "Bine ai venit la NEBUNIRU Shop! Atinge un raft sau intreaba-ma pe mine."}
-  rewards: {name: "IRL Rewards", skin: opa, slim: true, says: "Invarte roata si ia reduceri la bilete. Sansele sunt pe afis, fara smecherii."}
+  rewards: {name: "Gazda roatei", skin: opa, slim: true, says: "O rotire costa <price> si fiecare castiga ceva. Sansele sunt pe afis, fara smecherii."}
   staff.1: {name: "Mara", skin: staff_2, slim: true, says: "Salut! Vitrina se schimba in fiecare zi. Dropul de azi: <drop>."}
   staff.2: {name: "Radu", skin: staff_1, says: "Ce iti place, probezi. Cabinele sunt sus."}
   staff.3: {name: "Ilinca", skin: teen_2, slim: true, says: "Intra intr-o cabina si oglinda iti arata tot."}

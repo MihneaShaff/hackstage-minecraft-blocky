@@ -199,6 +199,7 @@ final class ShopModule implements NibiruModule, Listener {
 
             @Override
             public void rewards(Player player) {
+                speak(player, store.npc("shop.rewards"));
                 pages.rewards(player);
             }
 
@@ -388,7 +389,7 @@ final class ShopModule implements NibiruModule, Listener {
     private void speak(Player p, Store.Npc npc) {
         if (npc == null || npc.says().isEmpty()) return;
         p.sendMessage(Say.parse("<#ff7ac0><b>" + Say.safe(npc.name()) + "</b></#ff7ac0> <dark_gray>»</dark_gray> <white>"
-                + npc.says().replace("<drop>", "<#ffd05a>" + Say.safe(shelf.drop(today()).name()) + "</#ffd05a>")));
+                + npc.says().replace("<price>", "<#ffd05a>" + shelf.wheel().price() + " " + unit() + "</#ffd05a>").replace("<drop>", "<#ffd05a>" + Say.safe(shelf.drop(today()).name()) + "</#ffd05a>")));
         Say.sound(p, "entity.villager.ambient", 0.5f, 1.3f);
     }
 
@@ -434,6 +435,7 @@ final class ShopModule implements NibiruModule, Listener {
         @Override
         public void starts(Order order, int index) {
             Player p = Bukkit.getPlayer(order.player);
+            if (!order.free()) store.host(order.name);
             if (p != null && nearWheel(p)) {
                 Location hub = store.at("shop.wheel").add(0, 2.9, 0);
                 p.lookAt(hub.getX(), hub.getY(), hub.getZ(), LookAnchor.EYES);
@@ -457,6 +459,14 @@ final class ShopModule implements NibiruModule, Listener {
         public void ends(Order order, int index, Player player) {
             Wheel.Segment won = shelf.wheel().segments().get(index);
             track(order);
+            if (won.again()) {                // the free spin is already in line behind this one
+                for (Player v : audience()) {
+                    Say.sound(v, "block.note_block.bell", 0.9f, 1.4f);
+                    v.sendActionBar(Say.parse("<#ffd05a><b>" + Say.safe(won.label()) + "!</b></#ffd05a> <white>Roata se invarte din nou, gratis."));
+                }
+                if (player != null) book.seen(order);
+                return;
+            }
             if (won.wins()) celebrate(order, won);
             else for (Player v : audience()) {
                 Say.sound(v, "block.note_block.didgeridoo", 0.8f, 0.7f);

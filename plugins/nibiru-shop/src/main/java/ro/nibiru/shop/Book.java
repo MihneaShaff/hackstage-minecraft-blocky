@@ -25,6 +25,8 @@ final class Book {
      */
     static final class Order {
         final String id, name, prize, title, code, item;
+        /** A free spin won by the spin {@code parent}: it costs nothing and follows its parent's fate. */
+        String parent;
         final UUID player;
         final int cost, back;
         final Instant at;
@@ -48,6 +50,10 @@ final class Book {
 
         boolean spin() {
             return prize != null;
+        }
+
+        boolean free() {
+            return parent != null;
         }
     }
 
@@ -74,8 +80,12 @@ final class Book {
 
     private void apply(JsonObject o) {
         switch (o.get("t").getAsString()) {
-            case "order" -> put(new Order(text(o, "id"), UUID.fromString(text(o, "player")), text(o, "name"), text(o, "prize"), text(o, "title"),
-                    text(o, "code"), text(o, "item"), o.get("cost").getAsInt(), o.get("back").getAsInt(), Instant.parse(text(o, "at")), LocalDate.parse(text(o, "day"))));
+            case "order" -> {
+                Order order = new Order(text(o, "id"), UUID.fromString(text(o, "player")), text(o, "name"), text(o, "prize"), text(o, "title"),
+                        text(o, "code"), text(o, "item"), o.get("cost").getAsInt(), o.get("back").getAsInt(), Instant.parse(text(o, "at")), LocalDate.parse(text(o, "day")));
+                order.parent = text(o, "parent");
+                put(order);
+            }
             case "paid" -> orders.get(text(o, "id")).state = State.PAID;
             case "cancelled" -> orders.get(text(o, "id")).state = State.CANCELLED;
             case "seen" -> orders.get(text(o, "id")).seen = true;
@@ -116,6 +126,7 @@ final class Book {
         line.addProperty("back", o.back);
         line.addProperty("at", o.at.toString());
         line.addProperty("day", o.day.toString());
+        if (o.parent != null) line.addProperty("parent", o.parent);
         journal.write(line);
         put(o);
     }
@@ -203,7 +214,11 @@ final class Book {
     }
 
     int spins(UUID player, LocalDate day) {
-        return (int) of(player).stream().filter(o -> o.spin() && o.state != State.CANCELLED && o.day.equals(day)).count();
+        return (int) of(player).stream().filter(o -> o.spin() && !o.free() && o.state != State.CANCELLED && o.day.equals(day)).count();
+    }
+
+    Order order(String id) {
+        return orders.get(id);
     }
 
     int given(String prize, LocalDate day) {

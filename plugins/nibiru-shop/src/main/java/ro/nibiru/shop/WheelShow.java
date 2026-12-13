@@ -35,6 +35,7 @@ final class WheelShow {
 
     private final Stage stage;
     private final Supplier<Instant> now;
+    private final java.util.function.Function<UUID, Player> online;
     private final Deque<Turn> line = new ArrayDeque<>();
     private Turn active;
     private Instant since;
@@ -51,8 +52,14 @@ final class WheelShow {
     }
 
     WheelShow(Stage stage, Supplier<Instant> now) {
+        this(stage, now, Bukkit::getPlayer);
+    }
+
+    /** {@code online}: the player if they are still here. */
+    WheelShow(Stage stage, Supplier<Instant> now, java.util.function.Function<UUID, Player> online) {
         this.stage = stage;
         this.now = now;
+        this.online = online;
     }
 
     /** Clockwise degrees right now; safe from any thread. */
@@ -102,7 +109,7 @@ final class WheelShow {
             Turn done = active;
             active = null;
             since = time;
-            stage.ends(done.order, done.index, Bukkit.getPlayer(done.order.player));
+            stage.ends(done.order, done.index, online.apply(done.order.player));
         }
     }
 
