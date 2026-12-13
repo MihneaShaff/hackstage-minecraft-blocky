@@ -3,16 +3,16 @@
 
 A drawing is a grid of at most 14 x 14 regions: a b c d are the colours of the dish, upper case is the same colour one
 tone darker, digits 1 2 3 4 are highlights of a b c d. Light (top left), shadow and the outline are added here.
-Output: item textures, models and definitions under resourcepack/assets/nibiru/*/food10/, menu cards (3x) in
-plugins/nibiru-ui/art/cards/. Run from anywhere: python3 plugins/nibiru-food/tools/icons.py [--sheet out.png]
+Output: everything the plugin adds to the server pack, in src/main/resources/pack: item textures, models and definitions in
+assets/nibiru/*/food10/, menu cards (3x) in assets/food10/textures/cards/. Run from anywhere: python3 plugins/nibiru-food/tools/icons.py [--sheet out.png]
 """
 import colorsys, json, pathlib, sys
 import yaml
 from PIL import Image
 
-ROOT = pathlib.Path(__file__).resolve().parents[3]
-PACK = ROOT / 'resourcepack/assets/nibiru'
-CARDS = ROOT / 'plugins/nibiru-ui/art/cards'
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PACK = ROOT / 'src/main/resources/pack/assets/nibiru'
+CARDS = ROOT / 'src/main/resources/pack/assets/food10/textures/cards'
 
 ART = {
 'burger': '''
@@ -606,7 +606,7 @@ def draw(shape, *colors):
 
 
 def main():
-    menu = yaml.safe_load((ROOT / 'plugins/nibiru-food/src/main/resources/food.yml').read_text('utf8'))
+    menu = yaml.safe_load((ROOT / 'src/main/resources/food.yml').read_text('utf8'))
     ids = [d for r in menu['restaurants'].values() for d in r['dishes']]
     assert len(ids) == len(set(ids)), 'dish ids must be unique over all restaurants'
     missing = [d for d in ids if d not in DISH]

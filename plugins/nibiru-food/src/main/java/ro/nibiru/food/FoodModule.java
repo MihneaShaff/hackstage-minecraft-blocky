@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import io.papermc.paper.command.brigadier.Commands;
 import java.io.File;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
@@ -61,6 +62,7 @@ public final class FoodModule implements NibiruModule, Listener {
     static final String ID = "food10";
 
     private final JavaPlugin plugin;
+    private final File jarFile;
     private final NamespacedKey key;
     private final Items items;
     private final boolean betterModel = Bukkit.getPluginManager().getPlugin("BetterModel") != null;
@@ -78,8 +80,9 @@ public final class FoodModule implements NibiruModule, Listener {
     private double last, nextBar, nextDecor, nextSave;
     private boolean commands;
 
-    FoodModule(JavaPlugin plugin) {
+    FoodModule(JavaPlugin plugin, File jarFile) {
         this.plugin = plugin;
+        this.jarFile = jarFile;
         key = new NamespacedKey(plugin, "prop");
         items = new Items(plugin);
     }
@@ -96,6 +99,11 @@ public final class FoodModule implements NibiruModule, Listener {
         this.api = api;
         store = api.playerData().namespace(ID);
         load();
+        try {
+            api.resourcePack().contribute(ID, extractPack(api.moduleDataFolder(ID).resolve("pack")));
+        } catch (IOException e) {
+            plugin.getLogger().log(Level.WARNING, "food10: the pictures of the dishes are not in the pack", e);
+        }
         sweep();
         orderMenu = new OrderMenu(this);
         stats = new Stats(api.moduleDataFolder(ID).resolve("stats.yml").toFile(), today());
@@ -140,6 +148,22 @@ public final class FoodModule implements NibiruModule, Listener {
         decor.values().forEach(Prop::remove);
         decor.clear();
         for (Player p : Bukkit.getOnlinePlayers()) items.takeLocators(p);
+    }
+
+    /** Sprites and menu cards travel in the jar; the core zips them into the server pack. */
+    private Path extractPack(Path folder) throws IOException {
+        try (var jar = new java.util.zip.ZipFile(jarFile)) {
+            for (var e : java.util.Collections.list(jar.entries())) {
+                if (e.isDirectory() || !e.getName().startsWith("pack/")) continue;
+                Path to = folder.resolve(e.getName().substring(5)).normalize();
+                if (!to.startsWith(folder)) continue;
+                Files.createDirectories(to.getParent());
+                try (var in = jar.getInputStream(e)) {
+                    Files.copy(in, to, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+        }
+        return folder;
     }
 
     private void load() {

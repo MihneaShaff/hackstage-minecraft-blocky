@@ -7,6 +7,6 @@ import ro.nibiru.core.api.Nibiru;
 public final class FoodPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
-        Nibiru.api().modules().register(this, new FoodModule(this));
+        Nibiru.api().modules().register(this, new FoodModule(this, getFile()));
     }
 }
