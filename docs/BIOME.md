@@ -4,7 +4,7 @@ The world is a superflat void (`server.properties`: `level-type=flat`, biome `mi
 
 ## What it is
 - Datapack [`datapacks/nibiru-resort`](../datapacks/nibiru-resort): one biome, `data/nibiru/worldgen/biome/resort.json`, in the 26.4 biome format (data pack format 129).
-- Grass `#b4ff5e`, leaves `#9cff48` (the first version, `#7fd04b`/`#5fc435`, still looked pale in game), water `#3fa7e4`, plains sky. No mob spawns, no weather, no features, so nothing grows or spawns by itself.
+- Grass `#b4ff5e`, leaves `#9cff48` (the first version, `#7fd04b`/`#5fc435`, still looked pale in game), water `#29d5db`, [sunrise sky](COAST.md). No mob spawns, no weather, no features, so nothing grows or spawns by itself.
 
 ## Installing it on a server
 1. Copy the folder to `world/datapacks/nibiru-resort/`, then restart. The log says `Found new data pack file/nibiru-resort, loading it automatically`. Biomes are registered only at startup.

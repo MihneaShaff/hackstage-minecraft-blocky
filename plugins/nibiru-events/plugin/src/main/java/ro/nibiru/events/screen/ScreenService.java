@@ -88,6 +88,7 @@ public final class ScreenService implements Listener {
         long lastDraw = -1;
         String lastText;
         boolean dirty = true;
+        Location fixedWall;
         boolean stageOnly;
         boolean standby;
         Slides.Slide override;
@@ -171,6 +172,15 @@ public final class ScreenService implements Listener {
             saveMaps();
         }
         logger.info("Ecrane LED: " + screens.size());
+    }
+
+    /** A single-sided 3 x 2 wall from the resort layout. An explicit screens.yml entry wins. */
+    public void addPlazaWall(String brand, Location at) {
+        String id = "plaza-" + brand;
+        var title = new Slides.Slide("image", Map.of("file", "plaza/" + brand + "-title.png"), Duration.ofHours(1));
+        Screen wall = new Screen(id, id, new double[3], 3, 2, List.of(title), 1, false);
+        wall.fixedWall = at;
+        screens.putIfAbsent(id, wall);
     }
 
     private Screen parse(String id, ConfigurationSection section) {
@@ -271,12 +281,17 @@ public final class ScreenService implements Listener {
 
     private void presence(Screen screen) {
         if (screen.stageOnly && !stageBuilt) return;
-        Optional<Location> base = zones.anchor(screen.anchor);
+        Optional<Location> base = screen.fixedWall == null ? zones.anchor(screen.anchor) : Optional.of(screen.fixedWall);
         if (base.isEmpty()) {
             return;
         }
         Location at = Frames.offset(base.get(), screen.offset);
-        boolean wanted = Props.anyPlayerNear(at, viewDistance) && Props.loaded(at);
+        boolean wanted = Props.loaded(at) && Props.anyPlayerNear(at, screen.fixedWall == null ? viewDistance : Math.min(20, viewDistance));
+        if (wanted && screen.fixedWall != null) {
+            Location backing = at.clone().subtract(Frames.face(at.getYaw()).getDirection());
+            wanted = Props.loaded(backing) && backing.getBlock().getType() == Material.CRYING_OBSIDIAN;
+            if (wanted && screen.views[0] == null && bindMaps(screen)) saveMaps();
+        }
         screen.frames.removeIf(frame -> !frame.isValid());
         if (wanted && screen.frames.size() < screen.tiles.length * (screen.doubleSided ? 2 : 1)) {
             despawn(screen);

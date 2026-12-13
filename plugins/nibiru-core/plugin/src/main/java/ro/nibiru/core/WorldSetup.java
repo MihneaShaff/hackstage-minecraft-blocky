@@ -40,7 +40,7 @@ public final class WorldSetup implements Listener {
         world.setSpawnLocation(spawn(world));
         applyGamerules(world);
         if (!Boolean.TRUE.equals(ruleValue(world, "advance_time"))) {
-            world.setTime(plugin.getConfig().getLong("locked-time", 6000));
+            world.setTime(plugin.getConfig().getLong("locked-time", 160));
         }
         world.setStorm(false);
         world.setThundering(false);

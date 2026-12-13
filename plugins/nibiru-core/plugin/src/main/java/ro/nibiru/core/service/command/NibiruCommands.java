@@ -52,7 +52,7 @@ import static ro.nibiru.core.NibiruCore.raw;
  */
 public final class NibiruCommands implements CommandService {
 
-    private static final Set<String> RESERVED = Set.of("info", "help", "reload", "anchor", "gen", "modules", "module",
+    private static final Set<String> RESERVED = Set.of("info", "help", "reload", "anchor", "gen", "recolor", "modules", "module",
             "zone", "zones", "brand", "brands", "pack", "point", "points", "wp", "path");
     private static final String ADMIN = "nibiru.admin";
 
@@ -120,6 +120,7 @@ public final class NibiruCommands implements CommandService {
                 .then(Commands.literal("reload").requires(admin()).executes(ctx -> legacy(ctx, "reload")))
                 .then(Commands.literal("anchor").requires(admin()).executes(ctx -> legacy(ctx, "anchor")))
                 .then(gen())
+                .then(recolor())
                 .then(modules())
                 .then(zone())
                 .then(brand())
@@ -145,6 +146,15 @@ public final class NibiruCommands implements CommandService {
         return Command.SINGLE_SUCCESS;
     }
 
+    private LiteralArgumentBuilder<CommandSourceStack> recolor() {
+        var node = Commands.literal("recolor").requires(admin())
+                .executes(ctx -> plugin.resortEdits().run(ctx.getSource().getSender(), "recolor", "preview"));
+        for (String action : List.of("preview", "paste", "restore"))
+            node.then(Commands.literal(action).executes(ctx ->
+                    plugin.resortEdits().run(ctx.getSource().getSender(), "recolor", action)));
+        return node;
+    }
+
     // /nebuniru gen [args...] -> the existing generator command, unchanged
     private LiteralArgumentBuilder<CommandSourceStack> gen() {
         return Commands.literal("gen").requires(admin())
@@ -156,6 +166,7 @@ public final class NibiruCommands implements CommandService {
                             String[] typed = rem.split(" ", -1);
                             List<String> options;
                             if (typed.length == 1) options = legacy.genNames();
+                            else if (typed.length == 2 && typed[0].equals("coast")) options = List.of("preview", "paste", "restore");
                             else if (typed.length == 2) options = typed[0].equals("site") ? List.of("scan", "paste", "props") : List.of("paste");
                             else options = List.of();
                             SuggestionsBuilder sub = b.createOffset(b.getStart() + sp + 1);
