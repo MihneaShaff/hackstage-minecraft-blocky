@@ -6,7 +6,7 @@ A playable resort for online creator events and in-person LAN activations.</p>
 
 <p align="center"><img src="minecraft/docs/img/readme/arena-a.jpg" width="100%" alt="Front view of Arena A with a crowd, stage lights, flames and fireworks"></p>
 
-**In NEBUNIRU, players deliver parcels for eMagie and earn points they can spend on a turn behind the DJ decks at Arena A.** For one song, they control the lights, smoke and flames while other players cheer from the crowd.
+**In NEBUNIRU, players earn points all over the resort: delivering parcels for eMagie, linking tricks in the skatepark, playing ten mini-games in the brand plaza and running stunts at the circus, between rides on the Ferris wheel, the zipline and the fair. They spend those points on merch, a spin of the prize wheel or a turn behind the DJ decks at Arena A,** where for one song they control the lights, smoke and flames while other players cheer from the crowd.
 
 We are [Blocky Studios](https://blockystudios.com/). We build in-game brand activations in Minecraft and Roblox. A brand can run a delivery race with a creator and their online community, then invite visitors at a LAN event to beat the creator’s time.
 
@@ -50,7 +50,7 @@ The shop and web wheel use **demo rewards**. Ticket discounts, VIP access and me
 
 **Between shows**, visitors can explore ten fictional brand pavilions, ride the Ferris wheel and roller coaster, link tricks in the skatepark or take the zipline to the beach. Ten restaurants take kiosk orders and send a waiter to the player's table. The resort also has football, basketball, padel, giant chess, a timed maze and a trampoline park.
 
-**On stage**, performers follow the programme, move from the microphone to the runway and react to each section of a track. The show engine synchronises screens, moving lights, lasers, smoke, flames and fireworks. A host can run a sponsored moment between songs. For an artist reveal, we could hide clues around the resort and bring everyone to Arena A for the premiere.
+**On stage**, performers follow the programme, move from the microphone to the runway and react to each section of a track. The show engine synchronises screens, moving lights, lasers, smoke, flames and fireworks. A host can run a sponsored moment between songs.
 
 **Latest playtest changes.** We added illustrated menu cards for food, shopping, skating, deliveries and the programme. In [Your Show](minecraft/docs/YOUR-SHOW.md) (NibiruEvents 0.8.1), the DJ can see over the console, the scoreboard opens after the player leaves the stage, and the screens return to their playlists when the act ends. See the [build log](TIMELINE.md) for what we deployed and which activities still need live testing.
 
@@ -78,8 +78,6 @@ Our previous work includes **LEGO, eMAG, NVIDIA, OMEN, ASUS, PepsiCo, Mountain D
 **Minecraft** reached a record [155 million monthly active users](https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1) in Microsoft's October 2025 report. [Xbox reported over 425 million copies sold](https://news.xbox.com/en-us/2026/10/08/introducing-xp/) in October 2026. A familiar game makes it easy for visitors to sit down and try the first challenge.
 
 **Roblox branded experiences** let a partner build a game of its own. In [Roblox's Warner Bros. case study](https://brands.roblox.com/case-studies/beetlejuice-beetlejuice-reach-fandom), visitors to the Beetlejuice experience showed an 11 percentage point lift in intent to see the film in cinemas. [Roblox reported 138 million daily active users](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf#page=13) on average in Q3 2026. These are platform and campaign figures, measured separately from our demo.
-
-Our companion project **Hai la Plajă!** explores this idea through a browser prototype with a promenade race, a pier sprint and a rhythm game. For Roblox, we propose a sponsored clue trail, an artist reveal and a collectible avatar accessory. Both concepts are designed for plug-and-play access without extra mods. This repository contains the Minecraft server and its web wheel. The companion prototype is a separate project.
 
 ---
 

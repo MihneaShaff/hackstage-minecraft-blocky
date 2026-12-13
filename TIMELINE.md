@@ -6,6 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:45 — README pitch shows the whole resort; companion concept removed
+- The opening line now lists what players actually do: eMagie deliveries, skatepark tricks, ten plaza games, circus stunts, the Ferris wheel, zipline and fair rides, and what points buy (merch, the prize wheel, a turn at the DJ decks in Arena A).
+- Removed the companion browser prototype and the proposed Roblox concepts from the README (the team dropped that idea).
+- The licence now lists Shaff.dev next to Blocky Studios as a contact for permission requests.
 ### 07:30 — The resource pack downloads before you enter the resort (NibiruCore 0.5.3, not live yet)
 - Players now get the download screen **while they log in**, before the world appears, the way vanilla servers do it. Nobody walks around the resort without the models, menus and sounds while the download runs.
 - A very slow download (over 2 minutes) lets the player in and finishes in the game. Players who already have the pack aren't sent it a second time.
@@ -110,7 +114,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
-- Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
+- Separated the Minecraft demo from past Blocky Studios campaigns. No server changes.
 
 ### 04:39 — 47 more people to meet around the resort
 - The beaches, food boulevard, shop, brand plaza, skate stands, zipline tower and Big Top have 21 new conversations. Listen for the corn seller or ask the fisherman what he caught.
