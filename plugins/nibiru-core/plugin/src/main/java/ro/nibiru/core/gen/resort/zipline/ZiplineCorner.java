@@ -174,6 +174,7 @@ public final class ZiplineCorner {
         for (int x = TX-4; x <= TX+1; x++) for (int z : new int[]{TZ-4, TZ-1})
             if (z != TZ-1 || x < TX-1) o.set(x, TOP, z, mc("white_stained_glass"));
         for (int z = TZ-3; z <= TZ-2; z++) o.set(TX-4, TOP, z, mc("white_stained_glass"));
+        board(TX-8, TZ-5, false, "purple");
         gantry(TOP, START_Z, 4);
         // A jump from the open end is allowed: there is a pool under it.
         box(o, TX-4, 77, TZ+11, TX+4, 79, TZ+20, "light_blue_concrete");
@@ -271,6 +272,7 @@ public final class ZiplineCorner {
         o.set(x, 97, z-1, mc("gold_block"));
         for (int s : new int[]{-1, 1}) box(o, x+3*s, 80, z, x+3*s, 82, z, "orange_concrete");
         o.set(x, 79, z-3, mc("sea_lantern"));
+        o.set(x, 80, z-3, mc("target"));
         board(173, 284, false, "orange");
     }
 

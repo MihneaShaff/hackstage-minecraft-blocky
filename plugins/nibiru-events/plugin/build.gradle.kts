@@ -13,7 +13,7 @@ tasks.processResources {
     val props = mapOf("version" to project.version)
     inputs.properties(props)
     filesMatching("plugin.yml") { expand(props) }
-    from(rootProject.file("../../layouts/brands.json")) { into("layouts") }
+    from(rootProject.file("../../layouts")) { into("layouts"); include("brands.json", "zipline.json") }
     // The prize wheel website (repo web/, made with Codex) is served from the jar by ro.nibiru.events.web.WheelSite.
     from(rootProject.file("../../web")) { into("web"); exclude("README.md") }
 }

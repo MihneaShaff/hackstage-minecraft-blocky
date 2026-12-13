@@ -2,7 +2,7 @@
   "points": {
     "zipline.lift": [207.5, 80, 256.8, 180],
     "zipline.stairs": [209.5, 80, 250.0, 0],
-    "zipline.board": [201.5, 82.5, 248.4, 180],
+    "zipline.board": [197.5, 82.5, 248.9, 180],
     "zipline.start": [207.5, 104, 262.5, 0],
     "zipline.landing": [207.5, 88, 400.5, 0],
     "balloons.play": [178.5, 80, 253.5, 180],
