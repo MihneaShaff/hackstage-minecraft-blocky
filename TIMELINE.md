@@ -6,6 +6,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 09:45 — A shared guide for building new resort experiences
+- Claude Code and Codex now use the same [NEBUNIRU guide](.claude/skills/nebuniru-experience/SKILL.md) to turn a brief into a new attraction, game or scene. It points the team to the resort's visual style, wording rules and playtests. The [README](README.md#building-a-new-minecraft-experience-with-an-agent) shows how to start with a photo booth.
+
 ### 09:43 — README: Roblox project description and AI declaration in English
 - The Romanian description from 09:42 is now in English. The [Roblox README](roblox/README.md) opens with it: the three parts (game, website, code API), how the demo and the codes work, what production still needs, the AI declaration (Art. 5.2) and the tools. The screenshot tour follows, and setup points to the `README.md` inside `SitePlajaTeRog-2.zip`.
 - The main [README](README.md#the-roblox-project) gets a short version in its Roblox section, and the Roblox AI use, tools and human work are added to the existing [declarations](README.md#declarations-hackstage-rules-art-52).
