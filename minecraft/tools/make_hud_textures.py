@@ -65,8 +65,9 @@ logo.save(os.path.join(out, "logo.png"))
 
 # Separator: 1 px, faint white.
 paint(["s"] * 9, {"s": (255, 255, 255, 80)}).save(os.path.join(out, "bar.png"))
-# Online dot: green, 5x5, light from the top left.
-paint([".ggg.", "glhmg", "gmmmd", "gmmdd", ".ddd."],
+# Online dot: green, 5x5, light from the top left. Two empty rows below: the game refuses an ascent above the height,
+# and the dot must sit 6 px above the baseline to be level with the text.
+paint([".ggg.", "glhmg", "gmmmd", "gmmdd", ".ddd.", ".....", "....."],
       {"g": (63, 122, 18, 255), "d": (47, 96, 14, 255), "m": (94, 168, 24, 255), "l": (200, 245, 154, 255),
        "h": (123, 209, 58, 255)}).save(os.path.join(out, "dot.png"))
 
@@ -96,7 +97,7 @@ font = {"providers": [
     bitmap("coin", 8, 9, "\ue020"),
     bitmap("logo", 7, 8, "\ue030"),
     bitmap("bar", 8, 9, "\ue031"),
-    bitmap("dot", 6, 5, "\ue032"),
+    bitmap("dot", 6, 7, "\ue032"),
     bitmap("plate_left", 10, 13, "\ue040"),
     bitmap("plate_right", 10, 13, "\ue041"),
 ] + [bitmap(f"plate_{1 << k}", 10, 13, chr(0xE042 + k)) for k in range(8)]}

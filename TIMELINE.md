@@ -6,6 +6,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:30 — New panel in the top-left corner: logo, your points, players online (ready, not on the server yet)
+- Every player now sees a small panel in the **top-left corner**: the NEBUNIRU logo, their points and how many players are online (for example "12 online"). It replaces the points counter at the top right, which covered the top of the menus.
+- Points change the moment they are earned. The online number changes when someone joins or leaves.
+- The panel **disappears while a menu or the cinematic tour is on screen** and comes back after. `/ne hud off` hides it, `/ne hud on` brings it back.
+- Players without the texture pack see one simple line at the top instead.
+- Checked in the game on the test server at three screen sizes and with the main menu open: [pictures and details](minecraft/docs/HUD.md). Not yet checked with an older (26.3) game or during the cinematic.
+- Going live needs NibiruEvents 0.8.4, NibiruUI 0.3.2, the new pack files and a pack rebuild.
+
 ### 07:25 — Repo reorganised: `minecraft/` and `roblox/`
 - Everything for the Minecraft resort (plugins, models, pack, docs, tools, website) is now in [`minecraft/`](minecraft). The new [`roblox/`](roblox) folder is for the Roblox side. The root keeps only the README, this timeline, the license, the AI conversations and the logo.
 - All 3,234 files moved with their history. All links in the docs were rewritten and checked, and all 11 plugins build from the new place. No change on the server.

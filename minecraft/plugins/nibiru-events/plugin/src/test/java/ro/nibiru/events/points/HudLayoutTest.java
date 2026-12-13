@@ -96,6 +96,19 @@ class HudLayoutTest {
         }
     }
 
+    @Test
+    void everyBitmapAscentFitsItsHeight() throws Exception {
+        // The game drops the whole font when one bitmap has an ascent above its height (every glyph becomes a box).
+        String json = java.nio.file.Files.readString(new File(pack(), "../../../font/hud.json").toPath());
+        var m = java.util.regex.Pattern.compile("\"ascent\": (-?\\d+),\\s*\"height\": (\\d+)").matcher(json);
+        int bitmaps = 0;
+        while (m.find()) {
+            bitmaps++;
+            assertTrue(Integer.parseInt(m.group(1)) <= Integer.parseInt(m.group(2)), m.group());
+        }
+        assertEquals(14, bitmaps);
+    }
+
     /** Same rule as NB_HUD in the pack's text shader: every channel is 3 modulo 8. */
     private static boolean shaderMarks(TextColor c) {
         return (c.red() & 7) == 3 && (c.green() & 7) == 3 && (c.blue() & 7) == 3;

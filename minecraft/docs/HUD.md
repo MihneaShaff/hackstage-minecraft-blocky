@@ -41,17 +41,17 @@ Why not the other ways:
 - **Chat** is at the bottom left and the **action bar** at the bottom centre, far from the panel. The only overlap is with chat *open* on a very small window (GUI height under about 130 px), as with any boss bar.
 - **Full-screen menus:** NibiruUI sets the player metadata `nebuniru.fullscreen` while a menu is open. Any plugin that covers the whole screen can set the same key; the panel checks it every tick.
 
-### Sizes
-At GUI scale 2 the panel is about 210 × 13 GUI px (420 × 26 screen pixels): `[logo] | (coin) 1.250 puncte | (dot) 12 online` on a see-through dark plate with a pink line underneath. It grows with the numbers: the plate is built from pieces of 1, 2, 4 … 128 px, so it always fits the text exactly.
+### Sizes (checked in the test client, 26.4, 1280 x 720)
+At GUI scale 2 the panel is about 200 x 13 GUI px: `[logo] | (coin) 1.250 puncte | (dot) 1 online` on a see-through dark plate with a pink line underneath. It grows with the numbers: the plate is built from pieces of 1, 2, 4 ... 128 px, so it always fits the text exactly.
 
-| GUI scale | Window | Panel | Free to the right at the top |
-|---|---|---|---|
-| 1 | 1280 × 720 | 4 px from the edge, 1:1 | most of the row |
-| 2 | 1280 × 720 | 8 screen px from the edge | about half the row |
-| 3 | 1280 × 720 | 12 screen px from the edge | about a third |
-| 4 | 854 × 480 (213 GUI px wide) | fits; it reaches the middle | the row is ours, nothing else draws there |
+| GUI scale | What the client showed |
+|---|---|
+| 1 | [Panel 4 px from the corner](img/hud/hud-gui1.png), small and sharp; the event bar centred far to the right |
+| 2 | [Panel top left](img/hud/hud-gui2.png), the PINK event bar one row lower in the middle, no overlap |
+| 4 | [Panel takes about half the width](img/hud/hud-gui4.png); the PINK bar starts below it, still no overlap |
+| any | [With a menu open](img/hud/hud-menu-open.png) the panel is gone; after closing it is back, and a `+25` showed at once (1.250 to 1.275) |
 
-Screenshots from the test client: [GUI 2](img/hud/hud-gui2.png), [GUI 4](img/hud/hud-gui4.png), [a menu open](img/hud/hud-menu-open.png) (the panel is gone).
+Not checked in the client yet: GUI scale 3 and other window sizes, a 26.3 client through ViaBackwards (the 26.3 shader overlay has the same code), a cinematic, and more than one player online (the count comes from the same join and quit handling).
 
 ## When something looks wrong
 - **The panel shows a little right of the middle:** the shader didn't run. The pack is too old (rebuild it: `/nebuniru pack build`, then the new sha1 in the NibiruCore config), or the player uses a shader mod that replaces the game's shaders (Iris). The panel still works there, just not in the corner.
