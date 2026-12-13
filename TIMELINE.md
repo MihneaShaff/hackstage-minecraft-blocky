@@ -21,6 +21,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ### 04:13 — Ferris wheel station models ready for integration
 - The [operator’s desk, electrical cabinet and countdown board](models/rides/README.md#wheel-station--3-additional-trackers-11-bones-and-one-text-display) are ready for the ride team. The lever moves, the cabinet sparks and the board leaves room for the live countdown. These models have not been deployed.
+### 06:09 — Booth 039 submission records and reuse terms
+- Added the [UI and resort conversation](chat-history/2026-12-12-13-event-ui-and-menus.md) with the team's requests, playtests and revisions. Marked private details in both [chat transcripts](chat-history/) with `[REDACTED]`.
+- Linked the [rights notice](license.md) from the pitch and excluded local delivery archives and server backups from Git.
+- Removed private connection details from the public-facing docs. New installations use a local wheel URL until the operator supplies a player-facing address. The test runner reads the host from local configuration. No live server changes.
+
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
@@ -180,7 +185,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - A spin costs 50 points, at most 5 a day. Prizes: 4 free tickets for Promenada NEBUNIRU, a free NIBIRU ticket, 30% / 20% (concerts) / 10% off, free after party entry, a VIP day, a NEBUNIRU T-shirt, 25 points back, or try again. Each prize shows its odds, and the rare ones have a daily stock.
 - Voucher prizes get a code (`NBR-XXXX-XXXX`), shown on the site and in the game chat. "Premiile mele" keeps them all.
 - Built with Codex (the page) and Claude (the server part, checks). It looks like a festival app, works on phones, and has a demo mode (`?demo`).
-- Prize wheel test address [REDACTED]. The codes are for demonstration only.
+- The team tested the prize wheel on a private network. The codes are for demonstration only.
 
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.

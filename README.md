@@ -99,9 +99,16 @@ What we used to build this project, and which parts were made by AI or with its 
 - Minecraft's own font texture is referenced, not copied, for the cinematic HUD. No textures from third-party mods are used.
 - The demo uses fictional brand identities. Portfolio examples come from Blocky Studios. The platform and campaign figures link to their original reports.
 
+## Submission for the judges
+
+Follow the build through the [timeline](TIMELINE.md) and two AI conversations. The transcripts preserve the original languages. Sensitive details are marked `[REDACTED]`.
+
+- [Server setup and the first map](chat-history/2026-12-12-blocky-map-and-server.md)
+- [Menus, playtests and resort integration](chat-history/2026-12-12-13-event-ui-and-menus.md)
+
+**All rights reserved.** The team provides this repository for Hackstage evaluation. See the [terms for viewing and reuse](license.md).
+
 ## Documentation for the team
-- **Timeline for organizers:** [TIMELINE.md](TIMELINE.md)
-- **Chat history with the AI:** [chat-history/](chat-history/2026-12-12-blocky-map-and-server.md), how the server and the first map were built
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Plan of the current big update (land, interfaces, who writes what):** [docs/RESORT-PLAN.md](docs/RESORT-PLAN.md)
 - **Words players see, the checker and `/ne texts fix`:** [docs/TEXTS.md](docs/TEXTS.md)
