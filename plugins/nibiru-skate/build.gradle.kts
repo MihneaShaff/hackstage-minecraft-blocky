@@ -33,6 +33,7 @@ tasks.processResources {
 tasks.jar { archiveFileName.set("NibiruSkate-${project.version}.jar") }
 tasks.test {
     useJUnitPlatform()
+    systemProperty("java.awt.headless", "true")
     testLogging {
         showStandardStreams = true
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

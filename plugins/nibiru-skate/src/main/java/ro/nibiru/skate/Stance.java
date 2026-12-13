@@ -34,7 +34,7 @@ final class Stance {
         boolean air = b.mode == Board.Mode.AIR;
         double want = b.grab != null ? 1 : b.charge > 0 ? .35 + .65 * b.charge
                 : air ? .55 : b.mode == Board.Mode.GRIND ? .5 : b.push >= 0 ? .1 : .25 + Math.min(.3, Math.abs(b.pitch) * .4);
-        ease(want, air || b.mode == Board.Mode.GRIND || b.manual ? 1 : .25 + .4 * Math.abs(b.carve), dt);
+        ease(want, b.charge > 0 ? .75 : air || b.mode == Board.Mode.GRIND || b.manual ? 1 : .25 + .4 * Math.abs(b.carve), dt);
     }
 
     void ease(double crouchTo, double armsTo, double dt) {

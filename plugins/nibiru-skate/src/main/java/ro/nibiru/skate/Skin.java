@@ -53,7 +53,7 @@ final class Skin {
             Cut from = old && c == Cut.ARM_L ? Cut.ARM_R : old && c == Cut.THIGH_L ? Cut.THIGH_R : old && c == Cut.SHIN_L ? Cut.SHIN_R : c;
             int width = slim && c.model.equals("arm") ? 3 : c.w;
             List<Color> colors = new ArrayList<>();
-            squares(c.w, c.h, c.d, (face, i, j, x, y, z) -> {
+            eachSquare(c.w, c.h, c.d, (face, i, j, x, y, z) -> {
                 boolean cap = face >= 4, sideways = face == 2 || face == 3;
                 int column = sideways ? i : i * width / c.w;
                 int du = switch (face) {
@@ -107,12 +107,12 @@ final class Skin {
         }
     }
 
-    private interface Square {
+    interface Square {
         /** Faces: 0 front (+z), 1 back, 2 left (+x), 3 right, 4 top, 5 bottom. i runs right, j down, as seen from outside. */
         void at(int face, int i, int j, int x, int y, int z);
     }
 
-    private static void squares(int w, int h, int d, Square use) {
+    static void eachSquare(int w, int h, int d, Square use) {
         for (int face = 0; face < 6; face++) {
             int columns = face == 2 || face == 3 ? d : w, rows = face >= 4 ? d : h;
             for (int j = 0; j < rows; j++) {
@@ -145,7 +145,7 @@ final class Skin {
             String[] names = {"south", "north", "east", "west", "up", "down"};
             int[] n = {0};
             double ox = 8 - c.w / 2.0, oy = 8 - c.h / 2.0, oz = 8 - c.d / 2.0;
-            squares(c.w, c.h, c.d, (face, i, j, x, y, z) -> {
+            eachSquare(c.w, c.h, c.d, (face, i, j, x, y, z) -> {
                 String comma = n[0] == 0 ? "" : ",";
                 int lx = face == 2 || face == 3 ? 0 : 1, ly = face >= 4 ? 0 : 1, lz = face < 2 ? 0 : 1;
                 model.append(comma).append("{\"from\":[").append(ox + x).append(',').append(oy + y).append(',').append(oz + z)
