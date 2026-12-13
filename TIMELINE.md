@@ -6,6 +6,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 09:42 — Roblox README: project description and AI declaration
+- The [roblox folder README](roblox/README.md) now opens with the team's Romanian description for the judges: how the game, the website and the code API fit together, how the demo runs, the AI declaration (Art. 5.2) and the libraries and tools used. The English tour with screenshots follows below it, unchanged.
+- The setup instructions it points to (`SETUP.md`) are the `README.md` inside `SitePlajaTeRog-2.zip`; the Files section now says so.
 ### 09:40 — Roblox place and website files on GitHub
 - The Roblox place (`Scene.rbxl`) and the companion website with its code API (`SitePlajaTeRog-2.zip`) are now in the [roblox folder](roblox/README.md#files), so the team can open them from the repository.
 ### 09:33 — Live: booths stop blinking, event bars sit under the top-left panel
