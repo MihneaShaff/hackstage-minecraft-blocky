@@ -30,7 +30,7 @@ TYPO = {"‘", "’", "‚", "“", "”", "„", "–", "—", "…", " ", "�
 NAMES = [
     (r"https?://\S*|\bro[./]nibiru[\w./-]*", "links and packages"),
     (r"\bnibiru:[\w./-]*", "namespaced keys of the pack, the biome and PDC"),
-    (r"\bNibiru(?:Core|Events|UI|Ui|Props|Whack|Shop|Food|Skate|Courier|Circus)\w*", "plugin names in files, logs and errors"),
+    (r"\bNibiru(?:Core|Events|UI|Ui|Props|Whack|Shop|Food|Skate|Courier|Circus|Plaza)\w*", "plugin names in files, logs and errors"),
     (r"\bnibiru(?:[._][\w*.<>-]+|-[a-z][\w.-]*)", "permissions, tags, model ids, jar, file and thread names"),
     (r"^\[nibiru\] |^nibiruCoreApiVersion", "generator log prefix and a Gradle property"),
     (r"(?:[\w.-]+/)+nibiru\b[\w./-]*", "paths"),
@@ -38,7 +38,7 @@ NAMES = [
 ]
 NAMES = [(re.compile(p), why) for p, why in NAMES]
 # ... but not inside a message: a player must not read the name of a plugin.
-PLUGIN = re.compile(r"<(?:red|green|gray|white|yellow|gold|aqua|b|dark_gray|light_purple)>[^<]*\bNibiru(?:Core|Events|UI|Props|Whack)\b(?!/)")
+PLUGIN = re.compile(r"<(?:red|green|gray|white|yellow|gold|aqua|b|dark_gray|light_purple)>[^<]*\bNibiru(?:Core|Events|UI|Props|Whack|Plaza)\b(?!/)")
 
 # path pattern, text pattern, why. A text a player can see never belongs here: rewrite it.
 ALLOW = [

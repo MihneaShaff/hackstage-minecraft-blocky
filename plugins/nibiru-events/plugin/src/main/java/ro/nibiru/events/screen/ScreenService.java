@@ -35,6 +35,7 @@ import org.bukkit.map.MapView;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
+import ro.nibiru.events.api.screen.ScreenBoard;
 import ro.nibiru.events.api.zone.ZoneService;
 import ro.nibiru.events.util.Durations;
 import ro.nibiru.events.util.Frames;
@@ -46,7 +47,7 @@ import ro.nibiru.events.util.Props;
  * (cue {@code screen}: a flash on the drop, a text, a picture). Frames exist only while someone is close enough to
  * see them. Format and limits: docs/SCREENS.md.
  */
-public final class ScreenService implements Listener {
+public final class ScreenService implements Listener, ScreenBoard {
 
     static final String OWNER = "screen";
 
@@ -435,6 +436,27 @@ public final class ScreenService implements Listener {
             hit++;
         }
         return hit;
+    }
+
+    // The hook for other plugins (ScreenBoard): a picture they drew, through the same override as takeOver.
+
+    @Override
+    public boolean show(String screen, BufferedImage picture, Duration time) {
+        return screens.containsKey(screen) && takeOver(screen, new Slides.Slide("picture", Map.of("picture", picture), time)) > 0;
+    }
+
+    @Override
+    public void release(String screen) {
+        Screen s = screens.get(screen);
+        if (s == null || s.override == null || !s.override.type().equals("picture")) return;
+        s.override = null;
+        s.slideStarted = context == null ? Instant.now() : context.now();
+        s.dirty = true;
+    }
+
+    @Override
+    public void write(BufferedImage area, String text, int argb, int maxScale) {
+        PixelFont.drawCentered(area, text, argb, 0, maxScale);
     }
 
     /** Jumps a screen's playlist to the next slide. */

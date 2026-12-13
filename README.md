@@ -120,6 +120,7 @@ Follow the build through the [timeline](TIMELINE.md) and two AI conversations. T
 - **Full-screen menus for any module:** [docs/MENUS.md](docs/MENUS.md)
 - **Path finder** (walkable routes for couriers, waiters and guides): [docs/PATHFINDER.md](docs/PATHFINDER.md)
 - **eMagie deliveries** (tours on foot with a backpack, parcels and a trail of sparks): [docs/COURIER.md](docs/COURIER.md)
+- **Brand plaza games** (ten pavilions, ten one-minute games for 1 to 8 players, started at each pavilion's host): [docs/PLAZA-GAMES.md](docs/PLAZA-GAMES.md)
 - **Events module (concerts, artist reveals, brand campaigns):** [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md)
 - **Stage FX, operator console and beat-synced presets:** [docs/STAGE-FX.md](docs/STAGE-FX.md) · [docs/MUSIC-SYNC.md](docs/MUSIC-SYNC.md)
 - [Backstage, artist village and partner fence](docs/BACKSTAGE.md)
@@ -157,6 +158,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 |---|---|
 | `plugins/nibiru-core/` | NibiruCore, the project core: build helpers, world setup, generators and the module API. Build: `./gradlew build` (JDK 25) → `plugin/build/libs/NibiruCore-<version>.jar` |
 | `plugins/nibiru-courier/` | NibiruCourier, the eMagie delivery tours (core module `courier`). Build: `./gradlew build` → `build/libs/NibiruCourier-<version>.jar` |
+| `plugins/nibiru-plaza/` | NibiruPlaza, the ten games of the brand plaza (core module `plaza`). Build: `./gradlew build` → `build/libs/NibiruPlaza-<version>.jar`. [Guide](docs/PLAZA-GAMES.md) |
 | `plugins/nibiru-core/api/` | `ro.nibiru.core.api`: interfaces, records and events that modules compile against (`compileOnly`) |
 | `plugins/nibiru-core/plugin/` | The implementation (commands, generators, services); its jar bundles the api classes |
 | `plugins/nibiru-events/` | NibiruEvents module (by Askarion), built on the core API: events, show engine synced to music, stage fixtures (flames, fireworks, CO2, lasers, lights), brand campaigns; command `/ne`. Build: `./gradlew build` (JDK 25). See [its README](plugins/nibiru-events/README.md) |

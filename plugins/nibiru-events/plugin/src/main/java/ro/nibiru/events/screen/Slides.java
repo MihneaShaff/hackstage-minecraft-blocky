@@ -127,6 +127,9 @@ public final class Slides {
                 int fps = Math.max(1, (int) slide.number("fps", 2));
                 image(slide, canvas, ctx, (int) (elapsedMs * fps / 1000));
             }
+            case "picture" -> { // drawn by another plugin (ScreenBoard.show), never from YAML
+                if (slide.params().get("picture") instanceof BufferedImage picture) blitFit(canvas, picture);
+            }
             case "brand" -> brand(slide, canvas, ctx);
             case "clock" -> text(canvas, live, color(slide.string("color", "#ffd05a")), 28);
             case "now-playing" -> text(canvas, live, color(slide.string("color", "#ff5fb0")), 22);
