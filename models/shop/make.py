@@ -39,6 +39,8 @@ def prop(name):
 
 
 def save(m, yaw=22, pitch=12):
+    if m.name.startswith(('shop_rack_', 'shop_mannequin', 'shop_conveyor')):
+        m.mask_seams()
     assert not m.save(HERE / (m.name+'.bbmodel'))
     m.render(HERE / 'preview' / (m.name+'.png'), yaw=yaw, pitch=pitch, size=600)
 
@@ -250,6 +252,28 @@ def figures():
     save(m,25,16)
 
 
+def planet(draw, cx, cy, radius):
+    # Draw at poster resolution. Keep a crisp orbit behind the sunglasses.
+    r = radius
+    edge, shade, mid, light = '#160e2b', '#752073', '#a9309f', '#d6658f'
+    draw.ellipse((cx-r,cy-r,cx+r-1,cy+r-1), shade)
+    draw.ellipse((cx-r,cy-r,cx+r-1,cy+r-4), mid)
+    draw.arc((cx-r,cy-r,cx+r-1,cy+r-1), 190, 325, light, 2)
+    draw.line((cx-r//2,cy-r+4,cx-2,cy-r+4),light)
+    orbit = (cx-r-7,cy-5,cx+r+6,cy+5)
+    draw.arc(orbit, 125, 235, GOLD, 2)
+    draw.arc(orbit, -55, 55, GOLD, 2)
+    draw.line((cx-r-5,cy+3,cx-7,cy+4),GOLD,2)
+    draw.line((cx+6,cy+4,cx+r+4,cy+3),GOLD,2)
+    draw.line((cx-r+2,cy-4,cx+r-3,cy-4),edge,2)
+    for x in (cx-r+3, cx+1):
+        draw.rounded_rectangle((x,cy-6,x+r-5,cy),2,edge)
+        draw.line((x+2,cy-4,x+4,cy-4),MILK)
+    draw.polygon([(cx-7,cy+3),(cx+6,cy+3),(cx+3,cy+8),(cx-4,cy+8)],edge)
+    draw.rectangle((cx-5,cy+3,cx+4,cy+4),MILK)
+    draw.line((cx-2,cy+7,cx+1,cy+7),PINK)
+
+
 def signs():
     for name,word,w,h,size in [('neon','NEBUNIRU SHOP',340,54,6),('rewards','IRL REWARDS',148,24,3),
                                ('cabine','CABINE',64,16,2),('foto','FOTO',48,16,2),('desk','RECEPTIE',76,18,2),
@@ -275,7 +299,6 @@ def signs():
     d.line((32,45,32,69),MILK,2)
     b.cube((-35,64,-4),(35,134,4),{'north':m.material('hook',hook),'south':'hook'},light=15,uv='fit')
     save(m,5,5)
-    mascot=Image.open(ROOT/'plugins/nibiru-ui/art/mascot.png').convert('RGBA')
     for name,word,colour in [('poster','DROP',PINK),('poster_blue','MERCH',ICE),('photo','NEBUNIRU',GOLD)]:
         m,b=prop(name)
         w,h=(96,60) if name=='photo' else (70,70)
@@ -284,9 +307,7 @@ def signs():
         for i,col in enumerate([GRAPE,colour,INK]):
             d.rounded_rectangle((i*3,i*3,w-1-i*3,h-1-i*3),8,col)
         lettering(d,word,w/2,h-13,colour,2)
-        icon=mascot.resize((50,36) if h==70 else (42,30),Image.Resampling.NEAREST)
-        im.alpha_composite(icon,((w-icon.width)//2,9))
-        im=im.quantize(16,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE).convert('RGBA')
+        planet(d,w//2,27 if h==70 else 23,18 if h==70 else 14)
         b.cube((-w/2,0,-2),(w/2,h,2),{'north':m.material('poster',im),'*':'grape'},uv='fit',light=15)
         save(m,10,4)
 

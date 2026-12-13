@@ -1,5 +1,7 @@
 # Romanian text for ey
 
+> Old review, kept for history. The texts are plain now; the current rules are in [TEXTS.md](TEXTS.md).
+
 Read-only review of the Core and UI sources. Line numbers refer to the current worktree. The entries retain the original spelling, placeholders and formatting. No files in either plugin were edited.
 
 ## [Arena.java](../plugins/nibiru-core/plugin/src/main/java/ro/nibiru/core/gen/zones/Arena.java)

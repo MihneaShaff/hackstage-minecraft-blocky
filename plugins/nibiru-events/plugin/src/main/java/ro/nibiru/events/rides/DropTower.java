@@ -2,6 +2,8 @@ package ro.nibiru.events.rides;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
+import java.util.Map;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -22,6 +24,7 @@ final class DropTower extends CycleRide {
     private int lastCount = -1;
     private long lastClatter = -1;
     private boolean fell, braked;
+    private Scene.Piece ring;
 
     DropTower(RidesService service, String id, ConfigurationSection cfg, Location anchor) {
         super(service, id, cfg, anchor);
@@ -38,6 +41,27 @@ final class DropTower extends CycleRide {
     @Override double runSeconds() { return drop.duration() + 1.5; }
 
     @Override Location centre() { return centre; }
+
+    @Override
+    List<String> models() {
+        return List.of("rides_drop_tower_crown", "rides_drop_tower_gondola");
+    }
+
+    @Override
+    String misfit() {
+        return changed(Map.of("seats", 8.0, "radius", 4.3, "seat-height", .6, "height", 36.0));
+    }
+
+    @Override
+    void build() {
+        scene.add("rides_drop_tower_crown", centre, Pose.REST);
+        ring = scene.add("rides_drop_tower_gondola", centre, Pose.REST);
+    }
+
+    @Override
+    void pose(double t) {
+        ring.move(centre.clone().add(0, drop.at(t), 0), Pose.REST);
+    }
 
     @Override
     Location seatAt(int slot, double t) {

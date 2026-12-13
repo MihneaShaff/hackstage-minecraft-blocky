@@ -53,7 +53,7 @@ import static ro.nibiru.core.NibiruCore.raw;
 public final class NibiruCommands implements CommandService {
 
     private static final Set<String> RESERVED = Set.of("info", "help", "reload", "anchor", "gen", "recolor", "modules", "module",
-            "zone", "zones", "brand", "brands", "pack", "point", "points", "wp");
+            "zone", "zones", "brand", "brands", "pack", "point", "points", "wp", "path");
     private static final String ADMIN = "nibiru.admin";
 
     private record ModuleCommand(String moduleId, LiteralArgumentBuilder<CommandSourceStack> node) {
@@ -124,7 +124,8 @@ public final class NibiruCommands implements CommandService {
                 .then(modules())
                 .then(zone())
                 .then(brand())
-                .then(pack());
+                .then(pack())
+                .then(new PathCommand(plugin, api.paths()).tree());
         for (ModuleCommand c : moduleCommands.values()) {
             try {
                 root.then(c.node());
@@ -292,7 +293,7 @@ public final class NibiruCommands implements CommandService {
         }
         s.sendMessage(msg("<gray>Zones (" + zones.size() + "):"));
         for (Zone z : zones) {
-            s.sendMessage(raw("<click:run_command:/nibiru zone info " + z.id() + "><hover:show_text:'Details'> <light_purple>" + z.id()
+            s.sendMessage(raw("<click:run_command:/nebuniru zone info " + z.id() + "><hover:show_text:'Details'> <light_purple>" + z.id()
                     + "</light_purple> <white>" + esc(z.name()) + "</white> <dark_gray>" + api.zones().playersIn(z.id()).size() + " online"
                     + (z.tags().isEmpty() ? "" : " · " + String.join(",", z.tags())) + "</dark_gray></hover></click>"));
         }
@@ -449,7 +450,7 @@ public final class NibiruCommands implements CommandService {
                 })
                 .then(Commands.literal("build").executes(ctx -> {
                     CommandSender s = ctx.getSource().getSender();
-                    s.sendMessage(msg("<gray>Building the resource pack…"));
+                    s.sendMessage(msg("<gray>Building the resource pack..."));
                     Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
                         String reply;
                         try {

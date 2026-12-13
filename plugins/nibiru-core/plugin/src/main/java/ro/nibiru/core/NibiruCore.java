@@ -8,10 +8,13 @@ import org.bukkit.World;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.permissions.Permission;
+import org.bukkit.permissions.PermissionDefault;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import ro.nibiru.core.api.NibiruCoreApi;
 import ro.nibiru.core.api.module.ModuleInfo;
+import ro.nibiru.core.api.path.PathFinder;
 import ro.nibiru.core.blueprint.BlueprintCommand;
 import ro.nibiru.core.blueprint.BlueprintService;
 import ro.nibiru.core.command.FlySpeedCommand;
@@ -57,6 +60,7 @@ public final class NibiruCore extends JavaPlugin {
         startSky();
         if (getServer().getPluginManager().isPluginEnabled("BetterModel")) skate = new SkateDisplays(this);
         getServer().getServicesManager().register(NibiruCoreApi.class, core, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(PathFinder.class, core.paths(), this, ServicePriority.Normal);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         getServer().getPluginManager().registerEvents(worldSetup, this);
@@ -68,7 +72,15 @@ public final class NibiruCore extends JavaPlugin {
         register("blueprint", new BlueprintCommand(this, blueprints));
         // /nebuniru is a Brigadier command so modules can add subcommands; rebuilt whenever Paper reloads commands.
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
-                event.registrar().register(core.commandTree().build(), "NibiruCore info, admin and module commands", List.of("nibiru")));
+                event.registrar().register(core.commandTree().build(), "NEBUNIRU: info, admin and module commands", List.of("nibiru")));
+
+        // Players don't need the names of our plugins: /plugins, /version and /help are for operators.
+        Bukkit.getScheduler().runTask(this, () -> {
+            for (String command : List.of("plugins", "version", "help")) {
+                Permission permission = Bukkit.getPluginManager().getPermission("bukkit.command." + command);
+                if (permission != null) permission.setDefault(PermissionDefault.OP);
+            }
+        });
 
         // Worlds loaded before this plugin enabled (the main world always is).
         for (World world : Bukkit.getWorlds()) {

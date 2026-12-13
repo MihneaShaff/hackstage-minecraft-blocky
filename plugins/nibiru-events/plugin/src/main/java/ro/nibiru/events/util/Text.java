@@ -5,6 +5,7 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.entity.Player;
+import ro.nibiru.events.texts.TextRules;
 
 /** Texte pentru jucatori, in format MiniMessage (https://docs.advntr.dev/minimessage/format.html). */
 public final class Text {
@@ -25,16 +26,16 @@ public final class Text {
     }
 
     public static Component mm(String text) {
-        return MINI.deserialize(romanian(text));
+        return MINI.deserialize(TextRules.plain(text));
     }
 
     /** MiniMessage cu {@code <player>} inlocuit cu numele jucatorului. */
     public static Component mm(String text, Player player) {
-        return MINI.deserialize(romanian(text), TagResolver.resolver(Placeholder.unparsed("player", player.getName())));
+        return MINI.deserialize(TextRules.plain(text), TagResolver.resolver(Placeholder.unparsed("player", player.getName())));
     }
 
     public static Component prefixed(String text) {
-        return MINI.deserialize(PREFIX + romanian(text));
+        return MINI.deserialize(PREFIX + TextRules.plain(text));
     }
 
     /** Text from players or config shown inside our own MiniMessage, with its tags made harmless. */

@@ -21,6 +21,7 @@ public final class StagePlayback {
     Optional<ShowPlayback> current(boolean musicOnly) {
         return plugin.shows().active().stream().filter(p -> p.isRunning() && p.currentTick() >= 0)
                 .filter(p -> !musicOnly || p.show().track().isPresent())
+                .filter(p -> !plugin.programme().elsewhere(p))
                 .filter(p -> plugin.events().venueOf(p).orElse("mainstage").equals("mainstage"))
                 .max(Comparator.comparing(ShowPlayback::startsAt));
     }
@@ -38,10 +39,11 @@ public final class StagePlayback {
 
     public Optional<Map.Entry<String, Instant>> next() {
         Instant now = EventClock.now();
-        return plugin.events().all().stream().filter(e -> "mainstage".equals(e.venueZoneId()))
+        var act = plugin.programme().next(ro.nibiru.events.programme.ProgrammeService.MAIN);
+        return java.util.stream.Stream.concat(act.stream(), plugin.events().all().stream().filter(e -> "mainstage".equals(e.venueZoneId()))
                 .flatMap(e -> e.runs().stream().filter(run -> run.startsAt().isAfter(now)
                         && plugin.events().stateOf(e.id(), run.runId()) != ro.nibiru.events.api.event.EventState.CANCELLED)
-                        .map(run -> Map.entry(e.displayName().replaceAll("<[^>]*>", ""), run.startsAt())))
+                        .map(run -> Map.entry(e.displayName().replaceAll("<[^>]*>", ""), run.startsAt()))))
                 .min(Map.Entry.comparingByValue());
     }
 
@@ -53,9 +55,9 @@ public final class StagePlayback {
                     .filter(c -> !c.string("sound").orElse("").equals("minecraft:block.note_block.hat")).findFirst();
             if (next.isEmpty() && p.show().loop()) next = cues.stream().findFirst();
             return p.show().name() + " / " + track(p).map(t -> t.name() + " / " + t.grid().bpm() + " BPM")
-                    .orElse("— BPM") + " / " + Durations.clock(tick / 20) + " / Next: "
+                    .orElse("- BPM") + " / " + Durations.clock(tick / 20) + " / Next: "
                     + next.map(c -> c.type() + " " + c.string("target").orElse(c.string("name").orElse(""))
-                            + " @ " + Durations.clock(c.atTick() / 20)).orElse("—");
+                            + " @ " + Durations.clock(c.atTick() / 20)).orElse("-");
         }).orElse("NEBUNIRU / Standby");
     }
 

@@ -6,12 +6,56 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 04:13 — Food, shop, skateboards, deliveries and the zipline tower work on the live server
+- **Food street:** right-click a kiosk, order, take a number, sit at any table and a waiter brings the food. Ten restaurants, inside, on the terrace and on the roof.
+- **NEBUNIRU Shop:** clothes to wear, the IRL Rewards wheel with discount codes, all kept in `/inventar`.
+- **Skatepark:** a board appears in your hand; right-click to ride. `/skate` opens the board shop.
+- **eMagie deliveries:** click Viorica Viteza at the eMagie stand. A trail of sparks leads you around the walls.
+- **Zipline tower** next to the shop, with a line down to the beach, a balloon gallery and the "ring the bell" hammer game.
+- **Stage:** the line-up artists perform by the timetable, brands can sponsor a moment, and a player can buy the stage for one song with points.
+- **Not played by a person yet:** riding the skateboard with the keys, the two games by the tower and the water lift. Pictures: [food street](docs/img/resort/live_food.jpg), [inside](docs/img/resort/live_foodin.jpg), [shop](docs/img/resort/live_shopin.jpg), [tower](docs/img/resort/live_towerb.jpg), [skatepark](docs/img/resort/live_skate.jpg).
+- **Coming:** a 30-second boarding counter and an electric panel for the Ferris wheel, bumper cars you crash into people with, the Lunapark hammer, the Big Top cannon.
+
+### 03:56 — New menus on the live server
+- **Fixed:** the sky behind the menu no longer jumps when you move the mouse.
+- **New:** a sunrise with small spaceships behind every menu, and `/warp` with 24 destinations in 7 neighbourhoods, the new quarter included.
+- The act at the chessboard is now called *Playboi Cartoane*: without diacritics the old name was a real artist's.
+- The Zipline Tower and the Games Corner are already in `/warp`, but they are built in the next step. Until then you land on grass.
+
+### 03:50 — The big update is on the live server
+- **Join and look:** the 3D NEBUNIRU gate on both entrances, seven rideable 3D rides in the Lunapark, a beach on every side, the street with 10 restaurants, the shop, the brand plaza, the skatepark, the recoloured map, sunrise and spaceships.
+- Everything that was there is still there. The map is saved from before the update, and each part can be undone by itself.
+- **Not working yet:** ordering food, buying clothes, riding skateboards and the parcel game. Those buildings are only scenery until their plugins are tested and installed.
+- Rejoin and accept the new resource pack, otherwise the models look wrong. Pictures: [gate from the beach](docs/img/resort/gate_view.jpg), [Lunapark](docs/img/resort/fairground.jpg).
+
+### 03:31 — The NEBUNIRU gate model is back
+- Our big 3D entrance gate (the planet with sunglasses and the gold ring) was finished on 12 December, but the plugin that places it was never installed on the server, so the old block gate stayed.
+- It now stands on both entrances of the test server and says BINE ATI VENIT on both sides. The old blocks are saved and one command puts them back. [Picture](docs/img/resort/gates.jpg)
+- Also joined into one build: the seven rideable rides and the new wording (no diacritics, resort instead of festival).
+
+### 03:02 — Clearer signs and steadier textures around the resort
+- We checked 374 models beside a player and reviewed 116 pictures from the resource pack. Both sides of the gate now say BINE ATI VENIT. We enlarged the small restaurant names and cleaned up stretched and overlapping paint on the rides, shop displays and stage equipment. [What changed and what still needs a look](docs/TEXTURE-AUDIT.md)
+
+### 03:00 — Big Top games and beach scenes ready for integration
+- The circus has 15 new models, including a human cannon act with three hoops and a scoring net, a strength test and a unicycle bear. The game positions and animation cues are ready for the plugin team.
+- 24 new beach models have 60 planned spots, from a crab band to a seagull stealing chips. Checked in offline previews. Client rehearsal and installation are still ahead. [Big Top](models/circus/README.md) · [Beach scenes](models/decor/README.md)
+### 03:28 — The AI chat behind the map is in the repo
+- The full conversation about the server and the first map (12 December, 10:20 to 14:39) is now in [chat-history](chat-history/2026-12-12-blocky-map-and-server.md): every message, and a short list of the work done in between.
+- IP addresses, login codes and similar details are removed. Nothing changed on the server.
+
 ### 02:57 — The new district stands on the test server (not on the live server yet)
 - All new areas were built together on a copy of our live map, without errors and without touching what was there: a **beach on every side** with bars, piers and a lighthouse, a **street with 10 caricature fast-food restaurants**, the **NEBUNIRU Shop**, a **brand plaza with 10 pavilions** and a big **skatepark**.
 - **The map is more colourful:** 146,000 grey ground and wall blocks became pink, gold, coral and blue. It can be undone with one command.
 - **Sky:** it is always sunrise, and four spaceships cross the sky.
 - 214 new 3D models are in, including the new Lunapark rides. The code that makes you order, buy, skate and ride is finished next.
 - Pictures: [food street](docs/img/resort/food_street.jpg), [from above](docs/img/resort/food_high.jpg), [shop](docs/img/resort/shop_front.jpg), [brands](docs/img/resort/brands_high.jpg), [skatepark](docs/img/resort/skate_high.jpg), [beach](docs/img/resort/beach_s.jpg).
+
+
+### 03:08 — The rides have real 3D models, and you can ride them (ready, not on the server yet)
+- The Ferris wheel, roller coaster, carousel, chair swings, drop tower and bumper cars now use 3D models instead of blocks, each with its own entrance sign. The roller rink gets a mirror planet.
+- You sit in the real seats: wheel cabins, coaster cars, carousel horses, swing chairs. They move together with you.
+- Tested in the game by riding every ride and looking at the pictures: [before and after](docs/RIDES.md#3d-models).
+- The old block rides are saved first. One command switches to the models (`/ne rides swap all`), one puts the old blocks back (`/ne rides restore all`). Nothing changes on the server until someone runs it.
 
 ### 01:43 — Menu texts on the server have no diacritics any more
 - The gentler descriptions and the texts without diacritics were in the plugin, but the server still used its old text files. They are replaced now, without a restart.
@@ -151,7 +195,8 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 18:14 — The big main stage: more screens, more lights, Front of House, crew corridor and runway 🎪
 - **The stage is about 1.5× bigger:** 149 blocks wide and 44 high, with 4 towers of stacked LED screens, NIBIRU portals in the middle, speaker hangs and 3 layers of depth. Preview: [front](docs/img/stage/front.png), [from above](docs/img/stage/top.png).
 - **Many more screens**, with our own animations (palms and sunset, a planet, an equaliser, stars). Two big side screens show the artist, the track and the BPM.
-- **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, unway-sparks...). New demo: `/ne show play main-stage-demo`.
+- **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, 
+unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - **Front of House** in the crowd, 50 blocks from the stage:
   - the lighting console opens the operator panel;
   - the mixer shows what is playing, with PLAY / LOOP / STOP / BLACKOUT buttons.

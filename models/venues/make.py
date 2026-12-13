@@ -8,6 +8,8 @@ sys.path.insert(0, str(HERE.parent))
 from stagefx.make import Model, box, export, rest
 from stage.make import visual, woofer
 
+CABLE = 31  # units from the rider's hips up to the cable, see trolley()
+
 GLYPHS = {
     "S": "11111 10000 10000 11111 00001 00001 11111",
     "T": "11111 00100 00100 00100 00100 00100 00100",
@@ -48,21 +50,43 @@ def sign(name, label, colour):
 
 
 def trolley():
-    model, b = start("ride_trolley")
-    # Cable at y=23. Two steel sheaves, axle caps, cyan spreader and orange webbing.
-    box(b, (-4, 19, -10), (4, 22, 10), "hazard")
-    for z in (-6, 6):
-        box(b, (-3, 23, z-4), (3, 31, z+4), "boot")
-        box(b, (-6, 25, z-2), (6, 29, z+2), "alloy")
-    for x in (-5, 3):
-        box(b, (x, 17, -9), (x+2, 28, 9), "alloy")
-    box(b, (-10, 16, -2), (10, 19, 2), "ice", lit=True)
-    model.paint("strap", "fabric", "#ff8a3d")
-    for x in (-9, 7):
-        b.cube((x, 1, -2), (x+2, 17, 2), "strap")
-        box(b, (x-1, 5, -3), (x+3, 9, 3), "alloy")
-    box(b, (-9, 0, -6), (9, 2, 6), "boot")
-    b.cube((-7, 2, 5), (7, 7, 7), "strap")
+    """Carriage and harness. The origin is the rider's hips (the seat entity), the cable runs at y = CABLE.
+
+    Measures of a seated player from there, in units: thighs -0.3..3.5 and 11 forward, hands at y 3.4 and 5.5 forward,
+    shoulders 13, eyes 16.3, top of the hat 21. ZipRides hangs the seat at Cable.DROP = CABLE / 16 under the cable.
+    """
+    model = Model("ride_trolley")
+    harness = model.bone("frame", pivot=(0, CABLE, 0))
+    rest(model, harness)
+    for name, kind, colour in (("strap", "fabric", "#ff8a3d"), ("belt", "fabric", "#e03ac8"), ("seat", "fabric", "#8a3ffc"),
+                               ("steel", "metal", "#8d93a6"), ("grip", "painted", "#2a1548"), ("shell", "painted", "#ff5fb0")):
+        model.paint(name, kind, colour)
+    # Above the rider: the spreader bar over the hat. Beside the head there are only the two straps.
+    box(harness, (-11, 23, -2), (11, 26, 2), "ice", lit=True)
+    harness.cube((-2, 26, -2), (2, 28, 2), "steel")
+    for x in (-11, 9):
+        harness.cube((x, 0, -1), (x+2, 23, 1), "strap")
+        harness.cube((x-.5, 9, -1.5), (x+2.5, 12, 1.5), "steel")
+        harness.cube((x, 3.5, -7), (x+2, 5.5, -1), "steel")      # side arm out to the grab bar
+        harness.cube((x, -2.5, -5), (x+2, 0, 4), "belt")         # edge of the seat
+        harness.cube((x, 4, 1), (x+2, 7, 4), "strap")            # sling to the back rest
+    # The grab bar is where the hands of a seated player end, with two grips.
+    harness.cube((-9, 3.75, -7), (9, 5.25, -5.5), "steel")
+    for x in (-7.5, 3.5):
+        harness.cube((x, 3.5, -7.25), (x+4, 5.5, -5.25), "grip")
+    harness.cube((-9, -2.25, -5), (9, -.5, 4), "seat")
+    harness.cube((-9, 3, 2.5), (9, 10, 4), "seat")
+    harness.cube((-9, 5, 4), (9, 7, 5), "belt")
+
+    # The carriage follows the cable: 6 degrees nose down, the middle of our slopes (5.0 to 6.6).
+    wheels = model.bone("trolley", pivot=(0, CABLE, 0), rotation=(-6, 0, 0))
+    box(wheels, (-3, 27, -9), (3, 29, 9), "hazard")
+    for z in (-5, 5):
+        wheels.cube((-1, 31.7, z-3), (1, 37.7, z+3), "grip")
+        wheels.cube((-4, 33.7, z-1), (4, 35.7, z+1), "steel")
+    for x in (-3, 1):
+        wheels.cube((x, 29, -8), (x+2, 36, 8), "shell")
+    model.mask_seams()
     return model
 
 

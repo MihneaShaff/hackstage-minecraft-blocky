@@ -1,0 +1,23 @@
+# Targets named act-* are parts of the rig of whatever stage the act is on today (docs/PROGRAMME.md).
+id: act-tigaia
+name: "Refren cu mustar"
+music: {track: act-tigaia, at: 0s}
+cues:
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: orange}
+  - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -25, to-yaw: 25, period: 8b, duration: 32b, color: orange}
+  - {beat: verse 5, type: fixture, target: act-heads, action: color, color: "#d94f30"}
+  # The pan sizzles: short sparks, left and right.
+  - {beat: verse, type: fixture, target: act-sparks, action: fountain, pattern: alternate, duration: 1b, repeat: 4, every-beats: 8}
+  - {beat: hook, type: fixture, target: act-sparks, action: fountain, duration: 6b}
+  - {beat: hook, type: fixture, target: act-fire, action: fire, duration: 1b, repeat: 4, every-beats: 8}
+  - {beat: hook, type: fixture, target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 32b, color: "#fff200"}
+  - {beat: hook, type: fixture, target: act-wash, action: "on", color: "#fff200"}
+  - {beat: hook 5, type: fixture, target: act-heads, action: color, color: orange}
+  - {beat: hook 5, type: fixture, target: act-sparks, action: fountain, duration: 6b}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: "#d94f30"}
+  - {beat: break, type: fixture, target: act-wash, action: color, color: "#d94f30"}
+  - {beat: hook2, type: fixture, target: act-paper, action: burst, colors: ["#fff200", "#d94f30", "#f5f1ea"]}
+  - {beat: hook2, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: hook2, type: fixture, target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 30b, color: "#fff200"}
+  - {beat: hook2 3, type: fixture, target: act-heads, action: color, color: orange}
+  - {beat: hook2 5, type: fixture, target: act-sparks, action: fountain, duration: 6b}

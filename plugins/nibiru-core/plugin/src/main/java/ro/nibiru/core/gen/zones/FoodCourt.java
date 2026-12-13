@@ -28,7 +28,7 @@ public final class FoodCourt {
         beerGarden(s);
     }
 
-    /** Stalls 1–13: a straight street along the north promenade, counters facing south, string lights over the walk. */
+    /** Stalls 1-13: a straight street along the north promenade, counters facing south, string lights over the walk. */
     private static void northRow(Site s) {
         Out o = s.out;
         int front = -186, n = 0;
@@ -44,7 +44,7 @@ public final class FoodCourt {
             Kit.stringLights(s, x, front + 9, x + 7, front + 3, 5, Kit.FESTIVAL_BULBS);
             Kit.stringLights(s, x + 7, front + 3, x + 14, front + 9, 5, Kit.FESTIVAL_BULBS);
         }
-        Kit.totem(s, -146, front + 6, "FOOD CORNER", "stand 1–13", 90);
+        Kit.totem(s, -146, front + 6, "FOOD CORNER", "stand 1-13", 90);
     }
 
     /** Central crescent (stalls 15–27, 41–48): two concentric arcs around the north edge of the central park. */
@@ -70,7 +70,7 @@ public final class FoodCourt {
             Kit.picnicTable(o, x, z, Math.abs(Math.sin(t)) > 0.7);
             if (k % 2 == 0) Kit.parasol(s, x + 2, z + 2, colors[k / 2 % colors.length]);
         }
-        Kit.totem(s, (int) cx, (int) (cz - 80), "FOOD CORNER", "stand 15–48", 0);
+        Kit.totem(s, (int) cx, (int) (cz - 80), "FOOD CORNER", "stand 15-48", 0);
     }
 
     /** Stalls 28–38: a row along the east promenade, counters facing west towards the park. */

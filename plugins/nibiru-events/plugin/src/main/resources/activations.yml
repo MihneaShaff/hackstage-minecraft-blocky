@@ -67,6 +67,11 @@ activations:
     points: 35
     cooldown: 10m
     daily-limit: 3
+    # A click opens the delivery tours (docs/COURIER.md); this game is a button in that menu. Without the plugin: the game.
+    command: "nebuniru courier"
+    command-plugin: NibiruCourier
+    command-title: "Devino curier!"
+    command-hint: "Click: ia colete si du-le prin statiune"
     how-to:
       - "<white>Click pe cutia de culoarea coletului. Patru la rand dau bonus!</white> <gold>40s</gold>"
 

@@ -34,6 +34,8 @@ class CoastTest {
             assertFalse(out.isEmpty(x,79,z));
             for (int y=80; y<=110; y++) assertTrue(out.isEmpty(x,y,z), "zipline landing "+x+" "+y+" "+z);
         }
+        for (int x=-352; x<-343; x++) for (int z=-247; z<=-239; z++) for (int y=85; y<=100; y++)
+            assertTrue(out.isEmpty(x,y,z), "west gate view "+x+" "+y+" "+z);
         for (int z=130; z<=235; z++) for (int y=80; y<=82; y++)
             assertTrue(out.isEmpty(195,y,z));
         for (int x=-100; x<=200; x++) {

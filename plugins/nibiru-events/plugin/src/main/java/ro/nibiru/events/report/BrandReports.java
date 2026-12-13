@@ -170,8 +170,9 @@ public final class BrandReports {
                     Files.createDirectories(dir);
                     Path html = dir.resolve(date + period.suffix() + ".html");
                     Path md = dir.resolve(date + period.suffix() + ".md");
-                    Files.writeString(html, ReportRenderer.html(m, header, summary, names), StandardCharsets.UTF_8);
-                    Files.writeString(md, ReportRenderer.markdown(m, header, summary, names), StandardCharsets.UTF_8);
+                    var moments = ro.nibiru.events.sponsor.MomentMetrics.compute(lines, period::contains, zone, brand);
+                    Files.writeString(html, ReportRenderer.html(m, header, summary, names).replace("</main>", moments.html() + "</main>"), StandardCharsets.UTF_8);
+                    Files.writeString(md, ReportRenderer.markdown(m, header, summary, names) + moments.markdown(), StandardCharsets.UTF_8);
                     files.add(html.toFile());
                     files.add(md.toFile());
                 }

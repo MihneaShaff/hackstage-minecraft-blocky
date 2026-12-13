@@ -13,9 +13,11 @@ tasks.processResources {
     val props = mapOf("version" to project.version)
     inputs.properties(props)
     filesMatching("plugin.yml") { expand(props) }
-    from(rootProject.file("../../layouts/brands.json")) { into("layouts") }
+    from(rootProject.file("../../layouts")) { into("layouts"); include("brands.json", "zipline.json") }
     // The prize wheel website (repo web/, made with Codex) is served from the jar by ro.nibiru.events.web.WheelSite.
     from(rootProject.file("../../web")) { into("web"); exclude("README.md") }
+    // The generated blocks that the ride models replace (exported by models/rides/sample.sh).
+    from(rootProject.file("../../models/rides/swaps")) { into("rides/swaps") }
 }
 
 // Pluginul final include si clasele din :api, ca sa fie un singur jar: NibiruEvents-<versiune>.jar

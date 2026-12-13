@@ -42,6 +42,9 @@ locked-time: 160
 structures:
   mainstage:
     origin: [0, 80, 120]
+  # Built in world coordinates already.
+  zipline:
+    origin: [0, 0, 0]
 
 blueprint:
   # Default Y level for blueprint layers (below the build level so you can trace over it).
@@ -82,10 +85,29 @@ resource-pack:
   # Kick players who decline the pack.
   required: false
   # MiniMessage text on the client's download prompt. Empty = vanilla prompt.
-  prompt: "<light_purple>NIBIRU</light_purple> uses a small resource pack for signs, logos and sounds."
+  prompt: "<light_purple>NEBUNIRU</light_purple> uses a small resource pack for signs, logos and sounds."
 
 # One BetterModel display per ship, sent only to nearby players.
 sky:
   enabled: true
   range: 176
   speed: 1.0
+  scale: 2.5
+
+# --- Path finder (docs/PATHFINDER.md) -------------------------------------------------------------
+
+path-finder:
+  # Read these columns [x1, z1, x2, z2] of the build world slowly after a start, so the first long route is instant.
+  # [] = only when somebody needs them.
+  warm-up: [-360, -300, 440, 400]
+  # Closed to guests: routes never go through these boxes [x1, y1, z1, x2, y2, z2], first and last block included.
+  # A core zone tagged "no-route" (/nebuniru zone tag <id> no-route) does the same.
+  avoid:
+    - [-88, 80, 84, -76, 90, 106]      # VIP west (NibiruEvents moves guests without a wristband out)
+    - [42, 80, 84, 54, 90, 106]        # VIP east
+    - [-97, 79, 160, 63, 89, 176]      # backstage yard and its two ways up to the stage
+    - [-97, 79, 144, -92, 89, 159]
+    - [58, 79, 144, 63, 89, 159]
+    - [-91, 80, 120, 57, 110, 152]     # main stage and pit
+    - [-30, 80, 87, -26, 86, 120]      # crew lane
+    - [-22, 80, 97, -12, 89, 126]      # runway

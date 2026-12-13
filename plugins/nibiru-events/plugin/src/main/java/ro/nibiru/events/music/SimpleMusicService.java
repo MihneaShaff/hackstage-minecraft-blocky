@@ -46,14 +46,20 @@ public final class SimpleMusicService implements MusicService {
     public void load(File file) {
         tracks.clear();
         artists.clear();
+        add(file);
+    }
+
+    /** More tracks on top of the loaded ones; an id that exists already stays as it is. */
+    public void add(File file) {
         ConfigurationSection root = YamlConfiguration.loadConfiguration(file).getConfigurationSection("tracks");
         if (root != null) {
             for (String id : root.getKeys(false)) {
+                if (tracks.containsKey(id)) continue;
                 try {
                     tracks.put(id, parse(id, root.getConfigurationSection(id)));
                     if (root.isString(id + ".artist")) artists.put(id, root.getString(id + ".artist"));
                 } catch (RuntimeException e) {
-                    logger.severe("Piesa '" + id + "' din tracks.yml e invalida: " + e.getMessage());
+                    logger.severe("Piesa '" + id + "' din " + file.getName() + " e invalida: " + e.getMessage());
                 }
             }
         }

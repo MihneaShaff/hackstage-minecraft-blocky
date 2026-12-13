@@ -140,6 +140,9 @@ public final class EventsCommand {
         CinematicCommands.attach(plugin, root, this::isAdmin);
         GameCommands.attach(plugin, root, this::isAdmin);
         RideCommands.attach(plugin, root, this::isAdmin);
+        ProgrammeCommands.attach(plugin, root, this::isAdmin);
+        MomentCommands.attach(plugin, root, this::isAdmin);
+        OpenStageCommands.attach(plugin, root, this::isAdmin);
         root.then(Commands.literal("blackout").requires(this::isAdmin).executes(ctx -> {
             plugin.fixtures().blackout();
             reply(ctx, "<yellow>Blackout: toate echipamentele stinse.</yellow>");
@@ -148,6 +151,7 @@ public final class EventsCommand {
         root.then(Commands.literal("tracks").requires(this::isAdmin).executes(this::listTracks));
 
         world.attach(root);
+        ro.nibiru.events.texts.TextsService.attach(plugin, root, this::isAdmin);
 
         root.then(Commands.literal("reload").requires(this::isAdmin).executes(ctx -> {
             plugin.reloadContent();
@@ -161,7 +165,7 @@ public final class EventsCommand {
     // ------------------------------------------------------------------ handlere
 
     private int help(CommandSender sender) {
-        sender.sendMessage(Text.prefixed("<white>NibiruEvents</white> <gray>v" + plugin.getPluginMeta().getVersion() + "</gray>"));
+        sender.sendMessage(Text.prefixed("<white>Evenimente</white> <gray>v" + plugin.getPluginMeta().getVersion() + "</gray>"));
         sender.sendMessage(Text.mm("<gray>/ne progress</gray> <dark_gray>-</dark_gray> progresul tau in campanii"));
         world.help(sender);
         StageCommands.help(sender);
@@ -169,6 +173,9 @@ public final class EventsCommand {
         sender.sendMessage(Text.mm("<gold>/ne brands <gray>• Brand Quest"));
         if (sender.hasPermission(ADMIN)) {
             sender.sendMessage(Text.mm("<gray>/ne brands stats • /ne sports|food build|restore|status"));
+            sender.sendMessage(Text.mm("<gray>/ne program status | list | start|skip|stop <artist> | next | on | off</gray>"));
+            sender.sendMessage(Text.mm("<gray>/ne moment list | start <id> | stop</gray>"));
+            sender.sendMessage(Text.mm("<gray>/ne scena status | on | off | stop | invite <jucator> [piesa]</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne events | event start <id> [secunde] | event cancel <id> <run></gray>"));
             sender.sendMessage(Text.mm("<gray>/ne show play <id> | show stop | show list</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fx <efect> | anchor set <id> | anchor list | zones | reload</gray>"));
@@ -176,9 +183,10 @@ public final class EventsCommand {
             sender.sendMessage(Text.mm("<gray>/ne central|vip|ziplines build | restore | status</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne hypeplay build | restore | status</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne stage build | restore | status | respawn</gray>"));
+            sender.sendMessage(Text.mm("<gray>/ne texts scan | fix</gray>"));
             CinematicCommands.help(sender);
             RideCommands.help(sender);
-            sender.sendMessage(Text.mm("<dark_gray>NibiruCore: " + plugin.coreStatus().replace("<", "") + "</dark_gray>"));
+            sender.sendMessage(Text.mm("<dark_gray>Nucleu: " + plugin.coreStatus().replace("<", "") + "</dark_gray>"));
         }
         return Command.SINGLE_SUCCESS;
     }
@@ -273,7 +281,7 @@ public final class EventsCommand {
 
     private int listAnchors(CommandContext<CommandSourceStack> ctx) {
         reply(ctx, "<white>Ancore:</white>" + (plugin.zones().isLinked()
-                ? " <dark_gray>(NibiruCore: puncte " + plugin.zones().pointPrefix() + "*)</dark_gray>" : ""));
+                ? " <dark_gray>(puncte din nucleu " + plugin.zones().pointPrefix() + "*)</dark_gray>" : ""));
         for (String anchorId : plugin.zones().anchorIds()) {
             ctx.getSource().getSender().sendMessage(Text.mm("<gray>•</gray> <white>" + anchorId + "</white> <dark_gray>("
                     + plugin.zones().anchorSource(anchorId) + ")</dark_gray>"));

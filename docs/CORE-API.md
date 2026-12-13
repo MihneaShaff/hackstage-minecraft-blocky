@@ -519,6 +519,8 @@ show.cancel();
 ---
 
 ### Menus, points bank, rewards (0.4.4)
+Pages in our own menu style, with a copy-paste example: [MENUS.md](MENUS.md).
+
 
 Interfaces that another module implements, so you can use them without depending on that plugin:
 
@@ -529,6 +531,18 @@ Rewards.find().ifPresent(r -> r.grant(player, reward));                         
 ```
 
 Ask `find()` when you need it, not at start-up: the other plugin may load later.
+
+### Path finder (0.4.5)
+
+`PathFinder` gives the way a guest would walk between two places, around walls and up the stairs. It searches off the main
+thread and answers on it. Details, rules and timings: [PATHFINDER.md](PATHFINDER.md).
+
+```java
+PathFinder.find().ifPresent(paths -> paths.route(waiter.getLocation(), table).thenAccept(route -> {
+    if (!route.found()) return;                                   // route.status() says why
+    RoutePoint p = route.at(walkedMetres);                        // where to put the waiter now
+}));
+```
 
 ---
 

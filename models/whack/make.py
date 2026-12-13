@@ -61,7 +61,6 @@ def cabinet():
     sign = texture("painted", "361455", 76, 15)
     font = dict(
         D="e99999e",
-        Ă="699f999",
         I="e44444e",
         L="888888f",
         C="7888887",
@@ -71,16 +70,35 @@ def cabinet():
     )
     d = ImageDraw.Draw(sign)
     for offset, color in [(1, "#bf2e88"), (0, "#fff198")]:
-        for i, char in enumerate("DĂ-I LA CAP!"):
+        for i, char in enumerate("DA-I LA CAP!"):
             for y, row in enumerate(font.get(char, "")):
                 for x in range(4):
                     if int(row, 16) & (8 >> x):
-                        d.point((4 + i * 6 + x, 5 + y + offset), color)
-    d.line([(10, 1), (11, 2), (12, 2), (13, 1)], "#fff198")
+                        d.point((4 + i * 6 + x, 3 + y + offset), color)
     m.material("sign", sign)
     side = texture("painted", "722bd2", 55, 14)
-    planet = Image.open(ROOT / "plugins/nibiru-ui/art/mascot.png").convert("RGBA")
-    side.alpha_composite(planet.resize((19, 14), Image.Resampling.NEAREST), (18, 0))
+    # Draw the little planet at the exact resolution of the side panel.
+    planet = (
+        ".......lllll.......",
+        ".....llvvvvvll.....",
+        "....lvvhhvvvvvl....",
+        "....lvvvvvvvvvl....",
+        "...vkkkkkkkkkkkv...",
+        "..gvkhkkkvkkkhkvg..",
+        ".g.vvkkkvvvkkkvv.g.",
+        "g..vppvvvvvvvppv..g",
+        ".ggvkvwwwwwwwvkvgg.",
+        "...gggvvvvvvvggg...",
+        "....lvgggggggvl....",
+        "....lvvvvvvvvvl....",
+        ".....llvvvvvll.....",
+        ".......lllll.......",
+    )
+    inks = dict(l="plum", v="violet", h="lemon", k="black", p="pink", w="white", g="gold")
+    for y, row in enumerate(planet):
+        for x, code in enumerate(row):
+            if code != ".":
+                side.putpixel((18+x, y), tuple(bytes.fromhex(PALETTE[inks[code]])) + (255,))
     d = ImageDraw.Draw(side)
     for x, y in [(5, 5), (12, 9), (42, 4), (48, 8)]:
         d.line((x - 1, y, x + 1, y), "#ffeb79")
