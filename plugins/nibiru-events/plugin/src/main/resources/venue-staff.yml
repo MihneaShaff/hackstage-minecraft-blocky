@@ -1,9 +1,10 @@
 # Only registered while the corresponding overlay is open.
+# Ambient dialogue for the dome and comedy audience. Keep overlay registration unchanged.
 spacetheatre-door:
   center: dome_sky
   view-distance: 30
   npcs:
-    host: {skin: staff_1, model: wide, offset: [-2, 0, -15], look-at: [0, 1.6, -19], talk: ["Click dreapta pe fotoliu. Cu SHIFT te ridici."]}
+    host: {skin: staff_1, model: wide, offset: [-2, 0, -15], look-at: [0, 1.6, -19], talk: ["Click dreapta pe fotoliu. Cu SHIFT te ridici.", "Avem loc si pentru vise.", "La intoarcere aterizam tot aici."], name: "Cosmin Cosmos", show-name: true}
   scene:
     every: 18s
     beats:
@@ -13,13 +14,20 @@ fool-club:
   center: fool_mic
   view-distance: 26
   npcs:
-    comic: {skin: artist_1, model: wide, offset: [0, 0, 1], look-at: [0, 2, 12]}
-    fan1: {skin: teen_1, model: wide, pose: seated, offset: [-3, 0, 9]}
-    fan2: {skin: parent_2, model: slim, pose: seated, offset: [3, 0, 9]}
-    fan3: {skin: parent_1, model: wide, pose: seated, offset: [-3, 2, 13]}
-    fan4: {skin: teen_1, model: wide, pose: seated, offset: [3, 2, 13]}
-    fan5: {skin: parent_2, model: slim, pose: seated, offset: [-6, 3, 13]}
-    fan6: {skin: parent_1, model: wide, pose: seated, offset: [6, 3, 13]}
+    comic: {skin: artist_1, model: wide, offset: [0, 0, 1], look-at: [0, 2, 12], name: "Silviu Surpriza", show-name: true,
+      talk: ["Eu glumesc si la coada la bilete.", "Prima gluma e de incalzire.", "Daca nu radeti, o mai spun o data!"]}
+    fan1: {skin: teen_1, model: wide, pose: seated, offset: [-3, 0, 9], name: "Mihnea Hohot", show-name: true,
+      talk: ["Mi-am pastrat rasul pentru final.", "Se aude pana afara?", "Am adus si gluma mea de acasa."]}
+    fan2: {skin: parent_2, model: slim, pose: seated, offset: [3, 0, 9], name: "Nela Vesela", show-name: true,
+      talk: ["Asta o spun maine pe plaja.", "Mi-au dat lacrimile de ras.", "Stiu si eu una cu doi crabi."]}
+    fan3: {skin: parent_1, model: wide, pose: seated, offset: [-3, 2, 13], name: "Ghita Galagie", show-name: true,
+      talk: ["Aici sus se aude ecoul.", "Rad inainte sa termine.", "Il incurajez din ultimul rand."]}
+    fan4: {skin: teen_1, model: wide, pose: seated, offset: [3, 2, 13], name: "Vlad Haz", show-name: true,
+      talk: ["Imi tremura scaunul cand rad.", "Astept gluma cu sezlongul.", "Nu mai pot sa fiu serios."]}
+    fan5: {skin: parent_2, model: slim, pose: seated, offset: [-6, 3, 13], name: "Tanti Pufnita", show-name: true,
+      talk: ["Am venit cu vecinii de prosop.", "Mai stau numai o gluma.", "M-am asezat langa rasul cel mai tare."]}
+    fan6: {skin: parent_1, model: wide, pose: seated, offset: [6, 3, 13], name: "Emil Ecou", show-name: true,
+      talk: ["Uneori rade si omul din fata.", "Imi place cum face pescarusul.", "La bis vreau povestea cu valul."]}
   scene:
     every: 72s
     beats:
@@ -37,11 +45,11 @@ fool-club:
       - {at: 31s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
       - {at: 36s, npc: fan3, anim: wave, say: "Ai si glume noi?"}
       - {at: 40s, npc: comic, anim: nod, say: "Da, dar inca se descarca. Cine are Wi-Fi?"}
-      - {at: 42s, npc: fan5, say: "Hahaha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 42s, npc: fan5, say: "M-ai prins!", sound: minecraft:entity.witch.celebrate}
       - {at: 43s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
       - {at: 48s, npc: comic, say: "Vara asta am invatat sa fac surfing."}
       - {at: 52s, npc: comic, anim: swing, say: "Eu am stat pe mal. Placa se descurca singura."}
-      - {at: 54s, npc: fan6, anim: nod, say: "Ha, ha!", sound: minecraft:entity.witch.celebrate}
+      - {at: 54s, npc: fan6, anim: nod, say: "Bravo, placa!", sound: minecraft:entity.witch.celebrate}
       - {at: 55s, npc: "fan*", anim: clap, particle: HAPPY_VILLAGER}
       - {at: 60s, npc: comic, say: "Am pus patul langa boxe. Stiti ce zice jocul?"}
       - {at: 64s, npc: comic, anim: bow, say: "Nu poti dormi acum. Mai canta o piesa."}
@@ -210,6 +218,7 @@ beraria-guests:
       - {at: 18.5s, npc: masa-10, anim: clap}
       - {at: 21s, npc: masa-11, anim: swing, sound: "minecraft:block.glass.hit"}
 
+# Ambient spectator at the trampoline.
 trampoline-crew:
   center: trampoline
   at: [96.5, 80, 43.5, 0]
@@ -217,7 +226,8 @@ trampoline-crew:
   npcs:
     instructor: {skin: staff_2, model: slim, offset: [0, 0, 0], path: [[4, 0, 0]], look-at: [0, 1.6, -4], name: "<aqua>Instructor</aqua>", show-name: true,
                  talk: ["Urca pe saltea si lasa-te sa sari!", "Fiecare saritura e mai sus. SHIFT ca sa te opresti.", "Treci prin toate cele 6 inele si iei puncte!"]}
-    copil: {skin: teen_2, model: slim, offset: [-7, 0, 0], look-at: [-7, 8, -4]}
+    copil: {skin: teen_2, model: slim, offset: [-7, 0, 0], look-at: [-7, 8, -4], name: "Lia Arcul", show-name: true,
+      talk: ["Mai am un inel si gata!", "Jos mi se pare tare departe.", "Am sarit mai sus decat am crezut."]}
   scene:
     every: 14s
     beats:
