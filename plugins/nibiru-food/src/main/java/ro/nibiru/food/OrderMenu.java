@@ -99,7 +99,7 @@ final class OrderMenu {
             buttons.add(button("Tava (" + b.lines.size() + ")", this::tray));
         }
         int free = m.freeMenus(p);
-        menus().open(p, new MenuPage("food10-" + r.id().replace('.', '-'), t("<{c}><b>{n}</b>", "c", r.color(), "n", r.name()),
+        menus().open(p, new MenuPage("food10-" + r.id().replace('.', '-'), t("<{c}><b>{n}</b>", "c", r.ink(), "n", r.name()),
                 t("<gray>{t}</gray>  <white>{b} {u}</white>  " + (free > 0 ? "<gold>Ai {f} meniu gratis!</gold>" : "<gray>Card {s}/{of}</gray>"),
                         "t", r.text(), "b", m.balance(p), "u", m.unit(), "f", free, "s", m.stamps(p), "of", m.menu().settings().stamps()),
                 cards, buttons, this::close));
@@ -112,7 +112,7 @@ final class OrderMenu {
         var cards = new ArrayList<MenuCard>();
         for (var e : d.extras()) {
             boolean on = chosen.contains(e);
-            cards.add(new MenuCard(on ? "check" : "food", t(on ? "<green>{n}</green>" : "{n}", "n", e.name()),
+            cards.add(new MenuCard(on ? "check" : "food_" + e.id(), t(on ? "<green>{n}</green>" : "{n}", "n", e.name()),
                     t("<gray>Efectul tine mai mult cu 5 secunde.</gray>"), t("<yellow>+{p}</yellow>", "p", e.price()), true, q -> {
                 var next = new ArrayList<>(chosen);
                 if (!next.remove(e)) next.add(e);
@@ -120,9 +120,9 @@ final class OrderMenu {
             }));
         }
         int price = m.menu().price(d, chosen, special);
-        menus().open(p, new MenuPage("food10-dish", t("<{c}><b>{n}</b>", "c", b.place.r.color(), "n", d.name()),
+        menus().open(p, new MenuPage("food10-dish", t("<{c}><b>{n}</b>", "c", b.place.r.ink(), "n", d.name()),
                 t("<gray>{t}</gray>", "t", d.text()), cards,
-                List.of(button("<green>Pune pe tava: " + price + "</green>", q -> {
+                List.of(button("<green>Pe tava " + price + "</green>", q -> {
                     if (b.lines.size() >= m.menu().settings().maxItems()) {
                         tray(q);
                         return;
@@ -150,7 +150,7 @@ final class OrderMenu {
         }));
         var buttons = new ArrayList<MenuButton>();
         buttons.add(button("<green>Plateste " + b.total() + "</green>", this::pay));
-        if (m.freeMenus(p) > 0) buttons.add(button("<gold>Gratis cu cardul</gold>", q -> pay(q, true)));
+        if (m.freeMenus(p) > 0) buttons.add(button("<gold>Gratis (card)</gold>", q -> pay(q, true)));
         if (b.lines.size() < m.menu().settings().maxItems()) buttons.add(button("Mai vreau ceva", this::dishes));
         menus().open(p, new MenuPage("food10-tray", t("<b>Tava ta</b>"), t("<white>Total: <yellow>{t} {u}</yellow></white>  <gray>Ai {b}.</gray>",
                 "t", b.total(), "u", m.unit(), "b", m.balance(p)), cards, buttons, this::dishes));

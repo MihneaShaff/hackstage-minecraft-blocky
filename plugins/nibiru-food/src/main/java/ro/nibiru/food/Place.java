@@ -215,7 +215,7 @@ final class Place {
         for (int i = 0; i < site.staff().size(); i++) staff.add(worker(i));
         for (Layout.Spot k : site.kiosks()) {
             hit(m.thing(k, "food_kiosk"), 1.05f, 2.3f, new Hit(What.KIOSK, null, 0));
-            signs.add(sign(m.thing(k, "food_kiosk").up(2.45), "<" + r.color() + "><b>COMANDA AICI</b>", .7f, true));
+            signs.add(sign(m.thing(k, "food_kiosk").up(2.75), "<" + r.ink() + "><b>COMANDA AICI</b>", .7f, true));
         }
         if (site.locators() != null) {
             var stand = m.thing(site.locators(), "food_numbers");
@@ -960,7 +960,7 @@ final class Place {
 
     boolean staff(UUID entity, double now) {
         for (Worker w : staff) if (w.npc.body.getUniqueId().equals(entity)) {
-            if (w.job == null && !r.lines().isEmpty()) w.npc.say("<" + r.color() + ">" + r.text(), now);
+            if (w.job == null && !r.lines().isEmpty()) w.npc.say("<" + r.ink() + ">" + r.text(), now);
             return true;
         }
         return false;
@@ -1000,7 +1000,7 @@ final class Place {
             else if (o.step() == Order.Step.READY || o.step() == Order.Step.SERVING) ready.add(String.valueOf(o.number));
         }
         var special = r.special(m.day());
-        String text = "<" + r.color() + "><b>" + r.name() + "</b>\n<gray>Se pregateste</gray>\n<white>" + row(cooking)
+        String text = "<" + r.ink() + "><b>" + r.name() + "</b>\n<gray>Se pregateste</gray>\n<white>" + row(cooking)
                 + "\n<#7dff9a><b>GATA</b> " + row(ready) + "\n<gold>Azi: " + special.name() + " -" + m.menu().settings().discount() + "%";
         if (text.equals(boardText)) return;
         boardText = text;

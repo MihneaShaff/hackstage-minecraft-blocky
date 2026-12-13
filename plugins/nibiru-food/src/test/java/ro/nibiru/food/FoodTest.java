@@ -42,12 +42,21 @@ class FoodTest {
 
     @Test
     void everyDishHasItsPictures() {
-        var root = java.nio.file.Path.of("../..");
+        var root = java.nio.file.Path.of("src/main/resources/pack/assets");
         menu().restaurants().values().forEach(r -> r.dishes().forEach(d -> {
-            for (String f : List.of("resourcepack/assets/nibiru/items/food10/" + d.id() + ".json",
-                    "resourcepack/assets/nibiru/textures/item/food10/" + d.id() + ".png", "plugins/nibiru-ui/art/cards/food_" + d.id() + ".png"))
+            for (String f : List.of("nibiru/items/food10/" + d.id() + ".json",
+                    "nibiru/textures/item/food10/" + d.id() + ".png", "food10/textures/cards/food_" + d.id() + ".png"))
                 assertTrue(java.nio.file.Files.exists(root.resolve(f)), f);
         }));
+    }
+
+    @Test
+    void namesCanBeReadOnDark() {
+        for (var r : menu().restaurants().values()) {
+            int c = Integer.parseInt(r.ink().substring(1), 16);
+            assertTrue(.3 * (c >> 16) + .59 * (c >> 8 & 255) + .11 * (c & 255) >= 129, r.id() + " " + r.ink());
+        }
+        assertEquals("#ffc72c", menu().restaurants().get("minedonalds").ink());
     }
 
     @Test

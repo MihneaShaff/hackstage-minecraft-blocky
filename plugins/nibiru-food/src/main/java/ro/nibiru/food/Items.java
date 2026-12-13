@@ -45,13 +45,13 @@ final class Items {
         }
         stack.setData(DataComponentTypes.CONSUMABLE, use.build());
         stack.editMeta(meta -> {
-            meta.itemName(Look.mm(Look.fill("<{c}>{d}", "c", at.color(), "d", d.name())));
+            meta.itemName(Look.mm(Look.fill("<{c}>{d}", "c", at.ink(), "d", d.name())));
             meta.setItemModel(new NamespacedKey("nibiru", "food10/" + d.id()));
             var lore = new ArrayList<Component>();
             lore.add(Look.item(Look.fill("<gray>{t}", "t", d.text())));
             if (!line.extras().isEmpty()) lore.add(Look.item(Look.fill("<dark_gray>+ {e}", "e",
                     String.join(", ", line.extras().stream().map(Menu.Extra::name).toList()))));
-            lore.add(Look.item(Look.fill("<{c}>{r}", "c", at.color(), "r", at.name())));
+            lore.add(Look.item(Look.fill("<{c}>{r}", "c", at.ink(), "r", at.name())));
             meta.lore(lore);
             meta.getPersistentDataContainer().set(dish, PersistentDataType.STRING, at.id() + "/" + d.id() + "/"
                     + String.join(",", line.extras().stream().map(Menu.Extra::id).toList()));
@@ -71,7 +71,7 @@ final class Items {
         stack.setData(DataComponentTypes.MAX_STACK_SIZE, 1);
         stack.editMeta(meta -> {
             meta.itemName(Look.mm(Look.fill("<#25d6c8>Locator <white><b>{n}", "n", order.number)));
-            meta.lore(List.of(Look.item(Look.fill("<gray>Pune-l pe o masa de la <{c}>{r}", "c", order.at.color(), "r", order.at.name()))));
+            meta.lore(List.of(Look.item(Look.fill("<gray>Pune-l pe o masa de la <{c}>{r}", "c", order.at.ink(), "r", order.at.name()))));
             meta.getPersistentDataContainer().set(locator, PersistentDataType.STRING, tag(order));
         });
         return stack;

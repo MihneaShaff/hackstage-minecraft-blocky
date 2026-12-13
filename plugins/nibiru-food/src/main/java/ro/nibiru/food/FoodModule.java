@@ -340,7 +340,7 @@ public final class FoodModule implements NibiruModule, Listener {
     }
 
     void tell(Player p, Menu.Restaurant r, String key, Object... holes) {
-        p.sendMessage(Look.mm(Look.fill(menu.texts(), "prefix", "color", r.color(), "restaurant", r.name()) + text(key, holes)));
+        p.sendMessage(Look.mm(Look.fill(menu.texts(), "prefix", "color", r.ink(), "restaurant", r.name()) + text(key, holes)));
     }
 
     /** The same, at most every three seconds: for clicks that can repeat. */
@@ -492,7 +492,7 @@ public final class FoodModule implements NibiruModule, Listener {
     private void bar(Place place, Order o, double now) {
         Player p = Bukkit.getPlayer(o.player);
         if (p == null) return;
-        String head = "<" + place.r.color() + "><b>" + o.number + "</b></" + place.r.color() + "> ";
+        String head = "<" + place.r.ink() + "><b>" + o.number + "</b></" + place.r.ink() + "> ";
         String put = o.locator == Order.Locator.STAND ? "<yellow>ia locatorul de pe stand</yellow>"
                 : o.locator == Order.Locator.HAND ? "<yellow>pune locatorul pe o masa</yellow>" : "";
         String text = switch (o.step()) {
@@ -740,7 +740,7 @@ public final class FoodModule implements NibiruModule, Listener {
                 .then(Commands.literal("status").executes(c -> {
                     var to = c.getSource().getSender();
                     if (places.isEmpty()) say(to, "<gray>Niciun restaurant in food.json.");
-                    places.forEach((id, place) -> say(to, "<" + place.r.color() + ">" + id + "</" + place.r.color() + "> " + place.status()));
+                    places.forEach((id, place) -> say(to, "<" + place.r.ink() + ">" + id + "</" + place.r.ink() + "> " + place.status()));
                     return Command.SINGLE_SUCCESS;
                 }))
                 .then(Commands.literal("stats").executes(c -> {

@@ -532,6 +532,80 @@ a1b2bbbbbbbbaa
 
 BUN, MEAT, LEAF, CHEESE, RED = '#d98f3c', '#74402a', '#6fb53a', '#ffc93c', '#d13a2c'
 CRUST, CREAM, CHOC, PAPER, WOOD = '#d08a3c', '#f6ead2', '#6a3d26', '#f4efe6', '#9a6a3c'
+ART |= {
+'cheese': '''
+..............
+..........aa..
+........a1aaa.
+......aaaaaaa.
+....a1aabbaaa.
+..aaaaaabbaaaa
+.aaaaaaaaaaaaa
+bbbbbbbbbbbbbb
+aaaBBaaaaaaBBa
+aaaBBaaaBaaBBa
+aaaaaaaaaaaaaa
+aaaaBBaaaaBaaa
+aaaaaaaaaaaaaa''',
+'bottle': '''
+......bb......
+......bb......
+.....bbbb.....
+......cc......
+.....aaaa.....
+....a1aaaa....
+....a1aaaa....
+....cccccc....
+....cbbbbc....
+....ccbbcc....
+....cccccc....
+....aaaaaa....
+....AAAAAA....''',
+'ice': '''
+..............
+...aaaaaa.....
+..a11aaaab....
+..a1aaaaab....
+..aaaaaaab....
+..aaaaaaaaaaaa
+..AAAAAa11aaab
+....bbba1aaaab
+.......aaaaaab
+.......aaaaaab
+.......AAAAAAb
+........bbbbb.''',
+'cream': '''
+.......c......
+......cc......
+......aa......
+.....a1aa.....
+.....aaaa.....
+....aAAAaa....
+...a11aaaaa...
+...aaaaaaaa...
+..aaAAAAAaaa..
+..a11aaaaaaa..
+.aaaaaaaaaaaa.
+.AAaaaaaaaaAA.''',
+'bar': '''
+..aaaaaaaaaa..
+..a1aBa1aBaa..
+..aaaBaaaBaa..
+..BBBBBBBBBB..
+..a1aBa1aBaa..
+..aaaBaaaBaa..
+..bbbbbbbbbb..
+..b2bbbbbbbb..
+..bbccccccbb..
+..bbccccccbb..
+..bbbbbbbbbb..
+..BBBBBBBBBB..''',
+}
+TOPPING = {   # extra: the same
+'branza': ('cheese', '#ffcf3a', '#e0a020'), 'sos_iute': ('bottle', '#d8342b', '#4d8f3a', '#fff2d8'), 'dublu': ('tower', BUN, LEAF, MEAT, CHEESE),
+'cartofi': ('fries', '#ffc94a', '#c8202a', CHEESE), 'gheata': ('ice', '#bfe8ff', '#7cb8e0'), 'frisca': ('cream', '#fffaf0', '#e8dcc8', '#d8342b'),
+'ciocolata': ('bar', CHOC, '#c8202a', '#ffe9b0'),
+}
 DISH = {   # dish: drawing, then its colours a b c d
 'mac_cub': ('burger', BUN, LEAF, MEAT, CHEESE), 'creeper_nuggets': ('nuggets', '#7dbb4a', RED),
 'mcpickaxe': ('burger', '#c97a34', LEAF, '#d9a04a', PAPER), 'cartofi_lava': ('fries', '#ff9a2e', '#c8202a', CHEESE),
@@ -609,20 +683,22 @@ def main():
     menu = yaml.safe_load((ROOT / 'src/main/resources/food.yml').read_text('utf8'))
     ids = [d for r in menu['restaurants'].values() for d in r['dishes']]
     assert len(ids) == len(set(ids)), 'dish ids must be unique over all restaurants'
-    missing = [d for d in ids if d not in DISH]
+    missing = [d for d in ids if d not in DISH] + [e for e in menu['extras'] if e not in TOPPING]
     if missing: sys.exit('no drawing for: ' + ', '.join(missing))
     for kind in ('items', 'models/item', 'textures/item'): (PACK / kind / 'food10').mkdir(parents=True, exist_ok=True)
     CARDS.mkdir(parents=True, exist_ok=True)
     sheet = Image.new('RGBA', (12 * 18, 6 * 18), '#8b8b8b')
-    for n, (name, spec) in enumerate([(d, DISH[d]) for d in ids] + list(EXTRA.items())):
+    for name, spec in TOPPING.items(): draw(*spec).resize((48, 48), Image.NEAREST).save(CARDS / f'food_{name}.png')
+    for n, (name, spec) in enumerate([(d, DISH[d]) for d in ids] + list(EXTRA.items()) + list(TOPPING.items())):
         img = draw(*spec)
+        if n < 72: sheet.alpha_composite(img, (n % 12 * 18 + 1, n // 12 * 18 + 1))
+        if name in TOPPING: continue
         img.save(PACK / f'textures/item/food10/{name}.png')
         (PACK / f'models/item/food10/{name}.json').write_text(json.dumps(
             {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'nibiru:item/food10/{name}'}}) + '\n')
         (PACK / f'items/food10/{name}.json').write_text(json.dumps(
             {'model': {'type': 'minecraft:model', 'model': f'nibiru:item/food10/{name}'}}) + '\n')
         if name in DISH: img.resize((48, 48), Image.NEAREST).save(CARDS / f'food_{name}.png')
-        if n < 72: sheet.alpha_composite(img, (n % 12 * 18 + 1, n // 12 * 18 + 1))
     if '--sheet' in sys.argv:
         sheet.resize((sheet.width * 6, sheet.height * 6), Image.NEAREST).save(sys.argv[sys.argv.index('--sheet') + 1])
     print(len(ids), 'dishes')

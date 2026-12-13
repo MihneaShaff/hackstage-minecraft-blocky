@@ -23,6 +23,17 @@ record Menu(Settings settings, Map<String, Extra> extras, Map<String, Restaurant
     record Restaurant(String id, String name, String color, String accent, String text, List<String> staff,
                       List<String> lines, List<Dish> dishes) {
 
+        /** The colour for texts: the brand colour, made lighter until it can be read on a dark background. */
+        String ink() {
+            int rgb = Integer.parseInt(color.substring(1), 16), r = rgb >> 16, g = rgb >> 8 & 255, b = rgb & 255;
+            while (.3 * r + .59 * g + .11 * b < 130) {
+                r += (255 - r) / 8 + 1;
+                g += (255 - g) / 8 + 1;
+                b += (255 - b) / 8 + 1;
+            }
+            return String.format("#%02x%02x%02x", Math.min(r, 255), Math.min(g, 255), Math.min(b, 255));
+        }
+
         /** Changes every day and differs between neighbours. */
         Dish special(long epochDay) {
             return dishes.get(Math.floorMod(epochDay + id.hashCode(), dishes.size()));
