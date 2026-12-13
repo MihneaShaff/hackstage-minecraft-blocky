@@ -52,6 +52,10 @@ sites = [
      (72,4,"surf_arch"), (61,34,"message"), (95,4,"cool_palm")],
 ]
 
+# Moved after `/nebuniru circus check` on the world copy (docs/CIRCUS.md): planned block -> block it stands on now.
+MOVED = {
+}
+
 reasons = {
     "duck": "Sailor duck marks a gap in the palms for families.",
     "pond": "Paired birds give the long walk a quiet stopping point.",
@@ -138,6 +142,7 @@ def build():
             assert cells.isdisjoint(occupied)
             occupied.update(cells)
             xx, zz = world(u, v)
+            xx, zz = MOVED.get((xx, zz), (xx, zz))
             facing = yaw
             if v < 7 or name == "telescope":
                 facing = yaw-180 if yaw >= 0 else yaw+180

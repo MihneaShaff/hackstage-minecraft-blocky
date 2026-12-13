@@ -130,7 +130,7 @@ Follow the build through the [timeline](TIMELINE.md) and two AI conversations. T
 - **[NEBUNIRU Shop](docs/SHOP.md):** merch to wear, the IRL Rewards wheel with ticket codes, `/inventar`, `/castiga` · [its building, models and merch art](docs/SHOP-BUILD.md)
 - [docs/BIOME.md](docs/BIOME.md): the brighter green resort biome (datapack, `/ne biome paint`).
 - [docs/BLOCK-CONNECTIONS.md](docs/BLOCK-CONNECTIONS.md): `/ne blocks connect` joins glass panes, iron bars, fences and walls.
-- [Big Top game and placement contract](docs/CIRCUS-BUILD.md)
+- **[The Big Top and the beach scenes](docs/CIRCUS.md)**: human cannon, hammer tower, trapeze, popcorn, 60 funny beach models (`plugins/nibiru-circus`) · [placement contract](docs/CIRCUS-BUILD.md)
 - [Space Theatre and The Fool](docs/LANDMARKS.md)
 - **Living site (NPCs and zone intros, LED screens, brand activations, NIBIRU points):** [docs/ZONE-LIFE.md](docs/ZONE-LIFE.md) · [operator NPCs](docs/ZONE-LIFE.md#operators-npcs-that-do-the-action) · [Hype Play hall](docs/HYPE-PLAY.md) · [docs/SCREENS.md](docs/SCREENS.md) · [docs/ACTIVATIONS.md](docs/ACTIVATIONS.md) · [docs/POINTS.md](docs/POINTS.md)
 - **Cinematic tour for the presentation video (camera shots, titles, dancing crowd, stage host, OBS recording guide):** [docs/CINEMATIC.md](docs/CINEMATIC.md)

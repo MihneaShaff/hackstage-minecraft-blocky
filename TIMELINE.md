@@ -12,6 +12,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Ten pavilion games** in the brand plaza: jump, sequence, sort, aim, freeze, run. Talk to the pavilion's host to start a round.
 - The server now takes **100 players**, has its own **icon** in the server list, and shows the two-line text. [Deploy log](docs/SERVER.md).
 
+### 07:03 — The Big Top games and 60 funny beach scenes are ready to install (test server only)
+- **Human cannon:** click *Tunarul Bum*, aim with the mouse, hold SPACE for the power, fly through three hoops into the net. Up to 9 points a shot, the best shot of the day stands on the podium with the player's skin.
+- **Hammer tower** (*Nea Ciocan*), **trapeze** (*Acrobata Lili*) and free **popcorn** (*Porumbita*). Every game starts at a person you can see.
+- **Beaches:** 60 funny scenes (a duck captain, a crab band, a dolphin, a telescope...) that hop and say a line when clicked. `/nebuniru circus check` tested all 60 places on the test copy of the beaches: none needed moving.
+- Tried with a real player on the test server: [cannon](docs/img/circus/flight-hoop.jpg), [net](docs/img/circus/net.jpg), [hammer](docs/img/circus/hammer.jpg), [trapeze](docs/img/circus/trapeze.jpg), [duck](docs/img/circus/decor-click.jpg). Not on the live server yet. How it works: [CIRCUS.md](docs/CIRCUS.md).
 ### 06:50 — New server list text, icon and corner display on the way
 - The server list will show two lines: "NEBUNIRU » statiunea de pe plaja" and "Roata • Zipline • Skate • Mancare • Scena". It is written on the server and appears at the next restart, together with the new server icon.
 - In the works: the server icon (a pixel picture of the resort) and a display in the top-left corner with NEBUNIRU, your points and how many players are online.
