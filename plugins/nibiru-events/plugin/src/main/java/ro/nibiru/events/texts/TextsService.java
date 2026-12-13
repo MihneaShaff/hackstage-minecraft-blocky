@@ -22,6 +22,7 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
@@ -50,7 +51,7 @@ import ro.nibiru.events.util.Text;
  */
 public final class TextsService {
 
-    private static final int IN_FLIGHT = 24, SHOWN = 15;
+    private static final int IN_FLIGHT = 24, SHOWN = 6;
 
     private static TextsService running;
 
@@ -292,10 +293,11 @@ public final class TextsService {
             plugin.getLogger().log(Level.WARNING, "Texte: raportul nu se poate scrie", e);
         }
         int found = report.size() - failed;
-        for (String line : report.subList(0, Math.min(SHOWN, report.size()))) {
-            who.sendMessage(Text.mm("<gray>" + Text.escape(line) + "</gray>"));
+        for (var kind : counts.entrySet()) {
+            report.stream().filter(l -> l.startsWith(kind.getKey() + ": ")).limit(SHOWN)
+                    .forEach(l -> who.sendMessage(Component.text(l, NamedTextColor.GRAY)));
+            if (kind.getValue() > SHOWN) who.sendMessage(Text.mm("<dark_gray>... inca " + (kind.getValue() - SHOWN) + " in raport</dark_gray>"));
         }
-        if (report.size() > SHOWN) who.sendMessage(Text.mm("<dark_gray>... inca " + (report.size() - SHOWN) + " in raport</dark_gray>"));
         who.sendMessage(Text.prefixed((found == 0 ? "<green>" : "<yellow>") + found + (fix ? " texte reparate" : " texte de reparat")
                 + " <gray>in " + chunks + " chunkuri si in fisiere " + counts + "</gray>"));
         who.sendMessage(Text.mm("<dark_gray>" + Text.escape(plugin.getDataFolder().toPath().relativize(file).toString()) + "</dark_gray>"));
