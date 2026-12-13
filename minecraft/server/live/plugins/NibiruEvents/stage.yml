@@ -1,0 +1,2485 @@
+# Arena A. All bounds inclusive. See docs/STAGE-OVERLAY.md.
+stage:
+  built: true
+  hide-site-title: true
+clear:
+  world: world
+  min:
+  - -91
+  - 80
+  - 126
+  max:
+  - 57
+  - 123
+  - 152
+areas:
+- min:
+  - -91
+  - 80
+  - 120
+  max:
+  - 57
+  - 86
+  - 125
+- min:
+  - -25
+  - 80
+  - 97
+  max:
+  - -9
+  - 87
+  - 126
+- min:
+  - -30
+  - 80
+  - 87
+  max:
+  - -26
+  - 83
+  - 120
+- min:
+  - -31
+  - 80
+  - 70
+  max:
+  - -6
+  - 95
+  - 86
+- min:
+  - -90
+  - 85
+  - 124
+  max:
+  - -76
+  - 93
+  - 157
+- min:
+  - 43
+  - 85
+  - 116
+  max:
+  - 54
+  - 90
+  - 125
+- min:
+  - -74
+  - 79
+  - 79
+  max:
+  - -66
+  - 94
+  - 85
+- min:
+  - -39
+  - 79
+  - 79
+  max:
+  - -31
+  - 94
+  - 85
+- min:
+  - -3
+  - 79
+  - 79
+  max:
+  - 5
+  - 94
+  - 85
+- min:
+  - 32
+  - 79
+  - 79
+  max:
+  - 40
+  - 94
+  - 85
+- min:
+  - -62
+  - 80
+  - 83
+  max:
+  - -41
+  - 80
+  - 119
+- min:
+  - -77
+  - 80
+  - 66
+  max:
+  - -40
+  - 80
+  - 82
+- min:
+  - 7
+  - 80
+  - 83
+  max:
+  - 28
+  - 80
+  - 119
+- min:
+  - 6
+  - 80
+  - 66
+  max:
+  - 43
+  - 80
+  - 82
+restricted:
+- min:
+  - -91
+  - 80
+  - 120
+  max:
+  - 57
+  - 89
+  - 126
+- min:
+  - -19
+  - 80
+  - 104
+  max:
+  - -15
+  - 89
+  - 126
+- min:
+  - -22
+  - 80
+  - 97
+  max:
+  - -12
+  - 89
+  - 103
+- min:
+  - -30
+  - 80
+  - 87
+  max:
+  - -26
+  - 86
+  - 120
+gates:
+- min:
+  - -29
+  - 80
+  - 87
+  max:
+  - -27
+  - 80
+  - 87
+- min:
+  - -29
+  - 80
+  - 120
+  max:
+  - -27
+  - 80
+  - 120
+edges:
+- min:
+  - -19
+  - 84
+  - 104
+  max:
+  - -19
+  - 84
+  - 126
+- min:
+  - -15
+  - 84
+  - 104
+  max:
+  - -15
+  - 84
+  - 126
+
+floor:
+- min:
+  - -91
+  - 80
+  - 127
+  max:
+  - 57
+  - 83
+  - 151
+  block: minecraft:polished_blackstone
+- min:
+  - -91
+  - 84
+  - 127
+  max:
+  - 57
+  - 84
+  - 151
+  block: minecraft:black_concrete
+- min:
+  - -91
+  - 85
+  - 151
+  max:
+  - 57
+  - 96
+  - 152
+  block: minecraft:black_concrete
+- min:
+  - -89
+  - 85
+  - 145
+  max:
+  - -89
+  - 106
+  - 147
+  block: minecraft:polished_deepslate
+- min:
+  - -89
+  - 85
+  - 144
+  max:
+  - -89
+  - 104
+  - 144
+  block: minecraft:purple_stained_glass
+- min:
+  - -79
+  - 85
+  - 145
+  max:
+  - -79
+  - 106
+  - 147
+  block: minecraft:polished_deepslate
+- min:
+  - -79
+  - 85
+  - 144
+  max:
+  - -79
+  - 104
+  - 144
+  block: minecraft:purple_stained_glass
+- min:
+  - -58
+  - 85
+  - 145
+  max:
+  - -58
+  - 106
+  - 147
+  block: minecraft:polished_deepslate
+- min:
+  - -58
+  - 85
+  - 144
+  max:
+  - -58
+  - 104
+  - 144
+  block: minecraft:purple_stained_glass
+- min:
+  - -42
+  - 85
+  - 145
+  max:
+  - -42
+  - 106
+  - 147
+  block: minecraft:polished_deepslate
+- min:
+  - -42
+  - 85
+  - 144
+  max:
+  - -42
+  - 104
+  - 144
+  block: minecraft:purple_stained_glass
+- min:
+  - 8
+  - 85
+  - 145
+  max:
+  - 8
+  - 106
+  - 147
+  block: minecraft:polished_deepslate
+- min:
+  - 8
+  - 85
+  - 144
+  max:
+  - 8
+  - 104
+  - 144
+  block: minecraft:purple_stained_glass
+- min:
+  - 24
+  - 85
+  - 145
+  max:
+  - 24
+  - 106
+  - 147
+  block: minecraft:polished_deepslate
+- min:
+  - 24
+  - 85
+  - 144
+  max:
+  - 24
+  - 104
+  - 144
+  block: minecraft:purple_stained_glass
+- min:
+  - 45
+  - 85
+  - 145
+  max:
+  - 45
+  - 106
+  - 147
+  block: minecraft:polished_deepslate
+- min:
+  - 45
+  - 85
+  - 144
+  max:
+  - 45
+  - 104
+  - 144
+  block: minecraft:purple_stained_glass
+- min:
+  - 55
+  - 85
+  - 145
+  max:
+  - 55
+  - 106
+  - 147
+  block: minecraft:polished_deepslate
+- min:
+  - 55
+  - 85
+  - 144
+  max:
+  - 55
+  - 104
+  - 144
+  block: minecraft:purple_stained_glass
+- min:
+  - -57
+  - 104
+  - 135
+  max:
+  - 23
+  - 104
+  - 136
+  block: minecraft:polished_blackstone
+- min:
+  - -29
+  - 85
+  - 129
+  max:
+  - -29
+  - 88
+  - 129
+  block: minecraft:polished_blackstone_wall
+- min:
+  - -5
+  - 85
+  - 129
+  max:
+  - -5
+  - 88
+  - 129
+  block: minecraft:polished_blackstone_wall
+- min:
+  - -91
+  - 80
+  - 120
+  max:
+  - 57
+  - 80
+  - 120
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -91
+  - 80
+  - 121
+  max:
+  - -91
+  - 80
+  - 125
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - 57
+  - 80
+  - 121
+  max:
+  - 57
+  - 80
+  - 125
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -88
+  - 80
+  - 120
+  max:
+  - -88
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -79
+  - 80
+  - 120
+  max:
+  - -79
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -70
+  - 80
+  - 120
+  max:
+  - -70
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -61
+  - 80
+  - 120
+  max:
+  - -61
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -52
+  - 80
+  - 120
+  max:
+  - -52
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -43
+  - 80
+  - 120
+  max:
+  - -43
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -34
+  - 80
+  - 120
+  max:
+  - -34
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -25
+  - 80
+  - 120
+  max:
+  - -25
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -16
+  - 80
+  - 120
+  max:
+  - -16
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -7
+  - 80
+  - 120
+  max:
+  - -7
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - 2
+  - 80
+  - 120
+  max:
+  - 2
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - 11
+  - 80
+  - 120
+  max:
+  - 11
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - 20
+  - 80
+  - 120
+  max:
+  - 20
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - 29
+  - 80
+  - 120
+  max:
+  - 29
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - 38
+  - 80
+  - 120
+  max:
+  - 38
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - 47
+  - 80
+  - 120
+  max:
+  - 47
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - 56
+  - 80
+  - 120
+  max:
+  - 56
+  - 80
+  - 120
+  block: minecraft:sea_lantern
+- min:
+  - -31
+  - 80
+  - 122
+  max:
+  - -29
+  - 80
+  - 122
+  block: minecraft:polished_blackstone_stairs[facing=south]
+- min:
+  - -31
+  - 80
+  - 123
+  max:
+  - -29
+  - 80
+  - 123
+  block: minecraft:black_concrete
+- min:
+  - -31
+  - 81
+  - 123
+  max:
+  - -29
+  - 81
+  - 123
+  block: minecraft:polished_blackstone_stairs[facing=south]
+- min:
+  - -31
+  - 80
+  - 124
+  max:
+  - -29
+  - 81
+  - 124
+  block: minecraft:black_concrete
+- min:
+  - -31
+  - 82
+  - 124
+  max:
+  - -29
+  - 82
+  - 124
+  block: minecraft:polished_blackstone_stairs[facing=south]
+- min:
+  - -31
+  - 80
+  - 125
+  max:
+  - -29
+  - 82
+  - 125
+  block: minecraft:black_concrete
+- min:
+  - -31
+  - 83
+  - 125
+  max:
+  - -29
+  - 83
+  - 125
+  block: minecraft:polished_blackstone_stairs[facing=south]
+- min:
+  - -31
+  - 80
+  - 126
+  max:
+  - -29
+  - 83
+  - 126
+  block: minecraft:black_concrete
+- min:
+  - -31
+  - 84
+  - 126
+  max:
+  - -29
+  - 84
+  - 126
+  block: minecraft:polished_blackstone_stairs[facing=south]
+- min:
+  - -19
+  - 83
+  - 104
+  max:
+  - -15
+  - 83
+  - 126
+  block: minecraft:black_concrete
+- min:
+  - -19
+  - 84
+  - 104
+  max:
+  - -15
+  - 84
+  - 126
+  block: minecraft:polished_blackstone
+- min:
+  - -19
+  - 83
+  - 104
+  max:
+  - -19
+  - 83
+  - 126
+  block: minecraft:sea_lantern
+- min:
+  - -19
+  - 84
+  - 104
+  max:
+  - -19
+  - 84
+  - 126
+  block: minecraft:magenta_stained_glass
+- min:
+  - -15
+  - 83
+  - 104
+  max:
+  - -15
+  - 83
+  - 126
+  block: minecraft:sea_lantern
+- min:
+  - -15
+  - 84
+  - 104
+  max:
+  - -15
+  - 84
+  - 126
+  block: minecraft:magenta_stained_glass
+- min:
+  - -17
+  - 80
+  - 105
+  max:
+  - -17
+  - 82
+  - 105
+  block: minecraft:polished_deepslate
+- min:
+  - -18
+  - 84
+  - 105
+  max:
+  - -16
+  - 84
+  - 105
+  block: minecraft:cyan_stained_glass
+- min:
+  - -17
+  - 80
+  - 111
+  max:
+  - -17
+  - 82
+  - 111
+  block: minecraft:polished_deepslate
+- min:
+  - -18
+  - 84
+  - 111
+  max:
+  - -16
+  - 84
+  - 111
+  block: minecraft:cyan_stained_glass
+- min:
+  - -17
+  - 80
+  - 117
+  max:
+  - -17
+  - 82
+  - 117
+  block: minecraft:polished_deepslate
+- min:
+  - -18
+  - 84
+  - 117
+  max:
+  - -16
+  - 84
+  - 117
+  block: minecraft:cyan_stained_glass
+- min:
+  - -22
+  - 83
+  - 97
+  max:
+  - -12
+  - 83
+  - 103
+  block: minecraft:sea_lantern
+- min:
+  - -22
+  - 84
+  - 97
+  max:
+  - -12
+  - 84
+  - 103
+  block: minecraft:cyan_stained_glass
+- min:
+  - -21
+  - 84
+  - 98
+  max:
+  - -13
+  - 84
+  - 102
+  block: minecraft:black_concrete
+- min:
+  - -21
+  - 80
+  - 98
+  max:
+  - -21
+  - 82
+  - 98
+  block: minecraft:polished_deepslate
+- min:
+  - -21
+  - 80
+  - 102
+  max:
+  - -21
+  - 82
+  - 102
+  block: minecraft:polished_deepslate
+- min:
+  - -13
+  - 80
+  - 98
+  max:
+  - -13
+  - 82
+  - 98
+  block: minecraft:polished_deepslate
+- min:
+  - -13
+  - 80
+  - 102
+  max:
+  - -13
+  - 82
+  - 102
+  block: minecraft:polished_deepslate
+- min:
+  - -30
+  - 80
+  - 87
+  max:
+  - -30
+  - 80
+  - 119
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -30
+  - 80
+  - 88
+  max:
+  - -30
+  - 80
+  - 88
+  block: minecraft:sea_lantern
+- min:
+  - -30
+  - 80
+  - 96
+  max:
+  - -30
+  - 80
+  - 96
+  block: minecraft:sea_lantern
+- min:
+  - -30
+  - 80
+  - 104
+  max:
+  - -30
+  - 80
+  - 104
+  block: minecraft:sea_lantern
+- min:
+  - -30
+  - 80
+  - 112
+  max:
+  - -30
+  - 80
+  - 112
+  block: minecraft:sea_lantern
+- min:
+  - -30
+  - 80
+  - 119
+  max:
+  - -30
+  - 80
+  - 119
+  block: minecraft:sea_lantern
+- min:
+  - -26
+  - 80
+  - 87
+  max:
+  - -26
+  - 80
+  - 119
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -26
+  - 80
+  - 88
+  max:
+  - -26
+  - 80
+  - 88
+  block: minecraft:sea_lantern
+- min:
+  - -26
+  - 80
+  - 96
+  max:
+  - -26
+  - 80
+  - 96
+  block: minecraft:sea_lantern
+- min:
+  - -26
+  - 80
+  - 104
+  max:
+  - -26
+  - 80
+  - 104
+  block: minecraft:sea_lantern
+- min:
+  - -26
+  - 80
+  - 112
+  max:
+  - -26
+  - 80
+  - 112
+  block: minecraft:sea_lantern
+- min:
+  - -26
+  - 80
+  - 119
+  max:
+  - -26
+  - 80
+  - 119
+  block: minecraft:sea_lantern
+- min:
+  - -29
+  - 80
+  - 87
+  max:
+  - -27
+  - 80
+  - 87
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -29
+  - 80
+  - 120
+  max:
+  - -27
+  - 80
+  - 120
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -26
+  - 80
+  - 74
+  max:
+  - -8
+  - 81
+  - 82
+  block: minecraft:polished_deepslate
+- min:
+  - -26
+  - 82
+  - 74
+  max:
+  - -8
+  - 82
+  - 82
+  block: minecraft:black_concrete
+- min:
+  - -26
+  - 83
+  - 74
+  max:
+  - -26
+  - 83
+  - 82
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -26
+  - 83
+  - 74
+  max:
+  - -26
+  - 89
+  - 74
+  block: minecraft:polished_blackstone
+- min:
+  - -26
+  - 83
+  - 82
+  max:
+  - -26
+  - 89
+  - 82
+  block: minecraft:polished_blackstone
+- min:
+  - -8
+  - 83
+  - 74
+  max:
+  - -8
+  - 83
+  - 82
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -8
+  - 83
+  - 74
+  max:
+  - -8
+  - 89
+  - 74
+  block: minecraft:polished_blackstone
+- min:
+  - -8
+  - 83
+  - 82
+  max:
+  - -8
+  - 89
+  - 82
+  block: minecraft:polished_blackstone
+- min:
+  - -25
+  - 83
+  - 74
+  max:
+  - -9
+  - 83
+  - 74
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -25
+  - 83
+  - 82
+  max:
+  - -9
+  - 83
+  - 82
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -18
+  - 83
+  - 74
+  max:
+  - -16
+  - 83
+  - 74
+  block: minecraft:air
+- min:
+  - -25
+  - 83
+  - 82
+  max:
+  - -23
+  - 83
+  - 82
+  block: minecraft:air
+- min:
+  - -18
+  - 80
+  - 71
+  max:
+  - -16
+  - 80
+  - 71
+  block: minecraft:polished_blackstone_stairs[facing=south]
+- min:
+  - -25
+  - 82
+  - 83
+  max:
+  - -23
+  - 82
+  - 83
+  block: minecraft:polished_blackstone_stairs[facing=north]
+- min:
+  - -18
+  - 81
+  - 72
+  max:
+  - -16
+  - 81
+  - 72
+  block: minecraft:polished_blackstone_stairs[facing=south]
+- min:
+  - -25
+  - 81
+  - 84
+  max:
+  - -23
+  - 81
+  - 84
+  block: minecraft:polished_blackstone_stairs[facing=north]
+- min:
+  - -18
+  - 82
+  - 73
+  max:
+  - -16
+  - 82
+  - 73
+  block: minecraft:polished_blackstone_stairs[facing=south]
+- min:
+  - -25
+  - 80
+  - 85
+  max:
+  - -23
+  - 80
+  - 85
+  block: minecraft:polished_blackstone_stairs[facing=north]
+- min:
+  - -26
+  - 90
+  - 74
+  max:
+  - -8
+  - 90
+  - 82
+  block: minecraft:black_stained_glass
+- min:
+  - -23
+  - 89
+  - 75
+  max:
+  - -23
+  - 89
+  - 75
+  block: minecraft:sea_lantern
+- min:
+  - -23
+  - 89
+  - 81
+  max:
+  - -23
+  - 89
+  - 81
+  block: minecraft:sea_lantern
+- min:
+  - -11
+  - 89
+  - 75
+  max:
+  - -11
+  - 89
+  - 75
+  block: minecraft:sea_lantern
+- min:
+  - -11
+  - 89
+  - 81
+  max:
+  - -11
+  - 89
+  - 81
+  block: minecraft:sea_lantern
+- min:
+  - -9
+  - 80
+  - 72
+  max:
+  - -9
+  - 93
+  - 72
+  block: minecraft:polished_deepslate
+- min:
+  - -10
+  - 94
+  - 70
+  max:
+  - -8
+  - 94
+  - 73
+  block: minecraft:polished_blackstone
+- min:
+  - -9
+  - 95
+  - 72
+  max:
+  - -9
+  - 95
+  - 72
+  block: minecraft:ochre_froglight
+- min:
+  - -74
+  - 79
+  - 79
+  max:
+  - -66
+  - 79
+  - 85
+  block: minecraft:smooth_stone
+- min:
+  - -73
+  - 80
+  - 79
+  max:
+  - -67
+  - 80
+  - 79
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -73
+  - 80
+  - 85
+  max:
+  - -67
+  - 80
+  - 85
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -74
+  - 80
+  - 80
+  max:
+  - -74
+  - 80
+  - 84
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -66
+  - 80
+  - 80
+  max:
+  - -66
+  - 80
+  - 84
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -74
+  - 80
+  - 79
+  max:
+  - -74
+  - 80
+  - 79
+  block: minecraft:iron_bars[east=true,south=true]
+- min:
+  - -74
+  - 80
+  - 85
+  max:
+  - -74
+  - 80
+  - 85
+  block: minecraft:iron_bars[east=true,north=true]
+- min:
+  - -66
+  - 80
+  - 79
+  max:
+  - -66
+  - 80
+  - 79
+  block: minecraft:iron_bars[west=true,south=true]
+- min:
+  - -66
+  - 80
+  - 85
+  max:
+  - -66
+  - 80
+  - 85
+  block: minecraft:iron_bars[west=true,north=true]
+- min:
+  - -39
+  - 79
+  - 79
+  max:
+  - -31
+  - 79
+  - 85
+  block: minecraft:smooth_stone
+- min:
+  - -38
+  - 80
+  - 79
+  max:
+  - -32
+  - 80
+  - 79
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -38
+  - 80
+  - 85
+  max:
+  - -32
+  - 80
+  - 85
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -39
+  - 80
+  - 80
+  max:
+  - -39
+  - 80
+  - 84
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -31
+  - 80
+  - 80
+  max:
+  - -31
+  - 80
+  - 84
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -39
+  - 80
+  - 79
+  max:
+  - -39
+  - 80
+  - 79
+  block: minecraft:iron_bars[east=true,south=true]
+- min:
+  - -39
+  - 80
+  - 85
+  max:
+  - -39
+  - 80
+  - 85
+  block: minecraft:iron_bars[east=true,north=true]
+- min:
+  - -31
+  - 80
+  - 79
+  max:
+  - -31
+  - 80
+  - 79
+  block: minecraft:iron_bars[west=true,south=true]
+- min:
+  - -31
+  - 80
+  - 85
+  max:
+  - -31
+  - 80
+  - 85
+  block: minecraft:iron_bars[west=true,north=true]
+- min:
+  - -3
+  - 79
+  - 79
+  max:
+  - 5
+  - 79
+  - 85
+  block: minecraft:smooth_stone
+- min:
+  - -2
+  - 80
+  - 79
+  max:
+  - 4
+  - 80
+  - 79
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -2
+  - 80
+  - 85
+  max:
+  - 4
+  - 80
+  - 85
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - -3
+  - 80
+  - 80
+  max:
+  - -3
+  - 80
+  - 84
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - 5
+  - 80
+  - 80
+  max:
+  - 5
+  - 80
+  - 84
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - -3
+  - 80
+  - 79
+  max:
+  - -3
+  - 80
+  - 79
+  block: minecraft:iron_bars[east=true,south=true]
+- min:
+  - -3
+  - 80
+  - 85
+  max:
+  - -3
+  - 80
+  - 85
+  block: minecraft:iron_bars[east=true,north=true]
+- min:
+  - 5
+  - 80
+  - 79
+  max:
+  - 5
+  - 80
+  - 79
+  block: minecraft:iron_bars[west=true,south=true]
+- min:
+  - 5
+  - 80
+  - 85
+  max:
+  - 5
+  - 80
+  - 85
+  block: minecraft:iron_bars[west=true,north=true]
+- min:
+  - 32
+  - 79
+  - 79
+  max:
+  - 40
+  - 79
+  - 85
+  block: minecraft:smooth_stone
+- min:
+  - 33
+  - 80
+  - 79
+  max:
+  - 39
+  - 80
+  - 79
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - 33
+  - 80
+  - 85
+  max:
+  - 39
+  - 80
+  - 85
+  block: minecraft:iron_bars[east=true,west=true]
+- min:
+  - 32
+  - 80
+  - 80
+  max:
+  - 32
+  - 80
+  - 84
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - 40
+  - 80
+  - 80
+  max:
+  - 40
+  - 80
+  - 84
+  block: minecraft:iron_bars[north=true,south=true]
+- min:
+  - 32
+  - 80
+  - 79
+  max:
+  - 32
+  - 80
+  - 79
+  block: minecraft:iron_bars[east=true,south=true]
+- min:
+  - 32
+  - 80
+  - 85
+  max:
+  - 32
+  - 80
+  - 85
+  block: minecraft:iron_bars[east=true,north=true]
+- min:
+  - 40
+  - 80
+  - 79
+  max:
+  - 40
+  - 80
+  - 79
+  block: minecraft:iron_bars[west=true,south=true]
+- min:
+  - 40
+  - 80
+  - 85
+  max:
+  - 40
+  - 80
+  - 85
+  block: minecraft:iron_bars[west=true,north=true]
+- min:
+  - -91
+  - 85
+  - 143
+  max:
+  - -41
+  - 89
+  - 143
+  block: minecraft:black_concrete
+- min:
+  - -41
+  - 85
+  - 144
+  max:
+  - -41
+  - 89
+  - 147
+  block: minecraft:black_concrete
+- min:
+  - -91
+  - 85
+  - 144
+  max:
+  - -91
+  - 89
+  - 147
+  block: minecraft:black_concrete
+- min:
+  - -91
+  - 84
+  - 149
+  max:
+  - -39
+  - 84
+  - 149
+  block: minecraft:cyan_concrete
+- min:
+  - -39
+  - 84
+  - 142
+  max:
+  - -39
+  - 84
+  - 148
+  block: minecraft:cyan_concrete
+- min:
+  - -39
+  - 84
+  - 142
+  max:
+  - -17
+  - 84
+  - 142
+  block: minecraft:cyan_concrete
+- min:
+  - -39
+  - 84
+  - 149
+  max:
+  - -39
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -47
+  - 84
+  - 149
+  max:
+  - -47
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -55
+  - 84
+  - 149
+  max:
+  - -55
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -63
+  - 84
+  - 149
+  max:
+  - -63
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -71
+  - 84
+  - 149
+  max:
+  - -71
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -79
+  - 84
+  - 149
+  max:
+  - -79
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -87
+  - 84
+  - 149
+  max:
+  - -87
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -91
+  - 84
+  - 149
+  max:
+  - -91
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -23
+  - 84
+  - 142
+  max:
+  - -23
+  - 84
+  - 142
+  block: minecraft:sea_lantern
+- min:
+  - -31
+  - 84
+  - 142
+  max:
+  - -31
+  - 84
+  - 142
+  block: minecraft:sea_lantern
+- min:
+  - -39
+  - 84
+  - 142
+  max:
+  - -39
+  - 84
+  - 142
+  block: minecraft:sea_lantern
+- min:
+  - -39
+  - 84
+  - 146
+  max:
+  - -39
+  - 84
+  - 146
+  block: minecraft:sea_lantern
+- min:
+  - 7
+  - 85
+  - 143
+  max:
+  - 57
+  - 89
+  - 143
+  block: minecraft:black_concrete
+- min:
+  - 7
+  - 85
+  - 144
+  max:
+  - 7
+  - 89
+  - 147
+  block: minecraft:black_concrete
+- min:
+  - 57
+  - 85
+  - 144
+  max:
+  - 57
+  - 89
+  - 147
+  block: minecraft:black_concrete
+- min:
+  - 5
+  - 84
+  - 149
+  max:
+  - 57
+  - 84
+  - 149
+  block: minecraft:cyan_concrete
+- min:
+  - 5
+  - 84
+  - 142
+  max:
+  - 5
+  - 84
+  - 148
+  block: minecraft:cyan_concrete
+- min:
+  - -17
+  - 84
+  - 142
+  max:
+  - 5
+  - 84
+  - 142
+  block: minecraft:cyan_concrete
+- min:
+  - 5
+  - 84
+  - 149
+  max:
+  - 5
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - 13
+  - 84
+  - 149
+  max:
+  - 13
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - 21
+  - 84
+  - 149
+  max:
+  - 21
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - 29
+  - 84
+  - 149
+  max:
+  - 29
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - 37
+  - 84
+  - 149
+  max:
+  - 37
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - 45
+  - 84
+  - 149
+  max:
+  - 45
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - 53
+  - 84
+  - 149
+  max:
+  - 53
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - 57
+  - 84
+  - 149
+  max:
+  - 57
+  - 84
+  - 149
+  block: minecraft:sea_lantern
+- min:
+  - -11
+  - 84
+  - 142
+  max:
+  - -11
+  - 84
+  - 142
+  block: minecraft:sea_lantern
+- min:
+  - -3
+  - 84
+  - 142
+  max:
+  - -3
+  - 84
+  - 142
+  block: minecraft:sea_lantern
+- min:
+  - 5
+  - 84
+  - 142
+  max:
+  - 5
+  - 84
+  - 142
+  block: minecraft:sea_lantern
+- min:
+  - 5
+  - 84
+  - 146
+  max:
+  - 5
+  - 84
+  - 146
+  block: minecraft:sea_lantern
+- min:
+  - -17
+  - 84
+  - 140
+  max:
+  - -17
+  - 84
+  - 142
+  block: minecraft:sea_lantern
+
+pieces:
+- id: booth
+  model: stage_dj_booth
+  anchor: stage_front
+  offset:
+  - 0
+  - 0
+  - -10
+  yaw: 180
+- id: wall
+  model: stage_led_wall
+  anchor: stage_front
+  offset:
+  - 0
+  - 0
+  - -18
+  yaw: 180
+- id: portal
+  model: stage_nova
+  anchor: stage_front
+  offset:
+  - 0
+  - 0
+  - -2
+  yaw: 180
+- id: grid
+  model: stage_grid
+  anchor: stage_truss
+  offset:
+  - 0
+  - -21
+  - 0
+  yaw: 180
+- id: towerw41
+  model: stage_spire
+  anchor: stage_front
+  offset:
+  - -41
+  - 0
+  - -7
+  yaw: 180
+- id: hangw41
+  model: stage_line_array
+  anchor: stage_front
+  offset:
+  - -50.5
+  - 23.8
+  - -5
+  yaw: 180
+- id: surfw41
+  model: stage_surf
+  anchor: stage_front
+  offset:
+  - -41
+  - 1
+  - -5
+  yaw: 180
+- id: midw41
+  model: stage_imag
+  anchor: stage_front
+  offset:
+  - -41
+  - 11
+  - -4
+  yaw: 180
+- id: starsw41
+  model: stage_stars
+  anchor: stage_front
+  offset:
+  - -41
+  - 22.0
+  - -5
+  yaw: 180
+- id: towerw63
+  model: stage_wing
+  anchor: stage_front
+  offset:
+  - -63
+  - 0
+  - -12
+  yaw: 180
+- id: hangw63
+  model: stage_line_array
+  anchor: stage_front
+  offset:
+  - -72.5
+  - 17.8
+  - -10
+  yaw: 180
+- id: surfw63
+  model: stage_surf
+  anchor: stage_front
+  offset:
+  - -63
+  - 1
+  - -10
+  yaw: 180
+- id: midw63
+  model: stage_spectrum
+  anchor: stage_front
+  offset:
+  - -63
+  - 11
+  - -9
+  yaw: 180
+- id: starsw63
+  model: stage_stars
+  anchor: stage_front
+  offset:
+  - -63
+  - 19.0
+  - -10
+  yaw: 180
+- id: band-1-0
+  model: stage_ribbon
+  anchor: stage_front
+  offset:
+  - -7
+  - 26
+  - -4
+  yaw: 180
+- id: band-1-1
+  model: stage_ribbon
+  anchor: stage_front
+  offset:
+  - -21
+  - 26
+  - -4
+  yaw: 180
+- id: band-1-2
+  model: stage_ribbon
+  anchor: stage_front
+  offset:
+  - -35
+  - 26
+  - -4
+  yaw: 180
+- id: band-1-3
+  model: stage_ribbon
+  anchor: stage_front
+  offset:
+  - -49
+  - 26
+  - -4
+  yaw: 180
+- id: lip-1-0
+  model: stage_lip
+  anchor: stage_front
+  offset:
+  - -14.5
+  - -4
+  - 1.9
+  yaw: 180
+- id: lip-1-1
+  model: stage_lip
+  anchor: stage_front
+  offset:
+  - -38.5
+  - -4
+  - 1.9
+  yaw: 180
+- id: lip-1-2
+  model: stage_lip
+  anchor: stage_front
+  offset:
+  - -62.5
+  - -4
+  - 1.9
+  yaw: 180
+- id: blade-1
+  model: stage_side_screen
+  anchor: stage_front
+  offset:
+  - -25
+  - 2
+  - -13
+  yaw: 180
+- id: eq-1
+  model: stage_spectrum
+  anchor: stage_front
+  offset:
+  - -25
+  - 16
+  - -11
+  yaw: 180
+- id: tower41
+  model: stage_spire
+  anchor: stage_front
+  offset:
+  - 41
+  - 0
+  - -7
+  yaw: 180
+- id: hang41
+  model: stage_line_array
+  anchor: stage_front
+  offset:
+  - 50.5
+  - 23.8
+  - -5
+  yaw: 180
+- id: surf41
+  model: stage_surf
+  anchor: stage_front
+  offset:
+  - 41
+  - 1
+  - -5
+  yaw: 180
+- id: mid41
+  model: stage_imag
+  anchor: stage_front
+  offset:
+  - 41
+  - 11
+  - -4
+  yaw: 180
+- id: stars41
+  model: stage_stars
+  anchor: stage_front
+  offset:
+  - 41
+  - 22.0
+  - -5
+  yaw: 180
+- id: tower63
+  model: stage_wing
+  anchor: stage_front
+  offset:
+  - 63
+  - 0
+  - -12
+  yaw: 180
+- id: hang63
+  model: stage_line_array
+  anchor: stage_front
+  offset:
+  - 72.5
+  - 17.8
+  - -10
+  yaw: 180
+- id: surf63
+  model: stage_surf
+  anchor: stage_front
+  offset:
+  - 63
+  - 1
+  - -10
+  yaw: 180
+- id: mid63
+  model: stage_spectrum
+  anchor: stage_front
+  offset:
+  - 63
+  - 11
+  - -9
+  yaw: 180
+- id: stars63
+  model: stage_stars
+  anchor: stage_front
+  offset:
+  - 63
+  - 19.0
+  - -10
+  yaw: 180
+- id: band1-0
+  model: stage_ribbon
+  anchor: stage_front
+  offset:
+  - 7
+  - 26
+  - -4
+  yaw: 180
+- id: band1-1
+  model: stage_ribbon
+  anchor: stage_front
+  offset:
+  - 21
+  - 26
+  - -4
+  yaw: 180
+- id: band1-2
+  model: stage_ribbon
+  anchor: stage_front
+  offset:
+  - 35
+  - 26
+  - -4
+  yaw: 180
+- id: band1-3
+  model: stage_ribbon
+  anchor: stage_front
+  offset:
+  - 49
+  - 26
+  - -4
+  yaw: 180
+- id: lip1-0
+  model: stage_lip
+  anchor: stage_front
+  offset:
+  - 14.5
+  - -4
+  - 1.9
+  yaw: 180
+- id: lip1-1
+  model: stage_lip
+  anchor: stage_front
+  offset:
+  - 38.5
+  - -4
+  - 1.9
+  yaw: 180
+- id: lip1-2
+  model: stage_lip
+  anchor: stage_front
+  offset:
+  - 62.5
+  - -4
+  - 1.9
+  yaw: 180
+- id: blade1
+  model: stage_side_screen
+  anchor: stage_front
+  offset:
+  - 25
+  - 2
+  - -13
+  yaw: 180
+- id: eq1
+  model: stage_spectrum
+  anchor: stage_front
+  offset:
+  - 25
+  - 16
+  - -11
+  yaw: 180
+- id: riser-1-lower
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - -40
+  - -4
+  - 0
+  yaw: 0
+- id: riser-1-upper
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - -40
+  - -2
+  - 0
+  yaw: 0
+- id: riser-2-lower
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - -20
+  - -4
+  - 0
+  yaw: 0
+- id: riser-2-upper
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - -20
+  - -2
+  - 0
+  yaw: 0
+- id: riser-3-lower
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - 0
+  - -4
+  - 0
+  yaw: 0
+- id: riser-3-upper
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - 0
+  - -2
+  - 0
+  yaw: 0
+- id: riser-4-lower
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - 20
+  - -4
+  - 0
+  yaw: 0
+- id: riser-4-upper
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - 20
+  - -2
+  - 0
+  yaw: 0
+- id: riser-5-lower
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - 40
+  - -4
+  - 0
+  yaw: 0
+- id: riser-5-upper
+  model: stage_sub_stack
+  anchor: fireworks_line
+  offset:
+  - 40
+  - -2
+  - 0
+  yaw: 0
+- id: mixing
+  model: stage_mixer
+  anchor: foh
+  offset:
+  - -3
+  - 0
+  - -1
+  yaw: 180
+- id: lighting
+  model: stage_console
+  anchor: foh
+  offset:
+  - 3
+  - 0
+  - -1
+  yaw: 180
+- id: canopy
+  model: stage_canopy
+  anchor: foh
+  offset:
+  - 0
+  - 0
+  - 0
+  yaw: 180
+- id: delay
+  model: stage_line_array
+  anchor: foh
+  offset:
+  - 8
+  - 0.8
+  - 7
+  yaw: 180
+- id: race0
+  model: stage_lane
+  anchor: crew_lane
+  offset:
+  - 0
+  - 0
+  - 0
+  yaw: 180
+- id: race1
+  model: stage_lane
+  anchor: crew_lane
+  offset:
+  - 0
+  - 0
+  - -16
+  yaw: 180
+- id: wing-w68
+  model: stage_road
+  anchor: stage_front
+  offset:
+  - -68
+  - 0
+  - -18
+  yaw: 0
+- id: wing-w57
+  model: stage_decks
+  anchor: stage_front
+  offset:
+  - -57
+  - 0
+  - -18
+  yaw: 0
+- id: wing-w48
+  model: stage_backline
+  anchor: stage_front
+  offset:
+  - -48
+  - 0
+  - -18
+  yaw: 0
+- id: wing-w37
+  model: stage_road
+  anchor: stage_front
+  offset:
+  - -37
+  - 0
+  - -18
+  yaw: 0
+- id: wing-w30
+  model: stage_call
+  anchor: stage_front
+  offset:
+  - -30
+  - 0
+  - -18
+  yaw: 0
+- id: wing-e68
+  model: stage_road
+  anchor: stage_front
+  offset:
+  - 68
+  - 0
+  - -18
+  yaw: 0
+- id: wing-e57
+  model: stage_decks
+  anchor: stage_front
+  offset:
+  - 57
+  - 0
+  - -18
+  yaw: 0
+- id: wing-e48
+  model: stage_backline
+  anchor: stage_front
+  offset:
+  - 48
+  - 0
+  - -18
+  yaw: 0
+- id: wing-e37
+  model: stage_road
+  anchor: stage_front
+  offset:
+  - 37
+  - 0
+  - -18
+  yaw: 0
+- id: wing-e30
+  model: stage_call
+  anchor: stage_front
+  offset:
+  - 30
+  - 0
+  - -18
+  yaw: 0
+- id: delayw53
+  model: stage_delay
+  anchor: stage_front
+  offset:
+  - -53
+  - -5
+  - 46
+  yaw: 180
+- id: delayhangw53
+  model: stage_line_array
+  anchor: stage_front
+  offset:
+  - -53
+  - -0.22
+  - 46.375
+  yaw: 180
+- id: delaysubw53
+  model: stage_sub_stack
+  anchor: stage_front
+  offset:
+  - -53
+  - -4.75
+  - 46
+  yaw: 180
+- id: delayw18
+  model: stage_delay
+  anchor: stage_front
+  offset:
+  - -18
+  - -5
+  - 46
+  yaw: 180
+- id: delayhangw18
+  model: stage_line_array
+  anchor: stage_front
+  offset:
+  - -18
+  - -0.22
+  - 46.375
+  yaw: 180
+- id: delaysubw18
+  model: stage_sub_stack
+  anchor: stage_front
+  offset:
+  - -18
+  - -4.75
+  - 46
+  yaw: 180
+- id: delay18
+  model: stage_delay
+  anchor: stage_front
+  offset:
+  - 18
+  - -5
+  - 46
+  yaw: 180
+- id: delayhang18
+  model: stage_line_array
+  anchor: stage_front
+  offset:
+  - 18
+  - -0.22
+  - 46.375
+  yaw: 180
+- id: delaysub18
+  model: stage_sub_stack
+  anchor: stage_front
+  offset:
+  - 18
+  - -4.75
+  - 46
+  yaw: 180
+- id: delay53
+  model: stage_delay
+  anchor: stage_front
+  offset:
+  - 53
+  - -5
+  - 46
+  yaw: 180
+- id: delayhang53
+  model: stage_line_array
+  anchor: stage_front
+  offset:
+  - 53
+  - -0.22
+  - 46.375
+  yaw: 180
+- id: delaysub53
+  model: stage_sub_stack
+  anchor: stage_front
+  offset:
+  - 53
+  - -4.75
+  - 46
+  yaw: 180

@@ -1,0 +1,19 @@
+# "Cum castig puncte?": the games that pay. Defaults, rewritten at every start; change single keys in games.yml next to it.
+# pays = what the page says. source = start of the source in the points ledger, which gives "azi +30" and the rounds left.
+# rounds = paid rounds a day (0 = no limit), pause-minutes = wait between two paid rounds.
+# at = x y z yaw where a click takes you, radius = who counts as playing there. needs = plugin; without it the game is hidden.
+games:
+  bulbuc: {name: "Banda cu bule", text: "Prinde sticla plina la mijloc.", art: shop_g_bubbles, pays: "pana la 30", source: "activare:bulbuc", rounds: 3, pause-minutes: 10, at: [-53.5, 80, -170.5, 0], radius: 10}
+  transilvampira: {name: "Aur la miezul noptii", text: "Ia aurul, depune-l cand apar coltii.", art: shop_g_vault, pays: "pana la 40", source: "activare:transilvampira", rounds: 2, pause-minutes: 15, at: [-277.5, 80, -229.5, 0], radius: 10}
+  emagie: {name: "Curierul magic", text: "Pune fiecare colet in cutia de culoarea lui.", art: shop_g_parcel, pays: "pana la 35", source: "activare:emagie", rounds: 3, pause-minutes: 10, at: [124.5, 80, 42.5, 180], radius: 10}
+  ladita: {name: "Turnul pietei", text: "Stivuieste lazile cat mai drept.", art: shop_g_crates, pays: "pana la 35", source: "activare:ladita", rounds: 3, pause-minutes: 10, at: [50.5, 80, -161.5, 180], radius: 10}
+  opa: {name: "Studio OPA!", text: "Fa poza ceruta la fiecare flash.", art: shop_g_photo, pays: "pana la 25", source: "activare:opa", rounds: 3, pause-minutes: 10, at: [151.5, 80, 68.5, -90], radius: 10}
+  quest: {name: "Brand Quest", text: "Joaca la toate cele 5 standuri.", art: shop_g_star, pays: "50 bonus", source: "brand-quest", rounds: 1}
+  courier: {name: "Curier eMagie", text: "Du coletele pe la oameni, contra timp.", art: shop_g_scooter, pays: "pe livrare", source: "courier", needs: NibiruCourier}
+  hypeplay: {name: "Hype Play", text: "Arcade, dans, cosuri si VR. Plateste dupa scor.", art: shop_g_arcade, pays: "pana la 30", source: "hypeplay:", at: [98.5, 80, 32.5, 0], radius: 45}
+  sports: {name: "Terenurile", text: "Baschet, padel, fotbal. 25 de puncte la victorie.", art: shop_g_ball, pays: "8 - 25", source: "sports:", at: [-97.5, 80, -143.5, 0], radius: 45}
+  chess: {name: "Sah Gigant", text: "Cu un prieten sau cu robotul. 40 daca bati un om.", art: shop_g_chess, pays: "8 - 40", source: "games:chess", rounds: 3, pause-minutes: 10, at: [102.5, 80, 69.5, 0], radius: 14}
+  maze: {name: "Labirintul", text: "Trei pietre, o iesire. Cu torta iei 10 in plus.", art: shop_g_maze, pays: "20 - 30", source: "games:maze", rounds: 3, pause-minutes: 5, at: [57.5, 80, 101.5, -90], radius: 24}
+  rink: {name: "Patinoarul", text: "3 puncte pe tura, 10 ture pe zi.", art: shop_g_skate, pays: "3 pe tura", source: "rides:rink", rounds: 10, at: [-268.5, 80, -56.5, 180], radius: 24}
+  trampolines: {name: "Trambuline", text: "Sari prin inele.", art: shop_g_spring, pays: "1 - 3", source: "trampoline:", at: [99.5, 80, 31.5, 0], radius: 18}
+  skate: {name: "Skatepark", text: "Trickuri si linii lungi.", art: shop_g_board, pays: "pe runda", source: "skate", needs: NibiruSkate, at: [128.5, 80, 126.5, 0], radius: 40}

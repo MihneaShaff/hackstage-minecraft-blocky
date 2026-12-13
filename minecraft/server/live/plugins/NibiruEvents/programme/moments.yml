@@ -1,0 +1,99 @@
+# Sponsored moments on the main stage (docs/PROGRAMME.md). Brands come from brands.yml; nothing about a brand is in the code.
+# Start one by hand: /ne moment start <id>. Between songs of an act the artist steps back and the host takes over.
+settings:
+  enabled: true
+  every: 15m           # while somebody is at the stage; 0 = only by hand
+  min-players: 1       # in the audience
+  host:
+    name: Gazda
+    model: act_gazda
+    skin: staff_1
+    color: "#ff5fb0"
+    enter: [11, 0, -12]     # offsets from the stage anchor: where the host runs in from...
+    mark: [5, 0, -2.5]      # ...and where they stand
+
+# mechanic: rain   - things fall on the crowd, catch them by walking into them
+#           cannon - the host shoots them at marked spots, be there when they land
+#           photo  - three shots, strike the pose before the flash
+# item: minecraft:<item>, or minecraft:paper@nibiru:prop/<bubble|coin|parcel>. Everyone earns points for catches, up to `most`.
+moments:
+  bulbuc-bule:
+    brand: demo-bulbuc
+    mechanic: rain
+    title: "Ploaia de bule"
+    tagline: "Bule pentru toti"
+    call: "PRINDETI BULELE!"
+    length: 20s
+    items: ["minecraft:paper@nibiru:prop/bubble"]
+    size: 1.1
+    fall: 2.6            # blocks a second
+    per-second: 5
+    points-each: 1
+    most: 15
+    slides: [brands/bulbuc-0.png, brands/bulbuc-1.png, brands/bulbuc-2.png]
+    hello: ["Cine e insetat? Bulbuc Cola face ploaie!", "Intrati in bule, fiecare bula e un punct!"]
+    bye: ["S-au spart toate! Multumim, Bulbuc Cola!"]
+
+  transilvampira-aur:
+    brand: demo-transilvampira
+    mechanic: rain
+    title: "Ploaia de aur"
+    tagline: "Aur la orice ora"
+    call: "STRANGETI AURUL!"
+    length: 18s
+    items: ["minecraft:paper@nibiru:prop/coin"]
+    size: 0.9
+    fall: 5
+    per-second: 6
+    points-each: 1
+    most: 15
+    slides: [brands/transilvampira-0.png, brands/transilvampira-1.png]
+    hello: ["Banca Transilvampira deschide seiful. Pe sus!", "Banutii cad repede. Dobanda cade si mai repede."]
+    bye: ["Seiful s-a inchis. Banca multumeste si musca doar putin."]
+
+  emagie-colete:
+    brand: demo-emagie
+    mechanic: cannon
+    title: "Colete la foc automat"
+    tagline: "Livrare direct in brate"
+    call: "FUGITI LA CERC!"
+    length: 22s
+    items: ["minecraft:paper@nibiru:prop/parcel"]
+    size: 1.3
+    flight: 2.2s
+    shot-every: 1.6s
+    points-each: 3
+    most: 18
+    slides: [brands/emagie-0.png, brands/emagie-1.png]
+    hello: ["eMagie livreaza azi cu tunul!", "Stati in cerc cand aterizeaza coletul si e al vostru."]
+    bye: ["Toate coletele au ajuns. Returul nu se face cu tunul!"]
+
+  opa-poza:
+    brand: demo-opa
+    mechanic: photo
+    title: "Poza de grup"
+    tagline: "Toata lumea zambeste"
+    call: "POZA!"
+    shots: [jump, sneak, wave]
+    points-each: 4
+    most: 12
+    slides: [brands/opa-0.png, brands/opa-1.png]
+    hello: ["OPA! Facem poza cu toata statiunea!", "Trei poze, trei pozitii. Fiti atenti la mine!"]
+    bye: ["OPA! Ati iesit superb. Aproape toti."]
+
+  ladita-fructe:
+    brand: demo-ladita
+    mechanic: cannon
+    title: "Tunul cu fructe"
+    tagline: "Vitamine cu viteza"
+    call: "PRINDETI FRUCTELE!"
+    length: 20s
+    items: ["minecraft:apple", "minecraft:melon_slice", "minecraft:sweet_berries", "minecraft:glow_berries"]
+    size: 1.2
+    flight: 1.8s
+    shot-every: 1.2s
+    points-each: 2
+    most: 16
+    slides: [brands/ladita-0.png, brands/ladita-1.png]
+    hello: ["Ladita a adus piata la concert!", "Cine prinde un mar nu mai are nevoie de doctor."]
+    bye: ["S-a golit ladita! Puneti pofta... si marul in buzunar."]

@@ -5,7 +5,7 @@ Scale: **1 block ≈ 1 m**. Orientation: **north = −Z**, and the Black Sea is 
 ## Phase 0 — foundation ✅
 - Void build server, anchor at 0 80 0, 26.4 server + 26.3 clients (ViaBackwards).
 - NibiruCore helpers: `/spawn`, `/wp`, `/fs`, `/nv`, `/bp` (blueprint layers).
-- References: official 2026 map (`plugins/NibiruCore/blueprints/`), render video (`references/nibiru-render/render.mp4`).
+- References: official 2026 map (`plugins/NibiruCore/blueprints/`), render video (third-party, not kept in the repo; see `references/nibiru-render/DESCRIPTION.md`).
 
 ## Phase 1 — Beach, Please! main stage ✅
 - ✅ v1 block-out generated (`/nebuniru gen mainstage`) and placed at 0 80 120: stage, truss wings, screens, B-stage, FOH, delay towers, barriers, lawn, side decks, service yard. Previews in `references/renders/`.

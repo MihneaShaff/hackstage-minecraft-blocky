@@ -1,0 +1,31 @@
+# Brandurile partenere. Exemplele sunt fictive - inlocuiti-le cu brandurile reale
+# doar dupa ce exista acord cu ele (logo-urile si numele lor sunt marci inregistrate).
+brands:
+  demo-energy:
+    name: "Demo Energy"
+    color: "#ffd166"
+    # Caracterul din fontul nibiru:logos care deseneaza logo-ul (vezi docs/RESOURCE-PACK.md).
+    logo-glyph: ""
+
+  demo-bank:
+    name: "Demo Bank"
+    color: "#3ddc97"
+
+  # ---- Branduri PARODIE pentru colturile de brand (life.yml, activations.yml, screens.yml).
+  # Trimit cu zambetul la partenerii reali ai festivalului, fara numele sau logo-urile lor.
+  # Numele se pot schimba oricand aici; organizatorii decid varianta finala.
+  demo-bulbuc:
+    name: "Bulbuc Cola"
+    color: "#24dbbe"
+  demo-transilvampira:
+    name: "Banca Transilvampira"
+    color: "#b28aff"
+  demo-emagie:
+    name: "eMagie"
+    color: "#ffa25e"
+  demo-ladita:
+    name: "Ladita"
+    color: "#b4de52"
+  demo-opa:
+    name: "OPA!"
+    color: "#ff71b6"

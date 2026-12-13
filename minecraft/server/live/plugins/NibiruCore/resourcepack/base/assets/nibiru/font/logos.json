@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/logos/demo_energy.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [""]
+    }
+  ]
+}
