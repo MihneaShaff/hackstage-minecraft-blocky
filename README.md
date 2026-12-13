@@ -147,6 +147,8 @@ What we used to build this project, and which parts were made by AI or with its 
 - **Stage FX, operator console and beat-synced presets:** [docs/STAGE-FX.md](docs/STAGE-FX.md) · [docs/MUSIC-SYNC.md](docs/MUSIC-SYNC.md)
 - [Backstage, artist village and partner fence](docs/BACKSTAGE.md)
 - [Ziplines, the games corner, balloon gallery and high striker](docs/ZIPLINES.md) / [Central Stage](docs/CENTRAL-STAGE.md) / [Arena A VIP lounges](docs/VIP.md)
+- [The programme: artists who perform on their stages by the timetable, and sponsored moments on the main stage](docs/PROGRAMME.md)
+- [Your show: a player buys the main stage for one song with points and plays it](docs/YOUR-SHOW.md)
 - [NEBUNIRU Shop](docs/SHOP-BUILD.md) — store generation, IRL Rewards and merch.
 - [docs/BIOME.md](docs/BIOME.md): the brighter green resort biome (datapack, `/ne biome paint`).
 - [docs/BLOCK-CONNECTIONS.md](docs/BLOCK-CONNECTIONS.md): `/ne blocks connect` joins glass panes, iron bars, fences and walls.

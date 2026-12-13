@@ -21,6 +21,8 @@ tracks:
 
 Get `bpm`, `offset` and the sections from the artist's project file, or measure them in a DAW (Ableton, FL Studio, Reaper): put the audio on the grid, find the first downbeat, and note where the drops start. `offset` covers silence or a beat-less intro at the start of the file.
 
+The songs of the [programme](PROGRAMME.md#songs) are in `programme/tracks.yml`, written by `tools/make_act_tracks.py`. They are added to these; an id that exists in `tracks.yml` wins.
+
 ## In a show
 
 ```yaml

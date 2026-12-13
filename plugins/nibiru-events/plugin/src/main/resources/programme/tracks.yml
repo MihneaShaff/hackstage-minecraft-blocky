@@ -1,0 +1,84 @@
+# Scris de tools/make_act_tracks.py din acelasi tabel care aranjeaza muzica: schimbati acolo, nu aici.
+# Formatul: docs/MUSIC-SYNC.md. Piesele se unesc cu cele din tracks.yml.
+tracks:
+  act-wiz-cafealifa:
+    name: "A treia cafea"
+    artist: "Wiz Cafealifa"
+    sound: nibiru:music.act_wiz_cafealifa
+    bpm: 88
+    offset: 0ms
+    beats-per-bar: 4
+    length: 76364ms
+    sections: {intro: 1, verse: 5, hook: 9, break: 17, hook2: 21, out: 25}
+  act-playboi-carti:
+    name: "Sah, septica si table"
+    artist: "Playboi Cartoane"
+    sound: nibiru:music.act_playboi_carti
+    bpm: 150
+    offset: 0ms
+    beats-per-bar: 4
+    length: 76800ms
+    sections: {intro: 1, verse: 9, drop: 17, break: 33, drop2: 37}
+  act-tigaia:
+    name: "Refren cu mustar"
+    artist: "Tigaia"
+    sound: nibiru:music.act_tigaia
+    bpm: 94
+    offset: 0ms
+    beats-per-bar: 4
+    length: 76596ms
+    sections: {intro: 1, verse: 3, hook: 11, break: 19, hook2: 23}
+  act-don-tolanit:
+    name: "Lasa-ma intins"
+    artist: "Don Tolanit"
+    sound: nibiru:music.act_don_tolanit
+    bpm: 72
+    offset: 0ms
+    beats-per-bar: 4
+    length: 80000ms
+    sections: {intro: 1, verse: 3, hook: 11, break: 15, hook2: 17}
+  act-lil-auzi:
+    name: "Auzi?"
+    artist: "Lil Auzi?"
+    sound: nibiru:music.act_lil_auzi
+    bpm: 122
+    offset: 0ms
+    beats-per-bar: 4
+    length: 78689ms
+    sections: {intro: 1, groove: 9, drop: 17, break: 25, drop2: 33}
+  act-asap-imediat:
+    name: "Cinci minute"
+    artist: "A$AP Imediat"
+    sound: nibiru:music.act_asap_imediat
+    bpm: 142
+    offset: 0ms
+    beats-per-bar: 4
+    length: 74366ms
+    sections: {intro: 1, verse: 5, drop: 13, break: 29, drop2: 33}
+  act-50-de-bani:
+    name: "Pret corect"
+    artist: "50 de Bani"
+    sound: nibiru:music.act_50_de_bani
+    bpm: 96
+    offset: 0ms
+    beats-per-bar: 4
+    length: 80000ms
+    sections: {intro: 1, verse: 5, hook: 9, verse2: 17, hook2: 25}
+  act-restul:
+    name: "Restul"
+    artist: "50 de Bani"
+    sound: nibiru:music.act_restul
+    bpm: 128
+    offset: 0ms
+    beats-per-bar: 4
+    length: 75000ms
+    sections: {intro: 1, build: 5, drop: 9, break: 25, drop2: 33}
+  act-bad-bunica:
+    name: "Ciorba la unu"
+    artist: "Bad Bunica"
+    sound: nibiru:music.act_bad_bunica
+    bpm: 98
+    offset: 0ms
+    beats-per-bar: 4
+    length: 78367ms
+    sections: {intro: 1, verse: 5, hook: 13, break: 21, hook2: 25}

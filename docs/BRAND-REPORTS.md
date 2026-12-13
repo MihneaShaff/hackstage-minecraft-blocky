@@ -34,6 +34,7 @@ Daily automatic run: set `reports.auto-time` (for example `"23:30"`, festival ti
 | Hourly heatmap | Plays per day and hour (one row per date up to 14 days, otherwise per weekday); darker = more plays, hover a cell for the number |
 | Brand Quest | Players of this brand who finished the Brand Quest (any booth), and how many finished it at this booth |
 | Top 5 | Best score per player, then number of plays; names come from the analytics or the server's player cache |
+| Sponsored moments | `sponsor.start`, `sponsor.participare`, `sponsor.final`: runs on the [main stage](PROGRAMME.md#sponsored-moments), people there, people who played, things caught, points paid. Only for brands that had one; a brand without a booth gets a report too |
 
 The numbers are computed in `report/CampaignMetrics.java` and covered by `BrandReportTest` on a synthetic two-day JSONL folder (`src/test/resources/report/analytics`).
 
