@@ -1,6 +1,6 @@
 # NIBIRU points
 
-Players earn points at the brand activations ([ACTIVATIONS.md](ACTIVATIONS.md)), see them in the **top-right corner of the screen**, and spend them on the **NIBIRU website** for ticket discount codes or free tickets. Each Minecraft account gets a personal one-time link to the website, so nobody else can get into it.
+Players earn points at the brand activations ([ACTIVATIONS.md](ACTIVATIONS.md)), see them in the **panel at the top left of the screen** ([HUD.md](HUD.md)), and spend them on the **NIBIRU website** for ticket discount codes or free tickets. Each Minecraft account gets a personal one-time link to the website, so nobody else can get into it.
 
 Code: `ro.nibiru.events.points` (`PointsService`, `PointsLedger`, `PointsHud`, `LinkTokens`, `PointsApi`). Settings live in the `points:` section of `activations.yml`.
 
@@ -11,17 +11,11 @@ Code: `ro.nibiru.events.points` (`PointsService`, `PointsLedger`, `PointsHud`, `
 | `/ne puncte` | Your balance and today's points (out of the daily cap) |
 | `/ne puncte top` | Top 10 |
 | `/ne site` (or `/ne cont`) | Your personal link to the website, in your chat only |
-| `/ne hud on\|off` | Show or hide the points counter |
+| `/ne hud on\|off` | Show or hide the top-left panel (logo, points, players online) |
 
-## The counter (top right)
+## The counter (top left)
 
-A small gold coin, the balance and the word "puncte", near the top right of the screen. It updates the moment points change.
-
-- Vanilla Minecraft has no HUD slot in the corner. The counter is a personal **boss bar** whose text our resource pack pushes to the right (font `nibiru:hud`, space glyphs).
-- The pack also makes the **WHITE** boss bar invisible, which is why only the counter uses WHITE. Our other bars (event countdowns, NibiruUI) are PINK and still show normally.
-- `hud.shift` (default 160 GUI pixels) sets how far right it goes. It is always at the top, but how close it gets to the edge depends on the window size and the GUI scale. 160 puts it in the right third on common setups.
-- Without the resource pack (it failed or was declined), the counter shows centred at the top as `★ 125 puncte`, with a thin white bar.
-- The counter takes the first boss bar row, so other boss bars show one row lower.
+Since NibiruEvents 0.8.4 the balance is part of the panel in the **top-left corner**, next to the NEBUNIRU logo and the number of players online. It updates the moment points change, hides while a full-screen menu or a cinematic is open, and falls back to a centred line for players without the pack. How it is drawn, settings and checks: [HUD.md](HUD.md).
 
 > **The website exists now:** the prize wheel ([PRIZE-WHEEL.md](PRIZE-WHEEL.md)) runs inside NibiruEvents at the address configured by the operator. `/ne site` links go there (`wheel.yml` `site.public-url` replaces `website-url`), and it spends points directly, without the server-to-server API below.
 
@@ -56,9 +50,9 @@ points:
   website-url: "https://nibiru.example/cont"   # placeholder until the website exists
   link-minutes: 10
   link-cooldown-seconds: 30
-  hud:
+  hud:                      # top-left panel, docs/HUD.md
     enabled: true
-    shift: 160
+    online-label: "online"
   api:
     enabled: false
     bind: "0.0.0.0"

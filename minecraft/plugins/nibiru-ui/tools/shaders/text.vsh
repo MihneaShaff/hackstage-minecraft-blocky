@@ -28,6 +28,17 @@ layout(location = 6) flat out vec4 nbQuad;          // one corner of the quad, s
 layout(location = 2) out vec4 vertexColor;
 layout(location = 3) out vec2 texCoord0;
 
+// NEBUNIRU top-left HUD (NibiruEvents PointsHud, docs/HUD.md). The panel is the name of the first boss bar, built with
+// zero width so the game starts it exactly in the middle of the screen. Its glyphs carry HUD colours (every channel
+// 3 modulo 8, never a named colour) and no shadow; here they move from the middle to the top left corner.
+const float NB_HUD_LEFT = 4.0;      // GUI px from the left edge
+const float NB_HUD_TOP = 4.0;       // GUI px further down than the boss bar row (the plate starts at the row's y 0)
+
+bool nb_hud(vec4 color) {
+    ivec4 c = ivec4(round(color * 255.0));
+    return c.a == 255 && (c.r & 7) == 3 && (c.g & 7) == 3 && (c.b & 7) == 3;
+}
+
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
     texCoord0 = UV0;
@@ -73,5 +84,13 @@ void main() {
     }
 #else
     vertexColor = Color;
+    // GUI only (orthographic projection), first boss bar row only (its name is at y 3, the next row's at y 22).
+    if (ProjMat[2][3] == 0.0 && nb_hud(Color)) {
+        vec4 gui = ModelViewMat * vec4(Position, 1.0);
+        float middle = floor(ceil(2.0 / ProjMat[0][0] - 0.01) * 0.5);   // the game's guiScaledWidth / 2
+        if (gui.y < 19.0 && gui.x >= middle - 0.5) {
+            gl_Position.xy += vec2(NB_HUD_LEFT - middle, NB_HUD_TOP) * vec2(ProjMat[0][0], ProjMat[1][1]) * gl_Position.w;
+        }
+    }
 #endif
 }

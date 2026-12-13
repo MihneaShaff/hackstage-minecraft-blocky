@@ -11,6 +11,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - A very slow download (over 2 minutes) lets the player in and finishes in the game. Players who already have the pack aren't sent it a second time.
 - After a new pack build, the next logins get the new pack; `/nebuniru pack send @a` still pushes it to players already online.
 - Built and unit-tested; not yet tried with a game client (no free test slot). How it works: [RESOURCE-PACK.md](minecraft/docs/RESOURCE-PACK.md).
+### 07:30 — New panel in the top-left corner: logo, your points, players online (ready, not on the server yet)
+- Every player now sees a small panel in the **top-left corner**: the NEBUNIRU logo, their points and how many players are online (for example "12 online"). It replaces the points counter at the top right, which covered the top of the menus.
+- Points change the moment they are earned. The online number changes when someone joins or leaves.
+- The panel **disappears while a menu or the cinematic tour is on screen** and comes back after. `/ne hud off` hides it, `/ne hud on` brings it back.
+- Players without the texture pack see one simple line at the top instead.
+- Checked in the game on the test server at three screen sizes and with the main menu open: [pictures and details](minecraft/docs/HUD.md). Not yet checked with an older (26.3) game or during the cinematic.
+- Going live needs NibiruEvents 0.8.4, NibiruUI 0.3.2, the new pack files and a pack rebuild.
 ### 07:40 — The whole server is in the repo, cleaned of secrets
 - [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.
 - Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.

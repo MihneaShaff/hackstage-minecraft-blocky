@@ -236,7 +236,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         resourcePack = new ResourcePackService(analytics);
         Props.init(this);
         points = new PointsService(getLogger(), analytics, timezone);
-        pointsHud = new PointsHud(this, points);
+        pointsHud = new PointsHud(this, points, p -> cinematics != null && cinematics.isWatching(p));
         pointsApi = new PointsApi(this, points);
         wheelSite = new ro.nibiru.events.web.WheelSite(this, points, timezone);
         screens = new ScreenService(this, zones);
