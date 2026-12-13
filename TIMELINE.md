@@ -17,6 +17,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 03:00 — Big Top games and beach scenes ready for integration
 - The circus has 15 new models, including a human cannon act with three hoops and a scoring net, a strength test and a unicycle bear. The game positions and animation cues are ready for the plugin team.
 - 24 new beach models have 60 planned spots, from a crab band to a seagull stealing chips. Checked in offline previews. Client rehearsal and installation are still ahead. [Big Top](models/circus/README.md) · [Beach scenes](models/decor/README.md)
+### 03:28 — The AI chat behind the map is in the repo
+- The full conversation about the server and the first map (12 December, 10:20 to 14:39) is now in [chat-history](chat-history/2026-12-12-blocky-map-and-server.md): every message, and a short list of the work done in between.
+- IP addresses, login codes and similar details are removed. Nothing changed on the server.
 
 ### 02:57 — The new district stands on the test server (not on the live server yet)
 - All new areas were built together on a copy of our live map, without errors and without touching what was there: a **beach on every side** with bars, piers and a lighthouse, a **street with 10 caricature fast-food restaurants**, the **NEBUNIRU Shop**, a **brand plaza with 10 pavilions** and a big **skatepark**.
