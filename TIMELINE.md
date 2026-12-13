@@ -6,6 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 05:56 — Shop wheel: it stops on the prize you really get, a spin costs 1500 points (NibiruShop 0.1.1, not on the live server yet)
+- **Bug fixed:** the wheel in the NEBUNIRU Shop turned the wrong way, so it stopped on the mirror image of the prize (you saw -20% and got "Inca o data"). The prize itself was always the right one; now the wheel shows it too. A test checks this for 4800 spins.
+- **A spin costs 1500 points** (five days of games), at most 3 a day. Without enough points you see how many are missing and nothing is taken.
+- **Every spin gives something:** a ticket code from -10% to -99%, 500 points back, a piece of merch, or "Inca o data", which now really means one more spin, free.
+- **Talk to the wheel's host**, the NPC next to the wheel, to spin. The host announces every spin to the people around.
+- Same name and colour for each prize on the wheel, the menu, the chat and in /inventar. [Odds and details](docs/SHOP.md).
+
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
