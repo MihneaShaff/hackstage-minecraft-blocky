@@ -53,9 +53,9 @@ public final class StagePlayback {
                     .filter(c -> !c.string("sound").orElse("").equals("minecraft:block.note_block.hat")).findFirst();
             if (next.isEmpty() && p.show().loop()) next = cues.stream().findFirst();
             return p.show().name() + " / " + track(p).map(t -> t.name() + " / " + t.grid().bpm() + " BPM")
-                    .orElse("— BPM") + " / " + Durations.clock(tick / 20) + " / Next: "
+                    .orElse("- BPM") + " / " + Durations.clock(tick / 20) + " / Next: "
                     + next.map(c -> c.type() + " " + c.string("target").orElse(c.string("name").orElse(""))
-                            + " @ " + Durations.clock(c.atTick() / 20)).orElse("—");
+                            + " @ " + Durations.clock(c.atTick() / 20)).orElse("-");
         }).orElse("NEBUNIRU / Standby");
     }
 

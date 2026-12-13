@@ -20,6 +20,8 @@ abstract class CycleRide extends Ride {
     Phase phase = Phase.IDLE;
     Instant since;
     private final Map<Player, Integer> slots = new java.util.HashMap<>();
+    /** The last rider left, but the models are still moving. */
+    private boolean emptied;
 
     CycleRide(RidesService service, String id, ConfigurationSection cfg, Location anchor) {
         super(service, id, cfg, anchor);
@@ -51,8 +53,21 @@ abstract class CycleRide extends Ride {
     void parts(Seat seat, int slot, double t, Location at) {
     }
 
-    double runTime(Instant now) {
-        return phase == Phase.RUNNING ? seconds(since, now) : 0;
+    /** Moves the ride's models to where they are {@code t} seconds into the run. */
+    void pose(double t) {
+    }
+
+    /**
+     * Where the run continues after the last rider left at {@code t}: models can't jump back to the start. By default
+     * the run just goes on to its end; rides that spin go straight to slowing down.
+     */
+    double runOut(double t) {
+        return t;
+    }
+
+    /** Which way a rider in this slot looks when they sit down. */
+    float heading(int slot) {
+        return seatAt(slot, 0).getYaw();
     }
 
     @Override
@@ -65,11 +80,12 @@ abstract class CycleRide extends Ride {
         int slot = 0;
         while (slots.containsValue(slot)) slot++;
         Location at = seatAt(slot, 0);
-        Seat seat = seat(slot, at);
+        Seat seat = scene == null ? seat(slot, at) : bare(at);
         if (!seat.mount(service, player)) {
             seat.remove();
             return "Nu te-am putut aseza. Mai incearca o data.";
         }
+        if (scene != null) player.setRotation(heading(slot), 0);
         seats.put(player, seat);
         slots.put(player, slot);
         if (phase == Phase.IDLE) {
@@ -92,13 +108,21 @@ abstract class CycleRide extends Ride {
             if (!entry.getValue().seated()) service.leaveLater(this, entry.getKey());
         }
         if (phase == Phase.IDLE) return;
-        if (seats.isEmpty()) {
-            phase = Phase.IDLE;
-            since = null;
-            finished();
-            return;
-        }
         double elapsed = seconds(since, now);
+        if (seats.isEmpty()) {
+            if (scene == null || phase != Phase.RUNNING) {
+                phase = Phase.IDLE;
+                since = null;
+                finished();
+                return;
+            }
+            if (!emptied) {
+                emptied = true;
+                double next = runOut(elapsed);
+                since = since.minusMillis(Math.round((next - elapsed) * 1000));
+                elapsed = next;
+            }
+        }
         if (phase == Phase.BOARDING) {
             if (elapsed < boarding) {
                 if ((int) (elapsed * 20) % 20 == 0) {
@@ -110,6 +134,7 @@ abstract class CycleRide extends Ride {
             }
             phase = Phase.RUNNING;
             since = now;
+            emptied = false;
             started();
             elapsed = 0;
         }
@@ -121,8 +146,9 @@ abstract class CycleRide extends Ride {
             int slot = slots.getOrDefault(entry.getKey(), 0);
             Location at = seatAt(slot, elapsed);
             entry.getValue().move(at);
-            parts(entry.getValue(), slot, elapsed, at);
+            if (scene == null) parts(entry.getValue(), slot, elapsed, at);
         }
+        if (scene != null) pose(elapsed);
         effects(elapsed, now);
     }
 
@@ -134,6 +160,7 @@ abstract class CycleRide extends Ride {
         phase = Phase.IDLE;
         since = null;
         finished();
+        if (scene != null) pose(0);
     }
 
     @Override
@@ -142,6 +169,7 @@ abstract class CycleRide extends Ride {
         phase = Phase.IDLE;
         since = null;
         finished();
+        if (scene != null) pose(0);
     }
 
     @Override

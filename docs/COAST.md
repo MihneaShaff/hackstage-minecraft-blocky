@@ -2,7 +2,7 @@
 
 ## Sky installation
 
-Copy [the whole datapack](../datapacks/nibiru-resort/) into the world's datapacks directory. This includes the overworld dimension type from the vanilla 26.4 server with warm ambient light, peach fog, violet sky and rose clouds. Check for conflicting dimension overrides when upgrading. The resort biome colours the shallows turquoise. The vanilla day timeline still supplies the eastern sunrise and full daylight at tick 160.
+Copy [the whole datapack](../datapacks/nibiru-resort/) into the world's datapacks directory. This includes the overworld dimension type from the vanilla 26.4 server with warm ambient light, peach fog, violet sky and rose clouds. Check for conflicting dimension overrides when upgrading. The resort biome colours the shallows turquoise. The datapack also replaces the day timeline: vanilla multiplies the light with a night blue until tick 730, which made sand and white blocks look lilac grey at sunrise. Ours gives warm daylight (#fff3d6) from tick 0 and keeps the sunrise sky. It is a copy of the 26.4 file with two tracks changed, so compare it again after a version upgrade.
 
 Install the [sky models](../models/sky/README.md) under BetterModel/models and the updated NibiruCore jar. Merge these values into existing NibiruCore/config.yml before restarting (existing files keep their old noon setting).
 
@@ -12,9 +12,10 @@ sky:
   enabled: true
   range: 176
   speed: 1.0
+  scale: 2.5
 ```
 
-Keep gamerules.advance_time false. Start the server, run `/nebuniru pack build` and distribute the new merged pack as usual. The four independent flights use BetterModel dummy trackers. Each ship moves every tick, checks viewers every half second and closes when nobody is in range. No chunks are kept loaded. Set BetterModel max-sight at least as high as sky.range if overriding its view distance default. Range is in blocks (32–320) and speed scales the core wall clock (0.1–3). `/nebuniru reload` applies changes. Set sky.enabled false before removing models. Without BetterModel the service stays off.
+Keep gamerules.advance_time false. Start the server, run `/nebuniru pack build` and distribute the new merged pack as usual. The four independent flights use BetterModel dummy trackers. Each ship moves every tick, checks viewers every half second and closes when nobody is in range. No chunks are kept loaded. Set BetterModel max-sight at least as high as sky.range if overriding its view distance default. Range is in blocks (32–320) speed scales the core wall clock (0.1–3) and scale is the size of the ships (0.5–5). `/nebuniru reload` applies changes. Set sky.enabled false before removing models. Without BetterModel the service stays off.
 
 ## Installing the two map layers
 

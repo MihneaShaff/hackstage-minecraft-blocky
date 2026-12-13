@@ -21,7 +21,7 @@ import java.util.logging.Logger;
  * <pre>
  * brands:
  *   nibiru:
- *     name: NIBIRU
+ *     name: NEBUNIRU
  *     color: '#FF4FD8'
  *     logo: "\uE000"     # optional font glyph from the resource pack
  * </pre>

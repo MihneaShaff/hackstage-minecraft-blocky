@@ -27,8 +27,8 @@ class WheelTest {
         var titles = w.segments().stream().map(Wheel.Segment::title).toList();
         assertTrue(titles.contains("4 bilete gratis pe Promenada NEBUNIRU"));
         assertTrue(titles.contains("20% reducere la biletele de concert"));
-        assertTrue(titles.contains("30% reducere la biletul NIBIRU"));
-        assertTrue(titles.contains("Bilet gratis la NIBIRU"));
+        assertTrue(titles.contains("30% reducere la biletul NEBUNIRU"));
+        assertTrue(titles.contains("Bilet gratis la NEBUNIRU"));
         double sum = 0;
         for (int i = 0; i < w.segments().size(); i++) sum += w.chance(i);
         assertEquals(100, sum, .05);

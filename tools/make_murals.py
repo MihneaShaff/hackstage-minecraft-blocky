@@ -181,7 +181,7 @@ def plaja(k=0.7):
     # White brush letters with a navy drop shadow and black outline, slightly tilted like the original.
     size = int(round(24 * k))
     font = ImageFont.truetype(IMPACT, size)
-    for txt, y, ang in [("PLAJĂ,", 4 * k, -3), ("TE ROG!", 30 * k, -3)]:
+    for txt, y, ang in [("PLAJA,", 4 * k, -3), ("TE ROG!", 30 * k, -3)]:
         x = (W - font.getlength(txt)) / 2 - 1
         m = text_mask(W, H, txt, IMPACT, size, x=x, y=y, angle=ang)
         L.paste_mask("navy", shift(m, 1 if k < 0.85 else 2, 1 if k < 0.85 else 2))

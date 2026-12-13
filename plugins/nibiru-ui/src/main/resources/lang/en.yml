@@ -1,9 +1,12 @@
-# Texts of the built-in screens. Edit plugins/NibiruCore/modules/ui/lang/en.yml, then /nibiru ui reload.
+# Texts of the built-in screens. Edit plugins/NibiruCore/modules/ui/lang/en.yml, then /nebuniru ui reload.
+file-version: 3
 back: Back
 close: Close
 map.title: Map
 map.here: "<white>You are near <yellow><place></yellow></white>"
 map.tip: "<gray>Pick a place below ↓</gray>"
+warp.title: Destinations
+warp.tip: "<gray>Pick a place and you are there. Places in the same frame are next to each other.</gray>"
 place.go: Take me there
 place.next: "<gray>Next here:</gray> <white><title></white> <gray>at <time></gray>"
 place.live: "<red><b>LIVE</b></red> <white><title></white> <gray>until <time></gray>"
@@ -14,7 +17,7 @@ programme.tip: "<gray>Click a show for details and a reminder.</gray>"
 programme.sooner: "in <left>"
 programme.tomorrow: tomorrow
 programme.live: LIVE
-show.when: "<white><start> – <end></white> <gray>at</gray> <yellow><place></yellow>"
+show.when: "<white><start> - <end></white> <gray>at</gray> <yellow><place></yellow>"
 show.remind: Remind me
 show.unremind: Cancel reminder
 show.starts: "<gray>Starts in</gray> <white><left></white>"
@@ -59,6 +62,7 @@ backstage.earlier: "-5 minutes"
 backstage.reset: Back to schedule
 backstage.changed: "<gold>Changed from the schedule</gold>"
 error.travel: "<red>I can't take you there right now.</red>"
+error.unbuilt: "<yellow>That place is still being built.</yellow> <white>Try again soon.</white>"
 error.gone: "<red>That no longer exists. Try again from the menu.</red>"
 canvas.keys: "<#b68cff><white><key:key.sneak></white> = back</#b68cff>"
 canvas.stamps: stamps

@@ -51,7 +51,7 @@ public final class NibiruCommand implements TabExecutor {
                 sender.sendMessage(NibiruCore.msg("<green>Anchor block re-placed."));
             }
             default -> {
-                sender.sendMessage(NibiruCore.msg("<white>NibiruCore " + plugin.getPluginMeta().getVersion()));
+                sender.sendMessage(NibiruCore.msg("<white>NEBUNIRU <gray>core " + plugin.getPluginMeta().getVersion()));
                 sender.sendMessage(NibiruCore.raw("<gray> /spawn <dark_gray>-</dark_gray> back to the anchor (0 80 0)"));
                 sender.sendMessage(NibiruCore.raw("<gray> /wp list|tp|set|del <name> <dark_gray>-</dark_gray> shared build waypoints"));
                 sender.sendMessage(NibiruCore.raw("<gray> /fs <1-10> <dark_gray>-</dark_gray> fly speed, <gray>/nv</gray> night vision"));

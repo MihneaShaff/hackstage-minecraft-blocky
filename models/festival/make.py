@@ -84,6 +84,7 @@ def booth(key):
         c(-20,15,-2,11,8,5,'case')
         c(-17,16,-4,6,6,2,'hot')
         c(-12,23,-2,3,2,3,'bulb')
+    m.mask_seams()
     save(m)
 
 

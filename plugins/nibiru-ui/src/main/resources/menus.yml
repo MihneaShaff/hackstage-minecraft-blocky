@@ -1,8 +1,12 @@
-# The fixed menus. Map, programme, passport, settings and backstage are built by the plugin, the rest is here.
+# The fixed menus. Map, warp, programme, passport, settings and backstage are built by the plugin, the rest is here.
+# No diacritics, and the place is a resort. Apply changes with /nebuniru ui reload.
 #   art:  welcome (banner) or none        columns: 1-3
 #   do:   open/<menu>  place/<id>  go/<id>  show/<id>  tour/<n>  roulette  close
-#   open/ also knows: map, programme, passport, settings, backstage
+#   open/ also knows: map, warp, programme, passport, settings, backstage
+# Buttons of places that are not built yet stay hidden.
 # Tags in texts: <player> <live> <stamps> <total>
+
+file-version: 3
 
 menus:
   welcome:
@@ -27,6 +31,7 @@ menus:
     body: {ro: "<live>", en: "<live>"}
     columns: 3
     buttons:
+      - {icon: pin, text: {ro: Destinatii, en: Destinations}, do: open/warp, hint: {ro: "Alegi un loc si ajungi imediat acolo.", en: "Pick a place and you are there."}}
       - {icon: clock, text: {ro: Program, en: Programme}, do: open/programme}
       - {icon: map, text: {ro: Harta, en: Map}, do: open/map}
       - {icon: games, text: {ro: Jocuri, en: Games}, do: open/games}
@@ -35,7 +40,7 @@ menus:
       - {icon: play, text: {ro: Tur ghidat, en: Guided tour}, do: tour/0}
       - {icon: gear, text: {ro: Setari, en: Settings}, do: open/settings}
       - {icon: info, text: {ro: Ajutor, en: Help}, do: open/help}
-    exit: {text: {ro: Inapoi la festival, en: Back to the festival}, do: close}
+    exit: {text: {ro: Inapoi in statiune, en: Back to the resort}, do: close}
 
   games:
     icon: games
@@ -43,6 +48,8 @@ menus:
     body: {ro: "<gray>Alege una si te ducem acolo.</gray>", en: "<gray>Pick one and we'll take you there.</gray>"}
     columns: 2
     buttons:
+      - {do: place/gamescorner}
+      - {do: place/zipline}
       - {do: place/disco}
       - {do: place/chess}
       - {do: place/maze}
@@ -62,6 +69,7 @@ menus:
     columns: 1
     buttons:
       - {icon: dice, text: {ro: "<yellow>Ce mananc azi?</yellow>", en: "<yellow>What do I eat today?</yellow>"}, do: roulette}
+      - {do: place/foodboulevard}
       - {do: place/foodcourt}
       - {do: place/crescent}
       - {do: place/beergarden}
@@ -71,8 +79,8 @@ menus:
     icon: info
     title: {ro: Ajutor, en: Help}
     body:
-      ro: "<yellow>/menu</yellow> <gray>meniul principal</gray>\n<yellow>/program</yellow> <gray>ce e acum si ce urmeaza</gray>\n<yellow>/harta</yellow> <gray>harta si locurile</gray>\n<yellow>/pasaport</yellow> <gray>stampilele tale</gray>\n\n<white>Sau apasa <aqua><key:key.quickActions></aqua> oricand.</white>\n\n<gray>Respecta constructiile si oamenii.\nDaca te pierzi, harta stie unde esti.</gray>"
-      en: "<yellow>/menu</yellow> <gray>the main menu</gray>\n<yellow>/program</yellow> <gray>what's on and what's next</gray>\n<yellow>/harta</yellow> <gray>the map and the places</gray>\n<yellow>/pasaport</yellow> <gray>your stamps</gray>\n\n<white>Or press <aqua><key:key.quickActions></aqua> any time.</white>\n\n<gray>Respect the builds and the people.\nIf you get lost, the map knows where you are.</gray>"
+      ro: "<yellow>/menu</yellow> <gray>meniul principal</gray>\n<yellow>/program</yellow> <gray>ce e acum si ce urmeaza</gray>\n<yellow>/warp</yellow> <gray>du-te direct unde vrei</gray>\n<yellow>/harta</yellow> <gray>harta si locurile</gray>\n<yellow>/pasaport</yellow> <gray>stampilele tale</gray>\n\n<white>Sau apasa <aqua><key:key.quickActions></aqua> oricand.</white>\n\n<gray>Respecta constructiile si oamenii.\nDaca te pierzi, harta stie unde esti.</gray>"
+      en: "<yellow>/menu</yellow> <gray>the main menu</gray>\n<yellow>/program</yellow> <gray>what's on and what's next</gray>\n<yellow>/warp</yellow> <gray>go straight to a place</gray>\n<yellow>/harta</yellow> <gray>the map and the places</gray>\n<yellow>/pasaport</yellow> <gray>your stamps</gray>\n\n<white>Or press <aqua><key:key.quickActions></aqua> any time.</white>\n\n<gray>Respect the builds and the people.\nIf you get lost, the map knows where you are.</gray>"
     columns: 1
     buttons:
       - {icon: play, text: {ro: Tur ghidat, en: Guided tour}, do: tour/0}
