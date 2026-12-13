@@ -131,7 +131,7 @@ Follow the build through the [timeline](TIMELINE.md) and two AI conversations. T
 - [docs/BLOCK-CONNECTIONS.md](docs/BLOCK-CONNECTIONS.md): `/ne blocks connect` joins glass panes, iron bars, fences and walls.
 - [Big Top game and placement contract](docs/CIRCUS-BUILD.md)
 - [Space Theatre and The Fool](docs/LANDMARKS.md)
-- **Living site (NPCs and zone intros, LED screens, brand activations, NIBIRU points):** [docs/ZONE-LIFE.md](docs/ZONE-LIFE.md) · [Hype Play hall](docs/HYPE-PLAY.md) · [docs/SCREENS.md](docs/SCREENS.md) · [docs/ACTIVATIONS.md](docs/ACTIVATIONS.md) · [docs/POINTS.md](docs/POINTS.md)
+- **Living site (NPCs and zone intros, LED screens, brand activations, NIBIRU points):** [docs/ZONE-LIFE.md](docs/ZONE-LIFE.md) · [Hype Play hall](docs/HYPE-PLAY.md) · [docs/SCREENS.md](docs/SCREENS.md) · [docs/ACTIVATIONS.md](docs/ACTIVATIONS.md) · [docs/POINTS.md](docs/POINTS.md) · [top-left panel: logo, points, players online](docs/HUD.md)
 - **Cinematic tour for the presentation video (camera shots, titles, dancing crowd, stage host, OBS recording guide):** [docs/CINEMATIC.md](docs/CINEMATIC.md)
 - **[Arena A stage overlay](docs/STAGE-OVERLAY.md)** · [Stage wings, fenced crew lane and runway](docs/FOH-CORRIDOR-RUNWAY.md) · [Festival models](models/stage2/README.md) · [Stage pieces](models/stage/README.md) · [Fixture bodies](models/stagefx/README.md) · [Texture style rules](docs/TEXTURE-STYLE.md)
 

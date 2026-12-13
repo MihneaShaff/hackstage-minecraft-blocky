@@ -97,3 +97,6 @@ does nothing. The full-screen part is described in [plugins/nibiru-ui/README.md]
 Destinations are in `plugins/nibiru-ui/src/main/resources/festival.yml` (`places`, with `area` and `art`), explained in
 [plugins/nibiru-ui/README.md](../plugins/nibiru-ui/README.md#destinations-warp). Send a player there from your own page with
 `player.performCommand("warp shop")`.
+
+## While a menu is open
+NibiruUI 0.3.2 sets the player metadata `nebuniru.fullscreen` while a full-screen page is on that player's screen and removes it when the page closes (also on quit, death, teleport or a game mode change). HUD pieces of other plugins check it and hide meanwhile, like the top-left panel ([HUD.md](HUD.md)). A plugin that covers the whole screen in another way can set the same key.

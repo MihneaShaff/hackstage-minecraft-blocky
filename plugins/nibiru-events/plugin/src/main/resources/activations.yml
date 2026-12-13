@@ -15,9 +15,9 @@ points:
   website-url: "https://nibiru.example/cont"   # PLACEHOLDER pana avem site-ul
   link-minutes: 10
   link-cooldown-seconds: 30
-  hud:                      # contorul de puncte din dreapta sus (boss bar personal)
+  hud:                      # panoul din stanga sus: logo, puncte, jucatori online (docs/HUD.md)
     enabled: true
-    shift: 160              # cat de mult e mutat spre dreapta, in pixeli GUI (0 = centru)
+    online-label: "online"  # textul de dupa numarul de jucatori
   api:                      # API-ul pentru site (server la server). Secretul: data/points/api-secret.txt
     enabled: false
     bind: "0.0.0.0"

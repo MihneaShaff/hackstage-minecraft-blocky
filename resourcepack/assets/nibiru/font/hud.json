@@ -12,7 +12,17 @@
         "\ue006": 64,
         "\ue007": 128,
         "\ue008": 256,
-        "\ue009": 512
+        "\ue009": 512,
+        "\ue010": -1,
+        "\ue011": -2,
+        "\ue012": -4,
+        "\ue013": -8,
+        "\ue014": -16,
+        "\ue015": -32,
+        "\ue016": -64,
+        "\ue017": -128,
+        "\ue018": -256,
+        "\ue019": -512
       }
     },
     {
@@ -22,6 +32,123 @@
       "height": 9,
       "chars": [
         "\ue020"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/logo.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\ue030"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/bar.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue031"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/dot.png",
+      "ascent": 6,
+      "height": 5,
+      "chars": [
+        "\ue032"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_left.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue040"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_right.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue041"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_1.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue042"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_2.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue043"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_4.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue044"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_8.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue045"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_16.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue046"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_32.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue047"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_64.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue048"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/hud/plate_128.png",
+      "ascent": 10,
+      "height": 13,
+      "chars": [
+        "\ue049"
       ]
     }
   ]
