@@ -59,6 +59,10 @@ final class WorldCommands {
                         .then(Commands.argument("brand", StringArgumentType.word())
                                 .suggests(suggest(this::brandKeys))
                                 .then(Commands.literal("here").executes(this::brandsMove)))));
+        root.then(Commands.literal("play")
+                .then(Commands.argument("activation", StringArgumentType.word())
+                        .suggests(suggest(() -> plugin.activations().all().stream().map(Activation::id).toList()))
+                        .executes(this::activationPlay)));
         root.then(Commands.literal("report").requires(this::isAdmin)
                 .then(Commands.argument("brand", StringArgumentType.word())
                         .suggests(suggest(() -> {
@@ -401,6 +405,14 @@ final class WorldCommands {
             reply(ctx, "<gray>-</gray> <white>" + a.id() + "</white> <gray>" + a.type() + " · " + Text.escape(a.name())
                     + " · " + a.points() + " p" + (anchored ? "" : " · <red>ancora " + a.anchor() + " lipseste</red>")
                     + plugin.activations().playerOf(a.id()).map(p -> " · joaca " + p).orElse("") + "</gray>");
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private int activationPlay(CommandContext<CommandSourceStack> ctx) {
+        if (ctx.getSource().getSender() instanceof Player player) {
+            plugin.activations().play(player, StringArgumentType.getString(ctx, "activation"))
+                    .ifPresent(reason -> reply(ctx, "<gray>Nu merge acum: " + Text.escape(reason) + ".</gray>"));
         }
         return Command.SINGLE_SUCCESS;
     }
