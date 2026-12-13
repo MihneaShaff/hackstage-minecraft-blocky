@@ -79,5 +79,12 @@ What the plugin has to know (play spots, boards, where balloons fly) is in `layo
 3. After the coast: `/nebuniru gen zipline paste`.
 4. `/ne ziplines status` should still say `activ`. Ride all three lines, play both games once.
 
+## Checked so far (2026-12-13)
+- **Seen in the 26.4 client:** the rider on `west` and `east`, by the rider and by a second player, at the start, middle and end; normal
+  end, sneak and quit; no block within reach of the rider on either line (1,580 cells).
+- **Only unit tests, not yet seen in the client** (no free test slot): the tower with its stairs and water lift, the `beach` line, the
+  landing and both games. Look first at: the bubble column after the paste, the board texts fitting their boards, the size of the mace,
+  and the feel of the hit timing.
+
 ## Rehearsal
 Two players: queue rejection, sneak in mid-air, quit and rejoin in mid-air, the second player watching from the side.
