@@ -3,6 +3,8 @@
 Two additions to the Lunapark: a bumper car game where you crash into cars and tourists, and a second, bigger "Bate clopotul".
 The small bumper cars of the Lunapark ([RIDES.md](RIDES.md)) stay as they were.
 
+![The arena from the Lunapark](img/busculada/outside.jpg)
+
 ## Where they are, and why there
 
 | Building | Box (X, Z) | Command |
@@ -58,6 +60,8 @@ Drive over one to pick it up; you carry one at a time.
 | **Bara cu arc** | 10 seconds: cars you hit fly twice as far and pay half more |
 | **Balta de ulei** | A slick behind you for 12 seconds: whoever drives over it spins |
 
+![A tourist sent flying](img/busculada/tourist_hit.jpg)
+
 ### It stays slapstick
 Tourists with floaties, ice creams and cameras fly in an arc with a squeak, land, see stars, shake themselves and walk on. There is no
 damage and no blood, and they cannot die. Real players on foot are never hit: the floor pushes them over the nearest rail, and after 4
@@ -71,6 +75,8 @@ is always possible. Points go through the points service behind `PointsBank`, so
 Same rules as at the zipline tower ([ZIPLINES.md](ZIPLINES.md#the-two-games-fair)): right-click the attendant **Tata Ciocanel**, three blows, click when the
 bar is at its green end. The tower is 28 blocks high. A mallet as tall as a player swings down, the puck climbs between two rows of lamps
 that light up with it, and the bell on top swings when you hit it.
+
+![The big hammer](img/busculada/hammer.jpg)
 
 **The daily limit is shared:** three paid rounds a day in total, not three at each hammer.
 

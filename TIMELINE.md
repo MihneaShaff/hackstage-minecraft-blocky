@@ -6,6 +6,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 06:05 — Busculada, a big bumper car game, and a second "Bate clopotul" (test server only)
+- **Busculada:** a loud, colourful arena on the lawn behind the Ferris wheel, twice the size of the old bumper cars. Up to 8 players drive for 90 seconds. Ram other cars and the tourists walking on the floor, who fly off with a squeak, see stars and walk on. Nobody gets hurt. There is a golden tourist, combos, a boost, three power-ups (giant horn, spring bumper, oil slick), a live ranking and a podium. NPC drivers fill the empty cars.
+- **A second hammer** at the Lunapark gate: a tower 28 blocks high, a mallet that swings, a puck that climbs between lights and a bell on top. The daily limit is shared with the one at the zipline tower.
+- **Each game starts at a person:** Nea Busca at the gate, an attendant at each hammer and at the balloons. There are no invisible click spots any more.
+- Points work like the other fair games: at most 15 a round, 3 paid rounds a day.
+- Pictures: [outside](docs/img/busculada/outside.jpg), [driving](docs/img/busculada/driving.jpg), [a tourist flying](docs/img/busculada/tourist_hit.jpg), [podium](docs/img/busculada/podium.jpg), [the hammer](docs/img/busculada/hammer.jpg). How it works: [BUMPER-GAME.md](docs/BUMPER-GAME.md).
+
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
