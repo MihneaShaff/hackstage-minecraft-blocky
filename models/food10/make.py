@@ -136,6 +136,8 @@ def brand(key):
     save(m,"floor")
     m,c=start(key+"_mascot",a,b)
     sculpt(key,m,c)
+    if key == "burger_king_kong":
+        m.mask_seams()
     save(m,"rooftop")
 
 def service():
