@@ -50,3 +50,7 @@ The check floods the plot from its north boundary at standing height, verifies f
 eMagie's opening lid holds three parcels and a luminous star. The belt down the east wall carries packages past the playing floor and a return belt faces the street. The separate [courier kit](../models/courier/README.md) includes the wearable bag and dispatcher furniture. Ladita's orchard rises through a strapped produce crate with a striped valance and two rows of produce bins.
 
 OPA! uses twin lens barrels and a star flash on the plaza side, with a pixel sunset on the reverse and light strips beside the court. Across the square, AloLO's crab router has eye stalks, twin signal arcs and four signal bars along each interior wall.
+
+Talpici's white laces climb a raised tongue above sprint lanes and sample shoes. The VinAcu taxi has a luminous roof pin, checked belt, wheel hubs and two facing bench rows.
+
+The [stage props](img/brands2/drops.png), [signs and spinning drum](../models/brands/README.md) use the same masters as the identity sheets. The ten throwables are separate from the permanent scenery. Each needs one display during flight.
