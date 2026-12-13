@@ -6,6 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:53 — Live: Busculada bumper cars and the big hammer at the Lunapark
+- **Busculada:** right-click Nea Busca at the gate to get in a car (W forward, S back, SPACE turbo). Bump the other players and the tourists, then the podium and the points.
+- **Big hammer at the Lunapark:** Tata Ciocanel starts a round; hit the bell for points (three paid rounds a day, shared with the zipline hammer).
+- Tried on a copy of the server first. After the restart: 0 errors, all NPCs in place, 20 TPS. Known: the hammer's lamps don't light up yet. Docs: [BUMPER-GAME.md](minecraft/docs/BUMPER-GAME.md).
 ### 07:48 — A tour of the Roblox concert and hoverboard quest
 - Added a [walkthrough of Hai la Plaja!](roblox/README.md) with 12 screenshots from the concept demo. Follow the player from the waterfront stage to three neon triangles, then see how a single-use code takes the reward from Roblox to the website.
 - The tour separates the recorded gameplay from the proposed resort programme and prizes. The Roblox folder contains the guide and screenshots only.
