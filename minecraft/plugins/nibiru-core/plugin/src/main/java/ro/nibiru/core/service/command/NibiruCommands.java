@@ -26,6 +26,7 @@ import ro.nibiru.core.api.command.CommandService;
 import ro.nibiru.core.api.module.ModuleInfo;
 import ro.nibiru.core.api.pack.PackContribution;
 import ro.nibiru.core.api.pack.ResourcePackService;
+import ro.nibiru.core.service.pack.ResourcePackManager;
 import ro.nibiru.core.api.zone.Cuboid;
 import ro.nibiru.core.api.zone.Zone;
 import ro.nibiru.core.command.NibiruCommand;
@@ -443,6 +444,10 @@ public final class NibiruCommands implements CommandService {
                     ResourcePackService pack = api.resourcePack();
                     s.sendMessage(msg("<gray>Resource pack mode: <white>" + pack.mode().name().toLowerCase(Locale.ROOT)));
                     s.sendMessage(raw(" <gray>url: <white>" + esc(pack.url().orElse("-")) + "</white> sha1: <white>" + pack.sha1().orElse("-")));
+                    if (pack instanceof ResourcePackManager m) {
+                        s.sendMessage(raw(" <gray>sent: <white>" + (m.sendsAtLogin() ? "during login" : "on join")
+                                + (m.loginPending() > 0 ? "</white> (" + m.loginPending() + " logging in)" : "")));
+                    }
                     List<PackContribution> list = pack.contributions();
                     s.sendMessage(raw(" <gray>module assets: <white>" + (list.isEmpty() ? "-"
                             : String.join(", ", list.stream().map(PackContribution::moduleId).toList()))));

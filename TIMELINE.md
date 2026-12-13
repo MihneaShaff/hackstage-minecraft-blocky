@@ -6,6 +6,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:30 — The resource pack downloads before you enter the resort (NibiruCore 0.5.3, not live yet)
+- Players now get the download screen **while they log in**, before the world appears, the way vanilla servers do it. Nobody walks around the resort without the models, menus and sounds while the download runs.
+- A very slow download (over 2 minutes) lets the player in and finishes in the game. Players who already have the pack aren't sent it a second time.
+- After a new pack build, the next logins get the new pack; `/nebuniru pack send @a` still pushes it to players already online.
+- Built and unit-tested; not yet tried with a game client (no free test slot). How it works: [RESOURCE-PACK.md](minecraft/docs/RESOURCE-PACK.md).
 ### 07:40 — The whole server is in the repo, cleaned of secrets
 - [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.
 - Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.

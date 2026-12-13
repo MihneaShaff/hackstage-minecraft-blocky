@@ -12,7 +12,9 @@ import java.util.Optional;
  * {@code plugins/NibiruCore/resourcepack/base/}); modules add asset folders with {@link #contribute}.
  * {@code resource-pack.include} in the core config adds packs that other plugins generate (e.g. BetterModel).
  * {@code /nebuniru pack build} merges everything into one zip and prints its SHA-1; upload it, then put the url and
- * sha1 in config. In {@link ResourcePackMode#CORE} mode the core sends it on join; in {@code EXTERNAL} mode another
+ * sha1 in config. In {@link ResourcePackMode#CORE} mode the core sends it while the player logs in (configuration
+ * phase, before the world; on join if the server can't) and replays the client's answers as
+ * {@code PlayerResourcePackStatusEvent}s right after join, so listeners see them as before; in {@code EXTERNAL} mode another
  * plugin (e.g. ItemsAdder) owns sending and hosting; in {@code OFF} nothing is sent.
  */
 public interface ResourcePackService {
