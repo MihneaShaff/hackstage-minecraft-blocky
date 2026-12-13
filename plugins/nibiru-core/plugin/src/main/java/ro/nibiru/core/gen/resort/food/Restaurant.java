@@ -53,6 +53,7 @@ final class Restaurant {
         switch(id) {
             case "minedonalds" -> arches();
             case "kmc" -> bucket();
+            case "saorma_cosmica" -> saucer();
             case "springtimid" -> greenhouse();
             case "dunkin_donkey" -> doughnut();
             case "starbarks" -> coffee();
@@ -74,6 +75,7 @@ final class Restaurant {
             case "starbarks" -> min(15,9+edge);
             case "dunkin_donkey" -> min(15,9+edge);
             case "springtimid" -> min(14,10+edge);
+            case "saorma_cosmica" -> min(15,8+edge);
             default -> min(14,12+edge);
         };
     }
@@ -553,5 +555,39 @@ final class Restaurant {
         }
         fill(-3,7,-1,3,7,1,LEAF);
         model(id+"_mascot",0,8,-1);
+    }
+
+    void saucer() {
+        // Docked saucer. A transparent cockpit overlooks the diners below the light ring.
+        for(int u=-18;u<=18;u++) for(int d=-5;d<=29;d++) {
+            double r=hypot(u,(d-12)*1.07);
+            if(r>18.3) continue;
+            if(r>=15.8) {
+                int h=r>17 ? 11 : 12;
+                p(u,h,d,r>17.5 ? trim : "purpur_block");
+                p(u,h-1,d,(abs(u)+abs(d))%4==0 ? "sea_lantern" : base);
+            } else if(r>=11) p(u,13,d,r>=15 ? P : "light_blue_stained_glass");
+            else {
+                int y=14+(int)round(6*sqrt(1-r*r/121));
+                p(u,y,d,abs(u)<=1 || abs(d-12)<=1 ? base : "cyan_stained_glass");
+                if(r>=10) fill(u,13,d,u,y-1,d,"blue_stained_glass");
+            }
+        }
+        for(int side:new int[]{-1,1}) for(int d:new int[]{5,19}) {
+            int u=side*14;
+            fill(u,0,d,u,11,d,"purpur_pillar");
+            for(int i=1;i<=4;i++) {
+                int x=u+side*i;
+                fill(x,8-i*2,d-1,x,10-i*2,d+1,trim);
+                p(x,9-i*2,d-1,"sea_lantern");
+            }
+        }
+        fill(-2,7,-1,2,7,1,"sea_lantern");
+        model(id+"_mascot",0,8,-1);
+        for(int d=5;d<15;d++) {
+            p(11,0,d,"dark_prismarine");
+            fill(11,1,d,11,3,d,d%3==0 ? "sea_lantern" : "cyan_stained_glass");
+            p(11,4,d,base);
+        }
     }
 }

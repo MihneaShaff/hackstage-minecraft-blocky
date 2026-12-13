@@ -58,6 +58,7 @@ public final class FoodBoulevard {
         new Restaurant(this,"starbarks",-30,330,1,"cyan","white","dark_oak").build();
         new Restaurant(this,"dunkin_donkey",50,330,1,"pink","orange","cherry").build();
         new Restaurant(this,"springtimid",-70,330,1,"lime","pink","pale_oak").build();
+        new Restaurant(this,"saorma_cosmica",90,330,1,"purple","cyan","warped").build();
     }
 
     public static Canvas build() { return new FoodBoulevard().canvas(); }

@@ -151,5 +151,21 @@ def sculpt(key,m,c):
             c(side*29-9,24,-36,18,16,5,"trim")
             c(side*12-13,84,-6,26,13,12,"main",rotation=(0,0,side*22.5))
         c(-4,81,-4,8,10,8,"lime")
+    elif key=="saorma_cosmica":
+        # A spit turns between two fixed bearings. Onion and pepper layers separate the meat.
+        c(-20,0,-20,40,4,40,"steel")
+        c(-16,4,-16,32,4,32,"lit")
+        c(-3,8,-3,6,104,6,"cream")
+        c(-9,112,-9,18,8,18,"cyan")
+        spit=m.bone("spit",pivot=(0,60,0))
+        for i in range(12):
+            r=14+i
+            color=("biscuit","cocoa","orange","lime","biscuit","cream")[i%6]
+            spit.cube((-r,10+8*i,-r),(r,18+8*i,r),color,rotation=(0,i*22.5,0))
+        for x in (-12,6):
+            spit.cube((x,85,-25),(x+6,95,-23),"ink")
+            spit.cube((x,91,-26),(x+3,95,-25),"bulb",light=15)
+        spit.cube((-8,74,-24),(8,79,-22),"ink")
+        m.animation("idle",8).rotate(spit,{t:(0,45*t,0) for t in range(0,9,2)})
     else:
         raise ValueError(key)
