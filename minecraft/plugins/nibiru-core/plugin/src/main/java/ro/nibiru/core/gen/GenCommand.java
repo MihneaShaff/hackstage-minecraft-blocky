@@ -9,6 +9,8 @@ import ro.nibiru.core.gen.resort.shop.Shop;
 import ro.nibiru.core.gen.resort.brands.Brands;
 import ro.nibiru.core.gen.resort.skate.SkatePark;
 import ro.nibiru.core.gen.resort.zipline.ZiplineCorner;
+import ro.nibiru.core.gen.resort.lunapark.BumperArena;
+import ro.nibiru.core.gen.resort.lunapark.HighStriker;
 import ro.nibiru.core.gen.site.Mural;
 
 import java.util.List;
@@ -25,9 +27,13 @@ import java.util.logging.Level;
 public final class GenCommand {
 
     private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build, "plaja", GenCommand::plaja,
-            "food", FoodBoulevard::build, "shop", Shop::build, "brands", Brands::build, "zipline", ZiplineCorner::build);
+            "food", FoodBoulevard::build, "shop", Shop::build, "brands", Brands::build, "zipline", ZiplineCorner::build,
+            "busculada", BumperArena::build, "ciocan", HighStriker::build);
     private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME, "plaja", "nebuniru-plaja",
-            "food", "nebuniru-food", "shop", "nebuniru-shop", "brands", "nebuniru-brands", "zipline", ZiplineCorner.NAME);
+            "food", "nebuniru-food", "shop", "nebuniru-shop", "brands", "nebuniru-brands", "zipline", ZiplineCorner.NAME,
+            "busculada", BumperArena.NAME, "ciocan", HighStriker.NAME);
+    /** In world coordinates, with the air they need: they replace plants, so the air has to be written too. */
+    private static final java.util.Set<String> EXPLICIT = java.util.Set.of("busculada", "ciocan");
 
     /** Only the face of the "PLAJA, TE ROG!" beach sign (Landmarks), to repaint its letters in a world that has the old one. */
     private static Canvas plaja() {
@@ -81,12 +87,13 @@ public final class GenCommand {
                 + "×" + (canvas.maxH() - canvas.minH() + 1);
         try {
             if (args.length >= 3 && args[2].equalsIgnoreCase("paste")) {
-                int[] origin = origin(sender, name, args);
+                int[] origin = EXPLICIT.contains(name) ? new int[3] : origin(sender, name, args);
                 if (origin == null) return;
                 World world = sender instanceof Player p ? p.getWorld()
                         : plugin.getServer().getWorld(plugin.getConfig().getString("build-world", "world"));
-                var result = StructureService.paste(canvas, file, world, origin[0], origin[1], origin[2],
-                        sender instanceof Player p ? p : null);
+                Player actor = sender instanceof Player p ? p : null;
+                var result = EXPLICIT.contains(name) ? StructureService.pasteExplicit(canvas, file, world, actor)
+                        : StructureService.paste(canvas, file, world, origin[0], origin[1], origin[2], actor);
                 sender.sendMessage(NibiruCore.msg("<green>Pasted <white>" + name + "</white> (" + size + ", "
                         + result.changed() + " blocks) at " + origin[0] + " " + origin[1] + " " + origin[2]
                         + " in " + (System.nanoTime() - start) / 1_000_000 + " ms."));

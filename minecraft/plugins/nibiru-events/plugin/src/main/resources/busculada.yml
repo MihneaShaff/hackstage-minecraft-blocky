@@ -1,0 +1,33 @@
+# "Busculada", arena mare de masinute de langa Lunapark. Documentatie: docs/BUMPER-GAME.md. Dupa modificari: /ne rides reload
+# Locul vine din layouts/lunapark.json (in jar), blocurile din /nebuniru gen busculada paste.
+name: Busculada
+open: true
+# Nea Busca, de la poarta, e in life.yml (operators: op-busculada).
+audience: 60          # cat de aproape (blocuri) trebuie sa fii ca sa vezi masinile, turistii si efectele
+cars: 8               # masini pe pista; locurile libere le conduc soferii NPC
+tourists: 7           # turisti care se plimba pe pista
+max-speed: 8.5        # blocuri pe secunda, fara boost
+idle-speed: 0.45      # cat din viteza folosesc masinile cand nu joaca nimeni
+lobby: 12             # secunde de asteptat alti jucatori
+round: 90
+podium: 10
+powerups:
+  every: 7            # secunde intre doua puteri noi
+  most: 3             # cate stau deodata pe pista
+golden:
+  every: 18           # secunde pana apare turistul de aur
+  lasts: 12
+points:
+  score-per-point: 200 # scor din arena pentru un punct in cont
+  max: 15             # cele mai multe puncte dintr-o runda, cu tot cu bonusul de podium (5, 3, 2)
+  per-day: 3          # de cate ori pe zi primeste un jucator puncte (de jucat poate oricat)
+  cooldown: 300
+npc:                  # numele soferilor NPC, fara diacritice
+  - Dorel
+  - Nea Costel
+  - Tanti Geta
+  - Unchiul Titi
+  - Vara Mada
+  - Gicu Viteza
+  - Doamna Lenuta
+  - Nelu Frana

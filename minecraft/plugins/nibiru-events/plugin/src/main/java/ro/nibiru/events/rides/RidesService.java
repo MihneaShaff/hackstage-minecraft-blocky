@@ -48,6 +48,9 @@ import ro.nibiru.events.util.Text;
  */
 public final class RidesService implements Listener {
     public static final List<String> IDS = List.of("wheel", "carousel", "drop", "bumper", "coaster", "swing", "rink");
+    /** The bumper car game has its own arena, layout and file ({@code busculada.yml}); docs/BUMPER-GAME.md. */
+    static final String GAME = "busculada";
+    public static final List<String> ALL = java.util.stream.Stream.concat(IDS.stream(), java.util.stream.Stream.of(GAME)).toList();
 
     private record Hit(Ride ride, Ride.Button button) {}
 
@@ -103,6 +106,7 @@ public final class RidesService implements Listener {
         File data = new File(plugin.getDataFolder(), "data/rides");
         data.mkdirs();
         for (String id : IDS) load(yaml, id, data);
+        loadGame(data);
         // Attendants (life.yml, operators: op-<ride>) let players on; the wheel boards from its zone instead.
         for (String id : IDS) {
             if (id.equals("wheel")) continue;
@@ -115,11 +119,31 @@ public final class RidesService implements Listener {
                                 + (ride.open ? "" : "\n<red>Inchis momentan</red>");
                     }));
         }
+        // Nea Busca (life.yml, operators: op-busculada) lets people into the arena.
+        plugin.life().duty("op-" + GAME, "*", Duty.of(player -> use(player, GAME))
+                .when(() -> rides.containsKey(GAME))
+                .open(() -> rides.containsKey(GAME) && rides.get(GAME).open)
+                .label(() -> rides.containsKey(GAME) && rides.get(GAME).open ? "<b><yellow>BUSCULADA</yellow></b>\n<white>Click dreapta: intra in masina" : null));
     }
 
     /** Buttons an attendant took over: every button of the rides with an attendant (all but the wheel). */
     private static boolean attended(Ride ride) {
         return !(ride instanceof FerrisWheel);
+    }
+
+    private void loadGame(File data) {
+        var world = Bukkit.getWorld(plugin.getConfig().getString("venues.world", "world"));
+        if (world == null) {
+            errors.put(GAME, "lipseste lumea");
+            return;
+        }
+        try (var json = plugin.getResource("layouts/lunapark.json")) {
+            var cfg = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(), GAME + ".yml"));
+            rides.put(GAME, new Busculada(this, GAME, cfg, RideLayout.read(json), world, data));
+        } catch (Exception ex) {
+            errors.put(GAME, ex.toString());
+            plugin.getLogger().log(Level.WARNING, "Busculada", ex);
+        }
     }
 
     private void load(YamlConfiguration yaml, String id, File data) {
@@ -219,7 +243,7 @@ public final class RidesService implements Listener {
     /** Puts the models up as soon as the blocks are out of the way and BetterModel has loaded them. */
     private void dress(Ride ride) {
         if (ride.scene != null) ride.scene.keep();
-        else if (ride.riders() == 0 && swaps.get(ride.id).done() && unmodelled(ride) == null)
+        else if (swaps.containsKey(ride.id) && ride.riders() == 0 && swaps.get(ride.id).done() && unmodelled(ride) == null)
             ride.dress(models, RideSite.ALL.get(ride.id));
     }
 
@@ -297,7 +321,7 @@ public final class RidesService implements Listener {
             default -> {
             }
         }
-        for (String rideId : IDS) {
+        for (String rideId : ALL) {
             Ride ride = rides.get(rideId);
             if (ride == null) {
                 out.add("<red>" + rideId + " • " + Text.escape(errors.getOrDefault(rideId, "inactiva")));
@@ -313,6 +337,7 @@ public final class RidesService implements Listener {
 
     private String look(Ride ride) {
         if (ride.scene != null) return "modele (" + ride.scene.size() + ")";
+        if (!swaps.containsKey(ride.id)) return models.has("rides_bumper_car") ? "modele" : "blocuri";
         if (!swaps.get(ride.id).done()) return "blocuri";
         String reason = unmodelled(ride);
         return reason == null ? "modelele apar acum" : "<red>fara modele: " + Text.escape(reason) + "</red>";
@@ -354,6 +379,18 @@ public final class RidesService implements Listener {
         var viewers = audience(ride.centre(), audience);
         for (Player p : ride.seats.keySet()) if (!viewers.contains(p)) viewers.add(p);
         for (Display d : ride.props()) if (d.isValid()) Props.audience(plugin, d, viewers);
+        for (Entity e : ride.people()) if (e.isValid()) Props.audience(plugin, e, viewers);
+    }
+
+    /** True while the player sits on any ride. */
+    boolean busy(Player player) {
+        return rides.values().stream().anyMatch(r -> r.has(player));
+    }
+
+    /** A ride seated somebody by itself (the queue of the arena): remember the way off, like after a click. */
+    void boarded(Ride ride, Player player) {
+        remember(player, ride.exit());
+        showProps(ride);
     }
 
     /** Removes a rider on the next tick (never from inside a dismount event). */
@@ -526,6 +563,23 @@ public final class RidesService implements Listener {
             remember(player, ride.exit());
             showProps(ride);
         }
+    }
+
+    @EventHandler
+    public void swing(io.papermc.paper.event.player.PlayerArmSwingEvent event) {
+        for (Ride ride : rides.values()) if (ride.has(event.getPlayer())) ride.swing(event.getPlayer());
+    }
+
+    /** Clicks on a ride are for the ride: nobody breaks the floor from a seat, not even in creative. */
+    @EventHandler(ignoreCancelled = true)
+    public void dig(org.bukkit.event.block.BlockBreakEvent event) {
+        if (rides.values().stream().anyMatch(r -> r.seats.containsKey(event.getPlayer()))) event.setCancelled(true);
+    }
+
+    /** Nobody on a ride can be hurt: a hit in creative goes through {@code setInvulnerable}. */
+    @EventHandler(ignoreCancelled = true)
+    public void damage(org.bukkit.event.entity.EntityDamageEvent event) {
+        if (Props.isOurs(event.getEntity(), Seat.TAG)) event.setCancelled(true);
     }
 
     @EventHandler

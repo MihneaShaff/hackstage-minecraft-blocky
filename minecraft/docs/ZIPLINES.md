@@ -65,6 +65,8 @@ What the plugin has to know (play spots, boards, where balloons fly) is in `layo
 | **Sparge baloanele** | Right-click Nea Fane Balon, behind the east end of the counter. 30 seconds, every click is a dart (on the counter too). Balloons sway in three rows, a golden one runs along the top | 1 each, golden 3, at most 15 a round |
 | **Bate clopotul** | Right-click Gigi Ciocan, east of the pad. Three blows: click when the bar is at its green end; the bar swings faster each time | Bell 5, then 3, 2 or 1, at most 15 a round |
 
+- **There are two hammers:** this one and a bigger one at the Lunapark ([BUMPER-GAME.md](BUMPER-GAME.md#the-big-hammer)). Same rules, one
+  daily limit for both. `striker.places` in `fair.yml` lists them. The big one has its own keeper, Tata Ciocanel (`op-fair-striker-lunapark` in `life.yml`).
 - One player at a time, the others see the round. Walking more than 6 blocks away ends it.
 - Points go through the points service behind `PointsBank`, so the daily cap of [POINTS.md](POINTS.md) holds. On top of it each game pays **3
   rounds a day, at least 5 minutes apart**. Playing on for fun is always possible.

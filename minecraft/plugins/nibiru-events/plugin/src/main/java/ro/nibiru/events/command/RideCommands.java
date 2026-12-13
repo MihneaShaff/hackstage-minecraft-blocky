@@ -30,9 +30,9 @@ final class RideCommands {
         for (String action : new String[]{"open", "close", "start", "stop", "swap", "restore"})
             rides.then(Commands.literal(action).then(Commands.argument("ride", StringArgumentType.word())
                     .suggests((ctx, builder) -> {
-                        java.util.stream.Stream.concat(RidesService.IDS.stream(),
-                                        action.equals("swap") || action.equals("restore") ? java.util.stream.Stream.of("all")
-                                                : java.util.stream.Stream.empty()).filter(id -> id.startsWith(builder.getRemainingLowerCase()))
+                        (action.equals("swap") || action.equals("restore")
+                                        ? java.util.stream.Stream.concat(RidesService.IDS.stream(), java.util.stream.Stream.of("all"))
+                                        : RidesService.ALL.stream()).filter(id -> id.startsWith(builder.getRemainingLowerCase()))
                                 .forEach(builder::suggest);
                         return builder.buildFuture();
                     })

@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 class OperatorTest {
     /** Every operator area a system registers a duty for in code. */
     private static final List<String> REGISTERED = List.of("op-carousel", "op-drop", "op-bumper", "op-coaster",
-            "op-swing", "op-rink", "op-zip-beach", "op-zip-west", "op-zip-east", "op-fair-balloons", "op-fair-striker",
+            "op-swing", "op-rink", "op-zip-beach", "op-zip-west", "op-zip-east", "op-fair-balloons", "op-fair-striker", "op-fair-striker-lunapark", "op-busculada",
             "op-sports-football", "op-sports-basketball", "op-chess", "op-hypeplay");
 
     private static YamlConfiguration life() throws Exception {

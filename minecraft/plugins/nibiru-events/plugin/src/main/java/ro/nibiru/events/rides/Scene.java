@@ -66,6 +66,7 @@ final class Scene {
                 d.setInterpolationDuration(2);
                 d.setBrightness(new Display.Brightness(15, 15));
                 d.setViewRange(4);
+                d.setVisibleByDefault(!hidden);
                 d.setTransformation(pose.transformation(body.pivot(), body.scale()));
             });
         }
@@ -78,10 +79,17 @@ final class Scene {
     }
 
     private final RideModels models;
+    private final boolean hidden;
     private final List<Piece> pieces = new ArrayList<>();
 
     Scene(RideModels models) {
+        this(models, false);
+    }
+
+    /** Hidden pieces are only for the audience of the ride ({@link #displays()}). */
+    Scene(RideModels models, boolean hidden) {
         this.models = models;
+        this.hidden = hidden;
     }
 
     Piece add(String model, Location at, Pose pose) {
@@ -117,6 +125,12 @@ final class Scene {
 
     int size() {
         return pieces.size();
+    }
+
+    List<org.bukkit.entity.Display> displays() {
+        List<org.bukkit.entity.Display> all = new ArrayList<>();
+        for (Piece piece : pieces) if (piece.display != null) all.add(piece.display);
+        return all;
     }
 
     /** The turn is in the transformation, so the entity itself always looks south. */

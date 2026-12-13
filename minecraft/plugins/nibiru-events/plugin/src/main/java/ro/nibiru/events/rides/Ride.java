@@ -165,6 +165,15 @@ abstract class Ride {
         return all;
     }
 
+    /** People in costume who belong to the ride; shown to the same audience. */
+    Collection<org.bukkit.entity.Mannequin> people() {
+        return List.of();
+    }
+
+    /** A left click of somebody who sits on this ride. */
+    void swing(Player player) {
+    }
+
     /** Centre used for the audience and the presence of the entrance. */
     Location centre() {
         return anchor;

@@ -165,6 +165,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 - [Giant chess (real rules, NPC opponent) and the timed hedge maze](minecraft/docs/CHESS-MAZE.md)
 - [Food boulevard: ten restaurants, kiosks, table service](minecraft/docs/FOOD-BOULEVARD.md)
 - [Food Corner stalls and free orders](minecraft/docs/FOOD-COURT.md)
+- [Busculada, the bumper car game, and the big high striker](minecraft/docs/BUMPER-GAME.md)
 - [Lunapark rides (Ferris wheel, carousel, drop tower, bumper cars, roller coaster, swing ride) and the roller rink](minecraft/docs/RIDES.md)
 - [Resort food counters and partner fences](minecraft/docs/RESORT.md)
 - [Beraria: alcohol-free bars, a small concert stage with a house band, tables and guests](minecraft/docs/BERARIA.md)

@@ -73,6 +73,47 @@ class FairTest {
     }
 
     @Test
+    void aTallerTowerIsSlowerAndTheSmallOneIsAsItWas() {
+        assertEquals(1,Strike.slow(13.4),1e-9);
+        assertEquals(1,Strike.slow(5),1e-9);
+        assertTrue(Strike.slow(22.4) > 1.2 && Strike.slow(22.4) < 1.4);
+    }
+
+    @Test
+    void everyStrikerHasItsPlacesAndOneLimit() throws Exception {
+        var loader = getClass().getClassLoader();
+        var points = new java.util.HashSet<String>();
+        var boxes = new java.util.HashSet<String>();
+        for (String file : new String[]{"zipline","lunapark"})
+            try (var json = new InputStreamReader(Objects.requireNonNull(loader.getResourceAsStream("layouts/"+file+".json")),StandardCharsets.UTF_8)) {
+                var layout = JsonParser.parseReader(json).getAsJsonObject();
+                for (String p : layout.getAsJsonObject("points").keySet()) assertTrue(points.add(p),"twice: "+p);
+                for (String b : layout.getAsJsonObject("boxes").keySet()) assertTrue(boxes.add(b),"twice: "+b);
+            }
+        try (var fair = new InputStreamReader(Objects.requireNonNull(loader.getResourceAsStream("fair.yml")),StandardCharsets.UTF_8)) {
+            var shipped = YamlConfiguration.loadConfiguration(fair);
+            var places = shipped.getConfigurationSection("striker.places");
+            assertEquals(java.util.Set.of("zipline","lunapark"),places.getKeys(false));
+            for (String id : places.getKeys(false)) {
+                String at = places.getString(id+".at");
+                for (String p : new String[]{".play",".pad",".board"}) assertTrue(points.contains(at+p),at+p);
+                assertTrue(boxes.contains(at+".track"),at);
+                if (places.contains(id+".bell")) assertTrue(points.contains(at+".bell"),at);
+            }
+            // A fair.yml from before the second striker still gets both of them, and its own numbers.
+            var old = new YamlConfiguration();
+            old.loadFromString("enabled: true\nstriker:\n  max: 9\n");
+            old.setDefaults(shipped);
+            old.options().copyDefaults(true);
+            var section = old.getConfigurationSection("striker");
+            assertEquals(9,section.getInt("max"));
+            assertEquals(3,section.getInt("per-day"));
+            assertEquals(2,old.getConfigurationSection("striker.places").getKeys(false).size());
+            assertEquals("fair_mallet",old.getConfigurationSection("striker.places").getConfigurationSection("lunapark").getString("mallet"));
+        }
+    }
+
+    @Test
     void theShippedFilesAgree() throws Exception {
         var loader = getClass().getClassLoader();
         try (var json = new InputStreamReader(Objects.requireNonNull(loader.getResourceAsStream("layouts/zipline.json")),StandardCharsets.UTF_8);

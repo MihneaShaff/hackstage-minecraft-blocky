@@ -10,6 +10,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
@@ -27,21 +28,24 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.fixture.model.FixtureModels;
 import ro.nibiru.events.grounds.Limit;
+import ro.nibiru.events.rides.RideModels;
 import ro.nibiru.events.util.EventClock;
 import ro.nibiru.events.life.Duty;
 import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 /**
- * The two games next to the zipline tower, {@link Balloons} and {@link Striker}, and the rule boards. The blocks come
- * from {@code /nebuniru gen zipline paste}, the places from {@code layouts/zipline.json}, the numbers and the words from
- * {@code fair.yml}. Everything here exists only while somebody is around. docs/ZIPLINES.md.
+ * The fair games: {@link Balloons} and a {@link Striker} next to the zipline tower, a bigger {@link Striker} at the gate
+ * of the Lunapark, and their rule boards. The blocks come from {@code /nebuniru gen zipline|ciocan paste}, the places
+ * from {@code layouts/zipline.json} and {@code layouts/lunapark.json}, the numbers and the words from {@code fair.yml}.
+ * Everything here exists only while somebody is around. docs/ZIPLINES.md, docs/BUMPER-GAME.md.
  */
 public final class Fair implements Listener {
     private static final double NEAR = 48;
@@ -53,6 +57,7 @@ public final class Fair implements Listener {
 
     /** One game: one player at a time, the others watch. */
     abstract class Booth {
+        /** The game, also the name of the daily limit: the same game in two places has one limit. */
         final String id;
         final ConfigurationSection settings;
         final Location play;
@@ -62,10 +67,11 @@ public final class Fair implements Listener {
         Instant start;
         private Instant swung = Instant.MIN;
 
-        Booth(String id, ConfigurationSection settings) {
+        /** @param place where its points start in the layouts, like {@code lunapark.striker} */
+        Booth(String id, String place, ConfigurationSection settings) {
             this.id = id;
             this.settings = settings;
-            play = point(id+".play");
+            play = point(place+".play");
         }
 
         abstract void spawn();
@@ -178,11 +184,53 @@ public final class Fair implements Listener {
         }
     }
 
+    /** A group of games that wakes up together, when somebody is near and its blocks are there. */
+    private final class Site {
+        final Location centre;
+        /** Place of the board in the layouts, and the section of fair.yml with its words. */
+        final Map<String,String> panels;
+        final List<Booth> booths;
+        final List<Entity> boards = new ArrayList<>();
+
+        Site(Map<String,String> panels, Booth... booths) {
+            this.panels = panels;
+            this.booths = List.of(booths);
+            centre = this.booths.getFirst().play;
+        }
+
+        /** Only where the corner has been pasted: the boards are blue. */
+        boolean built() {
+            var board = point(panels.keySet().iterator().next()+".board");
+            return Props.loaded(board) && board.clone().subtract(board.getDirection()).getBlock().getType() == Material.BLUE_CONCRETE;
+        }
+
+        void presence() {
+            boolean near = Props.anyPlayerNear(centre,NEAR) && built();
+            if (near && !boards.isEmpty() && boards.stream().allMatch(Entity::isValid)) return;
+            if (near || !boards.isEmpty()) close();
+            if (!near) return;
+            panels.forEach((place,section) -> boards.add(board(place,section)));
+            booths.forEach(Booth::spawn);
+        }
+
+        void step() {
+            if (!boards.isEmpty()) booths.forEach(Booth::step);
+        }
+
+        void close() {
+            booths.forEach(Booth::clear);
+            boards.forEach(Entity::remove);
+            boards.clear();
+        }
+    }
+
     final NibiruEventsPlugin plugin;
     final FixtureModels models;
+    /** For the pieces that turn (the mallet, the bell). */
+    final RideModels bodies;
     private final ZoneId zone;
+    private final List<Site> sites = new ArrayList<>();
     private final List<Booth> booths = new ArrayList<>();
-    private final List<Entity> boards = new ArrayList<>();
     private YamlConfiguration yml;
     private Layout layout;
     private Limit limits;
@@ -193,6 +241,7 @@ public final class Fair implements Listener {
         this.plugin = plugin;
         this.models = models;
         this.zone = zone;
+        bodies = RideModels.load(plugin);
         plugin.getServer().getPluginManager().registerEvents(this,plugin);
         plugin.getServer().getScheduler().runTaskTimer(plugin,this::tick,20,1);
     }
@@ -200,23 +249,57 @@ public final class Fair implements Listener {
     public void load() {
         close();
         Props.removeAll(OWNER);
+        sites.clear();
         booths.clear();
         world = plugin.getServer().getWorld(plugin.getConfig().getString("venues.world","world"));
         yml = YamlConfiguration.loadConfiguration(new File(plugin.getDataFolder(),"fair.yml"));
+        // An older file on the server misses the newer games: they run with the values from the jar.
+        try (var shipped = new InputStreamReader(plugin.getResource("fair.yml"),StandardCharsets.UTF_8)) {
+            yml.setDefaults(YamlConfiguration.loadConfiguration(shipped));
+            yml.options().copyDefaults(true);
+        } catch (IOException e) {
+            plugin.getLogger().log(Level.WARNING,"fair.yml",e);
+        }
         if (world == null || !yml.getBoolean("enabled",true)) return;
-        try (var stream = plugin.getResource("layouts/zipline.json")) {
-            if (stream == null) throw new IOException("layouts/zipline.json");
-            layout = new Gson().fromJson(new InputStreamReader(stream,StandardCharsets.UTF_8),Layout.class);
+        try {
+            layout = layout("zipline");
+            var lunapark = layout("lunapark");
+            layout.points.putAll(lunapark.points);
+            layout.boxes.putAll(lunapark.boxes);
             limits = new Limit(new File(plugin.getDataFolder(),"data/fair/limits.yml"),zone);
-            booths.add(new Balloons(this,section("balloons")));
-            booths.add(new Striker(this,section("striker")));
-            // The stall keepers (life.yml, operators: op-fair-balloons, op-fair-striker) start a round.
-            for (Booth b : booths)
-                plugin.life().duty("op-fair-"+b.id,"*",Duty.of(b::click).when(() -> !boards.isEmpty())
+            var places = section("striker.places");
+            var operators = new java.util.HashMap<Booth,String>();
+            var corner = new LinkedHashMap<>(Map.of("balloons","balloons"));
+            corner.put("zipline","zipline");
+            var games = new ArrayList<Booth>(List.of(new Balloons(this,section("balloons"))));
+            for (String id : places.getKeys(false)) {
+                var place = places.getConfigurationSection(id);
+                if (place == null || !place.getBoolean("open",true)) continue;
+                var striker = new Striker(this,section("striker"),place);
+                operators.put(striker,id.equals("zipline") ? "op-fair-striker" : "op-fair-striker-"+id);
+                String at = place.getString("at","striker");
+                if (id.equals("zipline")) {
+                    corner.put(at,"striker");
+                    games.add(striker);
+                } else sites.add(new Site(Map.of(at,"striker"),striker));
+            }
+            sites.add(new Site(corner,games.toArray(Booth[]::new)));
+            for (Site site : sites) booths.addAll(site.booths);
+            // The stall keepers (life.yml, operators: op-fair-balloons, op-fair-striker, op-fair-striker-lunapark) start a round.
+            for (Site site : sites) for (Booth b : site.booths)
+                plugin.life().duty(operators.getOrDefault(b,"op-fair-"+b.id),"*",Duty.of(b::click).when(() -> !site.boards.isEmpty())
                         .label(() -> "<b><yellow>"+b.settings.getString("title","")+"</yellow></b>\n<white>Click dreapta: joaca"));
         } catch (Exception e) {
+            sites.clear();
             booths.clear();
-            plugin.getLogger().log(Level.WARNING,"Jocurile de langa tiroliana nu au pornit",e);
+            plugin.getLogger().log(Level.WARNING,"Jocurile de balci nu au pornit",e);
+        }
+    }
+
+    private Layout layout(String name) throws IOException {
+        try (var stream = plugin.getResource("layouts/"+name+".json")) {
+            if (stream == null) throw new IOException("layouts/"+name+".json");
+            return new Gson().fromJson(new InputStreamReader(stream,StandardCharsets.UTF_8),Layout.class);
         }
     }
 
@@ -235,36 +318,20 @@ public final class Fair implements Listener {
         return layout.boxes.get(name);
     }
 
-    /** Only where the corner has been pasted: the boards are blue. */
-    private boolean built() {
-        var board = point("balloons.board");
-        return Props.loaded(board) && board.clone().subtract(0,0,1).getBlock().getType() == Material.BLUE_CONCRETE;
-    }
-
     private void tick() {
-        if (booths.isEmpty()) return;
-        if (ticks++ % 20 == 0) presence();
-        if (!boards.isEmpty()) booths.forEach(Booth::step);
+        if (ticks++ % 20 == 0) sites.forEach(Site::presence);
+        sites.forEach(Site::step);
     }
 
-    private void presence() {
-        boolean near = Props.anyPlayerNear(point("balloons.play"),NEAR) && built();
-        if (near && boards.stream().allMatch(Entity::isValid) && !boards.isEmpty()) return;
-        if (near || !boards.isEmpty()) close();
-        if (!near) return;
-        for (String id : List.of("balloons","striker","zipline")) board(id);
-        booths.forEach(Booth::spawn);
-    }
-
-    private void board(String id) {
-        var s = section(id);
+    private TextDisplay board(String place, String section) {
+        var s = section(section);
         var lines = new ArrayList<String>();
         lines.add("<b><yellow>"+s.getString("title","")+"</yellow></b>");
         lines.addAll(s.getStringList("rules"));
-        var at = point(id+".board");
+        var at = point(place+".board");
         // The text stands on its position: start low enough for the rows to end up in the middle of the board.
         at.subtract(0,lines.size()*.0875,0);
-        boards.add(sign(at,String.join("\n",lines),.7f));
+        return sign(at,String.join("\n",lines),.7f);
     }
 
     TextDisplay sign(Location at, String text, float scale) {
@@ -300,6 +367,12 @@ public final class Fair implements Listener {
         for (Booth b : booths) if (b.player == e.getPlayer()) b.act();
     }
 
+    /** The attendants are people: nobody hurts them, not even in creative. */
+    @EventHandler(ignoreCancelled=true)
+    public void damage(EntityDamageEvent e) {
+        if (Props.isOurs(e.getEntity(),OWNER)) e.setCancelled(true);
+    }
+
     @EventHandler
     public void quit(PlayerQuitEvent e) {
         for (Booth b : booths) if (b.player == e.getPlayer()) b.stop();
@@ -307,8 +380,6 @@ public final class Fair implements Listener {
 
     /** Takes everything out of the world; {@link #load} or the next visitor brings it back. */
     public void close() {
-        booths.forEach(Booth::clear);
-        boards.forEach(Entity::remove);
-        boards.clear();
+        sites.forEach(Site::close);
     }
 }

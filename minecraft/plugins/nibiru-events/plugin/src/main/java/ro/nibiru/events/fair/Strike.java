@@ -13,6 +13,11 @@ final class Strike {
         return t <= 0 ? 0 : (1-Math.cos(2*Math.PI*t/SWING[blow]))/2;
     }
 
+    /** How much longer the puck takes on a taller tower than on the one at the zipline (13.4 blocks), as under the same gravity. */
+    static double slow(double height) {
+        return Math.max(1,Math.sqrt(height/13.4));
+    }
+
     static double rise(double power) {
         return .35 + .45*Math.min(power,BELL);
     }

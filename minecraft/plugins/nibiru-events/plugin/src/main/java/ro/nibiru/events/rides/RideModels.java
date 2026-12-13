@@ -11,7 +11,7 @@ import org.joml.Vector3f;
  *
  * <p>The real source is loaded by reflection, only when BetterModel is on the server.
  */
-interface RideModels {
+public interface RideModels {
     /** The item of a model, with its pivot (blocks from the model origin) and the scale that undoes the pack's shrinking. */
     record Body(ItemStack item, Vector3f pivot, float scale) {}
 

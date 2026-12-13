@@ -1055,6 +1055,26 @@ operators:
                start: "Trei lovituri. Loveste la verde!", closed: "Clopotul are liber azi.",
                talk: ["Clopotul da 5 puncte. Il auzi?", "Nu forta, e totul in ritm.", "Asteapta bara la capatul verde.", "Am sunat clopotul in '98. O data."]}
 
+  # The big hammer at the Lunapark entrance (Fair, striker.places.lunapark). The generator leaves his cell without carpet.
+  op-fair-striker-lunapark:
+    at: [-235.5, 80, -212.5, 180]
+    view-distance: 40
+    npcs:
+      keeper: {skin: parent_2, model: slim, item: "minecraft:mace", offset: [0, 0, 0], look-at: [0, 1.6, 2],
+               name: "<#ffd05a>Tata Ciocanel</#ffd05a>", show-name: true,
+               start: "Clopotul cel mare! Trei lovituri, la verde.", closed: "Ciocanul cel mare se odihneste azi.",
+               talk: ["Asta e clopotul cel mare. Se aude pana la mare.", "Gigi de la tiroliana e varul meu.", "Bara urca, bara coboara. Tu loveste la verde.", "Punctele de aici si de la tiroliana se aduna la un loc."]}
+
+  # ---------------------------------------------------------------- Busculada, the bumper car game (rides/Busculada)
+  op-busculada:
+    at: [-124.5, 80, -250.5, 90]
+    view-distance: 48
+    npcs:
+      gate: {skin: staff_2, model: slim, offset: [0, 0, 0], look-at: [0, 1.6, 3],
+             name: "<#ff7ad9>Nea Busca</#ff7ad9>", show-name: true,
+             start: "Urca! W merge, S da inapoi, SPACE e turbo.", closed: "Masinutele sunt la reparat. Revino mai tarziu.",
+             talk: ["Turistii sunt de cauciuc, nu-ti fa griji.", "Turistul auriu da puncte duble!", "Pe jos nu te loveste nimeni. Promit.", "Claxonul sperie tot ce e in jur."]}
+
   # ---------------------------------------------------------------- Sports courts (Sports): the benches still work too
   op-sports-football:
     center: football
