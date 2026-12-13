@@ -44,6 +44,7 @@ Commands, for organisers:
   colours, `shows`, `encore`, what they say). An act the timetable has and the file doesn't gets `other-acts`.
 - `fixtures.yml`: the small stages' lamps and sparks, added to the main `fixtures.yml`. `tracks.yml`: written by the composer script.
 - `shows/programme/act-*.yml`: one show per song, in the format of [SHOW-ENGINE.md](SHOW-ENGINE.md).
+- `arena.yml`: Arena A's own crowd and the music between the acts (below). `lightshows.yml`: the light shows of [Your show](YOUR-SHOW.md#light-shows).
 
 An act's show names **parts of a rig**, not fixtures: `act-heads`, `act-wash`, `act-sparks`, `act-ice`, `act-fire`, `act-flash`, `act-laser`,
 `act-sky`, `act-paper`. The stage's `rig` says what they are there; a part it doesn't have falls out. Fixtures of Arena A may be named too and
@@ -53,6 +54,25 @@ count only on Arena A. So one file plays on every stage, and moving an act in th
 second, more than 12 flames at once. Today: 0 problems, at most 2 flashes a second.
 
 Don't use `dimmer` for a soft light: beams multiply the colour with it and look like dark smoke by day. Pick another colour.
+
+## Arena A between the acts
+
+Code: `ro.nibiru.events.arena.ArenaService`. Config: `programme/arena.yml` (one marked section, owned by this module).
+
+- **The crowd lives there.** When a player comes within 96 blocks of the stage, about 60 NPCs appear in front of it: 46 packed towards
+  the pit, 12 further back inside the funnel of bars, 4 of them on somebody's shoulders at the back. One in three holds up a light
+  stick (end rod) or a phone. They dance to whatever plays: an act, a player's show or the music between the acts, cheer on the
+  drops, and stand still during a sponsored moment or an organiser's show. They go 30 s after the last player has left. They don't
+  walk and don't use pathfinding; a dance is a pose, a turn or a short hop.
+- **They keep out of** the bridge (runway X −19…−15) and its end (B-stage), the way to the stage pass, the crew lane (X −30…−26), and
+  two walkways (`keep-out` boxes). An act or a player's show on Arena A uses this crowd instead of bringing its own.
+- **Music between the acts.** When no act, no player's show, no sponsored moment and no organiser's show is on, the nine songs of the
+  programme play shuffled (each once before any again, never the same twice in a row), 0.8 s apart, for the players in the arena's
+  audience zone (`mainstage`). The sound comes from the stage and fades with distance (16 × `volume` = 80 blocks). It stops at once
+  when an act or show begins, and for a player who leaves the zone.
+- **Late arrivals:** a sound can't start in the middle in Minecraft. Who walks in gets the song from the top on the next bar, in time
+  with the crowd; in the last 15 s they wait for the next song, which starts for everybody at once.
+- `/ne program status` ends with a line on the arena: how many people, what plays, how many light shows.
 
 ## Sponsored moments
 A host runs on, the brand takes the screens, the crowd plays for points for about 20 seconds, the winners go on the screens, the host runs off.

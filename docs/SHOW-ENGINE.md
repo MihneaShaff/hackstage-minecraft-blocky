@@ -60,7 +60,7 @@ cues:
 
 Set `loop: true` at the top of the file. The default is `false`. The effective duration sets the loop length. Set it explicitly for a precise musical loop and leave room for the last cue. The loader always allows at least one 50 ms interval after the last cue. With no explicit duration it also allows for the track length.
 
-Each lap starts on the original clock grid. Skipped laps after a long pause do not replay in a rush. The track stops at the boundary, then restarts at `music.at`. A metronome beat exactly at the track end belongs to the next lap. Pattern steps restart at zero. Held beams stay on across laps, so add a `blackout` near the end for a clean visual reset. `/ne show stop` ends playback. A scheduled loop remains live until stopped or cancelled. Reload stops existing playbacks.
+Each lap starts on the original clock grid. Skipped laps after a long pause do not replay in a rush. The track stops at the boundary, then restarts at `music.at`. A metronome beat exactly at the track end belongs to the next lap. Pattern steps restart at zero. Held beams stay on across laps, so add a `blackout` near the end for a clean visual reset. `/ne show stop` ends playback; a show with a `time` cue resets the audience's sky when it ends or is stopped. A scheduled loop remains live until stopped or cancelled. Reload stops existing playbacks.
 
 ### Calling a preset
 
