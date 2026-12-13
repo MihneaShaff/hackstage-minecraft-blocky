@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 03:50 — The big update is on the live server
+- **Join and look:** the 3D NEBUNIRU gate on both entrances, seven rideable 3D rides in the Lunapark, a beach on every side, the street with 10 restaurants, the shop, the brand plaza, the skatepark, the recoloured map, sunrise and spaceships.
+- Everything that was there is still there. The map is saved from before the update, and each part can be undone by itself.
+- **Not working yet:** ordering food, buying clothes, riding skateboards, the parcel game and the new menus. Those buildings are only scenery until their plugins are tested and installed.
+- Rejoin and accept the new resource pack, otherwise the models look wrong. Pictures: [gate from the beach](docs/img/resort/gate_view.jpg), [Lunapark](docs/img/resort/fairground.jpg).
+
 ### 03:31 — The NEBUNIRU gate model is back
 - Our big 3D entrance gate (the planet with sunglasses and the gold ring) was finished on 12 December, but the plugin that places it was never installed on the server, so the old block gate stayed.
 - It now stands on both entrances of the test server and says BINE ATI VENIT on both sides. The old blocks are saved and one command puts them back. [Picture](docs/img/resort/gates.jpg)
