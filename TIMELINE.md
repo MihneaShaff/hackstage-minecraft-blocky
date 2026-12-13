@@ -25,6 +25,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Added the [UI and resort conversation](chat-history/2026-12-12-13-event-ui-and-menus.md) with the team's requests, playtests and revisions. Marked private details in both [chat transcripts](chat-history/) with `[REDACTED]`.
 - Linked the [rights notice](license.md) from the pitch and excluded local delivery archives and server backups from Git.
 - Removed private connection details from the public-facing docs. New installations use a local wheel URL until the operator supplies a player-facing address. The test runner reads the host from local configuration. No live server changes.
+### 06:17 — Skatepark tested with real keys; small fix ready (NibiruSkate 0.1.1)
+- On the test server a scripted player pushed, carved, did an ollie, a 50-50 on a rail, a fall with the quick restart, the 60 second run and a visit to the board shop. Everything works.
+- One fix: the board a player held floated next to their skater while riding. It now leaves the hand during the ride and comes back when they step off. Not on the live server yet: it needs the new jar and a restart.
+- Pictures in the [skatepark guide](docs/SKATE.md).
 
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
