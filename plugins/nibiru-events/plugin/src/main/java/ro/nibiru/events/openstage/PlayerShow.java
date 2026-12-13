@@ -133,7 +133,11 @@ final class PlayerShow {
                 if (host.arrived() && !host.talking() && !speak()) bowOut();
             }
             case OUT -> {
-                if (host.arrived() || tick > 200) close(null);
+                if (host != null && host.arrived()) {
+                    host.remove();
+                    host = null;
+                }
+                if (host == null && fans.isEmpty() || tick > 240) close(null);
             }
             case DONE -> {
             }

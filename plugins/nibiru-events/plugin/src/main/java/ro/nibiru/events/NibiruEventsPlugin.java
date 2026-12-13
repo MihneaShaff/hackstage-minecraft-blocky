@@ -173,6 +173,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         };
     }
     private ro.nibiru.events.cinematic.CinematicService cinematics;
+    private ro.nibiru.events.venue.BrandPlaza brandPlaza;
     private EventsCommand command;
     private String coreStatus = "independent (fara NibiruCore)";
     /** Runs after every reload; the NibiruCore module uses it to re-apply the core: section. */
@@ -199,6 +200,16 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             String path = "screens/acts/" + act + ".png";
             if (!new File(getDataFolder(), path).exists()) saveResource(path, false);
         }
+        try (var index = getTextResource("screens/plaza/files.txt")) {
+            if (index != null) {
+                for (String file : new java.io.BufferedReader(index).lines().toList()) {
+                    String path = "screens/" + file;
+                    if (!new File(getDataFolder(), path).exists()) saveResource(path, false);
+                }
+            }
+        } catch (java.io.IOException e) {
+            getLogger().warning("Nu pot citi lista de imagini din piata: " + e.getMessage());
+        }
         timezone = ZoneId.of(getConfig().getString("timezone", "Europe/Bucharest"));
 
         analytics = new JsonlAnalyticsService(new File(getDataFolder(), "analytics").toPath(), timezone,
@@ -223,6 +234,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         wheelSite = new ro.nibiru.events.web.WheelSite(this, points, timezone);
         screens = new ScreenService(this, zones);
         screens.setContext(screenContext());
+        brandPlaza = new ro.nibiru.events.venue.BrandPlaza(this, createModels(), screens);
         life = new LifeService(this, zones, analytics, timezone);
         sports = new Sports(this, createModels(), timezone);
         food = new FoodCourt(this, createModels(), timezone);
@@ -434,6 +446,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (food != null) food.shutdown();
         if (chess != null) chess.shutdown();
         if (maze != null) maze.shutdown();
+        if (brandPlaza != null) brandPlaza.close();
         if (venues != null) venues.shutdown();
         if (rides != null) rides.shutdown();
         if (hypePlay != null) {
@@ -517,6 +530,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         reports.load(getConfig().getConfigurationSection("reports"));
         life.load(new File(data, "life.yml"), new File(data, "data/life-seen.yml"));
         screens.load(new File(data, "screens.yml"), new File(data, "data/screen-maps.yml"));
+        brandPlaza.load();
         cinematics.load(new File(data, "cinematics"));
     }
 

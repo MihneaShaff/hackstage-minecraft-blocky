@@ -146,6 +146,7 @@ What we used to build this project, and which parts were made by AI or with its 
 - [The programme: artists who perform on their stages by the timetable, and sponsored moments on the main stage](docs/PROGRAMME.md)
 - [Your show: a player buys the main stage for one song with points and plays it](docs/YOUR-SHOW.md)
 - [Working ziplines](docs/ZIPLINES.md) / [Central Stage](docs/CENTRAL-STAGE.md) / [Arena A VIP lounges](docs/VIP.md)
+- [NEBUNIRU Shop](docs/SHOP-BUILD.md) — store generation, IRL Rewards and merch.
 - [docs/BIOME.md](docs/BIOME.md): the brighter green resort biome (datapack, `/ne biome paint`).
 - [docs/BLOCK-CONNECTIONS.md](docs/BLOCK-CONNECTIONS.md): `/ne blocks connect` joins glass panes, iron bars, fences and walls.
 - [Space Theatre and The Fool](docs/LANDMARKS.md)

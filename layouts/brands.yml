@@ -1,0 +1,201 @@
+brands:
+  bulbuc:
+    id: bulbuc
+    name: Bulbuc Cola
+    colours:
+    - '#331747'
+    - '#f53965'
+    - '#41f6cd'
+    slogan: Desfa vara!
+    sector: COLA
+    mascot: Dop, balonul cu freza
+    voice: Scurt si acidulat. Poc! Iar tu?
+    pattern: Bule in perechi
+    prop: brand_bulbuc_drop
+    art:
+      logo32: plaza/bulbuc-32.png
+      logo96: plaza/bulbuc-96.png
+      logo192: plaza/bulbuc-192.png
+      title: plaza/bulbuc-title.png
+      pulse: plaza/bulbuc-pulse.png
+      parade: plaza/bulbuc-parade.png
+  transilvampira:
+    id: transilvampira
+    name: Banca Transilvampira
+    colours:
+    - '#21154c'
+    - '#9980ff'
+    - '#ffc845'
+    slogan: Dobanda dupa apus.
+    sector: BANCA
+    mascot: Contele Maruntis
+    voice: Politicos dupa miezul noptii.
+    pattern: Colti de aur
+    prop: brand_transilvampira_drop
+    art:
+      logo32: plaza/transilvampira-32.png
+      logo96: plaza/transilvampira-96.png
+      logo192: plaza/transilvampira-192.png
+      title: plaza/transilvampira-title.png
+      pulse: plaza/transilvampira-pulse.png
+      parade: plaza/transilvampira-parade.png
+  emagie:
+    id: emagie
+    name: eMagie
+    colours:
+    - '#202163'
+    - '#ff792e'
+    - '#66f3fa'
+    slogan: Zis si trimis!
+    sector: COMERT
+    mascot: Plici, coletul vrajitor
+    voice: Livram si glume. Cu tracking.
+    pattern: Scantei in romb
+    prop: brand_emagie_drop
+    art:
+      logo32: plaza/emagie-32.png
+      logo96: plaza/emagie-96.png
+      logo192: plaza/emagie-192.png
+      title: plaza/emagie-title.png
+      pulse: plaza/emagie-pulse.png
+      parade: plaza/emagie-parade.png
+  ladita:
+    id: ladita
+    name: Ladita
+    colours:
+    - '#114439'
+    - '#b9e94b'
+    - '#ff765d'
+    slogan: Marfa de pus pe story.
+    sector: PIATA
+    mascot: Marcel, marul cu mustata
+    voice: Ca in piata. Ia de gusta!
+    pattern: Seminte duble
+    prop: brand_ladita_drop
+    art:
+      logo32: plaza/ladita-32.png
+      logo96: plaza/ladita-96.png
+      logo192: plaza/ladita-192.png
+      title: plaza/ladita-title.png
+      pulse: plaza/ladita-pulse.png
+      parade: plaza/ladita-parade.png
+  opa:
+    id: opa
+    name: OPA!
+    colours:
+    - '#37175b'
+    - '#ff62b3'
+    - '#fbea5c'
+    slogan: Ai clipit? Perfect.
+    sector: TELEFOANE
+    mascot: Fani, blitzul ciclop
+    voice: Lauda si cadrele miscate.
+    pattern: Colturi de cadru
+    prop: brand_opa_drop
+    art:
+      logo32: plaza/opa-32.png
+      logo96: plaza/opa-96.png
+      logo192: plaza/opa-192.png
+      title: plaza/opa-title.png
+      pulse: plaza/opa-pulse.png
+      parade: plaza/opa-parade.png
+  alolo:
+    id: alolo
+    name: AloLO
+    colours:
+    - '#102e64'
+    - '#2bd9ff'
+    - '#baff40'
+    slogan: Te aud si din valuri.
+    sector: TELECOM
+    mascot: Cip, crabul cu antene
+    voice: Alo? Da, tot eu. Pe val.
+    pattern: Ecouri concentrice
+    prop: brand_alolo_drop
+    art:
+      logo32: plaza/alolo-32.png
+      logo96: plaza/alolo-96.png
+      logo192: plaza/alolo-192.png
+      title: plaza/alolo-title.png
+      pulse: plaza/alolo-pulse.png
+      parade: plaza/alolo-parade.png
+  talpici:
+    id: talpici
+    name: Talpici
+    colours:
+    - '#301942'
+    - '#ff623d'
+    - '#e6fa63'
+    slogan: Da-i talpa!
+    sector: PANTOFI SPORT
+    mascot: Trop, iepurele cu siret
+    voice: Verbe la sprint. Hop. Inca una!
+    pattern: Urme in zigzag
+    prop: brand_talpici_drop
+    art:
+      logo32: plaza/talpici-32.png
+      logo96: plaza/talpici-96.png
+      logo192: plaza/talpici-192.png
+      title: plaza/talpici-title.png
+      pulse: plaza/talpici-pulse.png
+      parade: plaza/talpici-parade.png
+  vinacu:
+    id: vinacu
+    name: VinAcu
+    colours:
+    - '#003f46'
+    - '#23ebaa'
+    - '#ffba30'
+    slogan: Sunt la colt. Care colt?
+    sector: CURSE SI LIVRARI
+    mascot: Nelu, melcul pe roti
+    voice: Sofer calm, replici in trafic.
+    pattern: Drum cu marcaj
+    prop: brand_vinacu_drop
+    art:
+      logo32: plaza/vinacu-32.png
+      logo96: plaza/vinacu-96.png
+      logo192: plaza/vinacu-192.png
+      title: plaza/vinacu-title.png
+      pulse: plaza/vinacu-pulse.png
+      parade: plaza/vinacu-parade.png
+  puf:
+    id: puf
+    name: Puf de Plaja
+    colours:
+    - '#8b2556'
+    - '#ff9862'
+    - '#ffe876'
+    slogan: Prajim doar porumb.
+    sector: CREMA SOLARA
+    mascot: Pufi, soarele in halat
+    voice: Prietena cu geanta de plaja.
+    pattern: Razele umbrelei
+    prop: brand_puf_drop
+    art:
+      logo32: plaza/puf-32.png
+      logo96: plaza/puf-96.png
+      logo192: plaza/puf-192.png
+      title: plaza/puf-title.png
+      pulse: plaza/puf-pulse.png
+      parade: plaza/puf-parade.png
+  incaunu:
+    id: incaunu
+    name: IncaUnu
+    colours:
+    - '#241447'
+    - '#b547fa'
+    - '#51f3e5'
+    slogan: Ultimul episod. Iar.
+    sector: STREAMING
+    mascot: Bufi, bufnita de canapea
+    voice: Sopteste. Fara spoilere.
+    pattern: Perforatii de film
+    prop: brand_incaunu_drop
+    art:
+      logo32: plaza/incaunu-32.png
+      logo96: plaza/incaunu-96.png
+      logo192: plaza/incaunu-192.png
+      title: plaza/incaunu-title.png
+      pulse: plaza/incaunu-pulse.png
+      parade: plaza/incaunu-parade.png

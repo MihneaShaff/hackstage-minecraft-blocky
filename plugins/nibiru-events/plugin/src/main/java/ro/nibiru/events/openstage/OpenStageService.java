@@ -181,6 +181,7 @@ public final class OpenStageService implements Listener {
             return;
         }
         if (show != null && show.player == player) {
+            if (show.phase() != PlayerShow.Phase.CALL) return;
             show(player, new Pages.Page("show", "E randul tau!", "Scena Arena A te asteapta.", List.of(), List.of(
                     new Pages.Button("Urca pe scena", p -> {
                         pages.close(p);
