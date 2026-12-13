@@ -213,6 +213,7 @@ public final class Shop {
             for (int x : new int[]{127,147}) {
                 int z = y==80 ? 271 : 267;
                 sofa(x,y,z);
+                if (y==80 && x==147) continue; // Walk-up space for the rail beside the flume.
                 box(x-1,y,z-3,x+1,y,z-3,"cherry_slab");
                 put(x,y,z-3,PEARL);
                 put(x,y+1,z-3,"potted_azalea_bush");

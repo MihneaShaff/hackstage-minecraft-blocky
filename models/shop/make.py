@@ -64,18 +64,18 @@ def wheel():
                 elif r > 37:
                     col = MILK
                 face.putpixel((x, y), (*bytes.fromhex(col[1:]), 255))
-    for i, label in enumerate(['-10%', '-20%', '-30%', '-40%', '-50%', '-80%', '-99%', 'PUNCTE', 'MERCH', 'INCA O DATA']):
-        layer = Image.new('RGBA', face.size)
-        d = ImageDraw.Draw(layer)
-        lines = ['INCA', 'O', 'DATA'] if i == 9 else [label]
-        if i in (7, 8):
-            # One radial line along the sector.
-            lettering(d, label, 16, 40, INK)
-            layer = layer.rotate(-90)
-        else:
-            for j, line in enumerate(lines):
-                lettering(d, line, 40, 11 if i != 9 else 8+j*6, INK)
-        face.alpha_composite(layer.rotate(-36*i))
+    # Author on the actual pixel grid. Resampling tilted 3x5 glyphs loses strokes.
+    d = ImageDraw.Draw(face)
+    for label, x, y in [('-10%',40,11),('-20%',58,16),('-30%',66,31),('-40%',66,49),
+                        ('-50%',58,64),('-80%',40,70),('-99%',22,64),('PUNCTE',17,46),
+                        ('MERCH',15,32)]:
+        lettering(d, label, x, y, INK)
+    # The final sector narrows towards the centre. Step the baseline by glyph.
+    d.line((16,12,16,16),INK)
+    lettering(d,'NCA',24,15,INK)
+    d.rectangle((26,18,28,20),outline=INK)
+    for i, char in enumerate('DATA'):
+        lettering(d, char, 21+4*i, 21+2*i, INK)
     disc = b.bone('disc', (0, 46, 0))
     disc.cube((-40, 6, -2), (40, 86, 0), {'north': m.material('segments', face)}, light=15, uv='fit')
     rim = Image.new('RGBA', (88, 88))
@@ -209,24 +209,27 @@ def fixtures():
 
 
 def figures():
-    for idx,(suffix,col,accent) in enumerate([('','grape','gold'),('_coral','pink','ink'),('_aqua','ice','pink')]):
+    # The shop equips an invisible armour stand here. Keep the centreline,
+    # shoulders and head fixed to its skeleton so daily drops fit over the body.
+    for suffix,col,accent in [('', 'grape','gold'),('_coral','pink','ink'),('_aqua','ice','pink')]:
         m,b=prop('mannequin'+suffix)
-        b.cube((-9,0,-9),(9,2,9),'grape')
-        b.cube((-8,2,-8),(8,3,8),'light',light=15)
-        pose=b.bone('pose',(0,3,0))
-        c=pose.cube
+        c=b.cube
+        c((-9,0,-9),(9,1,9),'grape')
+        c((-8,1,-8),(8,2,8),'light',light=15)
         for x in (-4,0):
-            c((x,3,-3),(x+4,6,2),accent)
-            c((x,6,-2),(x+4,15,2),'ink')
-        shirt(pose,0,15,0,col,accent)
-        for x in (-9,5):
-            c((x,15,-1.75),(x+4,20,1.75),'milk')
-        c((-4,27,-4),(4,35,4),'milk')
-        c((-5,30,-5),(5,32,-4),'ink')
-        c((1,30,-5.25),(3,31,-4.25),'ice',light=15)
-        c((-5,33,-5),(5,36,5),col)
-        c((-5,32,-8),(5,33,-3),accent)
-        m.animation('idle',12+idx*2).rotate(pose,{0:(0,-20,0),3:(0,20,0),6:(0,130,0),8:(0,250,0),12+idx*2:(0,340,0)})
+            c((x,2,-3),(x+4,5,2),accent)
+            c((x,5,-2),(x+4,12,2),'ink')
+        c((-4,12,-2),(4,24,2),col+'cloth')
+        c((-4,12,-2.125),(4,13,2.125),accent)
+        c((-2,17,-2.25),(2,21,-1.25),accent)
+        c((-3,18,-2.5),(3,19,-1.5),'milk')
+        for x in (-8,4):
+            c((x,12,-1.75),(x+4,18,1.75),'milk')
+            c((x,18,-2),(x+4,24,2),col+'cloth')
+            c((x,17,-2),(x+4,18,2),accent)
+        c((-4,24,-4),(4,32,4),'milk')
+        for x in (-2,1):
+            c((x,27,-4.125),(x+1,29,-3.125),'ink')
         save(m)
     m,b=prop('conveyor')
     for z in (-10,10):
@@ -266,7 +269,7 @@ def signs():
     d=ImageDraw.Draw(hook)
     d.arc((10,2,60,52),180,450,GOLD,10)
     d.arc((12,4,58,50),180,450,MILK,2)
-    d.rectangle((31,43,40,69),GOLD)
+    d.rectangle((31,43,40,70),GOLD)
     d.line((32,45,32,69),MILK,2)
     b.cube((-35,64,-4),(35,134,4),{'north':m.material('hook',hook),'south':'hook'},light=15,uv='fit')
     save(m,5,5)
@@ -317,14 +320,14 @@ def layout():
         point(f'mannequin.{i}', x+.5, 81, 249.5)
         add('mannequin'+['','_coral','_aqua'][(i-1)%3], x+.5, 81, 249.5)
     for i, x in enumerate([123,137,151], 1):
-        point(f'mirror.{i}', x+.5, 87, 289.5, 0)
+        point(f'mirror.{i}', x+.5, 87, 288.7, 0)
     for i, (x, y, z, yaw) in enumerate([(141,80,253,180),(129,80,273,0),(145,87,277,90)], 1):
         point(f'staff.{i}', x+.5, y, z+.5, yaw)
     add('hanger',137.5,91,244.8)
-    add('rewards',137.5,85.5,284.5)
+    add('rewards',137.5,86,284.8)
     add('poster',128.5,81,239.7)
     add('poster_blue',146.5,81,239.7)
-    add('conveyor',137.5,88,265)
+    add('conveyor',137.5,88,268)
     add('photo',123.5,80,289.8)
     add('foto',123.5,84,285.8)
     add('desk',128.5,84,256.5)

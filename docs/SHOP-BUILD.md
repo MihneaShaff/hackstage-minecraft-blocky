@@ -42,3 +42,9 @@ The chest slot uses the vanilla humanoid layer, including the straps and back pa
 item replace entity @s armor.head with paper[item_model="nibiru:merch_cap",equippable={slot:"head"}]
 item replace entity @s armor.chest with paper[item_model="nibiru:merch_backpack",equippable={slot:"chest",asset_id:"nibiru:merch_backpack"}]
 ```
+
+## Display integration
+
+The [model list](../models/shop/README.md) includes size, cube count, motion, anchor and a preview for every BetterModel asset. Install all 21 in BetterModel and use the matching layout in NibiruShop. For a test with an older plugin bundle, place the generated layout at `plugins/NibiruCore/modules/shop/layout.json`. Remove that override once the plugin bundles this revision.
+
+The 14 rack points face their display from two blocks away. The route check also tests the last step to each display and the reflection position 1.8 blocks ahead of each mirror point. The mannequins stay aligned with the shop's equipment stands so new outfits can appear in the windows. The two optional head pieces are `cat_ears` and `star_visor` in the catalogue, with the usual `merch_` prefix for the model and card.

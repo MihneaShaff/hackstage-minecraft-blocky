@@ -2,6 +2,7 @@
 from collections import deque
 from pathlib import Path
 import json
+import math
 import sys
 from PIL import Image, ImageDraw
 
@@ -46,6 +47,13 @@ unreachable = []
 for k, (x,y,z,yaw) in layout['points'].items():
     if k!='shop.wheel' and 'mannequin' not in k and (int(x),y,int(z)) not in seen:
         unreachable.append(k)
+    if k.startswith('shop.mirror.'):
+        assert floor(int(x),y,int(z+1.8)), f'{k}: reflection intersects glass'
+    if k.startswith('shop.rack.'):
+        rack = next(m for m in layout['models'] if m['id'].startswith('shop_rack') and
+                    math.dist(m['at'], (x-2*math.sin(math.radians(yaw)),y,z+2*math.cos(math.radians(yaw)))) < .01)
+        assert (rack['yaw']-yaw)%360 == 180
+        assert floor(int((x+rack['at'][0])/2),y,int((z+rack['at'][2])/2)), f'{k}: blocked approach'
 print(len(blocks), 'blocks,', len(seen), 'accessible squares, unreachable:',unreachable)
 colours = dict(pink='#ff94b0', magenta='#cc3c99', purple='#6b35a9', cherry='#f9c0bf', light='#3cb4ed',
                yellow='#fddb54', gold='#ffa827', bamboo='#f4bf55', birch='#f4d0a6', blue='#294bb4', water='#3987df',
