@@ -15,6 +15,8 @@ tasks.processResources {
     filesMatching("plugin.yml") { expand(props) }
     // The prize wheel website (repo web/, made with Codex) is served from the jar by ro.nibiru.events.web.WheelSite.
     from(rootProject.file("../../web")) { into("web"); exclude("README.md") }
+    // The generated blocks that the ride models replace (exported by models/rides/sample.sh).
+    from(rootProject.file("../../models/rides/swaps")) { into("rides/swaps") }
 }
 
 // Pluginul final include si clasele din :api, ca sa fie un singur jar: NibiruEvents-<versiune>.jar
