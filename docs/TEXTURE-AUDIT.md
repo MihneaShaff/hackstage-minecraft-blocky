@@ -29,3 +29,12 @@ shipped 0.1-unit clearances while clipping UVs to the actual face fixes
 40 spans. The bbkit metal palette removes 1,548 pure white texels.
 `Model.save(..., repaint=True)` checks the existing cube transforms and
 keeps the original UUIDs, bones and animation tracks on these legacy files.
+
+## Equipment
+
+The shared `stagefx` painter now uses pairs of tread marks on rubber and
+short perforations on grilles. The old full-face checker was intentional
+dither, but up to an entire panel could alternate every pixel. Rebuilt
+`fx_blinder`, `fx_co2_jet`, `fx_firework_rack`, `fx_flame_unit`,
+`fx_laser_head` and `fx_moving_head` together to keep the feet consistent.
+Eight over-dithered fixture textures now pass bbkit.
