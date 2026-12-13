@@ -6,6 +6,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 09:33 — Live: booths stop blinking, event bars sit under the top-left panel
+- **No more blinking models:** the five brand booths (eMagie, Bulbuc, Transilvampira, Ladita, OPA!) were rebuilt every second, so their 3D models vanished for a frame. Now they are built once and stay put.
+- **Bars under the panel:** the programme ("Next ..."), event countdowns, sponsored moments, your show and the Busculada timer now show top left, under NEBUNIRU / points / online, as lines in the same style with a small progress meter. Other plugins' bars stay in the centre.
+- Tried on a copy of the server first. After the restart: 0 errors, 20 TPS, all NPCs and routes in place.
+### 09:25 — Fix ready: brand booths no longer blink (live since 09:33)
+- The five brand booths (eMagie, Bulbuc, Banca Transilvampira, Ladita, OPA!) disappeared for one frame about once a second, with the small screen behind showing through. Cause: since the promoters arrived, the stands were torn down and rebuilt every second. Now a stand is built once and kept while players are near.
+- Checked on a copy of the live server: before the fix each booth model was rebuilt 16 times in 15 seconds and the blink showed up in 4 of 40 frames. After the fix: 0 rebuilds and 0 blinks in 120 frames. The Ferris wheel, a gate, Arena A and the Busculada did not blink before or after.
+- NibiruEvents 0.8.6. Docs: [ACTIVATIONS.md](minecraft/docs/ACTIVATIONS.md#the-booth-stays-put-086). Goes live with the next restart.
 ### 08:55 — The bar at the top joins the panel: "Next" and countdowns now sit under it, top left (ready, not on the server yet)
 - The bar that said what is on next ("Next Wiz Cafealifa · The Beach · in 1 h 10 min") is no longer in the middle of the screen. It is a **second line right under the NEBUNIRU panel**, in the same style, with a small pink meter at the end.
 - The same goes for every bar of our resort: event countdowns, sponsored moments on the main stage, Your Show and the Busculada timer. Each gets its own line, one under the other. When there is nothing to show, there is no empty line.
@@ -13,10 +21,6 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Checked on the test server on a copy of the live map: the panel, the "Next" line and a concert countdown on the main stage, at two screen sizes and with the menu open. [Pictures](minecraft/docs/HUD.md#the-lines-under-the-panel). We also took a burst of frames while the countdown ticked: no flicker. Not yet seen in the game: the Busculada, sponsored moment and Your Show lines (they use the same code as the countdown).
 - Going live needs NibiruEvents 0.8.6, NibiruUI 0.3.3, the new pack files and a pack rebuild.
 
-### 09:25 — Fix ready: brand booths no longer blink (not live yet)
-- The five brand booths (eMagie, Bulbuc, Banca Transilvampira, Ladita, OPA!) disappeared for one frame about once a second, with the small screen behind showing through. Cause: since the promoters arrived, the stands were torn down and rebuilt every second. Now a stand is built once and kept while players are near.
-- Checked on a copy of the live server: before the fix each booth model was rebuilt 16 times in 15 seconds and the blink showed up in 4 of 40 frames. After the fix: 0 rebuilds and 0 blinks in 120 frames. The Ferris wheel, a gate, Arena A and the Busculada did not blink before or after.
-- NibiruEvents 0.8.6. Docs: [ACTIVATIONS.md](minecraft/docs/ACTIVATIONS.md#the-booth-stays-put-086). Goes live with the next restart.
 ### 08:42 — README: every screenshot is in a spoiler
 - The in-game pictures in the judges' tour and the Roblox pictures now open from a spoiler too, like the 83 in "In-game screenshots". Only the cover picture and the aerial render stay visible.
 ### 07:58 — 83 in-game screenshots and 8 GIFs in the README
