@@ -19,6 +19,7 @@ MODELS = {  # name: model, size, yaw, pitch
     "trampoline": ("trampoline/tramp_pink", 46, 28, 26), "disco": ("festival/hp_dance", 46, 28, 16), "beer": ("beraria/beraria_bar_halba", 46, 28, 16),
     "sports": ("festival/hp_hoop", 46, 28, 12), "photo": ("festival/hp_photo", 46, 28, 16), "stage": ("stage/stage_dj_booth", 46, 28, 18),
     "arrows": ("furniture/fur_arrows", 46, 20, 8), "palm": ("vegetation/veg_palm_festival", 46, 200, 4), "cabinet": ("whack/whack_cabinet", 46, 30, 26),
+    "speakers": ("furniture/fur_speakers", 46, 28, 14), "planet": ("furniture/fur_planet", 46, 28, 14),
     "lounger": ("furniture/fur_lounger", 46, 30, 22), "nebun": ("vegetation/veg_nebun", 46, 25, 14),
 }
 

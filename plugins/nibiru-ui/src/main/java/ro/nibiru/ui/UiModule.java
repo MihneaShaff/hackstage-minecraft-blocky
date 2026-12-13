@@ -50,6 +50,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -59,6 +60,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.IntStream;
 import java.util.zip.ZipFile;
 
 /** Connects the screens to the game: clicks, commands, travel, the event bar, stamps and reminders. */
@@ -78,6 +80,9 @@ final class UiModule implements NibiruModule, Listener {
     private final Map<UUID, Instant> welcomeBy = new HashMap<>();
     /** Counts travels per player, so a tour window that is still waiting is dropped once they go elsewhere. */
     private final Map<UUID, Integer> journey = new HashMap<>();
+
+    /** Places without ground under them. Looked up now and then, because buildings are pasted while the server runs. */
+    private final Set<String> unbuilt = new HashSet<>();
 
     private NibiruCoreApi api;
     private Path folder;
@@ -115,9 +120,10 @@ final class UiModule implements NibiruModule, Listener {
         plugin.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             Commands c = event.registrar();
             c.register(menuCommand("menu", "hub"), "NEBUNIRU menu", List.of("meniu"));
-            c.register(menuCommand("program", "programme"), "Festival programme", List.of("programme"));
-            c.register(menuCommand("harta", "map"), "Festival map", List.of("map"));
-            c.register(menuCommand("pasaport", "passport"), "Festival passport", List.of("passport"));
+            c.register(warpCommand(), "Go to a place in NEBUNIRU", List.of("destinatii"));
+            c.register(menuCommand("program", "programme"), "NEBUNIRU programme", List.of("programme"));
+            c.register(menuCommand("harta", "map"), "NEBUNIRU map", List.of("map"));
+            c.register(menuCommand("pasaport", "passport"), "NEBUNIRU passport", List.of("passport"));
         });
         api.commands().register(id(), adminCommand());
         Bukkit.getServicesManager().register(Menus.class, menus, plugin, ServicePriority.Normal);
@@ -167,14 +173,15 @@ final class UiModule implements NibiruModule, Listener {
     }
 
     private void load() throws IOException, Festival.Invalid {
-        Content loaded = Content.load(folder, glyphs);
+        Content loaded = Content.load(folder, glyphs, plugin.getLogger()::info);
         Schedule fresh = new Schedule(loaded.festival().shows().values(), api.clock().zone());
         Content.loadChanges(folder, fresh);
         fresh.forgetOld(api.clock().now());
         content = loaded;
         schedule = fresh;
-        screens = new Screens(loaded.festival(), fresh, loaded.lang(), glyphs, api.clock().zone());
+        screens = new Screens(loaded.festival(), fresh, loaded.lang(), glyphs, api.clock().zone(), p -> !unbuilt.contains(p.id()));
         pages = new Pages(loaded.festival(), loaded.lang(), glyphs, screens, cards);
+        lookForGround();
         scanCards();
         guests.artAllowed(!loaded.config().getString("art", "auto").equals("never"));
         if (packHost != null) packHost.close();
@@ -184,6 +191,20 @@ final class UiModule implements NibiruModule, Listener {
             packHost = new PackHost(port, api.plugin().getDataPath().resolve("resourcepack/build/nibiru-pack.zip"));
             plugin.getLogger().info("Serving the resource pack on port " + port);
         }
+    }
+
+    private void lookForGround() {
+        for (Place p : content.festival().places().values()) {
+            Location at = locate(p).orElseThrow();
+            at.getWorld().getChunkAtAsync(at, false).thenAccept(chunk -> {
+                if (chunk != null && ground(at)) unbuilt.remove(p.id());
+                else unbuilt.add(p.id());
+            });
+        }
+    }
+
+    private static boolean ground(Location feet) {
+        return !feet.clone().subtract(0, 0.5, 0).getBlock().isPassable() || !feet.clone().subtract(0, 1.5, 0).getBlock().isPassable();
     }
 
     /** Pictures come from every module's pack folder, so look again once all plugins are there. */
@@ -292,8 +313,9 @@ final class UiModule implements NibiruModule, Listener {
                 show(player, screens.show(arg, guests.viewer(player)));
             }
             case ROULETTE -> {
-                int pick = ThreadLocalRandom.current().nextInt(content.festival().foods().size());
-                show(player, Optional.of(screens.roulette(pick, v)));
+                var foods = content.festival().foods();
+                int[] open = IntStream.range(0, foods.size()).filter(i -> screens.built(foods.get(i).place())).toArray();
+                if (open.length > 0) show(player, Optional.of(screens.roulette(open[ThreadLocalRandom.current().nextInt(open.length)], v)));
             }
             case TOUR -> tour(player, v, arg);
             case SAVE -> {
@@ -389,6 +411,10 @@ final class UiModule implements NibiruModule, Listener {
             say(player, v, "error.travel");
             return;
         }
+        if (!screens.built(place.id())) {
+            say(player, v, "error.unbuilt");
+            return;
+        }
         journey.merge(player.getUniqueId(), 1, Integer::sum);
         player.teleportAsync(to).thenAccept(ok -> Bukkit.getScheduler().runTask(plugin, () -> {
             if (!player.isOnline()) return;
@@ -468,6 +494,7 @@ final class UiModule implements NibiruModule, Listener {
         Duration lead = Duration.ofMinutes(content.config().getInt("reminders.minutes-before"));
         List<Slot> soon = steady ? schedule.starting(since, now, lead) : List.of();
         List<Slot> starting = steady ? schedule.starting(since, now, Duration.ZERO) : List.of();
+        if (now.getEpochSecond() / 60 != since.getEpochSecond() / 60) lookForGround();
         for (Player p : Bukkit.getOnlinePlayers()) {
             updateBar(p);
             refresh(p);
@@ -583,7 +610,27 @@ final class UiModule implements NibiruModule, Listener {
                 }).build();
     }
 
-    /** /nibiru ui check | reload | open &lt;player&gt; &lt;screen&gt; */
+    /** /warp opens the page, /warp &lt;place&gt; goes straight there. */
+    private com.mojang.brigadier.tree.LiteralCommandNode<CommandSourceStack> warpCommand() {
+        return Commands.literal("warp")
+                .requires(src -> src.getExecutor() instanceof Player && src.getSender().hasPermission(USE))
+                .executes(ctx -> {
+                    if (ctx.getSource().getExecutor() instanceof Player p) show(p, screens.open("warp", guests.viewer(p)));
+                    return Command.SINGLE_SUCCESS;
+                })
+                .then(Commands.argument("place", StringArgumentType.word()).suggests((ctx, b) -> {
+                    screens.destinations().forEach(a -> a.places().stream().map(Place::id).filter(id -> id.startsWith(b.getRemainingLowerCase())).forEach(b::suggest));
+                    return b.buildFuture();
+                }).executes(ctx -> {
+                    if (!(ctx.getSource().getExecutor() instanceof Player p)) return 0;
+                    Place place = content.festival().places().get(StringArgumentType.getString(ctx, "place"));
+                    if (place == null) say(p, guests.viewer(p), "error.gone");
+                    else travel(p, place, () -> { });
+                    return Command.SINGLE_SUCCESS;
+                })).build();
+    }
+
+    /** /nebuniru ui check | reload | open &lt;player&gt; &lt;screen&gt; */
     private LiteralArgumentBuilder<CommandSourceStack> adminCommand() {
         return Commands.literal("ui")
                 .requires(src -> src.getSender().hasPermission(BACKSTAGE))
@@ -638,15 +685,22 @@ final class UiModule implements NibiruModule, Listener {
                 notes.add("screen " + s.id() + ": " + e.getMessage());
             }
         }
+        List<String> hidden = new ArrayList<>();
         for (Place p : content.festival().places().values()) {
             if (p.point() != null && api.points().location(p.point()).isEmpty()) notes.add("place " + p.id() + ": no point '" + p.point() + "', using the position from festival.yml");
             Location at = locate(p).orElseThrow();
+            if (!ground(at)) {
+                hidden.add(p.id());
+                unbuilt.add(p.id());
+                continue;
+            }
+            unbuilt.remove(p.id());
             if (!at.getBlock().isPassable() || !at.clone().add(0, 1, 0).getBlock().isPassable()) notes.add("place " + p.id() + ": blocked by " + at.getBlock().getType());
-            if (at.clone().add(0, -1, 0).getBlock().isPassable()) notes.add("place " + p.id() + ": no floor");
         }
         notes.addAll(cards.notes());
         if (api.resourcePack().sha1().isEmpty() || api.resourcePack().url().isEmpty()) notes.add("pack: resource-pack.url/sha1 not set in NibiruCore, so everyone gets the plain text menus");
         to.sendMessage(Component.text("UI check: " + built + " screens built, " + notes.size() + " note(s)", notes.isEmpty() ? NamedTextColor.GREEN : NamedTextColor.YELLOW));
+        if (!hidden.isEmpty()) to.sendMessage(Component.text("Hidden until there is ground to stand on: " + String.join(", ", hidden), NamedTextColor.AQUA));
         notes.forEach(n -> to.sendMessage(Component.text("- " + n, NamedTextColor.GRAY)));
     }
 }

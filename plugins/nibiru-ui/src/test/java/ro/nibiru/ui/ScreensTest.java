@@ -33,7 +33,7 @@ class ScreensTest {
     }
 
     private Screens screens(Festival f) throws Exception {
-        return new Screens(f, new Schedule(f.shows().values(), ZONE), new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml")), glyphs, ZONE);
+        return new Screens(f, new Schedule(f.shows().values(), ZONE), new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml")), glyphs, ZONE, p -> true);
     }
 
     private static List<Component> texts(Screen s) {
@@ -52,9 +52,9 @@ class ScreensTest {
     void aKeyMissingOnTheServerComesFromTheJar() {
         var old = new org.bukkit.configuration.file.YamlConfiguration();
         var jar = new org.bukkit.configuration.file.YamlConfiguration();
-        jar.set("canvas.stamps", "ștampile");
+        jar.set("canvas.stamps", "stampile");
         old.setDefaults(jar);
-        assertEquals(net.kyori.adventure.text.Component.text("ștampile"), new Lang(old, old).get(true, "canvas.stamps"));
+        assertEquals(net.kyori.adventure.text.Component.text("stampile"), new Lang(old, old).get(true, "canvas.stamps"));
     }
 
     @Test
@@ -80,11 +80,64 @@ class ScreensTest {
     }
 
     @Test
+    void placesThatAreNotBuiltAreLeftOut() throws Exception {
+        Festival f = festival();
+        Screens screens = new Screens(f, new Schedule(f.shows().values(), ZONE), new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml")), glyphs, ZONE, p -> !p.id().equals("zipline"));
+        Viewer v = new Viewer("Ana", true, true, false, 212, 244, Set.of(), Set.of(), Viewer.Settings.DEFAULT, EVENING);
+        for (String id : List.of("games", "warp")) {
+            List<String> places = screens.open(id, v).orElseThrow().buttons().stream().map(b -> b.action().arg()).toList();
+            assertTrue(places.contains("gamescorner") && !places.contains("zipline"), id + " " + places);
+        }
+        assertEquals("gamescorner", screens.nearest(v).orElseThrow().id());
+    }
+
+    /** The organizers' words: a resort, no diacritics. Comments are for us, so only values count. */
+    @Test
+    void playersReadResortAndNoDiacritics() throws Exception {
+        List<String> values = new ArrayList<>();
+        for (String file : List.of("festival.yml", "menus.yml", "lang/ro.yml", "lang/en.yml", "config.yml", "paper-plugin.yml")) {
+            YamlConfiguration yaml = yaml(file);
+            for (String key : yaml.getKeys(true)) if (!key.matches("name|main|bootstrapper|dependencies.*|authors") && !yaml.isConfigurationSection(key)) values.add(String.valueOf(yaml.get(key)));
+        }
+        for (String lang : List.of("ro_ro", "en_us")) values.add(Content.bundledText("pack/assets/ui/lang/" + lang + ".json"));
+        for (Screen.Button b : UiBootstrap.launcher().buttons()) values.add(String.valueOf(b.label()));
+        for (String value : values) {
+            assertFalse(value.toLowerCase().matches("(?s).*(festival|nibiru(?!/)|beach, please|plaja, te rog).*"), value);
+            assertTrue(value.chars().allMatch(c -> c < 0x250 ? c < 0x80 || c == 0xB7 : c >= 0x2000), "diacritics: " + value);
+        }
+    }
+
+    @Test
+    void onlyFilesNobodyEditedFollowTheJar() throws Exception {
+        List<String> history = Content.bundledText("text-history.txt").lines().toList(), log = new ArrayList<>();
+        for (String file : List.of("config.yml", "festival.yml", "menus.yml", "lang/ro.yml", "lang/en.yml")) {
+            assertTrue(history.contains(Content.fingerprint(Content.bundledText(file)) + " " + file), "run tools/text_history.py: " + file);
+        }
+        Path folder = Files.createTempDirectory("ui-files");
+        Content.update(folder, log::add);
+        assertEquals(List.of(), log, "a new server has nothing to report");
+        assertEquals(Content.bundledText("menus.yml"), Files.readString(folder.resolve("menus.yml")));
+
+        // The texts of 0.2.2, saved by a Windows editor: never edited, so they are replaced.
+        Files.writeString(folder.resolve("lang/ro.yml"), Files.readString(Path.of("src/test/resources/ro-0.2.2.yml")).replace("\n", "\r\n"));
+        // Edited, and older than ours: kept and reported. Edited, and of this version: kept without a word.
+        Files.writeString(folder.resolve("menus.yml"), "menus: {}\n");
+        Files.writeString(folder.resolve("festival.yml"), Content.bundledText("festival.yml") + "# mine\n");
+        Content.update(folder, log::add);
+        assertEquals(Content.bundledText("lang/ro.yml"), Files.readString(folder.resolve("lang/ro.yml")));
+        assertEquals("menus: {}\n", Files.readString(folder.resolve("menus.yml")));
+        assertTrue(Files.readString(folder.resolve("festival.yml")).endsWith("# mine\n"));
+        assertEquals(2, log.size(), log.toString());
+        assertTrue(log.stream().anyMatch(l -> l.startsWith("lang/ro.yml updated")) && log.stream().anyMatch(l -> l.startsWith("menus.yml was edited")), log.toString());
+        assertEquals(Content.bundledText("menus.yml"), Files.readString(folder.resolve("new/menus.yml")));
+    }
+
+    @Test
     void noCustomFontWithoutThePack() throws Exception {
         Festival f = festival();
         Viewer plain = new Viewer("Ana", true, false, false, 0, 0, Set.of(), Set.of(), Viewer.Settings.DEFAULT, EVENING);
         Screens screens = screens(f);
-        for (String id : List.of("welcome", "hub", "map", "programme", "passport", "settings")) {
+        for (String id : List.of("welcome", "hub", "map", "warp", "programme", "passport", "settings")) {
             Screen s = screens.open(id, plain).orElseThrow();
             texts(s).forEach(c -> assertFalse(usesArt(c), id));
         }
@@ -157,7 +210,7 @@ class ScreensTest {
             Viewer v = new Viewer("Tester1", ro, true, false, 40, -70, stamps, Set.of("50-de-bani"), Viewer.Settings.DEFAULT, EVENING);
             Viewer boss = new Viewer("Tester1", ro, true, true, 40, -70, stamps, Set.of(), Viewer.Settings.DEFAULT, EVENING);
             List<Screen> all = new ArrayList<>();
-            for (String id : List.of("welcome", "hub", "map", "programme", "passport", "games", "food", "settings", "help")) all.add(screens.open(id, v).orElseThrow());
+            for (String id : List.of("welcome", "hub", "map", "warp", "programme", "passport", "games", "food", "settings", "help")) all.add(screens.open(id, v).orElseThrow());
             all.add(screens.place("arena", v).orElseThrow());
             all.add(screens.show("50-de-bani", v).orElseThrow());
             all.add(screens.tour(0, v));

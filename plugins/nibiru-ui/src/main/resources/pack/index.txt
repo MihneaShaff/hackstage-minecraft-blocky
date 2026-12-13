@@ -44,6 +44,7 @@ assets/ui/textures/canvas/card_normal.png
 assets/ui/textures/canvas/card_passport.png
 assets/ui/textures/canvas/card_small_hover.png
 assets/ui/textures/canvas/card_small_normal.png
+assets/ui/textures/canvas/card_warp.png
 assets/ui/textures/canvas/cloud0.png
 assets/ui/textures/canvas/cloud1.png
 assets/ui/textures/canvas/cloud2.png
@@ -66,6 +67,8 @@ assets/ui/textures/canvas/panel_page_10.png
 assets/ui/textures/canvas/panel_part.png
 assets/ui/textures/canvas/panel_side.png
 assets/ui/textures/canvas/panel_tag.png
+assets/ui/textures/canvas/panel_warp_00.png
+assets/ui/textures/canvas/panel_warp_10.png
 assets/ui/textures/canvas/pin.png
 assets/ui/textures/canvas/pin_hover.png
 assets/ui/textures/canvas/pixel.png
@@ -113,6 +116,8 @@ assets/ui/textures/canvas/sprite_wheel2.png
 assets/ui/textures/canvas/sprite_wheel3.png
 assets/ui/textures/canvas/sprite_wheel_s.png
 assets/ui/textures/canvas/sun.png
+assets/ui/textures/canvas/tile.png
+assets/ui/textures/canvas/tile_hover.png
 assets/ui/textures/canvas/toggle_off.png
 assets/ui/textures/canvas/toggle_on.png
 assets/ui/textures/canvas/you.png
@@ -143,9 +148,11 @@ assets/ui/textures/cards/palm.png
 assets/ui/textures/cards/parcel.png
 assets/ui/textures/cards/photo.png
 assets/ui/textures/cards/pizza.png
+assets/ui/textures/cards/planet.png
 assets/ui/textures/cards/prizes.png
 assets/ui/textures/cards/shaorma.png
 assets/ui/textures/cards/skate.png
+assets/ui/textures/cards/speakers.png
 assets/ui/textures/cards/sports.png
 assets/ui/textures/cards/stage.png
 assets/ui/textures/cards/stall.png

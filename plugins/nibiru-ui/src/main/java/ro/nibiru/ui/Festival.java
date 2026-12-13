@@ -16,11 +16,15 @@ import java.util.Map;
 import java.util.Set;
 
 /** festival.yml + menus.yml, checked as a whole: one mistake rejects the new version and the old one stays live. */
-record Festival(Map<String, Place> places, Map<String, Schedule.Show> shows, Map<String, Menu> menus,
+record Festival(List<Area> areas, Map<String, Place> places, Map<String, Schedule.Show> shows, Map<String, Menu> menus,
                 List<Food> foods, List<String> tour) {
 
+    /** A neighbourhood of the warp page, with its places in the order of the file. */
+    record Area(String id, Words name, TextColor color, List<Place> places) {
+    }
+
     /** {@code point} wins over the built-in position, so builders can move a place with /wp set. */
-    record Place(String id, Words name, Words about, String icon, TextColor color, String point,
+    record Place(String id, Words name, Words about, String icon, TextColor color, String point, String art,
                  double x, double y, double z, float yaw, boolean stamp) {
     }
 
@@ -35,7 +39,7 @@ record Festival(Map<String, Place> places, Map<String, Schedule.Show> shows, Map
     }
 
     /** Screens built in code; {@code open/<id>} can point at these too. */
-    static final Set<String> BUILT_IN = Set.of("map", "programme", "passport", "settings", "backstage");
+    static final Set<String> BUILT_IN = Set.of("map", "warp", "programme", "passport", "settings", "backstage");
 
     static final class Invalid extends Exception {
         final List<String> problems;
@@ -68,6 +72,7 @@ record Festival(Map<String, Place> places, Map<String, Schedule.Show> shows, Map
 
         Festival load(YamlConfiguration festival, YamlConfiguration menuFile) throws Invalid {
             each(festival, "places", this::place);
+            List<Area> areas = areas(festival);
             each(festival, "shows", this::show);
             for (ConfigurationSection f : list(festival, "foods")) {
                 foods.add(new Food(words(f, "name", "foods"), words(f, "quip", "foods"), known(f.getString("place"), "foods")));
@@ -85,7 +90,7 @@ record Festival(Map<String, Place> places, Map<String, Schedule.Show> shows, Map
                 check(m.exit.action, m.id, tour.size());
             }
             if (!problems.isEmpty()) throw new Invalid(problems);
-            return new Festival(Collections.unmodifiableMap(places), Collections.unmodifiableMap(shows),
+            return new Festival(areas, Collections.unmodifiableMap(places), Collections.unmodifiableMap(shows),
                     Collections.unmodifiableMap(menus), List.copyOf(foods), List.copyOf(tour));
         }
 
@@ -119,8 +124,29 @@ record Festival(Map<String, Place> places, Map<String, Schedule.Show> shows, Map
             String icon = icon(c, where);
             boolean stamp = c.getBoolean("stamp");
             if (stamp && !glyphs.has("stamp." + icon)) problems.add(where + ": icon '" + icon + "' has no stamp art");
-            places.put(id, new Place(id, words(c, "name", where), words(c, "about", where), icon, color, c.getString("point"),
+            places.put(id, new Place(id, words(c, "name", where), words(c, "about", where), icon, color, c.getString("point"), c.getString("art", icon),
                     at.get(0), at.get(1), at.get(2), at.size() > 3 ? at.get(3).floatValue() : 0, stamp));
+        }
+
+        /** A file from before 0.3.0 has no areas: then every place is in one group. */
+        private List<Area> areas(YamlConfiguration festival) {
+            if (!festival.contains("areas")) {
+                return List.of(new Area("all", new Words("Toate locurile", "All places"), TextColor.color(0xFF5FB0), List.copyOf(places.values())));
+            }
+            Map<String, List<Place>> members = new LinkedHashMap<>();
+            for (Place p : places.values()) {
+                String area = festival.getString("places." + p.id + ".area");
+                if (area == null) continue;
+                if (!festival.isConfigurationSection("areas." + area)) problems.add("places." + p.id + ": no area called '" + area + "'");
+                members.computeIfAbsent(area, a -> new ArrayList<>()).add(p);
+            }
+            List<Area> areas = new ArrayList<>();
+            each(festival, "areas", (id, c, where) -> {
+                TextColor color = TextColor.fromHexString(c.getString("color", "#ffffff"));
+                if (color == null) problems.add(where + ": color must be '#rrggbb'");
+                areas.add(new Area(id, words(c, "name", where), color, List.copyOf(members.getOrDefault(id, List.of()))));
+            });
+            return List.copyOf(areas);
         }
 
         private void show(String id, ConfigurationSection c, String where) {

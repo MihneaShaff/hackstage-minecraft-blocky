@@ -1,68 +1,102 @@
 # Places, attractions, food and the programme. Texts are {ro: ..., en: ...}; <gray>MiniMessage</gray> works.
-# icon = a name from tools/icons.txt. point = a /wp point; `at` [x, y, z, yaw] is used while that point doesn't exist.
-# stamp: true puts the place in the festival passport.
+# No diacritics, and the place is a resort. Apply changes with /nebuniru ui reload.
+file-version: 3
+
+# The groups of /warp, in this order; places that are close to each other share one.
+areas:
+  nou: {name: {ro: Cartierul nou, en: New quarter}, color: '#ffc21f'}
+  scene: {name: {ro: Scene, en: Stages}, color: '#ff5fb0'}
+  joaca: {name: {ro: Joaca si skate, en: Play and skate}, color: '#a86cff'}
+  mancare: {name: {ro: Mancare si sport, en: Food and sports}, color: '#ff8a3d'}
+  lunapark: {name: {ro: Intrare si lunapark, en: Entrance and lunapark}, color: '#ff6a6a'}
+  vest: {name: {ro: Planete si circ, en: Planets and circus}, color: '#8fd13b'}
+  litoral: {name: {ro: Litoral, en: Coast}, color: '#3fc8ff'}
+
+# icon = a name from tools/icons.txt. art = a card picture (docs/MENUS.md) for /warp, area = its group there (no area: not in /warp).
+# point = a /wp point; `at` [x, y, z, yaw] is used while that point doesn't exist.
+# stamp: true puts the place in the passport. A place with nothing to stand on is hidden until it is built.
 
 places:
+  # --- the new quarter south of Hype Play
+  foodboulevard:
+    {icon: food, color: '#ffc21f', area: nou, art: burger, at: [24.5, 80, 304.5, 90], name: {ro: Bulevardul gustului, en: Taste Boulevard},
+     about: {ro: "Zece restaurante in jurul fantanii. Comanzi la ecran, te servesc la masa.", en: "Ten restaurants around a fountain. Order on the screen, eat at your table."}}
+  shop:
+    {icon: pass, color: '#ff5fb0', area: nou, art: tshirt, at: [137.5, 80, 240.5, 0], name: {ro: NEBUNIRU Shop, en: NEBUNIRU Shop},
+     about: {ro: "Sepci, hanorace si roata cu premii. Platesti cu puncte, nu cu bani.", en: "Caps, hoodies and the prize wheel. You pay with points, not money."}}
+  gamescorner:
+    {icon: games, color: '#b65cff', area: nou, art: arcade, at: [176.5, 80, 244.5, 0], name: {ro: Coltul de jocuri, en: Games Corner},
+     about: {ro: "Aparate, ciocane si cartite. Fiecare joc da puncte.", en: "Machines, hammers and moles. Every game pays points."}}
+  zipline:
+    {icon: spring, color: '#43e0ff', area: nou, art: zipline, at: [212.5, 80, 244.5, 0], name: {ro: Turnul cu tiroliene, en: Zipline Tower},
+     about: {ro: "Urci pe scari, cobori prin aer.", en: "Up by the stairs, down by the air."}}
+  brandplaza:
+    {icon: mega, color: '#ff8a3d', area: nou, art: brands, at: [160.5, 80, 336.5, -90], name: {ro: Piata brandurilor, en: Brand Plaza},
+     about: {ro: "Zece pavilioane cu jocuri si surprize. Niciun brand nu e chiar cel pe care il stii.", en: "Ten pavilions with games and surprises. No brand is quite the one you know."}}
+  # --- the resort
   entrance:
-    {icon: gate, color: '#ff7ac0', point: entrance, at: [-299.5, 80, -245.5, 90], stamp: true, name: {ro: Intrarea, en: Entrance},
+    {icon: gate, color: '#ff7ac0', area: lunapark, art: gate, point: entrance, at: [-299.5, 80, -245.5, 90], stamp: true, name: {ro: Intrarea, en: Entrance},
      about: {ro: "Aici intri om normal. Cum iesi e treaba ta.", en: "You walk in normal. How you walk out is up to you."}}
   arena:
-    {icon: stage, color: '#ff5fb0', point: arena, at: [-13.5, 80, 34.5, 0], stamp: true, name: {ro: Arena A, en: Arena A},
-     about: {ro: "Scena mare: „Plaja, te rog!”. Ecrane uriase, nisip in pantofi.", en: "The big one: \"Plaja, te rog!\". Huge screens, sand in your shoes."}}
+    {icon: stage, color: '#ff5fb0', area: scene, art: stage, point: arena, at: [-13.5, 80, 34.5, 0], stamp: true, name: {ro: Arena A, en: Arena A},
+     about: {ro: "Scena mare. Ecrane uriase, lumini si nisip in pantofi.", en: "The big one. Huge screens, lights and sand in your shoes."}}
   centralstage:
-    {icon: star, color: '#f5b014', point: centralstage, at: [165.5, 80, -149.5, 218], stamp: true, name: {ro: Scena Centrala, en: Central Stage},
+    {icon: star, color: '#f5b014', area: scene, art: speakers, point: centralstage, at: [165.5, 80, -149.5, 218], stamp: true, name: {ro: Scena Centrala, en: Central Stage},
      about: {ro: "Scena B, la doi pasi de plaja. Incalzirea de seara incepe aici.", en: "Stage B, two steps from the beach. The evening warm-up starts here."}}
   spacetheatre:
-    {icon: dome, color: '#43e0ff', point: spacetheatre, at: [74.5, 80, -19.5, 180], stamp: true, name: {ro: Space Theatre, en: Space Theatre},
+    {icon: dome, color: '#43e0ff', area: scene, art: dome, point: spacetheatre, at: [74.5, 80, -19.5, 180], stamp: true, name: {ro: Space Theatre, en: Space Theatre},
      about: {ro: "Cupola cu proiectii. Te intinzi pe jos si pleci in spatiu.", en: "The projection dome. Lie down on the floor and leave for space."}}
   foodcourt:
-    {icon: food, color: '#ff8a3d', point: foodcourt, at: [-29.5, 80, -177.5, 180], stamp: true, name: {ro: Food Corner, en: Food Corner},
+    {icon: food, color: '#ff8a3d', area: mancare, art: stall, point: foodcourt, at: [-29.5, 80, -177.5, 180], stamp: true, name: {ro: Food Corner, en: Food Corner},
      about: {ro: "Strada cu tarabe. Miroase a mici de la 100 de blocuri.", en: "The stall street. You can smell the grill from 100 blocks away."}}
   crescent:
-    {icon: sun, color: '#ffd05a', point: crescent, at: [8.5, 80, -99.5, 180], stamp: true, name: {ro: Semiluna, en: The Crescent},
+    {icon: sun, color: '#ffd05a', area: mancare, art: icecream, point: crescent, at: [8.5, 80, -99.5, 180], stamp: true, name: {ro: Semiluna, en: The Crescent},
      about: {ro: "Doua randuri de tarabe in arc, langa parc. Desert si umbra.", en: "Two curved rows of stalls by the park. Dessert and shade."}}
   beergarden:
-    {icon: beer, color: '#f5c542', point: beergarden, at: [-225.5, 80, -144.5, 90], stamp: true, name: {ro: Beraria, en: Beer Garden},
+    {icon: beer, color: '#f5c542', area: vest, art: beer, point: beergarden, at: [-225.5, 80, -144.5, 90], stamp: true, name: {ro: Beraria, en: Beer Garden},
      about: {ro: "Acoperis de stuf, mese lungi, lumini calde.", en: "Reed roof, long tables, warm lights."}}
   lunapark:
-    {icon: wheel, color: '#e8484f', point: lunapark, at: [-159.5, 80, -211.5, 180], stamp: true, name: {ro: Lunapark, en: Lunapark},
+    {icon: wheel, color: '#e8484f', area: lunapark, art: ticket, point: lunapark, at: [-159.5, 80, -211.5, 180], stamp: true, name: {ro: Lunapark, en: Lunapark},
      about: {ro: "Roata de 40 m, montagne russe, carusel si masinute.", en: "A 40 m wheel, a coaster, a carousel and bumper cars."}}
   hypeplay:
-    {icon: games, color: '#b65cff', point: hypeplay, at: [98.5, 80, 32.5, 0], stamp: true, name: {ro: Hype Play, en: Hype Play},
+    {icon: games, color: '#b65cff', area: joaca, art: prizes, point: hypeplay, at: [98.5, 80, 32.5, 0], stamp: true, name: {ro: Hype Play, en: Hype Play},
      about: {ro: "Zona de joaca: disco, sah urias, labirint, trambuline.", en: "The play zone: disco, giant chess, a maze, trampolines."}}
   planets:
-    {icon: planet, color: '#d67cff', point: planets, at: [-204.5, 80, -65.5, 0], stamp: true, name: {ro: Planetele, en: The Planets},
+    {icon: planet, color: '#d67cff', area: vest, art: planet, point: planets, at: [-204.5, 80, -65.5, 0], stamp: true, name: {ro: Planetele, en: The Planets},
      about: {ro: "Zece planete uriase pe iarba. Da, si aia cu ochelari.", en: "Ten giant planets on the grass. Yes, even the one with shades."}}
   sports:
-    {icon: ball, color: '#7fd13b', point: sports, at: [-97.5, 80, -143.5, 0], stamp: true, name: {ro: Terenurile, en: Sports Courts},
+    {icon: ball, color: '#7fd13b', area: mancare, art: sports, point: sports, at: [-97.5, 80, -143.5, 0], stamp: true, name: {ro: Terenurile, en: Sports Courts},
      about: {ro: "Baschet, padel si patinoarul pe role.", en: "Basketball, padel and the roller rink."}}
   beach:
-    {icon: wave, color: '#4fc3ff', point: beach, at: [280.5, 80, 0.5, -90], stamp: true, name: {ro: Plaja, en: The Beach},
+    {icon: wave, color: '#4fc3ff', area: litoral, art: beach, point: beach, at: [280.5, 80, 0.5, -90], stamp: true, name: {ro: Plaja, en: The Beach},
      about: {ro: "Nisip, dune si o epava in larg. Crema de soare e la tine.", en: "Sand, dunes and a shipwreck offshore. Bring your own sunscreen."}}
+  bigtop:
+    {icon: star, color: '#ff8ac4', area: vest, art: bigtop, at: [-257.5, 80, 160.5, 180], name: {ro: Circul, en: Big Top},
+     about: {ro: "Cortul cu dungi. Intri spectator, iesi acrobat.", en: "The striped tent. You go in to watch and come out an acrobat."}}
   # --- attractions inside the zones
   disco:
-    {icon: phones, color: '#ff5fb0', at: [78.5, 80, 66.5, 0], name: {ro: Silent Disco, en: Silent Disco},
+    {icon: phones, color: '#ff5fb0', area: joaca, art: disco, at: [78.5, 80, 66.5, 0], name: {ro: Silent Disco, en: Silent Disco},
      about: {ro: "Pune-ti castile si alege-ti canalul. Trei DJ, o singura petrecere.", en: "Headphones on, pick your channel. Three DJs, one party."}}
   chess:
-    {icon: chess, color: '#ffffff', at: [102.5, 80, 69.5, 0], name: {ro: Sah gigant, en: Giant Chess},
+    {icon: chess, color: '#ffffff', area: joaca, art: chess, at: [102.5, 80, 69.5, 0], name: {ro: Sah gigant, en: Giant Chess},
      about: {ro: "Piese cat tine de mari. Fiecare mutare se face cu tot corpul.", en: "Pieces as tall as you. Every move takes your whole body."}}
   maze:
-    {icon: maze, color: '#5ea818', at: [57.5, 80, 101.5, -90], name: {ro: Labirintul, en: The Maze},
+    {icon: maze, color: '#5ea818', area: joaca, art: maze, at: [57.5, 80, 101.5, -90], name: {ro: Labirintul, en: The Maze},
      about: {ro: "Intri din vest, iesi prin est. Teoretic.", en: "Enter from the west, leave from the east. In theory."}}
   trampolines:
-    {icon: spring, color: '#43e0ff', at: [99.5, 80, 31.5, 0], name: {ro: Trambuline, en: Trampolines},
+    {icon: spring, color: '#43e0ff', art: trampoline, at: [99.5, 80, 31.5, 0], name: {ro: Trambuline, en: Trampolines},
      about: {ro: "Sari cat te tin genunchii.", en: "Bounce until your knees complain."}}
   selfie:
-    {icon: camera, color: '#ff9fd0', at: [120.5, 80, 108.5, 0], name: {ro: Zid de selfie, en: Selfie Wall},
+    {icon: camera, color: '#ff9fd0', art: photo, at: [120.5, 80, 108.5, 0], name: {ro: Zid de selfie, en: Selfie Wall},
      about: {ro: "Tu si mascota. F2 pentru poza.", en: "You and the mascot. Press F2 for the photo."}}
   skatebowl:
-    {icon: skate, color: '#b8bcc8', at: [128.5, 80, 126.5, 0], name: {ro: Skate Bowl, en: Skate Bowl},
-     about: {ro: "Bolul de beton de la capatul zonei.", en: "The concrete bowl at the far end of the zone."}}
+    {icon: skate, color: '#b8bcc8', area: joaca, art: skate, at: [110.5, 80, 143.5, -90], name: {ro: Skatepark, en: Skatepark},
+     about: {ro: "Bol, half-pipe si mega rampa. Casca e la tine.", en: "A bowl, a half-pipe and the mega ramp. Bring your own helmet."}}
   ferriswheel:
-    {icon: wheel, color: '#ffe14f', at: [-159.5, 80, -224.5, 180], name: {ro: Roata panoramica, en: Ferris Wheel},
+    {icon: wheel, color: '#ffe14f', area: lunapark, art: wheel, at: [-159.5, 80, -224.5, 180], name: {ro: Roata panoramica, en: Ferris Wheel},
      about: {ro: "20 de gondole si toata plaja la picioare.", en: "20 gondolas and the whole beach at your feet."}}
   coaster:
-    {icon: coaster, color: '#ff4f4f', at: [-196.5, 80, -241.5, 180], name: {ro: Roller Coaster, en: Roller Coaster},
+    {icon: coaster, color: '#ff4f4f', area: lunapark, art: coaster, at: [-196.5, 80, -241.5, 180], name: {ro: Roller Coaster, en: Roller Coaster},
      about: {ro: "Loopinguri, viteza si cea mai buna priveliste peste plaja.", en: "Loops, speed and the best view over the beach."}}
 
 # Guided tour, in order. Each stop teleports the player, then explains the place.
@@ -70,10 +104,11 @@ tour: [entrance, lunapark, foodcourt, spacetheatre, hypeplay, arena, beach]
 
 # "What do I eat?" picks one at random.
 foods:
-  - {place: foodcourt, name: {ro: "Saorma cu de toate", en: "Shawarma with everything"}, quip: {ro: "„Cu de toate” e un stil de viata.", en: "\"With everything\" is a lifestyle."}}
+  - {place: foodboulevard, name: {ro: "Burger cu de toate", en: "Burger with everything"}, quip: {ro: "Il tii cu doua maini si cu incredere.", en: "Hold it with both hands and some faith."}}
+  - {place: foodcourt, name: {ro: "Saorma cu de toate", en: "Shawarma with everything"}, quip: {ro: "\"Cu de toate\" e un stil de viata.", en: "\"With everything\" is a lifestyle."}}
   - {place: foodcourt, name: {ro: "Mici cu mustar", en: "Mici with mustard"}, quip: {ro: "Zece. Nimeni nu ia trei.", en: "Ten of them. Nobody orders three."}}
   - {place: foodcourt, name: {ro: "Langos cu branza si smantana", en: "Langos with cheese and sour cream"}, quip: {ro: "Tine de cald si de foame, pana maine.", en: "Keeps you full until tomorrow."}}
-  - {place: crescent, name: {ro: "Kürtős cu scortisoara", en: "Cinnamon kürtős"}, quip: {ro: "Se desface ca planurile tale de seara.", en: "Unravels like your plans for tonight."}}
+  - {place: crescent, name: {ro: "Kurtos cu scortisoara", en: "Cinnamon kurtos"}, quip: {ro: "Se desface ca planurile tale de seara.", en: "Unravels like your plans for tonight."}}
   - {place: crescent, name: {ro: "Clatite cu ciocolata", en: "Chocolate pancakes"}, quip: {ro: "Doua. Una e degustare.", en: "Two. One is just a tasting."}}
   - {place: crescent, name: {ro: "Gelato de pepene", en: "Watermelon gelato"}, quip: {ro: "Asortat cu logo-ul de pe plaja.", en: "Matches the logo on the beach."}}
   - {place: foodcourt, name: {ro: "Porumb fiert", en: "Boiled corn"}, quip: {ro: "Clasicul litoralului. Cu sare, normal.", en: "The seaside classic. Salted, obviously."}}

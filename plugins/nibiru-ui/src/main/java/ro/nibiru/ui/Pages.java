@@ -24,8 +24,8 @@ final class Pages {
             WHITE = NamedTextColor.WHITE, GRAY = NamedTextColor.GRAY;
     private static final int LEFT = 20, TOP = 18, FOOT = 244, FRONT = 399, ROWS = 10;
 
-    private static final Map<String, String> CARD_ART = Map.of("open/programme", "sprite.card_programme", "open/map", "card_map",
-            "open/passport", "card_passport", "open/games", "sprite.card_games", "open/food", "sprite.card_food", "tour/0", "sprite.card_tour");
+    private static final Map<String, String> CARD_ART = Map.of("open/warp", "card_warp", "open/programme", "sprite.card_programme", "open/map", "card_map",
+            "open/passport", "card_passport", "open/games", "sprite.card_games", "open/food", "sprite.card_food");
     private static final Map<String, String> PAGE_ART = Map.of("games", "cabinet", "food", "stall", "help", "arrows", "roulette", "stall",
             "manage", "speakers", "settings", "lounger", "programme", "dj", "passport", "nebun");
     private static final Map<String, String> PLACE_ART = Map.ofEntries(Map.entry("entrance", "gate_s"), Map.entry("lunapark", "wheel_s"),
@@ -68,7 +68,10 @@ final class Pages {
             }
             case "passport" -> passport(p, s, v);
             case "settings" -> settings(p, s, v);
-            default -> simple(p, s, v);
+            default -> {
+                if (s.id().startsWith("warp")) warp(p, s, v);
+                else simple(p, s, v);
+            }
         }
         return cursor(p);
     }
@@ -264,12 +267,7 @@ final class Pages {
         Mode look = c.enabled() ? Mode.PLAIN : Mode.GRAY;
         p.draw("card.small.normal", x, y, 70, look, 0, WHITE);
         if (c.enabled()) p.draw("card.small.hover", x, y, 72, Mode.HOVER, 0, WHITE);
-        Cards.Art art = cards.get(c.art());
-        if (art != null) {
-            p.art(art, x + (CARD - art.width()) / 2, y + 5 + (Cards.SIZE - art.height()) / 2, 80, look);
-        } else {
-            p.glyph(glyphs.icon(glyphs.has("icon." + c.art()) ? c.art() : "star"), 11, 9, x + 20, y + 7, 80, 4, look);
-        }
+        picture(p, c.art(), x + CARD / 2, y + 5, look);
         int badge = Math.min(text.fit(c.badge(), CARD - 12).width(), CARD - 12);
         if (badge > 0) {
             int left = x + (CARD - badge) / 2 - 3;
@@ -281,6 +279,13 @@ final class Pages {
         Component words = c.text().colorIfAbsent(WHITE);
         if (p.tooLong(c.title(), CARD - 8)) words = Component.text().append(c.title().colorIfAbsent(GOLD), Component.text(": ", GRAY), words).build();
         p.zone(x, y, CARD, CARD, click, words);
+    }
+
+    /** A card picture, or an icon four times bigger, in a square of 48 with the middle of its top edge at x, y. */
+    private void picture(Sheet p, String name, int x, int y, Mode look) {
+        Cards.Art art = cards.get(name);
+        if (art != null) p.art(art, x - art.width() / 2, y + (Cards.SIZE - art.height()) / 2, 80, look);
+        else p.glyph(glyphs.icon(glyphs.has("icon." + name) ? name : "star"), 11, 9, x - 22, y + 2, 80, 4, look);
     }
 
     /** The same page as a window of the game, for players without the pack. All cards at once: these windows scroll. */
@@ -301,6 +306,75 @@ final class Pages {
         return new Screen(page.id(), page.title(), body, List.of(), buttons, 2, exit);
     }
 
+    // ------------------------------------------------------------------ warp
+
+    private static final int TILE = 56, BAND = 77, BANDS = 3, BANDS_TOP = 38, MOST = 8;
+
+    /** One neighbourhood, or a part of one with more than {@link #MOST} places: a coloured frame with a tile for every place. */
+    private record Block(Festival.Area area, List<Place> places) {
+        int width() {
+            return places.size() * TILE + 6;
+        }
+    }
+
+    /** Fills rows from left to right in the order of the file, so a new place or neighbourhood needs no layout work. */
+    private static List<List<Block>> rows(List<Festival.Area> areas) {
+        List<List<Block>> rows = new ArrayList<>();
+        int free = 0;
+        for (Festival.Area a : areas) {
+            for (int from = 0; from < a.places().size(); from += MOST) {
+                Block b = new Block(a, a.places().subList(from, Math.min(from + MOST, a.places().size())));
+                if (b.width() > free) {
+                    rows.add(new ArrayList<>());
+                    free = Sheet.WIDTH - 4;
+                }
+                rows.getLast().add(b);
+                free -= b.width() + 4;
+            }
+        }
+        return rows;
+    }
+
+    private void warp(Sheet p, Screen s, Viewer v) {
+        sunrise(p, 240);
+        List<List<Block>> all = rows(screens.destinations());
+        int parts = Math.max(1, (all.size() + BANDS - 1) / BANDS), part = s.id().equals("warp") ? 0 : Math.min(Integer.parseInt(s.id().substring(5)), parts) - 1;
+        part = Math.max(0, part);
+        p.button("key", "normal", 8, 8, 70, glyphs.icon("back"), s.exit().action(), s.exit().label());
+        p.draw("panel.warp", 34, 4, 40);
+        p.headline(p.withoutIcons(s.title()), 43, 11, 60, 150);
+        // Nothing under the mouse: what this page is. On a tile: what is there.
+        p.hintArea = new Zone(200, 9, parts > 1 ? 214 : 264, 20, null, say(v, "warp.tip"));
+        p.hintRows = 2;
+        if (parts > 1) {
+            p.button("key", "normal", 422, 7, 70, glyphs.icon("left"), Action.of(Verb.OPEN, "warp-" + (part == 0 ? parts : part)), null);
+            p.button("key", "normal", 447, 7, 70, glyphs.icon("right"), Action.of(Verb.OPEN, "warp-" + (part + 1 == parts ? 1 : part + 2)), null);
+        }
+        List<List<Block>> shown = all.subList(Math.min(all.size(), part * BANDS), Math.min(all.size(), (part + 1) * BANDS));
+        int y = BANDS_TOP + (BANDS - shown.size()) * BAND / 2;
+        for (List<Block> row : shown) {
+            int x = (Sheet.WIDTH - row.stream().mapToInt(b -> b.width() + 4).sum() + 4) / 2;
+            for (Block b : row) {
+                TextColor color = b.area.color();
+                p.fill(x, y, b.width(), BAND - 3, 40, color).fill(x + 1, y + 1, b.width() - 2, BAND - 5, 41, TextColor.lerp(.72f, color, NIGHT));
+                p.line(Lang.parse(b.area.name().in(v.romanian())).colorIfAbsent(color), x + 5, y + 2, 60, b.width() - 8);
+                for (int i = 0; i < b.places.size(); i++) tile(p, b.places.get(i), x + 3 + i * TILE, y + 11, color, v);
+                x += b.width() + 4;
+            }
+            y += BAND;
+        }
+    }
+
+    private void tile(Sheet p, Place place, int x, int y, TextColor color, Viewer v) {
+        p.draw("tile", x, y, 70, Mode.PLAIN, 0, color).draw("tile.hover", x, y, 72, Mode.HOVER, 0, WHITE);
+        picture(p, place.art(), x + TILE / 2, y, Mode.PLAIN);
+        Component name = text.plain(screens.name(place, v)).color(WHITE);
+        boolean two = text.wrap(name, TILE - 4).size() > 1;
+        p.writeCentered(name, x + TILE / 2, y + (two ? 42 : 47), 90, TILE - 4, 1);
+        p.zone(x, y, TILE, 62, Action.of(Verb.GO, place.id()), Component.text().append(screens.name(place, v), Component.text(": ", GRAY),
+                Lang.parse(place.about().in(v.romanian())).colorIfAbsent(WHITE)).build());
+    }
+
     // ------------------------------------------------------------------ map, programme, passport, settings
 
     private void map(Sheet p, Screen s, Viewer v) {
@@ -310,6 +384,7 @@ final class Pages {
         p.headline(p.withoutIcons(s.title()), mapX + 9, 7, 60, 218);
         p.draw("site", mapX, mapY, 40);
         for (Place place : festival.places().values()) {
+            if (!screens.built(place.id()) || !glyphs.onMap(place.x(), place.z())) continue;     // the new quarter is south of the picture
             int[] at = glyphs.onMap(place.x(), place.z(), 300, 203);
             int x = mapX + 3 + at[0] - 4, y = mapY + 3 + at[1] - 9;
             int z = 60 + at[1] / 8;                 // pins further south overlap the ones behind them

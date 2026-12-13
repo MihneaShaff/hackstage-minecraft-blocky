@@ -59,7 +59,7 @@ final class Canvas implements Listener {
 
     private static final float REACH_YAW = 24f, REACH_PITCH = 13.5f, SLACK = 1.5f;
     private static final double EYE = 1.62, SEAT = 0.6;
-    private static final int SPARE = 140;       // new displays need a client tick to show up, so most are made up front
+    private static final int SPARE = 160;       // new displays need a client tick to show up, so most are made up front
     private static final double NAMES = 64;     // how far the game shows names
     private static final String HANDLER = "nibiru_canvas";
 

@@ -211,6 +211,18 @@ def logo(scale_word):
     return im
 
 
+def tile(look):
+    """A destination. The normal one is grey, because the colour of the neighbourhood tints it."""
+    w, h, im = 56, 62, new(56, 62)
+    d = ImageDraw.Draw(im)
+    body, shine, foot, low = ("#8a8a8a", "#ffffff", "#4a4a4a", "#2a2a2a") if look == "normal" else ("#8f3fd0", SUN, BERRY, "#7a1458")
+    d.rectangle((1, 0, w - 2, h - 2), fill=rgb(INK if look == "normal" else GOLD)); d.rectangle((2, 1, w - 3, h - 3), fill=rgb(body))
+    for y in range(1, 42, 2): d.rectangle((2, y, w - 3, y + 1), fill=mix(body, "#c8c8c8" if look == "normal" else "#c86ae0", y / 42))
+    d.rectangle((2, 42, w - 3, h - 4), fill=rgb(foot)); d.line((2, h - 3, w - 3, h - 3), fill=rgb(low)); d.line((2, 1, w - 3, 1), fill=rgb(shine))
+    for x, y in ((1, 0), (w - 2, 0), (1, h - 2), (w - 2, h - 2)): im.putpixel((x, y), (0, 0, 0, 0))
+    return im
+
+
 def slot(w, h, look):
     im = new(w, h, INK)
     d = ImageDraw.Draw(im)
@@ -309,9 +321,9 @@ def everything(wordmark):
     art = {"sky": sunrise(), "sun": sun(), "glitter": glitter(), "cloud0": cloud(3, 96, 26), "cloud1": cloud(8, 72, 22), "cloud2": cloud(15, 120, 30), "sea": sea(),
            "cursor": cursor(), "logo": logo(wordmark), "pixel": new(1, 1, WHITE), "site": site(300, 203),
            "you": you(), "pin": pin("normal"), "pin.hover": pin("hover"), "toggle.on": toggle(True), "toggle.off": toggle(False),
-           "card_map": map_card(), "card_passport": pass_card()}
+           "tile": tile("normal"), "tile.hover": tile("hover"), "card_warp": Image.open(ART / "cards/arrows.png").convert("RGBA"), "card_map": map_card(), "card_passport": pass_card()}
     for name, size in {"page": (440, 222), "side": (124, 206), "tag": (248, 22), "note": (214, 78),
-                       "head": (326, 50), "coin": (98, 22), "part": (50, 22), "keys": (140, 20), "greet": (222, 38), "name": (236, 24)}.items():
+                       "head": (326, 50), "coin": (98, 22), "part": (50, 22), "keys": (140, 20), "greet": (222, 38), "name": (236, 24), "warp": (438, 30)}.items():
         art[f"panel.{name}"] = panel(*size, head=24 if name == "page" else 0)
     for name, (w, h) in {"big": (200, 26), "mid": (134, 22), "small": (100, 22), "row": (248, 20), "wide": (248, 22), "chip": (60, 20), "five": (88, 22), "key": (22, 22), "back": (25, 50)}.items():
         looks = ("row", "hover") if name == "row" else ("normal", "main", "hover")

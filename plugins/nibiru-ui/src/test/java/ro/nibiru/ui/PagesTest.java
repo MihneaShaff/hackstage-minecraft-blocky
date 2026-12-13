@@ -38,7 +38,7 @@ class PagesTest {
     void everyPageStaysOnTheCanvasAndCanBeLeft() throws Exception {
         Festival f = Festival.load(yaml("festival.yml"), yaml("menus.yml"), glyphs);
         Lang lang = new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml"));
-        Screens screens = new Screens(f, new Schedule(f.shows().values(), ZONE), lang, glyphs, ZONE);
+        Screens screens = new Screens(f, new Schedule(f.shows().values(), ZONE), lang, glyphs, ZONE, p -> true);
         Pages pages = new Pages(f, lang, glyphs, screens, cards());
         Viewer v = new Viewer("Tester1", true, true, true, 40, -70, Set.of("arena"), Set.of(), Viewer.Settings.DEFAULT, EVENING);
         int built = 0;
@@ -46,7 +46,7 @@ class PagesTest {
             if (!Pages.fits(s)) continue;
             Sheet p = pages.page(s, v);
             built++;
-            assertTrue(p.items.size() <= 130, s.id() + " has " + p.items.size() + " pieces");
+            assertTrue(p.items.size() <= 155, s.id() + " has " + p.items.size() + " pieces");
             assertTrue(p.zones.stream().anyMatch(z -> s.exit().action().equals(z.action())), s.id() + " has no way out");
             for (Screen.Button b : s.buttons()) {
                 // Stamps and pins replace the plain place buttons of the dialog.
@@ -69,6 +69,59 @@ class PagesTest {
         return cards;
     }
 
+    private static Viewer ana() {
+        return new Viewer("Ana", true, true, false, 0, 0, Set.of(), Set.of(), Viewer.Settings.DEFAULT, EVENING);
+    }
+
+    @Test
+    void theWarpPageGroupsWhatIsBuiltAndGrows() throws Exception {
+        Lang lang = new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml"));
+        YamlConfiguration file = yaml("festival.yml");
+        Set<String> listed = new HashSet<>();
+        for (String id : file.getConfigurationSection("places").getKeys(false)) {
+            assertNotNull(cards().get(file.getString("places." + id + ".art")), id + " has no picture");
+            if (file.contains("places." + id + ".area")) listed.add(id);
+        }
+        assertTrue(listed.size() >= 20);
+        // Everything on one page; then only the old places; then so many that it takes three pages.
+        assertEquals(List.of(listed), warps(file, lang, Set.of()));
+        Set<String> later = Set.of("foodboulevard", "shop", "gamescorner", "zipline", "brandplaza");
+        Set<String> now = new HashSet<>(listed);
+        now.removeAll(later);
+        assertEquals(List.of(now), warps(file, lang, later));
+        for (int i = 0; i < 40; i++) file.createSection("places.extra" + i, file.getConfigurationSection("places.beach").getValues(true));
+        List<Set<String>> parts = warps(file, lang, Set.of());
+        assertEquals(3, parts.size());
+        assertEquals(listed.size() + 40, parts.stream().mapToInt(Set::size).sum());
+        // A file from an older version: no areas, everything in one group.
+        file = yaml("festival.yml");
+        file.set("areas", null);
+        assertEquals(26, warps(file, lang, Set.of()).stream().mapToInt(Set::size).sum());
+    }
+
+    private List<Set<String>> warps(YamlConfiguration file, Lang lang, Set<String> unbuilt) throws Exception {
+        Festival f = Festival.load(file, yaml("menus.yml"), glyphs);
+        Screens screens = new Screens(f, new Schedule(f.shows().values(), ZONE), lang, glyphs, ZONE, p -> !unbuilt.contains(p.id()));
+        Pages pages = new Pages(f, lang, glyphs, screens, cards());
+        List<Set<String>> parts = new ArrayList<>();
+        Action next = Action.of(Action.Verb.OPEN, "warp");
+        do {
+            Sheet s = pages.page(screens.open(next.arg(), ana()).orElseThrow(), ana());
+            assertTrue(s.items.size() <= 155, s.items.size() + " pieces");
+            Set<String> found = new HashSet<>();
+            for (Sheet.Zone z : s.zones) {
+                assertSame(z, s.at(z.x(), z.y()));
+                assertSame(z, s.at(z.x() + z.w() - 1, z.y() + z.h() - 1));
+                assertTrue(z.x() >= 0 && z.y() >= 0 && z.x() + z.w() <= Sheet.WIDTH && z.y() + z.h() <= Sheet.HEIGHT, z.toString());
+                if (z.action().verb() == Action.Verb.GO) assertTrue(found.add(z.action().arg()));
+            }
+            assertTrue(Collections.disjoint(found, unbuilt));
+            parts.add(found);
+            next = s.zones.stream().map(Sheet.Zone::action).filter(a -> a.arg().startsWith("warp-")).reduce((a, b) -> b).orElse(null);
+        } while (next != null && !next.arg().equals("warp-1"));
+        return parts;
+    }
+
     private static MenuCard card(String art, boolean enabled) {
         return new MenuCard(art, Component.text("Un titlu destul de lung"), Component.text("cuvant ".repeat(40)), Component.text("1 250 puncte si inca"), enabled, p -> { });
     }
@@ -77,7 +130,7 @@ class PagesTest {
     void pagesOfOtherModulesFitAnySize() throws Exception {
         Festival f = Festival.load(yaml("festival.yml"), yaml("menus.yml"), glyphs);
         Lang lang = new Lang(yaml("lang/ro.yml"), yaml("lang/en.yml"));
-        Pages pages = new Pages(f, lang, glyphs, new Screens(f, new Schedule(f.shows().values(), ZONE), lang, glyphs, ZONE), cards());
+        Pages pages = new Pages(f, lang, glyphs, new Screens(f, new Schedule(f.shows().values(), ZONE), lang, glyphs, ZONE, p -> true), cards());
         Viewer v = new Viewer("Ana", true, true, false, 0, 0, Set.of(), Set.of(), Viewer.Settings.DEFAULT, EVENING);
         for (int count : new int[]{0, 1, 5, 6, 10, 11, 23}) {
             for (int buttons = 0; buttons <= 5; buttons++) {

@@ -82,8 +82,8 @@ With your own pictures there is nothing to change in NibiruUI, no list and no fo
 the first module, so start yours with the module name (`food_kebab`).
 
 Ready to use: `arcade arrows beach beer bigtop brands burger cabinet cap chess coaster disco dome drink flamingo fries gate gift
-icecream key lounger maze nebun palm parcel photo pizza prizes shaorma skate sports stage stall sunglasses ticket trampoline
-tshirt wheel zipline`. `plugins/nibiru-ui/tools/make_cards.py` draws them, partly from our 3D models.
+icecream key lounger maze nebun palm parcel photo pizza planet prizes shaorma skate speakers sports stage stall sunglasses ticket
+trampoline tshirt wheel zipline`. `plugins/nibiru-ui/tools/make_cards.py` draws them, partly from our 3D models.
 
 ## How it works
 `ModuleMenus` keeps what is open, `Pages.module` lays it out, `Cards` finds the pictures and writes one small font for each
@@ -92,3 +92,8 @@ does nothing. The full-screen part is described in [plugins/nibiru-ui/README.md]
 
 ![One row](img/menus/menu-small.jpg)
 ![Without the pack](img/menus/menu-fallback.jpg)
+
+## Get your building on `/warp`
+Destinations are in `plugins/nibiru-ui/src/main/resources/festival.yml` (`places`, with `area` and `art`), explained in
+[plugins/nibiru-ui/README.md](../plugins/nibiru-ui/README.md#destinations-warp). Send a player there from your own page with
+`player.performCommand("warp shop")`.
