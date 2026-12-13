@@ -6,6 +6,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:48 — A tour of the Roblox concert and hoverboard quest
+- Added a [walkthrough of Hai la Plaja!](roblox/README.md) with 12 screenshots from the concept demo. Follow the player from the waterfront stage to three neon triangles, then see how a single-use code takes the reward from Roblox to the website.
+- The tour separates the recorded gameplay from the proposed resort programme and prizes. The Roblox folder contains the guide and screenshots only.
+
+### 07:45 — README pitch shows the whole resort; companion concept removed
+- The opening line now lists what players actually do: eMagie deliveries, skatepark tricks, ten plaza games, circus stunts, the Ferris wheel, zipline and fair rides, and what points buy (merch, the prize wheel, a turn at the DJ decks in Arena A).
+- Removed the companion browser prototype and the proposed Roblox concepts from the README (the team dropped that idea).
+- The licence now lists Shaff.dev next to Blocky Studios as a contact for permission requests.
 ### 07:42 — Live: circus, points panel top left, skating with clicks, textures before you enter
 - **Circus** on the server: cannon, hammer, trapeze and popcorn, plus 60 small scenes on the beaches.
 - **Top-left panel** for every player: NEBUNIRU logo, your points, players online. It hides while a menu is open.
@@ -13,10 +21,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Textures at login:** the download screen now shows while you connect, before the world appears. Tried on a copy of the server with a test client first.
 - **Arena A:** music between acts, a crowd in front of the stage, "Paza scenei" (500 points to go on stage), 7 light shows.
 - Checks after the restart: 0 errors, 19 TPS, all NPCs and routes in place. Restart took about 2 minutes. Log: [SERVER.md](minecraft/docs/SERVER.md).
-### 07:45 — README pitch shows the whole resort; companion concept removed
-- The opening line now lists what players actually do: eMagie deliveries, skatepark tricks, ten plaza games, circus stunts, the Ferris wheel, zipline and fair rides, and what points buy (merch, the prize wheel, a turn at the DJ decks in Arena A).
-- Removed the companion browser prototype and the proposed Roblox concepts from the README (the team dropped that idea).
-- The licence now lists Shaff.dev next to Blocky Studios as a contact for permission requests.
+### 07:40 — The whole server is in the repo, cleaned of secrets
+- [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.
+- Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.
+- Removed what we no longer need: the third-party promo video of the real festival (28 MB) and the official map picture. The description we wrote from them stays.
+- `online-mode=true` is confirmed on the live server.
 ### 07:30 — The resource pack downloads before you enter the resort (NibiruCore 0.5.3, live since 07:42)
 - Players now get the download screen **while they log in**, before the world appears, the way vanilla servers do it. Nobody walks around the resort without the models, menus and sounds while the download runs.
 - A very slow download (over 2 minutes) lets the player in and finishes in the game. Players who already have the pack aren't sent it a second time.
@@ -29,30 +38,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Players without the texture pack see one simple line at the top instead.
 - Checked in the game on the test server at three screen sizes and with the main menu open: [pictures and details](minecraft/docs/HUD.md). Not yet checked with an older (26.3) game or during the cinematic.
 - Going live needs NibiruEvents 0.8.4, NibiruUI 0.3.2, the new pack files and a pack rebuild.
-### 07:42 — A tour of the Roblox concert and hoverboard quest
-- Added a [walkthrough of Hai la Plaja!](roblox/README.md) with 12 screenshots from the concept demo. Follow the player from the waterfront stage to three neon triangles, then see how a single-use code takes the reward from Roblox to the website.
-- The tour separates the recorded gameplay from the proposed resort programme and prizes. The Roblox folder contains the guide and screenshots only.
+### 07:25 — Repo reorganised: `minecraft/` and `roblox/`
+- Everything for the Minecraft resort (plugins, models, pack, docs, tools, website) is now in [`minecraft/`](minecraft). The new [`roblox/`](roblox) folder is for the Roblox side. The root keeps only the README, this timeline, the license, the AI conversations and the logo.
+- All 3,234 files moved with their history. All links in the docs were rewritten and checked, and all 11 plugins build from the new place. No change on the server.
 
-### 07:40 — The whole server is in the repo, cleaned of secrets
-- [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.
-- Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.
-- Removed what we no longer need: the third-party promo video of the real festival (28 MB) and the official map picture. The description we wrote from them stays.
-- `online-mode=true` is confirmed on the live server.
 ### 07:18 — Skatepark: any click pushes the board, and the controls are on screen (NibiruSkate 0.1.2)
 - While riding, a left or a right click gives a push, like W. Clicking very fast does not go faster than W and gives no points; a click never hits anything, breaks a block or opens a shop while riding.
 - A small panel on the right side of the screen shows the controls (push, turn, ollie, grind, get off, the 60 second run) while someone is on a board, and disappears when they step off. `/skate ui` hides it.
 - Tested on the test server as a normal visitor in adventure mode, with the same WorldGuard rules as the live server. Not on the live server yet: it needs the new jar, the new pack pictures and a restart.
-
-### 07:00 — Arena A comes alive (branch, not live yet)
-- **Music at the main stage.** When no artist and no show is on, the programme's own songs play shuffled for everybody in the arena, from the stage, fading with distance. They stop at once when an artist, a show or a sponsored moment starts.
-- **A real crowd.** About 60 people stand in front of the stage while players are around: packed at the front, fewer at the back, some with light sticks and phones, a few on shoulders. They dance to the music and cheer on the drops, and keep the bridge, the crew lane and the walkways free.
-- **Paza scenei sells the stage.** The NPC in front of the end of the bridge sells a turn on the main stage for 500 points (it was 80). When it is your turn, a click on it puts you on the bridge and you walk up to the stage. Not enough points: it tells you how many are missing. Money back if the turn doesn't happen, as before.
-- **A light show with every turn.** Seven light shows (lasers, moving heads, flames, CO2, confetti, fireworks, screens) follow the beat of the song; each turn gets the next one, none twice before all have run. Two make the sky night for the audience and give it back at the end.
-- Fixed: the sky stayed dark after an organiser stopped a show with `/ne show stop`.
-- Docs: [PROGRAMME.md](docs/PROGRAMME.md#arena-a-between-the-acts), [YOUR-SHOW.md](docs/YOUR-SHOW.md#light-shows). NibiruEvents 0.8.3.
-### 07:25 — Repo reorganised: `minecraft/` and `roblox/`
-- Everything for the Minecraft resort (plugins, models, pack, docs, tools, website) is now in [`minecraft/`](minecraft). The new [`roblox/`](roblox) folder is for the Roblox side. The root keeps only the README, this timeline, the license, the AI conversations and the logo.
-- All 3,234 files moved with their history. All links in the docs were rewritten and checked, and all 11 plugins build from the new place. No change on the server.
 
 ### 07:08 — Talk to people instead of clicking the air, a fair prize wheel, 10 new games, 100 places
 - **At every ride, game and bar there is now a person to talk to.** Right-click Tanti Lili at the carousel, Costel at the drop tower, Roxana at the rink, the zipline staff, the referees, the bartenders and the cooks. The invisible click spots are gone. We checked every ride in the game and moved the five ride operators out of the entrance arches, where the arch was catching the click.
@@ -65,15 +58,17 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Hammer tower** (*Nea Ciocan*), **trapeze** (*Acrobata Lili*) and free **popcorn** (*Porumbita*). Every game starts at a person you can see.
 - **Beaches:** 60 funny scenes (a duck captain, a crab band, a dolphin, a telescope...) that hop and say a line when clicked. `/nebuniru circus check` tested all 60 places on the test copy of the beaches: none needed moving.
 - Tried with a real player on the test server: [cannon](minecraft/docs/img/circus/flight-hoop.jpg), [net](minecraft/docs/img/circus/net.jpg), [hammer](minecraft/docs/img/circus/hammer.jpg), [trapeze](minecraft/docs/img/circus/trapeze.jpg), [duck](minecraft/docs/img/circus/decor-click.jpg). Not on the live server yet. How it works: [CIRCUS.md](minecraft/docs/CIRCUS.md).
+### 07:00 — Arena A comes alive (branch, not live yet)
+- **Music at the main stage.** When no artist and no show is on, the programme's own songs play shuffled for everybody in the arena, from the stage, fading with distance. They stop at once when an artist, a show or a sponsored moment starts.
+- **A real crowd.** About 60 people stand in front of the stage while players are around: packed at the front, fewer at the back, some with light sticks and phones, a few on shoulders. They dance to the music and cheer on the drops, and keep the bridge, the crew lane and the walkways free.
+- **Paza scenei sells the stage.** The NPC in front of the end of the bridge sells a turn on the main stage for 500 points (it was 80). When it is your turn, a click on it puts you on the bridge and you walk up to the stage. Not enough points: it tells you how many are missing. Money back if the turn doesn't happen, as before.
+- **A light show with every turn.** Seven light shows (lasers, moving heads, flames, CO2, confetti, fireworks, screens) follow the beat of the song; each turn gets the next one, none twice before all have run. Two make the sky night for the audience and give it back at the end.
+- Fixed: the sky stayed dark after an organiser stopped a show with `/ne show stop`.
+- Docs: [PROGRAMME.md](docs/PROGRAMME.md#arena-a-between-the-acts), [YOUR-SHOW.md](docs/YOUR-SHOW.md#light-shows). NibiruEvents 0.8.3.
 ### 06:50 — New server list text, icon and corner display on the way
 - The server list will show two lines: "NEBUNIRU » statiunea de pe plaja" and "Roata • Zipline • Skate • Mancare • Scena". It is written on the server and appears at the next restart, together with the new server icon.
 - In the works: the server icon (a pixel picture of the resort) and a display in the top-left corner with NEBUNIRU, your points and how many players are online.
 
-### 06:09 — A person at every action, no more clicking the air
-- Every ride except the Ferris wheel (you board it by standing in its zone) now has an attendant at its entrance: right-click **Tanti Lili Calut** at the carousel, **Costel Gravitatie** at the drop tower ("Centura pusa? Hai sus!"), **Roxana Rotila** at the roller rink, and so on. A closed ride: the attendant tells you.
-- Attendants on the three zipline decks, stall keepers at the balloon gallery and the bell hammer, a referee at football and basketball, **Nea Rege** at the giant chess and **Pusa Premiu** at the Hype Play prize desk.
-- People who were already there now do the job: the brand promoters start their stand's game, the bartenders at VIP and the Beraria open the menu, the Food Corner cooks, the food street staff and Bogdan at the skate shop.
-- Chairs, tables, kiosks, game machines and the zipline harness stay clickable as before. [Full list and install steps](minecraft/docs/ZONE-LIFE.md#operators-npcs-that-do-the-action). Not on the live server yet.
 ### 06:49 — NEBUNIRU server icon ready, not on the server yet
 - We chose the sunglasses-wearing planet from the resort entrance and Ferris wheel. [See how it looks in the multiplayer list](minecraft/server/icon/serverlist-mock.png) or [compare the three designs](minecraft/server/icon/README.md).
 
@@ -88,6 +83,14 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Every spin gives something:** a ticket code from -10% to -99%, 500 points back, a piece of merch, or "Inca o data", which now really means one more spin, free.
 - **Talk to the wheel's host**, the NPC next to the wheel, to spin. The host announces every spin to the people around.
 - Same name and colour for each prize on the wheel, the menu, the chat and in /inventar. [Odds and details](minecraft/docs/SHOP.md).
+
+### 06:29 — Every pavilion of the brand plaza has a game (ready, not on the server yet)
+- **Ten one-minute games**, one per pavilion, for 1 to 8 players: jump into Bulbuc bubbles, step the Transilvampira vault code (backwards when the fangs come), sort eMagie parcels without breaking the glass ones, throw Ladita fruit into a sliding crate, freeze for the OPA! flash, carry the AloLO signal across the floor, run the Talpici lace, drive VinAcu passengers through traffic, race to Puf's parasols, find IncaUnu's missing film picture.
+- **Every round starts at the host** behind the counter: click them, then step on the court during the 8-second countdown. Each game has its own host with funny lines.
+- Notes that climb with every good move, the score and the time on the pavilion's LED wall, and a big ending when the team reaches the goal (bubbles, coins, confetti, the brand's prop rising over the court).
+- Points like the other games: up to 10 a round, twice a day per game, plus the best scores of the day in `/nebuniru plaza`.
+- Nothing changes in the world: everything is light, objects and particles that disappear after the round.
+- **Tested** by 45 automatic checks of the rules. **Not tried in the game client yet**: both test slots were busy for 30 minutes. [How each game plays](minecraft/docs/PLAZA-GAMES.md) · [the LED wall](minecraft/docs/img/plaza/boards.png)
 
 ### 06:23 — The player journey in NEBUNIRU
 - Updated the [pitch](README.md) to show how an eMagie delivery earns points for a performance at Arena A. Booth 039 identifies our team’s location at Hackstage.
@@ -104,6 +107,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Courier:** the trail goes around benches and kerbs, and an upper floor no longer counts as being on the trail. **Food:** take-away is asked from a waiter; there is no invisible click spot at the pass any more.
 - Restart of about 2 minutes. Everything checked after it: no errors, 42 of 42 courier addresses, no old words or diacritics anywhere in the world. [Deploy log](minecraft/docs/SERVER.md).
 
+### 06:09 — A person at every action, no more clicking the air
+- Every ride except the Ferris wheel (you board it by standing in its zone) now has an attendant at its entrance: right-click **Tanti Lili Calut** at the carousel, **Costel Gravitatie** at the drop tower ("Centura pusa? Hai sus!"), **Roxana Rotila** at the roller rink, and so on. A closed ride: the attendant tells you.
+- Attendants on the three zipline decks, stall keepers at the balloon gallery and the bell hammer, a referee at football and basketball, **Nea Rege** at the giant chess and **Pusa Premiu** at the Hype Play prize desk.
+- People who were already there now do the job: the brand promoters start their stand's game, the bartenders at VIP and the Beraria open the menu, the Food Corner cooks, the food street staff and Bogdan at the skate shop.
+- Chairs, tables, kiosks, game machines and the zipline harness stay clickable as before. [Full list and install steps](minecraft/docs/ZONE-LIFE.md#operators-npcs-that-do-the-action). Not on the live server yet.
 ### 06:09 — Booth 039 submission records and reuse terms
 - Added the [UI and resort conversation](chat-history/2026-12-12-13-event-ui-and-menus.md) with the team's requests, playtests and revisions. Marked private details in both [chat transcripts](chat-history/) with `[REDACTED]`.
 - Linked the [rights notice](license.md) from the pitch and excluded local delivery archives and server backups from Git.
@@ -115,14 +123,6 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - While it runs, the counter shows the real time until the next boarding. With more than 40 players, the rest are first next time.
 - New at the wheel: the operator Nea Volt at a control desk with lamps (green: come in, yellow: boarding, red: running) and a lever, plus a sparking electric cabinet. Click the desk for a joke; admins get "start now" and "emergency stop".
 - Tested in the game on the test server: [zone](minecraft/docs/img/rides/wheel-zone.jpg), [counter](minecraft/docs/img/rides/wheel-counter.jpg), [desk](minecraft/docs/img/rides/wheel-desk.jpg).
-### 06:29 — Every pavilion of the brand plaza has a game (ready, not on the server yet)
-- **Ten one-minute games**, one per pavilion, for 1 to 8 players: jump into Bulbuc bubbles, step the Transilvampira vault code (backwards when the fangs come), sort eMagie parcels without breaking the glass ones, throw Ladita fruit into a sliding crate, freeze for the OPA! flash, carry the AloLO signal across the floor, run the Talpici lace, drive VinAcu passengers through traffic, race to Puf's parasols, find IncaUnu's missing film picture.
-- **Every round starts at the host** behind the counter: click them, then step on the court during the 8-second countdown. Each game has its own host with funny lines.
-- Notes that climb with every good move, the score and the time on the pavilion's LED wall, and a big ending when the team reaches the goal (bubbles, coins, confetti, the brand's prop rising over the court).
-- Points like the other games: up to 10 a round, twice a day per game, plus the best scores of the day in `/nebuniru plaza`.
-- Nothing changes in the world: everything is light, objects and particles that disappear after the round.
-- **Tested** by 45 automatic checks of the rules. **Not tried in the game client yet**: both test slots were busy for 30 minutes. [How each game plays](minecraft/docs/PLAZA-GAMES.md) · [the LED wall](minecraft/docs/img/plaza/boards.png)
-
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns. No server changes.
