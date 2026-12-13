@@ -340,8 +340,8 @@ final class Pages {
     void voucher(Player p, Reward r) {
         List<MenuCard> steps = new ArrayList<>();
         for (int i = 0; i < STEPS.size(); i++) steps.add(card("shop_step" + (i + 1), STEPS.get(i)[0], STEPS.get(i)[1], "", true, null));
-        String state = used(r) ? "<red>Folosit deja.</red>" : expired(r) ? "<red>A expirat.</red>" : "Valabil pana la <white>" + DAY.format(shop.validUntil(r.at()).atZone(shop.zone())) + "</white>, o singura data.";
-        open(p, "inventar-cod", r.code(), "<white>" + Say.safe(r.title()) + "</white>. " + state + "\n<gray>Demo: site-ul de bilete e inventat, codul nu merge inca la casa.",
+        String state = used(r) ? "<red>Folosit deja.</red>" : expired(r) ? "<red>A expirat.</red>" : "Valabil pana la <white>" + DAY.format(shop.validUntil(r.at()).atZone(shop.zone())) + "</white>.";
+        open(p, "inventar-cod", r.code(), "<white>" + Say.safe(r.title()) + "</white>. " + state + "\n<gray>Demo: site-ul e inventat, codul nu merge inca.",
                 steps, List.of(button("<#ffd05a>Copiaza codul", x -> copy(x, r)), button("Inapoi", x -> inventory(x, Reward.Kind.VOUCHER))), x -> inventory(x, Reward.Kind.VOUCHER));
         shop.track("shop.voucher_open", p, java.util.Map.of());
     }

@@ -42,7 +42,7 @@ final class Models {
     boolean turn(String bone, String animation, DoubleSupplier degrees) {
         RenderedBone found = tracker.bone(bone);
         if (found == null) return false;
-        return found.addLocalRotModifier(b -> true, q -> q.rotateZ((float) Math.toRadians(degrees.getAsDouble())))
+        return found.addLocalRotModifier(b -> true, q -> q.rotateZ((float) -Math.toRadians(degrees.getAsDouble())))
                 && tracker.animate(animation, AnimationModifier.builder().type(AnimationIterator.Type.LOOP).build());
     }
 

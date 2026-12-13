@@ -74,7 +74,7 @@ final class Till {
         String title = won.label(), code = null, item = null;
         int back = won.points();
         if (won.discount() > 0) {
-            title = "-" + won.discount() + "% la biletul NEBUNIRU";
+            title = "-" + won.discount() + "% la bilet";
             code = Codes.fresh(random, book::taken);
         } else if (won.merch()) {
             List<Item> fresh = s.items().values().stream().filter(i -> i.wheel() && !book.owns(id, i.id())).toList();
