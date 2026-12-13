@@ -6,10 +6,16 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 03:56 — New menus on the live server
+- **Fixed:** the sky behind the menu no longer jumps when you move the mouse.
+- **New:** a sunrise with small spaceships behind every menu, and `/warp` with 24 destinations in 7 neighbourhoods, the new quarter included.
+- The act at the chessboard is now called *Playboi Cartoane*: without diacritics the old name was a real artist's.
+- The Zipline Tower and the Games Corner are already in `/warp`, but they are built in the next step. Until then you land on grass.
+
 ### 03:50 — The big update is on the live server
 - **Join and look:** the 3D NEBUNIRU gate on both entrances, seven rideable 3D rides in the Lunapark, a beach on every side, the street with 10 restaurants, the shop, the brand plaza, the skatepark, the recoloured map, sunrise and spaceships.
 - Everything that was there is still there. The map is saved from before the update, and each part can be undone by itself.
-- **Not working yet:** ordering food, buying clothes, riding skateboards, the parcel game and the new menus. Those buildings are only scenery until their plugins are tested and installed.
+- **Not working yet:** ordering food, buying clothes, riding skateboards and the parcel game. Those buildings are only scenery until their plugins are tested and installed.
 - Rejoin and accept the new resource pack, otherwise the models look wrong. Pictures: [gate from the beach](docs/img/resort/gate_view.jpg), [Lunapark](docs/img/resort/fairground.jpg).
 
 ### 03:31 — The NEBUNIRU gate model is back
