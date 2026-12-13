@@ -30,3 +30,4 @@ df35c9557b636c51 lang/ro.yml
 d0bc94a2e4ab1d59 lang/en.yml
 1f944b06bfef9dde lang/ro.yml
 0bc155f4ade015be lang/en.yml
+0b1f69293429f3a0 festival.yml

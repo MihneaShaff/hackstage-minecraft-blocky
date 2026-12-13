@@ -122,7 +122,7 @@ shows:
     {start: "10:00", minutes: 45, place: beach, icon: sun, title: {ro: Wiz Cafealifa, en: Wiz Cafealifa},
      about: {ro: "Yoga pe plaja, dar numai dupa a treia cafea.", en: "Beach yoga, but only after the third coffee."}}
   playboi-carti:
-    {start: "12:00", minutes: 60, place: chess, icon: chess, title: {ro: Playboi Carti, en: Playboi Carti},
+    {start: "12:00", minutes: 60, place: chess, icon: chess, title: {ro: Playboi Cartoane, en: Playboi Cartoane},
      about: {ro: "Sah, septica si table. Cartile noi apar maine, sigur.", en: "Chess, cards and backgammon. The new deck drops tomorrow, for sure."}}
   tigaia:
     {start: "14:00", minutes: 45, place: foodcourt, icon: food, title: {ro: Tigaia, en: Tigaia},
