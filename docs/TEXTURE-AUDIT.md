@@ -52,3 +52,12 @@ ballast plate, clearing two noisy swatches.
 
 `ride_trolley`, `venue_juice` and `venue_stack` use the same feet and
 speaker grilles. Their six dense swatches were the last over the limit.
+
+## Boulevard
+
+The second lines on `burger_king_kong_sign`, `dunkin_donkey_sign`, `kmc_sign`
+and `saorma_cosmica_sign` were half as tall as the main names. Both lines
+now use 14-pixel capitals. Replaced six pure white icing pixels per copy
+on the Donkey sign, `dunkin_donkey_menu` and `food_kiosk_dunkin_donkey`.
+The generator read food data and sprites from the food plugin branch
+(`5b9c7c3`) in a temporary directory. The source sprites are unchanged.

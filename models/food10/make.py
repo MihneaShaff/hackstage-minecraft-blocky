@@ -53,7 +53,14 @@ def stamp(im,text,x,y,size,color):
     label(d,x,y,text,size,color)
 
 def sprite(dish):
-    return Image.open(SOURCE/("resourcepack/assets/nibiru/textures/item/food10/"+dish+".png")).convert("RGBA")
+    im = Image.open(SOURCE/("resourcepack/assets/nibiru/textures/item/food10/"+dish+".png")).convert("RGBA")
+    # Keep the icing highlights in the same warm white as the lettering.
+    d = ImageDraw.Draw(im)
+    for y in range(im.height):
+        for x in range(im.width):
+            if im.getpixel((x,y)) == (255,255,255,255):
+                d.point((x,y),PAPER)
+    return im
 
 def brand(key):
     section=data.split("\n  "+key+":\n")[1].split("\n\n")[0]
@@ -72,10 +79,10 @@ def brand(key):
     if len(title)>11:
         top=lines[0] if len(lines)<3 or key=="kmc" else " ".join(lines[:-1])
         bottom=" ".join(lines[1:]) if key=="kmc" else lines[-1]
-        stamp(im,top,100,6,2,PAPER)
+        stamp(im,top,100,5,2,PAPER)
         if key=="dunkin_donkey":
             d.line([(138,6),(138,9),(136,11)],PAPER,2)
-        stamp(im,bottom,100,24,1,GOLD)
+        stamp(im,bottom,100,21,2,GOLD)
     else:
         stamp(im,title.upper(),100,13,2,PAPER)
     face(m,c,im,-86,3,-4,5,"trim")
