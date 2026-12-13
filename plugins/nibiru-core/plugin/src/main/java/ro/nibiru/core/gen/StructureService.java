@@ -68,6 +68,16 @@ final class StructureService {
      * {@code //paste -o}), then pastes without overwriting existing blocks with air.
      */
     static Result paste(Canvas canvas, String name, World world, int x, int y, int z, Player player) throws IOException, WorldEditException {
+        return paste(canvas, name, world, x, y, z, player, false);
+    }
+
+    /** Fixed world plan. Write explicitly requested air and leave all unmentioned positions untouched. */
+    static Result pasteExplicit(Canvas canvas, String name, World world, Player player) throws IOException, WorldEditException {
+        return paste(canvas, name, world, 0, 0, 0, player, true);
+    }
+
+    private static Result paste(Canvas canvas, String name, World world, int x, int y, int z, Player player,
+                                boolean explicit) throws IOException, WorldEditException {
         Clipboard clipboard = toClipboard(canvas);
         File schematic = save(clipboard, name);
         BlockVector3 to = BlockVector3.at(x, y, z);
@@ -88,7 +98,13 @@ final class StructureService {
         var builder = WorldEdit.getInstance().newEditSessionBuilder().world(weWorld);
         if (player != null) builder.actor(BukkitAdapter.adapt(player));
         try (EditSession edit = builder.build()) {
-            Operations.complete(new ClipboardHolder(clipboard).createPaste(edit).to(to).ignoreAirBlocks(true).build());
+            if (explicit) {
+                for (BlockVector3 pos : clipboard.getRegion()) {
+                    if (canvas.has(-pos.x(), pos.y(), -pos.z())) edit.setBlock(pos, clipboard.getBlock(pos));
+                }
+            } else {
+                Operations.complete(new ClipboardHolder(clipboard).createPaste(edit).to(to).ignoreAirBlocks(true).build());
+            }
             if (player != null) {
                 WorldEdit.getInstance().getSessionManager().get(BukkitAdapter.adapt(player)).remember(edit);
             }

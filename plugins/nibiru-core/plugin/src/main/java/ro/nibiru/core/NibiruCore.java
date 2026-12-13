@@ -18,6 +18,8 @@ import ro.nibiru.core.command.FlySpeedCommand;
 import ro.nibiru.core.command.NightVisionCommand;
 import ro.nibiru.core.command.SpawnCommand;
 import ro.nibiru.core.service.CoreApi;
+import ro.nibiru.core.gen.resort.ResortEdits;
+import ro.nibiru.core.gen.SkateDisplays;
 import ro.nibiru.core.waypoint.WaypointCommand;
 
 import java.util.List;
@@ -34,6 +36,15 @@ public final class NibiruCore extends JavaPlugin {
     private WorldSetup worldSetup;
     private BlueprintService blueprints;
     private CoreApi core;
+    private SkyTraffic sky;
+    private final ResortEdits edits = new ResortEdits(this);
+
+    public ResortEdits resortEdits() { return edits; }
+    private SkateDisplays skate;
+
+    public SkateDisplays skate() {
+        return skate;
+    }
 
     @Override
     public void onEnable() {
@@ -43,6 +54,8 @@ public final class NibiruCore extends JavaPlugin {
 
         core = new CoreApi(this);
         core.start();
+        startSky();
+        if (getServer().getPluginManager().isPluginEnabled("BetterModel")) skate = new SkateDisplays(this);
         getServer().getServicesManager().register(NibiruCoreApi.class, core, this, ServicePriority.Normal);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
@@ -63,8 +76,16 @@ public final class NibiruCore extends JavaPlugin {
         }
     }
 
+    private void startSky() {
+        if (sky != null) sky.stop();
+        sky = getConfig().getBoolean("sky.enabled", true) && getServer().getPluginManager().isPluginEnabled("BetterModel")
+                ? new SkyTraffic(this) : null;
+    }
+
     @Override
     public void onDisable() {
+        if (sky != null) sky.stop();
+        if (skate != null) skate.close();
         if (blueprints != null) blueprints.cancelAll();
         if (core != null) {
             core.stop();
@@ -82,6 +103,7 @@ public final class NibiruCore extends JavaPlugin {
     /** Reloads config, world setup and every core file, then every module. Returns the modules' states. */
     public List<ModuleInfo> reload() {
         reloadConfig();
+        startSky();
         for (World world : Bukkit.getWorlds()) worldSetup.apply(world);
         return core.reload();
     }
