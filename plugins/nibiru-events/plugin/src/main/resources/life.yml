@@ -966,7 +966,7 @@ operators:
     center: ride_carousel
     view-distance: 40
     npcs:
-      attendant: {skin: parent_2, model: slim, offset: [2, 0, -11], look-at: [0, 1.6, -15],
+      attendant: {skin: parent_2, model: slim, offset: [-4, 0, -11], look-at: [0, 1.6, -15],
                   name: "<#ff9ad5>Tanti Lili Calut</#ff9ad5>", show-name: true,
                   start: "Alege-ti calutul! Hai sus!", closed: "Caii dorm acum. Mai treci pe aici!",
                   talk: ["Calutul alb e cel mai rapid. Zic eu.", "Merge si pentru cei mari, promit!", "Valsul il canta caruselul singur.", "Tine-te bine de bara aurie!"]}
@@ -974,7 +974,7 @@ operators:
     center: ride_drop
     view-distance: 40
     npcs:
-      attendant: {skin: security_1, model: wide, offset: [2, 0, -7], look-at: [-0.5, 1.6, -11],
+      attendant: {skin: security_1, model: wide, offset: [-6, 0, -7], look-at: [-0.5, 1.6, -11],
                   name: "<#ff6b6b>Costel Gravitatie</#ff6b6b>", show-name: true,
                   start: "Centura pusa? Hai sus!", closed: "Turnul e inchis. Gravitatia are pauza.",
                   talk: ["36 de metri in sus, 3 secunde in jos.", "Stomacul ramane sus. Il aduci tu.", "Tipatul e inclus in pret.", "Ochii deschisi, e mai frumos!"]}
@@ -982,7 +982,7 @@ operators:
     center: ride_bumper
     view-distance: 40
     npcs:
-      attendant: {skin: teen_3, model: wide, offset: [2, 0, -8], look-at: [0, 1.6, -12],
+      attendant: {skin: teen_3, model: wide, offset: [-4, 0, -8], look-at: [0, 1.6, -12],
                   name: "<#5ad1ff>Ionel Volan</#5ad1ff>", show-name: true,
                   start: "Volanul e al tau. Fara claxon!", closed: "Masinutele sunt la incarcat. Revino!",
                   talk: ["Loveste usor, e masinuta, nu tanc.", "Sensul giratoriu e optional.", "Permisul il dai aici, pe pista.", "Cine loveste primul, rade ultimul."]}
@@ -998,7 +998,7 @@ operators:
     center: ride_swing
     view-distance: 40
     npcs:
-      attendant: {skin: staff_2, model: slim, offset: [2, 0, -9], look-at: [0, 1.6, -13],
+      attendant: {skin: staff_2, model: slim, offset: [-4, 0, -9], look-at: [0, 1.6, -13],
                   name: "<#b4de52>Gica Lantisor</#b4de52>", show-name: true,
                   start: "Picioarele sus, zbori!", closed: "Lantisoarele se odihnesc. Revino!",
                   talk: ["Zbori in cerc, ca un pescarus.", "Papucii se tin strans in picioare!", "Sus se simte briza de la mare.", "Nu te uita in jos. Ba da, uita-te!"]}
@@ -1006,7 +1006,7 @@ operators:
     center: ride_rink
     view-distance: 40
     npcs:
-      attendant: {skin: teen_4, model: slim, offset: [2, 0, -19], look-at: [0, 1.6, -23],
+      attendant: {skin: teen_4, model: slim, offset: [-4, 0, -19], look-at: [0, 1.6, -23],
                   name: "<#ff4fd8>Roxana Rotila</#ff4fd8>", show-name: true,
                   start: "Distractie placuta! Iesirea e tot la mine.", closed: "Pista se lustruieste. Revino!",
                   talk: ["Patinele sunt gratis, caderile la fel.", "Turele pe pista portocalie dau puncte.", "Vrei sa le dai inapoi? Click pe mine.", "Muzica e mai buna pe roti!"]}
@@ -1078,7 +1078,7 @@ operators:
     center: chess
     view-distance: 48
     npcs:
-      host: {skin: artist_1, model: wide, offset: [2.5, 0, 8.5], look-at: [-8, 1.6, 8],
+      host: {skin: artist_1, model: wide, offset: [2.5, 0, 7.5], look-at: [-8, 1.6, 8],
              name: "<white>Nea Rege</white>", show-name: true,
              start: "Te asez la masa. Mutarea ta!", closed: "Tabla e inchisa acum.",
              talk: ["Calul sare, nebunul merge pe diagonala.", "Fara adversar, joci contra mea.", "Regele se apara, nu fuge.", "Cine pierde, mai joaca o data."]}

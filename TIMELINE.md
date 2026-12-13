@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:08 — Talk to people instead of clicking the air, a fair prize wheel, 10 new games, 100 places
+- **At every ride, game and bar there is now a person to talk to.** Right-click Tanti Lili at the carousel, Costel at the drop tower, Roxana at the rink, the zipline staff, the referees, the bartenders and the cooks. The invisible click spots are gone. We checked every ride in the game and moved the five ride operators out of the entrance arches, where the arch was catching the click.
+- **The shop's prize wheel now stops on the prize you actually get.** A spin costs 1,500 points, "Inca o data" is a real free spin, and you start it by talking to the wheel host.
+- **Ten pavilion games** in the brand plaza: jump, sequence, sort, aim, freeze, run. Talk to the pavilion's host to start a round.
+- The server now takes **100 players**, has its own **icon** in the server list, and shows the two-line text. [Deploy log](docs/SERVER.md).
+
 ### 06:50 — New server list text, icon and corner display on the way
 - The server list will show two lines: "NEBUNIRU » statiunea de pe plaja" and "Roata • Zipline • Skate • Mancare • Scena". It is written on the server and appears at the next restart, together with the new server icon.
 - In the works: the server icon (a pixel picture of the resort) and a display in the top-left corner with NEBUNIRU, your points and how many players are online.

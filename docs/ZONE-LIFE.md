@@ -226,6 +226,14 @@ The Ferris wheel needs no attendant: players board by standing in its lit zone, 
 4. `rides.yml`, `ziplines.yml`, `venue-staff.yml`, `hypeplay.yml`: no change.
 5. Then `/ne reload` and `/ne life check`.
 
+
+**Checked in the game on 2026-12-13 (07:05), on a copy of the live map.** The five ride operators first stood at `x = 2`, inside the leg of each ride's entrance arch, so the arch caught the click (and on the carousel the horses swept through Tanti Lili). They now stand on the other side of the entrance, away from the exit: carousel, swing ride, bumper cars and rink at `x = -4`, drop tower at `x = -6`. Nea Rege (chess) was inside a column and moved one block forward (`[2.5, 0, 7.5]`). Clicking Tanti Lili as a non-op adventure player seats you and starts the carousel.
+
+| | |
+|---|---|
+| ![Gica Lantisor at the swing ride](img/resort/op_swing.jpg) | ![Costel Gravitatie at the drop tower](img/resort/op_drop.jpg) |
+| ![On the carousel after clicking Tanti Lili](img/resort/op_carousel_ride.jpg) | ![The Bulbuc pavilion game, started at its host](img/resort/plaza_bulbuc.jpg) |
+
 ## Analytics
 
 | `event` | `props` |
