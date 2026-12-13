@@ -84,9 +84,13 @@ final class Tours implements Listener {
         this.gear = gear;
         this.best = best;
         this.store = api.playerData().namespace("courier");
-        TextColor c = Optional.ofNullable(TextColor.fromHexString(config.color())).orElse(TextColor.color(0xffa25e));
-        this.trail = Color.fromRGB(c.value());
-        this.light = Color.fromRGB((c.red() + 510) / 3, (c.green() + 510) / 3, (c.blue() + 510) / 3);
+        this.trail = paint(config.trail(), 0xff7a1a);
+        this.light = paint(config.trailLight(), 0xffe14a);
+    }
+
+    private static Color paint(String hex, int otherwise) {
+        TextColor c = TextColor.fromHexString(hex);
+        return Color.fromRGB(c == null ? otherwise : c.value());
     }
 
     // ---- starting -------------------------------------------------------------------------------------------------
@@ -197,7 +201,7 @@ final class Tours implements Listener {
                 new Pay(tour, config.rules().walkSpeed(), config.rules().comboMax()), clock, now);
         jobs.put(job.player, job);
         gear.wear(player);
-        adopt(job, plan.legs().getFirst(), true);
+        adopt(job, plan.legs().getFirst());
         marker(player, job);
 
         tell(player, color("<b>" + tour.name() + "</b>") + " <gray>• " + Text.parcels(tour.parcels()) + ", cam " + Math.round(metres) + " m");
@@ -205,7 +209,7 @@ final class Tours implements Listener {
         if (tour.fragile() > 0) tell(player, "<gray>Fara sarituri si fara cazaturi: la <white>" + tour.fragile() + " lovituri</white> se sparge.");
         if (leftToday(job.player, tour) == 0) tell(player, "<gray>Ai luat deja punctele de azi la tura asta. Acum livrezi de placere.");
         else tell(player, "<gray>Mers repede = bacsis si combo. Teleportul si zborul anuleaza bacsisul.");
-        title(player, color("Urmeaza scanteile!"), "<white>" + job.next().name() + " <gray>• " + job.next().place(), 40);
+        title(player, color("Livreaza!"), "<gray>Urmeaza scanteile pana la <white>" + job.next().name(), 40);
         sound(player, "item.armor.equip_leather", 1, 0.9f);
         sound(player, "block.note_block.pling", 0.6f, 1.4f);
         api.telemetry().track("courier.start", job.player, Map.of("tour", tour.id(), "metres", Math.round(metres)));
@@ -213,20 +217,20 @@ final class Tours implements Listener {
 
     // ---- the way --------------------------------------------------------------------------------------------------
 
-    private void adopt(Job job, Route route, boolean newLeg) {
+    private void adopt(Job job, Route route) {
         job.route = route;
         job.at = 0;
         job.strayedAt = 0;
         job.lost = false;
         job.routedAt = now;
-        if (newLeg) {
+        if (job.legMetres <= 0) {
             job.legMetres = route.length();
             job.metres += route.length();
         }
     }
 
     /** Looks for the way from where the player is now. The old trail stays until the new one is there. */
-    private void seek(Player player, Job job, boolean newLeg) {
+    private void seek(Player player, Job job) {
         if (job.seeking) return;
         job.seeking = true;
         job.routedAt = now;
@@ -237,7 +241,7 @@ final class Tours implements Listener {
                 ? CompletableFuture.completedFuture(r) : look(from, to, null)).thenAccept(route -> {
             job.seeking = false;
             if (jobs.get(job.player) != job || job.stop != stop) return;
-            if (route.found()) adopt(job, route, newLeg || job.legMetres <= 0);
+            if (route.found()) adopt(job, route);
             else {
                 // In the air, in the pool, on a ride: keep what there is and ask again in a moment.
                 job.lost = job.route == null || job.strayedAt > 0;
@@ -248,7 +252,7 @@ final class Tours implements Listener {
     private void follow(Player player, Job job) {
         Location l = player.getLocation();
         if (job.route == null) {
-            if (now - job.routedAt > 30) seek(player, job, true);
+            if (now - job.routedAt > 30) seek(player, job);
             return;
         }
         Route.Spot spot = job.route.nearest(l.getX(), l.getY(), l.getZ(), job.at - 4, job.at + 14);
@@ -258,10 +262,10 @@ final class Tours implements Listener {
             job.strayedAt = 0;
             job.lost = false;
             // Doors, crowds and building sites change: look again now and then on a long way.
-            if (now - job.routedAt > 900) seek(player, job, false);
+            if (now - job.routedAt > 900) seek(player, job);
         } else {
             if (job.strayedAt == 0) job.strayedAt = now;
-            if (now - job.strayedAt > 14 && now - job.routedAt > 50) seek(player, job, false);
+            if (now - job.strayedAt > 14 && now - job.routedAt > 50) seek(player, job);
         }
     }
 
@@ -300,7 +304,7 @@ final class Tours implements Listener {
                 people.say(job.next().id(), job.next().call());
             }
             if (now % 4 == 0) follow(player, job);
-            if (now % Trail.BEAT == 0 && job.route != null) Trail.draw(player, job.route, job.at, trail, light);
+            if (now % Trail.BEAT == 0 && job.route != null) Trail.draw(player, job.route, job.at, now / Trail.BEAT, trail, light);
             if (now % 10 == 0) {
                 marker(player, job);
                 bar(player, job);
@@ -397,7 +401,7 @@ final class Tours implements Listener {
         job.route = null;
         job.legMetres = 0;
         job.seeking = false;
-        seek(player, job, true);
+        seek(player, job);
         title(player, "<green>Livrat!", color(job.next().name()) + " <gray>• " + job.next().place(), 30);
     }
 
@@ -422,22 +426,29 @@ final class Tours implements Listener {
         if (player == null) return;
         gear.takeOff(player);
         player.sendActionBar(Text.mm(""));
-        String head = switch (how) {
-            case DONE -> "<green><b>Tura gata!</b></green>";
-            case STOPPED -> "<gray><b>Ai renuntat la tura.</b>";
-            case CLOCK -> "<red><b>A expirat cronometrul!</b></red>";
-            case BROKEN -> "<red><b>Cling! S-a spart.</b></red>";
-            case TOO_LONG -> "<gray><b>S-a terminat programul de azi.</b>";
-            case CLOSED -> "<gray><b>Depozitul face o pauza scurta.</b>";
+        // Titles are huge on a small screen: one or two short words.
+        String title = switch (how) {
+            case DONE -> "<green>Livrat!";
+            case STOPPED, TOO_LONG, CLOSED -> "<gray>Gata!";
+            case CLOCK -> "<red>Prea tarziu!";
+            case BROKEN -> "<red>Cling!";
         };
-        tell(player, head + " <gray>" + Text.parcels(job.pay.delivered) + " din " + job.stops.size()
-                + (how == End.DONE ? ", " + Math.round(job.metres) + " m in " + Text.clock(seconds) : ""));
+        String line = switch (how) {
+            case DONE -> "<green><b>Tura gata!</b></green>";
+            case STOPPED -> "<gray>Ai renuntat la tura.";
+            case CLOCK -> "<red>A expirat cronometrul!</red>";
+            case BROKEN -> "<red>Coletul fragil s-a spart.</red>";
+            case TOO_LONG -> "<gray>S-a terminat programul de azi.";
+            case CLOSED -> "<gray>Depozitul face o pauza scurta.";
+        };
+        String count = "<gray>Colete livrate: <white>" + job.pay.delivered + " din " + job.stops.size() + "</white>";
+        tell(player, line + " " + count + (how == End.DONE ? ", " + Math.round(job.metres) + " m in " + Text.clock(seconds) : ""));
         String unit = PointsBank.find().map(PointsBank::unit).orElse("puncte");
         if (paid > 0) tell(player, "<gold>+" + paid + " " + unit + "</gold>" + (job.pay.tips + job.pay.comboPoints > 0
                 ? " <gray>(din care " + job.pay.tips + " bacsis, " + job.pay.comboPoints + " combo)" : ""));
         else if (job.pay.delivered > 0) tell(player, free ? "<gray>Punctele de azi la tura asta sunt luate. Revino maine!"
                 : "<gray>Ai atins limita de puncte pe azi.");
-        title(player, head, paid > 0 ? "<gold>+" + paid + " " + unit : "<gray>" + Text.parcels(job.pay.delivered) + " din " + job.stops.size(), 50);
+        title(player, title, paid > 0 ? "<gold>+" + paid + " " + unit : count, 50);
         sound(player, how == End.DONE ? "ui.toast.challenge_complete" : how == End.BROKEN ? "block.glass.break" : "block.note_block.bass",
                 how == End.DONE ? 0.5f : 1, 1);
         if (how == End.DONE && job.pay.bonus()) record(player, job, seconds);
@@ -466,7 +477,10 @@ final class Tours implements Listener {
     // ---- what can go wrong on the way ------------------------------------------------------------------------------
 
     private void cancelBonus(Player player, Job job, String why) {
-        if (job.pay.cancelBonus()) tell(player, "<yellow>" + why);
+        if (!job.pay.cancelBonus()) return;
+        tell(player, "<yellow>" + why);
+        plugin.getLogger().info(job.name + " lost the tip (" + job.tour.id() + "): " + why + " flying=" + player.isFlying()
+                + " gliding=" + player.isGliding() + " mode=" + player.getGameMode());
     }
 
     private boolean flying(Player player, Job job) {
@@ -515,6 +529,8 @@ final class Tours implements Listener {
         Job job = jobs.get(event.getPlayer().getUniqueId());
         if (job == null || job.away()) return;
         job.peak = Double.NEGATIVE_INFINITY;
+        // UNKNOWN is the server pulling a lagging player back, DISMOUNT the end of a ride: nobody chose those.
+        if (event.getCause() == PlayerTeleportEvent.TeleportCause.UNKNOWN || event.getCause() == PlayerTeleportEvent.TeleportCause.DISMOUNT) return;
         if (event.getFrom().getWorld() == event.getTo().getWorld() && event.getFrom().distance(event.getTo()) <= TELEPORT) return;
         cancelBonus(event.getPlayer(), job, "Teleport? Coletul ajunge, dar fara bacsis.");
         later(event.getPlayer(), job);
@@ -544,7 +560,7 @@ final class Tours implements Listener {
             job.seeking = false;
             gear.takeOff(player);
             gear.wear(player);
-            seek(player, job, false);
+            seek(player, job);
         }, 5);
     }
 

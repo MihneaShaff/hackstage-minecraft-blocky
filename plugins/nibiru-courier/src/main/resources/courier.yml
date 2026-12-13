@@ -2,7 +2,8 @@
 # After editing: /nebuniru courier reload, then /nebuniru courier check.
 
 world: world
-brand: {name: "eMagie", color: "#ffa25e"}
+# color: names and texts. trail: the sparks, strong enough for pale paving.
+brand: {name: "eMagie", color: "#ffa25e", trail: "#ff7a1a", trail-light: "#ffe14a"}
 
 # Who hands out the tours, next to the eMagie stand (anchor brand_emagie). [x, y, z, yaw]
 # Move it with /nebuniru courier depot here.
@@ -225,7 +226,7 @@ addresses:
   semiluna:
     name: "Bunicul Semiluna"
     place: "Tarabele Semiluna"
-    at: [8.5, 80, -104.5, 0]
+    at: [14.5, 80, -102.5, 0]
     skin: parent_1
     wait: "Striga mai tare, n-am bateriile!"
     thanks: "Baterii! Acum aud marea. E cam tare."
@@ -249,7 +250,7 @@ addresses:
   nebunul:
     name: "Nebunul de serviciu"
     place: "The Fool"
-    at: [86.5, 80, -1.5, 0]
+    at: [83.5, 80, 14.5, 0]
     skin: artist_2
     wait: "Cioc cioc! Cine e? Coletul!"
     thanks: "Un nas rosu. Al meu era doar racit."
@@ -337,7 +338,7 @@ addresses:
   salvamar:
     name: "Salvamarul Sare"
     place: "Plaja"
-    at: [284.5, 80, 5.5, 90]
+    at: [279.5, 80, 5.5, 90]
     skin: lifeguard_1
     wait: "Nu alerga pe nisip! Ba da, alearga!"
     thanks: "Un colac pentru colacul meu. Siguranta!"

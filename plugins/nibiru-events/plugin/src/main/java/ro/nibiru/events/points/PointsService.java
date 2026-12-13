@@ -66,6 +66,7 @@ public final class PointsService {
     // ------------------------------------------------------------------ load / save
 
     public void load(ConfigurationSection settings, File dataDir) {
+        save(); // a reload must not lose what was earned since the last autosave
         this.dir = dataDir;
         if (settings != null) {
             ledger.setDailyCap(settings.getInt("daily-cap", 300));

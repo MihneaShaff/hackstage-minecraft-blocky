@@ -259,6 +259,7 @@ final class CourierModule implements NibiruModule, Listener {
         Iterator<Address> left = config.addresses().values().iterator();
         long began = System.nanoTime();
         next(mine, depot, fragile, left, bad, to).thenRun(() -> {
+            if (mine != tours) return; // reloaded meanwhile
             String line = config.addresses().size() - bad.size() + " of " + config.addresses().size() + " addresses can be walked to and back, "
                     + (System.nanoTime() - began) / 1_000_000 + " ms" + (bad.isEmpty() ? "" : "; not: " + String.join(", ", bad));
             plugin.getLogger().info(line);

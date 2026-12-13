@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 /** {@code courier.yml}, read once per reload. A mistake in one entry drops that entry and is listed in {@link #problems}. */
-record Config(String world, String brand, String color, Depot depot, SecondGame second, Rules rules,
+record Config(String world, String brand, String color, String trail, String trailLight, Depot depot, SecondGame second, Rules rules,
               Map<String, TourType> tours, Map<String, Address> addresses, List<String> problems) {
 
     record Spot(double x, double y, double z, float yaw) {
@@ -65,6 +65,7 @@ record Config(String world, String brand, String color, Depot depot, SecondGame 
         int longest = tours.values().stream().mapToInt(TourType::parcels).max().orElse(0);
         if (addresses.size() <= longest) problems.add("only " + addresses.size() + " addresses for a tour of " + longest);
         return new Config(y.getString("world", "world"), y.getString("brand.name", "eMagie"), y.getString("brand.color", "#ffa25e"),
+                y.getString("brand.trail", "#ff7a1a"), y.getString("brand.trail-light", "#ffe14a"),
                 depot, second, rules, tours, addresses, problems);
     }
 
