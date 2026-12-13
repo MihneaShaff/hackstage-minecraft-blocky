@@ -37,6 +37,12 @@ Each corner has:
 
 Each counter has a logo wall, roof sign, flags and illuminated side boxes. Copy the [festival models](../models/festival/README.md) into BetterModel and regenerate the merged resource pack. Without BetterModel the click areas, item props, signs, map screens and games still work.
 
+### The booth stays put (0.8.6)
+
+Every second the plugin checks each stand: it builds it when a player comes near and removes it when nobody is left. It builds a stand again only when one of its own pieces is gone. A stand with a promoter has two pieces (sign and item prop, no click box, since the promoter takes the click). A stand without one has three. Up to 0.8.5 the check expected three pieces from every stand, so the five booths with a promoter were torn down and rebuilt every second. Players saw the big booth model vanish for one frame about once a second, with the small map screen showing through. Rule and test: `ActivationService.Stand.rebuild`, `StandTest`.
+
+Every model the events plugin places (booths, stage kit, venues, fixtures) also keeps its live model when it is placed again with the same model, spot and facing (`Placement.same`, `PlacementTest`). Only a different model or spot makes a new one, so placing the same piece twice can't make it blink.
+
 The 3×2 screens loop through three illustrated slides, eight seconds each. The decorative pixel tile carries no link. Both faces use the same maps with reversed rear column order. A positive result in a signature game shows the win artwork for three seconds, including during points cooldowns. The entrance screen also shows the brands on both sides.
 
 For an existing server, merge `screens.yml`, `activations.yml`, `brands.yml` and `life.yml` and check the five anchors. Keep the centre of the bottom row one block above and one behind the stand. Leave room for the wall two blocks behind the anchor and the rear frames three blocks behind it. Use a cardinal yaw. The plugin extracts missing images to `screens/brands/` without overwriting local edits. Run `/ne reload` after replacing art.

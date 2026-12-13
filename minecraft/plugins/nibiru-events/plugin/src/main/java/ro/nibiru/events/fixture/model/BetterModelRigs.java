@@ -53,6 +53,9 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     private final Map<String, DummyTracker> trackers = new HashMap<>();
     private final Map<String, World> worlds = new HashMap<>();
     private final Map<String, Location> local = new HashMap<>();
+    /** What each live tracker shows and where, so placing the same piece again keeps it instead of rebuilding it. */
+    private final Map<String, String> modelOf = new HashMap<>();
+    private final Map<String, Location> placedAt = new HashMap<>();
     private org.bukkit.scheduler.BukkitTask visibility;
     private final Set<String> missing = new HashSet<>();
     /** Placements whose model BetterModel hadn't loaded yet (it loads models after our plugin starts). */
@@ -87,6 +90,14 @@ public final class BetterModelRigs implements FixtureModels, Listener {
     }
 
     private void create(String id, String model, Location at, boolean limited) {
+        boolean wantLocal = limited || id.startsWith("wing-") || id.startsWith("backstage-");
+        DummyTracker live = trackers.get(id);
+        if (live != null && !live.isClosed() && local.containsKey(id) == wantLocal
+                && Placement.same(modelOf.get(id), placedAt.get(id), model, at)) {
+            if (wantLocal) viewers(at, live);
+            else at.getWorld().getPlayers().stream().filter(p -> nearby(id, p)).forEach(player -> show(live, player));
+            return;
+        }
         remove(id);
         try {
             DummyTracker created = BetterModel.model(model)
@@ -101,9 +112,11 @@ public final class BetterModelRigs implements FixtureModels, Listener {
             pending.remove(id);
             trackers.put(id, created);
             worlds.put(id, at.getWorld());
+            modelOf.put(id, model);
+            placedAt.put(id, at.clone());
             if (radius > 0) positions.put(id,at.clone());
             created.animate("idle", LOOP);
-            if (limited || id.startsWith("wing-") || id.startsWith("backstage-")) {
+            if (wantLocal) {
                 local.put(id, at.clone());
                 if (visibility == null) {
                     var plugin = org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(getClass());
@@ -220,6 +233,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         DummyTracker existing = trackers.get(fixture.id());
         if (existing != null && !existing.isClosed() && worlds.get(fixture.id()) == at.getWorld()) {
             existing.location(BukkitAdapter.adapt(at));
+            placedAt.put(fixture.id(), at.clone());
             return existing;
         }
         place(fixture, at);
@@ -235,6 +249,7 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         var tracker = trackers.get(id);
         if (tracker == null || tracker.isClosed() || worlds.get(id) != at.getWorld()) return false;
         if (radius > 0) positions.put(id,at.clone());
+        placedAt.put(id, at.clone());
         tracker.location(BukkitAdapter.adapt(at));
         return true;
     }
@@ -255,6 +270,8 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         local.remove(fixtureId);
         if (local.isEmpty()) stopVisibility();
         worlds.remove(fixtureId);
+        modelOf.remove(fixtureId);
+        placedAt.remove(fixtureId);
         pending.remove(fixtureId);
         DummyTracker tracker = trackers.remove(fixtureId);
         if (tracker != null) {
@@ -275,6 +292,8 @@ public final class BetterModelRigs implements FixtureModels, Listener {
         trackers.clear();
         positions.clear();
         worlds.clear();
+        modelOf.clear();
+        placedAt.clear();
         missing.clear();
         pending.clear();
     }
