@@ -52,7 +52,7 @@ The route comes from the [path finder](PATHFINDER.md): it goes where a player ca
 
 ## Addresses
 
-`plugins/NibiruCore/modules/courier/courier.yml`, written on the first start. 35 people in all zones, with the cast of [ZONE-LIFE.md](ZONE-LIFE.md) as skins.
+`plugins/NibiruCore/modules/courier/courier.yml`, written on the first start. 42 people in all zones, 7 of them in the new district, with the cast of [ZONE-LIFE.md](ZONE-LIFE.md) as skins.
 
 ```yaml
 addresses:
