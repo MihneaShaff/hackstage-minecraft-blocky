@@ -93,3 +93,5 @@ The webbing and spreader on `ride_trolley` now meet without six competing patche
 The speaker housings and gate feet on `nebuniru_entrance` now cover six shared patches cleanly.
 
 The five older partner stands share a masked plinth seam. This removes eleven pairs including the parcel counter.
+
+On the original food street, masked the awning brackets on eight counters and the garden table joins (21 pairs).
