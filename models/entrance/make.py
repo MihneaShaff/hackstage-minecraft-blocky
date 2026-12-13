@@ -244,6 +244,7 @@ for bone in m.bones.values():
         if lo[1]<176:
             assert bone is root and not any(cube['rotation'])
             assert lo[0]>=152 or hi[0]<=-152
+m.mask_seams()
 assert not m.lint()
 m.save(HERE/'nebuniru_entrance.bbmodel')
 for name,yaw,pitch,t in [('front',0,0,0),('back',180,4,0),('angle',35,11,0),
