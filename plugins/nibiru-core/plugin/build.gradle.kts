@@ -9,6 +9,7 @@ dependencies {
 
 tasks.processResources {
     val version = project.version.toString()
+    from(rootProject.file("../../layouts")) { include("skate.json", "skate-profiles.tsv") }
     inputs.property("version", version)
     filesMatching("plugin.yml") { expand("version" to version) }
 }
