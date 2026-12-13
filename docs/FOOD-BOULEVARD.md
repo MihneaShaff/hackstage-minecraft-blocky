@@ -20,7 +20,7 @@ Two friends can share a table: each seat has its own tray and its own number.
 
 The action bar shows the order all the time, the screen in the restaurant shows every number ("GATA 42").
 
-**To go:** don't put the number down. When the order is ready, click the pass, the number stand or a member of staff to get everything in your hand.
+**To go:** don't put the number down. When the order is ready, click a member of staff, the number stand or the pass counter block to get everything in your hand (the invisible box over the pass is gone).
 
 | If | Then |
 |---|---|

@@ -29,11 +29,11 @@ The overlay is the same kind the sports courts use. It saves the world UUID and 
 
 ### How to play
 
-- **Join:** right-click a podium. The white podium is north of the board (Z 69.5) and the black podium is south (Z 90.5). If a second player takes the other podium, the game starts at once. If nobody joins within **10 seconds**, an NPC opponent (a coach mannequin) steps onto the empty podium and plays that side.
+- **Join:** right-click Nea Rege, the host west of the board: he gives you the free side (white first). A podium still works for whoever stands on it. The white podium is north of the board (Z 69.5) and the black podium is south (Z 90.5). If a second player takes the other podium, the game starts at once. If nobody joins within **10 seconds**, an NPC opponent (a coach mannequin) steps onto the empty podium and plays that side.
 - **Move:** click one of your pieces. It glows gold, and its legal moves show as particles that only you can see: green for a quiet move, red for a capture. Then click the target square. Right-click and left-click both work from anywhere around the board. While you play, your block reach is raised by 20 blocks, so a right-click on a far tile registers. The bonus is removed when the game ends, when you leave, or when the server stops (the modifier is transient).
 - **Rules:** these are full chess rules: check, checkmate, stalemate, castling (the rook slides too), en passant and promotion. On the board a pawn always promotes to a queen. Draws by threefold repetition, the fifty-move rule and insufficient material end the game automatically.
 - **Clock:** you have 60 seconds per move, shown on your action bar and on the two score boards beside the board. If the time runs out, you lose.
-- **Resign:** click your own podium twice within 4 seconds, or use `/ne chess resign`. Leaving the server, or walking more than 30 blocks from the board, also counts as resigning. In the lobby, the same click or command just frees your seat.
+- **Resign:** click your own podium (or Nea Rege) twice within 4 seconds, or use `/ne chess resign`. Leaving the server, or walking more than 30 blocks from the board, also counts as resigning. In the lobby, the same click or command just frees your seat.
 - **After the game:** the result goes to everyone nearby. The winner's king gets fireworks. Eight seconds later the board resets to the starting position.
 
 Spectators within 40 blocks see every move on their action bar, for example `Alb: Cal g1-f3 • SAH!`. The last move's squares are marked with grey particles for 4 seconds. A king in check gets a red outline. Pieces are named in Romanian on the action bar, and the bishop is the **Alfil** there.

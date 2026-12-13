@@ -221,7 +221,7 @@ final class Place {
             var stand = m.thing(site.locators(), "food_numbers");
             hit(stand.up(site.locators().y() - stand.y()), 1.1f, 2, new Hit(What.STAND, null, 0));
         }
-        hit(site.pass(), 1.3f, 1.8f, new Hit(What.PASS, null, 0));
+        // No click box over the pass: the staff hand the tray over (FoodModule), or a click on the counter block.
         board = sign(site.screen() != null ? site.screen() : site.pass().up(2.5), "", site.screen() != null ? 1 : .8f, site.screen() == null);
         boardText = "";
         for (Order o : orders) if (o.table != null) locator(o);

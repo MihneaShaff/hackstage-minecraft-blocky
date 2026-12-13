@@ -932,3 +932,149 @@ food-row:
       - {at: 9s, npc: diner-4, anim: eat}
       - {at: 12s, npc: burger-2, say: "De cand astept, mi-a crescut pofta.", anim: nod}
       - {at: 16s, npc: burger-3, say: "Si mie comanda. Mai pun un burger!", anim: wave}
+
+# ==================================================================== OPERATORI (operator NPCs)
+# Owned by the operator change (docs/ZONE-LIFE.md, "Operators"); ambient guests stay in `areas:` above.
+# Every NPC here does an action when right-clicked: the system named in the comment registers it in code.
+# Same format as an area, plus `start` (line when the action starts) and `closed` (line while it is closed).
+# A server copy of life.yml without an operator gets it from the jar; `off: true` turns one off.
+# Move one in the game with /ne life place <operator> <npc>; check the spots with /ne life check.
+operators:
+  # ---------------------------------------------------------------- Lunapark rides (RidesService, rides.yml)
+  op-wheel:
+    center: ride_wheel
+    view-distance: 40
+    npcs:
+      attendant: {skin: staff_1, model: wide, item: "minecraft:paper", offset: [2, 0, -5], look-at: [0, 1.6, -9],
+                  name: "<#ffd05a>Nea Mircea Roata</#ffd05a>", show-name: true,
+                  start: "Urca! Ne vedem dupa o tura.", closed: "Roata se odihneste. Revino mai tarziu!",
+                  talk: ["De sus se vede toata statiunea!", "O tura tine un minut si jumatate.", "Cabinele nu se leagana. Prea tare.", "Tine-te de bara si zambeste!"]}
+  op-carousel:
+    center: ride_carousel
+    view-distance: 40
+    npcs:
+      attendant: {skin: parent_2, model: slim, offset: [2, 0, -11], look-at: [0, 1.6, -15],
+                  name: "<#ff9ad5>Tanti Lili Calut</#ff9ad5>", show-name: true,
+                  start: "Alege-ti calutul! Hai sus!", closed: "Caii dorm acum. Mai treci pe aici!",
+                  talk: ["Calutul alb e cel mai rapid. Zic eu.", "Merge si pentru cei mari, promit!", "Valsul il canta caruselul singur.", "Tine-te bine de bara aurie!"]}
+  op-drop:
+    center: ride_drop
+    view-distance: 40
+    npcs:
+      attendant: {skin: security_1, model: wide, offset: [2, 0, -7], look-at: [-0.5, 1.6, -11],
+                  name: "<#ff6b6b>Costel Gravitatie</#ff6b6b>", show-name: true,
+                  start: "Centura pusa? Hai sus!", closed: "Turnul e inchis. Gravitatia are pauza.",
+                  talk: ["36 de metri in sus, 3 secunde in jos.", "Stomacul ramane sus. Il aduci tu.", "Tipatul e inclus in pret.", "Ochii deschisi, e mai frumos!"]}
+  op-bumper:
+    center: ride_bumper
+    view-distance: 40
+    npcs:
+      attendant: {skin: teen_3, model: wide, offset: [2, 0, -8], look-at: [0, 1.6, -12],
+                  name: "<#5ad1ff>Ionel Volan</#5ad1ff>", show-name: true,
+                  start: "Volanul e al tau. Fara claxon!", closed: "Masinutele sunt la incarcat. Revino!",
+                  talk: ["Loveste usor, e masinuta, nu tanc.", "Sensul giratoriu e optional.", "Permisul il dai aici, pe pista.", "Cine loveste primul, rade ultimul."]}
+  op-coaster:
+    center: ride_coaster
+    view-distance: 40
+    npcs:
+      attendant: {skin: coach_1, model: wide, offset: [-33, 0, 4], look-at: [-36.5, 1.6, 2],
+                  name: "<#ffa25e>Dorel Looping</#ffa25e>", show-name: true,
+                  start: "Centura pusa? Hai sus!", closed: "Trenuletul e la revizie. Mai incolo!",
+                  talk: ["Doua ture, zero frane inutile.", "Mainile sus la coborare!", "Primul vagon tipa cel mai tare.", "Ochelarii in buzunar, te rog."]}
+  op-swing:
+    center: ride_swing
+    view-distance: 40
+    npcs:
+      attendant: {skin: staff_2, model: slim, offset: [2, 0, -9], look-at: [0, 1.6, -13],
+                  name: "<#b4de52>Gica Lantisor</#b4de52>", show-name: true,
+                  start: "Picioarele sus, zbori!", closed: "Lantisoarele se odihnesc. Revino!",
+                  talk: ["Zbori in cerc, ca un pescarus.", "Papucii se tin strans in picioare!", "Sus se simte briza de la mare.", "Nu te uita in jos. Ba da, uita-te!"]}
+  op-rink:
+    center: ride_rink
+    view-distance: 40
+    npcs:
+      attendant: {skin: teen_4, model: slim, offset: [2, 0, -19], look-at: [0, 1.6, -23],
+                  name: "<#ff4fd8>Roxana Rotila</#ff4fd8>", show-name: true,
+                  start: "Distractie placuta! Iesirea e tot la mine.", closed: "Pista se lustruieste. Revino!",
+                  talk: ["Patinele sunt gratis, caderile la fel.", "Turele pe pista portocalie dau puncte.", "Vrei sa le dai inapoi? Click pe mine.", "Muzica e mai buna pe roti!"]}
+
+  # ---------------------------------------------------------------- Ziplines (ZipRides, ziplines.yml): one per start deck
+  op-zip-beach:
+    at: [207.5, 104, 262.5, 0]
+    view-distance: 32
+    npcs:
+      attendant: {skin: lifeguard_1, model: wide, offset: [3, 0, -3], look-at: [0, 1.6, -4],
+                  name: "<#43e0ff>Sorin Ham</#43e0ff>", show-name: true,
+                  start: "Hamul e prins. Zbori pana la plaja!", closed: "Tiroliana e inchisa acum.",
+                  talk: ["Zbori peste piata pana pe plaja!", "SHIFT si cobori direct la sosire.", "Vantul de la mare te impinge putin.", "Pana jos sunt cateva secunde de vis."]}
+  op-zip-west:
+    at: [-142.5, 97, -83.5, 0]
+    view-distance: 32
+    npcs:
+      attendant: {skin: security_1, model: wide, offset: [2, 0, 2], look-at: [0, 1.6, 0],
+                  name: "<#43e0ff>Vali Cablu</#43e0ff>", show-name: true,
+                  start: "Te-am prins de cablu. Zbori!", closed: "Tiroliana e inchisa acum.",
+                  talk: ["Cablul l-am verificat azi-dimineata.", "SHIFT si cobori direct la sosire.", "Priveste in fata, nu in jos!"]}
+  op-zip-east:
+    at: [124.5, 99, -185.5, 0]
+    view-distance: 32
+    npcs:
+      attendant: {skin: coach_1, model: wide, offset: [2, 0, 2], look-at: [0, 1.6, 0],
+                  name: "<#43e0ff>Marcel Coarda</#43e0ff>", show-name: true,
+                  start: "Hamul e prins. Spor la zbor!", closed: "Tiroliana e inchisa acum.",
+                  talk: ["De aici vezi toata scena centrala.", "SHIFT si cobori direct la sosire.", "Cel mai lung zbor din statiune!"]}
+
+  # ---------------------------------------------------------------- Games next to the zipline tower (Fair, fair.yml)
+  op-fair-balloons:
+    at: [178.5, 80, 253.5, 0]
+    view-distance: 40
+    npcs:
+      keeper: {skin: waiter_1, model: wide, item: "minecraft:bow", offset: [-5, 0, -3], look-at: [0, 1.6, 0],
+               name: "<#ff9ad5>Nea Fane Balon</#ff9ad5>", show-name: true,
+               start: "Ai 30 de secunde. Tinteste!", closed: "Taraba e inchisa acum.",
+               talk: ["Balonul auriu face 3 puncte!", "Vino la tejghea si tinteste.", "Fiecare click, o sageata.", "Nimeni nu pleaca fara un balon spart."]}
+  op-fair-striker:
+    at: [178.5, 80, 280.5, 0]
+    view-distance: 40
+    npcs:
+      keeper: {skin: parent_1, model: wide, item: "minecraft:mace", offset: [-3, 0, 2], look-at: [0, 1.6, 0],
+               name: "<#ffd05a>Gigi Ciocan</#ffd05a>", show-name: true,
+               start: "Trei lovituri. Loveste la verde!", closed: "Clopotul are liber azi.",
+               talk: ["Clopotul da 5 puncte. Il auzi?", "Nu forta, e totul in ritm.", "Asteapta bara la capatul verde.", "Am sunat clopotul in '98. O data."]}
+
+  # ---------------------------------------------------------------- Sports courts (Sports): the benches still work too
+  op-sports-football:
+    center: football
+    view-distance: 48
+    npcs:
+      referee: {skin: coach_1, model: wide, item: "minecraft:stick", offset: [-5, 0, -9], look-at: [0, 1.6, 0],
+                name: "<#7fd13b>Arbitrul Fluieras</#7fd13b>", show-name: true,
+                start: "Te bag in echipa. Fluier de start!", closed: "Terenul e inchis acum.",
+                talk: ["Fara henturi, fara scuze!", "Click pe mine: intri sau iesi din joc.", "Shift la sut: mingea zboara peste.", "Cine da gol, face tura de onoare."]}
+  op-sports-basketball:
+    center: basketball
+    view-distance: 48
+    npcs:
+      referee: {skin: teen_1, model: wide, offset: [-2, 0, -11], look-at: [0, 1.6, -9.5],
+                name: "<#ffa25e>Cosmin Cos</#ffa25e>", show-name: true,
+                start: "Cinci mingi. Tinteste inelul!", closed: "Terenul e inchis acum.",
+                talk: ["Arunca cu arcul, nu cu forta.", "Intra pe poarta de nord.", "Doar plasa, fara tabla. Bravo!"]}
+
+  # ---------------------------------------------------------------- Giant chess (Chess)
+  op-chess:
+    center: chess
+    view-distance: 48
+    npcs:
+      host: {skin: artist_1, model: wide, offset: [2.5, 0, 8.5], look-at: [-8, 1.6, 8],
+             name: "<white>Nea Rege</white>", show-name: true,
+             start: "Te asez la masa. Mutarea ta!", closed: "Tabla e inchisa acum.",
+             talk: ["Calul sare, nebunul merge pe diagonala.", "Fara adversar, joci contra mea.", "Regele se apara, nu fuge.", "Cine pierde, mai joaca o data."]}
+
+  # ---------------------------------------------------------------- Hype Play prize desk (HypePlayService)
+  op-hypeplay:
+    center: hp_hall
+    view-distance: 32
+    npcs:
+      host: {skin: staff_2, model: slim, offset: [0, 0, 17], look-at: [0, 1.6, 13],
+             name: "<#b65cff>Pusa Premiu</#b65cff>", show-name: true,
+             talk: ["Aici vezi punctele si clasamentul.", "Joaca la aparate, castigi puncte!", "Turneul de azi inca e deschis.", "Premiile mari se dau pe site."]}

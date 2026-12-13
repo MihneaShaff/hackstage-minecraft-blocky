@@ -167,12 +167,66 @@ The audit compared all 51 original homes against the generated site using the sh
 | `/ne anchor set <anchor>` | Move a zone centre (for example `standup_stage`) |
 | `/ne intro on\|off` | Players: zone intros on or off for yourself |
 
+## Operators: NPCs that do the action
+
+The organizers' rule: wherever a player right-clicks to do something, they click a person, never the air. Every action that used to start on an invisible click box with a floating label now starts on an **operator**: an NPC who stands there, turns to the player, has a name tag, says 3 to 6 `talk` lines to passers-by (one every 30 seconds, in turn) and a line when the action starts. Things you can see stay clickable as they were: chairs, tables, kiosk screens, game machines, targets, the zipline harness, the football benches.
+
+**How it works.** An operator is an area of `life.yml` under `operators:` (same format as `areas:`), plus two NPC keys: `start` (said when the action starts) and `closed` (said while the system is closed). The system that owns the action registers a *duty* for the area in code (`LifeService.duty(area, npc, Duty)`):
+
+- **present:** the NPC exists only while its system is there (the ride is loaded, the overlay is built, the tower is pasted). Otherwise as every life NPC: a mannequin that exists only while a player is within `view-distance`, never saved in the world, placed on a free floor block (`/ne life check`).
+- **open:** false makes the NPC say its `closed` line (a closed ride). The action still runs, so the action bar says why.
+- **use:** the action. When it starts, the NPC says `start`; when it is refused (busy, too far), the action bar explains and the NPC stays quiet.
+- **label:** the old floating text, now over the NPC's head (2.5 blocks up, under the speech bubble).
+
+A click counts from up to 6 blocks. Analytics: `npc.operator` with `zona`, `npc`, `pornit`.
+
+| Operator | Where (world) | Who | What a click does |
+|---|---|---|---|
+| `op-wheel` | west of the wheel's arch, -161.5 80 -240.5 | Nea Mircea Roata (`staff_1`) | boards the Ferris wheel |
+| `op-carousel` | west of the arch, -205.5 80 -224.5 | Tanti Lili Calut (`parent_2`) | boards the carousel |
+| `op-drop` | west of the arch, -227.5 80 -246.5 | Costel Gravitatie (`security_1`) | boards the drop tower |
+| `op-bumper` | west of the arch, -187.5 80 -211.5 | Ionel Volan (`teen_3`) | gives a bumper car |
+| `op-coaster` | south of the east arch, -171.5 80 -253.5 | Dorel Looping (`coach_1`) | boards the roller coaster |
+| `op-swing` | west of the arch, -129.5 80 -234.5 | Gica Lantisor (`staff_2`) | boards the swing ride |
+| `op-rink` | west of the north gate, -270.5 80 -90.5 | Roxana Rotila (`teen_4`) | gives skates; a skater who clicks gives them back |
+| `op-zip-beach` | beach tower launch deck, 204.5 104 259.5 | Sorin Ham (`lifeguard_1`) | sends the player down the beach line |
+| `op-zip-west` | west tower deck corner, -144.5 97 -81.5 | Vali Cablu (`security_1`) | sends the player down the west line |
+| `op-zip-east` | east tower deck corner, 122.5 99 -183.5 | Marcel Coarda (`coach_1`) | sends the player down the east line |
+| `op-fair-balloons` | behind the east end of the counter, 183.5 80 250.5 | Nea Fane Balon (`waiter_1`) | starts a balloon round (the counter still takes the shots) |
+| `op-fair-striker` | east of the pad, 181.5 80 282.5 | Gigi Ciocan (`parent_1`) | starts a high striker round |
+| `op-sports-football` | north of the pitch, -90.5 80 -159.5 | Arbitrul Fluieras (`coach_1`) | puts the player in the smaller team, or takes them out |
+| `op-sports-basketball` | outside the court's north gate, -95.5 80 -137.5 | Cosmin Cos (`teen_1`) | starts the basketball duel |
+| `op-chess` | west of the board, 91.5 80 80.5 | Nea Rege (`artist_1`) | seats the player on the free side; seated: leave or resign |
+| `op-hypeplay` | behind the prize desk, 129.5 80 97.5 | Pusa Premiu (`staff_2`) | balance, daily cap and the tournament board in chat |
+
+Existing NPCs that took over the action of a click box next to them:
+
+| NPC | Where | What a click does now |
+|---|---|---|
+| Brand promoters (`corner-*` in `areas:`: Bianca Bulbuc, Contele Dobanda, Curierul Magic, Lidia Ladita, Olga OPA!) | brand corners | starts the stand's game or menu ([ACTIVATIONS.md](ACTIVATIONS.md)); the stand's click box is gone where a promoter stands |
+| Bartenders (`vip-west`, `vip-east`, `beraria-bars` in venue-staff.yml) | VIP decks, Beraria | opens the menu of the nearest bar; the bar click boxes are gone |
+| The cook of each Food Corner stall | Food Corner | the order window; the ten boxes over each counter are gone |
+| Food boulevard staff | restaurants | hand over a waiting tray or the number (the box over the pass is gone; the pass counter block still works) |
+| Bogdan de la placi | skatepark shop | the shop, with a spoken line; the counter box is gone |
+
+Not changed here: Arena A and Your Show (the stage agent), the NEBUNIRU Shop and its wheel (the shop agent), the FOH crew doors and consoles at Arena A, the whack-a-mole cabinets and the props chairs (visible things).
+
+**Placing.** Move an operator to where you stand with `/ne life place op-wheel attendant`. On a server whose `life.yml` has no `operators:` section, the command first copies the shipped entry, then saves the new position under `operators.op-wheel`. An operator that does not fit on its spot stands on the nearest free block and logs `Operatorul ... nu incape` once.
+
+**Install (config merges).** A new jar never overwrites the server's configs:
+1. `life.yml`: nothing to do. Operators missing from the server copy come from the jar. To change one, copy its entry from the jar's `life.yml` under `operators:`; `off: true` turns it off.
+2. `fair.yml`: the boards still say "Click dreapta pe tejghea", "Click dreapta pe tinta" and "Sus, click dreapta pe ham:". Replace them with "Vorbeste cu Nea Fane", "Vorbeste cu Gigi Ciocan" and "Sus, vorbeste cu Sorin:", as in the jar.
+3. `activations.yml`: a custom `command-hint` that says "Click pe stand" should say "Click pe gazda standului".
+4. `rides.yml`, `ziplines.yml`, `venue-staff.yml`, `hypeplay.yml`: no change.
+5. Then `/ne reload` and `/ne life check`.
+
 ## Analytics
 
 | `event` | `props` |
 |---|---|
 | `zona.intro` | `zona`, `camera` |
 | `npc.vorbit` | `zona`, `npc` (a player talked to an NPC) |
+| `npc.operator` | `zona`, `npc`, `pornit` (a player clicked an operator; `pornit` = the action started) |
 
 ## Cast and pack installation
 

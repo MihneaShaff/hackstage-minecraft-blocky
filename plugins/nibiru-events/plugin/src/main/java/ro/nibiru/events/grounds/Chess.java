@@ -98,6 +98,12 @@ public final class Chess extends Venue {
         super(plugin, models, zone, "chess");
         reachKey = new NamespacedKey(plugin, "chess_reach");
         plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 20, 1);
+        // The host by the board (life.yml, operators: op-chess) seats players; the podiums still work for whoever stands on one.
+        plugin.life().duty("op-chess", "*", ro.nibiru.events.life.Duty.of(p -> {
+            int mine = sideOf(p);
+            return seat(p, mine >= 0 ? (mine == 0 ? "white" : "black") : seats[0] == null ? "white" : "black");
+        }).when(() -> active && !entities.isEmpty()).label(() -> phase == Phase.PLAY || phase == Phase.OVER
+                ? "<white><b>SAH GIGANT</b></white>\n<gray>Partida in curs" : "<white><b>SAH GIGANT</b></white>\n<white>Click dreapta: joaca"));
     }
 
     private static long now() {
@@ -138,8 +144,8 @@ public final class Chess extends Venue {
             Location at = seat(side);
             plinth(at, side == 0);
             TextDisplay label = text(at.clone().add(0, 2.3, 0), side == 0
-                    ? "<white><b>ALB</b></white>\n<gray>Click pe podium: joaca"
-                    : "<dark_gray><b>NEGRU</b></dark_gray>\n<gray>Click pe podium: joaca", 0.8f);
+                    ? "<white><b>ALB</b></white>\n<gray>Gazda te aseaza la masa"
+                    : "<dark_gray><b>NEGRU</b></dark_gray>\n<gray>Gazda te aseaza la masa", 0.8f);
             label.setBackgroundColor(Color.fromARGB(150, 20, 20, 30));
             Interaction hit = world.spawn(at, Interaction.class, i -> {
                 i.setVisibleByDefault(false);
@@ -338,7 +344,11 @@ public final class Chess extends Venue {
         String name = hits.get(e.getRightClicked().getUniqueId());
         if (name == null) return;
         e.setCancelled(true);
-        Player p = e.getPlayer();
+        seat(e.getPlayer(), name);
+    }
+
+    /** A podium or the host: takes the seat (true), or leaves / resigns for a seated player. */
+    boolean seat(Player p, String name) {
         lastInput.put(p.getUniqueId(), now());
         int side = name.equals("white") ? 0 : 1, mine = sideOf(p);
         if (mine >= 0) {
@@ -354,15 +364,15 @@ public final class Chess extends Venue {
                     p.sendActionBar(Text.mm("<yellow>Click din nou in 4s ca sa abandonezi"));
                 }
             }
-            return;
+            return false;
         }
         if (phase == Phase.PLAY || phase == Phase.OVER) {
             p.sendActionBar(Text.mm("<yellow>Partida in curs • urmareste mutarile aici"));
-            return;
+            return false;
         }
         if (seats[side] != null) {
             p.sendActionBar(Text.mm("<red>Locul e ocupat"));
-            return;
+            return false;
         }
         seats[side] = p;
         p.playSound(p.getLocation(), "minecraft:block.note_block.pling", 1, 1.4f);
@@ -375,6 +385,7 @@ public final class Chess extends Venue {
             start();
         }
         scoreboard();
+        return true;
     }
 
     @EventHandler

@@ -334,7 +334,15 @@ final class WorldCommands {
         boolean venue = plugin.life().isVenue(areaId);
         File file = new File(plugin.getDataFolder(), venue ? "venue-staff.yml" : "life.yml");
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
-        String base = (venue ? "" : "areas.") + areaId + ".npcs." + npcId;
+        boolean operator = plugin.life().isOperator(areaId);
+        String root = venue ? "" : operator ? "operators." : "areas.";
+        if (operator && !yaml.isConfigurationSection("operators." + areaId)) {
+            // The operator came from the jar: copy it whole, or the server entry would only hold the new position.
+            plugin.life().shippedOperator(areaId).ifPresent(shipped -> shipped.getValues(true).forEach((key, value) -> {
+                if (!(value instanceof org.bukkit.configuration.ConfigurationSection)) yaml.set("operators." + areaId + "." + key, value);
+            }));
+        }
+        String base = root + areaId + ".npcs." + npcId;
         yaml.set(base + ".offset", toList(offset.get()));
         yaml.set(base + ".look-at", toList(lookAt.orElse(offset.get())));
         try {

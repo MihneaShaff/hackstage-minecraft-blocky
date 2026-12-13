@@ -23,7 +23,7 @@ Code: `plugins/nibiru-events/plugin/src/main/java/ro/nibiru/events/rides/`. Sett
 
 ## How a ride works
 
-- **Boarding.** Each ride has an entrance: a click target with a floating label (`Click dreapta: urca`). It spawns only while a player is within `proximity` blocks (40). Right-click within 5 blocks to board. Survival, adventure and creative players can ride (organizers test in creative; flight is switched off when seated). Spectators cannot. Every refusal says why on the action bar: too far, spectator, closed, ride running (with the seconds until the next one), full, already on another ride.
+- **Boarding.** Each ride has an attendant NPC beside its entrance arch, west of the queue rails, with the ride's label over the head (`Click dreapta: urca`). Right-click the attendant to board; it says its start line ("Centura pusa? Hai sus!"), or its closed line while the ride is closed (`/ne rides close`). The attendants are the operators `op-<ride>` in `life.yml` ([ZONE-LIFE.md](ZONE-LIFE.md#operators-npcs-that-do-the-action)): they appear when a player is within 40 blocks and only while the ride is loaded. Survival, adventure and creative players can ride (organizers test in creative; flight is switched off when seated). Spectators cannot. Every refusal says why on the action bar: too far, spectator, closed, ride running (with the seconds until the next one), full, already on another ride.
 - **Seat.** The rider sits on an invisible or decorated block display. The plugin moves it every tick to a position computed from the clock (seconds since the ride started, never tick counts). The client interpolates over two ticks, so the movement is smooth.
 - **Getting off.** SHIFT takes you off at any time. The rider stays seated until the next tick, then is set down on the ride's exit, on solid ground (`Walkable`), never mid-air. The exit is a nearby clear spot or, if the whole area is blocked, world spawn. The same happens at the end of the ride, on `/ne rides close`, reload and plugin disable. Fall distance is reset all the time while riding.
 - **Disconnects and crashes.** Quitting sets you down on the exit before the save. The exit is also stored on the player while riding, so after a crash the player lands at the exit on the next join.
@@ -44,9 +44,9 @@ Code: `plugins/nibiru-events/plugin/src/main/java/ro/nibiru/events/rides/`. Sett
 
 ### Roller rink
 
-The rink's barrier has no gap, so the plugin acts as the gate. Click the gate north of the rink (`Click dreapta: ia patinele`) to get skates. You are placed inside at the north end of the track.
+The rink's barrier has no gap, so the plugin acts as the gate. Click Roxana Rotila, the attendant at the north gate (`Click dreapta: ia patinele`), to get skates. You are placed inside at the north end of the track.
 
-- **Skates:** a +35% speed boost and an ice floor sent only to the skater. The client slides on it; nobody else sees the floor change. Both go away as soon as you leave the rink: through the inside gate (click it to give the skates back), by teleport or flight, by disconnecting, or on reload. The ice is re-sent every 5 s in case the client reloads the chunk.
+- **Skates:** a +35% speed boost and an ice floor sent only to the skater. The client slides on it; nobody else sees the floor change. Both go away as soon as you leave the rink: past the north gate (click Roxana to give the skates back, or just walk out of the 17.5-block circle), by teleport or flight, by disconnecting, or on reload. The ice is re-sent every 5 s in case the client reloads the chunk.
 - **Laps:** one full turn around the centre on the orange track, in either direction, timed with the clock. Cutting through the infield or leaving the track restarts the lap. Laps under 6 s are ignored. The action bar shows the lap number, the current time, your best lap and the record of the day.
 - **Points:** 3 points per valid lap, at most 10 laps per player per day. Beating the existing record of the day pays a 10-point bonus once per player per day. The [global daily cap](POINTS.md) also applies. Limits are in `data/rides/limits.yml`, the daily records in `data/rides/rink-records.yml`.
 - **Disco:** while anyone skates, a turning sea-lantern disco ball floats 10 blocks above the centre, six coloured light beams sweep the floor, and a 124 BPM note block beat (kick, hat, bass, chimes) plays for skaters and spectators within 40 blocks.
@@ -96,7 +96,7 @@ Permission `nibiru.events.admin`.
 ## In-game checks
 
 1. `/ne rides status` lists seven open rides.
-2. Walk up to each entrance: the label appears from 40 blocks. Right-click it in survival and creative. In spectator, the refusal appears on the action bar.
+2. Walk up to each entrance: the attendant and the label appear from 40 blocks. Right-click the attendant in survival and creative. In spectator, the refusal appears on the action bar.
 3. Ferris wheel: board, check the stop-and-go turn, the top message, the return to the bottom after about 90 s, and that a second player can board while the wheel stops. SHIFT at the top lands you on the station deck.
 4. Carousel and swing ride: two players board within the window. Check the spin-up, bobbing horses, music and the chairs flying out. Check the landing at the exit.
 5. Drop tower: countdown titles, the fall, the soft stop, and no damage.

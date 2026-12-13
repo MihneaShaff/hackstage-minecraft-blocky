@@ -445,6 +445,7 @@ final class SkateModule implements NibiruModule, Listener {
     void onClick(PlayerInteractEntityEvent e) {
         if (e.getHand() != EquipmentSlot.HAND || crew == null || !crew.isCounter(e.getRightClicked())) return;
         e.setCancelled(true);
+        crew.greet(e.getPlayer());
         shop.open(e.getPlayer());
     }
 

@@ -364,9 +364,47 @@ public final class ActivationService implements Listener {
         visitors.clear();
     }
 
+    /** The brand corner promoters in life.yml ({@code corner-<brand>}): the one standing there runs the stand's game. */
+    static final java.util.List<String> HOSTS = List.of("promoter", "banker", "courier", "cashier", "photographer");
+    private static final Map<String, String> HOST_LINES = Map.of(
+            "demo-bulbuc", "Banda porneste! Prinde sticlele pline!",
+            "demo-transilvampira", "Seiful e deschis. Grabeste-te, vin coltii!",
+            "demo-emagie", "Coletele pleaca! Pe culori, te rog!",
+            "demo-ladita", "Lista e gata. Umple cosul!",
+            "demo-opa", "Zambeste! Studioul e al tau!");
+
+    /** The area of the corner promoter of a stand, if one stands there. */
+    private Optional<String> hostArea(Activation a) {
+        if (!(plugin instanceof ro.nibiru.events.NibiruEventsPlugin events) || !a.brand().startsWith("demo-")) return Optional.empty();
+        String area = "corner-" + a.brand().substring(5);
+        return events.life().get(area).filter(spec -> spec.npcs().keySet().stream().anyMatch(HOSTS::contains)).map(spec -> area);
+    }
+
+    /** A click on the promoter: the same as the old click on the stand. True when the game (or the menu) started. */
+    private boolean host(Player player, String activationId) {
+        Activation a = activations.get(activationId);
+        if (a == null) return false;
+        Game game = running.get(a.id());
+        if (game != null) {
+            if (!game.player.equals(player))
+                player.sendActionBar(Text.mm("<gray>Ocupat: joaca <white>" + game.player.getName() + "</white>. Urmezi tu!</gray>"));
+            return false;
+        }
+        if (runCommand(player, a)) return true;
+        Optional<String> refused = start(player, a);
+        refused.ifPresent(reason -> player.sendActionBar(Text.mm("<gold>" + Text.escape(reason) + "</gold>")));
+        return refused.isEmpty();
+    }
+
     private Stand spawnStand(Activation a, Location base) {
         Stand stand = new Stand();
         stand.base = base;
+        Optional<String> host = hostArea(a);
+        host.ifPresent(area -> {
+            var events = (ro.nibiru.events.NibiruEventsPlugin) plugin;
+            for (String id : HOSTS) events.life().duty(area, id, ro.nibiru.events.life.Duty.of(p -> host(p, a.id()))
+                    .says(HOST_LINES.getOrDefault(a.brand(), "")));
+        });
         if (BOOTHS.contains(a.brand())) {
             booths.place(a.id(), "stand_" + a.brand().substring(5), base);
         }
@@ -377,7 +415,8 @@ public final class ActivationService implements Listener {
             text.append("<color:").append(color).append("><b>").append(Text.escape(brandName)).append("</b></color>\n");
         }
         text.append("<white>").append(hasCommand(a) ? a.string("command-title", a.name()) : a.name()).append("</white>\n<gray>")
-                .append(hasCommand(a) ? a.string("command-hint", "Click pe stand") : "Click pe stand ca sa joci").append("</gray>");
+                .append(hasCommand(a) ? a.string("command-hint", host.isPresent() ? "Click pe gazda standului" : "Click pe stand")
+                        : host.isPresent() ? "Click pe gazda standului ca sa joci" : "Click pe stand ca sa joci").append("</gray>");
         if (a.points() > 0 && !hasCommand(a)) {
             text.append("\n<gold>pana la ").append(a.points()).append(" ").append(points.unit()).append("</gold>");
         }
@@ -399,14 +438,17 @@ public final class ActivationService implements Listener {
             Props.tag(d, OWNER);
         });
         stand.entities.add(prop);
-        Interaction hit = base.getWorld().spawn(base, Interaction.class, i -> {
-            i.setInteractionWidth(1.4f);
-            i.setInteractionHeight(2.2f);
-            i.setResponsive(true);
-            Props.tag(i, OWNER);
-        });
-        stand.entities.add(hit);
-        routes.put(hit.getUniqueId(), new Route(null, "station", a.id()));
+        // Without a promoter by the stand, the stand itself still answers a click.
+        if (host.isEmpty()) {
+            Interaction hit = base.getWorld().spawn(base, Interaction.class, i -> {
+                i.setInteractionWidth(1.4f);
+                i.setInteractionHeight(2.2f);
+                i.setResponsive(true);
+                Props.tag(i, OWNER);
+            });
+            stand.entities.add(hit);
+            routes.put(hit.getUniqueId(), new Route(null, "station", a.id()));
+        }
         return stand;
     }
 

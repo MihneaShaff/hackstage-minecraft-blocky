@@ -39,8 +39,11 @@ final class Crew {
     private final List<Entity> staff = new ArrayList<>();
     private final Collection<Player> audience = new java.util.HashSet<>();
     private TextDisplay scores;
-    private Interaction counter;
-    private double wait;
+    private TextDisplay bubble;
+    private double wait, bubbleLeft;
+    private int line;
+    private static final String[] LINES = {"Alege-ti placa si protectiile!", "Casca intai, apoi trucurile!",
+            "Placa noua? Am exact ce-ti trebuie.", "Rotile sunt unse, tu esti gata?"};
 
     Crew(SkateModule module, World world) {
         this.module = module;
@@ -64,6 +67,7 @@ final class Crew {
                 return;
             }
             if (staff.isEmpty() || staff.stream().anyMatch(e -> !e.isValid())) staff();
+            face(near);
             if (npcs && (skaters.isEmpty() || skaters.stream().anyMatch(s -> !s.figure.valid()))) skaters();
             show(near);
             for (Skater s : skaters) s.figure.audience(near.stream().filter(p -> p.getLocation().distance(at(s)) < SEE).toList());
@@ -116,15 +120,9 @@ final class Crew {
             m.setImmovable(true);
             m.setRemoveWhenFarAway(false);
         }));
-        // The whole counter answers a click, not only the clerk behind it.
+        // Bogdan himself takes the click (no invisible box over the counter): docs/ZONE-LIFE.md, operators.
         Vector3f front = new Vector3f((float) -Math.sin(Math.toRadians(shop.getYaw())), 0, (float) Math.cos(Math.toRadians(shop.getYaw())));
-        counter = audiences.spawnFor(module.plugin(), shop.clone().add(front.x * .9, .2, front.z * .9), Interaction.class, List.of(), e -> {
-            e.setInteractionWidth(2.6f);
-            e.setInteractionHeight(1.9f);
-            e.setResponsive(true);
-        });
-        staff.add(counter);
-        staff.add(text(shop.clone().add(front.x * 1.6, 2.35, front.z * 1.6), shop.getYaw(), .8f, "<white>Click: <#f5b014>placi si protectii", true));
+        staff.add(text(shop.clone().add(front.x * 1.6, 2.35, front.z * 1.6), shop.getYaw(), .8f, "<white>Click pe Bogdan: <#f5b014>placi si protectii", true));
         Location judge = location("skate.judge");
         Vector3f out = new Vector3f((float) -Math.sin(Math.toRadians(judge.getYaw())), 0, (float) Math.cos(Math.toRadians(judge.getYaw())));
         scores = text(judge.clone().add(out.x * 2.2, 1.6, out.z * 2.2), judge.getYaw(), 1.7f, module.board(), false);
@@ -170,7 +168,37 @@ final class Crew {
     }
 
     boolean isCounter(Entity e) {
-        return e.equals(counter) || !staff.isEmpty() && e.equals(staff.getFirst());
+        return !staff.isEmpty() && e.equals(staff.getFirst());
+    }
+
+    /** Bogdan turns to the nearest guest at the counter. */
+    private void face(Collection<Player> near) {
+        if (staff.isEmpty() || !(staff.getFirst() instanceof Mannequin clerk) || !clerk.isValid()) return;
+        Location eye = clerk.getEyeLocation();
+        near.stream().filter(p -> p.getWorld() == world && p.getLocation().distanceSquared(eye) < 25)
+                .min(java.util.Comparator.comparingDouble(p -> p.getLocation().distanceSquared(eye))).ifPresent(p -> {
+                    var d = p.getEyeLocation().toVector().subtract(eye.toVector());
+                    float yaw = (float) Math.toDegrees(Math.atan2(-d.getX(), d.getZ()));
+                    float pitch = (float) Math.toDegrees(-Math.atan2(d.getY(), Math.hypot(d.getX(), d.getZ())));
+                    clerk.setRotation(yaw, Math.clamp(pitch, -30f, 30f));
+                });
+        if (bubble != null && (bubbleLeft -= .5) <= 0) {
+            bubble.remove();
+            bubble = null;
+        }
+    }
+
+    /** A short line over Bogdan's head when a player opens the shop. */
+    void greet(Player player) {
+        if (staff.isEmpty() || !(staff.getFirst() instanceof Mannequin clerk) || !clerk.isValid()) return;
+        clerk.swingMainHand();
+        String text = "<white>" + LINES[line++ % LINES.length];
+        if (bubble == null || !bubble.isValid()) {
+            Location at = clerk.getLocation().add(0, 2.62, 0);
+            bubble = text(at, 0, .62f, text, true);
+            module.api().audiences().show(module.plugin(), bubble, audience);
+        } else bubble.text(Texts.mm(text));
+        bubbleLeft = 3.5;
     }
 
     String state() {
@@ -178,6 +206,8 @@ final class Crew {
     }
 
     void remove() {
+        if (bubble != null) bubble.remove();
+        bubble = null;
         skaters.forEach(s -> s.figure.remove());
         skaters.clear();
         staff.forEach(Entity::remove);

@@ -15,7 +15,7 @@ balloons:
   cooldown: 300
   title: "SPARGE BALOANELE"
   rules:
-    - "<white>Click dreapta pe tejghea"
+    - "<white>Vorbeste cu Nea Fane"
     - "<white>si ai 30 de secunde."
     - ""
     - "<white>Tinteste si da click:"
@@ -30,7 +30,7 @@ striker:
   cooldown: 300
   title: "BATE CLOPOTUL"
   rules:
-    - "<white>Click dreapta pe tinta"
+    - "<white>Vorbeste cu Gigi Ciocan"
     - "<white>si ai 3 lovituri."
     - ""
     - "<white>Da click cand bara"
@@ -45,7 +45,7 @@ zipline:
     - "<white>Urca pe scara curcubeu"
     - "<white>sau intra in liftul de apa."
     - ""
-    - "<white>Sus, click dreapta pe ham:"
+    - "<white>Sus, vorbeste cu Sorin:"
     - "<white>zbori peste piata pana pe plaja."
     - ""
     - "<gray>SHIFT: cobori direct la sosire"

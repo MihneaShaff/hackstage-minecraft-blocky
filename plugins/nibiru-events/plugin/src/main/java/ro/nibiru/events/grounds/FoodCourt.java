@@ -125,20 +125,19 @@ public final class FoodCourt extends Venue {
             stations.put(key,group);
             group.add(world.spawn(local(at,0,.35,1.08),TextDisplay.class,d -> {
                 d.setVisibleByDefault(false);
-                d.text(Text.mm("<gold>"+item.caption()+"\n<white>Click • gratuit"));
+                d.text(Text.mm("<gold>"+item.caption()+"\n<white>Click pe bucatar • gratuit"));
                 d.setBillboard(Display.Billboard.VERTICAL);
                 d.setBrightness(new Display.Brightness(15,15));
                 var tr=d.getTransformation();
                 tr.getScale().set(.76f);
                 d.setTransformation(tr);
             }));
-            for (int x=-2;x<=2;x++) {
-                group.add(hit(local(at,x*.9,0,.75),1.1f));
-                group.add(hit(local(at,x*.9,3.05,1.4),1.75f));
-            }
+            // The cook behind the counter takes the order: no invisible click boxes over the counter (docs/ZONE-LIFE.md).
             group.add(world.spawn(local(at,0,0,-.26),Mannequin.class,m -> {
                 m.setVisibleByDefault(false);
                 NpcSkins.apply(m,"chef_1",false,plugin.getLogger());
+                m.customName(Text.mm("<gold>Bucatarul</gold>"));
+                m.setCustomNameVisible(true);
                 m.setInvulnerable(true);
                 m.setSilent(true);
                 m.setCollidable(false);
@@ -150,6 +149,7 @@ public final class FoodCourt extends Venue {
                 if (!(e instanceof TextDisplay)) targets.put(e.getUniqueId(),id);
             }
         }
+        for (Entity e:group) if (e instanceof Mannequin cook) face(cook);
         for (Player p:world.getPlayers()) {
             boolean show=p.getLocation().distanceSquared(at)<=56*56;
             for (Entity e:group) {
@@ -164,13 +164,14 @@ public final class FoodCourt extends Venue {
         return at.clone().add(-c*right-s*forward,up,-s*right+c*forward);
     }
 
-    private Interaction hit(Location at,float height) {
-        return world.spawn(at,Interaction.class,i -> {
-            i.setVisibleByDefault(false);
-            i.setInteractionWidth(.9f);
-            i.setInteractionHeight(height);
-            i.setResponsive(true);
-        });
+    /** The cook looks at the nearest guest at the counter, else straight ahead. */
+    private static void face(Mannequin cook) {
+        var eye=cook.getEyeLocation();
+        cook.getWorld().getNearbyPlayers(eye,5).stream().filter(p -> p.getGameMode()!=org.bukkit.GameMode.SPECTATOR)
+                .min(java.util.Comparator.comparingDouble(p -> p.getLocation().distanceSquared(eye))).ifPresent(p -> {
+                    var turned=ro.nibiru.events.util.Frames.lookingAt(eye,p.getEyeLocation());
+                    cook.setRotation(turned.getYaw(),Math.clamp(turned.getPitch(),-30f,30f));
+                });
     }
 
     private void removeStation(String key) {
@@ -219,6 +220,7 @@ public final class FoodCourt extends Venue {
         if (id == null) return;
         e.setCancelled(true);
         Player p = e.getPlayer();
+        if (e.getRightClicked() instanceof Mannequin cook) cook.swingMainHand();
         MenuItem item = menu.stream().filter(m -> m.id().equals(id)).findFirst().orElseThrow();
         Inventory inv = Bukkit.createInventory(null,9,Text.mm("<dark_purple>Food Corner • " + item.caption()));
         inv.setItem(4,snack(item));

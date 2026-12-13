@@ -6,7 +6,7 @@
 | `east` | 124, 99, -186 | 210, 87, -80 | 1.5 | 137 m, about 13 s |
 | `beach` | 207, 104, 262 | 207, 88, 400 | 2.75 | 139 m, about 13 s |
 
-Right-click the harness that hangs at START. One rider per line. The ride speeds up with the drop, from 6 up to 16 blocks per second, and
+Right-click the attendant on the start deck (Sorin Ham on the beach tower, Vali Cablu and Marcel Coarda on the old towers), or the harness that hangs at START. One rider per line. The ride speeds up with the drop, from 6 up to 16 blocks per second, and
 brakes to 3 before the landing deck. Creative players can ride, spectators cannot; every refusal says why on the action bar.
 Sneak to finish early. However a ride ends (end of the line, sneak, change of mode, quit, crash) the player stands on the landing deck, or
 on world spawn if the whole deck is blocked. After a landing it takes 15 seconds before the same player can board again.
@@ -62,8 +62,8 @@ What the plugin has to know (play spots, boards, where balloons fly) is in `layo
 ## The two games (`fair`)
 | | How to play | Points |
 |---|---|---|
-| **Sparge baloanele** | Right-click the counter. 30 seconds, every click is a dart. Balloons sway in three rows, a golden one runs along the top | 1 each, golden 3, at most 15 a round |
-| **Bate clopotul** | Right-click the target. Three blows: click when the bar is at its green end; the bar swings faster each time | Bell 5, then 3, 2 or 1, at most 15 a round |
+| **Sparge baloanele** | Right-click Nea Fane Balon, behind the east end of the counter. 30 seconds, every click is a dart (on the counter too). Balloons sway in three rows, a golden one runs along the top | 1 each, golden 3, at most 15 a round |
+| **Bate clopotul** | Right-click Gigi Ciocan, east of the pad. Three blows: click when the bar is at its green end; the bar swings faster each time | Bell 5, then 3, 2 or 1, at most 15 a round |
 
 - One player at a time, the others see the round. Walking more than 6 blocks away ends it.
 - Points go through the points service behind `PointsBank`, so the daily cap of [POINTS.md](POINTS.md) holds. On top of it each game pays **3

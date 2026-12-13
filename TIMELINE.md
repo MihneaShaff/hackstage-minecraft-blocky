@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 06:09 — A person at every action, no more clicking the air
+- Every ride now has an attendant at its entrance: right-click **Nea Mircea Roata** at the wheel, **Costel Gravitatie** at the drop tower ("Centura pusa? Hai sus!"), **Roxana Rotila** at the roller rink, and so on. A closed ride: the attendant tells you.
+- Attendants on the three zipline decks, stall keepers at the balloon gallery and the bell hammer, a referee at football and basketball, **Nea Rege** at the giant chess and **Pusa Premiu** at the Hype Play prize desk.
+- People who were already there now do the job: the brand promoters start their stand's game, the bartenders at VIP and the Beraria open the menu, the Food Corner cooks, the food street staff and Bogdan at the skate shop.
+- Chairs, tables, kiosks, game machines and the zipline harness stay clickable as before. [Full list and install steps](docs/ZONE-LIFE.md#operators-npcs-that-do-the-action). Not on the live server yet.
+
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.

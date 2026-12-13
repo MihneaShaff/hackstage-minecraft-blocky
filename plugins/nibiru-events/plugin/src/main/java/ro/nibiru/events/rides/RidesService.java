@@ -22,13 +22,11 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Interaction;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDismountEvent;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -37,18 +35,17 @@ import org.bukkit.util.Vector;
 import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.life.Walkable;
 import ro.nibiru.events.util.EventClock;
+import ro.nibiru.events.life.Duty;
 import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
 /**
- * The Lunapark rides (zone F) and the roller rink (zone Q), configured in {@code rides.yml}. Entrances (click
- * targets and labels) exist only while players are near; seats and props only while someone rides. Every way off
+ * The Lunapark rides (zone F) and the roller rink (zone Q), configured in {@code rides.yml}. Each entrance has an
+ * attendant NPC (life.yml, {@code operators: op-<ride>}) who lets players on; seats and props exist only while someone rides. Every way off
  * a ride (end, SHIFT, quit, reload, disable) lands the player on the ride's exit. Docs: docs/RIDES.md.
  */
 public final class RidesService implements Listener {
     public static final List<String> IDS = List.of("wheel", "carousel", "drop", "bumper", "coaster", "swing", "rink");
-
-    private record Hit(Ride ride, Ride.Button button) {}
 
     private final NibiruEventsPlugin plugin;
     private final ZoneId zone;
@@ -57,9 +54,6 @@ public final class RidesService implements Listener {
     private final NamespacedKey recovery;
     private final Map<String, Ride> rides = new LinkedHashMap<>();
     private final Map<String, String> errors = new LinkedHashMap<>();
-    private final Map<String, Interaction> buttons = new HashMap<>();
-    private final Map<String, TextDisplay> labels = new HashMap<>();
-    private final Map<UUID, Hit> hits = new HashMap<>();
     private final Set<UUID> pending = new HashSet<>();
     private double proximity = 40, audience = 64;
     private Instant last;
@@ -98,6 +92,16 @@ public final class RidesService implements Listener {
         File data = new File(plugin.getDataFolder(), "data/rides");
         data.mkdirs();
         for (String id : IDS) load(yaml, id, data);
+        for (String id : IDS) {
+            plugin.life().duty("op-" + id, "*", Duty.of(player -> use(player, id))
+                    .when(() -> rides.containsKey(id))
+                    .open(() -> rides.containsKey(id) && rides.get(id).open)
+                    .label(() -> {
+                        Ride ride = rides.get(id);
+                        return ride == null ? null : ride.buttons().getFirst().label()
+                                + (ride.open ? "" : "\n<red>Inchis momentan</red>");
+                    }));
+        }
     }
 
     private void load(YamlConfiguration yaml, String id, File data) {
@@ -136,7 +140,6 @@ public final class RidesService implements Listener {
         Ride ride = rides.remove(id);
         boolean open = ride == null || ride.open;
         if (ride != null) {
-            removeButtons(ride);
             ride.stop();
             ride.undress();
         }
@@ -156,17 +159,8 @@ public final class RidesService implements Listener {
         }
         rides.clear();
         swaps.clear();
-        clearButtons();
         pending.clear();
         Props.removeAll(Seat.TAG);
-    }
-
-    private void clearButtons() {
-        buttons.values().forEach(Entity::remove);
-        labels.values().forEach(Entity::remove);
-        buttons.clear();
-        labels.clear();
-        hits.clear();
     }
 
     // ------------------------------------------------------------------ models and the blocks they replace
@@ -253,8 +247,7 @@ public final class RidesService implements Listener {
                 }
                 ride.open = action.equals("open");
                 if (!ride.open) ride.stop();
-                removeButtons(ride);
-                out.add("<aqua>" + ride.name + " • " + (ride.open ? "deschisa" : "inchisa"));
+                    out.add("<aqua>" + ride.name + " • " + (ride.open ? "deschisa" : "inchisa"));
                 return out;
             }
             case "swap", "restore" -> {
@@ -369,90 +362,36 @@ public final class RidesService implements Listener {
     private void presence() {
         for (Ride ride : rides.values()) {
             dress(ride);
-            for (var button : ride.buttons()) {
-                String key = ride.id + "/" + button.id();
-                var at = button.at();
-                boolean near = Props.loaded(at) && Props.anyPlayerNear(at, proximity);
-                Interaction hit = buttons.get(key);
-                if (!near) {
-                    if (hit != null) {
-                        hits.remove(hit.getUniqueId());
-                        hit.remove();
-                        buttons.remove(key);
-                    }
-                    var label = labels.remove(key);
-                    if (label != null) label.remove();
-                    continue;
-                }
-                if (hit == null || !hit.isValid()) {
-                    if (hit != null) hits.remove(hit.getUniqueId());
-                    hit = at.getWorld().spawn(at, Interaction.class, i -> {
-                        Props.tag(i, Seat.TAG);
-                        i.setInteractionWidth(button.width());
-                        i.setInteractionHeight(button.height());
-                        i.setResponsive(true);
-                    });
-                    buttons.put(key, hit);
-                    hits.put(hit.getUniqueId(), new Hit(ride, button));
-                }
-                TextDisplay label = labels.get(key);
-                if (label == null || !label.isValid()) {
-                    String text = button.label() + (ride.open ? "" : "\n<red>Inchis momentan</red>");
-                    label = at.getWorld().spawn(at.clone().add(0, button.height() + .35, 0), TextDisplay.class, d -> {
-                        Props.tag(d, Seat.TAG);
-                        d.setVisibleByDefault(false);
-                        d.text(Text.mm(text));
-                        d.setBillboard(Display.Billboard.VERTICAL);
-                        d.setBrightness(new Display.Brightness(15, 15));
-                    });
-                    labels.put(key, label);
-                }
-                Props.audience(plugin, label, Props.playersNear(at, proximity));
-            }
             if (!ride.props().isEmpty()) showProps(ride);
-        }
-    }
-
-    private void removeButtons(Ride ride) {
-        for (var button : ride.buttons()) {
-            String key = ride.id + "/" + button.id();
-            var hit = buttons.remove(key);
-            if (hit != null) {
-                hits.remove(hit.getUniqueId());
-                hit.remove();
-            }
-            var label = labels.remove(key);
-            if (label != null) label.remove();
         }
     }
 
     // ------------------------------------------------------------------ events
 
-    @EventHandler(ignoreCancelled = true)
-    public void click(PlayerInteractEntityEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND) return;
-        Hit hit = hits.get(event.getRightClicked().getUniqueId());
-        if (hit == null) return;
-        event.setCancelled(true);
-        Player player = event.getPlayer();
-        Ride ride = hit.ride();
+    /**
+     * A click on the ride's attendant. On the rink, a skater who clicks gives the skates back (the old inside gate).
+     * True when the player got on (or off the rink); otherwise the reason is in the action bar.
+     */
+    boolean use(Player player, String id) {
+        Ride ride = rides.get(id);
+        if (ride == null) return false;
+        String button = ride instanceof RollerRink && ride.has(player) ? "inside" : "entrance";
         String refused;
         if (player.getGameMode() == GameMode.SPECTATOR) refused = "Atractiile nu merg in modul spectator.";
-        else if (player.getWorld() != hit.button().at().getWorld()
-                || player.getLocation().distanceSquared(hit.button().at()) > 25) refused = "Vino mai aproape.";
         else if (!ride.open) refused = ride.name + " e inchisa acum.";
         else if (player.isInsideVehicle()) refused = "Coboara intai (SHIFT).";
         else if (rides.values().stream().anyMatch(r -> r != ride && r.has(player)))
             refused = "Esti deja la alta atractie.";
-        else refused = ride.click(player, hit.button().id(), EventClock.now());
+        else refused = ride.click(player, button, EventClock.now());
         if (refused != null) {
             player.sendActionBar(Text.mm("<gold>" + refused + "</gold>"));
-            return;
+            return false;
         }
         if (ride.seats.containsKey(player)) {
             remember(player, ride.exit());
             showProps(ride);
         }
+        return true;
     }
 
     @EventHandler
