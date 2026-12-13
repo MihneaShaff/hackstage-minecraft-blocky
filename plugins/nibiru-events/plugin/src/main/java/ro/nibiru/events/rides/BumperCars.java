@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -27,12 +28,17 @@ import ro.nibiru.events.util.Text;
  */
 final class BumperCars extends Ride {
     private static final String[] COLOURS = {"red", "blue", "lime", "orange", "magenta", "cyan", "yellow", "purple"};
+    private static final List<String> MODELS = List.of("rides_bumper_car", "rides_bumper_car_ice", "rides_bumper_car_gold",
+            "rides_bumper_car_mint", "rides_bumper_car_pink");
     private static final Vector3f BODY = new Vector3f(1.15f, .5f, 1.6f);
 
     private final BumperPhysics physics;
     private final Map<Player, BumperPhysics.Car> driven = new LinkedHashMap<>();
     private final Map<Player, Instant> started = new HashMap<>();
-    private final Map<BumperPhysics.Car, BlockDisplay> npcs = new LinkedHashMap<>();
+    private final Set<BumperPhysics.Car> npcs = new LinkedHashSet<>();
+    /** What an NPC car looks like: a block display, or a model (which a driver's car has too). */
+    private final Map<BumperPhysics.Car, BlockDisplay> blocks = new HashMap<>();
+    private final Map<BumperPhysics.Car, Scene.Piece> bodies = new HashMap<>();
     private final Map<BumperPhysics.Car, double[]> targets = new HashMap<>();
     private final Map<Player, Long> honked = new HashMap<>(), knocked = new HashMap<>();
     private final int maxDrivers, npcCars;
@@ -78,8 +84,58 @@ final class BumperCars extends Ride {
 
     private List<BumperPhysics.Car> cars() {
         List<BumperPhysics.Car> all = new ArrayList<>(driven.values());
-        all.addAll(npcs.keySet());
+        all.addAll(npcs);
         return all;
+    }
+
+    @Override
+    List<String> models() {
+        return MODELS;
+    }
+
+    /** With models the NPC cars stay in the hall between sessions, parked in a row along the south wall. */
+    @Override
+    void build() {
+        for (int i = 0; i < npcCars; i++) {
+            double x = physics.minX + (physics.maxX - physics.minX) * (i + .5) / npcCars, z = physics.maxZ - 1.2;
+            if (!physics.blocked.contains(BumperPhysics.cell((int) Math.round(x), (int) Math.round(z))))
+                addNpc(new BumperPhysics.Car(x, z, 180, true));
+        }
+    }
+
+    @Override
+    void undress() {
+        clearNpcs();
+        super.undress();
+    }
+
+    private void addNpc(BumperPhysics.Car car) {
+        npcs.add(car);
+        body(car);
+        if (scene != null) return;
+        blocks.put(car, Seat.spawn(place(car), nextColour(), BODY, bodyOffset()));
+        service.showProps(this);
+    }
+
+    private void removeNpc(BumperPhysics.Car car) {
+        npcs.remove(car);
+        targets.remove(car);
+        var block = blocks.remove(car);
+        if (block != null) block.remove();
+        var body = bodies.remove(car);
+        if (body != null) body.remove();
+    }
+
+    private void body(BumperPhysics.Car car) {
+        if (scene != null) bodies.put(car, scene.add(MODELS.get(colour++ % MODELS.size()), floor(car), Pose.facing(car.yaw)));
+    }
+
+    private Location floor(BumperPhysics.Car car) {
+        return anchor.clone().add(car.x, 0, car.z);
+    }
+
+    private void moveBodies() {
+        bodies.forEach((car, body) -> body.move(floor(car), Pose.facing(car.yaw)));
     }
 
     private String nextColour() {
@@ -101,12 +157,14 @@ final class BumperCars extends Ride {
         if (spot == null) return "Pista e plina. Revino imediat.";
         var car = new BumperPhysics.Car(spot[0], spot[1], ThreadLocalRandom.current().nextDouble(-180, 180), false);
         Location at = place(car);
-        var seat = new Seat(at, nextColour(), BODY, bodyOffset());
-        pole(seat, at);
+        var seat = scene != null ? bare(at) : new Seat(at, nextColour(), BODY, bodyOffset());
+        if (scene == null) pole(seat, at);
         if (!seat.mount(service, player)) {
             seat.remove();
             return "Nu te-am putut aseza. Mai incearca o data.";
         }
+        if (scene != null) player.setRotation((float) car.yaw, 0);
+        body(car);
         seats.put(player, seat);
         driven.put(player, car);
         started.put(player, now);
@@ -118,7 +176,8 @@ final class BumperCars extends Ride {
 
     @Override
     void left(Player player) {
-        driven.remove(player);
+        var body = bodies.remove(driven.remove(player));
+        if (body != null) body.remove();
         started.remove(player);
         honked.remove(player);
     }
@@ -128,7 +187,13 @@ final class BumperCars extends Ride {
         for (var entry : List.copyOf(seats.entrySet()))
             if (!entry.getValue().seated()) service.leaveLater(this, entry.getKey());
         if (driven.isEmpty()) {
-            clearNpcs();
+            if (scene == null) clearNpcs();
+            else if (npcs.stream().anyMatch(c -> Math.hypot(c.vx(), c.vz()) > .02)) {
+                // The last driver left: the cars roll to a stop where they are.
+                for (var car : npcs) physics.drive(car, 0, 0, dt);
+                physics.step(cars(), dt);
+                moveBodies();
+            }
             return;
         }
         long ms = now.toEpochMilli();
@@ -153,7 +218,7 @@ final class BumperCars extends Ride {
                 p.sendActionBar(Text.mm("<yellow>Mai ai " + (int) Math.ceil(session - used) + "s</yellow>"));
         }
         topUpNpcs();
-        for (var entry : npcs.entrySet()) npc(entry.getKey(), ms, dt);
+        for (var car : npcs) npc(car, ms, dt);
         var bumps = physics.step(cars(), dt);
         for (var bump : bumps) {
             var at = anchor.clone().add(bump.x(), .8, bump.z());
@@ -171,23 +236,20 @@ final class BumperCars extends Ride {
             seat.move(at);
             for (var part : seat.parts) Seat.move(part, at);
         }
-        for (var entry : npcs.entrySet()) Seat.move(entry.getValue(), place(entry.getKey()));
+        blocks.forEach((car, block) -> Seat.move(block, place(car)));
+        moveBodies();
         knockWalkers(ms);
     }
 
     private void topUpNpcs() {
         int wanted = Math.max(0, npcCars - driven.size());
         while (npcs.size() > wanted) {
-            var first = npcs.keySet().iterator().next();
-            npcs.remove(first).remove();
-            targets.remove(first);
+            removeNpc(npcs.iterator().next());
         }
         while (npcs.size() < wanted) {
             double[] spot = free();
             if (spot == null) return;
-            var car = new BumperPhysics.Car(spot[0], spot[1], ThreadLocalRandom.current().nextDouble(-180, 180), true);
-            npcs.put(car, Seat.spawn(place(car), nextColour(), BODY, bodyOffset()));
-            service.showProps(this);
+            addNpc(new BumperPhysics.Car(spot[0], spot[1], ThreadLocalRandom.current().nextDouble(-180, 180), true));
         }
     }
 
@@ -234,21 +296,19 @@ final class BumperCars extends Ride {
     }
 
     private void clearNpcs() {
-        npcs.values().forEach(BlockDisplay::remove);
-        npcs.clear();
-        targets.clear();
+        for (var car : List.copyOf(npcs)) removeNpc(car);
     }
 
     @Override
     void stop() {
         super.stop();
-        clearNpcs();
+        if (scene == null) clearNpcs();
     }
 
     @Override
     Collection<Display> props() {
         var all = new ArrayList<>(super.props());
-        all.addAll(npcs.values());
+        all.addAll(blocks.values());
         return all;
     }
 
