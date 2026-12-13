@@ -3,6 +3,7 @@ package ro.nibiru.core;
 import kr.toxicity.model.api.BetterModel;
 import kr.toxicity.model.api.bukkit.platform.BukkitAdapter;
 import kr.toxicity.model.api.tracker.DummyTracker;
+import kr.toxicity.model.api.tracker.ModelScaler;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -32,6 +33,7 @@ final class SkyTraffic implements Runnable {
     private final NibiruCore plugin;
     private final BukkitTask task;
     private final double rangeSquared, speed;
+    private final float scale;
     private int tick;
 
     SkyTraffic(NibiruCore plugin) {
@@ -39,6 +41,7 @@ final class SkyTraffic implements Runnable {
         var config = plugin.getConfig();
         rangeSquared = Math.pow(Math.clamp(config.getInt("sky.range", 176), 32, 320), 2);
         speed = Math.clamp(config.getDouble("sky.speed", 1), 0.1, 3);
+        scale = (float) Math.clamp(config.getDouble("sky.scale", 2.5), 0.5, 5);
         task = plugin.getServer().getScheduler().runTaskTimer(plugin, this, 20, 1);
     }
 
@@ -68,6 +71,7 @@ final class SkyTraffic implements Runnable {
                     var model = BetterModel.model(route.model);
                     if (model.isEmpty()) break; // model pack may still be loading
                     ship = model.get().create(BukkitAdapter.adapt(at));
+                    ship.scaler(ModelScaler.value(scale));
                     active.put(route, ship);
                 }
                 if (!ship.isSpawned(p.getUniqueId())) ship.spawn(BukkitAdapter.adapt(p));

@@ -126,9 +126,9 @@ public final class Landmarks {
 
     // ------------------------------------------------------------------ entrances + astronaut + letters
 
-    private static final String ARCH = "<bold><gradient:#ff4fd8:#a05cff>NEBUNIRU</gradient></bold>\n<white>ORASUL FESTIVAL</white>";
+    private static final String ARCH = "<bold><gradient:#ff4fd8:#a05cff>NEBUNIRU</gradient></bold>\n<white>STATIUNE DE LUX</white>";
 
-    /** "NEBUNIRU / ORASUL FESTIVAL" arch: two stepped pylons with glow edges and a lintel, 27 wide × 15 high. */
+    /** "NEBUNIRU / STATIUNE DE LUX" arch: two stepped pylons with glow edges and a lintel, 27 wide × 15 high. */
     private static void entrance(Site s, int x, int z, boolean spansZ) {
         Out o = s.out;
         int half = 13, top = Y + 14;

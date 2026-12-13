@@ -75,7 +75,7 @@ public final class SiteGen {
                     sender.sendMessage(NibiruCore.msg("<red>Missing " + png.getPath()));
                     return;
                 }
-                sender.sendMessage(NibiruCore.msg("<gray>Building the site buffer…"));
+                sender.sendMessage(NibiruCore.msg("<gray>Building the site buffer..."));
                 Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
                     try {
                         Site site = SiteBuilder.build(png);
@@ -155,7 +155,7 @@ public final class SiteGen {
                 return;
             }
             // The session is closed (= flushed to the world) here.
-            tell(sender, "<green>Site pasted: <white>" + n[0] + "</white> blocks in " + (System.currentTimeMillis() - t0) + " ms. <gray>Spawning props…");
+            tell(sender, "<green>Site pasted: <white>" + n[0] + "</white> blocks in " + (System.currentTimeMillis() - t0) + " ms. <gray>Spawning props...");
             Bukkit.getScheduler().runTask(plugin, () -> respawnProps(sender, world, site.props));
         });
     }

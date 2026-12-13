@@ -55,6 +55,12 @@ final class RideMath {
         return before + full - omega * r * smoothArea((run - t) / r);
     }
 
+    /** The moment of a spinning run that slows down from the speed it has at {@code t} (t itself once slowing). */
+    static double spinDownFrom(double t, double run, double ramp) {
+        double r = Math.min(ramp, run / 2);
+        return Math.max(t, run - Math.min(Math.max(t, 0), r));
+    }
+
     /** Carousel horse height offset: 0..amplitude, each horse a quarter period after the previous. */
     static double bob(double t, int horse, double amplitude, double period) {
         return amplitude * (.5 + .5 * Math.sin(2 * Math.PI * t / period + horse * Math.PI / 2));

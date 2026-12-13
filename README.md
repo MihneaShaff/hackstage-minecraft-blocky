@@ -136,8 +136,10 @@ What we used to build this project, and which parts were made by AI or with its 
 - All in-game brands are fictional placeholders (`demo-*`); figures about Blocky Studios and Global Records come from their public websites.
 ## For the team: documentation
 - **Timeline for organizers:** [TIMELINE.md](TIMELINE.md)
+- **Chat history with the AI:** [chat-history/](chat-history/2026-12-12-blocky-map-and-server.md), how the server and the first map were built
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Plan of the current big update (land, interfaces, who writes what):** [docs/RESORT-PLAN.md](docs/RESORT-PLAN.md)
+- **Words players see, the checker and `/ne texts fix`:** [docs/TEXTS.md](docs/TEXTS.md)
 - **Server state and deploy log:** [docs/SERVER.md](docs/SERVER.md)
 - **Core API for modules:** [docs/CORE-API.md](docs/CORE-API.md)
 - **Full-screen menus for any module:** [docs/MENUS.md](docs/MENUS.md)
@@ -148,6 +150,7 @@ What we used to build this project, and which parts were made by AI or with its 
 - [NEBUNIRU Shop](docs/SHOP-BUILD.md) — store generation, IRL Rewards and merch.
 - [docs/BIOME.md](docs/BIOME.md): the brighter green resort biome (datapack, `/ne biome paint`).
 - [docs/BLOCK-CONNECTIONS.md](docs/BLOCK-CONNECTIONS.md): `/ne blocks connect` joins glass panes, iron bars, fences and walls.
+- [Big Top game and placement contract](docs/CIRCUS-BUILD.md)
 - [Space Theatre and The Fool](docs/LANDMARKS.md)
 - **Living site (NPCs and zone intros, LED screens, brand activations, NIBIRU points):** [docs/ZONE-LIFE.md](docs/ZONE-LIFE.md) · [Hype Play hall](docs/HYPE-PLAY.md) · [docs/SCREENS.md](docs/SCREENS.md) · [docs/ACTIVATIONS.md](docs/ACTIVATIONS.md) · [docs/POINTS.md](docs/POINTS.md)
 - **Cinematic tour for the presentation video (camera shots, titles, dancing crowd, stage host, OBS recording guide):** [docs/CINEMATIC.md](docs/CINEMATIC.md)

@@ -91,7 +91,7 @@ public final class ResourcePackManager implements ResourcePackService, Listener 
         try (var in = plugin.getResource("resourcepack-default/pack.mcmeta")) {
             Files.createDirectories(baseFolder());
             if (in != null) Files.copy(in, meta);
-            else Files.writeString(meta, "{\"pack\":{\"description\":\"NIBIRU\",\"min_format\":69,\"max_format\":999}}\n", StandardCharsets.UTF_8);
+            else Files.writeString(meta, "{\"pack\":{\"description\":\"NEBUNIRU\",\"min_format\":69,\"max_format\":999}}\n", StandardCharsets.UTF_8);
         } catch (IOException e) {
             plugin.getLogger().warning("Could not create " + meta + ": " + e.getMessage());
         }

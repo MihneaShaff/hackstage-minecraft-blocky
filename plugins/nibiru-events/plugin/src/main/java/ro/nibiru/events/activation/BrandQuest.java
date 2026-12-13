@@ -42,7 +42,7 @@ final class BrandQuest {
                     continue;
                 }
                 Location loc = zones.anchor(a.anchor()).map(l -> Frames.offset(l, a.offset())).orElse(null);
-                String distance = "—", check = "";
+                String distance = "-", check = "";
                 if (sender instanceof Player p) {
                     int best = board.best(a.brand(), p.getUniqueId());
                     check = best > 0 ? "<green>✔ " + best + "% " : "<gray>○ ";

@@ -110,7 +110,7 @@ public record Summary(String text, List<String> recommendations, String source) 
 
     /** The system prompt for the Claude call. The facts go in the user message. */
     static final String SYSTEM = """
-            Esti analist de marketing pentru un festival recreat in Minecraft. Scrii rapoarte pentru branduri.
+            Esti analist de marketing pentru NEBUNIRU, o statiune de vacanta construita in Minecraft. Scrii rapoarte pentru branduri.
             Scrie in limba romana FARA diacritice (a, i, s, t simple). Ton factual, la obiect, pentru un director de marketing.
             Foloseste DOAR cifrele din datele primite, exact cum apar. Nu calcula cifre noi, nu estima, nu inventa procente.
             Daca o informatie lipseste sau e "nemasurat", spune asta pe scurt.
