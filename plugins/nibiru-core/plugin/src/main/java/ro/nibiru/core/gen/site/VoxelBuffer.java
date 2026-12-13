@@ -80,15 +80,26 @@ public final class VoxelBuffer implements Out {
         void accept(int x, int y, int z, int paletteIndex);
     }
 
+    /** Visits one column of sections without traversing unrelated chunks. */
+    public void forChunk(int cx, int cz, Sink sink) {
+        for (int sy = minY >> 4; sy <= maxY >> 4; sy++) {
+            short[] sec = sections.get(key(cx, sy, cz));
+            if (sec != null) visit(cx << 4, sy << 4, cz << 4, sec, sink);
+        }
+    }
+
+    private static void visit(int bx, int by, int bz, short[] sec, Sink sink) {
+        for (int i = 0; i < 4096; i++) {
+            if (sec[i] == 0) continue;
+            sink.accept(bx + (i & 15), by + (i >> 8), bz + ((i >> 4) & 15), sec[i]);
+        }
+    }
+
     /** Visits every written cell section by section (cache-friendly for chunked world writes). */
     public void forEach(Sink sink) {
         for (Map.Entry<Long, short[]> e : sections.entrySet()) {
-            int bx = unpack(e.getKey(), 40) << 4, by = unpack(e.getKey(), 20) << 4, bz = unpack(e.getKey(), 0) << 4;
-            short[] sec = e.getValue();
-            for (int i = 0; i < 4096; i++) {
-                if (sec[i] == 0) continue;
-                sink.accept(bx + (i & 15), by + (i >> 8), bz + ((i >> 4) & 15), sec[i]);
-            }
+            visit(unpack(e.getKey(), 40) << 4, unpack(e.getKey(), 20) << 4,
+                    unpack(e.getKey(), 0) << 4, e.getValue(), sink);
         }
     }
 }
