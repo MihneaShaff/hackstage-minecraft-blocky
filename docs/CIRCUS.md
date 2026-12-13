@@ -6,16 +6,19 @@ Plugin `plugins/nibiru-circus`, core module `circus`. Models and positions come 
 
 | Where | How | Points | Daily limit |
 |---|---|---|---|
-| **Human cannon** | Click the cannon to climb in. Look around to aim (gold dots show the way). Hold **SPACE** and let go for the power, or click twice. Drum roll, 3, 2, 1, BUM. | Hoops 1 + 2 + 3, landing 3 gold, 2 pink, 1 cyan. Up to 9 | 30 |
-| **Hammer tower** | Click the target, then click again when the white marker is in the gold zone. | Bell 2, and 1 more for every bell in a row (up to 5). Pink zone 1 | 15 |
-| **Trapeze** | Click under it. Press **SPACE** (or click) at the lowest point to swing higher, for 24 seconds. | 1 to 3 by the highest swing | 6 |
-| **Popcorn cart** | Click the cart or the seller. Free, every 45 seconds. | 1 | 1 |
+| **Human cannon** | Click *Tunarul Bum* next to the cannon and you are in the barrel. Look around to aim (gold dots show the way). Hold **SPACE** and let go for the power, or click twice. Drum roll, 3, 2, 1, BUM. | Hoops 1 + 2 + 3, landing 3 gold, 2 pink, 1 cyan. Up to 9 | 30 |
+| **Hammer tower** | Click *Nea Ciocan*, then click again (anywhere) when the white marker is in the gold zone. | Bell 2, and 1 more for every bell in a row (up to 5). Pink zone 1 | 15 |
+| **Trapeze** | Click *Acrobata Lili*: you hang under the acrobat on the bar. Press **SPACE** (or click) at the lowest point to swing higher, for 24 seconds. | 1 to 3 by the highest swing | 6 |
+| **Popcorn cart** | Click *Porumbita*, the seller. Free, every 45 seconds. | 1 | 1 |
 | **Seal, bear, 60 beach scenes** | Click: they hop, make a sound and say a line. | none | |
 
+- **Every game starts at a person you can see** (organizers' rule, 2026-12-13): no invisible click spots. Only the seal, the bear and the beach scenes answer a click on the model itself.
 - **SHIFT** leaves the cannon (before the shot) and the trapeze. Nobody gets hurt: a miss is a soft cartoon landing on the deck and there is no fall damage.
-- The ringmaster, *Domnul Aplauze*, comments on everything. Eight people in the audience follow the flight, cheer or shake their heads.
+- The ringmaster, *Domnul Aplauze*, stands on his stand and comments on everything. Eight people in the audience follow the flight, cheer or shake their heads.
 - The best cannon shot of the day stands on the podium, with the player's own skin. It starts empty every day at midnight, Romania time. A draw keeps the first one.
 - The perfect shot is straight ahead, at 45 degrees, with the marker in the middle of the green zone.
+
+Who stands where: the ringmaster, Porumbita and Nea Ciocan at the layout's `npc.*` points, Tunarul Bum at X -260.2 Z 147.6 (beside the cannon step, clear of the door aisle), Acrobata Lili at X -254.2 Z 129.2. The two visitors of NibiruEvents `life.yml` (`circ-public`, X -250.5) stand under the swing; the trapeze puts its riders down at X -254.6 Z 131.4, away from them.
 
 ## For organizers
 

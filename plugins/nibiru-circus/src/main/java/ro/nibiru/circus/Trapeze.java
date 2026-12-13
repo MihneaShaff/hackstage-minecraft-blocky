@@ -17,33 +17,31 @@ final class Trapeze implements Game {
     private final Cast cast;
     private final Purse purse;
     private final Scene.Prop model;
-    private final Location pivot, below;
+    private final Location pivot, below, exit;
     private volatile double angle;
     private Seat seat;
     private double since, height, best, pushedAt;
     private int ticks;
 
-    Trapeze(Stage stage, Cast cast, Purse purse, Scene.Prop model, double deck) {
+    Trapeze(Stage stage, Cast cast, Purse purse, Scene.Prop model, double deck, Location exit) {
         this.stage = stage;
         this.cast = cast;
         this.purse = purse;
         this.model = model;
         this.pivot = model.at;
         this.below = stage.at(pivot.getX(), deck, pivot.getZ());
+        this.exit = exit;
         model.onMade(() -> model.model().turn("circus_trapeze_swing", () -> new Quaternionf().rotateX((float) Math.toRadians(angle))));
     }
 
-    void show() {
-        stage.box(below, 2, 2.4f, this::board);
-        stage.sign(below.clone().add(0, 2.7, 0), "<b><#4fd8ff>TRAPEZUL</#4fd8ff></b>\n<white>Click si tine-te bine</white>", .9f);
-    }
 
     @Override
     public Player player() {
         return seat == null ? null : seat.rider;
     }
 
-    private void board(Player p) {
+    /** The acrobat was clicked. */
+    void board(Player p) {
         if (seat != null) {
             if (seat.rider != p) Text.bar(p, "<gold>Acrobatul are doar doua maini. Asteapta putin.</gold>");
             return;
@@ -111,8 +109,8 @@ final class Trapeze implements Game {
         angle = 0;
         if (model.model() != null) model.model().play("idle");
         if (was == null) return;
-        was.free(below.clone().add(0, 0, 1.6));
-        stage.sound(below, 24, "entity.slime.squish", .6f, 1.2f);
-        stage.particle(below.clone().add(0, .3, 1.6), Particle.POOF, 12, .4, .05);
+        was.free(exit);
+        stage.sound(exit, 24, "entity.slime.squish", .6f, 1.2f);
+        stage.particle(exit.clone().add(0, .3, 0), Particle.POOF, 12, .4, .05);
     }
 }

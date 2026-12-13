@@ -13,7 +13,7 @@ final class Hammer implements Game {
     static final int DAILY = 15;
     /** The animations: the mallet hits, the puck is at the top, the tower is ready again. */
     private static final double TOP = .75, READY = 1.7;
-    private static final String TITLE = "<b><#ffd166>CIOCANUL</#ffd166></b>\n<white>Click pe tinta, apoi opreste-l in auriu</white>";
+    private static final String TITLE = "<b><#ffd166>CIOCANUL</#ffd166></b>\n<white>Vorbeste cu Nea Ciocan</white>";
 
     private final Stage stage;
     private final Cast cast;
@@ -35,7 +35,6 @@ final class Hammer implements Game {
     }
 
     void show() {
-        stage.box(spot.clone().add(0, -.75, 0), 2, 2.2f, this::hit);
         sign = stage.sign(spot.clone().add(-.6, 2.5, 0), TITLE, .9f);
     }
 
@@ -48,7 +47,8 @@ final class Hammer implements Game {
         return player;
     }
 
-    private void hit(Player p) {
+    /** Nea Ciocan was clicked: a new round, or the blow of the round that runs. */
+    void hit(Player p) {
         if (player == null) {
             player = p;
             streak = 0;

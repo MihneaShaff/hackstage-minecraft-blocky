@@ -44,6 +44,8 @@ final class CircusModule implements NibiruModule, Listener {
     /** The middle of the tent floor; people and games are there while somebody is inside this radius. */
     private static final double X = -257.5, Z = 132.5, OPEN = 46, SHUT = 56;
     private static final double BEACH = 60;
+    /** The attendants: beside the cannon's step, and under the trapeze west of the swing. */
+    private static final double[] GUNNER = {-260.2, 80, 147.6, 125}, ACROBAT = {-254.2, 80, 129.2, 60}, TRAPEZE_EXIT = {-254.6, 80, 131.4, 90};
     private static final List<String> AUDIENCE = List.of("kid_1", "teen_2", "parent_2", "teen_3", "kid_2", "parent_1", "teen_4", "teen_1");
 
     private final JavaPlugin plugin;
@@ -126,13 +128,22 @@ final class CircusModule implements NibiruModule, Listener {
         record = new DayRecord(stage, cast, api.moduleDataFolder(id()).resolve("record.yml"), stage.at(tent.point("record")));
         cannon = new Cannon(stage, cast, purse, record, named.get("circus_cannon"), tent);
         hammer = new Hammer(stage, cast, purse, named.get("circus_hammer"), tent);
-        trapeze = new Trapeze(stage, cast, purse, named.get("circus_trapeze"), tent.box("play")[1]);
+        trapeze = new Trapeze(stage, cast, purse, named.get("circus_trapeze"), tent.box("play")[1], stage.at(TRAPEZE_EXIT));
         popcorn = new Popcorn(stage, cast, purse, named.get("circus_popcorn").at);
         games = List.of(cannon, hammer, trapeze);
 
         cast.add("ringmaster", "Domnul Aplauze", "artist_1", stage.at(tent.point("npc.ringmaster")), p -> talk());
         cast.add("popcorn", "Porumbita", "waiter_2", stage.at(tent.point("npc.popcorn")), popcorn::serve);
-        cast.add("hammer", "Nea Ciocan", "coach_1", stage.at(tent.point("npc.hammer")), p -> cast.say("hammer", "Click pe tinta, apoi opresti linia in auriu. Simplu, zic eu!"));
+        cast.add("hammer", "Nea Ciocan", "coach_1", stage.at(tent.point("npc.hammer")), p -> {
+            if (hammer.player() == null) cast.say("hammer", "Click pe mine cand linia e in auriu. Simplu, zic eu!");
+            hammer.hit(p);
+        });
+        // Every game starts at somebody you can see (organizers, 2026-12-13). Apart from the visitors of life.yml under the swing.
+        cast.add("gunner", "Tunarul Bum", "security_1", stage.at(GUNNER), cannon::board);
+        cast.add("acrobat", "Acrobata Lili", "staff_2", stage.at(ACROBAT), p -> {
+            if (trapeze.player() == null) cast.say("acrobat", "Hop sus! Tine-te de mine si apasa SPACE jos de tot.");
+            trapeze.board(p);
+        });
         for (int i = 0; i < AUDIENCE.size(); i++) cast.audience("spectator." + (i + 1), AUDIENCE.get(i), stage.at(tent.point("spectator." + (i + 1))));
 
         middle = stage.at(X, 82, Z);
@@ -197,16 +208,10 @@ final class CircusModule implements NibiruModule, Listener {
         cast.show();
         record.show();
         hammer.show();
-        trapeze.show();
-        Location gun = scene.props.stream().filter(p -> p.id.equals("circus_cannon")).findFirst().orElseThrow().at;
-        stage.box(gun, 3.3f, 3.4f, cannon::board);
-        stage.sign(gun.clone().add(2.6, 2.4, 0), "<b><#ff4fd8>TUNUL CU OAMENI</#ff4fd8></b>\n<white>Click si urci in tun</white>", 1);
-        stage.sign(popcornSign(), "<b><#ffd166>POPCORN</#ffd166></b>\n<white>Click, e gratis</white>", .8f);
-        stage.box(popcornSign().subtract(0, 3.4, 0), 2.2f, 2.8f, popcorn::serve);
-    }
-
-    private Location popcornSign() {
-        return scene.props.stream().filter(p -> p.id.equals("circus_popcorn")).findFirst().orElseThrow().at.clone().add(0, 3.4, 0);
+        stage.sign(stage.at(GUNNER).add(0, 2.9, 0), "<b><#ff4fd8>TUNUL CU OAMENI</#ff4fd8></b>\n<white>Click pe Tunarul Bum</white>", .9f);
+        stage.sign(stage.at(ACROBAT).add(0, 2.9, 0), "<b><#4fd8ff>TRAPEZUL</#4fd8ff></b>\n<white>Click pe Acrobata Lili</white>", .9f);
+        Location cart = scene.props.stream().filter(p -> p.id.equals("circus_popcorn")).findFirst().orElseThrow().at;
+        stage.sign(cart.clone().add(0, 3.4, 0), "<b><#ffd166>POPCORN</#ffd166></b>\n<white>Click pe Porumbita, e gratis</white>", .8f);
     }
 
     /** Nobody is near: every person, sign and click box goes away. The models close by themselves. */
