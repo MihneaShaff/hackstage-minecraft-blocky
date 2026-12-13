@@ -293,10 +293,10 @@ public final class FoodModule implements NibiruModule, Listener {
         return e.getPersistentDataContainer().has(key);
     }
 
-    Prop.Model model(String id, Location at) {
+    Prop.Model model(String id, Location at, double scale) {
         if (!betterModel) return null;
         try {
-            return Models.create(id, at);
+            return Models.create(id, at, scale);
         } catch (RuntimeException | LinkageError e) {
             warnOnce("BetterModel can't show " + id + ": " + e);
             return null;
@@ -343,10 +343,18 @@ public final class FoodModule implements NibiruModule, Listener {
         return store.getInt(p.getUniqueId(), "free", 0);
     }
 
+    /** The model somebody stands in front of, or the spot right ahead while the layout has none. */
+    Layout.Spot thing(Layout.Spot from, String model) {
+        Layout.Spot best = null;
+        for (var other : layout.models()) if (other.id().startsWith(model) && Math.abs(other.at().y() - from.y()) < 2
+                && other.at().flat(from.x(), from.z()) < (best == null ? 2.6 : best.flat(from.x(), from.z()))) best = other.at();
+        return best != null ? best : from.forward(.9);
+    }
+
     private record Open(Place place, Order order) {}
 
     private Open open(UUID player) {
-        for (Place place : places.values()) for (Order o : place.orders) if (player.equals(o.player)) return new Open(place, o);
+        for (Place place : places.values()) for (Order o : place.orders) if (player.equals(o.player) && o.open()) return new Open(place, o);
         return null;
     }
 
@@ -521,6 +529,10 @@ public final class FoodModule implements NibiruModule, Listener {
             return;
         }
         if (e.getHand() != EquipmentSlot.HAND || p.isSneaking() && !locator) return;
+        if (next(p)) {
+            e.setCancelled(true);
+            return;
+        }
         var b = e.getClickedBlock().getLocation();
         for (Place place : places.values()) {
             if (!place.active || !place.site.near(b.getX(), b.getY(), b.getZ(), 2)) continue;
@@ -532,13 +544,22 @@ public final class FoodModule implements NibiruModule, Listener {
         }
     }
 
+    /** In front of their tray any click takes the next dish: nobody has to aim. */
+    private boolean next(Player p) {
+        var open = open(p.getUniqueId());
+        if (open == null || open.order.step() != Order.Step.SERVED || !open.place.sits(p, open.order.table)) return false;
+        open.place.take(open.order, p);
+        return true;
+    }
+
     private void click(Player p, Place place, Place.Hit hit) {
+        if (next(p)) return;
         var open = open(p.getUniqueId());
         Order o = open != null && open.place == place ? open.order : null;
         boolean locator = items.isLocator(p.getInventory().getItemInMainHand());
         switch (hit.what()) {
             case KIOSK -> {
-                if (open != null && open.order.owed()) hint(p, place.r, "has_order", "n", open.order.number, "at", open.place.r.name());
+                if (open != null) hint(p, place.r, "has_order", "n", open.order.number, "at", open.place.r.name());
                 else orderMenu.open(p, place, p.getLocation());
             }
             case STAND, PASS -> {
@@ -550,6 +571,8 @@ public final class FoodModule implements NibiruModule, Listener {
                 if (o != null && o.step() == Order.Step.SERVED && o.table == hit.table()) {
                     if (!place.sits(p)) place.sit(p, o.table, o.seat);
                     place.take(o, p);
+                } else if (o != null && o.step() == Order.Step.SERVED) {
+                    hint(p, place.r, "other_table");
                 } else if (!place.sits(p)) {
                     int seat = o != null && o.table == hit.table() ? o.seat : place.free(hit.table(), p.getUniqueId());
                     if (seat >= 0) place.sit(p, hit.table(), seat);

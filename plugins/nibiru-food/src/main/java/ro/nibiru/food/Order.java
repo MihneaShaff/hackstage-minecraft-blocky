@@ -52,6 +52,11 @@ final class Order {
         return step == Step.COOKING || step == Step.READY || step == Step.SERVING;
     }
 
+    /** Keeps its player from ordering again: not once everything is eaten or the table is being cleared. */
+    boolean open() {
+        return owed() || step == Step.SERVED && eaten < lines.size();
+    }
+
     boolean closed() {
         return step == Step.CLOSED;
     }

@@ -25,15 +25,14 @@ final class Items {
     }
 
     static ItemStack sprite(String id) {
-        var stack = new ItemStack(Material.PAPER);
+        var stack = new ItemStack(Material.RABBIT_FOOT);
         stack.editMeta(meta -> meta.setItemModel(new NamespacedKey("nibiru", "food10/" + id)));
         return stack;
     }
 
     ItemStack dish(Order.Line line, Menu.Restaurant at) {
         Menu.Dish d = line.dish();
-        var stack = new ItemStack(d.drink() ? Material.HONEY_BOTTLE : Material.COOKED_BEEF);
-        stack.unsetData(DataComponentTypes.USE_REMAINDER);
+        var stack = new ItemStack(Material.RABBIT_FOOT);   // no recipe, no use of its own
         stack.setData(DataComponentTypes.MAX_STACK_SIZE, 1);
         stack.setData(DataComponentTypes.FOOD, FoodProperties.food().nutrition(d.drink() ? 3 : 8)
                 .saturation(d.drink() ? 2 : 10).canAlwaysEat(true).build());

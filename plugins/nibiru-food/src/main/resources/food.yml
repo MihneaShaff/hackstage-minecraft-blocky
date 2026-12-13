@@ -243,6 +243,7 @@ texts:
   locator: "<white>Ai locatorul <yellow>{n}</yellow>.</white> <gray>Click dreapta pe o masa libera: inauntru, pe terasa sau pe acoperis.</gray>"
   placed: "<white>Stai jos, venim noi.</white> <gray>Click dreapta pe scaun.</gray>"
   table_taken: "<gray>Masa asta e ocupata.</gray>"
+  other_table: "<gray>Tava ta e pe cealalta masa.</gray>"
   wrong_table: "<gray>Locatorul e de la {at}.</gray>"
   ready_counter: "<white>Comanda <yellow>{n}</yellow> te asteapta la tejghea.</white> <gray>Pune locatorul pe o masa sau ia tava de aici.</gray>"
   blocked: "<white>Nu ajungem la masa ta.</white> <gray>Comanda <yellow>{n}</yellow> te asteapta la tejghea.</gray>"

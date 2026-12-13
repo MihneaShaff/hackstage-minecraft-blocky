@@ -12,7 +12,7 @@ import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
-import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Interaction;
 import org.bukkit.entity.Player;
@@ -55,7 +55,7 @@ final class Place {
 
     private static final class Meal {
         Prop tray, locator;
-        TextDisplay label;
+        final List<TextDisplay> labels = new ArrayList<>(2);
         final List<Prop> dishes = new ArrayList<>();
     }
 
@@ -69,10 +69,10 @@ final class Place {
         Layout.Spot kiosk;
     }
 
-    private record Sitter(UUID player, ArmorStand chair, Layout.Table table, int seat) {}
+    private record Sitter(UUID player, ItemDisplay chair, Layout.Table table, int seat) {}
 
-    static final Prop.Shape TRAY = new Prop.Shape(.62, .8, .4, false), DISH = new Prop.Shape(.36, .36, .2, true),
-            LOCATOR = new Prop.Shape(.42, .42, .21, true);
+    static final Prop.Shape TRAY = new Prop.Shape(.7, .62, .8, .4, false), DISH = new Prop.Shape(.8, .36, .36, .2, true),
+            LOCATOR = new Prop.Shape(.75, .42, .42, .21, true);
 
     final FoodModule m;
     final Menu.Restaurant r;
@@ -88,6 +88,8 @@ final class Place {
     private final List<Guest> guests = new ArrayList<>();
     private final Map<UUID, Hit> hits = new HashMap<>();
     private final Map<Layout.Table, List<UUID>> tableHits = new HashMap<>();
+    /** Players who hold a dish: click boxes are hidden from them. */
+    private final java.util.Set<UUID> eaters = new java.util.HashSet<>();
     private final Map<UUID, Sitter> sitters = new HashMap<>();
     private final Map<Long, List<Double>> furniture = new HashMap<>();
     private final Map<Layout.Table, Double> avoid = new HashMap<>();
@@ -212,11 +214,12 @@ final class Place {
         grid.forget();
         for (int i = 0; i < site.staff().size(); i++) staff.add(worker(i));
         for (Layout.Spot k : site.kiosks()) {
-            hit(k.forward(.9), 1.05f, 2.1f, new Hit(What.KIOSK, null, 0));
-            signs.add(sign(k.forward(.9).up(2.35), "<" + r.color() + "><b>COMANDA AICI</b>", .7f, true));
+            hit(m.thing(k, "food_kiosk"), 1.05f, 2.3f, new Hit(What.KIOSK, null, 0));
+            signs.add(sign(m.thing(k, "food_kiosk").up(2.45), "<" + r.color() + "><b>COMANDA AICI</b>", .7f, true));
         }
         if (site.locators() != null) {
-            hit(site.locators(), 1.1f, 1.7f, new Hit(What.STAND, null, 0));
+            var stand = m.thing(site.locators(), "food_numbers");
+            hit(stand.up(site.locators().y() - stand.y()), 1.1f, 2, new Hit(What.STAND, null, 0));
         }
         hit(site.pass(), 1.3f, 1.8f, new Hit(What.PASS, null, 0));
         board = sign(site.screen() != null ? site.screen() : site.pass().up(2.5), "", site.screen() != null ? 1 : .8f, site.screen() == null);
@@ -254,6 +257,7 @@ final class Place {
         }
         hits.clear();
         tableHits.clear();
+        eaters.clear();
         signs.forEach(TextDisplay::remove);
         signs.clear();
         if (board != null) board.remove();
@@ -312,7 +316,7 @@ final class Place {
         Layout.Spot s = site.locators();
         if (s != null && (Math.abs(p.getLocation().getY() - s.y()) > 2.5 || s.flat(p.getLocation().getX(), p.getLocation().getZ()) > 2.4)) {
             if (active && p.getLocation().distanceSquared(at(s)) < 900)
-                p.spawnParticle(Particle.HAPPY_VILLAGER, at(s).add(0, 1.3, 0), 3, .25, .25, .25, 0);
+                p.spawnParticle(Particle.HAPPY_VILLAGER, at(m.thing(s, "food_numbers")).add(0, .8, 0), 3, .25, .25, .25, 0);
             return;
         }
         giveLocator(o, p);
@@ -363,27 +367,38 @@ final class Place {
         return site.tables().stream().anyMatch(t -> free(t, null) >= 0);
     }
 
-    private double[] towardsSeat(Order o) {
+    /** A place on the table straight in front of the seat: towards whoever sits there, and to their side. */
+    private Location onTable(Order o, double towards, double side, double up) {
         var t = o.table.at();
         var s = o.table.seats().get(o.seat);
-        double dx = s.x() - t.x(), dz = s.z() - t.z(), d = Math.max(.01, Math.hypot(dx, dz));
-        return new double[]{dx / d, dz / d};
-    }
-
-    private Location onTable(Order o, double towards, double side, double up) {
-        double[] d = towardsSeat(o);
-        var t = o.table.at();
-        return new Location(world, t.x() + d[0] * towards - d[1] * side, t.y() + up, t.z() + d[1] * towards + d[0] * side,
-                (float) Math.toDegrees(Math.atan2(-d[0], d[1])), 0);
+        double fx = -Math.sin(Math.toRadians(s.yaw())), fz = Math.cos(Math.toRadians(s.yaw()));
+        double ahead = (t.x() - s.x()) * fx + (t.z() - s.z()) * fz;
+        double x = s.x() + fx * ahead, z = s.z() + fz * ahead;
+        if (ahead < .4) {   // the seat looks elsewhere: aim from the middle of the table
+            double d = Math.max(.01, Math.hypot(t.x() - s.x(), t.z() - s.z()));
+            fx = (t.x() - s.x()) / d;
+            fz = (t.z() - s.z()) / d;
+            x = t.x();
+            z = t.z();
+        }
+        return new Location(world, x - fx * towards + fz * side, t.y() + up, z - fz * towards - fx * side, (float) Math.toDegrees(Math.atan2(fx, -fz)), 0);
     }
 
     private void locator(Order o) {
         if (!active) return;
         var meal = meals.computeIfAbsent(o, k -> new Meal());
         if (meal.locator != null) return;
-        var at = onTable(o, .12, .28, 0);
+        var at = onTable(o, .24, 0, 0);
         meal.locator = Prop.at(m, "food_locator", Items.sprite("locator"), LOCATOR, at);
-        meal.label = sign(new Layout.Spot(at.getX(), at.getY() + .62, at.getZ(), 0), "<#25d6c8><b>" + o.number, .55f, true);
+        var spot = new Layout.Spot(at.getX(), at.getY(), at.getZ(), at.getYaw());
+        if (meal.locator.modelled()) for (int turn : new int[]{0, 180}) {
+            // on the little screen of the model, front and back
+            var face = new Layout.Spot(spot.x(), spot.y() + .35, spot.z(), spot.yaw() + turn).forward(.055);
+            var label = sign(face, "<#ffcb4d>" + o.number, 1.3f, false);
+            label.setBackgroundColor(Color.fromRGB(0x201630));
+            meal.labels.add(label);
+        }
+        else meal.labels.add(sign(spot.up(.5), "<#25d6c8><b>" + o.number, .55f, true));
         blink(o, o.step() == Order.Step.READY);
     }
 
@@ -395,18 +410,18 @@ final class Place {
     private void meal(Order o) {
         var meal = meals.computeIfAbsent(o, k -> new Meal());
         if (meal.locator != null) meal.locator.remove();
-        if (meal.label != null) meal.label.remove();
+        meal.labels.forEach(TextDisplay::remove);
         meal.locator = null;
-        meal.label = null;
-        meal.tray = tray(onTable(o, .2, 0, 0));
+        meal.labels.clear();
+        meal.tray = tray(onTable(o, .24, 0, 0));
         int n = o.lines.size();
-        double gap = n < 2 ? 0 : Math.min(.22, .6 / (n - 1));
+        double gap = n < 2 ? 0 : Math.min(.22, .44 / (n - 1));
         for (int i = 0; i < n; i++)
-            meal.dishes.add(dish(o.lines.get(i).dish(), onTable(o, .2 + (i % 2) * .07, (i - (n - 1) / 2.0) * gap, .06)));
+            meal.dishes.add(dish(o.lines.get(i).dish(), onTable(o, .2 + (i % 2) * .08, (i - (n - 1) / 2.0) * gap, .08)));
     }
 
     private Prop tray(Location at) {
-        return Prop.at(m, "food_tray", new ItemStack(Material.HEAVY_WEIGHTED_PRESSURE_PLATE), new Prop.Shape(TRAY.width(), TRAY.height(), .4, false), at);
+        return Prop.at(m, "food_tray", new ItemStack(Material.HEAVY_WEIGHTED_PRESSURE_PLATE), TRAY, at);
     }
 
     private Prop dish(Menu.Dish d, Location at) {
@@ -416,7 +431,7 @@ final class Place {
     private static void remove(Meal meal) {
         if (meal.tray != null) meal.tray.remove();
         if (meal.locator != null) meal.locator.remove();
-        if (meal.label != null) meal.label.remove();
+        meal.labels.forEach(TextDisplay::remove);
         meal.dishes.forEach(Prop::remove);
     }
 
@@ -485,14 +500,17 @@ final class Place {
         else serve(w, job, o, now);
     }
 
+    /** Trays first, players before guests; but the table a player left is not kept dirty by a queue of guests. */
     private Job nextJob() {
         Order best = null;
         for (Order o : orders)
             if (o.step() == Order.Step.READY && o.table != null && (best == null || best.player == null && o.player != null)) best = o;
-        if (best != null && best.to(Order.Step.SERVING)) return new Job(best, false);
+        Order dirty = null;
         for (Order o : orders)
-            if (o.step() == Order.Step.CLEARING && staff.stream().noneMatch(w -> w.job != null && w.job.order == o)) return new Job(o, true);
-        return null;
+            if (o.step() == Order.Step.CLEARING && staff.stream().noneMatch(w -> w.job != null && w.job.order == o)
+                    && (dirty == null || dirty.player == null && o.player != null)) dirty = o;
+        if (dirty != null && (best == null || dirty.player != null && best.player == null)) return new Job(dirty, true);
+        return best != null && best.to(Order.Step.SERVING) ? new Job(best, false) : null;
     }
 
     private void dropJob(Worker w) {
@@ -812,10 +830,16 @@ final class Place {
         for (int y = (int) Math.floor(s.y() + .75); y >= (int) Math.floor(s.y()) - 1; y--)
             for (double[] b : new WorldSpace(world, false).boxes(x, y, z)) {
                 double t = y + b[4];
+                if (Math.abs(t - s.y()) < .06 && s.y() % 1 > .1) return s.y();
                 if (t > s.y() + .2 && t < s.y() + .8) best = Math.min(best, t);
             }
         if (best < 9) return best;
         return s.y() - Math.floor(s.y() + .01) > .2 ? s.y() : s.y() + .5;
+    }
+
+    boolean sits(Player p, Layout.Table t) {
+        Sitter s = sitters.get(p.getUniqueId());
+        return s != null && s.table == t;
     }
 
     boolean sits(Player p) {
@@ -864,8 +888,9 @@ final class Place {
 
     // ------------------------------------------------------------------ clicks
 
-    /** Click boxes of the tables exist only near players, and step aside while that player holds a dish. */
+    /** Click boxes of the tables exist only near players, and all of them step aside for a player who holds a dish. */
     private void hits() {
+        boolean fresh = false;
         for (Layout.Table t : site.tables()) {
             boolean near = people.stream().anyMatch(p -> Math.abs(p.getLocation().getY() - t.at().y()) < 4
                     && t.at().flat(p.getLocation().getX(), p.getLocation().getZ()) < 7);
@@ -878,6 +903,7 @@ final class Place {
                     ids.add(hit(new Layout.Spot(s.x(), top(s) - .5, s.z(), 0), .95f, 1.05f, new Hit(What.SEAT, t, i)));
                 }
                 tableHits.put(t, ids);
+                fresh = true;
             } else if (!near && ids != null) {
                 for (UUID id : ids) {
                     hits.remove(id);
@@ -885,18 +911,18 @@ final class Place {
                     if (e != null) e.remove();
                 }
                 tableHits.remove(t);
-                continue;
             }
-            if (ids == null) continue;
-            for (Player p : people) {
-                boolean eats = m.items().dish(p.getInventory().getItemInMainHand()) != null;
-                for (UUID id : ids) {
-                    var e = world.getEntity(id);
-                    if (e == null) continue;
-                    if (eats && p.canSee(e)) p.hideEntity(m.plugin(), e);
-                    else if (!eats && !p.canSee(e)) p.showEntity(m.plugin(), e);
-                }
+        }
+        for (Player p : people) {
+            boolean eats = m.items().dish(p.getInventory().getItemInMainHand()) != null;
+            if (eats ? !eaters.add(p.getUniqueId()) && !fresh : !eaters.contains(p.getUniqueId())) continue;
+            for (UUID id : hits.keySet()) {
+                var e = world.getEntity(id);
+                if (e == null) continue;
+                if (eats) p.hideEntity(m.plugin(), e);
+                else p.showEntity(m.plugin(), e);
             }
+            if (!eats) eaters.remove(p.getUniqueId());
         }
     }
 
@@ -926,8 +952,8 @@ final class Place {
             if (Math.abs(t.at().x() - x) < .8 && Math.abs(t.at().z() - z) < .8 && t.at().y() - y > -.1 && t.at().y() - y < 1.4)
                 return new Hit(What.TABLE, t, 0);
         }
-        for (var k : site.kiosks()) if (k.forward(.9).flat(x, z) < .75 && y >= k.y() - .1 && y < k.y() + 2.5) return new Hit(What.KIOSK, null, 0);
-        if (site.locators() != null && site.locators().flat(x, z) < .75 && Math.abs(site.locators().y() - y) < 2) return new Hit(What.STAND, null, 0);
+        for (var k : site.kiosks()) if (m.thing(k, "food_kiosk").flat(x, z) < .75 && y >= k.y() - .1 && y < k.y() + 2.5) return new Hit(What.KIOSK, null, 0);
+        if (site.locators() != null && m.thing(site.locators(), "food_numbers").flat(x, z) < .75 && Math.abs(site.locators().y() - y) < 2) return new Hit(What.STAND, null, 0);
         if (site.pass().flat(x, z) < 1.1 && Math.abs(site.pass().y() - y) < 2) return new Hit(What.PASS, null, 0);
         return null;
     }
@@ -992,7 +1018,7 @@ final class Place {
 
     /** For {@code /nebuniru food10 status}. */
     String status() {
-        return (active ? "<green>activ" : "<gray>adormit") + "</green> <gray>comenzi " + orders.stream().filter(o -> o.player != null).count()
+        return (active ? "<green>activ</green>" : "adormit") + " <gray>comenzi " + orders.stream().filter(o -> o.player != null).map(o -> o.number + " " + o.step()).toList()
                 + ", clienti " + guests.size() + ", personal " + staff.size() + ", la masa " + sitters.size();
     }
 

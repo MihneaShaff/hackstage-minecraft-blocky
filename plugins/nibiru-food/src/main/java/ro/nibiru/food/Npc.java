@@ -11,7 +11,7 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.data.Openable;
-import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Mannequin;
 import org.bukkit.entity.Player;
@@ -37,7 +37,7 @@ final class Npc {
     private int detours;
     /** The last {@link #go} found no way, or the way was closed while walking. */
     boolean lost;
-    private ArmorStand chair;
+    private ItemDisplay chair;
     private TextDisplay bubble;
     private double bubbleUntil;
     private Location door;
@@ -312,15 +312,9 @@ final class Npc {
         turn(yaw, 0);
     }
 
-    /** The invisible thing both players and NPCs sit on: the seat of their trousers is where it stands. */
-    static ArmorStand chair(FoodModule m, org.bukkit.World world, Location at) {
-        return world.spawn(at, ArmorStand.class, a -> {
-            m.tag(a);
-            a.setMarker(true);
-            a.setVisible(false);
-            a.setGravity(false);
-            a.setInvulnerable(true);
-        });
+    /** The invisible thing both players and NPCs sit on: the seat of their trousers is where it is. Not a living thing, so the food bar stays. */
+    static ItemDisplay chair(FoodModule m, org.bukkit.World world, Location at) {
+        return world.spawn(at, ItemDisplay.class, m::tag);
     }
 
     boolean seated() {

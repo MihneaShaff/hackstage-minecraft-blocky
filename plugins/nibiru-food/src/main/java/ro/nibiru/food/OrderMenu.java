@@ -112,7 +112,7 @@ final class OrderMenu {
         var cards = new ArrayList<MenuCard>();
         for (var e : d.extras()) {
             boolean on = chosen.contains(e);
-            cards.add(new MenuCard(on ? "check" : "plus", t(on ? "<green>{n}</green>" : "{n}", "n", e.name()),
+            cards.add(new MenuCard(on ? "check" : "food", t(on ? "<green>{n}</green>" : "{n}", "n", e.name()),
                     t("<gray>Efectul tine mai mult cu 5 secunde.</gray>"), t("<yellow>+{p}</yellow>", "p", e.price()), true, q -> {
                 var next = new ArrayList<>(chosen);
                 if (!next.remove(e)) next.add(e);

@@ -21,8 +21,8 @@ final class Prop {
         void close();
     }
 
-    /** How the item looks while there is no model: size, height above the spot, and if it always faces the viewer. */
-    record Shape(double width, double height, double lift, boolean faces) {}
+    /** Size of the model, and how the item looks while there is no model: size, height above the spot, and if it always faces the viewer. */
+    record Shape(double model, double width, double height, double lift, boolean faces) {}
 
     private final FoodModule m;
     private final Model model;
@@ -40,7 +40,7 @@ final class Prop {
 
     /** Null only when there is no model and no item to show instead. */
     static Prop at(FoodModule m, String id, ItemStack instead, Shape shape, Location at) {
-        Model model = m.model(id, at);
+        Model model = m.model(id, at, shape == null ? 1 : shape.model);
         if (model != null) {
             var prop = new Prop(m, model, null, 0, at);
             prop.refresh();
@@ -58,6 +58,10 @@ final class Prop {
             d.setViewRange(.5f);
         });
         return new Prop(m, null, item, shape.lift, at);
+    }
+
+    boolean modelled() {
+        return model != null;
     }
 
     void move(Location to) {

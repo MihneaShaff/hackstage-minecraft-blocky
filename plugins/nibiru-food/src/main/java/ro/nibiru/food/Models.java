@@ -5,6 +5,7 @@ import kr.toxicity.model.api.animation.AnimationIterator;
 import kr.toxicity.model.api.animation.AnimationModifier;
 import kr.toxicity.model.api.bukkit.platform.BukkitAdapter;
 import kr.toxicity.model.api.tracker.DummyTracker;
+import kr.toxicity.model.api.tracker.ModelScaler;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -20,10 +21,11 @@ final class Models implements Prop.Model {
         this.blinks = blinks;
     }
 
-    static Prop.Model create(String id, Location at) {
+    static Prop.Model create(String id, Location at, double scale) {
         var renderer = BetterModel.modelOrNull(id);
         if (renderer == null) return null;
         var model = new Models(renderer.create(BukkitAdapter.adapt(at)), renderer.animation("blink").isPresent());
+        if (scale != 1) model.tracker.scaler(ModelScaler.value((float) scale));
         if (renderer.animation("idle").isPresent()) model.loop("idle");
         return model;
     }
