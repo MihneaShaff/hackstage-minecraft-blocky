@@ -217,7 +217,7 @@ A player who comes back to beat a friend's delivery time has a reason to remembe
 
 - **Online.** A creator hosts a challenge and fans join from home. Blocky Studios designs live events for up to **5,000 participants**. The hackathon demo has no published concurrency benchmark.
 - **At a LAN booth.** A visitor can try a 40-second parcel-sorting round while friends watch. Players with more time can explore the resort on a delivery tour.
-- **Afterwards.** Our [campaign reports](minecraft/docs/BRAND-REPORTS.md) count unique players, repeat players, completed rounds and time near a stand. Organisers can export the results as HTML or Markdown. For a live campaign we would also measure unique viewers, peak concurrent attendance, seven-day returns and sponsor recall before and after the event.
+- **Afterwards.** Our [campaign reports](minecraft/docs/BRAND-REPORTS.md) count unique players, repeat players, completed rounds and time near a stand. Organisers can export the results as HTML or Markdown: see the [example reports from the live server](minecraft/docs/BRAND-REPORTS.md#example-reports) for the five demo brands. For a live campaign we would also measure unique viewers, peak concurrent attendance, seven-day returns and sponsor recall before and after the event.
 
 We would quote a fixed production and integration fee for each campaign. A report would separate sponsorship revenue from sales of virtual items after platform fees.
 

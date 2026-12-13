@@ -62,6 +62,20 @@ Lines written before 2026-12-12 have no `secunde`, `complet`, `nume`, `activare.
 
 The template gives the same summary from fixed sentences and rule-based advice (low completion, few passers-by who play, few returning players, one dominant hour, very high scores), so reports also work offline.
 
+## Example reports
+
+Real output of `/ne report all` on the live server, made on 2026-12-13 10:51 (festival time) from the team's playtests of 12 and 13 December. The summaries use the template (`Text: sablon`), because no API key was set. The numbers are small because only two team accounts played.
+
+| Brand (fictional) | Activation | Plays | Players | Report |
+|---|---|---:|---:|---|
+| Bulbuc Cola | Banda cu bule | 1 | 1 | [Markdown](reports/demo-bulbuc/2026-12-13.md) · [HTML](reports/demo-bulbuc/2026-12-13.html) |
+| eMagie | Curierul magic | 5 | 2 | [Markdown](reports/demo-emagie/2026-12-13.md) · [HTML](reports/demo-emagie/2026-12-13.html) |
+| Ladita | Turnul pietei | 1 | 1 | [Markdown](reports/demo-ladita/2026-12-13.md) · [HTML](reports/demo-ladita/2026-12-13.html) |
+| OPA! | Studio OPA! | 2 | 2 | [Markdown](reports/demo-opa/2026-12-13.md) · [HTML](reports/demo-opa/2026-12-13.html) |
+| Banca Transilvampira | Aur la miezul noptii | 2 | 2 | [Markdown](reports/demo-transilvampira/2026-12-13.md) · [HTML](reports/demo-transilvampira/2026-12-13.html) |
+
+The Markdown reports show directly on GitHub. GitHub shows HTML files as source, so download the HTML page and open it in a browser to see the charts. The top 5 lists only the team's own test accounts.
+
 ## Sharing
 
 Reports are aggregated, except the top 5, which shows player names. Remove that section (or ask the players) before sending a report to a brand. Brands in the default files are fictional (`demo-*`).
