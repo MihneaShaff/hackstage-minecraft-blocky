@@ -21,7 +21,7 @@ The small bumper cars of the Lunapark ([RIDES.md](RIDES.md)) stay as they were.
 it makes a backup like the other generators. `LunaparkTest` holds the footprints, so a change that leaves the lawn fails the build.
 
 ## How to play Busculada
-Right-click at the green gate. Up to 8 players; NPC drivers take the empty cars.
+Right-click **Nea Busca**, the attendant at the green gate. Up to 8 players; NPC drivers take the empty cars.
 
 | Key | What it does |
 |---|---|
@@ -68,7 +68,7 @@ One point for every 200 score (a strong round scores about 3000), plus 5, 3 or 2
 is always possible. Points go through the points service behind `PointsBank`, so the daily cap of [POINTS.md](POINTS.md) holds too.
 
 ## The big hammer
-Same rules as at the zipline tower ([ZIPLINES.md](ZIPLINES.md#the-two-games-fair)): right-click the target, three blows, click when the
+Same rules as at the zipline tower ([ZIPLINES.md](ZIPLINES.md#the-two-games-fair)): right-click the attendant **Tata Ciocanel**, three blows, click when the
 bar is at its green end. The tower is 28 blocks high. A mallet as tall as a player swings down, the puck climbs between two rows of lamps
 that light up with it, and the bell on top swings when you hit it.
 
@@ -86,8 +86,16 @@ striker:
       mallet: fair_mallet      # optional models
       puck: fair_puck_big
       bell: fair_bell
+      attendant: {name: Tata Ciocanel, skin: staff_2}   # who starts the game
 ```
 An older `fair.yml` without `places` gets both hammers with the values from the jar.
+
+## Every game starts at an attendant
+Organizers' rule (2026-12-13): an action starts at a visible NPC, never at an invisible click spot. Busculada has Nea Busca at the gate,
+each hammer its own attendant beside the player's spot (Nea Ciocan at the zipline tower, Tata Ciocanel at the Lunapark) and the balloon
+gallery Tanti Balonica. Their name says who they are and the line under it says what a right click does. They stand on the nearest free
+floor next to their spot, look at the player, and nobody can hurt them. Names and skins: `attendant` in `busculada.yml` and `fair.yml`.
+They come and go with the rest of the game (`util/Attendant.java`).
 
 ## Settings and commands
 `plugins/NibiruEvents/busculada.yml`: cars, tourists, speed, length of a round, power-ups, points, names of the NPC drivers.

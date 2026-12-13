@@ -38,6 +38,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import ro.nibiru.events.grounds.Limit;
 import ro.nibiru.events.life.NpcSkins;
+import ro.nibiru.events.util.Attendant;
 import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
 
@@ -270,6 +271,7 @@ final class Busculada extends Ride {
     private final int tourists;
     private final Limit limits;
     private boolean awake, modelled;
+    private Mannequin attendant;
     /** Seconds of arena time; it only grows while the arena is awake. */
     private double clock, nextPower, nextGolden, nextText;
     private int ticks, beat;
@@ -303,11 +305,15 @@ final class Busculada extends Ride {
         return layout.at(anchor.getWorld(), "busculada.exit");
     }
 
+    /** Nobody clicks an invisible spot: Nea Busca at the gate lets people in ({@link #attendant}). */
     @Override
     List<Button> buttons() {
-        if (!built()) return List.of();
-        return List.of(new Button("entrance", layout.at(anchor.getWorld(), "busculada.entrance"), 3.6f, 2.2f,
-                "<gold><bold>" + name.toUpperCase() + "</bold></gold>\n<white>Click dreapta: intra in masina"));
+        return List.of();
+    }
+
+    @Override
+    boolean attends(Entity entity) {
+        return attendant != null && attendant.equals(entity);
     }
 
     private Location floor(double x, double y, double z) {
@@ -387,6 +393,9 @@ final class Busculada extends Ride {
         }
         for (String b : List.of("north", "west")) boards.add(text(layout.at(anchor.getWorld(), "busculada.board." + b), 2.3f, ""));
         text(layout.at(anchor.getWorld(), "busculada.title"), 2.6f, "<b><yellow>INTRARE</yellow></b>");
+        attendant = Attendant.spawn(layout.at(anchor.getWorld(), "busculada.attendant"), layout.at(anchor.getWorld(), "busculada.entrance"),
+                Seat.TAG, cfg.getString("attendant.skin", "staff_1"), cfg.getString("attendant.name", "Nea Busca"),
+                open ? "Click dreapta: intra in masina" : "<red>Inchis momentan", service.plugin().getLogger());
         nextPower = clock + 2;
         nextGolden = clock + 8;
         nextText = 0;
@@ -425,6 +434,8 @@ final class Busculada extends Ride {
         slicks.clear();
         stage.forEach(Entity::remove);
         stage.clear();
+        if (attendant != null) attendant.remove();
+        attendant = null;
         boards.clear();
         waiting.clear();
         paid.clear();

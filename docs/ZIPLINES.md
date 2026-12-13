@@ -62,8 +62,8 @@ What the plugin has to know (play spots, boards, where balloons fly) is in `layo
 ## The two games (`fair`)
 | | How to play | Points |
 |---|---|---|
-| **Sparge baloanele** | Right-click the counter. 30 seconds, every click is a dart. Balloons sway in three rows, a golden one runs along the top | 1 each, golden 3, at most 15 a round |
-| **Bate clopotul** | Right-click the target. Three blows: click when the bar is at its green end; the bar swings faster each time | Bell 5, then 3, 2 or 1, at most 15 a round |
+| **Sparge baloanele** | Right-click Tanti Balonica, the attendant next to the counter. 30 seconds, every click is a dart. Balloons sway in three rows, a golden one runs along the top | 1 each, golden 3, at most 15 a round |
+| **Bate clopotul** | Right-click Nea Ciocan, the attendant next to the target. Three blows: click when the bar is at its green end; the bar swings faster each time | Bell 5, then 3, 2 or 1, at most 15 a round |
 
 - **There are two hammers:** this one and a bigger one at the Lunapark ([BUMPER-GAME.md](BUMPER-GAME.md#the-big-hammer)). Same rules, one
   daily limit for both. `striker.places` in `fair.yml` lists them.

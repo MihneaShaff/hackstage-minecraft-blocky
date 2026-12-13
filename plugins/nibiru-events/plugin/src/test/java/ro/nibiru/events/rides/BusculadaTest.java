@@ -210,7 +210,7 @@ class BusculadaTest {
     void theShippedFilesAgree() throws Exception {
         var loader = getClass().getClassLoader();
         var layout = RideLayout.read(loader.getResourceAsStream("layouts/lunapark.json"));
-        for (String p : List.of("centre", "entrance", "title", "exit", "podium.1", "podium.2", "podium.3", "board.north", "board.west"))
+        for (String p : List.of("centre", "entrance", "attendant", "title", "exit", "podium.1", "podium.2", "podium.3", "board.north", "board.west"))
             assertEquals(4, layout.points().get("busculada." + p).length, p);
         double[] floor = layout.box("busculada.floor"), centre = layout.points().get("busculada.centre");
         assertTrue(floor[3] - floor[0] >= 30 && floor[5] - floor[2] >= 20, "bigger than the old ride");

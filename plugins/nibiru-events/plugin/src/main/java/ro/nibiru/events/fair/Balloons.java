@@ -46,7 +46,7 @@ final class Balloons extends Fair.Booth {
 
     @Override
     void spawn() {
-        button(new Location(fair.world,play.getX(),play.getY(),play.getZ()-3),3,1.25f);
+        attendant(play.clone().add(-2.5,0,-1),settings,"Tanti Balonica","waiter_1");
         prop(fair.sign(play.clone().add(0,6.02,.55).setRotation(0,0),
                 "<b><white>"+settings.getString("title","")+"</white></b>",2.6f));
     }

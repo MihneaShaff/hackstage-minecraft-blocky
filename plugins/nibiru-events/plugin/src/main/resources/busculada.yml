@@ -2,6 +2,9 @@
 # Locul vine din layouts/lunapark.json (in jar), blocurile din /nebuniru gen busculada paste.
 name: Busculada
 open: true
+attendant:            # cine sta la poarta: click dreapta pe el ca sa intri
+  name: Nea Busca
+  skin: staff_1
 audience: 60          # cat de aproape (blocuri) trebuie sa fii ca sa vezi masinile, turistii si efectele
 cars: 8               # masini pe pista; locurile libere le conduc soferii NPC
 tourists: 7           # turisti care se plimba pe pista

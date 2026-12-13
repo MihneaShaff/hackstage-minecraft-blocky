@@ -6,7 +6,11 @@
 # cooldown: secunde intre doua runde cu puncte
 # title, rules: ce scrie pe panou. Fara diacritice. Cel mult 10 randuri, circa 28 de litere pe rand.
 enabled: true
+# attendant: cine porneste jocul (click dreapta pe el). name si skin (din resourcepack, entity/npc).
 balloons:
+  attendant:
+    name: Tanti Balonica
+    skin: waiter_1
   seconds: 30
   points: 1
   gold: 3
@@ -15,7 +19,7 @@ balloons:
   cooldown: 300
   title: "SPARGE BALOANELE"
   rules:
-    - "<white>Click dreapta pe tejghea"
+    - "<white>Click dreapta pe Balonica"
     - "<white>si ai 30 de secunde."
     - ""
     - "<white>Tinteste si da click:"
@@ -31,9 +35,15 @@ striker:
     zipline:
       at: striker
       open: true
+      attendant:
+        name: Nea Ciocan
+        skin: coach_1
     lunapark:
       at: lunapark.striker
       open: true
+      attendant:
+        name: Tata Ciocanel
+        skin: staff_2
       mallet: fair_mallet
       puck: fair_puck_big
       bell: fair_bell
@@ -42,7 +52,7 @@ striker:
   cooldown: 300
   title: "BATE CLOPOTUL"
   rules:
-    - "<white>Click dreapta pe tinta"
+    - "<white>Click dreapta pe ciocanar"
     - "<white>si ai 3 lovituri."
     - ""
     - "<white>Da click cand bara"

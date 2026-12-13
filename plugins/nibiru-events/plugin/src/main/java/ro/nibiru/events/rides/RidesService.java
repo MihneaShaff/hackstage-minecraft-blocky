@@ -467,20 +467,32 @@ public final class RidesService implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void click(PlayerInteractEntityEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
+        Player player = event.getPlayer();
+        for (Ride ride : rides.values()) if (ride.attends(event.getRightClicked())) {
+            event.setCancelled(true);
+            use(player, ride, "entrance");
+            return;
+        }
         Hit hit = hits.get(event.getRightClicked().getUniqueId());
         if (hit == null) return;
         event.setCancelled(true);
-        Player player = event.getPlayer();
-        Ride ride = hit.ride();
+        if (player.getWorld() != hit.button().at().getWorld()
+                || player.getLocation().distanceSquared(hit.button().at()) > 25) {
+            player.sendActionBar(Text.mm("<gold>Vino mai aproape.</gold>"));
+            return;
+        }
+        use(player, hit.ride(), hit.button().id());
+    }
+
+    /** Somebody wants on: the checks every ride shares, then the ride's own. */
+    private void use(Player player, Ride ride, String button) {
         String refused;
         if (player.getGameMode() == GameMode.SPECTATOR) refused = "Atractiile nu merg in modul spectator.";
-        else if (player.getWorld() != hit.button().at().getWorld()
-                || player.getLocation().distanceSquared(hit.button().at()) > 25) refused = "Vino mai aproape.";
         else if (!ride.open) refused = ride.name + " e inchisa acum.";
         else if (player.isInsideVehicle()) refused = "Coboara intai (SHIFT).";
         else if (rides.values().stream().anyMatch(r -> r != ride && r.has(player)))
             refused = "Esti deja la alta atractie.";
-        else refused = ride.click(player, hit.button().id(), EventClock.now());
+        else refused = ride.click(player, button, EventClock.now());
         if (refused != null) {
             player.sendActionBar(Text.mm("<gold>" + refused + "</gold>"));
             return;

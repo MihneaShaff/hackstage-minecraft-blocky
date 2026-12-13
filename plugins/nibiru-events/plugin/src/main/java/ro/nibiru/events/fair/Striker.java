@@ -82,7 +82,9 @@ final class Striker extends Fair.Booth {
 
     @Override
     void spawn() {
-        button(pad,1.5f,1.4f);
+        // Beside the player, on the side away from the mallet.
+        attendant(play.clone().subtract(side.clone().multiply(1.8)).subtract(out.clone().multiply(.4)),
+                place.contains("attendant") ? place : settings,"Nea Ciocan","coach_1");
         puck = prop(fair.world.spawn(track(0),ItemDisplay.class,d -> d.setTeleportDuration(2)));
         fair.models.attach(place.getString("puck","fair_puck"),puck);
         mallet = body("mallet");
@@ -103,7 +105,7 @@ final class Striker extends Fair.Booth {
             d.setTransformation(bellPose(facing()));
         }));
         findLamps();
-        idle = "<b><yellow>"+settings.getString("title","")+"</yellow></b>\n<white>Click dreapta pe tinta</white>";
+        idle = "<b><yellow>"+settings.getString("title","")+"</yellow></b>\n<white>Click dreapta pe ciocanar</white>";
         meter = prop(fair.sign(play.clone().subtract(out.clone().multiply(3)).add(0,2.35,0).setRotation(pad.getYaw(),0),idle,.9f));
     }
 

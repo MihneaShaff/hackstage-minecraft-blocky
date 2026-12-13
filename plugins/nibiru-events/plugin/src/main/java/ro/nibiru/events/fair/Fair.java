@@ -23,11 +23,11 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Interaction;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -35,6 +35,7 @@ import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.fixture.model.FixtureModels;
 import ro.nibiru.events.grounds.Limit;
 import ro.nibiru.events.rides.RideModels;
+import ro.nibiru.events.util.Attendant;
 import ro.nibiru.events.util.EventClock;
 import ro.nibiru.events.util.Props;
 import ro.nibiru.events.util.Text;
@@ -109,7 +110,7 @@ public final class Fair implements Listener {
             begin();
         }
 
-        /** A click of the player who is playing. One click can arrive twice (as a swing and on the button). */
+        /** A click of the player who is playing. One click can arrive twice (as a swing and on the attendant). */
         void act() {
             Instant now = EventClock.now();
             if (Duration.between(swung,now).toMillis() < 200) return;
@@ -165,12 +166,14 @@ public final class Fair implements Listener {
             return entity;
         }
 
-        void button(Location at, float width, float height) {
-            button = prop(world.spawn(at,Interaction.class,i -> {
-                i.setInteractionWidth(width);
-                i.setInteractionHeight(height);
-                i.setResponsive(true);
-            }));
+        /** The attendant who starts the game: {@code who} may name them ({@code attendant.name}, {@code attendant.skin}). */
+        void attendant(Location spot, ConfigurationSection who, String name, String skin) {
+            var section = who.getConfigurationSection("attendant");
+            if (section != null) {
+                name = section.getString("name",name);
+                skin = section.getString("skin",skin);
+            }
+            button = prop(Attendant.spawn(spot,play,OWNER,skin,name,"Click dreapta: joaca",plugin.getLogger()));
         }
 
         void clear() {
@@ -352,6 +355,12 @@ public final class Fair implements Listener {
     @EventHandler
     public void swing(PlayerArmSwingEvent e) {
         for (Booth b : booths) if (b.player == e.getPlayer()) b.act();
+    }
+
+    /** The attendants are people: nobody hurts them, not even in creative. */
+    @EventHandler(ignoreCancelled=true)
+    public void damage(EntityDamageEvent e) {
+        if (Props.isOurs(e.getEntity(),OWNER)) e.setCancelled(true);
     }
 
     @EventHandler

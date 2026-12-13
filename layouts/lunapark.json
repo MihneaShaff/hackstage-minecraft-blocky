@@ -2,6 +2,7 @@
   "points": {
     "busculada.centre": [-119.5, 80, -264.5, 0],
     "busculada.entrance": [-127.5, 80, -251.5, 0],
+    "busculada.attendant": [-124.5, 80, -250.5, 90],
     "busculada.title": [-127.5, 85.2, -250.95, 0],
     "busculada.exit": [-104.5, 80, -246.5, 180],
     "busculada.podium.1": [-104.5, 82, -250, 0],

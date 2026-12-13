@@ -151,6 +151,11 @@ abstract class Ride {
         return List.of();
     }
 
+    /** True for an attendant NPC the ride spawns itself: a right click on it works like the entrance. */
+    boolean attends(org.bukkit.entity.Entity entity) {
+        return false;
+    }
+
     /** A left click of somebody who sits on this ride. */
     void swing(Player player) {
     }
