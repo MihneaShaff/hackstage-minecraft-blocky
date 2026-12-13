@@ -11,6 +11,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.
 - Removed what we no longer need: the third-party promo video of the real festival (28 MB) and the official map picture. The description we wrote from them stays.
 - `online-mode=true` is confirmed on the live server.
+### 07:18 — Skatepark: any click pushes the board, and the controls are on screen (NibiruSkate 0.1.2)
+- While riding, a left or a right click gives a push, like W. Clicking very fast does not go faster than W and gives no points; a click never hits anything, breaks a block or opens a shop while riding.
+- A small panel on the right side of the screen shows the controls (push, turn, ollie, grind, get off, the 60 second run) while someone is on a board, and disappears when they step off. `/skate ui` hides it.
+- Tested on the test server as a normal visitor in adventure mode, with the same WorldGuard rules as the live server. Not on the live server yet: it needs the new jar, the new pack pictures and a restart.
 
 ### 07:25 — Repo reorganised: `minecraft/` and `roblox/`
 - Everything for the Minecraft resort (plugins, models, pack, docs, tools, website) is now in [`minecraft/`](minecraft). The new [`roblox/`](roblox) folder is for the Roblox side. The root keeps only the README, this timeline, the license, the AI conversations and the logo.

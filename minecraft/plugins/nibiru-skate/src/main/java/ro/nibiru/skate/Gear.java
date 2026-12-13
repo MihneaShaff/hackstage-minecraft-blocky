@@ -109,6 +109,29 @@ final class Gear {
         return true;
     }
 
+    /**
+     * While riding, the board is under the feet. Its place in the hotbar gets an item that is invisible in the hand (pack
+     * model {@code nibiru:skate/push}): with it, a right click into the air reaches the server, so any click can push.
+     * It counts as a board for {@link #isBoard}, so it can't be dropped or kept, and {@link #give} swaps it back.
+     */
+    void ride(Player p) {
+        ItemStack item = new ItemStack(Material.PAPER);
+        item.editMeta(m -> {
+            m.itemName(Texts.mm("<#f5b014>Click stanga sau dreapta: impingi"));
+            m.setItemModel(new NamespacedKey("nibiru", "skate/push"));
+            m.setMaxStackSize(1);
+            m.getPersistentDataContainer().set(tag, PersistentDataType.BYTE, (byte) 2);
+        });
+        var inv = p.getInventory();
+        int slot = -1;
+        for (int i = 0; i < 9 && slot < 0; i++) if (isBoard(inv.getItem(i))) slot = i;
+        for (int i = 0; i < 9 && slot < 0; i++) if (inv.getItem(i) == null || inv.getItem(i).isEmpty()) slot = i;
+        take(p);
+        if (slot < 0) return;
+        inv.setItem(slot, item);
+        inv.setHeldItemSlot(slot);
+    }
+
     void take(Player p) {
         var inv = p.getInventory();
         for (int i = 0; i < inv.getSize(); i++) if (isBoard(inv.getItem(i))) inv.setItem(i, null);

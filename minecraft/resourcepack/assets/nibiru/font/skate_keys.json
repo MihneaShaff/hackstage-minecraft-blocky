@@ -1,0 +1,67 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/skate/w.png",
+      "ascent": 7,
+      "height": 9,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/skate/a.png",
+      "ascent": 7,
+      "height": 9,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/skate/d.png",
+      "ascent": 7,
+      "height": 9,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/skate/s.png",
+      "ascent": 7,
+      "height": 9,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/skate/space.png",
+      "ascent": 7,
+      "height": 9,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/skate/shift.png",
+      "ascent": 7,
+      "height": 9,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "nibiru:font/skate/mouse.png",
+      "ascent": 7,
+      "height": 9,
+      "chars": [
+        "\ue106"
+      ]
+    }
+  ]
+}
