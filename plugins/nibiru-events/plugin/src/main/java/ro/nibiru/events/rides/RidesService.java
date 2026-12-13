@@ -72,7 +72,7 @@ public final class RidesService implements Listener {
         models = RideModels.load(plugin);
         models.onReload(() -> {
             if (plugin.isEnabled()) Bukkit.getScheduler().runTask(plugin, () -> {
-                for (Ride ride : rides.values()) if (ride.scene != null) ride.scene.refresh();
+                rides.values().forEach(Ride::refresh);
             });
         });
         Bukkit.getPluginManager().registerEvents(this, plugin);
@@ -81,6 +81,10 @@ public final class RidesService implements Listener {
 
     NibiruEventsPlugin plugin() {
         return plugin;
+    }
+
+    RideModels models() {
+        return models;
     }
 
     ZoneId zone() {
@@ -237,7 +241,7 @@ public final class RidesService implements Listener {
 
     // ------------------------------------------------------------------ admin
 
-    /** {@code /ne rides status|reload|open <ride>|close <ride>|swap <ride|all>|restore <ride|all>}. */
+    /** {@code /ne rides status|reload|open <ride>|close <ride>|start <ride>|stop <ride>|swap <ride|all>|restore <ride|all>}. */
     public List<String> command(String action, String id) {
         List<String> out = new ArrayList<>();
         switch (action) {
@@ -255,6 +259,12 @@ public final class RidesService implements Listener {
                 if (!ride.open) ride.stop();
                 removeButtons(ride);
                 out.add("<aqua>" + ride.name + " • " + (ride.open ? "deschisa" : "inchisa"));
+                return out;
+            }
+            case "start", "stop" -> {
+                Ride ride = rides.get(id);
+                out.add(ride == null ? "<red>Atractie necunoscuta sau inactiva: " + Text.escape(String.valueOf(id))
+                        : action.equals("start") ? ride.start() : ride.halt());
                 return out;
             }
             case "swap", "restore" -> {
@@ -295,6 +305,22 @@ public final class RidesService implements Listener {
     }
 
     // ------------------------------------------------------------------ helpers for the rides
+
+    /** True for a player who can get on a ride now: on their feet, not a spectator, not on another ride. */
+    boolean free(Player player, Ride ride) {
+        return !player.isDead() && player.getGameMode() != GameMode.SPECTATOR && !player.isInsideVehicle()
+                && !pending.contains(player.getUniqueId())
+                && rides.values().stream().noneMatch(r -> r != ride && r.has(player));
+    }
+
+    /** Right-clicks on an entity count as clicks on a button of the ride. */
+    void listen(Entity entity, Ride ride, String button) {
+        hits.put(entity.getUniqueId(), new Hit(ride, new Ride.Button(button, entity.getLocation(), 1, 2, null)));
+    }
+
+    void forget(Entity entity) {
+        hits.remove(entity.getUniqueId());
+    }
 
     /** Players within a radius of a point (a new, modifiable list). */
     List<Player> audience(Location at, double radius) {
@@ -343,7 +369,7 @@ public final class RidesService implements Listener {
         return ok;
     }
 
-    private void remember(Player player, Location exit) {
+    void remember(Player player, Location exit) {
         player.getPersistentDataContainer().set(recovery, PersistentDataType.STRING,
                 exit.getWorld().getUID() + ";" + exit.getX() + ";" + exit.getY() + ";" + exit.getZ());
     }
@@ -395,6 +421,7 @@ public final class RidesService implements Listener {
                     buttons.put(key, hit);
                     hits.put(hit.getUniqueId(), new Hit(ride, button));
                 }
+                if (button.label() == null) continue;
                 TextDisplay label = labels.get(key);
                 if (label == null || !label.isValid()) {
                     String text = button.label() + (ride.open ? "" : "\n<red>Inchis momentan</red>");
@@ -440,6 +467,7 @@ public final class RidesService implements Listener {
         if (player.getGameMode() == GameMode.SPECTATOR) refused = "Atractiile nu merg in modul spectator.";
         else if (player.getWorld() != hit.button().at().getWorld()
                 || player.getLocation().distanceSquared(hit.button().at()) > 25) refused = "Vino mai aproape.";
+        else if (ride.control(hit.button().id())) refused = ride.click(player, hit.button().id(), EventClock.now());
         else if (!ride.open) refused = ride.name + " e inchisa acum.";
         else if (player.isInsideVehicle()) refused = "Coboara intai (SHIFT).";
         else if (rides.values().stream().anyMatch(r -> r != ride && r.has(player)))

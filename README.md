@@ -4,9 +4,11 @@ A playable resort for online creator events and in-person LAN activations.</p>
 
 <p align="center"><img src="docs/img/readme/arena-a.jpg" width="100%" alt="Front view of Arena A with a crowd, stage lights, flames and fireworks"></p>
 
-**At Booth 039, try delivering a parcel, then take over the main stage for one song.** Both experiences run in the same Minecraft world. A brand can invite fans to play along with a creator at home, then bring the same challenge to PCs at its booth.
+**In NEBUNIRU, players deliver parcels for eMagie and earn points they can spend on a turn behind the DJ decks at Arena A.** For one song, they control the lights, smoke and flames while other players cheer from the crowd.
 
-We are [Blocky Studios](https://blockystudios.com/). We build in-game brand activations in Minecraft and Roblox. At Hackstage.ai we built **NEBUNIRU**, a Minecraft Java server inspired by the NIBIRU resort. Our team usually writes a story connecting the missions. For this prototype we spent that time on 3D modelling, ride physics, full-screen menus and synchronised shows to see how far we could push the standard game client.
+We are [Blocky Studios](https://blockystudios.com/). We build in-game brand activations in Minecraft and Roblox. A brand can run a delivery race with a creator and their online community, then invite visitors at a LAN event to beat the creator’s time.
+
+At Hackstage.ai we built **NEBUNIRU**, a Minecraft Java server inspired by the NIBIRU resort. We usually write a story that connects the missions. For this prototype we focused on 3D modelling, ride physics, full-screen menus and synchronised shows to explore what the standard game client can do.
 
 **Plug-and-play for visitors.** Join the demo server with Minecraft Java and accept its resource pack. No extra client mods are needed.
 
@@ -99,9 +101,16 @@ What we used to build this project, and which parts were made by AI or with its 
 - Minecraft's own font texture is referenced, not copied, for the cinematic HUD. No textures from third-party mods are used.
 - The demo uses fictional brand identities. Portfolio examples come from Blocky Studios. The platform and campaign figures link to their original reports.
 
+## Submission for the judges
+
+Follow the build through the [timeline](TIMELINE.md) and two AI conversations. The transcripts preserve the original languages. Sensitive details are marked `[REDACTED]`.
+
+- [Server setup and the first map](chat-history/2026-12-12-blocky-map-and-server.md)
+- [Menus, playtests and resort integration](chat-history/2026-12-12-13-event-ui-and-menus.md)
+
+**All rights reserved.** The team provides this repository for Hackstage evaluation. See the [terms for viewing and reuse](license.md).
+
 ## Documentation for the team
-- **Timeline for organizers:** [TIMELINE.md](TIMELINE.md)
-- **Chat history with the AI:** [chat-history/](chat-history/2026-12-12-blocky-map-and-server.md), how the server and the first map were built
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Plan of the current big update (land, interfaces, who writes what):** [docs/RESORT-PLAN.md](docs/RESORT-PLAN.md)
 - **Words players see, the checker and `/ne texts fix`:** [docs/TEXTS.md](docs/TEXTS.md)

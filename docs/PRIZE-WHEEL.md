@@ -2,13 +2,13 @@
 
 Players spend the points they earn in NEBUNIRU on a prize wheel website and win festival rewards: free tickets, ticket discounts, free entry to after parties, a VIP day, merch, or points back in the game.
 
-- **Test address** [REDACTED]
+- **Local example.** Use `http://localhost:7010/` on the same machine. For a live installation set `site.public-url` in the server copy of `wheel.yml` to an HTTPS address reachable by players. Keep deployment-specific values outside Git.
 - **Frontend:** `web/` in the repo. It was made with Codex and reviewed by Claude. Static files only, with no build step and no external requests.
 - **Backend:** `ro.nibiru.events.web` in NibiruEvents (`WheelSite`, `Wheel`). It serves the `web/` files from the jar and the API below on its own port. The prize is drawn on the server, never in the browser.
 
 ## How a player uses it
 1. Play on NEBUNIRU and earn points at the brand activations, Brand Quest, sports, trampolines, chess, maze and the Beraria ([POINTS.md](POINTS.md)).
-2. Type `/ne site` in chat and click the personal link. It opens `http://localhost:7010/#t=<key>`, already signed in.
+2. Type `/ne site` in chat and click the personal link. It opens `https://wheel.example.org/#t=<key>`, already signed in.
 3. Spin: each spin costs **50 points**, at most **5 spins a day**. The wheel lands on the prize the server drew. Voucher prizes show a code (`NBR-XXXX-XXXX`) to copy. The code also arrives in the game chat if the player is online.
 4. "Premiile mele" lists every prize won, with its code.
 
@@ -50,7 +50,7 @@ How it stays safe:
 - **Failed logins are limited.** Ten failed logins from one address lock that address for 10 minutes.
 - **No double spending.** The points are spent with `PointsService.spend` on the main thread, with a unique order (`WHEEL-…`), so a spin never charges twice.
 - **Static files** are only the whitelisted types from the jar, with a strict Content-Security-Policy (`script-src 'self'`, no frames).
-- **No HTTPS yet.** The site is on the private [REDACTED] network. With a public `https://` address in `public-url`, the cookie also gets `Secure`.
+- **HTTPS.** Set an HTTPS public URL when serving players. The plugin then marks its session cookie as `Secure`.
 
 ## Files (`plugins/NibiruEvents/data/wheel/`)
 

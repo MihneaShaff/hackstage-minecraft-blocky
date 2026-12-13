@@ -12,10 +12,44 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Every spin gives something:** a ticket code from -10% to -99%, 500 points back, a piece of merch, or "Inca o data", which now really means one more spin, free.
 - **Talk to the wheel's host**, the NPC next to the wheel, to spin. The host announces every spin to the people around.
 - Same name and colour for each prize on the wheel, the menu, the chat and in /inventar. [Odds and details](docs/SHOP.md).
+### 06:23 — The player journey in NEBUNIRU
+- Updated the [pitch](README.md) to show how an eMagie delivery earns points for a performance at Arena A. Booth 039 identifies our team’s location at Hackstage.
+- Kept the Blocky name visible in the [AI transcripts](chat-history/) and masked internal hostnames in the project history.
+
+### 06:17 — Skatepark tested with real keys; small fix ready (NibiruSkate 0.1.1)
+- On the test server a scripted player pushed, carved, did an ollie, a 50-50 on a rail, a fall with the quick restart, the 60 second run and a visit to the board shop. Everything works.
+- One fix: the board a player held floated next to their skater while riding. It now leaves the hand during the ride and comes back when they step off. Not on the live server yet: it needs the new jar and a restart.
+- Pictures in the [skatepark guide](docs/SKATE.md).
+
+### 06:16 — On the server now: 47 new people around the resort and the new Ferris wheel
+- **47 new people** on the beaches, the food boulevard, in front of the shop, at the brand plaza, on the skate stands, at the zipline tower and at the Big Top. They chat with each other when you come close and answer when you right-click them. Before going up we found that they would have stood still (they had no "start when a player comes" distance), fixed it, and added a check so it cannot happen again. [Pictures](docs/ZONE-LIFE.md#ambient-cast-added-on-2026-12-13).
+- **Ferris wheel:** stand in the lit zone, 30 seconds, then two turns without stopping, with Nea Volt at the control desk (see 05:56 below). Ridden on the test server, on a copy of the live map, just before.
+- **Courier:** the trail goes around benches and kerbs, and an upper floor no longer counts as being on the trail. **Food:** take-away is asked from a waiter; there is no invisible click spot at the pass any more.
+- Restart of about 2 minutes. Everything checked after it: no errors, 42 of 42 courier addresses, no old words or diacritics anywhere in the world. [Deploy log](docs/SERVER.md).
+
+### 06:09 — Booth 039 submission records and reuse terms
+- Added the [UI and resort conversation](chat-history/2026-12-12-13-event-ui-and-menus.md) with the team's requests, playtests and revisions. Marked private details in both [chat transcripts](chat-history/) with `[REDACTED]`.
+- Linked the [rights notice](license.md) from the pitch and excluded local delivery archives and server backups from Git.
+- Removed private connection details from the public-facing docs. New installations use a local wheel URL until the operator supplies a player-facing address. The test runner reads the host from local configuration. No live server changes.
+
+### 05:56 — Ferris wheel: stand in the zone, 30 seconds, then two turns without stopping (ready, not on the server yet)
+- **No click any more.** In front of the wheel there is a lit zone on the ground. Stand in it and a 30 second counter starts, shown big above the entrance, on a small board and on screen. Step out and you are out.
+- At 0 the wheel stops once and seats everybody who waited, about 2 seconds per cabin. Two friends standing together share a cabin. Then it does **two full turns without any stop** (about 2:30), and each rider steps off when their cabin passes the bottom.
+- While it runs, the counter shows the real time until the next boarding. With more than 40 players, the rest are first next time.
+- New at the wheel: the operator Nea Volt at a control desk with lamps (green: come in, yellow: boarding, red: running) and a lever, plus a sparking electric cabinet. Click the desk for a joke; admins get "start now" and "emergency stop".
+- Tested in the game on the test server: [zone](docs/img/rides/wheel-zone.jpg), [counter](docs/img/rides/wheel-counter.jpg), [desk](docs/img/rides/wheel-desk.jpg).
 
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
+
+### 04:39 — 47 more people to meet around the resort
+- The beaches, food boulevard, shop, brand plaza, skate stands, zipline tower and Big Top have 21 new conversations. Listen for the corn seller or ask the fisherman what he caught.
+- Five visitors now answer the original brand hosts. Right-click the cast for short replies, including the people waiting in the old food queues.
+- [Cast list and placement checks](docs/ZONE-LIFE.md#ambient-cast-added-on-2026-12-13). Checked offline. The server config merge and in-game walk-through are still pending.
+
+### 04:13 — Ferris wheel station models ready for integration
+- The [operator’s desk, electrical cabinet and countdown board](models/rides/README.md#wheel-station--3-additional-trackers-11-bones-and-one-text-display) are ready for the ride team. The lever moves, the cabinet sparks and the board leaves room for the live countdown. These models have not been deployed.
 
 ### 04:13 — Food, shop, skateboards, deliveries and the zipline tower work on the live server
 - **Food street:** right-click a kiosk, order, take a number, sit at any table and a waiter brings the food. Ten restaurants, inside, on the terrace and on the roof.
@@ -44,15 +78,22 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - It now stands on both entrances of the test server and says BINE ATI VENIT on both sides. The old blocks are saved and one command puts them back. [Picture](docs/img/resort/gates.jpg)
 - Also joined into one build: the seven rideable rides and the new wording (no diacritics, resort instead of festival).
 
+### 03:28 — The AI chat behind the map is in the repo
+- The full conversation about the server and the first map (12 December, 10:20 to 14:39) is now in [chat-history](chat-history/2026-12-12-blocky-map-and-server.md): every message, and a short list of the work done in between.
+- IP addresses, login codes and similar details are removed. Nothing changed on the server.
+
+### 03:08 — The rides have real 3D models, and you can ride them (ready, not on the server yet)
+- The Ferris wheel, roller coaster, carousel, chair swings, drop tower and bumper cars now use 3D models instead of blocks, each with its own entrance sign. The roller rink gets a mirror planet.
+- You sit in the real seats: wheel cabins, coaster cars, carousel horses, swing chairs. They move together with you.
+- Tested in the game by riding every ride and looking at the pictures: [before and after](docs/RIDES.md#3d-models).
+- The old block rides are saved first. One command switches to the models (`/ne rides swap all`), one puts the old blocks back (`/ne rides restore all`). Nothing changes on the server until someone runs it.
+
 ### 03:02 — Clearer signs and steadier textures around the resort
 - We checked 374 models beside a player and reviewed 116 pictures from the resource pack. Both sides of the gate now say BINE ATI VENIT. We enlarged the small restaurant names and cleaned up stretched and overlapping paint on the rides, shop displays and stage equipment. [What changed and what still needs a look](docs/TEXTURE-AUDIT.md)
 
 ### 03:00 — Big Top games and beach scenes ready for integration
 - The circus has 15 new models, including a human cannon act with three hoops and a scoring net, a strength test and a unicycle bear. The game positions and animation cues are ready for the plugin team.
 - 24 new beach models have 60 planned spots, from a crab band to a seagull stealing chips. Checked in offline previews. Client rehearsal and installation are still ahead. [Big Top](models/circus/README.md) · [Beach scenes](models/decor/README.md)
-### 03:28 — The AI chat behind the map is in the repo
-- The full conversation about the server and the first map (12 December, 10:20 to 14:39) is now in [chat-history](chat-history/2026-12-12-blocky-map-and-server.md): every message, and a short list of the work done in between.
-- IP addresses, login codes and similar details are removed. Nothing changed on the server.
 
 ### 02:57 — The new district stands on the test server (not on the live server yet)
 - All new areas were built together on a copy of our live map, without errors and without touching what was there: a **beach on every side** with bars, piers and a lighthouse, a **street with 10 caricature fast-food restaurants**, the **NEBUNIRU Shop**, a **brand plaza with 10 pavilions** and a big **skatepark**.
@@ -60,13 +101,6 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Sky:** it is always sunrise, and four spaceships cross the sky.
 - 214 new 3D models are in, including the new Lunapark rides. The code that makes you order, buy, skate and ride is finished next.
 - Pictures: [food street](docs/img/resort/food_street.jpg), [from above](docs/img/resort/food_high.jpg), [shop](docs/img/resort/shop_front.jpg), [brands](docs/img/resort/brands_high.jpg), [skatepark](docs/img/resort/skate_high.jpg), [beach](docs/img/resort/beach_s.jpg).
-
-
-### 03:08 — The rides have real 3D models, and you can ride them (ready, not on the server yet)
-- The Ferris wheel, roller coaster, carousel, chair swings, drop tower and bumper cars now use 3D models instead of blocks, each with its own entrance sign. The roller rink gets a mirror planet.
-- You sit in the real seats: wheel cabins, coaster cars, carousel horses, swing chairs. They move together with you.
-- Tested in the game by riding every ride and looking at the pictures: [before and after](docs/RIDES.md#3d-models).
-- The old block rides are saved first. One command switches to the models (`/ne rides swap all`), one puts the old blocks back (`/ne rides restore all`). Nothing changes on the server until someone runs it.
 
 ### 01:43 — Menu texts on the server have no diacritics any more
 - The gentler descriptions and the texts without diacritics were in the plugin, but the server still used its old text files. They are replaced now, without a restart.
@@ -168,7 +202,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - A spin costs 50 points, at most 5 a day. Prizes: 4 free tickets for Promenada NEBUNIRU, a free NIBIRU ticket, 30% / 20% (concerts) / 10% off, free after party entry, a VIP day, a NEBUNIRU T-shirt, 25 points back, or try again. Each prize shows its odds, and the rare ones have a daily stock.
 - Voucher prizes get a code (`NBR-XXXX-XXXX`), shown on the site and in the game chat. "Premiile mele" keeps them all.
 - Built with Codex (the page) and Claude (the server part, checks). It looks like a festival app, works on phones, and has a demo mode (`?demo`).
-- Prize wheel test address [REDACTED]. The codes are for demonstration only.
+- The team tested the prize wheel on a private network. The codes are for demonstration only.
 
 ### 19:53 — 0.6.0: brand games, sports, food court, VIP, ziplines, central stage and the presentation tour
 - **Brand experiences:** each brand has its own 40-second game with a promoter, live score, finale and daily leaderboard: Bulbuc (catch bottles on a conveyor), Transilvampira (bank gold before the vampire), eMagie (sort parcels), Ladita (stack crates), OPA! (strike the pose before the flash). Brand Quest gives a bonus for playing all five. `/ne brands` shows your progress.

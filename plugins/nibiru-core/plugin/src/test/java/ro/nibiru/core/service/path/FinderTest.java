@@ -178,6 +178,16 @@ class FinderTest {
     }
 
     @Test
+    void walksAroundABench() {
+        World w = new World().ground(0, 0, 20, 12).fill(SLAB, 10, 80, 5, 10, 80, 7);
+        Finder.Answer a = w.find(2.5, 80, 6.5, 17.5, 80, 6.5);
+        assertEquals(Route.Status.FOUND, a.status());
+        assertTrue(a.points().stream().allMatch(p -> p.y() == 80), "over the seat: " + a.points());
+        World kerb = new World().ground(0, 0, 20, 12).fill(SLAB, 10, 80, 0, 10, 80, 12);
+        assertEquals(Route.Status.FOUND, kerb.find(2.5, 80, 6.5, 17.5, 80, 6.5).status(), "no way around");
+    }
+
+    @Test
     void noJumpUnderALowCeiling() {
         World w = new World().ground(0, 0, 20, 5).fill(Shape.FULL, 10, 80, 0, 20, 80, 5).fill(Shape.FULL, 0, 82, 0, 9, 82, 5);
         assertEquals(Route.Status.NO_ROUTE, w.find(2.5, 80, 2.5, 17.5, 81, 2.5).status());
