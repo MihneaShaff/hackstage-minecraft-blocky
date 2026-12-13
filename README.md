@@ -138,6 +138,7 @@ What we used to build this project, and which parts were made by AI or with its 
 - **Timeline for organizers:** [TIMELINE.md](TIMELINE.md)
 - **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md)
 - **Plan of the current big update (land, interfaces, who writes what):** [docs/RESORT-PLAN.md](docs/RESORT-PLAN.md)
+- **Words players see, the checker and `/ne texts fix`:** [docs/TEXTS.md](docs/TEXTS.md)
 - **Server state and deploy log:** [docs/SERVER.md](docs/SERVER.md)
 - **Core API for modules:** [docs/CORE-API.md](docs/CORE-API.md)
 - **Events module (concerts, artist reveals, brand campaigns):** [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md)

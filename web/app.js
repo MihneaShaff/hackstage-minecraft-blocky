@@ -25,13 +25,13 @@ async function request(path, body) {
 function demoApi() {
   const segments = [
     ['promenada4','4 BILETE PROMENADA','4 bilete gratis pe Promenada NEBUNIRU','ticket4','#f5b014',1,'Vino cu inca trei prieteni pe Promenada.'],
-    ['bilet','BILET GRATIS','Bilet gratis la NIBIRU','ticket','#ff5fb0',2,'Ai intrare gratuita la festival.'],
-    ['d30','-30% BILET','30% reducere la biletul NIBIRU','percent','#8a3ffc',6,'Platesti doar 70% din pretul biletului.'],
+    ['bilet','BILET GRATIS','Bilet gratis la NEBUNIRU','ticket','#ff5fb0',2,'Ai o zi in statiune, din partea casei.'],
+    ['d30','-30% BILET','30% reducere la biletul NEBUNIRU','percent','#8a3ffc',6,'Platesti doar 70% din pretul biletului.'],
     ['d20','-20% CONCERTE','20% reducere la biletele de concert','percent','#43e0ff',10,'Alege concertul preferat si plateste mai putin.'],
-    ['party','INTRARE PARTY','Intrare gratuita la un after party NIBIRU','party','#e03ac8',4,'Continua distractia dupa concert.'],
+    ['party','INTRARE PARTY','Intrare gratuita la un after party NEBUNIRU','party','#e03ac8',4,'Continua distractia dupa concert.'],
     ['vip','ZI VIP','O zi cu acces in zona VIP','vip','#ff8a3d',2,'Descopera zona VIP pentru o zi.'],
-    ['d10','-10% BILET','10% reducere la biletul NIBIRU','percent','#7ee04a',20,'Economisesti 10% la cumpararea unui bilet.'],
-    ['tricou','TRICOU','Tricou NEBUNIRU','shirt','#f5f1ea',5,'Ia acasa un tricou de festival.'],
+    ['d10','-10% BILET','10% reducere la biletul NEBUNIRU','percent','#7ee04a',20,'Economisesti 10% la cumpararea unui bilet.'],
+    ['tricou','TRICOU','Tricou NEBUNIRU','shirt','#f5f1ea',5,'Ia acasa tricoul statiunii. Bronzul nu e inclus.'],
     ['puncte','+25 PUNCTE','25 de puncte inapoi in joc','coin','#f5b014',25,'Punctele au intrat deja in contul tau.'],
     ['retry','MAI INCEARCA','Mai incearca','retry','#3a2a5c',25,'Poate ai mai mult noroc data viitoare!']
   ].map(([id,short,title,icon,color,chance,description]) =>
@@ -311,7 +311,7 @@ function result(prize) {
     `<h2 id="title">${prize.code?'Ai castigat!':escapeText(prize.title)}</h2>
     ${prize.code?'<b>'+escapeText(prize.title)+'</b>':''}
     <p>${escapeText(prize.description)}</p>${voucher(prize.code)}
-    ${prize.code?'<p>Arata-l la casa de bilete NIBIRU</p>':''}`;
+    ${prize.code?'<p>Arata-l la casa de bilete NEBUNIRU</p>':''}`;
   modal.showModal();
   if (prize.code && !reduced.matches) confetti();
 }

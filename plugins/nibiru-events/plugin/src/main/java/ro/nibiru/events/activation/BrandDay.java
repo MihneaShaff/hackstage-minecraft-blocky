@@ -66,7 +66,7 @@ final class BrandDay {
 
     String leaders(String brand) {
         var section = board.getConfigurationSection(brand + ".players");
-        if (section == null) return "—";
+        if (section == null) return "-";
         return String.join(" • ", section.getKeys(false).stream()
                 .sorted(Comparator.comparingInt(id -> -section.getInt(id + ".best")))
                 .limit(3).map(id -> section.getString(id + ".name") + " " + section.getInt(id + ".best") + "%").toList());

@@ -2,7 +2,7 @@ name: NibiruEvents
 version: '${version}'
 main: ro.nibiru.events.NibiruEventsPlugin
 api-version: '26.3'
-description: Events module for NIBIRU in Minecraft - concerts, artist announcements, brand campaigns, stage FX (flames, fireworks, CO2, lasers, lights) synced to music.
+description: Events module of the NEBUNIRU resort - concerts, artist announcements, brand campaigns, stage FX (flames, fireworks, CO2, lasers, lights) synced to music.
 authors: [blocky-hackathon]
 website: https://github.com/MihneaShaff/hackstage-minecraft-blocky
 softdepend: [NibiruCore, BetterModel, ItemsAdder]

@@ -352,7 +352,7 @@ public final class PropsPlugin extends JavaPlugin implements NibiruModule, Liste
         .filter(s -> s.spot().getY() - ride.prop.y() < 6)
         .ifPresentOrElse(
             s -> sit(p, s),
-            () -> p.sendActionBar(Component.text(tr(p, "Așteaptă următoarea gondolă.", "Wait for the next gondola."))));
+            () -> p.sendActionBar(Component.text(tr(p, "Asteapta urmatoarea gondola.", "Wait for the next gondola."))));
   }
 
   private void sit(Player p, Seat s) {
@@ -382,7 +382,7 @@ public final class PropsPlugin extends JavaPlugin implements NibiruModule, Liste
     s.rider = p;
     s.chair = chair;
     riders.put(p.getUniqueId(), s);
-    p.sendActionBar(Component.text(tr(p, "Shift ca să te ridici", "Sneak to get up")));
+    p.sendActionBar(Component.text(tr(p, "Shift ca sa te ridici", "Sneak to get up")));
     api.telemetry().track("props.sit", p.getUniqueId(), Map.of("prop", s.on.prop.id(), "model", s.on.prop.model()));
   }
 
@@ -482,7 +482,7 @@ public final class PropsPlugin extends JavaPlugin implements NibiruModule, Liste
                 q.moved(q.x(), q.y(), q.z(), Math.floorMod(Math.round(q.yaw() + num(c, "degrees")), 360)))))));
     root.then(Commands.literal("reload").executes(c -> {
           reload();
-          return say(c.getSource().getSender(), "Decor reîncărcat • %d", "Props reloaded • %d", props.size());
+          return say(c.getSource().getSender(), "Decor reincarcat • %d", "Props reloaded • %d", props.size());
         }));
     root.then(
         Commands.literal("plan")
@@ -523,8 +523,8 @@ public final class PropsPlugin extends JavaPlugin implements NibiruModule, Liste
 
   private int player(CommandContext<CommandSourceStack> c, ToIntFunction<Player> action) {
     CommandSender s = c.getSource().getSender();
-    if (!(s instanceof Player p)) return say(s, "Doar jucători", "Players only");
-    if (!p.getWorld().getName().equals(worldName)) return say(p, "Decorul e în lumea %s", "Props live in the world %s", worldName);
+    if (!(s instanceof Player p)) return say(s, "Doar jucatori", "Players only");
+    if (!p.getWorld().getName().equals(worldName)) return say(p, "Decorul e in lumea %s", "Props live in the world %s", worldName);
     return action.applyAsInt(p);
   }
 
@@ -605,7 +605,7 @@ public final class PropsPlugin extends JavaPlugin implements NibiruModule, Liste
 
   /** Reports the layout against the live world, or (group not null, "" = all) adds what is missing and unobstructed. */
   private int plan(CommandSender s, String group) {
-    if (world() == null) return say(s, "Lumea %s lipsește", "World %s is missing", worldName);
+    if (world() == null) return say(s, "Lumea %s lipseste", "World %s is missing", worldName);
     var counts = new TreeMap<String, int[]>();
     var blocked = new ArrayList<String>();
     int added = 0;
@@ -624,8 +624,8 @@ public final class PropsPlugin extends JavaPlugin implements NibiruModule, Liste
     if (added > 0) save();
     say(s, "Plan • puse/total", "Plan • placed/total");
     counts.forEach((g, n) -> s.sendMessage(g + " • " + n[0] + "/" + n[1]));
-    if (!blocked.isEmpty()) say(s, "Loc ocupat, sărite • %s", "Spot taken, skipped • %s", blocked);
-    return group == null ? say(s, "Pune-le cu /nibiru props plan apply [grup]", "Place them with /nibiru props plan apply [group]") : 1;
+    if (!blocked.isEmpty()) say(s, "Loc ocupat, sarite • %s", "Spot taken, skipped • %s", blocked);
+    return group == null ? say(s, "Pune-le cu /nebuniru props plan apply [grup]", "Place them with /nebuniru props plan apply [group]") : 1;
   }
 
   /** Builders may have changed the spot since the layout was made. */
@@ -655,18 +655,18 @@ public final class PropsPlugin extends JavaPlugin implements NibiruModule, Liste
       throw new UncheckedIOException(e);
     }
     var saved = Swap.standing(landmark, grid());
-    if (saved.isEmpty()) return say(s, "Nu găsesc blocurile pentru %s", "The blocks of %s are not there", id);
+    if (saved.isEmpty()) return say(s, "Nu gasesc blocurile pentru %s", "The blocks of %s are not there", id);
     var signs = signs(landmark.keySet());
     var lines = new ArrayList<String>();
     signs.forEach(t -> lines.add("# sign " + t.getUniqueId() + " " + t.getViewRange()));
     lines.addAll(Swap.write(saved));
     // Nothing is cleared until the copy is on disk and reads back the same.
-    if (!write(file, lines) || !Swap.read(lines(file)).equals(saved)) return say(s, "Salvarea a eșuat, nimic schimbat.", "Saving failed, nothing changed.");
+    if (!write(file, lines) || !Swap.read(lines(file)).equals(saved)) return say(s, "Salvarea a esuat, nimic schimbat.", "Saving failed, nothing changed.");
     Swap.clear(saved, grid());
     signs.forEach(t -> t.setViewRange(0));
     props.put(id, new Placed(prop));
     save();
-    return say(s, "%s • %d blocuri salvate și scoase, %d schimbate de altcineva au rămas.",
+    return say(s, "%s • %d blocuri salvate si scoase, %d schimbate de altcineva au ramas.",
         "%s • %d blocks saved and cleared, %d changed by someone else were left.", id, saved.size(), landmark.size() - saved.size());
   }
 

@@ -98,4 +98,5 @@ Every new command goes in this table, in the same commit.
 | `/ne biome status` | admin | Progress of a paint |
 | `/ne arena build\|status\|restore` | admin | Repaves the sand-coloured main stage arena floor ([STAGE-OVERLAY.md](STAGE-OVERLAY.md#arena-floor-ne-arena-072)) |
 
+| `/ne texts scan`, `/ne texts fix` | Admin | Finds and repairs old words (NIBIRU, festival) and diacritics in saved chunks and config files, with a backup ([TEXTS.md](TEXTS.md)) |
 | `/ne blocks connect`, `/ne blocks status` | Admin | Connects glass panes, iron bars, fences and walls across the site ([BLOCK-CONNECTIONS.md](BLOCK-CONNECTIONS.md)) |

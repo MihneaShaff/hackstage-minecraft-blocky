@@ -194,7 +194,7 @@ def export(name, frames, speed=2):
 def sheet(file, rows, columns):
     image = Image.new("RGBA", (40 + 112 * columns, 72 + 140 * len(rows)), "#100f20")
     draw = ImageDraw.Draw(image)
-    draw.text((24, 21), "NIBIRU   /   " + file.upper(), "#ff5fb0", font=ImageFont.load_default(20))
+    draw.text((24, 21), "NEBUNIRU   /   " + file.upper(), "#ff5fb0", font=ImageFont.load_default(20))
     for row, (title, names, tints) in enumerate(rows):
         y = 60 + row * 140
         draw.text((24, y), title, "#eef4ff", font=ImageFont.load_default(16))

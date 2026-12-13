@@ -7,7 +7,7 @@
 # Arena (scena + piata publicului) ocupa aproximativ x -100..70, z 30..175.
 zones:
   mainstage:
-    name: "Beach, Please! Main Stage (Arena A)"
+    name: "Plaja, te rog! Scena mare (Arena A)"
     world: world
     min: [-100, 60, 30]
     max: [70, 160, 175]

@@ -22,8 +22,8 @@ shots:
     chapter: "<white>01</white>  <gray>Bun venit</gray>"
     orbit: {anchor: crowd_center, radius: 120, height: 75, from-angle: -40, to-angle: 15, look-at: crowd_center, look-offset: [0, 0, -30]}
     text:
-      - {at: 1.2s, title: "<gradient:#ff4fd8:#7a5cff><b>Festivalul, in Minecraft</b></gradient>", subtitle: "<white>Reconstruit bloc cu bloc. Deschis tot anul.</white>", fade-in: 1s, stay: 4s, fade-out: 1s}
-      - {at: 7.2s, lower: "<white>Un festival intreg, online:</white> <gray>concerte, jocuri, branduri si comunitate, in acelasi loc.</gray>", for: 4.5s}
+      - {at: 1.2s, title: "<gradient:#ff4fd8:#7a5cff><b>Statiunea, in Minecraft</b></gradient>", subtitle: "<white>Reconstruit bloc cu bloc. Deschis tot anul.</white>", fade-in: 1s, stay: 4s, fade-out: 1s}
+      - {at: 7.2s, lower: "<white>O statiune intreaga, online:</white> <gray>concerte, jocuri, branduri si comunitate, in acelasi loc.</gray>", for: 4.5s}
     actions:
       - {at: 0s, time: 12800}
       - {at: 0s, weather: clear}
@@ -158,7 +158,7 @@ shots:
       - {anchor: zip_west, offset: [0, -1.5, 35], yaw: 0, pitch: 10}
       - {anchor: zip_west, offset: [0, -6, 80], yaw: 0, pitch: 6}
     text:
-      - {at: 1.4s, lower: "<white>Tiroliene</white><newline><gray>Urci, te prinzi si zbori peste festival.</gray>", for: 5s}
+      - {at: 1.4s, lower: "<white>Tiroliene</white><newline><gray>Urci, te prinzi si zbori peste statiune.</gray>", for: 5s}
     actions:
       - {at: 0.5s, sound: minecraft:item.elytra.flying, volume: 0.35}
 
@@ -190,10 +190,10 @@ shots:
     chapter: "<white>09</white>  <gray>Puncte</gray>"
     orbit: {anchor: brand_transilvampira, radius: 16, height: 7, from-angle: -50, to-angle: 50, look-at: brand_transilvampira, look-offset: [0, 2, -2]}
     text:
-      - {at: 1.4s, title: "<#ffd05a><b>Joci. Castigi. Ajungi la festival.</b></#ffd05a>", subtitle: "<white>Punctele din joc devin beneficii reale</white>", stay: 2.6s}
+      - {at: 1.4s, title: "<#ffd05a><b>Joci. Castigi. Ajungi la NEBUNIRU.</b></#ffd05a>", subtitle: "<white>Punctele din joc devin beneficii reale</white>", stay: 2.6s}
       - {at: 5.2s, lower: "<white>1</white>  <gray>Strangi puncte la experientele de brand si in Hype Play.</gray>", for: 2.9s}
       - {at: 8.1s, lower: "<white>2</white>  <gray>Intri pe site cu linkul tau personal.</gray>", for: 2.7s}
-      - {at: 10.8s, lower: "<white>3</white>  <gray>Le transformi in bilete la festival, acces pe promenada sau reduceri.</gray>", for: 3s}
+      - {at: 10.8s, lower: "<white>3</white>  <gray>Le transformi in bilete la NEBUNIRU, acces pe promenada sau reduceri.</gray>", for: 3s}
     actions:
       - {at: 1.4s, sound: minecraft:ui.toast.in}
 
@@ -203,7 +203,7 @@ shots:
     chapter: "<white>10</white>  <gray>Ne vedem acolo</gray>"
     orbit: {anchor: stage_front, radius: 95, height: 50, from-angle: 35, to-angle: -35, look-at: stage_center, look-offset: [0, 15, 0]}
     text:
-      - {at: 3.5s, title: "<gradient:#ff4fd8:#7a5cff><b>Ne vedem la festival</b></gradient>", subtitle: "<white>Si pe server.</white>", fade-in: 1s, stay: 5.5s, fade-out: 1.5s}
+      - {at: 3.5s, title: "<gradient:#ff4fd8:#7a5cff><b>Ne vedem la NEBUNIRU</b></gradient>", subtitle: "<white>Si pe server.</white>", fade-in: 1s, stay: 5.5s, fade-out: 1.5s}
     actions:
       - {at: 0s, time: 18000}
       - {at: 1.5s, fixture: fireworks, action: launch, shell: ring, pattern: outside-in}

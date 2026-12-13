@@ -330,7 +330,7 @@ final class Games {
             Location handle = at(2.0, 1.4, 0.2);
             label(handle.clone().add(0, 0.5, 0), "<gold><b>DESCHIDE</b></gold>", 1.2f);
             button("open", handle.clone().subtract(0, 0.3, 0), 0.9f, 0.9f);
-            actionbar("<gray>Click dreapta +1 · click stanga −1 · apoi DESCHIDE</gray>");
+            actionbar("<gray>Click dreapta +1 · click stanga -1 · apoi DESCHIDE</gray>");
         }
 
         @Override
