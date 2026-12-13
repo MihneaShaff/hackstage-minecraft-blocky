@@ -18,7 +18,7 @@ final class Job {
     final Pay pay;
     /** Ticks until the express clock runs out, or 0. */
     final long clock;
-    final long startedAt;
+    long startedAt;
 
     int stop;
     int knocks;
@@ -32,7 +32,7 @@ final class Job {
     long strayedAt, routedAt = -1000;
     boolean seeking, lost;
 
-    long flewAt, awaySince;
+    long flewAt, awaySince, heldAt = -1000;
     double peak = Double.NEGATIVE_INFINITY;
     TextDisplay marker;
 

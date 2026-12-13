@@ -5,6 +5,7 @@ import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Display;
@@ -279,6 +280,10 @@ final class Tours implements Listener {
                 if (job.away() && now - job.awaySince > config.rules().reconnectMinutes() * 1200L) end(job, End.STOPPED);
                 continue;
             }
+            if (player.getGameMode() == GameMode.SPECTATOR) {
+                hold(player, job);
+                continue;
+            }
             if (now - job.startedAt > config.rules().tourMinutes() * 1200L) {
                 end(job, End.TOO_LONG);
                 continue;
@@ -311,6 +316,19 @@ final class Tours implements Listener {
             }
             if (now % 40 == 0) gear.wear(player);
         }
+    }
+
+    /** A zone intro or a cinematic flies the player around: the clocks stop and the tour waits where it was. */
+    private void hold(Player player, Job job) {
+        if (now - job.heldAt > 4) {
+            gear.takeOff(player);
+            unmark(job);
+        }
+        job.heldAt = now;
+        job.startedAt += 2;
+        job.legSince += 2;
+        job.flewAt = 0;
+        job.peak = Double.NEGATIVE_INFINITY;
     }
 
     private void bar(Player player, Job job) {
@@ -502,7 +520,7 @@ final class Tours implements Listener {
         }
         double drop = job.peak - y;
         job.peak = y;
-        return drop >= 1.2 && knock(player, job, drop >= 3 ? 2 : 1);
+        return drop >= 1.6 && knock(player, job, drop >= 3 ? 2 : 1); // a jump is 1.25 high and counted already
     }
 
     /** @return whether the parcel is broken and the tour over */
@@ -529,6 +547,8 @@ final class Tours implements Listener {
         Job job = jobs.get(event.getPlayer().getUniqueId());
         if (job == null || job.away()) return;
         job.peak = Double.NEGATIVE_INFINITY;
+        // The camera of a cinematic, and the way back from it.
+        if (event.getPlayer().getGameMode() == GameMode.SPECTATOR || now - job.heldAt < 20) return;
         // UNKNOWN is the server pulling a lagging player back, DISMOUNT the end of a ride: nobody chose those.
         if (event.getCause() == PlayerTeleportEvent.TeleportCause.UNKNOWN || event.getCause() == PlayerTeleportEvent.TeleportCause.DISMOUNT) return;
         if (event.getFrom().getWorld() == event.getTo().getWorld() && event.getFrom().distance(event.getTo()) <= TELEPORT) return;
