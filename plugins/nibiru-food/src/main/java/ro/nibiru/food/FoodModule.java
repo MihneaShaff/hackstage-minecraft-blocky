@@ -78,6 +78,8 @@ public final class FoodModule implements NibiruModule, Listener {
     private Stats stats;
     private BukkitTask task;
     private double last, nextBar, nextDecor, nextSave;
+    /** Milliseconds a server tick spends on the restaurants, averaged over the last seconds. */
+    private double load;
     private boolean commands;
 
     FoodModule(JavaPlugin plugin, File jarFile) {
@@ -224,6 +226,7 @@ public final class FoodModule implements NibiruModule, Listener {
         } catch (RuntimeException e) {   // one restaurant must never stop the others
             if (warned.add(place.r.id() + e)) plugin.getLogger().log(Level.SEVERE, "food10: " + place.r.id(), e);
         }
+        load += ((seconds() - now) * 1000 - load) * .01;
         if (now >= nextBar) {
             nextBar = now + 1;
             for (Place place : places.values()) for (Order o : place.orders) if (o.player != null) bar(place, o, now);
@@ -679,6 +682,8 @@ public final class FoodModule implements NibiruModule, Listener {
             var r = menu.restaurants().get(n[0]);
             if (r == null) r = menu.restaurants().values().iterator().next();
             refund(p, r, Integer.parseInt(n[1]), Integer.parseInt(n[2]), Boolean.parseBoolean(n[3]));
+            stats.add(r.id(), "refunds", 1);
+            api.telemetry().track("food10.refund", p.getUniqueId(), Map.of("restaurant", r.id(), "price", Integer.parseInt(n[2]), "reason", "crash"));
         }, 40);
     }
 
@@ -741,6 +746,7 @@ public final class FoodModule implements NibiruModule, Listener {
                     var to = c.getSource().getSender();
                     if (places.isEmpty()) say(to, "<gray>Niciun restaurant in food.json.");
                     places.forEach((id, place) -> say(to, "<" + place.r.ink() + ">" + id + "</" + place.r.ink() + "> " + place.status()));
+                    say(to, "<gray>Serverul lucreaza <white>" + String.format(java.util.Locale.ROOT, "%.2f", load) + " ms</white> pe tick pentru toate restaurantele.");
                     return Command.SINGLE_SUCCESS;
                 }))
                 .then(Commands.literal("stats").executes(c -> {
