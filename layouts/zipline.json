@@ -1,0 +1,19 @@
+{
+  "points": {
+    "zipline.lift": [207.5, 80, 256.8, 180],
+    "zipline.stairs": [209.5, 80, 250.0, 0],
+    "zipline.board": [197.5, 82.5, 248.9, 180],
+    "zipline.start": [207.5, 104, 262.5, 0],
+    "zipline.landing": [207.5, 88, 400.5, 0],
+    "balloons.play": [178.5, 80, 253.5, 180],
+    "balloons.board": [189.5, 82.5, 252.1, 0],
+    "striker.play": [178.5, 80, 280.5, 0],
+    "striker.pad": [178.5, 80, 282.5, 180],
+    "striker.board": [171.5, 82.5, 283.9, 180]
+  },
+  "boxes": {
+    "zipline.corner": [164, 76, 236, 230, 124, 296],
+    "balloons.air": [172, 81, 244, 184, 85, 246],
+    "striker.track": [178, 83, 284, 178, 95, 284]
+  }
+}

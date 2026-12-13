@@ -14,7 +14,7 @@ import java.util.Map;
 final class VenuePlan {
     record Pos(int x, int y, int z) {}
     record Piece(String model, double x, double y, double z, float yaw) {}
-    record Stop(Pos pos, String label, Cable line, boolean bar) {}
+    record Stop(Pos pos, String label, boolean bar) {}
 
     /** West edge (x) of the two Arena A VIP decks; each deck spans x..x+12 and z 84..106 (Arena.vip). */
     static final List<Integer> DECKS = List.of(-88,42);
@@ -61,7 +61,7 @@ final class VenuePlan {
     private void towers(Cable line) {
         for (boolean start : List.of(true,false)) {
             int x = start ? line.x() : line.endX(), z = start ? line.z() : line.endZ();
-            int y = start ? 81+line.height() : 81+Cable.END_HEIGHT;
+            int y = start ? line.y() : line.endY();
             // ey's ladder runs into the underside of the deck. Move it one block out, onto a log column that
             // replaces the deck's north-centre block, so the top rung steps straight onto the deck.
             box(x,80,z-2,x,y-1,z-2,"stripped_spruce_log");
@@ -70,19 +70,16 @@ final class VenuePlan {
             box(x-1,80,z-4,x+1,82,z-4,"air");
             box(x-1,79,z-4,x+1,79,z-3,"spruce_planks");
             pieces.add(new Piece(start ? "ride_start" : "ride_exit",x+.5,y+2,z-2.1,180));
-            if (start) {
-                stops.add(new Stop(new Pos(x,y,z),"Tiroliana - click dreapta ca sa pornesti",line,false));
-                pieces.add(new Piece("ride_trolley",x+.5,y+.05,z+.5,(float)Math.toDegrees(Math.atan2(line.x()-line.endX(),line.endZ()-line.z()))));
-            }
         }
-        // Clear only the swept corridor (rider and harness), keeping both deck surfaces intact.
+        // Clear only the swept corridor (rider and harness), keeping both deck surfaces intact. A running server compares
+        // this plan with its saved original, so these numbers stay as they were built (VenueTest). Trolley: ZipRides.
         for (double d=0; d<line.length(); d+=.2) {
             var p = line.at(d);
             for (double u : new double[]{-.55,.55}) for (double v : new double[]{-.55,.55}) {
                 int x=(int)Math.floor(p.x()+u), z=(int)Math.floor(p.z()+v);
                 int y=(int)Math.floor(p.y()-1.6);
-                if (line.startDeck(x,z)) y=81+line.height();
-                if (line.endDeck(x,z)) y=81+Cable.END_HEIGHT;
+                if (line.startDeck(x,z)) y=line.y();
+                if (line.endDeck(x,z)) y=line.endY();
                 box(x,y,z,x,(int)Math.floor(p.y()+1),z,"air");
             }
         }
@@ -261,7 +258,7 @@ final class VenuePlan {
 
     private void seat(int x,int y,int z,String block) {
         put(x,y,z,block);
-        stops.add(new Stop(new Pos(x,y,z),"Loc de stat - click dreapta, SHIFT ca sa te ridici",null,false));
+        stops.add(new Stop(new Pos(x,y,z),"Loc de stat - click dreapta, SHIFT ca sa te ridici",false));
     }
 
     /** ey's arena palms whose trunks grew through the old decks: {x, z, height, lean direction, seed}. */
@@ -374,7 +371,7 @@ final class VenuePlan {
         // Bar counter at the back of the deck (menu on click), keeping the centre aisle open.
         box(x+1,84,96,x+5,84,96,"stripped_cherry_log");
         box(x+1,85,96,x+5,85,96,"dark_oak_slab");
-        stops.add(new Stop(new Pos(x+3,85,96),"Bar VIP - click dreapta pentru meniu",null,true));
+        stops.add(new Stop(new Pos(x+3,85,96),"Bar VIP - click dreapta pentru meniu",true));
         pieces.add(new Piece("venue_juice",x+2,85.5,96.5,0));
         // Two high tables with stools, then a tiered seating step facing the stage.
         for (int i : new int[]{8,10}) {

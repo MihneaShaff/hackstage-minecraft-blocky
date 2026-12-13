@@ -28,6 +28,9 @@ public interface FixtureModels extends StageModels {
     /** Move an existing display without creating a tracker per frame. */
     default boolean move(String id, Location at) { return false; }
 
+    /** Puts a model on a real entity: it moves, and is seen, with that entity until the entity is removed. */
+    default boolean attach(String model, org.bukkit.entity.Entity entity) { return false; }
+
     static FixtureModels none() {
         return new FixtureModels() {
             @Override
