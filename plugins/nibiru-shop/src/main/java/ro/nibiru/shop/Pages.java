@@ -163,7 +163,7 @@ final class Pages {
     private String refusal(Player p, Till.Answer answer, int price) {
         Say.sound(p, "block.note_block.bass", 0.7f, 0.7f);
         return switch (answer) {
-            case POOR -> "<#ff9db5>Nu ai destule puncte: costa <white>" + price + "</white>, ai <white>" + shop.balance(p) + "</white>.\nJocurile din statiune le aduc repede.";
+            case POOR -> "<#ff9db5>Iti mai trebuie <white>" + points(price - shop.balance(p)) + "</white>: costa " + price + ", ai " + shop.balance(p) + ".\nNu ti-am luat nimic. Jocurile din statiune aduc puncte.";
             case SOLD_OUT -> "<#ff9db5>S-a epuizat chiar acum. Maine vine alt drop.";
             case LIMIT -> "<#ff9db5>Ai folosit toate rotirile de azi. Maine ai altele.";
             case DISK -> "<#ff9db5>Casa are o problema tehnica. Nu ti-am luat niciun punct, incearca mai tarziu.";
@@ -209,7 +209,7 @@ final class Pages {
         for (int i = 0; i < s.wheel().segments().size(); i++) {
             Wheel.Segment seg = s.wheel().segments().get(i);
             boolean gone = shop.till().soldOut(seg);
-            String what = seg.discount() > 0 ? "Cod de reducere la biletul NEBUNIRU." : seg.merch() ? "Ceva de purtat pe care nu il ai inca." : seg.points() > 0 ? "Se intorc la tine in joc." : "De data asta nimic.";
+            String what = seg.discount() > 0 ? "Cod de reducere la biletul NEBUNIRU." : seg.merch() ? "Ceva de purtat pe care nu il ai inca (daca le ai pe toate: " + shop.shelf().merchPoints() + " de puncte)." : seg.points() > 0 ? seg.points() + " de puncte inapoi in joc." : "De data asta nimic.";
             if (seg.dailyStock() > 0) what += gone ? " Azi s-au dat toate." : " Cel mult " + seg.dailyStock() + " pe zi, pentru toti.";
             cards.add(card(seg.art(), seg.label(), what, (gone ? "<red>" : "") + percent(s.wheel().weight(i, shop.till()::soldOut), s.wheel().total()), !gone, null));
         }
@@ -244,11 +244,11 @@ final class Pages {
             return;
         }
         close(p);
-        Order o = sale.order();
-        List<Wheel.Segment> all = shop.shelf().wheel().segments();
-        int index = 0;
-        while (!all.get(index).id().equals(o.prize)) index++;
-        int before = shop.show().add(o, index);
+        int before = -1;
+        for (Order o : sale.chain()) {
+            int place = shop.show().add(o, shop.shelf().wheel().index(o.prize));
+            if (before < 0) before = place;
+        }
         if (before > 0) Say.chat(p, "<white>Esti la rand, mai sunt <#ffd05a>" + before + "</#ffd05a> inaintea ta. Premiul e deja al tau, chiar daca pleci.");
     }
 
@@ -274,7 +274,7 @@ final class Pages {
         buttons.add(button("La roata", this::rewards));
         buttons.add(button("Inchide", Pages::close));
         boolean luck = o.code != null || o.item != null || o.back > 0;
-        open(p, "shop-won", luck ? "Ai castigat!" : "Mai incearca", text, List.of(card(o.item != null ? Shelf.PREFIX + o.item : "shop_" + o.prize, o.title, text, "", true, null)), buttons, null);
+        open(p, "shop-won", luck ? "Ai castigat!" : Say.safe(o.title), text, List.of(card(o.item != null ? Shelf.PREFIX + o.item : "shop_" + o.prize, o.title, text, "", true, null)), buttons, null);
     }
 
     // ------------------------------------------------------------------ /inventar
@@ -340,8 +340,8 @@ final class Pages {
     void voucher(Player p, Reward r) {
         List<MenuCard> steps = new ArrayList<>();
         for (int i = 0; i < STEPS.size(); i++) steps.add(card("shop_step" + (i + 1), STEPS.get(i)[0], STEPS.get(i)[1], "", true, null));
-        String state = used(r) ? "<red>Folosit deja.</red>" : expired(r) ? "<red>A expirat.</red>" : "Valabil pana la <white>" + DAY.format(shop.validUntil(r.at()).atZone(shop.zone())) + "</white>, o singura data.";
-        open(p, "inventar-cod", r.code(), "<white>" + Say.safe(r.title()) + "</white>. " + state + "\n<gray>Demo: site-ul de bilete e inventat, codul nu merge inca la casa.",
+        String state = used(r) ? "<red>Folosit deja.</red>" : expired(r) ? "<red>A expirat.</red>" : "Valabil pana la <white>" + DAY.format(shop.validUntil(r.at()).atZone(shop.zone())) + "</white>.";
+        open(p, "inventar-cod", r.code(), "<white>" + Say.safe(r.title()) + "</white>. " + state + "\n<gray>Demo: site-ul e inventat, codul nu merge inca.",
                 steps, List.of(button("<#ffd05a>Copiaza codul", x -> copy(x, r)), button("Inapoi", x -> inventory(x, Reward.Kind.VOUCHER))), x -> inventory(x, Reward.Kind.VOUCHER));
         shop.track("shop.voucher_open", p, java.util.Map.of());
     }

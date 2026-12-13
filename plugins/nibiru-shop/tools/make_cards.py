@@ -115,16 +115,16 @@ def browser(c, title):
 
 
 def cards():
-    for n, color in ((10, ICE), (20, PINK), (30, LEMON), (40, MINT), (50, PEACH), (80, GRAPE), (99, GOLD)):
+    for n, color in ((10, ICE), (20, PINK), (30, LEMON), (40, MINT), (50, PEACH), (80, ICE), (99, PINK)):   # the colours of their segments on the wheel
         c = ticket(Card(), color)
-        dark = n == 80
+        dark = False
         c.text(f'-{n}%', 26, 24, MILK if dark else INK, 2, 4 if dark else 1)
         if n >= 50:
-            c.star(40, 9, GOLD if n != 99 else MILK, 5 if n == 99 else 4)
+            c.star(40, 9, GOLD, 5 if n == 99 else 4)
         if n >= 80:
-            c.star(8, 40, GOLD if n == 80 else PINK, 4)
+            c.star(8, 40, GOLD, 4)
         if n == 99:
-            c.star(9, 8, ICE, 4).star(41, 40, GRAPE, 4)
+            c.star(9, 8, GOLD, 4).star(41, 40, MILK, 4)
         c.save(f'd{n}')
     ticket(Card(), PINK).star(26, 24, MILK, 8).save('ticket')
 
@@ -135,13 +135,13 @@ def cards():
     c.save('points')
 
     c = Card()
-    c.box(6, 20, 36, 24, PINK).box(3, 14, 42, 9, PINK).box(20, 14, 8, 30, GOLD)
+    c.box(6, 20, 36, 24, MINT).box(3, 14, 42, 9, MINT).box(20, 14, 8, 30, GOLD)
     c.disc(17, 9, 6, GOLD).disc(31, 9, 6, GOLD).flat(16, 8, 3, 3, GOLD, 0).flat(30, 8, 3, 3, GOLD, 0).box(21, 8, 6, 7, GOLD)
     c.save('merch')
 
     c = Card()
-    c.ring(24, 25, 17, ICE, 6, 0, 290)
-    c.poly([(27, 2), (41, 9), (28, 17)], ICE, 3).flat(22, 22, 4, 10, MILK, 3).flat(22, 34, 4, 4, MILK, 3).flat(22, 16, 4, 8, MILK, 4)
+    c.ring(24, 25, 17, PEACH, 6, 0, 290)
+    c.poly([(27, 2), (41, 9), (28, 17)], PEACH, 3).flat(22, 22, 4, 10, MILK, 3).flat(22, 34, 4, 4, MILK, 3).flat(22, 16, 4, 8, MILK, 4)
     c.save('again')
 
     c = Card()

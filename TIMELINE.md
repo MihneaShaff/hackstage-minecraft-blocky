@@ -20,6 +20,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Nothing can be broken.** Players arrive in adventure mode, and WorldGuard covers the whole map: no breaking or placing blocks, no damage, no PvP, no monsters, no fire or explosions. Trying to build shows "Asta e decor: in statiune nu se strica si nu se construieste." NPCs, rides, the skate board and all clicks still work; this was checked as a normal player on the test server first.
 - The pack and the prize wheel site are also reachable from outside, so new players get the models and menus.
 - Also on the server: the skate board no longer floats next to you while you ride (NibiruSkate 0.1.1), and only the team can change shared waypoints.
+### 06:31 — Shop wheel: it stops on the prize you really get, a spin costs 1500 points (NibiruShop 0.1.1, not on the live server yet)
+- **Bug fixed:** the wheel in the NEBUNIRU Shop turned the wrong way, so it stopped on the mirror image of the prize (you saw -20% and got "Inca o data"). The prize itself was always the right one; now the wheel shows it too. A test checks this for 4800 spins. Not tried in the game yet: no free test slot for 30 minutes.
+- **A spin costs 1500 points** (five days of games), at most 3 a day. Without enough points you see how many are missing and nothing is taken.
+- **Every spin gives something:** a ticket code from -10% to -99%, 500 points back, a piece of merch, or "Inca o data", which now really means one more spin, free.
+- **Talk to the wheel's host**, the NPC next to the wheel, to spin. The host announces every spin to the people around.
+- Same name and colour for each prize on the wheel, the menu, the chat and in /inventar. [Odds and details](docs/SHOP.md).
 
 ### 06:23 — The player journey in NEBUNIRU
 - Updated the [pitch](README.md) to show how an eMagie delivery earns points for a performance at Arena A. Booth 039 identifies our team’s location at Hackstage.

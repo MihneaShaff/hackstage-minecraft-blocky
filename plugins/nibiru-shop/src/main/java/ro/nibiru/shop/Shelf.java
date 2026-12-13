@@ -70,7 +70,7 @@ record Shelf(Map<String, Collection> collections, Map<String, Item> items, Map<S
             String id = String.valueOf(m.get("id"));
             int discount = number(m, "discount");
             segments.add(new Wheel.Segment(id, String.valueOf(m.get("label")), m.containsKey("text") ? String.valueOf(m.get("text")) : "",
-                    "shop_" + id, number(m, "weight"), discount, number(m, "points"), Boolean.TRUE.equals(m.get("merch")), number(m, "daily-stock")));
+                    "shop_" + id, number(m, "weight"), discount, number(m, "points"), Boolean.TRUE.equals(m.get("merch")), Boolean.TRUE.equals(m.get("again")), number(m, "daily-stock")));
         }
         Wheel wheel = new Wheel(segments, w.getInt("price"), w.getInt("daily-spins"), w.getString("fallback", ""));
         return new Shelf(collections, items, racks, yaml.getInt("drop-stock"), wheel, Math.max(1, w.getInt("queue")), w.getInt("merch-points"));

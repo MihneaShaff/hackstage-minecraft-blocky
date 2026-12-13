@@ -251,7 +251,7 @@ final class Store implements Listener {
                     default -> clicked.staff(p, point);
                 }
             });
-            label(at, 2.25, point.equals("shop.rewards") ? "<gradient:#f5b014:#ff5fb0><b>IRL REWARDS</b></gradient>\n<white>Invarte roata, ia reduceri" : "<white>" + npc.name());
+            label(at, 2.25, point.equals("shop.rewards") ? "<gradient:#f5b014:#ff5fb0><b>IRL REWARDS</b></gradient>\n<white>Vorbeste cu mine ca sa invarti roata" : "<white>" + npc.name());
         });
         layout.numbered("shop.rack.").forEach((n, stand) -> {
             Prop prop = layout.models().stream().filter(m -> m.id().startsWith("shop_rack")).min(Comparator.comparingDouble(m -> m.at().distance(stand.ahead(2)))).orElse(null);
@@ -262,7 +262,7 @@ final class Store implements Listener {
             button(at, 2.4f, 2.6f, p -> clicked.rack(p, sells));
             label(at, 3, "<#ffd05a><b>" + shelf.collections().get(sells).name().toUpperCase(java.util.Locale.ROOT));
         });
-        button(layout.point("shop.wheel"), 3.4f, 5.6f, clicked::rewards);
+        // The wheel itself takes no clicks: its host, the NPC shop.rewards, starts every spin.
         Spot desk = layout.point("shop.reception").ahead(1.5);
         button(desk, 1.6f, 1.4f, clicked::reception);
         layout.numbered("shop.mirror.").forEach((n, at) -> button(at.ahead(1.6), 1.2f, 2.2f, p -> clicked.mirror(p, n)));
@@ -296,6 +296,21 @@ final class Store implements Listener {
                 if (outfit.stream().noneMatch(o -> o.slot() == next.slot())) outfit.add(next);
             }
             outfit.forEach(o -> equipment.setItem(o.slot(), wardrobe.stack(o)));
+        }
+    }
+
+    /** The wheel's host turns to it and calls the spin, for everybody near. */
+    void host(String player) {
+        Mannequin host = staff.get("shop.rewards");
+        if (host == null) return;
+        host.swingMainHand();
+        Location wheel = layout.point("shop.wheel").in(world).add(0, 2.9, 0);
+        host.lookAt(wheel, io.papermc.paper.entity.LookAnchor.EYES);
+        Npc npc = people.get("shop.rewards");
+        for (Player p : world.getPlayers()) {
+            if (p.getLocation().distanceSquared(wheel) > 28 * 28) continue;
+            p.sendMessage(Say.parse("<#ff7ac0><b>" + Say.safe(npc == null ? "IRL Rewards" : npc.name()) + "</b></#ff7ac0> <dark_gray>»</dark_gray> <white>Roata e a lui <#ffd05a>"
+                    + Say.safe(player) + "</#ffd05a>. Toata lumea cu ochii pe ea!"));
         }
     }
 

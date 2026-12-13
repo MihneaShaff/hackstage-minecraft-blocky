@@ -25,7 +25,11 @@ final class Till {
 
     enum Answer { DONE, POOR, OWNED, SOLD_OUT, LIMIT, BUSY, DISK, CLOSED }
 
-    record Sale(Answer answer, Order order) {
+    /** {@code chain}: the spin and the free spins it won, in the order the wheel shows them. */
+    record Sale(Answer answer, Order order, List<Order> chain) {
+        Sale(Answer answer, Order order) {
+            this(answer, order, order == null ? List.of() : List.of(order));
+        }
     }
 
     private final Book book;
@@ -65,29 +69,54 @@ final class Till {
         return pay(player, order(player, null, item.name(), null, item.id(), item.price(), 0), "Shop: " + item.name());
     }
 
-    /** Draws the prize. It belongs to the player as soon as this says DONE; the turning wheel only shows it. */
+    /**
+     * Draws the prize, and on "again" the free spins that follow, all before any point is taken. Everything belongs to the
+     * player as soon as this says DONE; the turning wheel only shows it.
+     */
     Sale spin(Player player) {
         UUID id = player.getUniqueId();
         if (spinsLeft(id) == 0) return new Sale(Answer.LIMIT, null);
+        PointsBank bank = this.bank.get();
+        if (bank == null) return new Sale(Answer.CLOSED, null);
         Shelf s = shelf.get();
-        Wheel.Segment won = s.wheel().segments().get(s.wheel().draw(random.nextInt(s.wheel().total()), this::soldOut));
-        String title = won.label(), code = null, item = null;
+        if (bank.balance(id) < s.wheel().price()) return new Sale(Answer.POOR, null);
+        List<Order> chain = new java.util.ArrayList<>();
+        try {
+            for (int n = 0; n <= Wheel.MAX_AGAIN; n++) {
+                boolean last = n == Wheel.MAX_AGAIN;
+                Order o = draw(player, s, n == 0 ? s.wheel().price() : 0, seg -> soldOut(seg) || last && seg.again());
+                if (n > 0) o.parent = chain.getFirst().id;
+                book.open(o);
+                chain.add(o);
+                if (!s.wheel().segments().get(s.wheel().index(o.prize)).again()) break;
+            }
+        } catch (IOException e) {
+            log.log(Level.SEVERE, "Shop: could not write the spin of " + player.getName() + ", no points taken", e);
+            chain.forEach(book::cancelled);
+            return new Sale(Answer.DISK, null);
+        }
+        if (!charge(bank, player, chain.getFirst(), "IRL Rewards")) return new Sale(Answer.POOR, null);
+        return new Sale(Answer.DONE, chain.getFirst(), List.copyOf(chain));
+    }
+
+    private Order draw(Player player, Shelf s, int cost, java.util.function.Predicate<Wheel.Segment> unavailable) {
+        UUID id = player.getUniqueId();
+        Wheel.Segment won = s.wheel().segments().get(s.wheel().draw(random.nextInt(s.wheel().total()), unavailable));
+        String gift = null, code = null, item = null;
         int back = won.points();
         if (won.discount() > 0) {
-            title = "-" + won.discount() + "% la biletul NEBUNIRU";
             code = Codes.fresh(random, book::taken);
         } else if (won.merch()) {
             List<Item> fresh = s.items().values().stream().filter(i -> i.wheel() && !book.owns(id, i.id())).toList();
             if (fresh.isEmpty()) {
                 back = Math.min(s.merchPoints(), s.wheel().price() - 1);
-                title = back + " de puncte";
             } else {
-                Item gift = fresh.get(random.nextInt(fresh.size()));
-                item = gift.id();
-                title = gift.name();
+                Item picked = fresh.get(random.nextInt(fresh.size()));
+                item = picked.id();
+                gift = picked.name();
             }
         }
-        return pay(player, order(player, won.id(), title, code, item, s.wheel().price(), back), "IRL Rewards");
+        return order(player, won.id(), Wheel.title(won, gift, back), code, item, cost, back);
     }
 
     private Order order(Player player, String prize, String title, String code, String item, int cost, int back) {
@@ -107,13 +136,15 @@ final class Till {
         return charge(bank, player, order, reason) ? new Sale(Answer.DONE, order) : new Sale(Answer.POOR, null);
     }
 
+    /** Takes the points once; the free spins of the order share its fate. */
     private boolean charge(PointsBank bank, Player player, Order order, String reason) {
-        if (bank.spend(player, order.cost, order.id, reason)) {
-            book.paid(order);
-            return true;
+        boolean ok = bank.spend(player, order.cost, order.id, reason);
+        for (Order o : List.copyOf(book.of(player.getUniqueId()))) {
+            if (o != order && !order.id.equals(o.parent) || o.state != State.OPEN) continue;
+            if (ok) book.paid(o);
+            else book.cancelled(o);
         }
-        book.cancelled(order);
-        return false;
+        return ok;
     }
 
     /** Finishes what a crash cut off, and hands out points that could not go back while the player was away. */
@@ -121,7 +152,12 @@ final class Till {
         PointsBank bank = this.bank.get();
         if (bank == null) return;
         for (Order o : List.copyOf(book.of(player.getUniqueId()))) {
-            if (o.state == State.OPEN) charge(bank, player, o, o.title);
+            if (o.state == State.OPEN && !o.free()) charge(bank, player, o, o.title);
+            if (o.state == State.OPEN && o.free()) {                 // its spin was settled before: follow it
+                Order parent = book.order(o.parent);
+                if (parent != null && parent.state == State.PAID) book.paid(o);
+                else if (parent == null || parent.state == State.CANCELLED) book.cancelled(o);
+            }
             if (!running.test(o)) back(player, o);
         }
     }

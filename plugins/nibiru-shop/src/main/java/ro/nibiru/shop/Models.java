@@ -36,13 +36,13 @@ final class Models {
     }
 
     /**
-     * Turns a bone clockwise, seen from the front, to {@code degrees}. Asked on BetterModel's thread whenever a keyframe
+     * Turns a bone clockwise, seen from the front, to {@code degrees} (sign: {@link Wheel#boneRadians}). Asked on BetterModel's thread whenever a keyframe
      * passes, so {@code animation} must have one every tick.
      */
     boolean turn(String bone, String animation, DoubleSupplier degrees) {
         RenderedBone found = tracker.bone(bone);
         if (found == null) return false;
-        return found.addLocalRotModifier(b -> true, q -> q.rotateZ((float) Math.toRadians(degrees.getAsDouble())))
+        return found.addLocalRotModifier(b -> true, q -> q.rotateZ(Wheel.boneRadians(degrees.getAsDouble())))
                 && tracker.animate(animation, AnimationModifier.builder().type(AnimationIterator.Type.LOOP).build());
     }
 
