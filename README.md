@@ -1,5 +1,3 @@
-# The server is available to be played at `hackstage.shaff.dev`, use Minecraft Java 26.3+
-
 <h1 align="center">NEBUNIRU in Minecraft</h1>
 <p align="center"><strong>Blocky Studios · Hackstage.ai · Booth 039</strong><br>
 A playable resort for online creator events and in-person LAN activations.</p>
