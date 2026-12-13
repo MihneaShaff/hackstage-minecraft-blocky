@@ -1,5 +1,7 @@
 # Big Top game contract
 
+The games and the click reactions run in [NibiruCircus](CIRCUS.md).
+
 [Models, bones and previews](../models/circus/README.md) · [Absolute layout](../layouts/circus.json)
 
 Run `python3 models/circus/make.py` and `python3 models/circus/layout.py` from the root. Load the 15 bbmodels into BetterModel. Spawn one dummy per models entry at the supplied position and Bukkit yaw, scale 1. Start each available `idle` loop once. These are visual props. The plugin supplies seats, interactions and motion. No block edits. Keep the deck at Y 80 and the south aisle free.
@@ -24,7 +26,7 @@ Offline checks cover model lint, previews and roof clearance for the centre rout
 
 [24 props and previews](../models/decor/README.md) · [60 placements](../layouts/decor.json)
 
-Load these after [the coast](COAST.md). Use the same dummy placement rules, with no hitboxes or interactions. The gull, flag on the castle, telescope and treasure lid have an `idle` loop. The per-placement `note` explains the choice of spot for editors. Leave it out of player text. The empty points and boxes are intentional.
+Load these after [the coast](COAST.md). Use the same dummy placement rules. NibiruCircus adds a click reaction (a hop, a sound and one line), no collision. The gull, flag on the castle, telescope and treasure lid have an `idle` loop. The per-placement `note` explains the choice of spot for editors. Leave it out of player text. The empty points and boxes are intentional.
 
 Run `python3 models/decor/make.py`, then `python3 models/decor/layout.py`. The latter samples the models including animation, converts their footprints to ShoreLife strand coordinates and checks the sand pockets against generated fixtures and the landing lane. Recheck the assumptions if Coast or ShoreLife changes.
 

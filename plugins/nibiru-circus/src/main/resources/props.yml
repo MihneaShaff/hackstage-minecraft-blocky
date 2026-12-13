@@ -1,0 +1,211 @@
+# The models people can click, in the tent and on the beaches. No diacritics in lines.
+# size: x0, z0, x1, z1, height in blocks around the anchor, front to the north (from the bbmodels, for the check
+# command and the click box). lines, sound, pitch and particle: what a click does. Without lines a model is only scenery.
+circus_bear:
+  size: [-1.34, -1.0, 1.34, 0.5, 4.0]
+  lines:
+    - "Fara maini! Adica fara labe!"
+    - "Am carnet de monociclu. Categoria B, de la Bear."
+  sound: entity.goat.horn_break
+  pitch: 1.3
+  particle: NOTE
+circus_seal:
+  size: [-0.88, -1.56, 0.88, 1.22, 3.44]
+  lines:
+    - "Arf! Adica aplauze, te rog."
+    - "Tin cutia pe nas de trei zile. Cine ma striga?"
+  sound: entity.dolphin.ambient
+  pitch: 0.7
+  particle: SPLASH
+decor_castle:
+  size: [-1.47, -1.09, 1.47, 1.09, 3.12]
+  lines:
+    - "Chirie mica, vedere la mare. Doar ca vine mareea."
+    - "Regele e plecat dupa apa. Galeata i-a ramas aici."
+  sound: block.sand.place
+  pitch: 1
+  particle: WAX_ON
+decor_charger:
+  size: [-1.75, -1.24, 1.75, 1.09, 2.44]
+  lines:
+    - "Opt brate, opt telefoane, zero baterie."
+    - "Cablul tau? Cred ca e la bratul sase."
+  sound: block.beacon.power_select
+  pitch: 1.6
+  particle: ELECTRIC_SPARK
+decor_cocktail:
+  size: [-1.28, -1.12, 1.53, 1.0, 4.19]
+  lines:
+    - "Umbreluta e obligatorie. E regulament."
+    - "Portie pentru un urias insetat."
+  sound: block.bubble_column.upwards_inside
+  pitch: 1.4
+  particle: BUBBLE_POP
+decor_cool_palm:
+  size: [-1.67, -1.67, 1.67, 1.67, 4.19]
+  lines:
+    - "Ascult valurile. Au bas bun."
+    - "Fara poze, sunt in pauza de umbra."
+  sound: block.note_block.bass
+  pitch: 1
+  particle: NOTE
+decor_crab_band:
+  size: [-2.38, -0.88, 2.38, 0.88, 1.53]
+  lines:
+    - "Trupa Cleste Viu! Un, doi, trei si..."
+    - "Toba e o scoica. Nu spune nimanui."
+  sound: block.note_block.banjo
+  pitch: 1.2
+  particle: NOTE
+decor_diver:
+  size: [-1.22, -1.28, 1.22, 0.97, 2.81]
+  lines:
+    - "Am cautat comoara. Am gasit un papuc."
+    - "E cineva in casca? Doar un peste timid."
+  sound: block.bubble_column.whirlpool_inside
+  pitch: 1.2
+  particle: BUBBLE_POP
+decor_dolphin:
+  size: [-1.31, -1.53, 1.31, 1.31, 2.94]
+  lines:
+    - "Iiii-ii! Adica buna ziua."
+    - "Salt de nota zece. Am fost si jurat."
+  sound: entity.dolphin.play
+  pitch: 1.1
+  particle: SPLASH
+decor_domino:
+  size: [-0.84, -0.5, 0.84, 0.34, 3.81]
+  lines:
+    - "Nu ma impinge! Cade toata plaja."
+    - "Regele pieselor sta in picioare."
+  sound: block.wood.place
+  pitch: 1.1
+  particle: CRIT
+decor_donut:
+  size: [-1.56, -1.62, 1.56, 1.56, 1.12]
+  lines:
+    - "Nu e comestibila. Am verificat."
+    - "Gaura e gratis, gogoasa costa."
+  sound: entity.generic.eat
+  pitch: 0.8
+  particle: WAX_ON
+decor_duck:
+  size: [-1.5, -2.19, 1.5, 1.96, 3.44]
+  lines:
+    - "Mac! Capitanul plajei, la raport!"
+    - "Busola arata spre langosi."
+  sound: entity.chicken.ambient
+  pitch: 0.7
+  particle: SPLASH
+decor_finger:
+  size: [-0.94, -0.5, 1.64, 0.5, 3.62]
+  lines:
+    - "Numarul unu! La ce? La toate!"
+    - "Degetul zice ca esti pe drumul bun."
+  sound: entity.player.levelup
+  pitch: 1.5
+  particle: HAPPY_VILLAGER
+decor_gull:
+  size: [-1.44, -0.78, 1.44, 1.19, 2.19]
+  lines:
+    - "Cartoful asta era al meu. De fapt, al tau."
+    - "Ce te uiti? Cine pleaca isi pierde locul si cartofii!"
+  sound: entity.parrot.hurt
+  pitch: 0.6
+  particle: CRIT
+decor_hammock:
+  size: [-3.25, -1.19, 3.25, 1.19, 3.5]
+  lines:
+    - "Inchis pentru somn. Revin dupa siesta."
+    - "Zzz... inca cinci minute, mama..."
+  sound: entity.cat.purr
+  pitch: 1
+  particle: CLOUD
+decor_hermit:
+  size: [-1.12, -0.91, 1.12, 0.81, 2.81]
+  lines:
+    - "Chirie mare, dar galeata e cu vedere."
+    - "Ciocane inainte, sunt la dus!"
+  sound: entity.turtle.shamble
+  pitch: 1.2
+  particle: WAX_OFF
+decor_melt:
+  size: [-1.53, -1.28, 1.53, 1.28, 4.25]
+  lines:
+    - "Ma topesc dupa tine!"
+    - "Cinci secunde. Atat am rezistat la soare."
+  sound: block.honey_block.slide
+  pitch: 1
+  particle: DRIPPING_HONEY
+decor_message:
+  size: [-1.06, -0.81, 1.51, 0.81, 3.31]
+  lines:
+    - "In sticla scrie: aduceti si cartofi."
+    - "Scrisoarea a plecat in 1987. Posta e ok."
+  sound: block.glass.place
+  pitch: 1.3
+  particle: ENCHANT
+decor_pond:
+  size: [-1.75, -1.16, 1.75, 1.16, 2.75]
+  lines:
+    - "Ssst. E prima noastra intalnire."
+    - "Comanda doua inghetate si pleaca incet."
+  sound: entity.parrot.ambient
+  pitch: 1.3
+  particle: CHERRY_LEAVES
+decor_selfie:
+  size: [-2.19, -0.59, 2.19, 0.56, 3.94]
+  lines:
+    - "Zambeste! Tine burta. Gata, perfect!"
+    - "Filtrul se numeste soare."
+  sound: entity.item_frame.rotate_item
+  pitch: 1.6
+  particle: FIREWORK
+decor_socks:
+  size: [-2.25, -0.19, 2.25, 0.19, 3.12]
+  lines:
+    - "Sosetele pereche nu exista. E o legenda."
+    - "Astea stau la uscat din vara trecuta."
+  sound: block.wool.place
+  pitch: 1
+  particle: SNEEZE
+decor_stranded:
+  size: [-1.77, -1.69, 1.68, 1.5, 2.46]
+  lines:
+    - "GPS-ul zicea ca am ajuns."
+    - "Parcare gratuita? Atunci raman."
+  sound: block.beacon.deactivate
+  pitch: 1.2
+  particle: PORTAL
+decor_sunbather:
+  size: [-0.97, -1.59, 0.97, 1.59, 2.06]
+  lines:
+    - "Pe planeta mea nu exista crema de soare."
+    - "M-am facut verde? A, eram deja."
+  sound: entity.allay.ambient_without_item
+  pitch: 0.7
+  particle: PORTAL
+decor_surf_arch:
+  size: [-2.5, -0.88, 2.5, 0.44, 4.26]
+  lines:
+    - "Treci pe sub placi si primesti un val de noroc."
+    - "Parcare pentru surferi. Fara valuri pe trotuar."
+  sound: entity.dolphin.splash
+  pitch: 1
+  particle: SPLASH
+decor_telescope:
+  size: [-0.69, -1.67, 0.69, 1.12, 3.31]
+  lines:
+    - "Se vede tot! Adica o balena si un vapor."
+    - "Nu te uita la soare, se uita el la tine."
+  sound: item.spyglass.use
+  pitch: 1
+  particle: END_ROD
+decor_treasure:
+  size: [-1.16, -0.97, 1.16, 1.34, 2.82]
+  lines:
+    - "Comoara: nisip, o scoica si speranta."
+    - "Piratul a luat aurul si a lasat bon."
+  sound: block.chest.open
+  pitch: 1
+  particle: WAX_ON

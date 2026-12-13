@@ -1,0 +1,11 @@
+name: NibiruCircus
+version: '${version}'
+main: ro.nibiru.circus.CircusPlugin
+api-version: '26.3'
+description: The Big Top - human cannon, hammer tower, trapeze, popcorn - and the funny scenes on the beaches.
+authors: [blocky-hackathon]
+dependencies:
+  server:
+    NibiruCore: {load: BEFORE, required: true, join-classpath: true}
+    NibiruEvents: {load: BEFORE, required: false, join-classpath: false}
+    BetterModel: {load: BEFORE, required: false, join-classpath: true}
