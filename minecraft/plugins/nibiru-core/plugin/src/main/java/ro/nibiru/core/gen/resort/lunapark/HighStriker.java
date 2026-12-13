@@ -42,7 +42,9 @@ public final class HighStriker {
     private void ring() {
         for (int x = X1; x < FACE; x++) for (int z = MID - 4; z <= MID + 4; z++) {
             double r = Math.hypot(x + 235, z - MID);
-            if (x == KEEPER_X && z == KEEPER_Z) continue; // the hammer keeper (life.yml op-fair-striker-lunapark) stands here, within reach
+            // The hammer keeper (life.yml op-fair-striker-lunapark) stands here, within reach. Air, not a gap: a paste over an older
+            // copy has to clear the carpet that was there.
+            if (x == KEEPER_X && z == KEEPER_Z) { o.set(x, 80, z, mc("air")); continue; }
             if (r < 4.4) o.set(x, 80, z, mc(r > 3.4 ? "red_carpet" : r > 2.4 ? "white_carpet" : r > 1.4 ? "orange_carpet" : "yellow_carpet"));
         }
         o.set(-234, 80, MID, mc("target"));

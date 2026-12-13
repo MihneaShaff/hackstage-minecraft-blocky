@@ -12,7 +12,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - **Each game starts at a person**, like the rides: Nea Busca at the Busculada gate, Tata Ciocanel at the big hammer. They use the same talk-to-people system as the rest of the resort.
 - Points work like the other fair games: at most 15 a round, 3 paid rounds a day.
 - Pictures: [outside](minecraft/docs/img/busculada/outside.jpg), [driving](minecraft/docs/img/busculada/driving.jpg), [a tourist flying](minecraft/docs/img/busculada/tourist_hit.jpg), [podium](minecraft/docs/img/busculada/podium.jpg), [the hammer](minecraft/docs/img/busculada/hammer.jpg). How it works: [BUMPER-GAME.md](docs/BUMPER-GAME.md).
-- Not yet tested in the client after the last change (keepers moved to the shared talk-to-people system): only built and unit tested.
+- Checked on the test server after the move to the shared talk-to-people system: both keepers start their game from a right-click.
 
 ### 07:40 — The whole server is in the repo, cleaned of secrets
 - [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.

@@ -68,8 +68,11 @@ class LunaparkTest {
     void theHammerOnlyAddsBlocksAboveThePaving() {
         striker.forEach((x, y, z, id) -> {
             assertTrue(x >= HighStriker.X1 && x <= HighStriker.X2 && z >= HighStriker.Z1 && z <= HighStriker.Z2 && y >= 80, () -> x + " " + y + " " + z);
-            assertNotEquals(VoxelBuffer.AIR, striker.palette().get(id));
+            // The one cleared cell is the keeper's, so an older carpet there goes away.
+            boolean keeper = x == HighStriker.KEEPER_X && y == 80 && z == HighStriker.KEEPER_Z;
+            assertEquals(keeper, VoxelBuffer.AIR.equals(striker.palette().get(id)), () -> x + " " + y + " " + z);
         });
+        assertEquals(VoxelBuffer.AIR, striker.get(HighStriker.KEEPER_X, 80, HighStriker.KEEPER_Z));
         // The puck runs in front of the scale, from the pad to the bell.
         for (int y = 81; y < HighStriker.ARM; y++) assertTrue(striker.isEmpty(HighStriker.FACE - 1, y, HighStriker.MID));
         assertEquals("minecraft:target", striker.get(-234, 80, HighStriker.MID));

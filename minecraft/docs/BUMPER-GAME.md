@@ -98,6 +98,7 @@ operator `op-fair-striker-<name>` (the zipline hammer keeps `op-fair-striker`).
 
 ## Every game starts at an attendant
 ![Nea Busca at the gate](img/busculada/attendant_gate.jpg)
+![Tata Ciocanel at the big hammer](img/busculada/attendant_hammer.jpg)
 
 Organizers' rule (2026-12-13): an action starts at a visible NPC, never at an invisible click spot. The keepers are life.yml operators
 ([ZONE-LIFE.md](ZONE-LIFE.md#operators-npcs-that-do-the-action)), the same system as the ride attendants:
@@ -111,6 +112,11 @@ Organizers' rule (2026-12-13): an action starts at a visible NPC, never at an in
 
 Their name says who they are and the label over the head says what a right click does (`Click dreapta: intra in masina`,
 `Click dreapta: joaca`). They say their `closed` line while the game is closed. Names, skins, spots and lines: `life.yml`.
+
+Checked in the 26.4 client (2026-12-13, adventure mode): a right-click on Nea Busca from 3 blocks puts the player in a car with the
+countdown; a right-click on Tata Ciocanel starts a hammer round ([picture](img/busculada/hammer_round.jpg)) and the blows count.
+On a server where the hammer was pasted before, paste it again and `/ne reload`: the old carpet under the keeper goes, and he comes
+back to his spot (until then he stands 5 blocks away, out of reach).
 
 ## Settings and commands
 `plugins/NibiruEvents/busculada.yml`: cars, tourists, speed, length of a round, power-ups, points, names of the NPC drivers.
@@ -141,8 +147,8 @@ the lamps.
 1. New NibiruCore and NibiruEvents jars. `busculada.yml` is written on the first start.
 2. Copy `models/busculada/*.bbmodel`, `models/fair/*.bbmodel` and `models/rides/*.bbmodel` to `plugins/BetterModel/models/`, then rebuild
    the resource pack (`/bm reload`, `/nebuniru pack build`, new sha1).
-3. `/nebuniru gen busculada paste` and `/nebuniru gen ciocan paste` (paste the hammer again if it is already there: it leaves the keeper's
-   cell without carpet now).
+3. `/nebuniru gen busculada paste` and `/nebuniru gen ciocan paste` (paste the hammer again if it is already there: it clears the carpet
+   under the keeper now), then `/ne reload` so the keeper stands on his spot.
 4. Nothing to copy for the keepers: operators missing from the server's `life.yml` (`op-busculada`, `op-fair-striker-lunapark`) come from
    the jar by themselves.
 5. `/ne rides status` should say `busculada ... libera` or `doarme`. Play one round and strike the big hammer once.
