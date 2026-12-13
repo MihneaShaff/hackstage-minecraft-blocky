@@ -15,6 +15,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Attendants on the three zipline decks, stall keepers at the balloon gallery and the bell hammer, a referee at football and basketball, **Nea Rege** at the giant chess and **Pusa Premiu** at the Hype Play prize desk.
 - People who were already there now do the job: the brand promoters start their stand's game, the bartenders at VIP and the Beraria open the menu, the Food Corner cooks, the food street staff and Bogdan at the skate shop.
 - Chairs, tables, kiosks, game machines and the zipline harness stay clickable as before. [Full list and install steps](docs/ZONE-LIFE.md#operators-npcs-that-do-the-action). Not on the live server yet.
+### 06:49 — NEBUNIRU server icon ready, not on the server yet
+- We chose the sunglasses-wearing planet from the resort entrance and Ferris wheel. [See how it looks in the multiplayer list](server/icon/serverlist-mock.png) or [compare the three designs](server/icon/README.md).
+
 ### 06:37 — The resort is open to everyone, and protected
 - **No whitelist any more.** Anyone can join on the public address. The server list now says "NEBUNIRU statiune". For a short name, add an SRV record: [how](docs/PUBLIC-SERVER.md#dns-srv-record).
 - **Nothing can be broken.** Players arrive in adventure mode, and WorldGuard covers the whole map: no breaking or placing blocks, no damage, no PvP, no monsters, no fire or explosions. Trying to build shows "Asta e decor: in statiune nu se strica si nu se construieste." NPCs, rides, the skate board and all clicks still work; this was checked as a normal player on the test server first.

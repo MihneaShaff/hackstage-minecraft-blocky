@@ -21,6 +21,7 @@ Players then type `play.<domain>`, with no port.
 ## What changed for players
 - `white-list=false` in `server.properties` (and `/whitelist off`).
 - The server list shows two lines (the old MOTD said "NIBIRU build server"): **NEBUNIRU » statiunea de pe plaja » 26.3 + 26.4** and **Roata • Zipline • Skate • Mancare • Scena**, in pink, yellow, aqua, green and gold. The exact line is in [`server/motd.properties`](../server/motd.properties); paste it over `motd=` in `server.properties` and restart (written on live at 06:50, shown from the next restart).
+- The [NEBUNIRU server icon](../server/icon/README.md) is ready, not on the server yet. Copy `server-icon.png` beside `server.properties` and restart the server.
 - `join-gamemode: adventure` in the live `NibiruCore/config.yml` (it was `creative`): a stranger can talk to NPCs, ride and play, but cannot break or place blocks. Ops are also set to adventure on join; `/gamemode creative` after joining.
 - **NibiruCore 0.5.2**: `nibiru.wp.manage` (create and delete shared waypoints) is `op` instead of `true`.
 
