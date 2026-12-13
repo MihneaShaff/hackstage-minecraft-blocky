@@ -444,7 +444,8 @@ class Model:
 
     # ---------------------------------------------------------------- export
 
-    def save(self, path):
+    def save(self, path, *, repaint=False):
+        """For legacy exports, repaint=True retains the original rig and UUIDs."""
         sheet, place = self._atlas()
         buf = io.BytesIO()
         sheet.save(buf, "PNG")
@@ -493,6 +494,20 @@ class Model:
                    visible_box=[1, 1, 0], variable_placeholders="", resolution=dict(width=sheet.width, height=sheet.height),
                    elements=elements, groups=groups, outliner=outliner, textures=[tex], animations=animations)
         path = Path(path)
+        if repaint and path.exists():
+            old = json.loads(path.read_bytes())
+            if old["name"] != self.name or len(old["textures"]) != 1:
+                raise ValueError(f"{path}: expected the original single-atlas model")
+            for src, dst in zip(elements, old["elements"], strict=True):
+                for key in ("from", "to", "origin", "rotation"):
+                    if not np.allclose(src.get(key, (0, 0, 0)), dst.get(key, (0, 0, 0)), rtol=0, atol=1e-6):
+                        raise ValueError(f"{path}: repaint would change {dst['name']} {key}")
+                for side, face in src["faces"].items():
+                    dst["faces"][side]["uv"] = face["uv"]
+            old["resolution"] = doc["resolution"]
+            for key in ("source", "height", "width", "uv_height", "uv_width"):
+                old["textures"][0][key] = tex[key]
+            doc = old
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(doc, separators=(",", ":")))
         print(f"{path}: {len(elements)} cubes, {len(groups)} bones, texture {sheet.width}px, {path.stat().st_size // 1024} KB, "

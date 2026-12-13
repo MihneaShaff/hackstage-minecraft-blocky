@@ -20,3 +20,12 @@ contact sheets with a 1.8 m figure and inventory grey behind the sprites.
 - **Placeholders.** `item/cosmetic/demo_cap` and `font/logos/demo_energy`
   have 39 and 93 partially transparent pixels. Both come from
   `tools/generate-placeholder-textures.ps1` and have no Python source.
+
+## Backstage
+
+Rebaked the seven cabin models (`bs_aura`, `bs_kito`, `bs_luma`, `bs_nori`,
+`bs_rivo`, `bs_sola`, `bs_vela`), `bs_cases` and `bs_rider`. Keeping the
+shipped 0.1-unit clearances while clipping UVs to the actual face fixes
+40 spans. The bbkit metal palette removes 1,548 pure white texels.
+`Model.save(..., repaint=True)` checks the existing cube transforms and
+keeps the original UUIDs, bones and animation tracks on these legacy files.
