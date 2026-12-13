@@ -45,6 +45,15 @@ def sign(key):
     save(m,8,2)
 
 
+def portrait(key):
+    m,c=start(key,'photo')
+    m.material('badge',mark(key))
+    c(-16,1,-1,32,32,2,{'north':'badge','*':'ink'})
+    for x in (-18,16): c(x,1,-1,2,32,2,'a')
+    for y in (0,33): c(-16,y,-1,32,1,2,'lamp')
+    save(m,8,2)
+
+
 def carousel():
     m,c=start(None,None)
     for i,key in enumerate(CAST):
@@ -170,6 +179,7 @@ if __name__=='__main__':
     for key in CAST:
         drop(key)
         sign(key)
+        portrait(key)
     carousel()
     out=Image.new('RGB',(1400,560),WHITE)
     for i,key in enumerate(CAST):

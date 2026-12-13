@@ -10,11 +10,29 @@
       "yaw": 0
     },
     {
+      "id": "brand_bulbuc_photo",
+      "at": [
+        131.5,
+        82,
+        318.09
+      ],
+      "yaw": 0
+    },
+    {
       "id": "brand_transilvampira_sign",
       "at": [
         149.5,
         85,
         324.25
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "brand_transilvampira_photo",
+      "at": [
+        154.5,
+        82,
+        318.09
       ],
       "yaw": 0
     },
@@ -28,11 +46,29 @@
       "yaw": 0
     },
     {
+      "id": "brand_emagie_photo",
+      "at": [
+        177.5,
+        82,
+        318.09
+      ],
+      "yaw": 0
+    },
+    {
       "id": "brand_ladita_sign",
       "at": [
         195.5,
         85,
         324.25
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "brand_ladita_photo",
+      "at": [
+        200.5,
+        82,
+        318.09
       ],
       "yaw": 0
     },
@@ -46,11 +82,29 @@
       "yaw": 0
     },
     {
+      "id": "brand_opa_photo",
+      "at": [
+        223.5,
+        82,
+        318.09
+      ],
+      "yaw": 0
+    },
+    {
       "id": "brand_alolo_sign",
       "at": [
         126.5,
         85,
         348.75
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "brand_alolo_photo",
+      "at": [
+        121.5,
+        82,
+        354.91
       ],
       "yaw": 180
     },
@@ -64,11 +118,29 @@
       "yaw": 180
     },
     {
+      "id": "brand_talpici_photo",
+      "at": [
+        144.5,
+        82,
+        354.91
+      ],
+      "yaw": 180
+    },
+    {
       "id": "brand_vinacu_sign",
       "at": [
         172.5,
         85,
         348.75
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "brand_vinacu_photo",
+      "at": [
+        167.5,
+        82,
+        354.91
       ],
       "yaw": 180
     },
@@ -82,11 +154,29 @@
       "yaw": 180
     },
     {
+      "id": "brand_puf_photo",
+      "at": [
+        190.5,
+        82,
+        354.91
+      ],
+      "yaw": 180
+    },
+    {
       "id": "brand_incaunu_sign",
       "at": [
         218.5,
         85,
         348.75
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "brand_incaunu_photo",
+      "at": [
+        213.5,
+        82,
+        354.91
       ],
       "yaw": 180
     },

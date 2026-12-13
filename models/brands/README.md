@@ -6,6 +6,7 @@ Run `python3 models/brands/make.py` from the repository root with Pillow, NumPy 
 |---|---|---|---|
 | brand_carousel | 8.7 x 3.25 x 8.7 | 60 | idle, one turn in 30 s above the central plinth |
 | brand_&lt;id&gt;_sign | 9.38 x 2.5 x 2.6 | 13 each | Fixed above each arch including brackets |
+| brand_&lt;id&gt;_photo | 2.25 x 2.13 x 0.13 | 5 each | Above head height on the portrait wall |
 | brand_bulbuc_drop | 0.63 x 1.5 x 0.75 | 10 | Bottle |
 | brand_transilvampira_drop | 1.25 x 1.25 x 0.25 | 5 | Bat doubloon |
 | brand_emagie_drop | 1 x 1.31 x 0.88 | 9 | Magic parcel |

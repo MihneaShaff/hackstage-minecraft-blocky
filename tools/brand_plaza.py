@@ -171,7 +171,9 @@ def pattern(key,w,h,t=0):
                 d.line((x+8,y+15,x+16,y+15,x+16,y+7),c,3)
             elif key=='alolo':
                 for r in (5,10): d.arc((x-r,y-r,x+r,y+r),190,350,c,3)
-            elif key=='talpici': d.line((x,y,x+8,y+8,x+16,y,x+24,y+8,x+32,y),c,5)
+            elif key=='talpici':
+                d.line((x,y,x+8,y+8,x+16,y,x+24,y+8,x+32,y),c,5)
+                d.line((x+4,y+14,x+11,y+14),c,2)
             elif key=='vinacu': d.line((x,y,x+14,y),c,4)
             elif key=='puf':
                 for k in range(0,180,45):

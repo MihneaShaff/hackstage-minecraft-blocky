@@ -56,3 +56,28 @@ Talpici's white laces climb a raised tongue above sprint lanes and sample shoes.
 The [stage props](img/brands2/drops.png), [signs and spinning drum](../models/brands/README.md) use the same masters as the identity sheets. The ten throwables are separate from the permanent scenery. Each needs one display during flight.
 
 Puf de Plaja's crimped tube wears sunglasses. Climb the ladders behind its west wall at X 185–186, Z 369 and step north onto the paired blue-ice lanes. IncaUnu has two film reels, a glowing projector lens, perforated light strips and tiered seats beside the court. Compare [all ten facades](img/brands2/architecture.png).
+
+## Installation and runtime
+
+1. Build NibiruCore and NibiruEvents. The Events jar bundles the layout and art. Copy the [brand](../models/brands) and [courier](../models/courier) bbmodels into BetterModel/models and start the server with the updated jars. Rebuild and distribute the merged pack with `/nebuniru pack build` and the normal pack deployment procedure.
+2. Check that the Events setting `venues.world` and Core setting `build-world` refer to the resort. Paste from its console. The twenty sign and photo displays are tied to the doorway lights. The drum uses the central pearlescent block. Each disappears on undo. Keep entrances and the central marker intact.
+3. Approach the back of a court to light its `plaza-<id>` screen. The default card uses six single-sided frames and six reusable maps, allocated when the wall is first visited. The wall is active within 20 blocks, capped by screen view distance. An explicit matching screens.yml entry replaces this default. Model visibility is limited to 56 blocks and reuses the Events fixture system. The model layer is optional. No old stand, campaign, or player progress is relocated.
+
+## Game pitches for the activation team
+
+These are proposed rounds. The published play box is level in each case. Use temporary lights or particles over the tiles, restore any changes, and use the screen for the public score.
+
+| Court | Round | Stream payoff |
+|---|---|---|
+| Bulbuc, 45 s | Follow bubbles from the two tasting tanks and jump when their shadows meet on the floor. | Every clean pop fills the neck. A full bottle sets off both jets. |
+| Transilvampira, 50 s | Copy the vault dial's sequence on four pads. The fangs give one beat of warning before a reversal. | Each correct turn lights a spire. The fourth opens a shower of coins. |
+| eMagie, 45 s | Read the stamp as a parcel passes the belt. Carry its colour to the right sorting lane, walking fragile loads. | A perfect load releases the star from the lid and launches the delivery count. |
+| Ladita, 50 s | Relay produce from the side bins to the matching squares before the awning changes colour. | The team grows a giant fruit tower. One rotten fruit makes it wobble. |
+| OPA!, 40 s | Match the frame corners on the floor, then freeze as the twin lenses flash. | The wall reveals a contact sheet of successful poses and comic misses. |
+| AloLO, 45 s | Pass a pulse between the crab's left and right signal bars by standing on the lit route. | Miss a relay and the eyes blink. Complete a chain to light both arcs. |
+| Talpici, 45 s | Trace the crossing laces between sprint lanes. Touch each eyelet in order before the next colour arrives. | A luminous knot forms above the runners, then snaps tight on the final beat. |
+| VinAcu, 50 s | Pick up fares from the benches and navigate around moving traffic tiles to the correct hub. | Spectators see the fare streak climb the roof pin as the taxi fills. |
+| Puf, 55 s | Race from the rear ladders down the ice lanes and return through the cap to shelter on the shaded tile. | Each saved beachgoer adds a ray to Pufi's sunglasses. The last shade patch fits two. |
+| IncaUnu, 50 s | Read two reels of short symbol sequences and cross to the missing frame when the shutter closes. | Each solved cut adds a frame to the reel. The last cut plays a rapid recap. |
+
+The checker also resolves the 21 fixed model files, verifies each entrance light and the central marker, checks all ten prop references and inspects all 60 artwork files. Every eight-frame strip must contain eight distinct frames. The final canvas has 49,798 non-air blocks.

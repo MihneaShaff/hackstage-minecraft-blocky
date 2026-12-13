@@ -28,5 +28,7 @@ for index,key in enumerate(CAST):
     box('play',4,-5,4,3)
     data['models'].append(dict(id='brand_'+key+'_sign',at=pos(0,5,10.75),yaw=front))
 
+    data['models'].append(dict(id='brand_'+key+'_photo',at=pos(5,2,4.59),yaw=front))
+
 data['models'].append(dict(id='brand_carousel',at=[172.5,85,336.5],yaw=180))
 (ROOT/'layouts/brands.json').write_text(json.dumps(data,indent=2)+'\n')

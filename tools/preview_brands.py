@@ -3,8 +3,9 @@ from collections import deque
 from itertools import product
 import json
 import sys
+import yaml
 from PIL import Image, ImageDraw, ImageColor
-from brand_plaza import ROOT, DOC, CAST, palette, word
+from brand_plaza import ROOT, DOC, OUT, CAST, palette, word
 
 blocks = {}
 for row in (ROOT/'build/plaza.tsv').read_text().splitlines():
@@ -12,6 +13,12 @@ for row in (ROOT/'build/plaza.tsv').read_text().splitlines():
     if name=='air': continue
     blocks[int(x),int(y),int(z)]=name.split('[')[0]
 layout=json.loads((ROOT/'layouts/brands.json').read_text())
+brands=yaml.safe_load((ROOT/'layouts/brands.yml').read_text())['brands']
+assert list(brands)==list(CAST)
+assert len(layout['models'])==21
+assert blocks[172,84,336]=='pearlescent_froglight'
+for item in layout['models']:
+    assert (ROOT/'models/brands'/(item['id']+'.bbmodel')).is_file()
 assert all(114<=x<=230 and 300<=z<=372 for x,y,z in blocks)
 assert all((x,79,z) in blocks for x,z in product(range(114,231),range(300,373)))
 
@@ -27,13 +34,25 @@ while todo:
 
 
 def check(key):
+    x,y,z,_=layout['points'][key+'.door']
+    assert blocks[int(x)+3,int(y)+2,int(z)]=='sea_lantern'
+    assert (ROOT/'models/brands'/(brands[key]['prop']+'.bbmodel')).is_file()
+    for name,file in brands[key]['art'].items():
+        with Image.open(OUT.parent/file) as im:
+            if name.startswith('logo'):
+                assert im.size==(int(name[4:]),)*2 and im.mode=='RGBA'
+            elif name=='title':
+                assert im.size==(288,160)
+            else:
+                assert im.size==(288,1280)
+                assert len({im.crop((0,i*160,288,(i+1)*160)).tobytes() for i in range(8)})==8
     for name,position in layout['points'].items():
         if not name.startswith(key+'.'): continue
         x,y,z=map(int,position[:3])
         if name.endswith('.screen'):
             for u,h in product(range(-1,2),range(2)):
                 assert (x+u,y+h,z) not in blocks,(name,x+u,y+h,z)
-                assert (x+u,y+h,z+(-1 if position[3]==0 else 1)) in blocks
+                assert blocks[x+u,y+h,z+(-1 if position[3]==0 else 1)]=="crying_obsidian"
         else: assert (x,z) in visited,(name,x,z)
     x,y,z,X,Y,Z=layout['boxes'][key+'.play']
     assert X-x>=8 and Z-z>=8 and Y-y>=4
