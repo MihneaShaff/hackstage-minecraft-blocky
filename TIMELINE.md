@@ -6,6 +6,15 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 05:56 — Ferris wheel: stand in the zone, 30 seconds, then two turns without stopping (ready, not on the server yet)
+- **No click any more.** In front of the wheel there is a lit zone on the ground. Stand in it and a 30 second counter starts, shown big above the entrance, on a small board and on screen. Step out and you are out.
+- At 0 the wheel stops once and seats everybody who waited, about 2 seconds per cabin. Two friends standing together share a cabin. Then it does **two full turns without any stop** (about 2:30), and each rider steps off when their cabin passes the bottom.
+- While it runs, the counter shows the real time until the next boarding. With more than 40 players, the rest are first next time.
+- New at the wheel: the operator Nea Volt at a control desk with lamps (green: come in, yellow: boarding, red: running) and a lever, plus a sparking electric cabinet. Click the desk for a joke; admins get "start now" and "emergency stop".
+- Tested in the game on the test server: [zone](docs/img/rides/wheel-zone.jpg), [counter](docs/img/rides/wheel-counter.jpg), [desk](docs/img/rides/wheel-desk.jpg).
+
+### 04:13 — Ferris wheel station models ready for integration
+- The [operator’s desk, electrical cabinet and countdown board](models/rides/README.md#wheel-station--3-additional-trackers-11-bones-and-one-text-display) are ready for the ride team. The lever moves, the cabinet sparks and the board leaves room for the live countdown. These models have not been deployed.
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.

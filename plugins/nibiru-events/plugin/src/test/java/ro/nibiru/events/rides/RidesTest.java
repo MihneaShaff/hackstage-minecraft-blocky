@@ -13,40 +13,13 @@ class RidesTest {
     // ------------------------------------------------------------------ Ferris wheel
 
     @Test
-    void wheelTurnsOneGondolaPerStepAndAFullTurnTakesNinetySeconds() {
-        var wheel = new RideMath.Wheel(20, 2, 2.5);
-        assertEquals(90, wheel.turn(), 1e-9);
-        assertEquals(0, wheel.steps(0), 1e-9);
-        assertEquals(0, wheel.steps(1.9), 1e-9);          // dwelling: boarding window
-        assertTrue(wheel.dwelling(1.9));
-        assertFalse(wheel.dwelling(2.1));
-        assertEquals(.5, wheel.steps(2 + 1.25), 1e-9);    // half way through the eased move
-        assertEquals(1, wheel.steps(4.5), 1e-9);
-        assertEquals(20, wheel.steps(90), 1e-9);
-        assertEquals(2.3, wheel.untilDwell(2.2), 1e-9);
-        assertEquals(0, wheel.untilDwell(4.6), 1e-9);
-    }
-
-    @Test
     void theBoardingGondolaIsAtTheBottomAndComesBackAfterATurn() {
-        var wheel = new RideMath.Wheel(20, 2, 2.5);
+        var wheel = new RideMath.Wheel(20);
         for (long step = 0; step < 45; step++) {
             int g = wheel.bottom(step);
             assertEquals(-1, Math.sin(wheel.angle(g, step)), 1e-9, "gondola " + g + " at step " + step);
             assertEquals(-1, Math.sin(wheel.angle(g, step + 20)), 1e-9);
             assertTrue(Math.sin(wheel.angle(g, step + 10)) > .999, "half a turn later it is at the top");
-        }
-    }
-
-    @Test
-    void wheelMovesSmoothly() {
-        var wheel = new RideMath.Wheel(20, 2, 2.5);
-        double previous = 0;
-        for (double t = 0; t < 95; t += .05) {
-            double steps = wheel.steps(t);
-            assertTrue(steps >= previous - 1e-12);
-            assertTrue(steps - previous < .05, "no jump at " + t);
-            previous = steps;
         }
     }
 
