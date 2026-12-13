@@ -1,0 +1,282 @@
+# The programme on stage: where the acts of the daily timetable play and how each of them behaves (docs/PROGRAMME.md).
+# The hours are NOT here: they stay in NibiruUI's festival.yml and in /backstage. `place` there = the stage id here.
+settings:
+  enabled: true        # /ne program on|off wins over this
+  awake-radius: 80     # blocks; nobody closer than this (or in the audience) = the act rests
+
+# [x, y, z, yaw]; yaw = where the artist looks. Move one with /ne anchor set <name>.
+anchors:
+  prog_beach: [282.5, 80, 0.5, 90]
+  prog_chess: [102.5, 80, 66, 180]
+  prog_foodcourt: [-29.5, 80, -182.5, 0]
+  prog_ferriswheel: [-171.5, 80, -222.5, 0]
+  prog_disco: [81, 81, 69.5, 0]
+  prog_planets: [-204.5, 80, -58.5, 180]
+
+stages:
+  arena:
+    name: Arena A
+    main: true                   # the only stage whose shows may name Arena A's own fixtures
+    anchor: stage_front
+    zone: mainstage
+    scale: 1.6
+    speaker: stage_center
+    volume: 8                    # heard 8 x 16 = 128 blocks away
+    screens: [imag-west, imag-east, arena-info]
+    enter: [[44, 0, -20.5], [21.5, 0, -13.5], [6, 0, -13.5], [6, 0, -5]]
+    marks: {front: [0, 0, -3], booth: [0, 0, -11.5], hook: [0, 0, 9], break: [-7, 0, -3], host: [5, 0, -2.5]}
+    rig:
+      heads: [roof-heads, heads]
+      wash: [roof-wash, deck-wash]
+      sparks: [sparks, runway-sparks]
+      ice: [co2]
+      fire: [flames]
+      flash: [roof-blinders]
+      laser: [lasers]
+      sky: [fireworks]
+      paper: [paper]
+    dark: [top, bottom, truss, blinders, front, pyro, runway, sparks, wings, celebration]
+    fans: {count: 26, up: -5, blocks: [[6, 24, 10, 21], [-28, -15, 10, 21]]}
+    calm:
+      - [{target: roof-wash, action: "on", color: purple}, {target: roof-heads, action: sweep, from-yaw: -18, to-yaw: 18, period: 14s, duration: 27s, color: "#7a5cff"}]
+      - [{target: footlights, action: "on", color: "#43e0ff"}, {target: wings, action: haze, density: 0.6, duration: 12s}]
+      - [{target: roof-wash, action: color, color: "#ff5fb0"}, {target: heads, action: sweep, from-yaw: -12, to-yaw: 12, period: 14s, duration: 27s, color: cold}]
+      - [{target: footlights, action: "off"}, {target: underlip, action: "on", color: "#ff5fb0"}]
+
+  centralstage:
+    name: Central Stage
+    anchor: central_front
+    radius: 52
+    scale: 1.4
+    volume: 4
+    enter: [[15, 0, -9], [9, 0, -6], [6, 0, -3]]
+    marks: {front: [0, 0, -2.5], booth: [0, 1, -7], hook: [0, 0, -1.3], break: [-5, 0, -2.5]}
+    rig: {heads: [central-heads], wash: [central-wash], sparks: [central-sparks], ice: [central-ice], paper: [central-paper]}
+    fans: {count: 12, up: -2, blocks: [[-9, 9, 7, 13.5]]}
+    calm:
+      - [{target: act-wash, action: "on", color: purple}, {target: act-heads, action: sweep, from-yaw: -16, to-yaw: 16, period: 14s, duration: 27s, color: cyan}]
+      - [{target: act-wash, action: color, color: pink}]
+
+  beach:
+    name: Scena de pe plaja
+    anchor: prog_beach
+    radius: 44
+    volume: 2.5
+    marks: &small {front: [0, 0.5, 0.5], booth: [0, 0.5, -0.5], hook: [0, 0.5, 1], break: [-1.4, 0.5, 0.4]}
+    sign: [0, 4.1, -1.2]
+    rig: {heads: [beach-heads], sparks: [beach-sparks], paper: [beach-paper]}
+    kit: &kit
+      - {model: act_deck, offset: [0, 0, 0]}
+      - {model: beraria_speaker, offset: [-3.4, 0, -0.6]}
+      - {model: beraria_speaker, offset: [3.4, 0, -0.6]}
+    fans: &smallfans {count: 8, up: 0, blocks: [[-6, 6, 4, 9]]}
+    calm:
+      - [{target: act-heads, action: "on", color: amber}]
+      - [{target: act-heads, action: color, color: "#ff5fb0"}]
+
+  chess:
+    name: Scena de la tabla de sah
+    anchor: prog_chess
+    radius: 44
+    volume: 2.5
+    marks: *small
+    sign: [0, 4.1, -1.2]
+    rig: {heads: [chess-heads], sparks: [chess-sparks], paper: [chess-paper]}
+    kit: *kit
+    fans: *smallfans
+    calm:
+      - [{target: act-heads, action: "on", color: white}]
+      - [{target: act-heads, action: color, color: purple}]
+
+  foodcourt:
+    name: Scena de la mancare
+    anchor: prog_foodcourt
+    radius: 44
+    volume: 2.5
+    marks: *small
+    sign: [0, 4.1, -1.2]
+    rig: {heads: [food-heads], sparks: [food-sparks], paper: [food-paper]}
+    kit: *kit
+    fans: *smallfans
+    calm:
+      - [{target: act-heads, action: "on", color: orange}]
+      - [{target: act-heads, action: color, color: gold}]
+
+  ferriswheel:
+    name: Scena de la roata
+    anchor: prog_ferriswheel
+    radius: 44
+    volume: 2.5
+    marks: *small
+    sign: [0, 4.1, -1.2]
+    rig: {heads: [wheel-heads], sparks: [wheel-sparks], paper: [wheel-paper]}
+    kit: *kit
+    fans: *smallfans
+    calm:
+      - [{target: act-heads, action: "on", color: blue}]
+      - [{target: act-heads, action: color, color: pink}]
+
+  disco:                         # next to Nibi, the DJ who always stands there
+    name: Silent disco
+    anchor: prog_disco
+    radius: 26
+    volume: 1.4                  # it is a silent disco: you hear it only from close by
+    marks: {front: [0, 0, 0]}
+    rig: {heads: [disco], paper: [disco-paper]}
+    dark: []                     # Nibi's lamps stay on
+    fans: {count: 6, up: -1, blocks: [[-6, 8, 5, 15]]}
+
+  planets:
+    name: Scena dintre planete
+    anchor: prog_planets
+    radius: 44
+    volume: 2.5
+    marks: *small
+    sign: [0, 4.1, -1.2]
+    rig: {heads: [planet-heads], sparks: [planet-sparks], paper: [planet-paper]}
+    kit: *kit
+    fans: *smallfans
+    calm:
+      - [{target: act-heads, action: "on", color: red}]
+      - [{target: act-heads, action: color, color: blue}]
+
+# An act the timetable has and this file does not.
+other-acts:
+  model: act_gazda
+  shows: [act-wiz-cafealifa, act-tigaia]
+  hello: ["Salut, NEBUNIRU!", "Primul cantec e si ultimul repetat."]
+  talk: ["Va aud, sa stiti!", "Mai vreti una?", "Asta e noua. Am scris-o in drum spre voi."]
+  bye: ["Multumesc, NEBUNIRU! Pe curand!"]
+
+acts:
+  wiz-cafealifa:
+    model: act_wiz_cafealifa
+    skin: artist_1
+    color: "#c98a4b"
+    accent: "#43e0ff"
+    picture: acts/wiz-cafealifa.png
+    shows: [act-wiz-cafealifa]
+    hello: ["Buna dimineata, statiune!", "Eu sunt Wiz, asta e prima cafea. Restul vin pe parcurs."]
+    talk:
+      - "Inspiram... expiram... si mai luam o gura de cafea."
+      - "Cine a dormit azi-noapte? Nimeni? Perfect."
+      - "Pozitia urmatoare: omul care cauta zaharul."
+      - "Asta e a treia cafea. Acum incepe yoga pe bune."
+      - "Cu picioarele in nisip si cu capul in cana."
+    bye: ["Gata yoga. Cafeaua continua la bar!"]
+
+  playboi-carti:
+    model: act_playboi_carti
+    skin: artist_2
+    color: "#e8e0ff"
+    accent: "#c4324e"
+    picture: acts/playboi-carti.png
+    shows: [act-playboi-carti]
+    fans-hold: "minecraft:paper"
+    hello: ["Sah la toata lumea!", "Cine muta primul, danseaza primul."]
+    talk:
+      - "Am un as in maneca. Si o factura, dar aia nu se joaca."
+      - "Septica! Nu, stai, asta era la tabla cealalta."
+      - "Cartile noi apar maine. Sigur. Cred."
+      - "Regele sunt eu, dar dama conduce."
+      - "Cine a mutat calul? Calul era la mine!"
+    bye: ["Sah mat, NEBUNIRU! Revansa maine!"]
+
+  tigaia:
+    model: act_tigaia
+    skin: chef_1
+    color: "#ffb347"
+    accent: "#d94f30"
+    picture: acts/tigaia.png
+    shows: [act-tigaia]
+    hello: ["Plita e incinsa, publicul e la fel!", "Cine vrea mustar, sa faca galagie!"]
+    talk:
+      - "Versul asta l-am tinut la foc mic trei zile."
+      - "Doua portii de refren, va rog!"
+      - "Nu va atingeti de tigaie. E fierbinte. Ca mine."
+      - "Cui ii e foame ridica mana stanga. Dreapta e pentru mustar."
+      - "Rap fara E-uri, doar cu usturoi."
+    bye: ["S-a inchis bucataria! Restul la pachet!"]
+
+  don-tolanit:
+    model: act_don_tolanit
+    skin: artist_1
+    color: "#8fa8ff"
+    accent: "#ffb3c7"
+    picture: acts/don-tolanit.png
+    shows: [act-don-tolanit]
+    hello: ["Buna seara... vorbiti mai incet, tocmai m-am trezit.", "Cantecul asta se asculta intins."]
+    talk:
+      - "Nu obosesc eu pe scena. Am venit deja obosit."
+      - "Roata se invarte si fara noi. Stati jos."
+      - "Cine casca primul primeste perna."
+      - "Asta e piesa rapida. Aproape am ridicat un picior."
+      - "Apusul e gratis. Saltelele nu."
+    bye: ["Noapte buna... adica la revedere. Cinci minute si vin."]
+
+  lil-auzi:
+    model: act_lil_auzi
+    skin: dj_1
+    color: "#5cff8f"
+    accent: "#b57bff"
+    picture: acts/lil-auzi.png
+    dj: true
+    shows: [act-lil-auzi]
+    hello: ["SE AUDE?", "Ce? Vorbiti mai tare, am castile pe urechi!"]
+    talk:
+      - "Daca auzi ceva, ai castile altcuiva."
+      - "Cine danseaza fara castile lui, plateste doua."
+      - "Cea mai tare piesa a mea e linistea."
+      - "Vecinii spun ca e cel mai bun concert. N-au auzit nimic."
+      - "Ridicati mana daca ma auziti. Nimeni? Excelent."
+    bye: ["Pa! Cum? PA!"]
+
+  asap-imediat:
+    model: act_asap_imediat
+    skin: artist_2
+    color: "#ff5fb0"
+    accent: "#ffd05a"
+    picture: acts/asap-imediat.png
+    shows: [act-asap-imediat]
+    hello: ["Am ajuns! Am zis eu ca vin imediat.", "Imediat de azi-dimineata, dar imediat."]
+    talk:
+      - "Urmatoarea piesa vine imediat."
+      - "Am trei ceasuri si toate zic altceva."
+      - "Cinci minute. Cinci minute de-ale mele."
+      - "N-am intarziat. Voi ati venit devreme."
+      - "Autobuzul meu a plecat fara mine, deci mai cant una."
+    bye: ["Plec imediat! Serios, de data asta plec!"]
+
+  50-de-bani:
+    model: act_50_de_bani
+    skin: artist_1
+    color: "#ffd05a"
+    accent: "#ff5fb0"
+    picture: acts/50-de-bani.png
+    shows: [act-50-de-bani]
+    encore: act-restul
+    hello: ["NEBUNIRUUU! Cine are 50 de bani?", "Biletul a fost gratis. Restul vi-l dau la bis."]
+    talk:
+      - "Am inceput cu 10 bani in buzunar. Azi am 50. Se poate!"
+      - "Mainile sus! Nu e jaf, e refren."
+      - "Asta e pentru toti cei care cauta maruntis in geaca."
+      - "Pretul corect, versul corect, oamenii cei mai frumosi."
+      - "Nu dau autografe. Dau rest."
+      - "Arena A, vreau sa va aud pana la roata!"
+    bye: ["Multumesc, NEBUNIRU! Pastrati restul!"]
+
+  bad-bunica:
+    model: act_bad_bunica
+    skin: parent_2
+    color: "#ff6b6b"
+    accent: "#ffd05a"
+    picture: acts/bad-bunica.png
+    shows: [act-bad-bunica]
+    hello: ["Buna seara, maica! Ati mancat?", "Nu? Atunci dansam pana fierbe ciorba."]
+    talk:
+      - "Mai repede din solduri, ca se prinde ciorba!"
+      - "Ia-ti o geaca pe tine, ca e frig pe planeta."
+      - "Cine nu danseaza, spala vasele."
+      - "Pe vremea mea, perreo-ul se facea cu fusta lunga."
+      - "Cat esti de slabut, maica! Hai, inca un refren si la masa."
+    bye: ["Gata, la ciorba! Si puneti-va caciula!"]

@@ -1,0 +1,21 @@
+# Block offsets in world axes from the indicated anchor. See docs/HYPE-PLAY.md.
+hall: hp_hall
+track: demo-128
+cooldown-seconds: 600
+daily-limit: 3
+max-points: 30
+stations:
+  reaction: {anchor: hp_hall, x: -9, z: -16, yaw: 0, game: reaction, label: Reflex, model: arcade}
+  memory: {anchor: hp_hall, x: -5, z: -16, yaw: 0, game: memory, label: Memorie, model: arcade}
+  sprint: {anchor: hp_hall, x: 5, z: -16, yaw: 0, game: sprint, label: Turbo, model: arcade}
+  claw: {anchor: hp_hall, x: 9, z: -16, yaw: 0, game: claw, label: Gheara, model: claw}
+  football: {anchor: hp_hall, x: -6, z: -4, yaw: 0, game: football, label: Fotbal 1v1, model: football}
+  dance: {anchor: hp_hall, x: 6, z: -4, yaw: 0, game: dance, label: Dance pad, model: dance}
+  photo: {anchor: hp_hall, x: 8, z: 8, yaw: 180, game: photo, label: Foto, model: photo}
+  prizes: {anchor: hp_hall, x: 0, z: 16, yaw: 180, game: prizes, label: Premiile mele, model: prizes}
+  shootout: {anchor: hp_court, x: 0, z: 0, yaw: 180, game: hoop, label: Baschet, model: hoop}
+  console1: {anchor: hp_lounge, x: -6, z: -9, yaw: 0, game: console, label: Consola 1, model: console}
+  console2: {anchor: hp_lounge, x: 6, z: -9, yaw: 0, game: console, label: Consola 2, model: console}
+  vr1: {anchor: hp_lounge, x: 3, z: 10, yaw: 180, game: vr, label: Zbor VR, model: vr}
+  vr2: {anchor: hp_lounge, x: 8, z: 10, yaw: 180, game: vr, label: Zbor VR, model: vr}
+  board: {anchor: hp_lounge, x: 0, z: -18, yaw: 0, game: board, label: Turneu, model: none}

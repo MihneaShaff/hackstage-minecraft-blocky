@@ -1,0 +1,46 @@
+# Targets named act-* are parts of the rig of whatever stage the act is on today (docs/PROGRAMME.md).
+# The encore of 50 de Bani: all of Arena A, the change falls from the sky.
+id: act-restul
+name: "Restul"
+music: {track: act-restul, at: 0s}
+cues:
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: cold}
+  - {beat: intro, type: fixture, target: wings, action: haze, density: 1.2, duration: 32b}
+  - {beat: build, type: fixture, target: act-heads, action: sweep, from-yaw: -20, to-yaw: 20, period: 4b, duration: 16b, color: "#ff5fb0"}
+  - {beat: build, type: fixture, target: footlights, action: flash, pattern: inside-out, time: 0.5b, repeat: 8, every-beats: 2}
+  - {beat: build 3, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: drop, type: fixture, target: act-fire, action: fire, style: classic, duration: 1b, repeat: 4, every-beats: 16}
+  - {beat: drop 2, type: fixture, target: act-fire, action: fire, style: pink, pattern: bounce, duration: 0.8b, repeat: 24, every-beats: 2}
+  - {beat: drop, type: fixture, target: act-ice, action: blast, duration: 3b}
+  - {beat: drop, type: fixture, target: act-paper, action: burst, colors: ["#ffd05a", "#ff5fb0", "#43e0ff"]}
+  - {beat: drop, type: fixture, target: act-sky, action: launch, shell: chrysanthemum, color: gold, lead: 1.4s}
+  - {beat: drop, type: fixture, target: act-wash, action: "on", color: "#ff5fb0"}
+  - {beat: drop, type: fixture, target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 4b, duration: 64b, color: "#43e0ff"}
+  - {beat: drop, type: fixture, target: towers, action: sweep, from-yaw: -40, to-yaw: 40, period: 4b, duration: 64b, color: "#ff5fb0"}
+  - {beat: drop, type: fixture, target: act-flash, action: flash, pattern: alternate, time: 0.5b, repeat: 16, every-beats: 4}
+  - {beat: drop 5, type: fixture, target: act-heads, action: color, color: "#ff5fb0"}
+  - {beat: drop 5, type: fixture, target: act-laser, action: sweep, color: cyan, from-yaw: -25, to-yaw: 25, period: 4b, duration: 48b}
+  - {beat: drop 9, type: fixture, target: act-ice, action: blast, duration: 2b}
+  - {beat: drop 9, type: fixture, target: act-sky, action: launch, shell: crossette, color: "#43e0ff", pattern: alternate, lead: 1.4s}
+  - {beat: drop 9, type: fixture, target: act-heads, action: color, color: gold}
+  - {beat: drop 9, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: drop 13, type: fixture, target: act-heads, action: color, color: "#43e0ff"}
+  - {beat: drop 13, type: fixture, target: runway-fire, action: fire, duration: 1b, repeat: 4, every-beats: 4}
+  - {beat: break, type: fixture, target: act-laser, action: "off"}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: purple}
+  - {beat: break, type: fixture, target: act-wash, action: color, color: purple}
+  - {beat: break 5, type: fixture, target: act-heads, action: sweep, from-yaw: -20, to-yaw: 20, period: 4b, duration: 16b, color: "#ff5fb0"}
+  - {beat: break 7, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: drop2, type: fixture, target: act-fire, action: fire, style: classic, duration: 1b, repeat: 4, every-beats: 8}
+  - {beat: drop2, type: fixture, target: act-ice, action: blast, duration: 3b}
+  - {beat: drop2, type: fixture, target: act-paper, action: burst, colors: ["#ffd05a", "#ff5fb0", "#f5f1ea"]}
+  - {beat: drop2, type: fixture, target: ribbons, action: fire, colors: ["#ffd05a", "#ff5fb0", "#43e0ff"]}
+  - {beat: drop2, type: fixture, target: act-sky, action: launch, shell: willow, color: gold, lead: 1.4s}
+  - {beat: drop2, type: fixture, target: act-wash, action: color, color: gold}
+  - {beat: drop2, type: fixture, target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 4b, duration: 32b, color: gold}
+  - {beat: drop2, type: fixture, target: act-flash, action: flash, pattern: alternate, time: 0.5b, repeat: 8, every-beats: 4}
+  - {beat: drop2 3, type: fixture, target: act-sky, action: launch, shell: peony, color: "#ff5fb0", pattern: alternate, lead: 1.4s}
+  - {beat: drop2 5, type: fixture, target: act-sparks, action: fountain, duration: 8b}
+  - {beat: drop2 5, type: fixture, target: act-sky, action: launch, shell: heart, color: "#ff5fb0", pattern: alternate, lead: 1.4s}
+  - {beat: drop2 7, type: fixture, target: act-sky, action: launch, shell: chrysanthemum, color: gold, lead: 1.4s}
+  - {beat: drop2 8.4, type: fixture, target: act-fire, action: fire, style: classic, duration: 1b}

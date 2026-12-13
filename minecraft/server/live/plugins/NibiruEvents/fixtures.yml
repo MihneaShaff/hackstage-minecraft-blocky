@@ -1,0 +1,191 @@
+# Echipamentele de scena (flame jets, artificii, CO2, lasere, lumini). Documentatie: docs/STAGE-FX.md
+#
+# Fiecare echipament sta pe o ANCORA din zones.yml + un offset [dreapta, sus, inainte], in blocuri,
+# masurat din directia in care priveste ancora (yaw 180 = spre public). Daca scena se muta,
+# muti doar ancora (/ne anchor set <id>) si tot rig-ul vine dupa ea.
+#
+# "arrays" = un rand de echipamente identice intre doua puncte (from -> to). Se numesc <rand>-1, <rand>-2...
+# si randul e si grup. Orice cheie in plus (height, color...) e un parametru implicit pentru actiuni;
+# cue-urile din show il pot suprascrie.
+#
+# Optional, BetterModel: model: <nume .bbmodel> si animations: {actiune: animatie}.
+# Fara BetterModel, efectele merg oricum (doar corpul echipamentului lipseste).
+
+arrays:
+  central-heads: {central-only: true, type: light, model: fx_moving_head, anchor: central_roof, count: 4, from: [-12, 0, 0], to: [12, 0, 0], groups: [central-rig], pitch: 32, color: cyan, length: 36, width: 3}
+  central-wash: {central-only: true, type: light, model: fx_blinder, anchor: central_front, count: 2, from: [-7, 0, 0], to: [7, 0, 0], groups: [central-rig], pitch: -24, color: pink, length: 24, width: 5}
+  # 6 flame jets pe marginea din fata a scenei, de la stanga la dreapta (privind din public: invers).
+  flames:
+    model: fx_flame_unit
+    type: flame
+    anchor: stage_front
+    count: 6
+    from: [-30, 0, 1]
+    to: [30, 0, 1]
+    groups: [front, pyro]
+    height: 8
+
+  # 4 jeturi de CO2, intre flacari.
+  co2:
+    model: fx_co2_jet
+    type: co2
+    anchor: stage_front
+    count: 4
+    from: [-24, 0, 0]
+    to: [24, 0, 0]
+    groups: [front]
+    height: 10
+    tilt: 12
+
+  # 5 rampe de artificii in spatele scenei.
+  fireworks:
+    model: fx_firework_rack
+    type: firework
+    anchor: fireworks_line
+    count: 5
+    from: [-40, 0, 0]
+    to: [40, 0, 0]
+    groups: [pyro]
+    height: 36   # burst just above the roof line...
+    forward: 30  # ...over the front edge of the stage, in full view of the crowd
+    diameter: 34
+    spread: 2
+
+  # 4 lasere pe trusa de sus.
+  lasers:
+    model: fx_laser_head
+    type: laser
+    anchor: stage_truss
+    count: 4
+    from: [-24, 0, 0]
+    to: [24, 0, 0]
+    groups: [truss]
+    color: green
+
+  # 8 moving heads pe trusa, putin sub lasere.
+  heads:
+    model: fx_moving_head
+    type: light
+    anchor: stage_truss
+    count: 8
+    from: [-35, -1, 0]
+    to: [35, -1, 0]
+    groups: [truss]
+    color: cold
+    # model: moving_head            # BetterModel: plugins/BetterModel/models/moving_head.bbmodel
+    # animations: {"on": idle, sweep: sweep, "off": park}   # "on"/"off" intre ghilimele (altfel YAML le citeste true/false)
+
+  paper:
+    type: confetti
+    anchor: stage_front
+    count: 2
+    from: [-16, 0, 2]
+    to: [16, 0, 2]
+    pieces: 64
+    height: 13
+    tilt: 27
+    spread: 10
+    groups: [celebration]
+  ribbons:
+    type: streamer
+    anchor: stage_front
+    count: 2
+    from: [-26, 0, 2]
+    to: [26, 0, 2]
+    pieces: 16
+    height: 15
+    groups: [celebration]
+  fountains:
+    type: water
+    anchor: stage_front
+    count: 4
+    from: [-27, 0, 2]
+    to: [27, 0, 2]
+    height: 8
+
+  # Festival rig. The static strips share housings with the tower, grid and fascia models.
+  roof-heads: {stage-only: true, type: light, model: fx_moving_head, anchor: stage_roof, count: 10, from: [-54, 0, 0], to: [54, 0, 0], groups: [top, beams], pitch: 18, length: 68, width: 4}
+  roof-wash: {stage-only: true, type: light, anchor: stage_roof, count: 8, from: [-49, -5, 1], to: [49, -5, 1], groups: [top, wash], pitch: 58, width: 14, color: purple}
+  roof-flash: {stage-only: true, type: light, model: fx_blinder, anchor: stage_roof, count: 6, from: [-45, 0, 0], to: [45, 0, 0], groups: [top, strobes, roof-blinders], pitch: 20, color: warm, width: 11, length: 65}
+  west-crown: {stage-only: true, type: light, model: fx_moving_head, anchor: tower_west, count: 4, from: [-6, 0, 0], to: [6, 0, 0], groups: [top, towers], color: cyan, pitch: -18, length: 64}
+  east-crown: {stage-only: true, type: light, model: fx_moving_head, anchor: tower_east, count: 4, from: [-6, 0, 0], to: [6, 0, 0], groups: [top, towers], color: pink, pitch: -18, length: 64}
+  footlights: {stage-only: true, type: light, anchor: stage_front, count: 12, from: [-66, 0.3, 1.95], to: [66, 0.3, 1.95], groups: [bottom, uplights], pitch: -74, length: 23, width: 6, color: pink}
+  deck-wash: {stage-only: true, type: light, anchor: stage_front, count: 8, from: [-56, 0.6, 1.8], to: [56, 0.6, 1.8], groups: [bottom, wash], pitch: 25, width: 9, color: cyan}
+  underlip: {stage-only: true, type: light, anchor: stage_front, count: 6, from: [-60, -3.8, 2.5], to: [60, -3.8, 2.5], groups: [bottom, pit, bars], pitch: 35, length: 6, width: 4, color: purple}
+  floor-beams: {stage-only: true, type: light, model: fx_moving_head, anchor: stage_front, count: 6, from: [-52, 0, -4], to: [52, 0, -4], groups: [bottom, beams], pitch: -58, width: 3, length: 45}
+  pit-wash: {stage-only: true, type: light, anchor: pit, count: 6, from: [-55, 1.2, 0], to: [55, 1.2, 0], groups: [bottom, pit], yaw: 180, pitch: 16, length: 6, width: 4, color: cold}
+  under-west: {stage-only: true, type: light, anchor: runway, count: 5, from: [-2, -2.4, 3], to: [-2, -2.4, 21], groups: [bottom, runway, underpass], yaw: -90, pitch: 42, length: 6, color: pink}
+  under-east: {stage-only: true, type: light, anchor: runway, count: 5, from: [2, -2.4, 3], to: [2, -2.4, 21], groups: [bottom, runway, underpass], yaw: 90, pitch: 42, length: 6, color: cyan}
+  runway-sparks: {stage-only: true, type: sparkular, anchor: runway, count: 2, from: [-2, 0, 6], to: [2, 0, 6], groups: [runway], height: 4}
+  runway-ice: {stage-only: true, type: co2, model: fx_co2_jet, anchor: runway, count: 2, from: [-2, 0, 13], to: [2, 0, 13], groups: [runway], height: 6}
+  runway-fire: {stage-only: true, type: flame, model: fx_flame_unit, anchor: runway, count: 2, from: [-2, 0, 20], to: [2, 0, 20], groups: [runway], height: 3, width: 1.2}
+  b-sparks: {stage-only: true, type: sparkular, anchor: runway_b, count: 2, from: [-5, 0, 1], to: [5, 0, 1], groups: [runway], height: 5}
+  worklights: {stage-only: true, type: light, anchor: foh, count: 2, from: [-4, 5, 0], to: [4, 5, 0], groups: [foh], pitch: 88, width: 4, length: 6, color: warm}
+
+fixtures:
+  fog-left: {type: smoke, anchor: smoke_left, groups: [wings], radius: 14}
+  fog-right: {type: smoke, anchor: smoke_right, groups: [wings], radius: 14}
+  sparks-left: {type: sparkular, anchor: pyro_left, groups: [sparks], height: 8}
+  sparks-right: {type: sparkular, anchor: pyro_right, groups: [sparks], height: 8}
+  # Un laser central, cu evantai, pentru momentul de drop.
+  laser-center:
+    model: fx_laser_head
+    type: laser
+    anchor: stage_truss
+    offset: [0, 2, 0]
+    groups: [truss]
+    color: cyan
+    beams: 12
+    spread: 70
+
+  # Doua "blindere" orientate spre public, pentru flash-uri pe drop.
+  blinder-left:
+    model: fx_blinder
+    type: light
+    anchor: stage_front
+    offset: [-12, 3, 0]
+    groups: [blinders]
+    color: warm
+    pitch: 8
+    width: 12
+    length: 60
+    light: 0
+  blinder-right:
+    model: fx_blinder
+    type: light
+    anchor: stage_front
+    offset: [12, 3, 0]
+    groups: [blinders]
+    color: warm
+    pitch: 8
+    width: 12
+    length: 60
+    light: 0
+
+  # Silent disco: 4 moving heads pe boxele din colturile ringului, indreptate spre centru. Le aprinde zona vie
+  # "silentdisco" (life.yml, cheia lights) doar pentru jucatorii din apropiere, in culorile canalelor.
+  disco-ne: {type: light, model: fx_moving_head, anchor: silent_disco, offset: [11, 4.1, 11], groups: [disco], yaw: -135, pitch: 22, length: 18, width: 3, light: 10, color: blue}
+  disco-nw: {type: light, model: fx_moving_head, anchor: silent_disco, offset: [-11, 4.1, 11], groups: [disco], yaw: 135, pitch: 22, length: 18, width: 3, light: 10, color: green}
+  disco-se: {type: light, model: fx_moving_head, anchor: silent_disco, offset: [11, 4.1, -11], groups: [disco], yaw: -45, pitch: 22, length: 18, width: 3, light: 10, color: red}
+  disco-sw: {type: light, model: fx_moving_head, anchor: silent_disco, offset: [-11, 4.1, -11], groups: [disco], yaw: 45, pitch: 22, length: 18, width: 3, light: 10, color: blue}
+
+# Each preset fires the rows together. A show supplies beat length and pattern step.
+presets:
+  skyline:
+    - {target: fireworks-1, action: launch, shell: chrysanthemum, color: cyan}
+    - {target: fireworks-3, action: launch, shell: heart, color: pink, height: 42}
+    - {target: fireworks-5, action: launch, shell: chrysanthemum, color: cyan}
+  midnight:
+    - {target: wings, action: haze, density: 1.4, duration: 48b}
+    - {target: heads, action: "on", color: purple, gobo: true, dimmer: 0.6}
+    - {target: heads, action: sweep, from-yaw: -32, to-yaw: 32, period: 8b, duration: 48b}
+  ignition:
+    - {target: flames, action: fire, style: classic, pattern: bounce, duration: 0.8b, height: 10}
+    - {target: blinders, action: flash, pattern: alternate, time: 0.25b}
+  ice-drop:
+    - {target: co2, action: blast, intensity: 1.4, height: 14, duration: 3b}
+    - {target: laser-center, action: tunnel, beams: 16, spread: 32, period: 4b, duration: 16b}
+    - {target: heads, action: color, color: cyan, dimmer: 1}
+  parade:
+    - {target: paper, action: burst, colors: [pink, gold, white, purple]}
+    - {target: ribbons, action: fire, colors: [cyan, magenta, gold]}
