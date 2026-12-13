@@ -28,6 +28,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerGameModeChangeEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
@@ -62,6 +63,8 @@ final class Canvas implements Listener {
     private static final int SPARE = 160;       // new displays need a client tick to show up, so most are made up front
     private static final double NAMES = 64;     // how far the game shows names
     private static final String HANDLER = "nibiru_canvas";
+    /** Player metadata while a menu covers the screen; HUDs of other plugins hide meanwhile (docs/HUD.md). */
+    static final String COVER = "nebuniru.fullscreen";
 
     /** What a player does with mouse and keyboard while the menu is open. The server must not act on it. */
     private static final Set<Class<?>> SWALLOWED = Set.of(
@@ -93,7 +96,10 @@ final class Canvas implements Listener {
 
     void show(Player player, Sheet sheet) {
         Session s = sessions.get(player.getUniqueId());
-        if (s == null) sessions.put(player.getUniqueId(), s = new Session(player));
+        if (s == null) {
+            sessions.put(player.getUniqueId(), s = new Session(player));
+            player.setMetadata(COVER, new FixedMetadataValue(plugin, true));
+        }
         s.show(sheet);
     }
 
@@ -329,6 +335,7 @@ final class Canvas implements Listener {
             if (closing) return;
             closing = true;
             sessions.remove(player.getUniqueId());
+            player.removeMetadata(COVER, plugin);
             channel.eventLoop().execute(() -> {
                 if (channel.pipeline().get(HANDLER) == this) channel.pipeline().remove(HANDLER);
             });

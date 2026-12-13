@@ -186,7 +186,7 @@ final class WorldCommands {
     void help(CommandSender sender) {
         sender.sendMessage(Text.mm("<gray>/ne puncte</gray> <dark_gray>-</dark_gray> punctele tale NEBUNIRU · <gray>/ne puncte top</gray>"));
         sender.sendMessage(Text.mm("<gray>/ne site</gray> <dark_gray>-</dark_gray> linkul tau personal catre site (puncte, reduceri la bilete)"));
-        sender.sendMessage(Text.mm("<gray>/ne hud on|off</gray> <dark_gray>-</dark_gray> contorul de puncte din dreapta sus"));
+        sender.sendMessage(Text.mm("<gray>/ne hud on|off</gray> <dark_gray>-</dark_gray> panoul din stanga sus (puncte, jucatori online)"));
         sender.sendMessage(Text.mm("<gray>/ne intro on|off</gray> <dark_gray>-</dark_gray> animatiile de intrare in zone"));
         if (sender.hasPermission(ADMIN)) {
             sender.sendMessage(Text.mm("<gray>/ne life list|check|intro|place|respawn</gray> <dark_gray>-</dark_gray> zone vii, NPC-uri"));
@@ -271,7 +271,7 @@ final class WorldCommands {
             return 0;
         }
         plugin.pointsHud().setOff(player, !on);
-        reply(ctx, on ? "<gray>Contorul de puncte e afisat.</gray>" : "<gray>Contorul de puncte e ascuns. Il readuci cu /ne hud on.</gray>");
+        reply(ctx, on ? "<gray>Panoul din stanga sus (puncte, jucatori online) e afisat.</gray>" : "<gray>Panoul din stanga sus e ascuns. Il readuci cu /ne hud on.</gray>");
         return Command.SINGLE_SUCCESS;
     }
 

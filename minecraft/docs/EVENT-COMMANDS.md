@@ -66,7 +66,7 @@ Every new command goes in this table, in the same commit.
 | `/ne puncte` | everyone | Your NIBIRU points and today's points ([POINTS.md](POINTS.md)) |
 | `/ne puncte top` | everyone | Top 10 |
 | `/ne site` (or `/ne cont`) | everyone | Your personal one-time link to the website ([POINTS.md](POINTS.md)) |
-| `/ne hud on\|off` | everyone | Show or hide the points counter (top right) |
+| `/ne hud on\|off` | everyone | Show or hide the top-left panel: logo, points, players online ([HUD.md](HUD.md)) |
 | `/ne intro on\|off` | everyone | Zone intros on or off for yourself |
 | `/ne puncte give <player> <±points>` | admin | Correct a balance (written to the ledger) |
 | `/ne puncte export` | admin | CSV of all balances in `data/points/` |

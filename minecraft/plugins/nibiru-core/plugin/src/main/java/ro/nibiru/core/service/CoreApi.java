@@ -106,7 +106,7 @@ public final class CoreApi implements NibiruCoreApi, Listener {
         var pm = plugin.getServer().getPluginManager();
         pm.registerEvents(this, plugin);
         pm.registerEvents(zones, plugin);
-        pm.registerEvents(resourcePack, plugin);
+        resourcePack.register(pm);
         pm.registerEvents(modules, plugin);
         clock.start();
         paths.start();

@@ -146,6 +146,10 @@ public final class SimpleShowService implements ShowService {
     void onFinished(ActivePlayback playback) {
         active.remove(playback);
         stopTrack(playback);
+        // A show that set the sky ("time" cue) gives it back, also when /ne show stop cut it before its own reset cue.
+        if (playback.show().cues().stream().anyMatch(cue -> cue.type().equals("time"))) {
+            playback.audience().players().forEach(org.bukkit.entity.Player::resetPlayerTime);
+        }
         for (Consumer<ShowPlayback> listener : finishListeners) {
             try {
                 listener.accept(playback);

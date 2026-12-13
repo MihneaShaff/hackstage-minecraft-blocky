@@ -23,6 +23,18 @@ NibiruCore owns the one server pack ([CORE-API.md → Resource pack](CORE-API.md
 2. Run `/nebuniru pack build`, host the zip, then set `resource-pack.url` and `sha1` in NibiruCore's `config.yml`.
 3. While the core's `resource-pack.mode` is `core` or `external`, NibiruEvents never sends its own pack, whatever its own `resource-pack.mode` says.
 
+4. NibiruCore 0.5.3+ sends the pack **during login**: players see the download screen before the world appears and
+   spawn with the models, menus and sounds already loaded. Settings in NibiruCore's `config.yml`:
+
+   ```yaml
+   resource-pack:
+     at-login: true              # false = old behaviour, sent after joining
+     login-timeout-seconds: 120  # a slow download lets the player in after this and goes on in the world
+   ```
+
+   After a new build: set the new `sha1`, run `/nebuniru reload`. The next logins get the new pack; run
+   `/nebuniru pack send @a` to push it to players already online. Details: [CORE-API.md](CORE-API.md#resource-pack).
+
 On blocky this was done on 2026-12-12 at 16:00 (see [SERVER.md](SERVER.md#deploy-log)). Repeat steps 1–2 and update the sha1 after every asset change. `pack.mcmeta` is the core's (from the repo). Other modules use their own namespace (NibiruUI uses `ui`), so nothing clashes with `nibiru`.
 
 ## With ItemsAdder (one pack for the whole server)

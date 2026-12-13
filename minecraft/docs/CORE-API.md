@@ -415,7 +415,22 @@ Workflow:
    - Only the base may provide root files such as `pack.png`. Its `pack.mcmeta` keeps its description and formats.
 3. Upload the zip to a public https host. Set `resource-pack.url` and `resource-pack.sha1` in `config.yml`, then run
    `/nebuniru reload`.
-4. Players get the pack on join. `/nebuniru pack` shows the status, and `/nebuniru pack send [players]` re-sends it.
+4. Players get the pack while they log in, before the world appears (see below). `/nebuniru pack` shows the status,
+   and `/nebuniru pack send [players]` pushes it to players already online (after a new build and `/nebuniru reload`).
+
+**When the pack is sent** (0.5.3). With `resource-pack.at-login: true` (the default) the core sends the pack in the
+login's configuration phase, like vanilla's `resource-pack=` in `server.properties`: the client shows the download
+screen and enters the world with the pack loaded. The login waits for the client's answer, at most
+`login-timeout-seconds` (120); after that the player gets in and the download goes on in the world.
+
+- Paper reports answers given during login only to the request's callback, not as `PlayerResourcePackStatusEvent`.
+  So the core **replays** them as `PlayerResourcePackStatusEvent`s (same pack id, same order: `ACCEPTED`,
+  `DOWNLOADED`, `SUCCESSFULLY_LOADED` ...) one tick after `PlayerJoinEvent`. Listeners that track who has the pack
+  keep working unchanged. `Player#hasResourcePack()` stays false for a pack loaded during login: track the events.
+- No second send on join. The core sends on join only if the login send did not happen: the server has no
+  `AsyncPlayerConnectionConfigureEvent`, the send failed, `at-login` is false, or `/nebuniru reload` changed the
+  sha1 while the player was logging in.
+- `required: true` and the client declines: disconnected with vanilla's message, as with `require-resource-pack`.
 
 **Overlays** (files for some client versions only). Put a `pack.mcmeta` in your folder that declares them; only its
 `overlays.entries` are used, and only `assets/` inside each directory:
@@ -446,7 +461,7 @@ A missing one is skipped with a warning. Build again after the other plugin rege
 
 | Mode | Behaviour |
 |---|---|
-| `core` (default) | NibiruCore sends url + sha1 on join. It does nothing while url/sha1 are empty. |
+| `core` (default) | NibiruCore sends url + sha1 while the player logs in (on join with `at-login: false`). It does nothing while url/sha1 are empty. |
 | `external` | Another plugin owns the pack, e.g. **ItemsAdder**, which generates and hosts its own. NibiruCore never sends. Contributions are still listed by `/nebuniru pack`: copy the base and module folders into that plugin's pack sources (for ItemsAdder, its `contents/<namespace>/` folders). |
 | `off` | No server pack. |
 

@@ -1,20 +1,24 @@
 # "Show-ul tau": a player buys the main stage for one song and plays it (docs/YOUR-SHOW.md). Page and queue: /scena.
 settings:
   enabled: true        # /ne scena on|off wins over this
-  price: 80            # points, taken when the player joins the queue, given back if the show does not happen
-  tip-most: 60         # points for a show of 100; counts towards the daily cap like everything earned
+  price: 500           # points, taken when the player joins the queue, given back if the show does not happen
+  tip-most: 150        # points for a show of 100; counts towards the daily cap like everything earned
   queue-most: 8
   call: 75s            # how long we wait for the player at the stage once it is their turn
   margin: 4m           # an act of the timetable that starts sooner than this goes first
   fans: "minecraft:paper@nibiru:prop/bubble"   # what some of the NPC crowd hold up
   deck: [-23, 23, -22, 12]     # right from, right to, forward from, forward to (from stage_front): the player stays inside
   exit: [0, -5, 17]            # where the player lands after the show, between the people
+  board: [0, 0, 28]            # the end of the bridge (B-stage): the stage pass sends the player up here, they walk the bridge to the deck
 
-# The stage manager at the backstage gate: an NPC as in venue-staff.yml. A click opens the page.
+# --- Arena A: stage pass (owned by Your show; keep other NPCs out of this section) ---
+# "Paza scenei" stands on the plaza in front of the end of the bridge (B-stage), as in venue-staff.yml. A right click opens the page
+# (instrument, song, pay); when it is the player's turn a click sends them up the bridge. No invisible click spots.
 manager:
-  center: backstage
+  center: stage_front
   npcs:
-    manager: {skin: staff_1, model: wide, item: minecraft:paper, offset: [3, 0, -5], look-at: [2, 1.6, -9], name: "<#ffd05a>Urca pe scena</#ffd05a>", show-name: true, talk: ["Vrei pe scena? Alege instrumentul, te trec pe lista.", "O piesa, un show. Focul il dai tu."]}
+    manager: {skin: staff_1, model: wide, item: minecraft:paper, offset: [2.5, -5, 33], look-at: [0, -3.4, 42], name: "<#ffd05a>Paza scenei</#ffd05a> <white>· scena: 500 puncte</white>", show-name: true, talk: ["Vrei pe scena mare? 500 de puncte si podul e al tau.", "O piesa, un show. Focul il dai tu.", "Cine plateste, canta. Cine nu, aplauda."]}
+# --- end of stage pass ---
 
 # mark: a place of stage "arena" in programme.yml. sound: played on your hits, in the key of the song if tuned.
 instruments:

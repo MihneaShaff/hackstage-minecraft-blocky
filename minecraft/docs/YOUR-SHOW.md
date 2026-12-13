@@ -1,6 +1,6 @@
 # Your show on the main stage
 
-A player pays with points, waits their turn, walks through the backstage gate and plays one whole song on Arena A. The flames, the smoke, the lights and the screens are on their hotbar. NPCs gather, real viewers cheer, and at the end there is a score out of 100, a tip and the list of the best shows of the day.
+A player pays 500 points to "Paza scenei" at the end of the bridge, waits their turn, walks up the bridge and plays one whole song on Arena A, under a light show drawn from a playlist. The flames, the smoke, the lights and the screens are on their hotbar. NPCs gather, real viewers cheer, and at the end there is a score out of 100, a tip and the list of the best shows of the day.
 
 Everything is in [`programme/yourshow.yml`](../plugins/nibiru-events/plugin/src/main/resources/programme/yourshow.yml). The code is the package `ro.nibiru.events.openstage`.
 
@@ -8,9 +8,9 @@ Everything is in [`programme/yourshow.yml`](../plugins/nibiru-events/plugin/src/
 
 ## For the player
 
-1. Click the stage manager at the backstage gate (50, 80, 178), or write `/scena`. Pick an instrument (guitar, microphone, DJ desk) and one of the nine songs of the programme. Picking the song pays and joins the queue.
-2. When the stage is free the player is called: title, bell, chat, and the screens say `URMEAZA` with their name and the face of their skin. They have 75 seconds to come. The gate at (47, 80, 176) opens to a right click for exactly this player, or `/scena urca` takes them to the wings.
-3. The host announces them, the kit replaces their hotbar, the crowd walks up. Then the song starts.
+1. Right-click **Paza scenei**, the NPC on the plaza in front of the end of the bridge (−14, 80, 95.5), or write `/scena`. Pick an instrument (guitar, microphone, DJ desk) and one of the nine songs of the programme. Picking the song pays 500 points and joins the queue. Not enough points: the NPC says how many are missing.
+2. When the stage is free the player is called: title, bell, chat, and the screens say `URMEAZA` with their name and the face of their skin. They have 75 seconds to come. A right click on Paza scenei puts them on the end of the bridge (B-stage); they walk the bridge to the deck. Whoever is still standing by the pass goes up by themselves; `/scena urca` does the same from anywhere. The bridge and the crew lanes let exactly this player through for that time.
+3. The host announces them, the kit replaces their hotbar, the crowd of Arena A cheers. Then the song starts, with the light show drawn for it.
 4. After the song: score, stars, tip, place of the day (and their record of the day, when this show was weaker). They get their own things back and land in front of the stage. `Topul zilei` clicked during the score opens once they are down, because the walk off the stage would close the page.
 
 | | |
@@ -48,6 +48,24 @@ Viewers in front of the stage get a line in the action bar when the song starts:
 
 A player's show starts only when no act is on and none is due within `margin` (4 minutes), no sponsored moment runs and no organiser's show runs or is about to. While it runs, acts and moments wait (`ProgrammeService.hold`). An organiser's show that starts anyway wins at once and the player is refunded.
 
+## Light shows
+
+Every show draws the next light show of `programme/lightshows.yml`: shuffled, each once before any again, never the same twice in a row. The player reads its name in chat. Seven are shipped:
+
+| Id | Name | What |
+|---|---|---|
+| `clasic` | Clasic | the looks Your show had before the playlist, sparks in the drop |
+| `neon-val` | Neon pe val | cyan and pink, faster sweeps in the drop, heads changing colour every 2 beats, confetti on the hook |
+| `foc-si-gheata` | Foc si gheata | flames on every second beat in hook and drop, CO2 every 8, preset `ignition` every 16 |
+| `lasere-la-miezul-noptii` | Lasere la miezul noptii | night sky, lasers by section, presets `midnight` and `ice-drop` |
+| `parada` | Parada de confetti | confetti every 8 beats, preset `parade`, "PARADA!" on the screens |
+| `disco-retro` | Disco retro | heads change colour on every beat of hook and drop (colour, not flash) |
+| `artificii` | Cer de artificii | night sky, fireworks every 8 beats in the drop, preset `skyline` on the hook |
+
+A show has `looks` (at the start of a section, by the start of its name), `pulses` (on the song's beat grid: `in` sections, `every` beats, `offset`, then `lights`, a `preset` of `fixtures.yml` or a `screen` slide, and `colors` to go through one per pulse), `sky: night` and `end` (after the blackout when the song ends). Because they use sections and beats, every show fits every song. When the song ends or the show stops for any reason, the stage goes dark and the sky comes back for everybody who had night.
+
+**Photosensitivity:** a pulse with a flash or a preset needs `every: 2` or more, and no `repeat`; otherwise the file is refused at load (`/ne reload` says why). Together with the player's own tools that stays under three flashes a second.
+
 ## Score
 
 The crowd meter starts at 25 of 100 and falls by itself: 1 a second plus 2 % of what it has.
@@ -77,10 +95,10 @@ During the show the player cannot drop, move, pick up, place, break, hurt or be 
 ## File format
 
 - `settings.deck` is `[right from, right to, forward from, forward to]` seen from the anchor `stage_front`, `exit` is an offset from it.
-- `manager` is an area as in `venue-staff.yml`.
+- `manager` is an area as in `venue-staff.yml` (the stage pass, in a marked section). `board` is the end of the bridge, `[right, up, forward]` from `stage_front`: when called, a click on the stage pass (or `/scena urca`) puts the player there; standing by the pass when called, they go up by themselves after 2 s.
 - `instruments`: `hold` is an item (`minecraft:<id>` or `minecraft:paper@nibiru:prop/<model>`), `mark` a place of stage `arena` in `programme.yml`, `art` the picture in the menu, `sound` what a hit plays, `tuned` whether it follows the song's key, `rise` (0 to 2) blocks the player stands above the mark on a step only they see.
 - `songs`: ids of `programme/tracks.yml`; `key` is the root of a minor pentatonic scale that fits the tune, so every note sounds right.
-- `looks`: lights that run by themselves, by the start of the section's name; `other` for the rest.
+- `looks`: lights that run by themselves, by the start of the section's name; `other` for the rest. Used only when `lightshows.yml` is empty.
 - `tools`: at most six. Each has `variants` (lists of fixture actions, with the rig parts of [PROGRAMME.md](PROGRAMME.md)) or `screens` (slides of [SCREENS.md](SCREENS.md), `{name}` is the player). Cooldowns are at least 1 s.
 - **Photosensitivity:** a tool with a `flash` needs a cooldown of 2 s or more and no `repeat`, otherwise the file is refused. One player can cause at most one flash every 2 seconds; the limit of the show is three a second.
 

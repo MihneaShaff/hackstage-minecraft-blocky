@@ -22,4 +22,4 @@ These restrictions apply to commercial and noncommercial activities, including p
 - Third-party software, assets, brands and event materials remain subject to their own terms and the rights of their respective owners. This notice does not relicense them or restrict rights granted under their licenses.
 - Nothing here limits rights that cannot be excluded under applicable law, or claims ownership of unprotected ideas or independently created work.
 
-For permission requests, contact [Blocky Studios](mailto:contact@blockystudios.com). Silence does not constitute permission.
+For permission requests, contact [Blocky Studios](mailto:contact@blockystudios.com) or [Shaff.dev](mailto:hello@shaff.dev). Silence does not constitute permission.

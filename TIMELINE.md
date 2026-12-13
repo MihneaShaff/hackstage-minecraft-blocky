@@ -14,12 +14,46 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - Pictures: [outside](minecraft/docs/img/busculada/outside.jpg), [driving](minecraft/docs/img/busculada/driving.jpg), [a tourist flying](minecraft/docs/img/busculada/tourist_hit.jpg), [podium](minecraft/docs/img/busculada/podium.jpg), [the hammer](minecraft/docs/img/busculada/hammer.jpg). How it works: [BUMPER-GAME.md](docs/BUMPER-GAME.md).
 - Checked on the test server after the move to the shared talk-to-people system: both keepers start their game from a right-click.
 
+### 07:42 — Live: circus, points panel top left, skating with clicks, textures before you enter
+- **Circus** on the server: cannon, hammer, trapeze and popcorn, plus 60 small scenes on the beaches.
+- **Top-left panel** for every player: NEBUNIRU logo, your points, players online. It hides while a menu is open.
+- **Skatepark:** left or right click pushes the board; a controls panel shows on the right while you ride (`/skate ui` turns it off).
+- **Textures at login:** the download screen now shows while you connect, before the world appears. Tried on a copy of the server with a test client first.
+- **Arena A:** music between acts, a crowd in front of the stage, "Paza scenei" (500 points to go on stage), 7 light shows.
+- Checks after the restart: 0 errors, 19 TPS, all NPCs and routes in place. Restart took about 2 minutes. Log: [SERVER.md](minecraft/docs/SERVER.md).
+### 07:45 — README pitch shows the whole resort; companion concept removed
+- The opening line now lists what players actually do: eMagie deliveries, skatepark tricks, ten plaza games, circus stunts, the Ferris wheel, zipline and fair rides, and what points buy (merch, the prize wheel, a turn at the DJ decks in Arena A).
+- Removed the companion browser prototype and the proposed Roblox concepts from the README (the team dropped that idea).
+- The licence now lists Shaff.dev next to Blocky Studios as a contact for permission requests.
+### 07:30 — The resource pack downloads before you enter the resort (NibiruCore 0.5.3, live since 07:42)
+- Players now get the download screen **while they log in**, before the world appears, the way vanilla servers do it. Nobody walks around the resort without the models, menus and sounds while the download runs.
+- A very slow download (over 2 minutes) lets the player in and finishes in the game. Players who already have the pack aren't sent it a second time.
+- After a new pack build, the next logins get the new pack; `/nebuniru pack send @a` still pushes it to players already online.
+- Built and unit-tested; not yet tried with a game client (no free test slot). How it works: [RESOURCE-PACK.md](minecraft/docs/RESOURCE-PACK.md).
+### 07:30 — New panel in the top-left corner: logo, your points, players online (live since 07:42)
+- Every player now sees a small panel in the **top-left corner**: the NEBUNIRU logo, their points and how many players are online (for example "12 online"). It replaces the points counter at the top right, which covered the top of the menus.
+- Points change the moment they are earned. The online number changes when someone joins or leaves.
+- The panel **disappears while a menu or the cinematic tour is on screen** and comes back after. `/ne hud off` hides it, `/ne hud on` brings it back.
+- Players without the texture pack see one simple line at the top instead.
+- Checked in the game on the test server at three screen sizes and with the main menu open: [pictures and details](minecraft/docs/HUD.md). Not yet checked with an older (26.3) game or during the cinematic.
+- Going live needs NibiruEvents 0.8.4, NibiruUI 0.3.2, the new pack files and a pack rebuild.
 ### 07:40 — The whole server is in the repo, cleaned of secrets
 - [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.
 - Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.
 - Removed what we no longer need: the third-party promo video of the real festival (28 MB) and the official map picture. The description we wrote from them stays.
 - `online-mode=true` is confirmed on the live server.
+### 07:18 — Skatepark: any click pushes the board, and the controls are on screen (NibiruSkate 0.1.2)
+- While riding, a left or a right click gives a push, like W. Clicking very fast does not go faster than W and gives no points; a click never hits anything, breaks a block or opens a shop while riding.
+- A small panel on the right side of the screen shows the controls (push, turn, ollie, grind, get off, the 60 second run) while someone is on a board, and disappears when they step off. `/skate ui` hides it.
+- Tested on the test server as a normal visitor in adventure mode, with the same WorldGuard rules as the live server. Not on the live server yet: it needs the new jar, the new pack pictures and a restart.
 
+### 07:00 — Arena A comes alive (branch, not live yet)
+- **Music at the main stage.** When no artist and no show is on, the programme's own songs play shuffled for everybody in the arena, from the stage, fading with distance. They stop at once when an artist, a show or a sponsored moment starts.
+- **A real crowd.** About 60 people stand in front of the stage while players are around: packed at the front, fewer at the back, some with light sticks and phones, a few on shoulders. They dance to the music and cheer on the drops, and keep the bridge, the crew lane and the walkways free.
+- **Paza scenei sells the stage.** The NPC in front of the end of the bridge sells a turn on the main stage for 500 points (it was 80). When it is your turn, a click on it puts you on the bridge and you walk up to the stage. Not enough points: it tells you how many are missing. Money back if the turn doesn't happen, as before.
+- **A light show with every turn.** Seven light shows (lasers, moving heads, flames, CO2, confetti, fireworks, screens) follow the beat of the song; each turn gets the next one, none twice before all have run. Two make the sky night for the audience and give it back at the end.
+- Fixed: the sky stayed dark after an organiser stopped a show with `/ne show stop`.
+- Docs: [PROGRAMME.md](docs/PROGRAMME.md#arena-a-between-the-acts), [YOUR-SHOW.md](docs/YOUR-SHOW.md#light-shows). NibiruEvents 0.8.3.
 ### 07:25 — Repo reorganised: `minecraft/` and `roblox/`
 - Everything for the Minecraft resort (plugins, models, pack, docs, tools, website) is now in [`minecraft/`](minecraft). The new [`roblox/`](roblox) folder is for the Roblox side. The root keeps only the README, this timeline, the license, the AI conversations and the logo.
 - All 3,234 files moved with their history. All links in the docs were rewritten and checked, and all 11 plugins build from the new place. No change on the server.
@@ -95,7 +129,7 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
-- Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
+- Separated the Minecraft demo from past Blocky Studios campaigns. No server changes.
 
 ### 04:39 — 47 more people to meet around the resort
 - The beaches, food boulevard, shop, brand plaza, skate stands, zipline tower and Big Top have 21 new conversations. Listen for the corn seller or ask the fisherman what he caught.

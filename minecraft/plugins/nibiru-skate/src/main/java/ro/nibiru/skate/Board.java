@@ -21,6 +21,8 @@ final class Board {
     }
 
     static final double STEP = 1 / 120.0, GRAVITY = 13, TOP_SPEED = 14, PUSH_SPEED = 7.5;
+    /** A click is one kick: up to this much speed, at most one every {@link #KICK_GAP} seconds of game time. */
+    static final double KICK = 2.2, KICK_GAP = .28, KICK_WAIT = .2;
     private static final double SAFE_IMPACT = 11, GRIND_REACH = .5;
 
     private final Park park;
@@ -51,7 +53,7 @@ final class Board {
     private boolean charging, jumpWas, forwardWas, backWas, forwardFresh, backFresh, vert, transfer;
     private double latePop, grabHeld, holdTime;
     private Park.Rail rail, lastRail;
-    private double railAt, railDir, railCooldown;
+    private double railAt, railDir, railCooldown, kickWait, kickQueued;
     private double safeX, safeZ, safeHeading, safeClock;
     private final List<Event> events = new ArrayList<>();
 
@@ -78,6 +80,14 @@ final class Board {
         lastView = Double.NaN;
         viewOffset = 0;
         tilt(1);
+    }
+
+    /**
+     * A mouse click: one kick on the flat, like a few strokes of W. A click in the air is kept for a moment, so a kick
+     * right before the landing still counts; faster clicks change nothing, so spam can't go past W's speed.
+     */
+    void kick() {
+        kickQueued = KICK_WAIT;
     }
 
     /** Moves by {@code seconds} of real time and returns what happened, in order. */
@@ -108,6 +118,8 @@ final class Board {
         forwardWas = in.forward();
         backWas = in.back();
         railCooldown -= STEP;
+        kickWait -= STEP;
+        kickQueued -= STEP;
         if (flip != null && (flipTime += STEP) >= Trick.FLIP_TIME) flip = null;
         switch (mode) {
             case GROUND -> ground(in, press, release);
@@ -158,6 +170,12 @@ final class Board {
         push = in.forward() && !in.back() && !charging && speed < PUSH_SPEED && Math.abs(s) < .12
                 ? (push < 0 ? 0 : (push + STEP / .75) % 1) : push > 0 && push < .95 ? push + STEP / .4 : -1;
 
+        if (kickQueued > 0 && kickWait <= 0 && !manual && !charging && !in.back() && Math.abs(s) < .12 && speed < PUSH_SPEED) {
+            speed = Math.min(PUSH_SPEED, speed + KICK * (1 - speed / (PUSH_SPEED * 1.15)));
+            kickWait = KICK_GAP;
+            kickQueued = 0;
+            if (push < 0) push = .001;
+        }
         double drag = .2 + .004 * speed * speed;
         if (speed == 0 && Math.abs(a) < .6) a = 0;
         speed += a * STEP;

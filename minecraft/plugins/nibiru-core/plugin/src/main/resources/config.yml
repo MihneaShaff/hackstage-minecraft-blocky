@@ -71,7 +71,7 @@ player-data:
   autosave-seconds: 60
 
 resource-pack:
-  # core     = NibiruCore sends the pack below to every player on join.
+  # core     = NibiruCore sends the pack below to every player while they log in (see at-login).
   # external = another plugin (e.g. ItemsAdder) builds, hosts and sends the pack; NibiruCore never sends one.
   # off      = no server resource pack.
   mode: core
@@ -84,6 +84,11 @@ resource-pack:
     - ../BetterModel/build.zip
   # Kick players who decline the pack.
   required: false
+  # true = send the pack while the client logs in (download screen before the world, like vanilla's resource-pack=);
+  # false = send it after the player has joined. A server without the login API always sends on join.
+  at-login: true
+  # How long a login waits for the download. After that the player gets in and the download goes on in the world.
+  login-timeout-seconds: 120
   # MiniMessage text on the client's download prompt. Empty = vanilla prompt.
   prompt: "<light_purple>NEBUNIRU</light_purple> uses a small resource pack for signs, logos and sounds."
 
