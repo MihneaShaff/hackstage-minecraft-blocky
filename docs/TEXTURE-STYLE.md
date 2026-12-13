@@ -44,6 +44,8 @@ Sources (read on 2026-12-12; all are community guides, Mojang publishes no offic
 - Rotations only when there is a reason, at 22.5° steps where possible.
 
 ## Checklist before committing a texture
+
+Run [the resort texture audit](TEXTURE-AUDIT.md) to check exported UVs, pixels and contact sheets.
 1. Is 1 texel = 1 unit on every face?
 2. Are there 3–5 hue-shifted tones per colour, with no noise and no gradients?
 3. Is the top lit, the bottom dark, and the outline darker but not black?

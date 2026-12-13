@@ -6,6 +6,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 02:52 — A closer look at the resort signs and textures
+- We checked the models beside a player and looked at the inventory pictures on grey. Both sides of the entrance now say BINE ATI VENIT. [Findings and fixes](docs/TEXTURE-AUDIT.md)
+
 ### 01:43 — Menu texts on the server have no diacritics any more
 - The gentler descriptions and the texts without diacritics were in the plugin, but the server still used its old text files. They are replaced now, without a restart.
 
