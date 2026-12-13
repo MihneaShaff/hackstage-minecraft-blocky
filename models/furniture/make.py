@@ -300,19 +300,17 @@ icons = [
     ("....yy", "...ywy", "..yyy.", ".yyyg.", "gygg..", "gg...."),
 ]
 chalk = dict(g="8ccd54", r="fb4a47", y="ffd058", w="fff3cf", o="ef973a", b="b75d3e")
-for i, name in enumerate(["SHAORMA", "MICI", "LANGOȘ", "PORUMB"]):
+for i, name in enumerate(["SHAORMA", "MICI", "LANGOS", "PORUMB"]):
     y = i * 8 + 1
     # Leave a gap after the icon and allow room for the diagonals of M and N.
     x = len(icons[i][0]) + 2
     for ch in name:
-        glyph = letters["S" if ch == "Ș" else ch]
+        glyph = letters[ch]
         width = max(glyph).bit_length()
         for row, bits in enumerate(glyph):
             for k in range(width):
                 if bits & (1 << (width - k - 1)):
                     pen.point((x + k, y + row + 1), "#fff3cf")
-        if ch == "Ș":
-            pen.point((x + 1, y + 6), "#fff3cf")
         x += width + 1
     assert x <= img.width
     if i < 3:
