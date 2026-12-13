@@ -6,7 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
-### 02:05 — The big resort update starts: a plan everyone builds from
+### 01:43 — Menu texts on the server have no diacritics any more
+- The gentler descriptions and the texts without diacritics were in the plugin, but the server still used its old text files. They are replaced now, without a restart.
+
+### 01:38 — The big resort update starts: a plan everyone builds from
 - **What is on the server stays.** New things are added on top: a street with 10 caricature fast-food restaurants, the NEBUNIRU Shop, a brand plaza, a big skatepark, beach on all sides, better rides, a working eMagie delivery game and more.
 - [The plan](docs/RESORT-PLAN.md) says where each part goes and which plugin does what, so several AI agents can work at once without getting in each other's way.
 - Points, menus and the player's inventory now have one shared interface that every game and shop uses.

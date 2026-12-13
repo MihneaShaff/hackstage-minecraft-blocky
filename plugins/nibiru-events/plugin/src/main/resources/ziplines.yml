@@ -20,7 +20,7 @@ lines:
   # Cartierul nou: din turnul colorat din coltul de jocuri, peste piata brandurilor, pana pe plaja.
   # Turnul: /nebuniru gen zipline paste
   beach:
-    start: [205, 104, 262]
-    end: [205, 88, 400]
+    start: [207, 104, 262]
+    end: [207, 88, 400]
     height: 2.75
     rope: true

@@ -43,6 +43,7 @@ public final class ZiplineCorner {
         c.gallery();
         c.striker();
         c.landing();
+        Connect.apply(c.o);
         return c.o;
     }
 
@@ -173,7 +174,7 @@ public final class ZiplineCorner {
         for (int x = TX-4; x <= TX+1; x++) for (int z : new int[]{TZ-4, TZ-1})
             if (z != TZ-1 || x < TX-1) o.set(x, TOP, z, mc("white_stained_glass"));
         for (int z = TZ-3; z <= TZ-2; z++) o.set(TX-4, TOP, z, mc("white_stained_glass"));
-        gantry(TOP, START_Z);
+        gantry(TOP, START_Z, 4);
         // A jump from the open end is allowed: there is a pool under it.
         box(o, TX-4, 77, TZ+11, TX+4, 79, TZ+20, "light_blue_concrete");
         box(o, TX-3, 78, TZ+12, TX+3, 79, TZ+19, "water");
@@ -181,12 +182,12 @@ public final class ZiplineCorner {
     }
 
     /** The frame that carries an end of the cable, 2.75 over the deck. */
-    private void gantry(int y, int z) {
-        for (int s : new int[]{-4, 4}) {
+    private void gantry(int y, int z, int half) {
+        for (int s : new int[]{-half, half}) {
             box(o, TX+s, y, z, TX+s, y+3, z, "magenta_concrete");
             o.set(TX+s, y+4, z, mc("ochre_froglight"));
         }
-        box(o, TX-3, y+3, z, TX+3, y+3, z, "yellow_concrete");
+        box(o, TX-half+1, y+3, z, TX+half-1, y+3, z, "yellow_concrete");
         o.set(TX, y+4, z, mc("pearlescent_froglight"));
     }
 
@@ -233,11 +234,11 @@ public final class ZiplineCorner {
         }
         for (int x = x1+2; x < x2; x += 5) o.set(x, 87, z1+3, mc("sea_lantern"));
         // Three balloons on the roof: the booth is found from afar.
-        int[][] big = {{174, 92, 0}, {178, 94, 2}, {182, 92, 4}};
+        int[][] big = {{172, 93, 0}, {178, 96, 2}, {184, 93, 4}};
         for (int[] b : big) {
-            box(o, b[0], 88, 247, b[0], b[1]-2, 247, "bamboo_fence");
-            sphere(o, b[0], b[1], 247, 2, 0, m(mc(concrete(b[2]))));
-            o.set(b[0]-1, b[1]+1, 249, mc("white_concrete"));
+            box(o, b[0], 88, 247, b[0], b[1]-3, 247, "bamboo_fence");
+            sphere(o, b[0], b[1], 247, 3, 0, m(mc(concrete(b[2]))));
+            o.set(b[0]-1, b[1]+1, 250, mc("white_concrete"));
         }
         board(187, 251, true, "pink");
     }
@@ -299,7 +300,7 @@ public final class ZiplineCorner {
             if (Math.abs(x-TX) <= 3) o.set(x, y+2, END_Z+5, mc((x-TX) % 2 == 0 ? "red_wool" : "white_wool"));
         }
         // The frame stands behind the arms of a rider who has stopped.
-        gantry(END_Y, END_Z+1);
+        gantry(END_Y, END_Z+1, 3);
         for (int x = TX-1; x <= TX+1; x++) o.set(x, 80, END_Z-2, mc("bamboo_stairs[facing=south]"));
         for (int x : new int[]{TX-2, TX+2}) o.set(x, y-1, END_Z, mc("lantern[hanging=true]"));
     }

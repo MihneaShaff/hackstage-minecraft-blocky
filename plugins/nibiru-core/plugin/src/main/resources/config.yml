@@ -17,7 +17,7 @@ join-gamemode: creative
 void-rescue-margin: 16
 
 # Gamerules applied to the build world on every start. Keys are vanilla gamerule ids.
-# Frozen noon, no weather, no mobs, no fire/random ticks: blocks stay exactly as placed.
+# Frozen sunrise, no weather, no mobs, no fire/random ticks: blocks stay exactly as placed.
 gamerules:
   advance_time: false
   advance_weather: false
@@ -34,14 +34,17 @@ gamerules:
   immediate_respawn: true
   # set to `false` later when survival/minigame zones need it
   block_drops: false
-# Time of day locked when advance_time is false (6000 = noon).
-locked-time: 6000
+# Time of day locked when advance_time is false (160 = sunrise).
+locked-time: 160
 
 # Default paste origins for /nebuniru gen <name> paste (x y z = standing level under the structure's origin).
 # Ground blocks go one below. Main stage: front faces north towards spawn, lip centre 120 blocks south of 0 0.
 structures:
   mainstage:
     origin: [0, 80, 120]
+  # Built in world coordinates already.
+  zipline:
+    origin: [0, 0, 0]
 
 blueprint:
   # Default Y level for blueprint layers (below the build level so you can trace over it).
@@ -83,3 +86,9 @@ resource-pack:
   required: false
   # MiniMessage text on the client's download prompt. Empty = vanilla prompt.
   prompt: "<light_purple>NIBIRU</light_purple> uses a small resource pack for signs, logos and sounds."
+
+# One BetterModel display per ship, sent only to nearby players.
+sky:
+  enabled: true
+  range: 176
+  speed: 1.0

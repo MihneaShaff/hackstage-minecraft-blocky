@@ -4,6 +4,10 @@ import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import ro.nibiru.core.NibiruCore;
+import ro.nibiru.core.gen.resort.food.FoodBoulevard;
+import ro.nibiru.core.gen.resort.shop.Shop;
+import ro.nibiru.core.gen.resort.brands.Brands;
+import ro.nibiru.core.gen.resort.skate.SkatePark;
 import ro.nibiru.core.gen.resort.zipline.ZiplineCorner;
 
 import java.util.List;
@@ -19,8 +23,8 @@ import java.util.logging.Level;
  */
 public final class GenCommand {
 
-    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build, "zipline", ZiplineCorner::build);
-    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME, "zipline", ZiplineCorner.NAME);
+    private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build, "food", FoodBoulevard::build, "shop", Shop::build, "brands", Brands::build, "zipline", ZiplineCorner::build);
+    private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME, "food", "nebuniru-food", "shop", "nebuniru-shop", "brands", "nebuniru-brands", "zipline", ZiplineCorner.NAME);
 
     private final NibiruCore plugin;
 
@@ -31,6 +35,8 @@ public final class GenCommand {
     public static List<String> names() {
         List<String> all = new java.util.ArrayList<>(GENERATORS.keySet());
         all.add("site");
+        all.add("coast");
+        all.add("skate");
         return all;
     }
 
@@ -41,6 +47,14 @@ public final class GenCommand {
             return;
         }
         String name = args[1].toLowerCase();
+        if (name.equals("coast")) {
+            plugin.resortEdits().run(sender, name, args.length == 3 ? args[2].toLowerCase(java.util.Locale.ROOT) : "preview");
+            return;
+        }
+        if (name.equals("skate")) {
+            skate(sender, args);
+            return;
+        }
         if (name.equals("site")) {
             new SiteGen(plugin).run(sender, args.length >= 3 ? args[2].toLowerCase() : "");
             return;
@@ -80,7 +94,48 @@ public final class GenCommand {
         }
     }
 
+    private void skate(CommandSender sender, String[] args) {
+        try {
+            var displays = plugin.skate();
+            if (args.length == 2) {
+                var saved = StructureService.saveOnly(SkatePark.build(), "skate");
+                sender.sendMessage(NibiruCore.msg("<green>Salvat " + saved.getName() + ". /nebuniru gen skate paste"));
+                return;
+            }
+            if (displays == null) {
+                sender.sendMessage(NibiruCore.msg("<red>Lipseste BetterModel."));
+                return;
+            }
+            if (args.length == 3 && args[2].equalsIgnoreCase("hide")) {
+                displays.remove();
+                sender.sendMessage(NibiruCore.msg("<green>Modelele au fost ascunse. Blocurile raman pe loc."));
+                return;
+            }
+            if (args.length != 3 || !args[2].equalsIgnoreCase("paste")) {
+                sender.sendMessage(NibiruCore.msg("<gray>/nebuniru gen skate paste|hide"));
+                return;
+            }
+            World world = plugin.getServer().getWorld(plugin.getConfig().getString("build-world", "world"));
+            if (world == null) throw new IllegalStateException("build-world");
+            var missing = displays.missing();
+            if (!missing.isEmpty()) {
+                sender.sendMessage(NibiruCore.msg("<red>Lipsesc modele BetterModel " + missing));
+                return;
+            }
+            var result = StructureService.pasteExplicit(SkatePark.build(), "skate", world,
+                    sender instanceof Player p && p.getWorld() == world ? p : null);
+            sender.sendMessage(NibiruCore.msg("<green>Skatepark construit. Backup " + result.backup().getName()));
+            displays.pasted(world);
+        } catch (Exception e) {
+            plugin.getLogger().log(Level.SEVERE, "Skatepark", e);
+            sender.sendMessage(NibiruCore.msg("<red>Eroare la skatepark. Verifica jurnalul."));
+        }
+    }
+
     private int[] origin(CommandSender sender, String name, String[] args) {
+        if (name.equals("food")) return new int[]{0, 80, 0};
+        if (name.equals("shop")) return new int[]{137, 80, 247};
+        if (name.equals("brands")) return new int[]{172, 80, 336};
         try {
             if (args.length >= 6) {
                 return new int[]{Integer.parseInt(args[3]), Integer.parseInt(args[4]), Integer.parseInt(args[5])};
