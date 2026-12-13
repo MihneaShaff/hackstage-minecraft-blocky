@@ -6,6 +6,8 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 09:50 — The server address is back at the top of the README
+- The first line of the README again says where to play: `hackstage.shaff.dev`, Minecraft Java 26.3 or newer.
 ### 09:45 — A shared guide for building new resort experiences
 - Claude Code and Codex now use the same [NEBUNIRU guide](.claude/skills/nebuniru-experience/SKILL.md) to turn a brief into a new attraction, game or scene. It points the team to the resort's visual style, wording rules and playtests. The [README](README.md#building-a-new-minecraft-experience-with-an-agent) shows how to start with a photo booth.
 
