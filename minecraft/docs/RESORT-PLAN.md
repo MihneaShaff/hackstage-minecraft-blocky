@@ -82,6 +82,8 @@ Card pictures: `plugins/nibiru-ui/art/cards/<art>.png`, 48 x 48, hard pixels.
 | Big Top and quiet zones | `models/circus`, `models/decor` | `plugins/nibiru-circus` |
 
 ## Working rules
+For new experiences, the [shared Claude Code and Codex skill](../../.claude/skills/nebuniru-experience/SKILL.md) maps each brief to the relevant guides, plugins and playtests.
+
 1. Your own worktree and branch, small commits, push the branch. Only the coordinator merges to `main` and touches the live server.
 2. `git fetch` and merge `origin/main` before you finish: teammates push there all day.
 3. No Java on the team's Mac: Gradle, test servers and clients run on the host through `tools/rt` (run it without arguments for help).

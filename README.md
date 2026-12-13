@@ -360,6 +360,15 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 | `minecraft/tools/generate-placeholder-textures.ps1` | Regenerate the placeholder FX textures in `minecraft/resourcepack/` (overwrites them) |
 | `minecraft/tools/make_fx_textures.py` | Rebuild stage FX textures, models, item definitions and [contact sheets](minecraft/docs/img/fx/) with Pillow. Older placeholder generators overwrite these assets. |
 
+## Building a new Minecraft experience with an agent
+
+The [nebuniru-experience skill](.claude/skills/nebuniru-experience/SKILL.md) connects a brief for an attraction, booth, game, NPC scene, show, menu, model or venue to the resort's design guides, plugin code and test steps. Codex reads the same skill through `.agents/skills/nebuniru-experience`.
+
+From the repository root, try either prompt with your own brief.
+
+- **Claude Code** — `/nebuniru-experience Build a seaside photo booth with an NPC host.`
+- **Codex** — `$nebuniru-experience Build a seaside photo booth with an NPC host.`
+
 ## Documentation rule
 Every addition or change ships with its `.md` documentation in the same commit, plus a line in [TIMELINE.md](TIMELINE.md). New systems get a doc in `minecraft/docs/`, and changed formats or commands update their existing doc.
 
