@@ -1,0 +1,70 @@
+# NEBUNIRU Shop, all defaults. DON'T EDIT this copy (shop.defaults.yml), it is rewritten at every start:
+# put only the keys you want to change in shop.yml next to it, then /nebuniru modules reload shop. Guide: docs/SHOP.md
+world: world
+view-distance: 64            # players closer than this to the shop door's surroundings bring it to life
+try-on-seconds: 30
+mirror-distance: 1.8         # from where you stand in a fitting room to your reflection, in blocks
+voucher-days: 60
+
+links:                       # what you can do with points outside the shop
+  show: scena                # command of the stage manager (your own show)
+  food: [9.5, 80, 240.5, 0]  # food boulevard, until it has a point of its own
+
+collections:
+  palarii: {name: "Palarii", art: shop_hats, text: "Capul sus, soarele bate."}
+  accesorii: {name: "Accesorii", art: shop_accessories, text: "Detaliile fac nebunul."}
+  haine: {name: "Haine", art: shop_clothes, text: "Moda de plaja, aprobata de mascota."}
+  drop: {name: "Dropul zilei", art: shop_drop, text: "Un singur model pe zi, putine bucati. Maine e altul."}
+
+racks:                       # which collection a piece of furniture sells
+  shop_rack_hats: palarii
+  shop_rack_rail: haine
+  shop_rack_shelves: accesorii
+  shop_rack_shoes: drop
+
+drop-stock: 12               # pieces a day, for everybody together
+
+# slot: head, chest or legs. price in points: a game pays 20 to 40, a player earns at most 300 a day.
+# model: item model in the pack; color: leather shown while the pack doesn't have the model.
+# wheel: true = can be won at IRL Rewards. collection drop = sold one model a day, in turns.
+items:
+  flag: {name: "Steag NEBUNIRU", text: "Il porti pe umeri, ca la finala.", price: 60, collection: accesorii, slot: chest, color: "#e03ac8", wheel: true}
+  cap: {name: "Sapca cu planeta", text: "Cozorocul tine umbra, planeta tine stilul.", price: 90, collection: palarii, slot: head, color: "#8a3ffc", wheel: true}
+  sunglasses: {name: "Ochelari de soare", text: "Roz. Vezi totul mai frumos.", price: 90, collection: accesorii, slot: head, color: "#ff5fb0", wheel: true}
+  bumbag: {name: "Borseta", text: "Incap bratara, bani de langos si un vis.", price: 110, collection: accesorii, slot: chest, color: "#ff8a3d", wheel: true}
+  bucket_hat: {name: "Palarie bucket", text: "Clasicul plajei. Se spala singura in mare.", price: 120, collection: palarii, slot: head, color: "#43e0ff", wheel: true}
+  headphones: {name: "Casti de DJ", text: "Nu canta nimic. Arati ca si cum ar canta.", price: 150, collection: accesorii, slot: head, color: "#2a1548"}
+  towel_cape: {name: "Prosop pelerina", text: "Supererou pe nisip.", price: 160, collection: haine, slot: chest, color: "#f5b014"}
+  backpack: {name: "Rucsac racheta", text: "Nu zboara. Inca.", price: 200, collection: accesorii, slot: chest, color: "#ff5fb0"}
+  planet_hoodie: {name: "Hanorac cu planeta", text: "Pentru cand bate briza dupa ora trei.", price: 240, collection: haine, slot: chest, color: "#8a3ffc"}
+  alien_antennae: {name: "Antene de extraterestru", text: "Prinzi semnal de pe orice planeta.", price: 180, collection: drop, slot: head, color: "#7fd13b"}
+  floatie: {name: "Colac flamingo", text: "Pluteste si pe uscat.", price: 260, collection: drop, slot: chest, color: "#ff7ac0"}
+  glow_crown: {name: "Coroana luminoasa", text: "O vad si cei din spate.", price: 350, collection: drop, slot: head, color: "#f5b014"}
+
+# IRL Rewards. Segments clockwise from the pointer, in the order painted on the model shop_wheel: never reorder.
+# chance = weight / sum of the weights. daily-stock: how many a day for everybody; when it is gone its chance goes to
+# the fallback and the page shows 0% for it.
+wheel:
+  price: 40
+  daily-spins: 5
+  queue: 5
+  fallback: d10
+  merch-points: 30           # for who already owns everything the wheel can give
+  segments:
+    - {id: d10, label: "-10%", discount: 10, weight: 2000}
+    - {id: d20, label: "-20%", discount: 20, weight: 1100}
+    - {id: d30, label: "-30%", discount: 30, weight: 600}
+    - {id: d40, label: "-40%", discount: 40, weight: 300}
+    - {id: d50, label: "-50%", discount: 50, weight: 150, daily-stock: 5}
+    - {id: d80, label: "-80%", discount: 80, weight: 45, daily-stock: 2}
+    - {id: d99, label: "-99%", discount: 99, weight: 5, daily-stock: 1}
+    - {id: points, label: "25 de puncte", points: 25, weight: 2000}
+    - {id: merch, label: "Merch", merch: true, weight: 800}
+    - {id: again, label: "Mai incearca", weight: 3000}
+
+npcs:                        # skins of our pack: assets/nibiru/textures/entity/npc
+  reception: {name: "Receptie", skin: staff_2, slim: true, says: "Bine ai venit la NEBUNIRU Shop! Atinge un raft sau intreaba-ma pe mine."}
+  rewards: {name: "IRL Rewards", skin: opa, slim: true, says: "Invarte roata si ia reduceri la bilete. Sansele sunt pe afis, fara smecherii."}
+  staff.1: {name: "Mara", skin: staff_2, slim: true, says: "Salut! Vitrina se schimba in fiecare zi. Dropul de azi: <drop>."}
+  staff.2: {name: "Radu", skin: staff_1, says: "Ce iti place, probezi. Cabinele sunt sus."}
+  staff.3: {name: "Ilinca", skin: teen_2, slim: true, says: "Intra intr-o cabina si oglinda iti arata tot."}
