@@ -98,6 +98,194 @@ def wheel():
     save(m, 0, 2)
 
 
+
+def marquee(d,word,w,h,size,colour):
+    letters = dict(N=[17,25,25,21,19,19,17], E=[31,16,16,30,16,16,31],
+                   B=[30,17,17,30,17,17,30], U=[17]*6+[14], I=[31,4,4,4,4,4,31],
+                   R=[30,17,17,30,20,18,17], S=[15,16,16,14,1,1,30],
+                   H=[17,17,17,31,17,17,17], O=[14,17,17,17,17,17,14],
+                   P=[30,17,17,30,16,16,16], L=[16]*6+[31], W=[17,17,17,21,21,27,17],
+                   A=[14,17,17,31,17,17,17], D=[30,17,17,17,17,17,30])
+    for offset,ink in [(size//2,GRAPE),(0,colour)]:
+        for i,char in enumerate(word):
+            for j,row in enumerate(letters.get(char,())):
+                for k in range(5):
+                    if row & (16>>k):
+                        x=(w-size*(6*len(word)-1))//2+size*(6*i+k)
+                        y=(h-size*7)//2+size*j+offset
+                        d.rectangle((x,y,x+size-1,y+size-1),ink)
+
+
+def panel(b, key, text, width, height, y, z, size, colour=MILK, trim=ICE):
+    im=Image.new('RGBA',(width,height),INK)
+    d=ImageDraw.Draw(im)
+    d.rounded_rectangle((1,1,width-2,height-2),radius=min(height//3,8),outline=trim,width=max(1,size//2))
+    if text in ('NEBUNIRU SHOP','IRL REWARDS'):
+        marquee(d,text,width,height,4 if width>200 else 2,colour)
+    else:
+        lettering(d,text,width/2,height/2+max(1,size//2),GRAPE,size)
+        lettering(d,text,width/2,height/2,colour,size)
+    b.cube((-width/2,y,z),(width/2,y+height,z+2),
+           {'north':b.model.material(key,im),'*':'ink'},uv='fit',light=15)
+
+
+def shirt(b,x,y,z,colour,accent):
+    c=b.cube
+    c((x-5,y,z-2),(x+5,y+12,z+2),colour+'cloth')
+    for s in (-1,1):
+        u=x+s*7
+        c((u-2,y+6,z-1.875),(u+2,y+12,z+1.875),colour+'cloth')
+        c((u-2,y+5,z-2),(u+2,y+6,z+2),accent)
+    c((x-2,y+11,z-2.25),(x+2,y+12,z+2.25),accent)
+    c((x-2,y+5,z-2.25),(x+2,y+9,z-1.25),accent)
+    c((x-3,y+6,z-2.5),(x+3,y+7,z-1.5),'milk')
+    c((x-5,y,z-2.125),(x+5,y+1,z+2.125),accent)
+
+
+def fixtures():
+    m,b=prop('reception')
+    c=b.cube
+    c((-37,0,-8),(37,2,8),'ink')
+    c((-36,2,-7),(36,14,7),'pink')
+    c((-38,14,-9),(38,16,9),'milk')
+    c((-37,12,-8),(37,14,8),'gold',light=15)
+    for x in (-32,-28,-24,24,28,32):
+        c((x-1,2,-8),(x+1,12,-7),'grape')
+    panel(b,'front','RECEPTIE',40,10,2,-9,1)
+    c((-26,16,-3),(-17,18,3),'ink')
+    c((-23,18,-1),(-20,21,1),'gold')
+    c((-29,21,-2),(-14,30,1),'ink')
+    c((-28,22,-2.25),(-15,29,-1.25),'ice',light=15)
+    for x,k in [(13,'grape'),(23,'ice')]:
+        c((x-4,16,-3),(x+4,25,2),k)
+        c((x-1,18,-3.25),(x+1,21,-2.25),'gold')
+        for s in (-2,1):
+            c((x+s,25,-1),(x+s+1,28,0),'ink')
+        c((x-2,28,-1),(x+2,29,0),'ink')
+    save(m)
+    for style in ('shoes','shelves','rail','hats'):
+        m,b=prop('rack_'+style)
+        c=b.cube
+        if style=='hats':
+            c((-8,0,-8),(8,2,8),'ink')
+            c((-6,2,-6),(6,3,6),'gold')
+            c((-1,3,-1),(1,39,1),'grape')
+            for i,k in enumerate(['pink','ice','peach','grape','milk']):
+                y,x=8+i*7, (-1)**i*7 if i<4 else 0
+                c((min(0,x)-1,y-1,-1),(max(0,x)+1,y+1,1),'gold')
+                c((x-5,y+1,-5),(x+5,y+2,5),k)
+                c((x-4,y+2,-4),(x+4,y+5,4),k+'cloth')
+                c((x-1,y+3,-4.25),(x+1,y+4,-3.25),'gold')
+        elif style=='rail':
+            c((-26,0,-7),(26,2,7),'grape')
+            for x in (-24,24):
+                c((x-1,2,-1),(x+1,30,1),'gold')
+                c((x-2,2,-5),(x+2,4,5),'pink')
+            c((-26,30,-1),(26,32,1),'ink')
+            for i,x in enumerate((-16,0,16)):
+                z = -3 if i==1 else 1
+                c((x-1,24,z-1),(x+1,33,2),'gold')
+                shirt(b,x,12,z,['pink','grape','ice'][i],['ink','gold','pink'][i])
+                c((x-5,4,z-1),(x+5,12,z+1),['pinkcloth','grapecloth','icecloth'][i])
+        else:
+            c((-25,0,5),(25,40,7),'grape')
+            for x in (-24,24):
+                c((x-1,0,-6),(x+1,39,5),'pink')
+            for i,y in enumerate((1,12,23)):
+                c((-23,y,-6),(23,y+2,5),'milk')
+                c((-23,y,-7),(23,y+1,-6),'light',light=15)
+                for j,x in enumerate((-16,-5,6,17)):
+                    k=['pink','ice','peach','grape'][(i+j)%4]
+                    if style=='shoes':
+                        c((x-4,y+2,-4),(x+4,y+3,1),'ink')
+                        c((x-4,y+3,-4),(x+4,y+5,1),k)
+                        c((x-4,y+5,-4),(x,y+7,1),k+'cloth')
+                        c((x-2,y+4,-4.25),(x+1,y+5,-3.25),'milk')
+                    else:
+                        for f,col in enumerate((k,'milk',k)):
+                            c((x-4,y+2+2*f,-4),(x+4,y+4+2*f,4),col+'cloth')
+            panel(b,'tag','DROP' if style=='shoes' else 'ACCESORII',50,10,32,-7,1)
+        save(m)
+
+
+def figures():
+    for idx,(suffix,col,accent) in enumerate([('','grape','gold'),('_coral','pink','ink'),('_aqua','ice','pink')]):
+        m,b=prop('mannequin'+suffix)
+        b.cube((-9,0,-9),(9,2,9),'grape')
+        b.cube((-8,2,-8),(8,3,8),'light',light=15)
+        pose=b.bone('pose',(0,3,0))
+        c=pose.cube
+        for x in (-4,0):
+            c((x,3,-3),(x+4,6,2),accent)
+            c((x,6,-2),(x+4,15,2),'ink')
+        shirt(pose,0,15,0,col,accent)
+        for x in (-9,5):
+            c((x,15,-1.75),(x+4,20,1.75),'milk')
+        c((-4,27,-4),(4,35,4),'milk')
+        c((-5,30,-5),(5,32,-4),'ink')
+        c((1,30,-5.25),(3,31,-4.25),'ice',light=15)
+        c((-5,33,-5),(5,36,5),col)
+        c((-5,32,-8),(5,33,-3),accent)
+        m.animation('idle',12+idx*2).rotate(pose,{0:(0,-20,0),3:(0,20,0),6:(0,130,0),8:(0,250,0),12+idx*2:(0,340,0)})
+        save(m)
+    m,b=prop('conveyor')
+    for z in (-10,10):
+        b.cube((-62,26,z-1),(62,28,z+1),'gold',light=15)
+    for x in (-62,62):
+        b.cube((x-1,26,-11),(x+1,28,11),'pink')
+        b.cube((x-1,28,-1),(x+1,96,1),'grape')
+    path=[(-60,-10),(-30,-10),(0,-10),(30,-10),(60,-10),(60,10),(30,10),(0,10),(-30,10),(-60,10)]
+    anim=m.animation('idle',10)
+    for i,k in enumerate(['grape','pink','ice','peach','milk']):
+        hanger=b.bone('tee_'+str(i))
+        u,v=path[2*i]
+        shirt(hanger,u,6,v,k,'grape' if i else 'gold')
+        hanger.cube((u-1,18,v-1),(u+1,29,v+1),'ink')
+        anim.move(hanger,{t:(x-u,0,z-v) for t,(x,z) in enumerate((path*3)[2*i:2*i+11])})
+    save(m,25,16)
+
+
+def signs():
+    for name,word,w,h,size in [('neon','NEBUNIRU SHOP',340,54,6),('rewards','IRL REWARDS',148,24,3),
+                               ('cabine','CABINE',64,16,2),('foto','FOTO',48,16,2),('desk','RECEPTIE',76,18,2),
+                               ('up','ETAJ',48,16,2),('slide','TOBOGAN',64,16,2)]:
+        m,b=prop(name)
+        panel(b,'letters',word,w,h,0,-2,size,MILK if name!='rewards' else '#ffe469',PINK if name=='neon' else ICE)
+        b.cube((-w/2,0,0),(w/2,h,3),'grape')
+        for s in (-1,1):
+            x=s*(w/2-2)
+            b.cube((x-1,2,-3),(x+1,h-2,-2),'light',light=15)
+        save(m,5,4)
+    m,b=prop('hanger')
+    # A bent luminous tube with a single cutout hook above the pitched shoulders.
+    b.cube((-154,0,-4),(154,9,4),'gold',light=15)
+    for s in (-1,1):
+        b.cube((s*76-83,32,-4),(s*76+83,41,4),'gold',rotation=(0,0,-s*22.5),light=15)
+        b.cube((s*147-6,1,-5),(s*147+6,12,5),'pink',light=15)
+    hook=Image.new('RGBA',(70,70))
+    d=ImageDraw.Draw(hook)
+    d.arc((10,2,60,52),180,450,GOLD,10)
+    d.arc((12,4,58,50),180,450,MILK,2)
+    d.rectangle((31,43,40,69),GOLD)
+    d.line((32,45,32,69),MILK,2)
+    b.cube((-35,64,-4),(35,134,4),{'north':m.material('hook',hook),'south':'hook'},light=15,uv='fit')
+    save(m,5,5)
+    mascot=Image.open(ROOT/'plugins/nibiru-ui/art/mascot.png').convert('RGBA')
+    for name,word,colour in [('poster','DROP',PINK),('poster_blue','MERCH',ICE),('photo','NEBUNIRU',GOLD)]:
+        m,b=prop(name)
+        w,h=(96,60) if name=='photo' else (70,70)
+        im=Image.new('RGBA',(w,h),INK)
+        d=ImageDraw.Draw(im)
+        for i,col in enumerate([GRAPE,colour,INK]):
+            d.rounded_rectangle((i*3,i*3,w-1-i*3,h-1-i*3),8,col)
+        lettering(d,word,w/2,h-13,colour,2)
+        icon=mascot.resize((50,36) if h==70 else (42,30),Image.Resampling.NEAREST)
+        im.alpha_composite(icon,((w-icon.width)//2,9))
+        im=im.quantize(16,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE).convert('RGBA')
+        b.cube((-w/2,0,-2),(w/2,h,2),{'north':m.material('poster',im),'*':'grape'},uv='fit',light=15)
+        save(m,10,4)
+
+
 def layout():
     points, models = {}, []
 
@@ -127,11 +315,23 @@ def layout():
               z+.5+round(2*math.cos(math.radians(yaw))), (yaw+360)%360-180)
     for i, x in enumerate([121,125,129,145,149,153], 1):
         point(f'mannequin.{i}', x+.5, 81, 249.5)
-        add('mannequin', x+.5, 81, 249.5)
+        add('mannequin'+['','_coral','_aqua'][(i-1)%3], x+.5, 81, 249.5)
     for i, x in enumerate([123,137,151], 1):
         point(f'mirror.{i}', x+.5, 87, 289.5, 0)
     for i, (x, y, z, yaw) in enumerate([(141,80,253,180),(129,80,273,0),(145,87,277,90)], 1):
         point(f'staff.{i}', x+.5, y, z+.5, yaw)
+    add('hanger',137.5,91,244.8)
+    add('rewards',137.5,85.5,284.5)
+    add('poster',128.5,81,239.7)
+    add('poster_blue',146.5,81,239.7)
+    add('conveyor',137.5,88,265)
+    add('photo',123.5,80,289.8)
+    add('foto',123.5,84,285.8)
+    add('desk',128.5,84,256.5)
+    add('up',122,84,263.5)
+    add('slide',152,90,276.5,0)
+    for x in (123,137,151):
+        add('cabine',x+.5,91,287.8)
     doc = dict(models=models, points=points, boxes={
         'shop.inside':[118,80,248,156,94,292], 'shop.upstairs':[118,87,248,156,94,292]})
     (ROOT / 'layouts').mkdir(exist_ok=True)
@@ -141,3 +341,6 @@ def layout():
 if __name__ == '__main__':
     layout()
     wheel()
+    fixtures()
+    figures()
+    signs()

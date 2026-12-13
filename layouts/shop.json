@@ -163,7 +163,7 @@
       "yaw": 180
     },
     {
-      "id": "shop_mannequin",
+      "id": "shop_mannequin_coral",
       "at": [
         125.5,
         81,
@@ -172,7 +172,7 @@
       "yaw": 180
     },
     {
-      "id": "shop_mannequin",
+      "id": "shop_mannequin_aqua",
       "at": [
         129.5,
         81,
@@ -190,7 +190,7 @@
       "yaw": 180
     },
     {
-      "id": "shop_mannequin",
+      "id": "shop_mannequin_coral",
       "at": [
         149.5,
         81,
@@ -199,11 +199,128 @@
       "yaw": 180
     },
     {
-      "id": "shop_mannequin",
+      "id": "shop_mannequin_aqua",
       "at": [
         153.5,
         81,
         249.5
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_hanger",
+      "at": [
+        137.5,
+        91,
+        244.8
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_rewards",
+      "at": [
+        137.5,
+        85.5,
+        284.5
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_poster",
+      "at": [
+        128.5,
+        81,
+        239.7
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_poster_blue",
+      "at": [
+        146.5,
+        81,
+        239.7
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_conveyor",
+      "at": [
+        137.5,
+        88,
+        265
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_photo",
+      "at": [
+        123.5,
+        80,
+        289.8
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_foto",
+      "at": [
+        123.5,
+        84,
+        285.8
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_desk",
+      "at": [
+        128.5,
+        84,
+        256.5
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_up",
+      "at": [
+        122,
+        84,
+        263.5
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_slide",
+      "at": [
+        152,
+        90,
+        276.5
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "shop_cabine",
+      "at": [
+        123.5,
+        91,
+        287.8
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_cabine",
+      "at": [
+        137.5,
+        91,
+        287.8
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "shop_cabine",
+      "at": [
+        151.5,
+        91,
+        287.8
       ],
       "yaw": 180
     }
