@@ -12,6 +12,7 @@ import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import ro.nibiru.core.api.NibiruCoreApi;
 import ro.nibiru.core.api.module.ModuleInfo;
+import ro.nibiru.core.api.path.PathFinder;
 import ro.nibiru.core.blueprint.BlueprintCommand;
 import ro.nibiru.core.blueprint.BlueprintService;
 import ro.nibiru.core.command.FlySpeedCommand;
@@ -44,6 +45,7 @@ public final class NibiruCore extends JavaPlugin {
         core = new CoreApi(this);
         core.start();
         getServer().getServicesManager().register(NibiruCoreApi.class, core, this, ServicePriority.Normal);
+        getServer().getServicesManager().register(PathFinder.class, core.paths(), this, ServicePriority.Normal);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         getServer().getPluginManager().registerEvents(worldSetup, this);
