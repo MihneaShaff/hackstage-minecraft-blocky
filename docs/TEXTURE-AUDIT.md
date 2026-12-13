@@ -87,3 +87,5 @@ join on the ticket booth. Three fractional contacts remain on the
 swing chair sides and front coaster car.
 
 The crossbar on `stage_truss_arch` now stops at each solid bracket (three pairs).
+
+The webbing and spreader on `ride_trolley` now meet without six competing patches.
