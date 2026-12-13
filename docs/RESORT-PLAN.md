@@ -30,6 +30,9 @@ The site on the server is X -343..420, Z -285..230. Beyond it is void, and that 
 | Beach street between the arena and the district | -100..186 | 191..235, outside the skatepark | coast |
 | Beach and shallow sea on **all** sides, and the streets between the boxes above | the rest outside the site | | coast |
 
+The zipline from the games corner flies south along X 206..208 and lands on the beach: keep X 206..208 free above y 88 from Z 264 to 400, and
+X 200..214, Z 373..414 free of buildings ([ZIPLINES.md](ZIPLINES.md)).
+
 Nobody writes blocks outside their box. Existing venues inside the site belong to overlays with a saved original
 ([STAGE-OVERLAY.md](STAGE-OVERLAY.md), `plugins/NibiruEvents/data/`): don't paste over them and never regenerate the whole site on the server.
 

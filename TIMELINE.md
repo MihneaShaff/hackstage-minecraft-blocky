@@ -6,6 +6,32 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 05:33 — Booth 039 guide for Hackstage.ai judges
+- Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
+- Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
+
+### 04:13 — Food, shop, skateboards, deliveries and the zipline tower work on the live server
+- **Food street:** right-click a kiosk, order, take a number, sit at any table and a waiter brings the food. Ten restaurants, inside, on the terrace and on the roof.
+- **NEBUNIRU Shop:** clothes to wear, the IRL Rewards wheel with discount codes, all kept in `/inventar`.
+- **Skatepark:** a board appears in your hand; right-click to ride. `/skate` opens the board shop.
+- **eMagie deliveries:** click Viorica Viteza at the eMagie stand. A trail of sparks leads you around the walls.
+- **Zipline tower** next to the shop, with a line down to the beach, a balloon gallery and the "ring the bell" hammer game.
+- **Stage:** the line-up artists perform by the timetable, brands can sponsor a moment, and a player can buy the stage for one song with points.
+- **Not played by a person yet:** riding the skateboard with the keys, the two games by the tower and the water lift. Pictures: [food street](docs/img/resort/live_food.jpg), [inside](docs/img/resort/live_foodin.jpg), [shop](docs/img/resort/live_shopin.jpg), [tower](docs/img/resort/live_towerb.jpg), [skatepark](docs/img/resort/live_skate.jpg).
+- **Coming:** a 30-second boarding counter and an electric panel for the Ferris wheel, bumper cars you crash into people with, the Lunapark hammer, the Big Top cannon.
+
+### 03:56 — New menus on the live server
+- **Fixed:** the sky behind the menu no longer jumps when you move the mouse.
+- **New:** a sunrise with small spaceships behind every menu, and `/warp` with 24 destinations in 7 neighbourhoods, the new quarter included.
+- The act at the chessboard is now called *Playboi Cartoane*: without diacritics the old name was a real artist's.
+- The Zipline Tower and the Games Corner are already in `/warp`, but they are built in the next step. Until then you land on grass.
+
+### 03:50 — The big update is on the live server
+- **Join and look:** the 3D NEBUNIRU gate on both entrances, seven rideable 3D rides in the Lunapark, a beach on every side, the street with 10 restaurants, the shop, the brand plaza, the skatepark, the recoloured map, sunrise and spaceships.
+- Everything that was there is still there. The map is saved from before the update, and each part can be undone by itself.
+- **Not working yet:** ordering food, buying clothes, riding skateboards and the parcel game. Those buildings are only scenery until their plugins are tested and installed.
+- Rejoin and accept the new resource pack, otherwise the models look wrong. Pictures: [gate from the beach](docs/img/resort/gate_view.jpg), [Lunapark](docs/img/resort/fairground.jpg).
+
 ### 03:31 — The NEBUNIRU gate model is back
 - Our big 3D entrance gate (the planet with sunglasses and the gold ring) was finished on 12 December, but the plugin that places it was never installed on the server, so the old block gate stayed.
 - It now stands on both entrances of the test server and says BINE ATI VENIT on both sides. The old blocks are saved and one command puts them back. [Picture](docs/img/resort/gates.jpg)

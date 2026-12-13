@@ -1,0 +1,51 @@
+# Jocurile de langa turnul de tiroliana. Documentatie: docs/ZIPLINES.md. Dupa modificari: /ne reload
+# Locurile vin din layouts/zipline.json (in jar), blocurile din /nebuniru gen zipline paste.
+#
+# max:      cele mai multe puncte dintr-o runda
+# per-day:  de cate ori pe zi primeste un jucator puncte la jocul acesta (de jucat poate oricat)
+# cooldown: secunde intre doua runde cu puncte
+# title, rules: ce scrie pe panou. Fara diacritice. Cel mult 10 randuri, circa 28 de litere pe rand.
+enabled: true
+balloons:
+  seconds: 30
+  points: 1
+  gold: 3
+  max: 15
+  per-day: 3
+  cooldown: 300
+  title: "SPARGE BALOANELE"
+  rules:
+    - "<white>Click dreapta pe tejghea"
+    - "<white>si ai 30 de secunde."
+    - ""
+    - "<white>Tinteste si da click:"
+    - "<white>fiecare click, o sageata."
+    - ""
+    - "<light_purple>Balon: 1 punct"
+    - "<gold>Balon auriu: 3 puncte"
+    - "<gray>Maxim 15 pe runda, 3 runde pe zi"
+striker:
+  max: 15
+  per-day: 3
+  cooldown: 300
+  title: "BATE CLOPOTUL"
+  rules:
+    - "<white>Click dreapta pe tinta"
+    - "<white>si ai 3 lovituri."
+    - ""
+    - "<white>Da click cand bara"
+    - "<white>e la capatul <green>verde</green>."
+    - ""
+    - "<light_purple>Clopotul: 5 puncte"
+    - "<gold>Mai jos: 3, 2 sau 1"
+    - "<gray>Maxim 15 pe runda, 3 runde pe zi"
+zipline:
+  title: "TIROLIANA PLAJEI"
+  rules:
+    - "<white>Urca pe scara curcubeu"
+    - "<white>sau intra in liftul de apa."
+    - ""
+    - "<white>Sus, click dreapta pe ham:"
+    - "<white>zbori peste piata pana pe plaja."
+    - ""
+    - "<gray>SHIFT: cobori direct la sosire"

@@ -15,6 +15,8 @@ public record Action(Verb verb, String arg) {
 
     enum Verb {
         OPEN, PLACE, GO, SHOW, REMIND, ROULETTE, TOUR, SAVE, SET, CLOSE,
+        // a page of another plugin (ModuleMenus); not for menus.yml
+        MENU,
         // organisers only
         MANAGE, START, STOP, LATER, EARLIER, RESET, ANNOUNCE;
 

@@ -23,6 +23,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /** Builds every window from the content and one {@link Viewer}. No Bukkit calls. */
 final class Screens {
@@ -37,26 +38,30 @@ final class Screens {
     private final Lang lang;
     private final Glyphs glyphs;
     private final ZoneId zone;
+    private final Predicate<Place> built;
 
-    Screens(Festival festival, Schedule schedule, Lang lang, Glyphs glyphs, ZoneId zone) {
+    /** @param built whether there is ground at a place; the others are left out until there is */
+    Screens(Festival festival, Schedule schedule, Lang lang, Glyphs glyphs, ZoneId zone, Predicate<Place> built) {
         this.festival = festival;
         this.schedule = schedule;
         this.lang = lang;
         this.glyphs = glyphs;
         this.zone = zone;
+        this.built = built;
     }
 
     /** The screen behind {@code open/<id>}, or empty if there is none (or it's not for this viewer). */
     Optional<Screen> open(String id, Viewer v) {
         return Optional.ofNullable(switch (id) {
             case "map" -> map(v);
+            case "warp" -> warp(id, v);
             case "programme" -> programme(v);
             case "passport" -> passport(v);
             case "settings" -> settings(v);
             case "backstage" -> v.organiser() ? backstage(v) : null;
             default -> {
                 Festival.Menu menu = festival.menus().get(id);
-                yield menu == null ? null : menu(menu, v);
+                yield menu != null ? menu(menu, v) : id.matches("warp-\\d{1,2}") ? warp(id, v) : null;
             }
         });
     }
@@ -74,7 +79,9 @@ final class Screens {
         body.add(m.banner() && v.art() ? under(glyphs.draw("banner.welcome", NamedTextColor.WHITE), BANNER_HEIGHT, words) : new Body(words, BODY));
         int width = m.columns() == 1 ? WIDE : m.columns() == 2 ? HALF : THIRD;
         List<Button> buttons = new ArrayList<>();
-        for (Festival.Button b : m.buttons()) buttons.add(button(b, width, v, tags));
+        for (Festival.Button b : m.buttons()) {
+            if (b.action().verb() != Verb.PLACE || built(b.action().arg())) buttons.add(button(b, width, v, tags));
+        }
         if (m.id().equals("hub") && v.organiser()) {
             buttons.add(new Button(label(v, "mega", text(v, "backstage.title").color(NamedTextColor.GOLD)), null, width, Action.of(Verb.OPEN, "backstage")));
         }
@@ -94,6 +101,32 @@ final class Screens {
 
     // ------------------------------------------------------------------ map and places
 
+    boolean built(String place) {
+        return built.test(festival.places().get(place));
+    }
+
+    /** What the warp page offers: the neighbourhoods with at least one place to stand on. */
+    List<Festival.Area> destinations() {
+        return festival.areas().stream().map(a -> new Festival.Area(a.id(), a.name(), a.color(), a.places().stream().filter(built).toList()))
+                .filter(a -> !a.places().isEmpty()).toList();
+    }
+
+    /** {@code id} is warp, or warp-2 and so on when there are more places than fit on a page. As a window: one list, where the colour of a button is its neighbourhood. */
+    private Screen warp(String id, Viewer v) {
+        var words = Component.text().append(text(v, "warp.tip"), Component.newline());
+        List<Button> buttons = new ArrayList<>();
+        for (Festival.Area a : destinations()) {
+            Component area = Lang.parse(a.name().in(v.romanian())).colorIfAbsent(a.color());
+            words.append(Component.newline(), area);
+            for (Place p : a.places()) {
+                buttons.add(new Button(label(v, p.icon(), Lang.parse(p.name().in(v.romanian())).colorIfAbsent(a.color())),
+                        Component.text().append(area, Component.newline(), Lang.parse(p.about().in(v.romanian()))).build(), THIRD, Action.of(Verb.GO, p.id())));
+            }
+        }
+        if (buttons.isEmpty()) buttons.add(new Button(label(v, "map", text(v, "map.title")), null, HALF, Action.of(Verb.OPEN, "map")));
+        return new Screen(id, title(v, "pin", text(v, "warp.title")), List.of(new Body(words.build(), BODY)), List.of(), buttons, 3, back(v, "hub"));
+    }
+
     private Screen map(Viewer v) {
         var words = Component.text();
         nearest(v).ifPresent(p -> words.append(lang.get(v.romanian(), "map.here", Placeholder.component("place", name(p, v))), Component.newline()));
@@ -109,7 +142,7 @@ final class Screens {
     }
 
     Optional<Place> nearest(Viewer v) {
-        return festival.places().values().stream().min(Comparator.comparingDouble(p -> Math.hypot(p.x() - v.x(), p.z() - v.z())));
+        return festival.places().values().stream().filter(built).min(Comparator.comparingDouble(p -> Math.hypot(p.x() - v.x(), p.z() - v.z())));
     }
 
     Optional<Screen> place(String id, Viewer v) {

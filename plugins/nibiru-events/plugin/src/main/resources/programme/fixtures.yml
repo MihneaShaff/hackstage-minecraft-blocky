@@ -1,0 +1,24 @@
+# Small rigs of the travelling stages, added to fixtures.yml by the programme (docs/PROGRAMME.md).
+# Two lamps stand on the deck and point up, two spark fountains at the front corners, one paper cannon behind the artist.
+arrays:
+  beach-heads: {type: light, model: fx_moving_head, anchor: prog_beach, count: 2, from: [-2.1, 0.5, -1], to: [2.1, 0.5, -1], pitch: -52, length: 14, width: 2.5, light: 0, color: amber}
+  beach-sparks: {type: sparkular, anchor: prog_beach, count: 2, from: [-2.8, 0, 1.2], to: [2.8, 0, 1.2], height: 2.4, volume: 1}
+  chess-heads: {type: light, model: fx_moving_head, anchor: prog_chess, count: 2, from: [-2.1, 0.5, -1], to: [2.1, 0.5, -1], pitch: -52, length: 14, width: 2.5, light: 0, color: white}
+  chess-sparks: {type: sparkular, anchor: prog_chess, count: 2, from: [-2.8, 0, 1.2], to: [2.8, 0, 1.2], height: 2.4, volume: 1}
+  food-heads: {type: light, model: fx_moving_head, anchor: prog_foodcourt, count: 2, from: [-2.1, 0.5, -1], to: [2.1, 0.5, -1], pitch: -52, length: 14, width: 2.5, light: 0, color: orange}
+  food-sparks: {type: sparkular, anchor: prog_foodcourt, count: 2, from: [-2.8, 0, 1.2], to: [2.8, 0, 1.2], height: 2.4, volume: 1}
+  wheel-heads: {type: light, model: fx_moving_head, anchor: prog_ferriswheel, count: 2, from: [-2.1, 0.5, -1], to: [2.1, 0.5, -1], pitch: -52, length: 14, width: 2.5, light: 0, color: blue}
+  wheel-sparks: {type: sparkular, anchor: prog_ferriswheel, count: 2, from: [-2.8, 0, 1.2], to: [2.8, 0, 1.2], height: 2.4, volume: 1}
+  planet-heads: {type: light, model: fx_moving_head, anchor: prog_planets, count: 2, from: [-2.1, 0.5, -1], to: [2.1, 0.5, -1], pitch: -52, length: 14, width: 2.5, light: 0, color: red}
+  planet-sparks: {type: sparkular, anchor: prog_planets, count: 2, from: [-2.8, 0, 1.2], to: [2.8, 0, 1.2], height: 2.4, volume: 1}
+  central-sparks: {central-only: true, type: sparkular, anchor: central_front, count: 4, from: [-13, 0, -0.5], to: [13, 0, -0.5], height: 4, volume: 2}
+  central-ice: {central-only: true, type: co2, model: fx_co2_jet, anchor: central_front, count: 2, from: [-9, 0, -0.5], to: [9, 0, -0.5], height: 6, volume: 2}
+
+fixtures:
+  beach-paper: {type: confetti, anchor: prog_beach, offset: [0, 0.6, -1.2], pieces: 28, height: 6, spread: 6, tilt: 25, volume: 1.5}
+  chess-paper: {type: confetti, anchor: prog_chess, offset: [0, 0.6, -1.2], pieces: 28, height: 6, spread: 6, tilt: 25, volume: 1.5}
+  food-paper: {type: confetti, anchor: prog_foodcourt, offset: [0, 0.6, -1.2], pieces: 28, height: 6, spread: 6, tilt: 25, volume: 1.5}
+  wheel-paper: {type: confetti, anchor: prog_ferriswheel, offset: [0, 0.6, -1.2], pieces: 28, height: 6, spread: 6, tilt: 25, volume: 1.5}
+  planet-paper: {type: confetti, anchor: prog_planets, offset: [0, 0.6, -1.2], pieces: 28, height: 6, spread: 6, tilt: 25, volume: 1.5}
+  disco-paper: {type: confetti, anchor: prog_disco, offset: [0, 0.2, 1], pieces: 28, height: 5, spread: 6, tilt: 25, volume: 1}
+  central-paper: {central-only: true, type: confetti, anchor: central_front, offset: [0, 0, -1], pieces: 56, height: 10, spread: 9, tilt: 25, volume: 3}

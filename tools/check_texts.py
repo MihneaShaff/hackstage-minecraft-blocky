@@ -34,6 +34,7 @@ NAMES = [
     (r"\bnibiru(?:[._][\w*.<>-]+|-[a-z][\w.-]*)", "permissions, tags, model ids, jar, file and thread names"),
     (r"^\[nibiru\] |^nibiruCoreApiVersion", "generator log prefix and a Gradle property"),
     (r"(?:[\w.-]+/)+nibiru\b[\w./-]*", "paths"),
+    (r"\bfestival(?:\.yml\b|/\w+)|\bveg_palm_festival\b", "the content file of NibiruUI and model files"),
 ]
 NAMES = [(re.compile(p), why) for p, why in NAMES]
 # ... but not inside a message: a player must not read the name of a plugin.

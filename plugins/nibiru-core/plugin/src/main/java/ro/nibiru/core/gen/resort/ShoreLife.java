@@ -97,8 +97,14 @@ final class ShoreLife {
         }
     }
 
+    /** The west gate (Z -245) is seen from the pier: no palms on its axis. */
+    private boolean gateView(int u, int v) {
+        int x = s.x(u, v), z = s.z(u, v);
+        return x < -330 && z >= -258 && z <= -234;
+    }
+
     private void palm(int u, int v, int height, int tilt) {
-        if (!sand(u,v) || landing(u,v,6)) return;
+        if (!sand(u,v) || landing(u,v,6) || gateView(u,v)) return;
         // Trunks are drawn in world space so the cocoa retains its true facing.
         Trees.palm((x,y,z,b) -> {
             if (!Terrain.inside(x,z) && !Coast.plot(x,z)) world.set(x,y,z,b);

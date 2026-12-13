@@ -8,6 +8,7 @@ import ro.nibiru.core.gen.resort.food.FoodBoulevard;
 import ro.nibiru.core.gen.resort.shop.Shop;
 import ro.nibiru.core.gen.resort.brands.Brands;
 import ro.nibiru.core.gen.resort.skate.SkatePark;
+import ro.nibiru.core.gen.resort.zipline.ZiplineCorner;
 import ro.nibiru.core.gen.site.Mural;
 
 import java.util.List;
@@ -24,9 +25,9 @@ import java.util.logging.Level;
 public final class GenCommand {
 
     private static final Map<String, Supplier<Canvas>> GENERATORS = Map.of("mainstage", MainStage::build, "plaja", GenCommand::plaja,
-            "food", FoodBoulevard::build, "shop", Shop::build, "brands", Brands::build);
+            "food", FoodBoulevard::build, "shop", Shop::build, "brands", Brands::build, "zipline", ZiplineCorner::build);
     private static final Map<String, String> FILES = Map.of("mainstage", MainStage.NAME, "plaja", "nebuniru-plaja",
-            "food", "nebuniru-food", "shop", "nebuniru-shop", "brands", "nebuniru-brands");
+            "food", "nebuniru-food", "shop", "nebuniru-shop", "brands", "nebuniru-brands", "zipline", ZiplineCorner.NAME);
 
     /** Only the face of the "PLAJA, TE ROG!" beach sign (Landmarks), to repaint its letters in a world that has the old one. */
     private static Canvas plaja() {
