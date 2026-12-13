@@ -56,3 +56,8 @@ The companion site opens with a countdown and an aerial view of the bay. Visitor
 </p>
 
 The site sketches out four nights on two stages at the beach in Navodari, Constanta, from **9 to 12 July 2027**. Each night has its own planet and opening hours. The landing page also invites visitors to drive along the promenade, ride the Ferris wheel and find four planets. Those activities appear in the site copy. The gameplay footage follows the triangle hunt.
+
+## Files
+
+- [`Scene.rbxl`](Scene.rbxl): the Roblox place of the concept demo. Open it in Roblox Studio.
+- [`SitePlajaTeRog-2.zip`](SitePlajaTeRog-2.zip): the companion website and its code API. It holds the site (`index.html`, the map editor `harta.js`), the Cloudflare Worker that issues and checks the one-use codes (`api/`), and the two Roblox scripts that ask it for codes (`roblox/PlajaCodes.server.lua`, `roblox/PlajaCodeUI.client.lua`). Its own `README.md` explains setup. The Roblox key isn't in the files: it is set as a Cloudflare secret (`ROBLOX_KEY`) and a Roblox secret (`plaja_api_key`).

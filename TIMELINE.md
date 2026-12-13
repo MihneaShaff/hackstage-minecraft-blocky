@@ -6,6 +6,8 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 09:40 — Roblox place and website files on GitHub
+- The Roblox place (`Scene.rbxl`) and the companion website with its code API (`SitePlajaTeRog-2.zip`) are now in the [roblox folder](roblox/README.md#files), so the team can open them from the repository.
 ### 09:33 — Live: booths stop blinking, event bars sit under the top-left panel
 - **No more blinking models:** the five brand booths (eMagie, Bulbuc, Transilvampira, Ladita, OPA!) were rebuilt every second, so their 3D models vanished for a frame. Now they are built once and stay put.
 - **Bars under the panel:** the programme ("Next ..."), event countdowns, sponsored moments, your show and the Busculada timer now show top left, under NEBUNIRU / points / online, as lines in the same style with a small progress meter. Other plugins' bars stay in the centre.
