@@ -10,6 +10,8 @@ contact sheets with a 1.8 m figure and inventory grey behind the sprites.
 - **Player text.** Replaced the old event slogan on both sides of
   `nebuniru_entrance` with **BINE ATI VENIT**. The moving NEBUNIRU letters,
   192 × 24 welcome panel, flags and gate clearance are unchanged.
+- **Arcade.** `whack_cabinet` reads DA-I LA CAP! without the accent. Its
+  planet patch is drawn at 19 × 14 instead of shrinking the menu artwork.
 - **Density.** 820 faces on 13 models used rounded UV spans on inset boxes.
 - **Colour and surface.** 1,566 white texels in 11 models, plus 25 dense
   checker patterns in ten models over the bbkit single-pixel limit.
