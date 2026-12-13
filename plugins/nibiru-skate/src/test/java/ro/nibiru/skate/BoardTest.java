@@ -63,6 +63,46 @@ class BoardTest {
     }
 
     @Test
+    void oneClickIsOneKick() {
+        Board b = at(120, 209.5, -90);
+        b.kick();
+        var e = ride(b, .05, 20, (t, r) -> Controls.NONE);
+        assertEquals(Board.KICK, b.speed, .15, "after one click");
+        assertTrue(e.isEmpty(), "a kick is no trick: " + e);
+        ride(b, 1, 20, (t, r) -> Controls.NONE);
+        assertTrue(b.speed > 1.5, "rolls on: " + b.speed);
+    }
+
+    /** Twenty clicks a second change nothing but the push rhythm: never faster than W, never a trick, never a fall. */
+    @Test
+    void spamClickingCannotBreakPhysics() {
+        Board b = at(120, 209.5, -90), w = at(120, 209.5, -90);
+        double top = 0;
+        List<Board.Event> all = new ArrayList<>();
+        for (int i = 0; i < 50; i++) {
+            b.kick();
+            all.addAll(ride(b, .05, 20, (t, r) -> Controls.NONE));
+            top = Math.max(top, b.speed);
+        }
+        ride(w, 2.5, 20, (t, r) -> W);
+        assertTrue(top <= Board.PUSH_SPEED + 1e-9, "top " + top);
+        assertTrue(b.speed > 5, "clicking does push: " + b.speed + " (W gives " + w.speed + ")");
+        assertTrue(all.stream().noneMatch(x -> x.what() != Happening.BUMP), "" + all);
+    }
+
+    @Test
+    void clicksDoNothingInTheAirOrOnARamp() {
+        Board b = at(120, 209.5, -90);
+        ride(b, .1, 20, (t, r) -> SPACE);
+        ride(b, .1, 20, (t, r) -> Controls.NONE); // popped
+        assertEquals(Mode.AIR, b.mode);
+        double before = Math.hypot(b.vx, b.vz);
+        b.kick();
+        ride(b, .1, 20, (t, r) -> Controls.NONE);
+        assertEquals(before, Math.hypot(b.vx, b.vz), .2);
+    }
+
+    @Test
     void sameRideAtAnyTickRate() {
         double[][] end = new double[3][];
         double[] tps = {20, 10, 37};

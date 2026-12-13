@@ -6,6 +6,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:18 — Skatepark: any click pushes the board, and the controls are on screen (NibiruSkate 0.1.2)
+- While riding, a left or a right click gives a push, like W. Clicking very fast does not go faster than W and gives no points; a click never hits anything, breaks a block or opens a shop while riding.
+- A small panel on the right side of the screen shows the controls (push, turn, ollie, grind, get off, the 60 second run) while someone is on a board, and disappears when they step off. `/skate ui` hides it.
+- Tested on the test server as a normal visitor in adventure mode, with the same WorldGuard rules as the live server. Not on the live server yet: it needs the new jar, the new pack pictures and a restart.
+
 ### 06:50 — New server list text, icon and corner display on the way
 - The server list will show two lines: "NEBUNIRU » statiunea de pe plaja" and "Roata • Zipline • Skate • Mancare • Scena". It is written on the server and appears at the next restart, together with the new server icon.
 - In the works: the server icon (a pixel picture of the resort) and a display in the top-left corner with NEBUNIRU, your points and how many players are online.

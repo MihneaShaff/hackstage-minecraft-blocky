@@ -14,7 +14,7 @@ Client test of 0.1.1 on the test server (keys held by the test client). Every po
 
 ## For guests
 
-Walk into the skatepark and a board appears in your hotbar. Right-click with it and you are riding. While you ride the board is under your feet, so it leaves your hand; it comes back when you step off. The borrowed board (Orbita) is free
+Walk into the skatepark and a board appears in your hotbar. Right-click with it and you are riding. While you ride the board is under your feet, so it leaves your hand (a small mouse holds its place in the hotbar: any click pushes); it comes back when you step off. The borrowed board (Orbita) is free
 for everybody. When you leave the park the board goes back by itself.
 
 | Keys | On the ground | In the air |
@@ -27,6 +27,7 @@ for everybody. When you leave the park the board goes back by itself.
 | mouse | turning away from the direction of travel steers; looking back does not | look around |
 | `SHIFT` | step off | step off |
 | `F5` | see yourself on the board | |
+| left or right click | a kick: up to 2.2 m/s more on the flat, one every 0.28 s, never faster than `W` | kept for 0.2 s, so a click just before landing counts |
 
 - **Out of a ramp** you fall back into it. Keep `W` pressed and you go up onto the deck instead.
 - **Grind:** land on a rail, a ledge or the edge of the pool, moving along it. The board sets itself: 50-50, 5-0 (`S` held), Nosegrind
@@ -45,6 +46,27 @@ Click Bogdan or his counter, or type `/skate`. Seven boards, a helmet and pads, 
 stays yours and shows in `/inventar`. Helmet: you get up faster after a fall (0.85 s instead of 1.3 s). Pads: you survive harder landings.
 Boards only change the look.
 
+### Controls panel
+
+![The controls panel at GUI scale 2](img/skate/panel-gui2.jpg)
+![The controls panel at GUI scale 3](img/skate/panel-gui3.jpg)
+
+While you are on a board, the right side of the screen shows the controls: push (`W` or a click), carve, ollie, grind, step off and
+the 60 second run. It goes away when you step off. `/skate ui` hides it for good (and brings it back).
+
+- It is the game's own sidebar, so it keeps its place and size at every GUI scale and window size: away from the HUD in the top
+  left corner, the points bar at the top and the trick line above the hotbar.
+- The rider gets a scoreboard of their own for the ride and their old one back afterwards; the teams of the main scoreboard are
+  copied, so name tags look the same. If another plugin already shows a sidebar to that player, it stays and the panel is skipped.
+- The key pictures are the font `nibiru:skate_keys` (`resourcepack/assets/nibiru/font/skate_keys.json`, drawn by
+  `plugins/nibiru-skate/tools/make_keys.py`). Without the pack they show as squares; the words still read.
+
+### Clicks while riding
+
+A click is a kick and nothing else: no hit, no block, no shop and no other plugin's menu, in any game mode and under WorldGuard.
+While riding, the board's place in the hotbar holds an item that is invisible in the hand (`nibiru:skate/push`, a mouse in the
+hotbar), because the game only tells the server about a right click into the air when something is in the hand.
+
 ## For organizers
 
 `plugins/NibiruCore/modules/skate/config.yml`, then `/nebuniru modules reload skate`:
@@ -61,7 +83,7 @@ Boards only change the look.
 | `prices.*` | 40 to 200 | shop prices |
 | `npcs` | `true` | the skaters that ride by themselves |
 
-Records are in `records.yml` next to it (14 days kept). Commands for players: `/skate`, `/skate placa`, `/skate cursa`.
+Records are in `records.yml` next to it (14 days kept). Commands for players: `/skate`, `/skate placa`, `/skate cursa`, `/skate ui`.
 Telemetry: `skate.ride`, `skate.run`, `skate.buy`, `skate.points`.
 
 ## NPC skaters
@@ -92,7 +114,8 @@ grabs. They exist only while somebody is within 36 blocks of the park.
 ## Install
 
 1. NibiruCore with the skatepark generator; the `skate_*` models in `plugins/BetterModel/models/`; `/nebuniru gen skate paste`.
-2. `resourcepack/assets/nibiru` (folders `items/skate`, `models/item/skate`, `textures/item/skate`) into the pack base.
+2. `resourcepack/assets/nibiru` (folders `items/skate`, `models/item/skate`, `textures/item/skate`, `textures/font/skate` and the file
+   `font/skate_keys.json`) into the pack base.
 3. `NibiruSkate-<version>.jar` into `plugins/`, restart, `/nebuniru pack build` (the plugin adds its four body models by itself), then serve
    the new pack as usual.
 4. NibiruUI built after `art/cards/skate_*.png` were added, so the shop shows the boards.

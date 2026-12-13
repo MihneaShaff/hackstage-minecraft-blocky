@@ -2,6 +2,7 @@ package ro.nibiru.skate;
 
 import com.mojang.brigadier.Command;
 import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.Bukkit;
@@ -58,6 +59,7 @@ final class SkateModule implements NibiruModule, Listener {
     private final Park park = Park.load();
     private final Shop shop = new Shop(this);
     private final Map<UUID, Ride> rides = new HashMap<>();
+    private final Panel controls = new Panel();
     private final Set<UUID> guests = new HashSet<>();
     private NibiruCoreApi api;
     private YamlConfiguration config;
@@ -107,7 +109,8 @@ final class SkateModule implements NibiruModule, Listener {
                 .executes(c -> run(c.getSource().getSender(), shop::open))
                 .then(Commands.literal("placa").executes(c -> run(c.getSource().getSender(), this::mountHere)))
                 .then(Commands.literal("cursa").executes(c -> run(c.getSource().getSender(), this::startRun)))
-                .then(Commands.literal("magazin").executes(c -> run(c.getSource().getSender(), shop::open)));
+                .then(Commands.literal("magazin").executes(c -> run(c.getSource().getSender(), shop::open)))
+                .then(Commands.literal("ui").executes(c -> run(c.getSource().getSender(), this::togglePanel)));
     }
 
     private static int run(org.bukkit.command.CommandSender who, java.util.function.Consumer<Player> what) {
@@ -223,6 +226,15 @@ final class SkateModule implements NibiruModule, Listener {
         mount(p, x, z, l.getYaw());
     }
 
+    /** {@code /skate ui}: the controls panel on or off, remembered. */
+    void togglePanel(Player p) {
+        boolean on = !store.getBoolean(p.getUniqueId(), "panel", true);
+        store.set(p.getUniqueId(), "panel", on);
+        if (on && rides.containsKey(p.getUniqueId())) controls.show(p);
+        if (!on) controls.hide(p);
+        p.sendMessage(Texts.chat(on ? "Panoul cu controale apare cand esti pe placa." : "Panoul cu controale e ascuns. <gray>/skate ui</gray> il aduce inapoi."));
+    }
+
     void startRun(Player p) {
         double[] s = park.point(startMarker());
         if (rides.containsKey(p.getUniqueId())) finish(rides.get(p.getUniqueId()));
@@ -242,10 +254,11 @@ final class SkateModule implements NibiruModule, Listener {
             return;
         }
         // The board is under the feet now. A held item would float next to the figure: the player is invisible, their hand is not.
-        gear.take(p);
+        gear.ride(p);
         emptyHand(p);
         Ride ride = new Ride(this, p, Ride.board(park, x, z, yaw), world, skinFor(p, gear.wears(p.getUniqueId(), Gear.Item.PADS)));
         rides.put(p.getUniqueId(), ride);
+        if (store.getBoolean(p.getUniqueId(), "panel", true)) controls.show(p);
         ride.keys(p.getCurrentInput());
         api.telemetry().track("skate.ride", p.getUniqueId(), Map.of("board", gear.board(p.getUniqueId()).key()));
         if (store.increment(p.getUniqueId(), "rides", 1) <= 2) {
@@ -254,9 +267,10 @@ final class SkateModule implements NibiruModule, Listener {
         }
     }
 
-    private static void emptyHand(Player p) {
+    /** Nothing may show in the hand while riding: the push item draws nothing there, anything else would float. */
+    private void emptyHand(Player p) {
         var inv = p.getInventory();
-        if (inv.getItemInMainHand().isEmpty()) return;
+        if (inv.getItemInMainHand().isEmpty() || gear.isBoard(inv.getItemInMainHand())) return;
         for (int i = 0; i < 9; i++)
             if (inv.getItem(i) == null || inv.getItem(i).isEmpty()) {
                 inv.setHeldItemSlot(i);
@@ -267,7 +281,9 @@ final class SkateModule implements NibiruModule, Listener {
     void finish(Ride ride) {
         rides.remove(ride.player.getUniqueId());
         if (!ride.ending) ride.end();
+        controls.hide(ride.player);
         if (ride.player.isOnline() && inPark(ride.player) && ride.player.getGameMode() != GameMode.SPECTATOR) gear.give(ride.player);
+        else gear.take(ride.player);
         if (ride.player.isOnline()) pay(ride.player, 1);
     }
 
@@ -448,8 +464,54 @@ final class SkateModule implements NibiruModule, Listener {
         if (ride != null) ride.keys(e.getInput());
     }
 
+    // A click while riding is a kick and nothing else: no hit, no block, no shop, no menu of another plugin.
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onSwing(PlayerArmSwingEvent e) {
+        Ride ride = rides.get(e.getPlayer().getUniqueId());
+        if (ride != null) ride.board.kick();
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onRiderClick(PlayerInteractEvent e) {
+        Ride ride = rides.get(e.getPlayer().getUniqueId());
+        if (ride == null) return;
+        e.setUseInteractedBlock(org.bukkit.event.Event.Result.DENY);
+        e.setUseItemInHand(org.bukkit.event.Event.Result.DENY);
+        if (e.getAction().isRightClick()) ride.board.kick();
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onRiderTouch(PlayerInteractEntityEvent e) {
+        Ride ride = rides.get(e.getPlayer().getUniqueId());
+        if (ride == null) return;
+        e.setCancelled(true);
+        ride.board.kick();
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onRiderTouchAt(org.bukkit.event.player.PlayerInteractAtEntityEvent e) {
+        if (rides.containsKey(e.getPlayer().getUniqueId())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onRiderHit(PrePlayerAttackEntityEvent e) {
+        if (rides.containsKey(e.getPlayer().getUniqueId())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onRiderDig(org.bukkit.event.block.BlockDamageEvent e) {
+        if (rides.containsKey(e.getPlayer().getUniqueId())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    void onRiderBreak(org.bukkit.event.block.BlockBreakEvent e) {
+        if (rides.containsKey(e.getPlayer().getUniqueId())) e.setCancelled(true);
+    }
+
     @EventHandler
     void onUse(PlayerInteractEvent e) {
+        if (rides.containsKey(e.getPlayer().getUniqueId())) return;
         if (e.getHand() != EquipmentSlot.HAND || !e.getAction().isRightClick() || !gear.isBoard(e.getItem())) return;
         e.setCancelled(true);
         if (!rides.containsKey(e.getPlayer().getUniqueId())) mountHere(e.getPlayer());
@@ -457,6 +519,7 @@ final class SkateModule implements NibiruModule, Listener {
 
     @EventHandler
     void onClick(PlayerInteractEntityEvent e) {
+        if (rides.containsKey(e.getPlayer().getUniqueId())) return;
         if (e.getHand() != EquipmentSlot.HAND || crew == null || !crew.isCounter(e.getRightClicked())) return;
         e.setCancelled(true);
         shop.open(e.getPlayer());
@@ -464,6 +527,7 @@ final class SkateModule implements NibiruModule, Listener {
 
     @EventHandler
     void onHit(PrePlayerAttackEntityEvent e) {
+        if (rides.containsKey(e.getPlayer().getUniqueId())) return;
         if (crew == null || !crew.isCounter(e.getAttacked())) return;
         e.setCancelled(true);
         shop.open(e.getPlayer());
@@ -488,6 +552,7 @@ final class SkateModule implements NibiruModule, Listener {
         guests.remove(id);
         images.remove(id);
         slim.remove(id);
+        controls.forget(e.getPlayer());
     }
 
     @EventHandler
