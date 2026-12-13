@@ -1,9 +1,12 @@
-# Texts of the built-in screens. Edit plugins/NibiruCore/modules/ui/lang/ro.yml, then /nibiru ui reload.
+# Texts of the built-in screens. Edit plugins/NibiruCore/modules/ui/lang/ro.yml, then /nebuniru ui reload.
+file-version: 3
 back: Inapoi
 close: Inchide
 map.title: Harta
 map.here: "<white>Esti langa <yellow><place></yellow></white>"
 map.tip: "<gray>Alege un loc de mai jos ↓</gray>"
+warp.title: Destinatii
+warp.tip: "<gray>Alege un loc si ajungi imediat acolo. Locurile din aceeasi rama sunt unul langa altul.</gray>"
 place.go: Du-ma acolo
 place.next: "<gray>Urmeaza aici:</gray> <white><title></white> <gray>la <time></gray>"
 place.live: "<red><b>LIVE</b></red> <white><title></white> <gray>pana la <time></gray>"
@@ -14,7 +17,7 @@ programme.tip: "<gray>Apasa pe un eveniment pentru detalii si memento.</gray>"
 programme.sooner: "in <left>"
 programme.tomorrow: maine
 programme.live: LIVE
-show.when: "<white><start> – <end></white> <gray>la</gray> <yellow><place></yellow>"
+show.when: "<white><start> - <end></white> <gray>la</gray> <yellow><place></yellow>"
 show.remind: Anunta-ma
 show.unremind: Nu ma mai anunta
 show.starts: "<gray>Incepe in</gray> <white><left></white>"
@@ -59,6 +62,7 @@ backstage.earlier: "-5 minute"
 backstage.reset: Inapoi la program
 backstage.changed: "<gold>Modificat fata de program</gold>"
 error.travel: "<red>Nu te pot duce acolo acum.</red>"
+error.unbuilt: "<yellow>Locul asta inca se construieste.</yellow> <white>Mai incearca.</white>"
 error.gone: "<red>Nu mai exista. Incearca din nou din meniu.</red>"
 canvas.keys: "<#b68cff><white><key:key.sneak></white> = inapoi</#b68cff>"
 canvas.stamps: stampile

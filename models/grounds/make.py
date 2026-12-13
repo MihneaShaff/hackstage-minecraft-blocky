@@ -18,6 +18,8 @@ groups = {'food': [], 'brands': [], 'sports': []}
 
 
 def save(m, group):
+    if group == 'food':
+        m.mask_seams()
     assert not m.save(HERE/(m.name+'.bbmodel'))
     path = HERE/'preview'/(m.name+'.png')
     m.render(path, yaw=23, pitch=12, size=384, background='#26203f', player=False)

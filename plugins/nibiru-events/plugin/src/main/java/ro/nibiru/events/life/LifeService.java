@@ -228,7 +228,7 @@ public final class LifeService implements Listener {
     /** Reuse intro recovery (including SHIFT, logout and crash handling) for the lounge simulator. */
     public void simulator(Player player, Location seat) {
         var intro = new LifeSpec.Intro(true, LifeSpec.Repeat.ALWAYS, "<aqua>HYPE VR</aqua>",
-                "Zbor peste festival", List.of(new LifeSpec.Line(3, "Tine-te bine!")),
+                "Zbor peste statiune", List.of(new LifeSpec.Line(3, "Tine-te bine!")),
                 List.of(new LifeSpec.CameraKey(0, new double[]{0, 10, 0}, new double[]{-6, 9, 15}),
                         new LifeSpec.CameraKey(2, new double[]{-6, 12, 8}, new double[]{-14, 8, 22}),
                         new LifeSpec.CameraKey(4, new double[]{-18, 15, 23}, new double[]{-32, 1, 36}),
@@ -773,7 +773,8 @@ public final class LifeService implements Listener {
 
     private void maybeIntro(Player player, LifeSpec.Area area) {
         LifeSpec.Intro intro = area.intro();
-        if (player.isInsideVehicle() || !introsEnabled || !intro.enabled() || optOut.contains(player.getUniqueId()) || intros.isRunning(player)) {
+        // Somebody on their way to their own show has no time for the welcome camera of the zone around the stage.
+        if (ro.nibiru.events.stage.AccessZones.guest(player) || player.isInsideVehicle() || !introsEnabled || !intro.enabled() || optOut.contains(player.getUniqueId()) || intros.isRunning(player)) {
             return;
         }
         if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {
@@ -861,6 +862,12 @@ public final class LifeService implements Listener {
                 }
             }
         }
+    }
+
+    /** True for an NPC of this area: for whoever does more with a click than the talk line. */
+    public boolean is(Entity npc, String areaId) {
+        Live state = live.get(areaId);
+        return state != null && npc instanceof Mannequin m && state.npcs.containsValue(m);
     }
 
     // ------------------------------------------------------------------ info (commands)

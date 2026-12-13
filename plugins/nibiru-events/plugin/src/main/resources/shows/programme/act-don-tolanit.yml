@@ -1,0 +1,18 @@
+# Targets named act-* are parts of the rig of whatever stage the act is on today (docs/PROGRAMME.md).
+id: act-don-tolanit
+name: "Lasa-ma intins"
+music: {track: act-don-tolanit, at: 0s}
+cues:
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: "#8fa8ff"}
+  - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -14, to-yaw: 14, period: 16b, duration: 32b, color: "#8fa8ff"}
+  - {beat: verse 5, type: fixture, target: act-heads, action: color, color: "#ffb3c7"}
+  - {beat: hook, type: fixture, target: act-wash, action: "on", color: "#ffb3c7"}
+  - {beat: hook, type: fixture, target: act-sparks, action: fountain, duration: 4b, height: 1.6}
+  - {beat: hook, type: fixture, target: act-heads, action: sweep, from-yaw: -22, to-yaw: 22, period: 8b, duration: 16b, color: "#ffb347"}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: blue}
+  - {beat: break, type: fixture, target: act-wash, action: color, color: blue}
+  - {beat: hook2, type: fixture, target: act-heads, action: sweep, from-yaw: -22, to-yaw: 22, period: 8b, duration: 32b, color: "#ffb347"}
+  - {beat: hook2, type: fixture, target: act-sparks, action: fountain, duration: 4b, height: 1.6}
+  - {beat: hook2 3, type: fixture, target: act-paper, action: burst, colors: ["#f5f1ea", "#8fa8ff"], pieces: 20}
+  - {beat: hook2 5, type: fixture, target: act-heads, action: color, color: "#ffb3c7"}
+  - {beat: hook2 7, type: fixture, target: act-heads, action: color, color: "#8fa8ff"}

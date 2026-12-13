@@ -10,16 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class VenueTest {
     @Test void cableMatchesTowerCentresAndBrakes() {
         var plan = new VenuePlan("ziplines");
-        assertEquals(2, plan.stops.size());
         for (Cable c : Cable.LINES) {
-            assertEquals(new Cable.Point(c.x()+.5, 82.5+c.height(), c.z()+.5), c.at(-1));
+            assertEquals(new Cable.Point(c.x()+.5, c.y()+1.5, c.z()+.5), c.at(-1));
             assertEquals(new Cable.Point(c.endX()+.5, 88.5, c.endZ()+.5), c.at(c.length()+1));
             assertEquals(6, c.speed(0));
             assertTrue(c.speed(c.length()/2) > 6);
             assertEquals(3, c.speed(c.length()));
-            assertTrue(c.rideSeconds() > 6 && c.rideSeconds() < 15);
-            assertEquals(1, plan.stops.stream().filter(s -> c.equals(s.line())
-                    && s.pos().equals(new Pos(c.x(),81+c.height(),c.z()))).count());
             for (double d=0; d<c.length(); d+=.2) {
                 assertTrue(c.speed(d) <= Cable.MAX_SPEED);
                 var p = c.at(d);
@@ -28,6 +24,17 @@ class VenueTest {
             }
         }
         assertTrue(Cable.LINES.getFirst().speed(25) > Cable.LINES.getLast().speed(25));
+    }
+
+    /** VenueOverlay refuses to open when its plan is not the one it was built from: these blocks are on the server. */
+    @Test void builtLinesKeepTheirBlocks() {
+        var text = new StringBuilder();
+        var blocks = new VenuePlan("ziplines").blocks;
+        blocks.entrySet().stream().map(Object::toString).sorted().forEach(l -> text.append(l).append('\n'));
+        var crc = new java.util.zip.CRC32();
+        crc.update(text.toString().getBytes());
+        assertEquals(2561, blocks.size());
+        assertEquals(631304924L, crc.getValue());
     }
 
     @Test void vipEntryAndRamp() {

@@ -12,7 +12,7 @@ import ro.nibiru.events.util.Text;
 
 final class BackstageGate {
     private static boolean allowed(Player player) {
-        return AccessZones.crew(player) || player.hasPermission("nibiru.events.artist");
+        return AccessZones.admitted(player) || player.hasPermission("nibiru.events.artist");
     }
 
     // Keep the bars closed. Admit only the player who presented their pass.

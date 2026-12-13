@@ -67,6 +67,7 @@ final class WorldCommands {
                 .then(Commands.argument("brand", StringArgumentType.word())
                         .suggests(suggest(() -> {
                             List<String> keys = new java.util.ArrayList<>(brandKeys());
+                            plugin.moments().brands().stream().filter(b -> plugin.activations().forBrand(b).isEmpty()).forEach(keys::add);
                             keys.add("all");
                             return keys;
                         }))
@@ -518,7 +519,10 @@ final class WorldCommands {
         String brand = StringArgumentType.getString(ctx, "brand").toLowerCase(java.util.Locale.ROOT);
         List<String> brands;
         if (brand.equals("all")) {
-            brands = plugin.activations().all().stream().map(Activation::brand).distinct().toList();
+            brands = java.util.stream.Stream.concat(plugin.activations().all().stream().map(Activation::brand), plugin.moments().brands().stream())
+                    .distinct().toList();
+        } else if (plugin.moments().brands().contains(brand)) {
+            brands = List.of(brand);
         } else {
             Optional<Activation> a = plugin.activations().forBrand(brand);
             if (a.isEmpty()) {

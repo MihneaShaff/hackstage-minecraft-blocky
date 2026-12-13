@@ -59,22 +59,20 @@ for dx,dy in [(-23,5),(-17,-13),(-4,-21),(15,-16),(22,-2),(14,14),(-12,15)]:
 for i,img in enumerate([sky,sky.transpose(Image.Transpose.FLIP_LEFT_RIGHT)]):
     m.material('coast'+str(i),img.convert('RGBA'))
 
-# Hand-pixelled Romanian marquee. The comma has a clear gap under the S.
-font = dict(O='6999996',R='e99eaa9',A='699f999',Ș='788611e',U='9999996',
-            L='888888f',F='f88e888',E='f88e88f',S='788611e',T='f222222',
-            I='7222227',V='9999966')
+# Hand-pixelled welcome on both approaches.
+font = dict(B='e99e99e', I='f66666f', N='9ddbb99', E='f88e88f',
+            A='699f999', T='f666666', V='9999966')
 sign = Image.new('RGBA',(192,24),color('ink'))
 p = ImageDraw.Draw(sign)
 p.rectangle((0,0,191,23),outline=color('berry'))
-for i,ch in enumerate('ORAȘUL FESTIVAL'):
+welcome = 'BINE ATI VENIT'
+for i,ch in enumerate(welcome):
     if ch==' ': continue
-    x=8+i*12
+    x=(sign.width-12*len(welcome)+4)//2+i*12
     for y,row in enumerate(font[ch]):
         for j in range(4):
             if int(row,16)&(8>>j):
-                p.rectangle((x+2*j,4+2*y,x+2*j+1,5+2*y),color('sun' if i<6 else 'snow'))
-    if ch=='Ș':
-        p.line((x+4,19,x+4,20,x+3,21),color('sun'),2)
+                p.rectangle((x+2*j,5+2*y,x+2*j+1,6+2*y),color('sun' if i<4 else 'snow'))
 marquee=panel('marquee',sign)
 # The bulbs, side diamonds and speaker cones are all painted in place.
 trim=texture('neon',colors['pink'],350,4)
@@ -246,6 +244,7 @@ for bone in m.bones.values():
         if lo[1]<176:
             assert bone is root and not any(cube['rotation'])
             assert lo[0]>=152 or hi[0]<=-152
+m.mask_seams()
 assert not m.lint()
 m.save(HERE/'nebuniru_entrance.bbmodel')
 for name,yaw,pitch,t in [('front',0,0,0),('back',180,4,0),('angle',35,11,0),

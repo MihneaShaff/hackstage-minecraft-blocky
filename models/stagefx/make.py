@@ -38,7 +38,9 @@ def paint(w, h, style, face):
             elif bottom == 1:
                 shade = 1
             if style == "boot" and left > 1 and min(y, bottom) > 1:
-                shade -= (x+y) % 2
+                # Stagger pairs of tread marks. Leave a strip of rubber
+                # between rows so distant bases do not shimmer.
+                shade -= int(y % 3 == 2 and (x + 2*(y//3)) % 5 < 2)
             color = p[shade]
             if style in ("pipe", "tank", "frost", "tube") and not (up or down):
                 shade = (0 if left == 0 or bottom == 0 else 1 if left == 1 else
@@ -50,7 +52,8 @@ def paint(w, h, style, face):
                 if style == "vent":
                     color = p[(0, 1, 3)[(y-2) % 3]]
                 else:
-                    color = p[0 if (x+y) % 2 == 0 else 2]
+                    # Two-pixel perforations in offset rows.
+                    color = p[0 if y % 2 == 0 and (x+y) % 4 < 2 else 2]
             if style == "hazard" and not (up or down) and bottom and y:
                 color = (AMBER[3 if y == 1 else 2] if (x+y) % 6 < 3 else p[1])
             if style in glow:

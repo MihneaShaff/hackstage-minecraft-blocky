@@ -41,6 +41,9 @@ for name in cycle:
                 v = 5 + min(u, w-1-u)//3
                 draw.line((u, v, u, v+1), white[2])
                 draw.point((u, v+2), tones[1])
+            # The cabin floor already paints this last row on both sides.
+            draw.rectangle((0, h-1, w-1, h-1), fill=(0, 0, 0, 0))
+            draw.line((0, h-2, w-1, h-2), tones[0])
         else:
             draw.rectangle((15, 3, 21, 9), gold[0])
             draw.rectangle((16, 3, 20, 8), gold[3])
