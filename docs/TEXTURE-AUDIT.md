@@ -43,3 +43,9 @@ Applied that shared painter to `stage_deck`, `stage_dj_booth`,
 `stage_line_array` and `stage_sub_stack`. Nine large swatches fall below
 the noise limit. The line array shares its grille with the subs. Its
 original fractional lift was preserved using the repaint option.
+
+`stage_backline`, `stage_call`, `stage_decks` and `stage_road` now sample
+their exact inset dimensions. This removes the other 780 UV mismatches.
+Use `models/stage2/wings.py` for these four. The legacy Java fallback
+rounds the spans again. `stage_delay` also gets the lighter tread on its
+ballast plate, clearing two noisy swatches.
