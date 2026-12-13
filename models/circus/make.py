@@ -83,7 +83,7 @@ def targets():
     box(b, {"up": mat, "down": mat}, 0, -1, 0, 96, 1, 96)
     for s in BOTH:
         for x, z in [(s*46, 0), (0, s*46)]:
-            box(b, "plum", x, -6, z, 7, 6, 7)
+            box(b, "plum", x, -6, z, 7, 7, 7)
             box(b, "glow", x, -8, z, 5, 2, 5)
     pack.add(m, "mesh top centre", pitch=59)
 
@@ -100,8 +100,8 @@ def hammer():
             box(b, "glow" if i < 5 else "lamp", 6*s, 16+9*i, -1, 4, 2, 2)
     box(b, "metal", 0, 8, -2, 3, 78, 4)
     puck = child(b, "puck", (0, 11, -4))
-    box(puck, "pink", 0, 8, -5, 11, 6, 7)
-    box(puck, "lamp", 0, 10, -9, 8, 2, 1)
+    box(puck, "pink", 0, 8.25, -5, 11, 6, 7)
+    box(puck, "lamp", 0, 10.25, -9, 8, 2, 1)
     box(b, "gold", 0, 92, -1, 8, 3, 16)
     bell = child(b, "bell", (0, 92, -6))
     box(bell, "gold", 0, 82, -6, 11, 10, 10)
@@ -111,7 +111,7 @@ def hammer():
     box(mallet, "sea", 0, 12, -14, 13, 8, 8)
     for s in BOTH:
         box(mallet, "cyan", s*7.5, 11, -14, 2, 10, 10)
-    for level, height in enumerate([24, 45, 66], 1):
+    for level, height in enumerate([24, 45, 65.75], 1):
         hit = m.animation("hit_" + str(level), 1.6, "once")
         hit.rotate(mallet, {0: ZERO, .3: (-65, 0, 0), .45: ZERO, 1.6: ZERO})
         hit.move(puck, {0: ZERO, .45: ZERO, .75: (0, height, 0), 1.3: ZERO,
@@ -124,7 +124,8 @@ def hammer():
 
 def trapeze():
     m, b = circus("trapeze")
-    box(b, "gold", 0, -4, 0, 34, 5, 5)
+    box(b, "gold", 0, -4, 0, 34, 4, 5)
+    box(b, "metal", 0, 0, 0, 4, 16, 4)
     swing = child(b, "swing", ZERO)
     for s in BOTH:
         box(swing, "milk", 13*s, -90, 0, 2, 88, 2)
@@ -138,9 +139,9 @@ def trapeze():
     for s in BOTH:
         box(swing, "tan", 9*s, -81, 0, 4, 14, 4, (0, 0, -33*s))
         box(swing, "plum", 3*s, -89, -9, 5, 5, 14, (12, 0, 0))
-        box(swing, "gold", 3*s, -86, -17, 5, 7, 5)
+        box(swing, "gold", 3*s, -86, -17, 6, 7, 5)
     idle(swing, 4, (27, 0, 0))
-    pack.add(m, "roof hanger")
+    pack.add(m, "swing pivot, 1 m below roof")
 
 
 def seal():
@@ -153,7 +154,7 @@ def seal():
     box(b, "sea", 0, 28, -6, 17, 12, 14)
     eyes(b, 0, 34, -13, 5)
     for s in BOTH:
-        box(b, "milk", 3*s, 30, -15, 6, 5, 4)
+        box(b, "milk", 3*s, 30, -15.25, 6, 5, 4)
         box(b, "cyan", 10*s, 12, -6, 5, 5, 14, (12, 0, 20*s))
         box(b, "sea", 4*s, 12, 13, 6, 4, 11, (-22.5, 20*s, 0))
     box(b, "ink", 0, 34, -17, 5, 4, 4)
@@ -175,7 +176,7 @@ def bear():
         d.line((10, 1, 10, 18), COLORS["pink"], 2)
     mat = art(m, "tire", 20, 20, tire)
     box(wheel, {"north": mat, "south": mat}, 0, 0, 0, 20, 20, 4)
-    box(b, "metal", 0, 9, 3, 3, 15, 2)
+    box(b, "metal", 0, 9, 3, 3, 15, 3)
     box(b, "plum", 0, 22, 0, 15, 3, 8)
     rider = child(b, "rider", (0, 25, 0))
     box(rider, "candy", 0, 25, 0, 16, 14, 11)
@@ -189,7 +190,7 @@ def bear():
         box(rider, "tan", s*10, 54, -3, 3, 3, 1)
         box(rider, "fur", s*14, 33, 0, 14, 5, 6, (0, 0, s*12))
         box(rider, "fur", s*9, 15, 0, 6, 13, 7)
-        box(rider, "red", s*10, 12, -3, 8, 5, 12)
+        box(rider, "red", s*10, 12, -3, 9, 5, 12)
     box(rider, "plum", 0, 56, 0, 14, 2, 13)
     box(rider, "pink", 0, 58, 0, 9, 6, 9)
     idle(rider, 2.4, (0, 0, 9))
@@ -229,7 +230,7 @@ def furniture():
             box(b, "red", s*12, 20, t*8, 2, 18, 2)
         box(b, "candy", 6*s, 20, -3, 8, 9, 8)
         for i, j in [(-2, 0), (2, 1), (0, 3)]:
-            box(b, "lamp" if j == 1 else "milk", 6*s+i, 28+j, -3+j, 4, 4, 4)
+            box(b, "lamp" if j == 1 else "milk", 6*s+i, 29+j, -3+j, 4, 4, 4)
     box(b, "candy", 0, 38, 0, 34, 6, 24)
     box(b, "gold", 0, 44, 0, 32, 2, 22)
     for x in range(-14, 15, 7):

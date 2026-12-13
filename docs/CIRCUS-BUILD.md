@@ -19,3 +19,15 @@ Run `python3 models/circus/make.py` and `python3 models/circus/layout.py` from t
 `hammer.player` faces the pad at `hammer.spot`. Select one of `hit_1`, `hit_2`, `hit_3` on `circus_hammer` from the strength result. Each lasts 1.6 s. The mallet hits at 0.45 s and the puck peaks at 0.75 s. Only level 3 moves the bell. Sync the chime there. Allow the reset before another swing.
 
 Offline checks cover model lint, previews and roof clearance for the centre route. In client check seat and eye offsets, aim signs, lane limits, hoop and net visibility from both sides, hammer cues and both returns through the south door.
+
+## Quiet beaches
+
+[24 props and previews](../models/decor/README.md) · [60 placements](../layouts/decor.json)
+
+Load these after [the coast](COAST.md). Use the same dummy placement rules, with no hitboxes or interactions. The gull, flag on the castle, telescope and treasure lid have an `idle` loop. The per-placement `note` explains the choice of spot for editors. Leave it out of player text. The empty points and boxes are intentional.
+
+Run `python3 models/decor/make.py`, then `python3 models/decor/layout.py`. The latter samples the models including animation, converts their footprints to ShoreLife strand coordinates and checks the sand pockets against generated fixtures and the landing lane. Recheck the assumptions if Coast or ShoreLife changes.
+
+- All six stretches are outside the original site, the district plots and the audience areas. The props face the walk from both sides, except telescopes looking out to sea. The old eastern seafront stays untouched.
+- Coast distance is at most 35 here. The minimum shore width is 39 and all eastern placements beyond X 243 are south of the blend. The sand surface is at Y 79 throughout the selected pockets. They avoid the ridge interval or use explicit dune breaks. Model bases stand at Y 80.
+- The check excludes boardwalks, lamp rows, palm trunks, bars, lifeguard stairs, piers, towel clusters and X 200–214 at Z 373–414. It assumes the generated coast. Check any later hand builds on the world copy before enabling the props.

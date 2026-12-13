@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from bbkit import Model, ramp, texture
+from bbkit import Model, ramp
 
 COLORS = dict(ink="#2a1548", sea="#126598", cyan="#43e0ff", teal="#18bba7",
               gold="#f5b014", red="#eb3658", orange="#ff8a3d", pink="#ff5fb0",

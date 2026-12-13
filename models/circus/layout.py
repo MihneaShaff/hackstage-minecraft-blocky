@@ -42,7 +42,7 @@ for i in range(101):
 place("hammer", -246.5, 80, 140.5, 90)
 point("hammer.spot", -247.375, 80.75, 140.5, -90)
 point("hammer.player", -249, 80, 140.5, -90)
-place("trapeze", -251.5, 94, 132.5, 0)
+place("trapeze", -251.5, 93, 132.5, 0)
 place("stand", -253.5, 80, 143.5, 0)
 place("seal", -269.5, 80, 128.5, -65)
 place("bear", -249.5, 80, 124.5, 40)
@@ -65,7 +65,7 @@ for i in range(16):
     if i in (2, 6, 10, 14):
         place("spot", cx+16.5*sin(a), 80, cz-16.5*cos(a), yaw if yaw <= 180 else yaw-360)
     if i % 2 == 0:
-        place("bunting", cx+20.75*sin(a), 86, cz-20.75*cos(a), yaw if yaw <= 180 else yaw-360)
+        place("bunting", cx+20.375*sin(a), 86, cz-20.375*cos(a), yaw if yaw <= 180 else yaw-360)
 
 layout = dict(models=models, points=points, boxes={
     "play": [-277, 80, 113, -238, 97, 152],
