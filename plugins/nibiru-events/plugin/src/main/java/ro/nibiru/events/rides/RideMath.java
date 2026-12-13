@@ -81,35 +81,8 @@ final class RideMath {
 
     // ------------------------------------------------------------------ Ferris wheel
 
-    /** The Ferris wheel advances one gondola per step: it dwells (boarding) and then moves. */
-    record Wheel(int gondolas, double dwell, double move) {
-        double period() {
-            return dwell + move;
-        }
-
-        /** Seconds for a full turn. */
-        double turn() {
-            return gondolas * period();
-        }
-
-        /** Steps done {@code t} seconds after it started (fractional while moving). */
-        double steps(double t) {
-            if (t <= 0) return 0;
-            long step = (long) Math.floor(t / period());
-            double phase = t - step * period();
-            return step + (phase < dwell ? 0 : smooth((phase - dwell) / move));
-        }
-
-        boolean dwelling(double t) {
-            double phase = Math.max(0, t) % period();
-            return phase < dwell;
-        }
-
-        /** Seconds until the next dwell starts (0 while dwelling). */
-        double untilDwell(double t) {
-            return dwelling(t) ? 0 : period() - Math.max(0, t) % period();
-        }
-
+    /** Positions on the Ferris wheel. A step is one gondola. {@link WheelCycle} says how many steps it has turned. */
+    record Wheel(int gondolas) {
         /** Angle (rad) of a gondola after {@code steps}: gondola {@code steps mod n} is at the bottom (3pi/2). */
         double angle(int gondola, double steps) {
             return 1.5 * Math.PI + 2 * Math.PI * (gondola - steps) / gondolas;

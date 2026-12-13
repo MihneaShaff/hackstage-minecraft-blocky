@@ -10,6 +10,8 @@ import java.util.Arrays;
  */
 final class Search {
 
+    /** In sixteenths: higher than a carpet or a path block. */
+    private static final int LOW_STEP = 5;
     private static final int REVERSE_LIMIT = 40_000;
     private static final float DIAGONAL = 1.41421f;
 
@@ -163,6 +165,11 @@ final class Search {
     private final int[] flatCell = new int[4];
     private final Grid.Part[] flatPart = new Grid.Part[4];
 
+    /** A bench, a kerb, a slab: no jump, but people walk around it when they can. */
+    static float lowStep(int up) {
+        return Math.abs(up) >= LOW_STEP && Math.abs(up) <= Grid.STEP ? 1.2f : 0;
+    }
+
     private void expand(int node) {
         int slot = node >> 13, cell = node & 8191;
         Grid.Part p = grid.parts[slot];
@@ -185,15 +192,16 @@ final class Search {
                 int up = b.height[i] - ha;
                 if (gentle && rough(a, cell, b, i, dir)) continue;
                 float cost = (a.cost[cell] + b.cost[i]) / 2;
-                if (up > Grid.STEP) cost += (b.flags[i] & 1 << (dir + 2 & 3)) != 0 ? 0.2f : 1;
+                if (up > Grid.STEP) cost += (b.flags[i] & 1 << (dir + 2 & 3)) != 0 ? 0.2f : 2;
                 else if (up < -JUMPABLE) cost += 2.5f;
                 else if (up < -Grid.STEP) cost += (a.flags[cell] & 1 << dir) != 0 ? 0.2f : 0.5f;
+                else cost += lowStep(up);
                 if (b.door(i)) cost += 1.5f;
                 if (Grid.flat(up, 0)) {
                     flatCell[dir] = i;
                     flatPart[dir] = q;
                     around++;
-                } else if (Math.abs(up) <= Grid.JUMP && cost < 2.5f) around++;
+                } else if (Math.abs(up) <= Grid.JUMP && cost < 3.5f) around++;
                 nextNode[n] = q.index << 13 | i;
                 nextX[n] = tx;
                 nextZ[n] = tz;
@@ -217,7 +225,7 @@ final class Search {
                     nextNode[n] = q.index << 13 | i;
                     nextX[n] = tx;
                     nextZ[n] = tz;
-                    nextCost[n++] = DIAGONAL * (a.cost[cell] + b.cost[i]) / 2;
+                    nextCost[n++] = DIAGONAL * (a.cost[cell] + b.cost[i]) / 2 + lowStep(b.height[i] - ha);
                 }
             }
         }

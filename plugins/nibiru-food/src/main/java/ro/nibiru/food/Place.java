@@ -25,7 +25,7 @@ import org.bukkit.inventory.ItemStack;
  */
 final class Place {
 
-    enum What { KIOSK, STAND, PASS, TABLE, SEAT }
+    enum What { KIOSK, STAND, TABLE, SEAT }
 
     /** Something a player can click. */
     record Hit(What what, Layout.Table table, int seat) {}
@@ -221,7 +221,6 @@ final class Place {
             var stand = m.thing(site.locators(), "food_numbers");
             hit(stand.up(site.locators().y() - stand.y()), 1.1f, 2, new Hit(What.STAND, null, 0));
         }
-        // No click box over the pass: the staff hand the tray over (FoodModule), or a click on the counter block.
         board = sign(site.screen() != null ? site.screen() : site.pass().up(2.5), "", site.screen() != null ? 1 : .8f, site.screen() == null);
         boardText = "";
         for (Order o : orders) if (o.table != null) locator(o);
@@ -954,7 +953,6 @@ final class Place {
         }
         for (var k : site.kiosks()) if (m.thing(k, "food_kiosk").flat(x, z) < .75 && y >= k.y() - .1 && y < k.y() + 2.5) return new Hit(What.KIOSK, null, 0);
         if (site.locators() != null && m.thing(site.locators(), "food_numbers").flat(x, z) < .75 && Math.abs(site.locators().y() - y) < 2) return new Hit(What.STAND, null, 0);
-        if (site.pass().flat(x, z) < 1.1 && Math.abs(site.pass().y() - y) < 2) return new Hit(What.PASS, null, 0);
         return null;
     }
 

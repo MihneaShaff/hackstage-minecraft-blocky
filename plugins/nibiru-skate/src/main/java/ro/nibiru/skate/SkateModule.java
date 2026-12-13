@@ -241,6 +241,9 @@ final class SkateModule implements NibiruModule, Listener {
             p.sendMessage(Texts.chat("Pista e plina acum. Mai incearca peste un minut."));
             return;
         }
+        // The board is under the feet now. A held item would float next to the figure: the player is invisible, their hand is not.
+        gear.take(p);
+        emptyHand(p);
         Ride ride = new Ride(this, p, Ride.board(park, x, z, yaw), world, skinFor(p, gear.wears(p.getUniqueId(), Gear.Item.PADS)));
         rides.put(p.getUniqueId(), ride);
         ride.keys(p.getCurrentInput());
@@ -251,9 +254,20 @@ final class SkateModule implements NibiruModule, Listener {
         }
     }
 
+    private static void emptyHand(Player p) {
+        var inv = p.getInventory();
+        if (inv.getItemInMainHand().isEmpty()) return;
+        for (int i = 0; i < 9; i++)
+            if (inv.getItem(i) == null || inv.getItem(i).isEmpty()) {
+                inv.setHeldItemSlot(i);
+                return;
+            }
+    }
+
     void finish(Ride ride) {
         rides.remove(ride.player.getUniqueId());
         if (!ride.ending) ride.end();
+        if (ride.player.isOnline() && inPark(ride.player) && ride.player.getGameMode() != GameMode.SPECTATOR) gear.give(ride.player);
         if (ride.player.isOnline()) pay(ride.player, 1);
     }
 

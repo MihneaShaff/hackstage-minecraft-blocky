@@ -503,6 +503,7 @@ areas:
     name: "Santier pe nisip"
     at: [229.5, 80, -317.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       doru: {skin: kid_1, model: wide, offset: [1, 0, 0], look-at: [0, 0.5, -5],
         name: "Doru Santier", show-name: true, item: "minecraft:wooden_shovel",
@@ -521,6 +522,7 @@ areas:
     name: "Terasa de la roata"
     at: [-165.5, 80, -300.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       vera: {skin: parent_2, model: slim, offset: [2, 0, 0], look-at: [-1, 1.6, 0],
         name: "Vera Vacanta", show-name: true, item: "minecraft:honey_bottle",
@@ -539,6 +541,7 @@ areas:
     name: "Postul de salvare"
     at: [-366.5, 84, -262.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       fluier: {skin: lifeguard_1, model: wide, offset: [0, 0, -1], look-at: [9, 0, 0],
         name: "Sandu Fluier", show-name: true, item: "minecraft:iron_nugget",
@@ -557,6 +560,7 @@ areas:
     name: "La capatul pontonului"
     at: [-432.5, 80, -228.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       nea: {skin: parent_1, model: wide, offset: [0, 0, -2], look-at: [5, 0, -2],
         name: "Nea Fir Intins", show-name: true, item: "minecraft:fishing_rod",
@@ -575,6 +579,7 @@ areas:
     name: "Radio de la bar"
     at: [-321.5, 80, 252.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       dj: {skin: dj_1, model: slim, offset: [0, 0, 0], look-at: [-3, 1.6, -5],
         name: "DJ Sambure", show-name: true, item: "minecraft:music_disc_cat", head: "minecraft:paper@nibiru:cosmetic/headphones_red",
@@ -593,6 +598,7 @@ areas:
     name: "Porumb pe plaja"
     at: [-122.5, 80, 264.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       nelu: {skin: waiter_1, model: wide, offset: [1, 0, -5], look-at: [1, 1.6, -7],
         name: "Nelu Stiulete", show-name: true, item: "minecraft:wheat", offhand: "minecraft:bucket",
@@ -611,6 +617,7 @@ areas:
     name: "La umbrele"
     at: [-25.5, 80, 405.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       titi: {skin: parent_1, model: wide, offset: [1, 0, 0], look-at: [-1, 1.6, 0],
         pose: seated, name: "Titi Bronz", show-name: true, item: "minecraft:glass_bottle",
@@ -629,6 +636,7 @@ areas:
     name: "Barul cu citrice"
     at: [16.5, 80, 388.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       bibi: {skin: teen_4, model: slim, offset: [3, 0, 0], look-at: [0, 1.6, 0],
         name: "Bibi cu Gheata", show-name: true, item: "minecraft:honey_bottle",
@@ -647,6 +655,7 @@ areas:
     name: "La felia de portocala"
     at: [252.5, 80, 349.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       dj: {skin: dj_1, model: slim, offset: [0, 0, 0], look-at: [5, 1.6, -3],
         name: "DJ Felie", show-name: true, item: "minecraft:music_disc_chirp", head: "minecraft:paper@nibiru:cosmetic/headphones_red",
@@ -665,6 +674,7 @@ areas:
     name: "Poza pe ponton"
     at: [184.5, 80, -374.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       mimi: {skin: artist_2, model: slim, offset: [2, 0, 0], look-at: [-1, 1.6, 0],
         name: "Mimi Cadru", show-name: true, item: "minecraft:spyglass",
@@ -685,6 +695,7 @@ areas:
     name: "Inainte de pranz"
     at: [-35.5, 80, 296.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       gica: {skin: teen_1, model: wide, offset: [1, 0, 1], look-at: [-1, 1.6, 1],
         name: "Gica Ghiorait", show-name: true, item: "minecraft:bread",
@@ -703,6 +714,7 @@ areas:
     name: "Cronica de langa fantana"
     at: [3.5, 80, 310.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       radu: {skin: artist_1, model: wide, offset: [1, 0, 0], look-at: [-1, 1.6, 1],
         name: "Radu Papila", show-name: true, item: "minecraft:writable_book",
@@ -721,6 +733,7 @@ areas:
     name: "La umbra felinarelor"
     at: [84.5, 80, 312.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       tavi: {skin: waiter_1, model: wide, offset: [0, 0, 0], look-at: [-2, 1.6, 0],
         name: "Tavi la Pachet", show-name: true, item: "minecraft:bundle",
@@ -739,6 +752,7 @@ areas:
     name: "In fata vitrinei"
     at: [128.5, 80, 243.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       iris: {skin: teen_4, model: slim, offset: [1, 0, 0], look-at: [-2, 1.6, 0],
         name: "Iris Tinuta Zilei", show-name: true, item: "minecraft:gray_stained_glass_pane",
@@ -757,6 +771,7 @@ areas:
     name: "Pe langa Bulbuc"
     at: [132.5, 80, 327.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       pufi: {skin: bulbuc, model: slim, offset: [1, 0, 0], look-at: [-1, 1.6, 0],
         name: "Pufi de la Bulbuc", show-name: true, item: "minecraft:honey_bottle",
@@ -775,6 +790,7 @@ areas:
     name: "Langa eMagie"
     at: [166.5, 80, 326.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       dan: {skin: emagie, model: wide, offset: [1, 0, 0], look-at: [-1, 1.6, 0],
         name: "Dan Ambalaj", show-name: true, item: "minecraft:barrel",
@@ -793,6 +809,7 @@ areas:
     name: "Intre Ladita si OPA!"
     at: [204.5, 80, 328.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       nina: {skin: ladita, model: slim, offset: [1, 0, 0], look-at: [-1, 1.6, 0],
         name: "Nina din Livada", show-name: true, item: "minecraft:apple",
@@ -811,6 +828,7 @@ areas:
     name: "Tribuna din est"
     at: [176.5, 82, 186.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       dinu: {skin: teen_3, model: wide, offset: [0, 0, -1], look-at: [14, 0, 6],
         name: "Dinu Nota Zece", show-name: true, item: "minecraft:paper",
@@ -829,6 +847,7 @@ areas:
     name: "Galeria de langa rampa"
     at: [178.5, 83, 203.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       ion: {skin: coach_1, model: wide, offset: [0, 0, -1], look-at: [14, 0, 6],
         name: "Ion Cronometru", show-name: true, item: "minecraft:clock",
@@ -847,6 +866,7 @@ areas:
     name: "La baza tirolienei"
     at: [214.5, 80, 250.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       vali: {skin: parent_1, model: wide, offset: [0, 0, 0], look-at: [-2, 1.6, 1],
         name: "Vali Viteazul", show-name: true, item: "minecraft:feather",
@@ -868,6 +888,7 @@ areas:
     name: "Sub cupola circului"
     at: [-250.5, 80, 132.5, 0]
     view-distance: 36
+    trigger: {radius: 14}
     npcs:
       teo: {skin: kid_1, model: wide, offset: [0, 0, -1], look-at: [0, 1.6, 1],
         name: "Teo Trapez", show-name: true, item: "minecraft:cookie",
@@ -941,14 +962,6 @@ food-row:
 # Move one in the game with /ne life place <operator> <npc>; check the spots with /ne life check.
 operators:
   # ---------------------------------------------------------------- Lunapark rides (RidesService, rides.yml)
-  op-wheel:
-    center: ride_wheel
-    view-distance: 40
-    npcs:
-      attendant: {skin: staff_1, model: wide, item: "minecraft:paper", offset: [2, 0, -5], look-at: [0, 1.6, -9],
-                  name: "<#ffd05a>Nea Mircea Roata</#ffd05a>", show-name: true,
-                  start: "Urca! Ne vedem dupa o tura.", closed: "Roata se odihneste. Revino mai tarziu!",
-                  talk: ["De sus se vede toata statiunea!", "O tura tine un minut si jumatate.", "Cabinele nu se leagana. Prea tare.", "Tine-te de bara si zambeste!"]}
   op-carousel:
     center: ride_carousel
     view-distance: 40

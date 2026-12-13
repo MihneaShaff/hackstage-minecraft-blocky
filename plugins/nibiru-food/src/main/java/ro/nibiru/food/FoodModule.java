@@ -504,7 +504,7 @@ public final class FoodModule implements NibiruModule, Listener {
                 yield head + "<gray>se gateste <#7dff9a>" + "|".repeat(done) + "</#7dff9a><dark_gray>" + "|".repeat(10 - done) + "</dark_gray> "
                         + (int) Math.ceil(o.readyAt - now) + " s</gray>" + (put.isEmpty() ? "" : " <dark_gray>-</dark_gray> " + put);
             }
-            case READY -> o.table == null ? head + "<#7dff9a>gata!</#7dff9a> " + put + " <gray>sau ia tava de la tejghea</gray>"
+            case READY -> o.table == null ? head + "<#7dff9a>gata!</#7dff9a> " + put + " <gray>sau cere tava unui ospatar</gray>"
                     : head + "<#7dff9a>gata!</#7dff9a> <gray>un coleg o aduce imediat</gray>";
             case SERVING -> head + "<#7dff9a>vine spre masa ta</#7dff9a>";
             case SERVED -> o.eaten < o.lines.size() && place.sits(p) && items.dish(p.getInventory().getItemInMainHand()) == null
@@ -539,7 +539,7 @@ public final class FoodModule implements NibiruModule, Listener {
             if (other.guest(clicked.getUniqueId(), seconds())) return;
             if (other.staff(clicked.getUniqueId(), seconds())) {
                 var open = open(e.getPlayer().getUniqueId());   // a tray that waits can be had from anybody behind the counter
-                if (open != null && open.place == other) click(e.getPlayer(), other, new Place.Hit(Place.What.PASS, null, 0));
+                if (open != null && open.place == other) click(e.getPlayer(), other, new Place.Hit(Place.What.STAND, null, 0));   // take-away or the number, as at the stand
                 return;
             }
         }
@@ -589,7 +589,7 @@ public final class FoodModule implements NibiruModule, Listener {
                 if (open != null) hint(p, place.r, "has_order", "n", open.order.number, "at", open.place.r.name());
                 else orderMenu.open(p, place, p.getLocation());
             }
-            case STAND, PASS -> {
+            case STAND -> {
                 if (o == null || place.takeAway(o, p)) return;
                 if (o.locator == Order.Locator.STAND) place.giveLocator(o, p);
             }

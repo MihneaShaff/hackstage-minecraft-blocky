@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 /** Operator NPCs: the NPCs that do an action when clicked (docs/ZONE-LIFE.md, "Operators"). */
 class OperatorTest {
     /** Every operator area a system registers a duty for in code. */
-    private static final List<String> REGISTERED = List.of("op-wheel", "op-carousel", "op-drop", "op-bumper", "op-coaster",
+    private static final List<String> REGISTERED = List.of("op-carousel", "op-drop", "op-bumper", "op-coaster",
             "op-swing", "op-rink", "op-zip-beach", "op-zip-west", "op-zip-east", "op-fair-balloons", "op-fair-striker",
             "op-sports-football", "op-sports-basketball", "op-chess", "op-hypeplay");
 

@@ -108,6 +108,9 @@ assert {"brands", "circus", "decor", "food", "shop", "skate", "zipline"} <= LAYO
 for zone, area in areas.items():
     cast = area["npcs"]
     assert re.fullmatch("[a-z0-9-]+", zone) and not wrong(area.get("name", "")), zone
+    if zone in life["areas"]:  # LifeSpec never starts an area without a radius or a zone
+        trigger = area.get("trigger") or {}
+        assert trigger.get("radius", 0) > 0 or trigger.get("zone"), zone + " has no trigger"
     for key, npc in cast.items():
         who = f"{zone}/{key}"
         assert re.fullmatch("[a-z0-9-]+", key) and npc["show-name"] and npc["name"], who

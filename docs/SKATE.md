@@ -3,11 +3,18 @@
 Plugin `plugins/nibiru-skate` (module `skate` of NibiruCore). The park itself, its models and the measured surface are described in
 [SKATEPARK-BUILD.md](SKATEPARK-BUILD.md). What players see is in Romanian.
 
+| | |
+|---|---|
+| ![The board shop at Bogdan's counter](img/skate/shop.jpg) | ![Riding, with an NPC skater on the quarter pipe](img/skate/riding.jpg) |
+| ![A 50-50 on the flat rail: combo, multiplier and balance bar](img/skate/grind.jpg) | ![The start of the 60 second run on the mega ramp](img/skate/run-start.jpg) |
+
+Client test of 0.1.1 on the test server (keys held by the test client). Every pose, drawn without a game:
+
 ![Every pose of a rider, seen from both sides](img/skate/poses.png)
 
 ## For guests
 
-Walk into the skatepark and a board appears in your hotbar. Right-click with it and you are riding. The borrowed board (Orbita) is free
+Walk into the skatepark and a board appears in your hotbar. Right-click with it and you are riding. While you ride the board is under your feet, so it leaves your hand; it comes back when you step off. The borrowed board (Orbita) is free
 for everybody. When you leave the park the board goes back by itself.
 
 | Keys | On the ground | In the air |
@@ -91,6 +98,18 @@ grabs. They exist only while somebody is within 36 blocks of the park.
 4. NibiruUI built after `art/cards/skate_*.png` were added, so the shop shows the boards.
 
 Until the blocks are there, the plugin refuses to start a ride and says the park is still being built.
+
+## Tested in the game (0.1.1, 2026-12-13)
+
+On the test server with a 26.4 client whose keys were held by a script: right-click mounts; W pushes to 32 km/h and drops into the
+pool; A carves and the camera follows; SPACE held and let go gives an Ollie; an ollie onto the flat rail gives Ollie + 50-50 with the
+balance bar; hitting a curb fast is a fall ("Ai intrat in bordura!", the combo is lost) and the board is back at the last flat spot a
+second later; `/skate cursa` puts you on the start marker, the clock starts when you roll off and stops after 60 s; the day's record
+board updates and the record bonus is paid; SHIFT leaves and the board is back in the hotbar; clicking Bogdan opens the shop with all
+boards, helmet and pads. 0.1.1 fixed the one thing that looked wrong: the held board floated next to the rider.
+
+Rolling back down a ramp the camera keeps looking the way you went up (you ride fakie). Turn the mouse to look ahead; looking back
+towards the direction of travel never steers.
 
 ## Tests
 

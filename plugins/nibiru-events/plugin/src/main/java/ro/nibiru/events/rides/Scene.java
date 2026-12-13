@@ -14,17 +14,33 @@ import ro.nibiru.events.util.Props;
 final class Scene {
     /** One model at one place. Only real changes reach the clients, which glide over two ticks like the seats do. */
     final class Piece {
-        private final String model;
+        private final String model, bone;
         private RideModels.Body body;
         private Location at;
         private Pose pose;
         private ItemDisplay display;
+        private boolean shown = true;
 
-        private Piece(String model, Location at, Pose pose) {
+        private Piece(String model, String bone, Location at, Pose pose) {
             this.model = model;
+            this.bone = bone;
             this.at = clean(at);
             this.pose = pose;
-            body = models.body(model);
+            load();
+        }
+
+        private void load() {
+            var found = bone == null ? models.body(model) : models.body(model, bone);
+            // A part turns about its own pivot, which is where its display stands.
+            if (found != null) body = bone == null ? found
+                    : new RideModels.Body(found.item(), new org.joml.Vector3f(), found.scale());
+        }
+
+        /** Hides or shows a part (lamps). */
+        void show(boolean show) {
+            if (shown == show) return;
+            shown = show;
+            if (display != null && display.isValid()) display.setItemStack(show ? body.item() : null);
         }
 
         void move(Location to, Pose turned) {
@@ -44,7 +60,7 @@ final class Scene {
             if (body == null || display != null && display.isValid() || !Props.loaded(at)) return;
             display = at.getWorld().spawn(at, ItemDisplay.class, d -> {
                 Props.tag(d, Seat.TAG);
-                d.setItemStack(body.item());
+                d.setItemStack(shown ? body.item() : null);
                 d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
                 d.setTeleportDuration(2);
                 d.setInterpolationDuration(2);
@@ -69,7 +85,12 @@ final class Scene {
     }
 
     Piece add(String model, Location at, Pose pose) {
-        var piece = new Piece(model, at, pose);
+        return add(model, null, at, pose);
+    }
+
+    /** One moving part of a model; {@code at} is where its pivot is. */
+    Piece add(String model, String bone, Location at, Pose pose) {
+        var piece = new Piece(model, bone, at, pose);
         pieces.add(piece);
         piece.keep();
         return piece;
@@ -83,12 +104,10 @@ final class Scene {
     /** New items after BetterModel reloaded its models. A model that disappeared keeps its last body. */
     void refresh() {
         for (Piece piece : pieces) {
-            var body = models.body(piece.model);
-            if (body == null) continue;
-            piece.body = body;
-            if (piece.display == null) continue;
-            piece.display.setItemStack(body.item());
-            piece.display.setTransformation(piece.pose.transformation(body.pivot(), body.scale()));
+            piece.load();
+            if (piece.body == null || piece.display == null) continue;
+            piece.display.setItemStack(piece.shown ? piece.body.item() : null);
+            piece.display.setTransformation(piece.pose.transformation(piece.body.pivot(), piece.body.scale()));
         }
     }
 

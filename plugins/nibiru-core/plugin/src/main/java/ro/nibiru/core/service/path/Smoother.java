@@ -39,7 +39,8 @@ final class Smoother {
             pz[0] = sz;
         }
         for (int i = 1; i < n; i++) {
-            walked[i] = walked[i - 1] + Math.hypot(px[i] - px[i - 1], pz[i] - pz[i - 1]) * (cost(i - 1) + cost(i)) / 2;
+            walked[i] = walked[i - 1] + Math.hypot(px[i] - px[i - 1], pz[i] - pz[i - 1]) * (cost(i - 1) + cost(i)) / 2
+                    + Search.lowStep(path.height(i) - path.height(i - 1));
         }
     }
 
@@ -84,6 +85,7 @@ final class Smoother {
             int cell = cellAt(x, z, height);
             if (cell < 0) return false;
             WalkChunk c = grid.part((int) Math.floor(x), (int) Math.floor(z)).chunk;
+            cost += Search.lowStep(c.height[cell] - height);
             height = c.height[cell];
             if (s > 0) cost += c.cost[cell] * length / steps;
             if (cost > allowed || !clear(x, z, height, room)) return false;
@@ -115,8 +117,11 @@ final class Smoother {
             int cell = cellAt(x, z, height);
             int next = cell < 0 ? height : grid.part((int) Math.floor(x), (int) Math.floor(z)).chunk.height[cell];
             if (next != height) {
-                add(px[i] + dx * (s - 1) / steps, height, pz[i] + dz * (s - 1) / steps);
-                add(x, next, z);
+                // A slab goes straight up before its edge and straight down behind it; a carpet is a slope.
+                double px0 = px[i] + dx * (s - 1) / steps, pz0 = pz[i] + dz * (s - 1) / steps;
+                boolean up = next - height > 2, down = height - next > 2;
+                add(down ? x : px0, height, down ? z : pz0);
+                add(up ? px0 : x, next, up ? pz0 : z);
                 height = next;
             }
         }
