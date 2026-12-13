@@ -34,7 +34,7 @@ permissions:
     default: op
   nibiru.wp.manage:
     description: Create and delete shared waypoints.
-    default: true
+    default: op
   nibiru.admin:
     description: Reload config and re-place the anchor.
     default: op

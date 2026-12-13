@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 06:37 — The resort is open to everyone, and protected
+- **No whitelist any more.** Anyone can join on the public address. The server list now says "NEBUNIRU statiune". For a short name, add an SRV record: [how](docs/PUBLIC-SERVER.md#dns-srv-record).
+- **Nothing can be broken.** Players arrive in adventure mode, and WorldGuard covers the whole map: no breaking or placing blocks, no damage, no PvP, no monsters, no fire or explosions. Trying to build shows "Asta e decor: in statiune nu se strica si nu se construieste." NPCs, rides, the skate board and all clicks still work; this was checked as a normal player on the test server first.
+- The pack and the prize wheel site are also reachable from outside, so new players get the models and menus.
+- Also on the server: the skate board no longer floats next to you while you ride (NibiruSkate 0.1.1), and only the team can change shared waypoints.
+
 ### 06:23 — The player journey in NEBUNIRU
 - Updated the [pitch](README.md) to show how an eMagie delivery earns points for a performance at Arena A. Booth 039 identifies our team’s location at Hackstage.
 - Kept the Blocky name visible in the [AI transcripts](chat-history/) and masked internal hostnames in the project history.

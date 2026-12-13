@@ -115,6 +115,7 @@ Follow the build through the [timeline](TIMELINE.md) and two AI conversations. T
 - **Plan of the current big update (land, interfaces, who writes what):** [docs/RESORT-PLAN.md](docs/RESORT-PLAN.md)
 - **Words players see, the checker and `/ne texts fix`:** [docs/TEXTS.md](docs/TEXTS.md)
 - **Server state and deploy log:** [docs/SERVER.md](docs/SERVER.md)
+- **Public server and protection (no whitelist, public address, SRV record, WorldGuard flags):** [docs/PUBLIC-SERVER.md](docs/PUBLIC-SERVER.md)
 - **Core API for modules:** [docs/CORE-API.md](docs/CORE-API.md)
 - **Full-screen menus for any module:** [docs/MENUS.md](docs/MENUS.md)
 - **Path finder** (walkable routes for couriers, waiters and guides): [docs/PATHFINDER.md](docs/PATHFINDER.md)
