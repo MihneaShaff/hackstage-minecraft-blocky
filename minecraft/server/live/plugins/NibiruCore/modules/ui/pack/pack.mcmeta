@@ -1,0 +1,11 @@
+{
+  "overlays": {
+    "entries": [
+      {
+        "directory": "overlay_26_3",
+        "min_format": 97,
+        "max_format": 98
+      }
+    ]
+  }
+}

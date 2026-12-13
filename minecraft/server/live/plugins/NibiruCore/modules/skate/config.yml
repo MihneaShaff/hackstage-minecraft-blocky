@@ -1,0 +1,31 @@
+# Skateparkul NEBUNIRU. Dupa o schimbare: /nebuniru modules reload skate
+world: world
+# Camera se intoarce odata cu placa atunci cand virezi cu A si D.
+camera-follow: true
+# Cati jucatori se pot da in acelasi timp.
+max-riders: 16
+
+points:
+  # Cat scor de trucuri aduce un punct si cate puncte se pot castiga pe zi din trucuri.
+  score-per-point: 1500
+  daily: 40
+  # O data pe zi, pentru un record nou al zilei (combo sau cursa).
+  record-bonus: 10
+
+run:
+  seconds: 60
+  # Scor pentru fiecare semn cu sageti atins in timpul cursei.
+  marker-score: 500
+
+prices:
+  tide: 60
+  bolt: 80
+  kiss: 80
+  check: 100
+  bloom: 120
+  viper: 150
+  nova: 200
+  helmet: 40
+  pads: 60
+
+npcs: true

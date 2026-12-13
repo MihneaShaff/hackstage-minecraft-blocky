@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "NEBUNIRU in Minecraft",
+    "min_format": 69,
+    "max_format": 999
+  },
+  "overlays": {
+    "entries": [
+      {"directory": "nibiru_fx_glow_97", "min_format": 97, "max_format": 97},
+      {"directory": "nibiru_fx_glow_104", "min_format": 104, "max_format": 104}
+    ]
+  }
+}

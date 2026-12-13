@@ -1,0 +1,214 @@
+# Presentation tour. Play: /ne cinematic play presentation   (record with F1: see docs/CINEMATIC.md)
+# Format: docs/CINEMATIC.md. Only anchors from zones.yml, never coordinates.
+# Offsets are [right, up, forward] in the anchor's frame. Stage anchors face the audience (north),
+# so "forward" from stage_front goes into the crowd. Re-aim a shot with /ne cinematic here.
+#
+# Every text is drawn in front of the camera (black bars, framed boxes, titles), not in the HUD:
+# press F1 while recording and the boss bars, points and hotbar disappear while these stay.
+# Build the overlays first: /ne sports|food|ziplines|vip|central build.
+id: presentation
+name: "Prezentare"
+camera: entity      # entity = smooth (spectate an invisible camera); player = fallback (teleport the viewer)
+smoothing: 2        # client-side glide between ticks, in ticks
+bpm: 128            # dancers' tempo when no show with music is running
+stop-shows: true
+skippable: true     # SHIFT stops the cinematic
+show-points: false  # no "+points" popups in the video
+
+shots:
+  # 1. Aerial opening over the site, looking toward Arena A.
+  - id: deschidere
+    duration: 12s
+    chapter: "<white>01</white>  <gray>Bun venit</gray>"
+    orbit: {anchor: crowd_center, radius: 120, height: 75, from-angle: -40, to-angle: 15, look-at: crowd_center, look-offset: [0, 0, -30]}
+    text:
+      - {at: 1.2s, title: "<gradient:#ff4fd8:#7a5cff><b>Statiunea, in Minecraft</b></gradient>", subtitle: "<white>Reconstruit bloc cu bloc. Deschis tot anul.</white>", fade-in: 1s, stay: 4s, fade-out: 1s}
+      - {at: 7.2s, lower: "<white>O statiune intreaga, online:</white> <gray>concerte, jocuri, branduri si comunitate, in acelasi loc.</gray>", for: 4.5s}
+    actions:
+      - {at: 0s, time: 12800}
+      - {at: 0s, weather: clear}
+      - {at: 0.3s, sound: minecraft:block.beacon.activate, volume: 0.6}
+
+  # 2. Main stage approach: the show starts, a crowd dances, the host warms them up.
+  - id: scena
+    duration: 14s
+    chapter: "<white>02</white>  <gray>Main Stage</gray>"
+    camera:
+      - {anchor: crowd_center, offset: [-10, 6, 18], look-at: stage_center, look-offset: [0, 6, 0]}
+      - {anchor: crowd_center, offset: [-12, 12, -14], look-at: stage_center, look-offset: [0, 6, 0]}
+      - {anchor: stage_front, offset: [-6, 5, 26], look-at: stage_center, look-offset: [0, 5, 0]}
+    text:
+      - {at: 1.5s, lower: "<white>Main Stage</white><newline><gray>Concerte live, cu public si efecte reale de scena.</gray>", for: 5s}
+      - {at: 8s, lower: "<white>Show complet</white><newline><gray>Lasere, flacari, CO2 si lumini, sincronizate pe muzica.</gray>", for: 5.5s}
+    actions:
+      - {at: 0s, show: mega-demo}
+      - at: 0s
+        crowd: {anchor: stage_front, offset: [-14, -5, 15], count: 18, layout: grid, rows: 4, spacing: 1.7, face: stage_center, keep: 3, seed: 11}
+      - at: 0s
+        crowd: {anchor: stage_front, offset: [14, -5, 15], count: 18, layout: grid, rows: 4, spacing: 1.7, face: stage_center, keep: 3, seed: 23}
+      - at: 0s
+        host:
+          anchor: stage_front
+          offset: [0, 0, -3]
+          skin: dj_1
+          name: "<#ff4fd8>Hype MC</#ff4fd8>"
+          walk: 7
+          pace: 9s
+          every: 3.5s
+          keep: 3
+          lines: ["Sunteti gata?", "Faceti zgomot!", "Unde sunt cei din spate?", "Inca o data, mai tare!"]
+
+  # 3. Orbit in front of the stage. The build, then the drop at 17s.
+  - id: drop
+    duration: 20s
+    orbit: {anchor: stage_front, radius: 34, height: 10, from-angle: -60, to-angle: 60, look-at: stage_center, look-offset: [0, 5, 0]}
+    text:
+      - {at: 2s, lower: "<white>Pe ceas, pentru tot publicul</white><newline><gray>Show-urile ruleaza pe server, la fel pentru fiecare spectator.</gray>", for: 6s}
+      - {at: 9s, lower: "<white>Scris pe beat</white><newline><gray>Fiecare efect e asezat pe muzica, ca intr-un DAW.</gray>", for: 6s}
+      - {at: 16.9s, title: "<gradient:#43e0ff:#ff4fd8><b>DROP</b></gradient>", subtitle: "", fade-in: 0.1s, stay: 1.2s, fade-out: 0.5s}
+    actions:
+      - {at: 17s, drop: "Sus mainile!"}
+      - {at: 17s, fixture: co2, action: blast}
+
+  # 4. FOH and runway, from the desk to the stage.
+  - id: foh-runway
+    duration: 12s
+    chapter: "<white>03</white>  <gray>FOH si runway</gray>"
+    camera:
+      - {anchor: foh, offset: [7, 6, 8], look-at: foh, look-offset: [0, 1, -3]}
+      - {anchor: runway_b, offset: [5, 3, 4], look-at: runway_b, look-offset: [0, 1, -6]}
+      - {anchor: runway, offset: [4.5, 2.5, 6], look-at: stage_center, look-offset: [0, 4, 0]}
+    text:
+      - {at: 1s, lower: "<white>FOH</white><newline><gray>Regia de sunet si lumini, in mijlocul publicului.</gray>", for: 5s}
+      - {at: 6.5s, lower: "<white>Runway</white><newline><gray>Artistul coboara printre fani.</gray>", for: 5s}
+    actions:
+      - {at: 1.5s, drop: "Faceti zgomot!"}
+      - {at: 11.8s, show-stop: all}
+
+  # 5. Brand corner: Bulbuc Cola (fictional parody brand, brands.yml).
+  - id: brand-bulbuc
+    duration: 10s
+    chapter: "<white>04</white>  <gray>Experiente de brand</gray>"
+    camera:
+      - {anchor: brand_bulbuc, offset: [-6, 3.5, 10], look-at: brand_bulbuc, look-offset: [0, 1.5, -2]}
+      - {anchor: brand_bulbuc, offset: [6, 2.5, 7], look-at: brand_bulbuc, look-offset: [0, 1.5, -2]}
+    text:
+      - {at: 1.4s, title: "<#24dbbe><b>Experiente de brand</b></#24dbbe>", subtitle: "<white>Fiecare brand are jocul lui</white>", stay: 3s}
+      - {at: 5s, lower: "<white>Bulbuc</white><newline><gray>Prinzi sticlele de pe banda in 40 de secunde.</gray>", for: 4.5s}
+    actions:
+      - {at: 0s, time: 6000}
+      - {at: 1.4s, sound: minecraft:ui.toast.in}
+      - at: 0s
+        crowd: {anchor: brand_bulbuc, offset: [0, 0, 4], count: 6, layout: scatter, radius: 3, face: brand_bulbuc, energy: 0.3, bpm: 100, seed: 5}
+
+  # 6. From OPA! to eMagie.
+  - id: brand-opa-emagie
+    duration: 11s
+    camera:
+      - {anchor: brand_opa, offset: [-5, 7, 10], look-at: brand_opa, look-offset: [0, 1.5, -2]}
+      - {anchor: brand_emagie, offset: [6, 8, 12], look-at: brand_emagie, look-offset: [0, 1.5, -2]}
+    text:
+      - {at: 1.3s, lower: "<white>OPA!</white> <gray>poza pe blitz</gray>  <white>eMagie</white> <gray>colete de sortat</gray><newline><white>Ladita</white> <gray>turnuri de lazi</gray>  <white>Transilvampira</white> <gray>aurul din seif</gray>", for: 4.5s}
+      - {at: 6s, lower: "<white>Brand Quest</white><newline><gray>Joci la toate si primesti bonus. Brandul primeste date clare despre participare.</gray>", for: 4.8s}
+
+  # 7. Real brands that already ran activations in Minecraft with the team.
+  - id: branduri-reale
+    duration: 14s
+    chapter: "<white>05</white>  <gray>Branduri reale</gray>"
+    orbit: {anchor: brand_ladita, radius: 30, height: 18, from-angle: 140, to-angle: 210, look-at: brand_ladita, look-offset: [0, 2, 0]}
+    text:
+      - {at: 1.4s, title: "<#ffd05a><b>Branduri reale, deja in Minecraft</b></#ffd05a>", subtitle: "<white>Activari pe care le-am facut impreuna</white>", fade-in: 0.6s, stay: 2.6s, fade-out: 0.6s}
+      - {at: 5s, lower: "<white>LEGO</white>  <gray>harta-concurs, cu seturi LEGO ca premii</gray><newline><white>NVIDIA</white>  <gray>harta-concurs cu doi gameri romani</gray>", for: 4.4s}
+      - {at: 9.5s, lower: "<white>Carrefour</white>  <gray>server deschis luni de zile, doi ani la rand, cu premii</gray><newline><white>Retele Electrice</white>  <gray>harta educativa, premiata la Gaming Video Awards</gray><newline><gray>...si multe alte branduri.</gray>", for: 4.4s}
+
+  # 8. Hype Play hall. The ceiling is low (the lounge is 4 blocks up): keep the camera under 3 blocks.
+  - id: hype-play
+    duration: 12s
+    chapter: "<white>06</white>  <gray>Hype Play</gray>"
+    camera:
+      - {anchor: hp_hall, offset: [-6, 2.4, 13], look-at: hp_hall, look-offset: [0, 1.2, -14]}
+      - {anchor: hp_hall, offset: [5, 2.2, 1], look-at: hp_hall, look-offset: [0, 1, -12]}
+    text:
+      - {at: 1.4s, title: "<#ffa25e><b>Hype Play</b></#ffa25e>", subtitle: "<white>Arcade, fotbal 1v1, dance pad, VR si turnee</white>", stay: 3s}
+      - {at: 5.5s, lower: "<white>Corect pentru toti</white><newline><gray>Fiecare joc aduce puncte, cu limita zilnica.</gray>", for: 6s}
+
+  # 9. Playable sports courts (overlay: /ne sports build).
+  - id: sport
+    duration: 10s
+    chapter: "<white>07</white>  <gray>Sport si food court</gray>"
+    orbit: {anchor: football, radius: 24, height: 12, from-angle: 200, to-angle: 260, look-at: football, look-offset: [0, 0, 0]}
+    text:
+      - {at: 1.4s, lower: "<white>Terenuri jucabile</white><newline><gray>Fotbal cu minge si porti, baschet, padel.</gray>", for: 4s}
+      - {at: 5.8s, lower: "<white>In echipe</white><newline><gray>Cronometru si scor, direct in joc.</gray>", for: 3.8s}
+
+  # 10. Food court (overlay: /ne food build).
+  - id: food
+    duration: 9s
+    orbit: {anchor: food_row, radius: 14, height: 6, from-angle: -40, to-angle: 30, look-at: food_row, look-offset: [0, 1.5, 0]}
+    text:
+      - {at: 1.4s, lower: "<white>Food court</white><newline><gray>Vezi meniul si pretul, dai click si primesti.</gray>", for: 3.6s}
+      - {at: 5.2s, lower: "<white>Fara alcool</white><newline><gray>Burger, pizza, langos, kurtos, limonada.</gray>", for: 3.5s}
+
+  # 11. Ziplines: ride the west line from the top (overlay: /ne ziplines build).
+  - id: tiroliana
+    duration: 9s
+    easing: linear
+    camera:
+      - {anchor: zip_west, offset: [0, 1.2, -4], yaw: 0, pitch: 12}
+      - {anchor: zip_west, offset: [0, -1.5, 35], yaw: 0, pitch: 10}
+      - {anchor: zip_west, offset: [0, -6, 80], yaw: 0, pitch: 6}
+    text:
+      - {at: 1.4s, lower: "<white>Tiroliene</white><newline><gray>Urci, te prinzi si zbori peste statiune.</gray>", for: 5s}
+    actions:
+      - {at: 0.5s, sound: minecraft:item.elytra.flying, volume: 0.35}
+
+  # 12. VIP deck (overlay: /ne vip build).
+  - id: vip
+    duration: 9s
+    chapter: "<white>08</white>  <gray>VIP si scena centrala</gray>"
+    orbit: {anchor: vip_west, radius: 15, height: 7, from-angle: -50, to-angle: 20, look-at: vip_west, look-offset: [0, 1, 0]}
+    text:
+      - {at: 1.4s, lower: "<white>VIP</white><newline><gray>Rampa de acces, locuri de stat, bar si vedere spre scena.</gray>", for: 5s}
+    actions:
+      - {at: 0s, time: 13000}
+
+  # 13. Central stage (overlay: /ne central build) with its own short show.
+  - id: scena-centrala
+    duration: 11s
+    orbit: {anchor: central_front, radius: 26, height: 8, from-angle: -35, to-angle: 35, look-at: central_front, look-offset: [0, 4, -4]}
+    text:
+      - {at: 1.4s, lower: "<white>Scena centrala</white><newline><gray>DJ set-uri si artisti noi, cu lumini si ecrane proprii.</gray>", for: 5s}
+    actions:
+      - {at: 0s, show: central-stage-demo}
+      - at: 0s
+        crowd: {anchor: central_front, offset: [0, -2, 9], count: 14, layout: grid, rows: 3, spacing: 1.7, face: central_front, keep: 1, seed: 31}
+      - {at: 10.8s, show-stop: all}
+
+  # 14. Points explainer, around the bank's corner at the entrance.
+  - id: puncte
+    duration: 14s
+    chapter: "<white>09</white>  <gray>Puncte</gray>"
+    orbit: {anchor: brand_transilvampira, radius: 16, height: 7, from-angle: -50, to-angle: 50, look-at: brand_transilvampira, look-offset: [0, 2, -2]}
+    text:
+      - {at: 1.4s, title: "<#ffd05a><b>Joci. Castigi. Ajungi la NEBUNIRU.</b></#ffd05a>", subtitle: "<white>Punctele din joc devin beneficii reale</white>", stay: 2.6s}
+      - {at: 5.2s, lower: "<white>1</white>  <gray>Strangi puncte la experientele de brand si in Hype Play.</gray>", for: 2.9s}
+      - {at: 8.1s, lower: "<white>2</white>  <gray>Intri pe site cu linkul tau personal.</gray>", for: 2.7s}
+      - {at: 10.8s, lower: "<white>3</white>  <gray>Le transformi in bilete la NEBUNIRU, acces pe promenada sau reduceri.</gray>", for: 3s}
+    actions:
+      - {at: 1.4s, sound: minecraft:ui.toast.in}
+
+  # 15. Closing aerial over Arena A, at night, with fireworks.
+  - id: final
+    duration: 14s
+    chapter: "<white>10</white>  <gray>Ne vedem acolo</gray>"
+    orbit: {anchor: stage_front, radius: 95, height: 50, from-angle: 35, to-angle: -35, look-at: stage_center, look-offset: [0, 15, 0]}
+    text:
+      - {at: 3.5s, title: "<gradient:#ff4fd8:#7a5cff><b>Ne vedem la NEBUNIRU</b></gradient>", subtitle: "<white>Si pe server.</white>", fade-in: 1s, stay: 5.5s, fade-out: 1.5s}
+    actions:
+      - {at: 0s, time: 18000}
+      - {at: 1.5s, fixture: fireworks, action: launch, shell: ring, pattern: outside-in}
+      - {at: 4.5s, fixture: fireworks, action: launch, shell: chrysanthemum}
+      - {at: 4.5s, fixture: flames, action: fire, style: purple, pattern: inside-out}
+      - {at: 7.5s, fixture: fireworks, action: launch, shell: willow, pattern: alternate}
+      - {at: 10s, fixture: fireworks-3, action: launch, shell: heart, spread: 0}
+      - {at: 12.5s, sound: minecraft:ui.toast.challenge_complete, volume: 0.5}

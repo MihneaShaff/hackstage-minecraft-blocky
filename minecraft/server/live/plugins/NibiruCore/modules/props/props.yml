@@ -1,0 +1,19 @@
+world: world
+props:
+- id: gate1
+  model: nebuniru_entrance
+  x: -317.5
+  y: 80.0
+  z: -245.5
+  yaw: 90.0
+  scale: 1.0
+  seats: auto
+- id: gate2
+  model: nebuniru_entrance
+  x: 214.5
+  y: 80.0
+  z: 166.5
+  yaw: 0.0
+  scale: 1.0
+  seats: auto
+

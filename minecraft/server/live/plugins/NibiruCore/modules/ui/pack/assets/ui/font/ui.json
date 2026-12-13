@@ -1,0 +1,1937 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    "\uf000": -1,
+    "\uf010": 1,
+    "\uf001": -2,
+    "\uf011": 2,
+    "\uf002": -4,
+    "\uf012": 4,
+    "\uf003": -8,
+    "\uf013": 8,
+    "\uf004": -16,
+    "\uf014": 16,
+    "\uf005": -32,
+    "\uf015": 32,
+    "\uf006": -64,
+    "\uf016": 64,
+    "\uf007": -128,
+    "\uf017": 128,
+    "\uf008": -256,
+    "\uf018": 256,
+    "\uf009": -512,
+    "\uf019": 512
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_stage.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue000"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_food.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue001"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_beer.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue002"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_wheel.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue003"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_games.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue004"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_planet.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue005"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_ball.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue006"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_star.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue007"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_gate.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue008"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_dome.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue009"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_wave.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue00a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_clock.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue00b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_bell.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue00c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_belloff.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue00d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_pass.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue00e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_gear.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue00f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_back.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue010"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_close.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue011"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_map.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue012"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_live.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue013"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_check.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue014"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_lock.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue015"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_disco.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue016"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_chess.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue017"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_maze.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue018"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_dice.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue019"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_pin.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue01a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_mega.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue01b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_phones.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue01c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_play.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue01d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_sun.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue01e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_skate.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue01f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_spring.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue020"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_camera.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue021"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_coaster.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue022"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_info.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue023"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_coin.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue024"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_left.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue025"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/icon_right.png",
+   "height": 11,
+   "ascent": 9,
+   "chars": [
+    "\ue026"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/banner_welcome.png",
+   "height": 78,
+   "ascent": 7,
+   "chars": [
+    "\ue027"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/map_site.png",
+   "height": 162,
+   "ascent": 7,
+   "chars": [
+    "\ue028"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": 8,
+   "chars": [
+    "\ue029"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": 6,
+   "chars": [
+    "\ue02a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": 6,
+   "chars": [
+    "\ue02b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": 4,
+   "chars": [
+    "\ue02c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": 4,
+   "chars": [
+    "\ue02d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": 2,
+   "chars": [
+    "\ue02e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": 2,
+   "chars": [
+    "\ue02f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": 0,
+   "chars": [
+    "\ue030"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": 0,
+   "chars": [
+    "\ue031"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -2,
+   "chars": [
+    "\ue032"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -2,
+   "chars": [
+    "\ue033"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -4,
+   "chars": [
+    "\ue034"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -4,
+   "chars": [
+    "\ue035"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -6,
+   "chars": [
+    "\ue036"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -6,
+   "chars": [
+    "\ue037"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -8,
+   "chars": [
+    "\ue038"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -8,
+   "chars": [
+    "\ue039"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -10,
+   "chars": [
+    "\ue03a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -10,
+   "chars": [
+    "\ue03b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -12,
+   "chars": [
+    "\ue03c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -12,
+   "chars": [
+    "\ue03d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -14,
+   "chars": [
+    "\ue03e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -14,
+   "chars": [
+    "\ue03f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -16,
+   "chars": [
+    "\ue040"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -16,
+   "chars": [
+    "\ue041"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -18,
+   "chars": [
+    "\ue042"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -18,
+   "chars": [
+    "\ue043"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -20,
+   "chars": [
+    "\ue044"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -20,
+   "chars": [
+    "\ue045"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -22,
+   "chars": [
+    "\ue046"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -22,
+   "chars": [
+    "\ue047"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -24,
+   "chars": [
+    "\ue048"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -24,
+   "chars": [
+    "\ue049"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -26,
+   "chars": [
+    "\ue04a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -26,
+   "chars": [
+    "\ue04b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -28,
+   "chars": [
+    "\ue04c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -28,
+   "chars": [
+    "\ue04d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -30,
+   "chars": [
+    "\ue04e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -30,
+   "chars": [
+    "\ue04f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -32,
+   "chars": [
+    "\ue050"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -32,
+   "chars": [
+    "\ue051"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -34,
+   "chars": [
+    "\ue052"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -34,
+   "chars": [
+    "\ue053"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -36,
+   "chars": [
+    "\ue054"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -36,
+   "chars": [
+    "\ue055"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -38,
+   "chars": [
+    "\ue056"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -38,
+   "chars": [
+    "\ue057"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -40,
+   "chars": [
+    "\ue058"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -40,
+   "chars": [
+    "\ue059"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -42,
+   "chars": [
+    "\ue05a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -42,
+   "chars": [
+    "\ue05b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -44,
+   "chars": [
+    "\ue05c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -44,
+   "chars": [
+    "\ue05d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -46,
+   "chars": [
+    "\ue05e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -46,
+   "chars": [
+    "\ue05f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -48,
+   "chars": [
+    "\ue060"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -48,
+   "chars": [
+    "\ue061"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -50,
+   "chars": [
+    "\ue062"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -50,
+   "chars": [
+    "\ue063"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -52,
+   "chars": [
+    "\ue064"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -52,
+   "chars": [
+    "\ue065"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -54,
+   "chars": [
+    "\ue066"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -54,
+   "chars": [
+    "\ue067"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -56,
+   "chars": [
+    "\ue068"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -56,
+   "chars": [
+    "\ue069"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -58,
+   "chars": [
+    "\ue06a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -58,
+   "chars": [
+    "\ue06b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -60,
+   "chars": [
+    "\ue06c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -60,
+   "chars": [
+    "\ue06d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -62,
+   "chars": [
+    "\ue06e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -62,
+   "chars": [
+    "\ue06f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -64,
+   "chars": [
+    "\ue070"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -64,
+   "chars": [
+    "\ue071"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -66,
+   "chars": [
+    "\ue072"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -66,
+   "chars": [
+    "\ue073"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -68,
+   "chars": [
+    "\ue074"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -68,
+   "chars": [
+    "\ue075"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -70,
+   "chars": [
+    "\ue076"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -70,
+   "chars": [
+    "\ue077"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -72,
+   "chars": [
+    "\ue078"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -72,
+   "chars": [
+    "\ue079"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -74,
+   "chars": [
+    "\ue07a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -74,
+   "chars": [
+    "\ue07b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -76,
+   "chars": [
+    "\ue07c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -76,
+   "chars": [
+    "\ue07d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -78,
+   "chars": [
+    "\ue07e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -78,
+   "chars": [
+    "\ue07f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -80,
+   "chars": [
+    "\ue080"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -80,
+   "chars": [
+    "\ue081"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -82,
+   "chars": [
+    "\ue082"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -82,
+   "chars": [
+    "\ue083"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -84,
+   "chars": [
+    "\ue084"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -84,
+   "chars": [
+    "\ue085"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -86,
+   "chars": [
+    "\ue086"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -86,
+   "chars": [
+    "\ue087"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -88,
+   "chars": [
+    "\ue088"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -88,
+   "chars": [
+    "\ue089"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -90,
+   "chars": [
+    "\ue08a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -90,
+   "chars": [
+    "\ue08b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -92,
+   "chars": [
+    "\ue08c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -92,
+   "chars": [
+    "\ue08d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -94,
+   "chars": [
+    "\ue08e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -94,
+   "chars": [
+    "\ue08f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -96,
+   "chars": [
+    "\ue090"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -96,
+   "chars": [
+    "\ue091"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -98,
+   "chars": [
+    "\ue092"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -98,
+   "chars": [
+    "\ue093"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -100,
+   "chars": [
+    "\ue094"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -100,
+   "chars": [
+    "\ue095"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -102,
+   "chars": [
+    "\ue096"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -102,
+   "chars": [
+    "\ue097"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -104,
+   "chars": [
+    "\ue098"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -104,
+   "chars": [
+    "\ue099"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -106,
+   "chars": [
+    "\ue09a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -106,
+   "chars": [
+    "\ue09b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -108,
+   "chars": [
+    "\ue09c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -108,
+   "chars": [
+    "\ue09d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -110,
+   "chars": [
+    "\ue09e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -110,
+   "chars": [
+    "\ue09f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -112,
+   "chars": [
+    "\ue0a0"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -112,
+   "chars": [
+    "\ue0a1"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -114,
+   "chars": [
+    "\ue0a2"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -114,
+   "chars": [
+    "\ue0a3"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -116,
+   "chars": [
+    "\ue0a4"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -116,
+   "chars": [
+    "\ue0a5"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -118,
+   "chars": [
+    "\ue0a6"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -118,
+   "chars": [
+    "\ue0a7"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -120,
+   "chars": [
+    "\ue0a8"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -120,
+   "chars": [
+    "\ue0a9"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -122,
+   "chars": [
+    "\ue0aa"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -122,
+   "chars": [
+    "\ue0ab"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -124,
+   "chars": [
+    "\ue0ac"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -124,
+   "chars": [
+    "\ue0ad"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -126,
+   "chars": [
+    "\ue0ae"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -126,
+   "chars": [
+    "\ue0af"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -128,
+   "chars": [
+    "\ue0b0"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -128,
+   "chars": [
+    "\ue0b1"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -130,
+   "chars": [
+    "\ue0b2"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -130,
+   "chars": [
+    "\ue0b3"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -132,
+   "chars": [
+    "\ue0b4"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -132,
+   "chars": [
+    "\ue0b5"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -134,
+   "chars": [
+    "\ue0b6"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -134,
+   "chars": [
+    "\ue0b7"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -136,
+   "chars": [
+    "\ue0b8"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -136,
+   "chars": [
+    "\ue0b9"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -138,
+   "chars": [
+    "\ue0ba"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -138,
+   "chars": [
+    "\ue0bb"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -140,
+   "chars": [
+    "\ue0bc"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -140,
+   "chars": [
+    "\ue0bd"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -142,
+   "chars": [
+    "\ue0be"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -142,
+   "chars": [
+    "\ue0bf"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -144,
+   "chars": [
+    "\ue0c0"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -144,
+   "chars": [
+    "\ue0c1"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -146,
+   "chars": [
+    "\ue0c2"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -146,
+   "chars": [
+    "\ue0c3"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -148,
+   "chars": [
+    "\ue0c4"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_you.png",
+   "height": 11,
+   "ascent": -148,
+   "chars": [
+    "\ue0c5"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/marker_dot.png",
+   "height": 7,
+   "ascent": -150,
+   "chars": [
+    "\ue0c6"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_stage.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0c7"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_food.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0c8"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_beer.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0c9"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_wheel.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0ca"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_games.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0cb"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_planet.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0cc"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_ball.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0cd"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_star.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0ce"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_gate.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0cf"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_dome.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0d0"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_wave.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0d1"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_sun.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0d2"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "ui:font/stamp_empty.png",
+   "height": 25,
+   "ascent": 7,
+   "chars": [
+    "\ue0d3"
+   ]
+  }
+ ]
+}

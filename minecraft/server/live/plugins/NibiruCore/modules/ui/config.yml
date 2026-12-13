@@ -1,0 +1,29 @@
+# NEBUNIRU UI. Apply changes with /nibiru ui reload.
+
+welcome:
+  # first = only until the player has seen it once, always = every join, never
+  show: first
+  # The welcome window waits for the resource pack, but never longer than this.
+  max-wait-seconds: 90
+
+hud:
+  # Event bar at the top: what is live now or what starts next.
+  enabled: true
+  # Only announce the next show when it starts within this many minutes (0 = always).
+  next-within-minutes: 180
+
+reminders:
+  minutes-before: 10
+
+passport:
+  # How close (blocks, horizontally) you have to get to a place to collect its stamp.
+  radius: 35
+
+# auto = custom art once the player has loaded the server pack, never = plain text menus for everyone.
+art: auto
+
+# Serves the pack built by /nibiru pack build at http://<host>:<port>/nibiru-pack.zip, for servers with a spare port.
+# Then set resource-pack.url and sha1 in plugins/NibiruCore/config.yml.
+pack-host:
+  enabled: true
+  port: 7009

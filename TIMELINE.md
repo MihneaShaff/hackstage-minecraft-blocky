@@ -11,6 +11,11 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - A very slow download (over 2 minutes) lets the player in and finishes in the game. Players who already have the pack aren't sent it a second time.
 - After a new pack build, the next logins get the new pack; `/nebuniru pack send @a` still pushes it to players already online.
 - Built and unit-tested; not yet tried with a game client (no free test slot). How it works: [RESOURCE-PACK.md](minecraft/docs/RESOURCE-PACK.md).
+### 07:40 — The whole server is in the repo, cleaned of secrets
+- [`minecraft/server/live/`](minecraft/server/live/README.md) is a copy of the live server: the whole map, every plugin and every config, with a guide to run it.
+- Left out: player data (points, scores, prize wins, reward codes), logs, Mojang code, backups. The one real secret (`management-server-secret`) and the server IP are replaced with `[REDACTED]`. A scan of the whole repo and its history found no other keys, tokens or passwords.
+- Removed what we no longer need: the third-party promo video of the real festival (28 MB) and the official map picture. The description we wrote from them stays.
+- `online-mode=true` is confirmed on the live server.
 
 ### 07:25 — Repo reorganised: `minecraft/` and `roblox/`
 - Everything for the Minecraft resort (plugins, models, pack, docs, tools, website) is now in [`minecraft/`](minecraft). The new [`roblox/`](roblox) folder is for the Roblox side. The root keeps only the README, this timeline, the license, the AI conversations and the logo.
@@ -581,7 +586,7 @@ More views: [planets](minecraft/references/renders/site-v1/zone-planets.jpg) · 
 - The project is now on GitHub (`hackstage-minecraft-blocky`); this timeline updates with every step.
 
 ### 10:43 — Nibiru render video under analysis
-- Downloaded the Nibiru promo render from Facebook (46 s, 1080p) → [`references/nibiru-render/render.mp4`](minecraft/references/nibiru-render/render.mp4).
+- Downloaded the Nibiru promo render from Facebook (46 s, 1080p) → `references/nibiru-render/render.mp4` (third-party video, removed from the repo on 2026-12-13).
 - An AI model (Astra 6.3) is watching the video and describing it: structures, dimensions, the main stage, layout, block palette → `references/nibiru-render/DESCRIPTION.md`.
 
 ### 10:42 — Server ready for building ✅

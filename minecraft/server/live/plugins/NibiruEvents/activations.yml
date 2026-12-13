@@ -1,0 +1,104 @@
+# Activari de brand: standuri cu un mini-joc care da puncte NIBIRU.
+# Documentatie: docs/ACTIVATIONS.md   ·   Puncte si site: docs/POINTS.md
+#
+# Brandurile sunt PARODII (brands.yml): numele si logo-urile reale nu au voie fara acordul brandului.
+# anchor = ancora din zones.yml (mutati-o in joc cu /ne anchor set <id>); offset = [dreapta, sus, inainte].
+# Tipuri: conveyor, vault, dispatch, stack, studio (jocurile semnatura de 40s, docs/BRAND-EXPERIENCES.md)
+#         si cele vechi, scurte: clicker, reaction, memory, safe, catch.
+# sign = ancora indicatorului de la cea mai apropiata intersectie; slogan = linia de share de la final.
+
+points:
+  unit: "puncte"
+  daily-cap: 300            # cate puncte poate strange un jucator pe zi, din toate activarile
+  # Site-ul unde punctele devin reduceri sau bilete gratuite. /ne site da fiecarui jucator un link personal:
+  # merge o singura data, expira, si doar cel mai nou link al jucatorului e valabil (docs/POINTS.md).
+  website-url: "https://nibiru.example/cont"   # PLACEHOLDER pana avem site-ul
+  link-minutes: 10
+  link-cooldown-seconds: 30
+  hud:                      # contorul de puncte din dreapta sus (boss bar personal)
+    enabled: true
+    shift: 160              # cat de mult e mutat spre dreapta, in pixeli GUI (0 = centru)
+  api:                      # API-ul pentru site (server la server). Secretul: data/points/api-secret.txt
+    enabled: false
+    bind: "0.0.0.0"
+    port: 8765              # pe Pterodactyl trebuie o alocare (port) in plus
+
+settings:
+  view-distance: 48         # standul apare cand un jucator e la mai putin de 48 de blocuri
+  leave-distance: 12        # jocul se opreste daca jucatorul se departeaza
+
+activations:
+  bulbuc-shake:
+    type: conveyor
+    name: "Banda cu bule"
+    sign: route_bulbuc
+    slogan: "Bulbuc Cola • Bule la fiecare pas!"
+    brand: demo-bulbuc
+    anchor: brand_bulbuc
+    prop: "minecraft:honey_bottle"
+    points: 30
+    cooldown: 10m
+    daily-limit: 3
+    how-to:
+      - "<white>Prinde sticla plina la mijloc. Evita sticla goala!</white> <gold>40s</gold>"
+
+  transilvampira-safe:
+    type: vault
+    name: "Aur la miezul noptii"
+    sign: route_transilvampira
+    slogan: "Transilvampira • Dobanda mica, colti mari."
+    brand: demo-transilvampira
+    anchor: brand_transilvampira
+    prop: "minecraft:iron_block"
+    points: 40
+    cooldown: 15m
+    daily-limit: 2
+    how-to:
+      - "<white>Ia aur. Depune-l cand apar coltii sau il pierzi!</white> <gold>40s</gold>"
+
+  emagie-flash-deals:
+    type: dispatch
+    name: "Curierul magic"
+    sign: route_emagie
+    slogan: "eMagie • Livrare cat ai clipi."
+    brand: demo-emagie
+    anchor: brand_emagie
+    prop: "minecraft:barrel"
+    points: 35
+    cooldown: 10m
+    daily-limit: 3
+    # A click opens the delivery tours (docs/COURIER.md); this game is a button in that menu. Without the plugin: the game.
+    command: "nebuniru courier"
+    command-plugin: NibiruCourier
+    command-title: "Devino curier!"
+    command-hint: "Click: ia colete si du-le prin statiune"
+    how-to:
+      - "<white>Click pe cutia de culoarea coletului. Patru la rand dau bonus!</white> <gold>40s</gold>"
+
+  ladita-shopping-list:
+    type: stack
+    name: "Turnul pietei"
+    sign: route_ladita
+    slogan: "Ladita • Piata pana la cer!"
+    brand: demo-ladita
+    anchor: brand_ladita
+    prop: "minecraft:chest"
+    points: 35
+    cooldown: 10m
+    daily-limit: 3
+    how-to:
+      - "<white>Click cand lada este deasupra turnului. Cinci la rand dau bonus!</white> <gold>40s</gold>"
+
+  opa-selfie:
+    type: studio
+    name: "Studio OPA!"
+    sign: route_opa
+    slogan: "OPA! • Prinde clipa in cadru."
+    brand: demo-opa
+    anchor: brand_opa
+    prop: "minecraft:spyglass"
+    points: 25
+    cooldown: 10m
+    daily-limit: 3
+    how-to:
+      - "<white>La fiecare flash fa poza ceruta: stai drept, tine Shift sau priveste cerul.</white> <gold>40s</gold>"
