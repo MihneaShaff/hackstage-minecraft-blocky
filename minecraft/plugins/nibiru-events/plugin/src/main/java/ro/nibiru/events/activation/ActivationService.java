@@ -135,10 +135,20 @@ public final class ActivationService implements Listener {
     private record Route(Game game, String target, String activation) {
     }
 
-    private static final class Stand {
+    static final class Stand {
         final List<Entity> entities = new ArrayList<>();
+        /** How many entities the stand was built with: 2 with a host NPC (no click box of its own), 3 without. */
+        int built;
         Location base;
         TextDisplay sign;
+
+        /**
+         * Build the stand again only when it is wanted and missing, or when one of its own entities is gone. Comparing
+         * with a fixed 3 rebuilt every stand that has a host each second, and the booth model flickered for everyone.
+         */
+        static boolean rebuild(boolean wanted, int alive, int built) {
+            return wanted && (built == 0 || alive < built);
+        }
     }
 
     /** Paid plays of one player at one activation. */
@@ -318,7 +328,7 @@ public final class ActivationService implements Listener {
         if (stand != null) {
             stand.entities.removeIf(e -> !e.isValid());
         }
-        if (wanted && (stand == null || stand.entities.size() < 3)) {
+        if (Stand.rebuild(wanted, stand == null ? 0 : stand.entities.size(), stand == null ? 0 : stand.built)) {
             if (stand != null) {
                 despawn(a.id());
             }
@@ -449,6 +459,7 @@ public final class ActivationService implements Listener {
             stand.entities.add(hit);
             routes.put(hit.getUniqueId(), new Route(null, "station", a.id()));
         }
+        stand.built = stand.entities.size();
         return stand;
     }
 
