@@ -5,7 +5,7 @@ close: Close
 map.title: Map
 map.here: "<white>You are near <yellow><place></yellow></white>"
 map.tip: "<gray>Pick a place below ↓</gray>"
-warp.title: "Where to?"
+warp.title: Destinations
 warp.tip: "<gray>Pick a place and you are there. Places in the same frame are next to each other.</gray>"
 place.go: Take me there
 place.next: "<gray>Next here:</gray> <white><title></white> <gray>at <time></gray>"

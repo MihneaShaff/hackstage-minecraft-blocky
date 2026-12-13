@@ -340,7 +340,7 @@ final class Pages {
         List<List<Block>> all = rows(screens.destinations());
         int parts = Math.max(1, (all.size() + BANDS - 1) / BANDS), part = s.id().equals("warp") ? 0 : Math.min(Integer.parseInt(s.id().substring(5)), parts) - 1;
         part = Math.max(0, part);
-        p.button("key", "normal", 8, 8, 70, glyphs.icon("back"), s.exit().action(), s.exit().label());
+        p.button("key", "normal", 8, 8, 70, Component.empty(), s.exit().action(), s.exit().label()).glyph(glyphs.icon("back"), 11, 9, 13, 14, 80);
         p.draw("panel.warp", 34, 4, 40);
         p.headline(p.withoutIcons(s.title()), 43, 11, 60, 150);
         // Nothing under the mouse: what this page is. On a tile: what is there.
@@ -367,10 +367,10 @@ final class Pages {
 
     private void tile(Sheet p, Place place, int x, int y, TextColor color, Viewer v) {
         p.draw("tile", x, y, 70, Mode.PLAIN, 0, color).draw("tile.hover", x, y, 72, Mode.HOVER, 0, WHITE);
-        picture(p, place.art(), x + TILE / 2, y, Mode.PLAIN);
+        picture(p, place.art(), x + TILE / 2, y - 3, Mode.PLAIN);
         Component name = text.plain(screens.name(place, v)).color(WHITE);
         boolean two = text.wrap(name, TILE - 4).size() > 1;
-        p.writeCentered(name, x + TILE / 2, y + (two ? 42 : 47), 90, TILE - 4, 1);
+        p.writeCentered(name, x + TILE / 2, y + (two ? 43 : 47), 90, TILE - 4, 1);
         p.zone(x, y, TILE, 62, Action.of(Verb.GO, place.id()), Component.text().append(screens.name(place, v), Component.text(": ", GRAY),
                 Lang.parse(place.about().in(v.romanian())).colorIfAbsent(WHITE)).build());
     }
@@ -471,7 +471,7 @@ final class Pages {
         int y = TOP + 36, width = many ? 410 : 268;
         for (Screen.Body b : s.body()) y = p.write(b.text(), 36, y, 60, width, 1) + 6;
         y += 4;
-        int columns = many ? 3 : s.columns() == 1 ? 1 : 2, step = columns == 1 ? 30 : 25, i = 0;
+        int columns = many ? 3 : s.columns() == 1 && s.buttons().size() <= 4 ? 1 : 2, step = columns == 1 ? 30 : 25, i = 0;
         for (Screen.Button b : s.buttons()) {
             int x = 34 + i % columns * 138;
             p.button(columns == 1 ? "big" : "mid", i == 0 && !many && columns == 1 ? "main" : "normal", x, y + i / columns * step, 80, text.white(b.label()), b.action(), b.hint());

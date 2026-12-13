@@ -26,3 +26,5 @@ cff4422166355378 lang/en.yml
 e335c4713db8e3cc lang/en.yml
 83f5bd4647fba395 lang/en.yml
 9de81ba81eea1bdd lang/en.yml
+df35c9557b636c51 lang/ro.yml
+d0bc94a2e4ab1d59 lang/en.yml

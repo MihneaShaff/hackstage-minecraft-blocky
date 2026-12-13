@@ -5,7 +5,7 @@ close: Inchide
 map.title: Harta
 map.here: "<white>Esti langa <yellow><place></yellow></white>"
 map.tip: "<gray>Alege un loc de mai jos ↓</gray>"
-warp.title: "Unde mergem?"
+warp.title: Destinatii
 warp.tip: "<gray>Alege un loc si ajungi imediat acolo. Locurile din aceeasi rama sunt unul langa altul.</gray>"
 place.go: Du-ma acolo
 place.next: "<gray>Urmeaza aici:</gray> <white><title></white> <gray>la <time></gray>"

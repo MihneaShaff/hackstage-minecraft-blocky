@@ -56,6 +56,10 @@ class PagesTest {
             for (Sheet.Zone z : p.zones) {
                 assertTrue(z.x() >= 0 && z.y() >= 0 && z.x() + z.w() <= Sheet.WIDTH && z.y() + z.h() <= Sheet.HEIGHT, s.id() + " " + z);
             }
+            Sheet.Zone hint = p.hintArea;
+            if (hint != null) for (Sheet.Zone z : p.zones) {
+                assertTrue(z.x() >= hint.x() + hint.w() || hint.x() >= z.x() + z.w() || z.y() >= hint.y() + 8 || hint.y() >= z.y() + z.h(), s.id() + ": text over " + z);
+            }
             for (Sheet.Item i : p.items) if (i.mode() == Sheet.Mode.COVER) assertEquals(-Sheet.WIDTH / 2f, i.x(), "the shader needs covers centred");
             for (Sheet.Item i : p.items) assertTrue(i.param() >= 0 && i.param() <= 15 && i.z() <= 0 && i.z() >= -400, s.id() + " " + i);
         }
