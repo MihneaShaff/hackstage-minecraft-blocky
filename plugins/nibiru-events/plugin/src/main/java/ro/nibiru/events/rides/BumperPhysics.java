@@ -19,6 +19,10 @@ final class BumperPhysics {
 
     static final class Car {
         double x, z, yaw, speed, knockX, knockZ;
+        /** Arena extras, neutral by default: top speed and pull, how hard it shoves others, how fast it turns. */
+        double power = 1, push = 1, agility = 1;
+        /** Seconds left of spinning on an oil slick: the wheel does nothing meanwhile. */
+        double slip;
         final boolean npc;
 
         Car(double x, double z, double yaw, boolean npc) {
@@ -37,7 +41,11 @@ final class BumperPhysics {
         }
     }
 
-    record Bump(Car a, Car b, double x, double z, double strength) {}
+    /**
+     * Two cars met. {@code strength} is the closing speed, {@code byA} and {@code byB} what each of them brought to it,
+     * (nx, nz) the direction from a to b.
+     */
+    record Bump(Car a, Car b, double x, double z, double strength, double byA, double byB, double nx, double nz) {}
 
     BumperPhysics(double minX, double minZ, double maxX, double maxZ, Set<Long> blocked, double maxSpeed) {
         this.minX = minX;
@@ -52,14 +60,26 @@ final class BumperPhysics {
         return ((long) x << 32) ^ (z & 0xffffffffL);
     }
 
-    /** Throttle -1/0/1 (back/coast/forward), steer -1/0/1 (left/none/right). */
-    void drive(Car car, int throttle, int steer, double dt) {
-        if (throttle > 0) car.speed = Math.min(maxSpeed, car.speed + ACCEL * dt);
+    /** Throttle -1/0/1 (back/coast/forward), steer -1 to 1 (left to right). */
+    void drive(Car car, int throttle, double steer, double dt) {
+        if (car.slip > 0) {
+            car.slip = Math.max(0, car.slip - dt);
+            car.speed *= Math.exp(-.8 * dt);
+            car.yaw = wrap(car.yaw + 560 * dt);
+            return;
+        }
+        double top = maxSpeed * car.power;
+        // After a boost the car rolls back to its normal top speed instead of braking on the spot.
+        if (throttle > 0) car.speed = car.speed > top ? Math.max(top, car.speed - ACCEL * dt)
+                : Math.min(top, car.speed + ACCEL * car.power * car.power * dt);
         else if (throttle < 0) car.speed = Math.max(-maxSpeed / 2, car.speed - ACCEL * 1.4 * dt);
         else car.speed *= Math.exp(-1.6 * dt);
         double grip = Math.min(1, Math.abs(car.speed) / 2 + .35);
-        car.yaw += steer * TURN * dt * grip * (car.speed < -.05 ? -1 : 1);
-        car.yaw = ((car.yaw + 180) % 360 + 360) % 360 - 180;
+        car.yaw = wrap(car.yaw + steer * TURN * car.agility * dt * grip * (car.speed < -.05 ? -1 : 1));
+    }
+
+    static double wrap(double yaw) {
+        return ((yaw + 180) % 360 + 360) % 360 - 180;
     }
 
     /** Moves every car by dt seconds, resolves walls, blocks and car-car hits. Returns the bumps. */
@@ -86,18 +106,18 @@ final class BumperPhysics {
                 b.x += nx * overlap / 2;
                 b.z += nz * overlap / 2;
                 // Closing speed along the line between the two cars.
-                double closing = (a.vx() - b.vx()) * nx + (a.vz() - b.vz()) * nz;
+                double byA = a.vx() * nx + a.vz() * nz, byB = -(b.vx() * nx + b.vz() * nz), closing = byA + byB;
                 if (closing <= 0) continue;
                 double knock = 1.8 + closing * .9;
-                a.knockX -= nx * knock;
-                a.knockZ -= nz * knock;
-                b.knockX += nx * knock;
-                b.knockZ += nz * knock;
+                a.knockX -= nx * knock * b.push;
+                a.knockZ -= nz * knock * b.push;
+                b.knockX += nx * knock * a.push;
+                b.knockZ += nz * knock * a.push;
                 a.speed *= .35;
                 b.speed *= .35;
                 walls(a);
                 walls(b);
-                bumps.add(new Bump(a, b, (a.x + b.x) / 2, (a.z + b.z) / 2, closing));
+                bumps.add(new Bump(a, b, (a.x + b.x) / 2, (a.z + b.z) / 2, closing, byA, byB, nx, nz));
             }
         }
         return bumps;

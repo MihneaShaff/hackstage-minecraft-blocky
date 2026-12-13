@@ -1,5 +1,5 @@
-# Jocurile de langa turnul de tiroliana. Documentatie: docs/ZIPLINES.md. Dupa modificari: /ne reload
-# Locurile vin din layouts/zipline.json (in jar), blocurile din /nebuniru gen zipline paste.
+# Jocurile de langa turnul de tiroliana si ciocanul mare de la Lunapark. Documentatie: docs/ZIPLINES.md. Dupa modificari: /ne reload
+# Locurile vin din layouts/zipline.json si layouts/lunapark.json (in jar), blocurile din /nebuniru gen zipline|ciocan paste.
 #
 # max:      cele mai multe puncte dintr-o runda
 # per-day:  de cate ori pe zi primeste un jucator puncte la jocul acesta (de jucat poate oricat)
@@ -25,6 +25,18 @@ balloons:
     - "<gold>Balon auriu: 3 puncte"
     - "<gray>Maxim 15 pe runda, 3 runde pe zi"
 striker:
+  # Unde sta cate un "Bate clopotul". Regulile si limita pe zi sunt comune: trei runde cu puncte in total, nu la fiecare.
+  # at: numele punctelor din layouts. open: false il inchide. mallet, puck, bell: modele din models/fair (optional).
+  places:
+    zipline:
+      at: striker
+      open: true
+    lunapark:
+      at: lunapark.striker
+      open: true
+      mallet: fair_mallet
+      puck: fair_puck_big
+      bell: fair_bell
   max: 15
   per-day: 3
   cooldown: 300

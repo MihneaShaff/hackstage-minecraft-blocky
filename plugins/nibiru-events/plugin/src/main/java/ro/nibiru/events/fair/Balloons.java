@@ -25,7 +25,7 @@ final class Balloons extends Fair.Booth {
     private int score, burst, beep;
 
     Balloons(Fair fair, ConfigurationSection settings) {
-        fair.super("balloons",settings);
+        fair.super("balloons","balloons",settings);
         this.fair = fair;
         double[] b = fair.box("balloons.air");
         field = new BalloonField(b[0]+.2,b[1]+.8,b[2]+.9,b[3]+.8);

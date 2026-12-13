@@ -9,10 +9,10 @@ import org.joml.Vector3f;
  * How a ride model is turned, as {@code turn * stretch * lean} on the authored model (blocks, x east, y up, z south,
  * front to the north). {@link #REST} shows a model exactly as it was drawn.
  */
-record Pose(Quaternionf turn, Vector3f stretch, Quaternionf lean) {
+public record Pose(Quaternionf turn, Vector3f stretch, Quaternionf lean) {
     static final Pose REST = of(new Quaternionf());
 
-    static Pose of(Quaternionf turn) {
+    public static Pose of(Quaternionf turn) {
         return new Pose(turn, new Vector3f(1), new Quaternionf());
     }
 
@@ -46,7 +46,7 @@ record Pose(Quaternionf turn, Vector3f stretch, Quaternionf lean) {
      * The display transformation for a model item. BetterModel keeps its pivots with x and z negated, and the client draws
      * display items turned half a circle; both cancel out against one half turn here.
      */
-    Transformation transformation(Vector3f pivot, float scale) {
+    public Transformation transformation(Vector3f pivot, float scale) {
         var right = new Quaternionf(lean).rotateY((float) Math.PI);
         return new Transformation(apply(new Vector3f(-pivot.x, pivot.y, -pivot.z)), new Quaternionf(turn),
                 new Vector3f(stretch).mul(scale), right);
