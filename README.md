@@ -22,7 +22,7 @@ At Hackstage.ai we built **NEBUNIRU**, a Minecraft Java server inspired by the N
 | Folder | What is inside |
 |---|---|
 | [`minecraft/`](minecraft) | Everything for the Minecraft resort: plugins, models, resource pack, docs, tools, and the server itself with its map (`minecraft/server/`) |
-| [`roblox/`](roblox) | The Roblox side, empty for now |
+| [`roblox/`](roblox/README.md) | Hai la Plaja! concept walkthrough and 12 screenshots from the Roblox presentation |
 | [`chat-history/`](chat-history) | AI conversations, redacted |
 | [`TIMELINE.md`](TIMELINE.md) | Live log for the organizers |
 
@@ -78,6 +78,15 @@ Our previous work includes **LEGO, eMAG, NVIDIA, OMEN, ASUS, PepsiCo, Mountain D
 **Minecraft** reached a record [155 million monthly active users](https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1) in Microsoft's October 2025 report. [Xbox reported over 425 million copies sold](https://news.xbox.com/en-us/2026/10/08/introducing-xp/) in October 2026. A familiar game makes it easy for visitors to sit down and try the first challenge.
 
 **Roblox branded experiences** let a partner build a game of its own. In [Roblox's Warner Bros. case study](https://brands.roblox.com/case-studies/beetlejuice-beetlejuice-reach-fandom), visitors to the Beetlejuice experience showed an 11 percentage point lift in intent to see the film in cinemas. [Roblox reported 138 million daily active users](https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf#page=13) on average in Q3 2026. These are platform and campaign figures, measured separately from our demo.
+
+## The Roblox project
+
+**Hai la Plaja!** is our Roblox concept for a concert on the water. While the artist performs, players fly a hoverboard along the shore and back to the stage to collect three neon triangles. The third unlocks the Lucky Wheel, which awards spins on the companion website through a single-use code. The [illustrated walkthrough](roblox/README.md) follows one player from the opening light show to the website’s prize wheel.
+
+<p align="center">
+<img src="roblox/docs/img/hoverboard-prompt.jpg" width="49%" alt="The artist performs as the prompt to ride a hoverboard and find three triangles appears">
+<img src="roblox/docs/img/shoreline-triangle.jpg" width="49%" alt="A player on a hoverboard approaches a glowing pink triangle on the beach">
+</p>
 
 ---
 
