@@ -140,6 +140,8 @@ What we used to build this project, and which parts were made by AI or with its 
 - **Plan of the current big update (land, interfaces, who writes what):** [docs/RESORT-PLAN.md](docs/RESORT-PLAN.md)
 - **Server state and deploy log:** [docs/SERVER.md](docs/SERVER.md)
 - **Core API for modules:** [docs/CORE-API.md](docs/CORE-API.md)
+- **Path finder** (walkable routes for couriers, waiters and guides): [docs/PATHFINDER.md](docs/PATHFINDER.md)
+- **eMagie deliveries** (tours on foot with a backpack, parcels and a trail of sparks): [docs/COURIER.md](docs/COURIER.md)
 - **Events module (concerts, artist reveals, brand campaigns):** [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md)
 - **Stage FX, operator console and beat-synced presets:** [docs/STAGE-FX.md](docs/STAGE-FX.md) · [docs/MUSIC-SYNC.md](docs/MUSIC-SYNC.md)
 - [Backstage, artist village and partner fence](docs/BACKSTAGE.md)
@@ -170,6 +172,7 @@ Paper 26.4 + ViaBackwards (26.4 and 26.3 clients), void world, anchor at `0 80 0
 | Path | What |
 |---|---|
 | `plugins/nibiru-core/` | NibiruCore, the project core: build helpers, world setup, generators and the module API. Build: `./gradlew build` (JDK 25) → `plugin/build/libs/NibiruCore-<version>.jar` |
+| `plugins/nibiru-courier/` | NibiruCourier, the eMagie delivery tours (core module `courier`). Build: `./gradlew build` → `build/libs/NibiruCourier-<version>.jar` |
 | `plugins/nibiru-core/api/` | `ro.nibiru.core.api`: interfaces, records and events that modules compile against (`compileOnly`) |
 | `plugins/nibiru-core/plugin/` | The implementation (commands, generators, services); its jar bundles the api classes |
 | `plugins/nibiru-events/` | NibiruEvents module (by Askarion), built on the core API: events, show engine synced to music, stage fixtures (flames, fireworks, CO2, lasers, lights), brand campaigns; command `/ne`. Build: `./gradlew build` (JDK 25). See [its README](plugins/nibiru-events/README.md) |

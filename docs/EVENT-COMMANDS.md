@@ -86,6 +86,7 @@ Every new command goes in this table, in the same commit.
 | `/ne hypeplay build` | admin | Save the original blocks and open the [Hype Play hall](HYPE-PLAY.md). |
 | `/ne hypeplay status` | admin | Show the overlay, backup, model and game status. |
 | `/ne hypeplay restore` | admin | Stop play and restore the saved blocks before moving anchors. |
+| `/ne play <id>` | everybody | Play the game of the brand stand you are standing at |
 | `/ne activation list` | admin | Brand activations ([ACTIVATIONS.md](ACTIVATIONS.md)) |
 | `/ne activation test <id>` | admin | Start an activation game for yourself |
 | `/ne activation reset <player>` | admin | Clear a player's cooldowns and daily counts |
