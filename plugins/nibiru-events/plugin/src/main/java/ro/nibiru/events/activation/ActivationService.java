@@ -376,8 +376,9 @@ public final class ActivationService implements Listener {
         if (!brandName.isEmpty()) {
             text.append("<color:").append(color).append("><b>").append(Text.escape(brandName)).append("</b></color>\n");
         }
-        text.append("<white>").append(a.name()).append("</white>\n<gray>Click pe stand ca sa joci</gray>");
-        if (a.points() > 0) {
+        text.append("<white>").append(hasCommand(a) ? a.string("command-title", a.name()) : a.name()).append("</white>\n<gray>")
+                .append(hasCommand(a) ? a.string("command-hint", "Click pe stand") : "Click pe stand ca sa joci").append("</gray>");
+        if (a.points() > 0 && !hasCommand(a)) {
             text.append("\n<gold>pana la ").append(a.points()).append(" ").append(points.unit()).append("</gold>");
         }
         stand.sign = base.getWorld().spawn(Frames.offset(base, 0, 0.19, 0.56), TextDisplay.class, d -> {
@@ -472,11 +473,32 @@ public final class ActivationService implements Listener {
         }
         if (route.target().equals("station")) {
             Activation a = activations.get(route.activation());
-            if (a != null) {
+            if (a != null && !runCommand(player, a)) {
                 start(player, a);
             }
         }
         return true;
+    }
+
+    /** A stand can open another plugin's menu instead of its game ({@code command}), while that plugin is there. */
+    private static boolean runCommand(Player player, Activation a) {
+        return hasCommand(a) && player.performCommand(a.string("command", ""));
+    }
+
+    private static boolean hasCommand(Activation a) {
+        String needs = a.string("command-plugin", "");
+        return !a.string("command", "").isBlank() && (needs.isBlank() || Bukkit.getPluginManager().isPluginEnabled(needs));
+    }
+
+    /** {@code /ne play}: the game of a stand the player is standing at. Returns a reason when it can't. */
+    public Optional<String> play(Player player, String id) {
+        Activation a = activations.get(id);
+        Location base = a == null ? null : zones.anchor(a.anchor()).map(l -> Frames.offset(l, a.offset())).orElse(null);
+        if (base == null) return Optional.of("nu exista jocul asta");
+        if (base.getWorld() != player.getWorld() || base.distance(player.getLocation()) > leaveDistance) {
+            return Optional.of("vino langa stand");
+        }
+        return start(player, a);
     }
 
     /** Starts a game for a player (also {@code /ne activation test}). Returns a reason when it can't. */

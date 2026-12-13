@@ -28,6 +28,7 @@ import ro.nibiru.core.service.command.NibiruCommands;
 import ro.nibiru.core.service.data.PlayerDataStore;
 import ro.nibiru.core.service.module.ModuleManager;
 import ro.nibiru.core.service.pack.ResourcePackManager;
+import ro.nibiru.core.service.path.PathService;
 import ro.nibiru.core.service.point.PointRegistry;
 import ro.nibiru.core.service.point.WaypointMigration;
 import ro.nibiru.core.service.telemetry.JsonlTelemetry;
@@ -60,6 +61,7 @@ public final class CoreApi implements NibiruCoreApi, Listener {
     private final AudienceService audiences;
     private final WallClockService clock;
     private final ModuleManager modules;
+    private final PathService paths;
 
     public CoreApi(NibiruCore plugin) {
         this.plugin = plugin;
@@ -77,6 +79,7 @@ public final class CoreApi implements NibiruCoreApi, Listener {
         this.playerData = new PlayerDataStore(dataDir.resolve("playerdata"), plugin.getLogger());
         this.resourcePack = new ResourcePackManager(plugin);
         this.audiences = new AudienceService(zones);
+        this.paths = new PathService(plugin, zones);
         this.commands = new NibiruCommands(plugin, this);
         this.modules = new ModuleManager(dataDir.resolve("modules"), plugin.getLogger(), () -> this, id -> {
             commands.unregisterAll(id);
@@ -106,6 +109,7 @@ public final class CoreApi implements NibiruCoreApi, Listener {
         pm.registerEvents(resourcePack, plugin);
         pm.registerEvents(modules, plugin);
         clock.start();
+        paths.start();
         plugin.getServer().getScheduler().runTaskTimer(plugin, zones::sweep, 20L, 20L);
         long autosave = Math.max(10, plugin.getConfig().getLong("player-data.autosave-seconds", 60)) * 20L;
         plugin.getServer().getScheduler().runTaskTimer(plugin, () -> io.execute(playerData::flush), autosave, autosave);
@@ -115,6 +119,7 @@ public final class CoreApi implements NibiruCoreApi, Listener {
         clock.loadConfig(plugin.getConfig());
         telemetry.setEnabled(plugin.getConfig().getBoolean("telemetry.enabled", true));
         resourcePack.loadConfig();
+        paths.loadConfig(plugin.getConfig());
     }
 
     /** /nebuniru reload: core files first, then every module. */
@@ -128,6 +133,7 @@ public final class CoreApi implements NibiruCoreApi, Listener {
 
     public void stop() {
         modules.disableAll();
+        paths.stop();
         zones.shutdown();
         try {
             io.execute(playerData::flush);
@@ -238,6 +244,11 @@ public final class CoreApi implements NibiruCoreApi, Listener {
     @Override
     public CommandService commands() {
         return commands;
+    }
+
+    /** Registered in the ServicesManager as {@link ro.nibiru.core.api.path.PathFinder}. */
+    public PathService paths() {
+        return paths;
     }
 
     public NibiruCommands commandTree() {
