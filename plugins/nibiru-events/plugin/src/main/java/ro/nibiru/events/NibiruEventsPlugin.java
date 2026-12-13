@@ -358,6 +358,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         return pointsApi;
     }
 
+    @Override
     public ScreenService screens() {
         return screens;
     }

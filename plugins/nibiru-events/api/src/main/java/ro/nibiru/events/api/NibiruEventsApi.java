@@ -7,6 +7,7 @@ import ro.nibiru.events.api.event.EventService;
 import ro.nibiru.events.api.fixture.FixtureService;
 import ro.nibiru.events.api.fx.EffectService;
 import ro.nibiru.events.api.music.MusicService;
+import ro.nibiru.events.api.screen.ScreenBoard;
 import ro.nibiru.events.api.show.ShowService;
 import ro.nibiru.events.api.zone.ZoneService;
 
@@ -42,4 +43,9 @@ public interface NibiruEventsApi {
 
     /** Masuratori pentru rapoartele catre branduri. */
     AnalyticsService analytics();
+
+    /** Ecranele LED, pentru pluginuri care deseneaza singure (scorul unui joc, de exemplu). */
+    default ScreenBoard screens() {
+        return ScreenBoard.NONE;
+    }
 }
