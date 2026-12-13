@@ -1,35 +1,47 @@
-# Hai la Plajă! – experiență Roblox + site festival
-Proiectul are trei părți: un joc Roblox cu un concert live pe plajă, un site pentru festival și un mic server care leagă jocul de site prin coduri. În joc găsești 3 triunghiuri neon, învârți roata norocului și primești un cod de 12 cifre. Codul îl introduci pe site, unde învârți roata cu premii reale (bilete, merch, VIP).
-## Cum merge demo-ul
-Site-ul din video rulează local, pe calculatorul nostru (localhost:8080, pornit cu Porneste-site.bat). Nu l-am urcat pe un domeniu, fiindcă e doar un demo.
-Partea cu codurile, în schimb, merge pe bune, nu e simulată:
-- API-ul de coduri e un Cloudflare Worker (planul gratuit), la plaja-te-rog-api.nozmiez.workers.dev. Codurile sunt salvate în Cloudflare KV.
-- Când termini quest-ul, serverul jocului cere un cod de la API. Cheia de acces stă în Roblox Secrets, nu în cod și nici în site.
-- Site-ul trimite codul la API. API-ul verifică dacă există și dacă e nefolosit, îl marchează ca folosit și alege premiul pe server. Roata de pe site doar se oprește unde i-a spus serverul.
-- Fiecare cont Roblox primește un singur cod, iar fiecare cod merge o singură dată.
+# Hai la Plaja! on Roblox
 
-Pentru un produs final mai lipsesc câteva lucruri: limită de încercări pe IP, o bază de date tranzacțională în loc de KV și o cheie de producție. Cheia folosită acum e de test.
-## Declarație AI (Art. 5.2)
-Am folosit Claude (Anthropic) ca asistent pe tot proiectul, conectat la Roblox Studio prin MCP. Generate sau asistate de AI:
-- animațiile din joc și cutscene-ul de deschidere al concertului
-- scripturile din joc pentru roata norocului, quest-ul cu triunghiuri și legătura cu API-ul
-- site-ul: HTML, CSS, JavaScript
-- API-ul de coduri (Cloudflare Worker) și scripturile de pornire
-- montajul video-ului de prezentare: tăieturi, texte animate, intro și outro
-### Ideea, conceptul festivalului ca un mockup la un alt festival popular la care nu putem folosi indentiatea ;)), deciziile de design și testarea sunt ale noastre cat si modelele 3D + Grafica!!!!.
-Nu am folosit niciun dataset.
-## Librării și tool-uri
-- Joc: Roblox Studio, Luau
-- Site: HTML/CSS/JS fără framework, three.js r128 pentru harta 3D, fonturile Figtree și Unbounded (Google Fonts), sistemul de design din assets/ (taste-skill, licență MIT)
-- Server local: PowerShell (server.ps1)
+The project has three parts: a Roblox game with a live concert on the beach, a website for the festival, and a small server that links the game to the website through codes. In the game you find 3 neon triangles, spin the Lucky Wheel and get a 12-digit code. You enter the code on the website, where you spin a wheel with real prizes (tickets, merch, VIP).
+
+## How the demo works
+
+The website in the video runs locally, on our computer (`localhost:8080`, started with `Porneste-site.bat`). We didn't put it on a domain, because it is only a demo.
+
+The code part, on the other hand, really works. It isn't simulated:
+
+- The code API is a Cloudflare Worker (free plan) at `plaja-te-rog-api.nozmiez.workers.dev`. The codes are stored in Cloudflare KV.
+- When you finish the quest, the game server asks the API for a code. The access key is kept in Roblox Secrets, not in the code and not in the website.
+- The website sends the code to the API. The API checks that the code exists and is unused, marks it as used and picks the prize on the server. The wheel on the website only stops where the server told it to.
+- Each Roblox account gets a single code, and each code works only once.
+
+A finished product still needs a few things: a limit on attempts per IP, a transactional database instead of KV, and a production key. The key used now is a test key.
+
+## AI declaration (Art. 5.2)
+
+We used Claude (Anthropic) as an assistant throughout the project, connected to Roblox Studio through MCP. Generated or assisted by AI:
+
+- the in-game animations and the opening cutscene of the concert
+- the in-game scripts for the Lucky Wheel, the triangle quest and the link to the API
+- the website: HTML, CSS, JavaScript
+- the code API (Cloudflare Worker) and the startup scripts
+- the editing of the presentation video: cuts, animated text, intro and outro
+
+The idea, the concept (a mock-up of another popular festival whose identity we can't use), the design decisions, the testing, the 3D models and the graphics are our own.
+
+No dataset was used.
+
+## Libraries and tools
+
+- Game: Roblox Studio, Luau
+- Website: HTML/CSS/JS without a framework, three.js r128 for the 3D map, the Figtree and Unbounded fonts (Google Fonts), the design system in `assets/` (taste-skill, MIT license)
+- Local server: PowerShell (`server.ps1`)
 - API: Cloudflare Workers, Workers KV, Wrangler
-- Video: înregistrat cu Medal, montat cu FFmpeg, OpenCV și Cairo, fonturile Anton și DM Sans
+- Video: recorded with Medal, edited with FFmpeg, OpenCV and Cairo, the Anton and DM Sans fonts
 
-Instrucțiunile tehnice de instalare sunt în SETUP.md.
+The technical setup instructions are in the `README.md` inside [`SitePlajaTeRog-2.zip`](SitePlajaTeRog-2.zip) (`SitePlajaTeRog/README.md`).
 
 ---
 
-## Hai la Plaja! on Roblox
+## The concept demo
 
 **The concert keeps playing while you hunt for three neon triangles.** In this Roblox concept, a hoverboard takes you from the foot of the stage to the shoreline and back. Find all three to unlock the Lucky Wheel and earn spins on the resort website.
 
@@ -92,4 +104,3 @@ The site sketches out four nights on two stages at the beach in Navodari, Consta
 
 - [`Scene.rbxl`](Scene.rbxl): the Roblox place of the concept demo. Open it in Roblox Studio.
 - [`SitePlajaTeRog-2.zip`](SitePlajaTeRog-2.zip): the companion website and its code API. It holds the site (`index.html`, the map editor `harta.js`), the Cloudflare Worker that issues and checks the one-use codes (`api/`), and the two Roblox scripts that ask it for codes (`roblox/PlajaCodes.server.lua`, `roblox/PlajaCodeUI.client.lua`). Its own `README.md` explains setup. The Roblox key isn't in the files: it is set as a Cloudflare secret (`ROBLOX_KEY`) and a Roblox secret (`plaja_api_key`).
-- The `SETUP.md` mentioned in the Romanian description above is the `README.md` inside `SitePlajaTeRog-2.zip` (`SitePlajaTeRog/README.md`).

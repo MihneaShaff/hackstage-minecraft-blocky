@@ -6,6 +6,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 09:43 — README: Roblox project description and AI declaration in English
+- The Romanian description from 09:42 is now in English. The [Roblox README](roblox/README.md) opens with it: the three parts (game, website, code API), how the demo and the codes work, what production still needs, the AI declaration (Art. 5.2) and the tools. The screenshot tour follows, and setup points to the `README.md` inside `SitePlajaTeRog-2.zip`.
+- The main [README](README.md#the-roblox-project) gets a short version in its Roblox section, and the Roblox AI use, tools and human work are added to the existing [declarations](README.md#declarations-hackstage-rules-art-52).
 ### 09:42 — Roblox README: project description and AI declaration
 - The [roblox folder README](roblox/README.md) now opens with the team's Romanian description for the judges: how the game, the website and the code API fit together, how the demo runs, the AI declaration (Art. 5.2) and the libraries and tools used. The English tour with screenshots follows below it, unchanged.
 - The setup instructions it points to (`SETUP.md`) are the `README.md` inside `SitePlajaTeRog-2.zip`; the Files section now says so.
