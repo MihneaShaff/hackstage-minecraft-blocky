@@ -79,6 +79,7 @@ other work (load 35 to 40). All of it on the worker thread:
 | Spawn | Lunapark (-203, -213) | 316 m | 27 ms |
 | eMagie stand | Central Stage (192, -150) | 208 m | 16 ms |
 | eMagie stand | OPA! stand | 46 m | 0.7 ms |
+| Next to Hype Play (100, 60) | Its upper floor (128, 85, 62), up the stairs | 76 m | 9 ms |
 
 ## Commands (`nibiru.admin`)
 

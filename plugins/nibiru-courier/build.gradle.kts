@@ -1,7 +1,7 @@
 plugins { java }
 
 group = "ro.nibiru"
-version = "0.1.0"
+version = "0.1.1"
 
 repositories {
     mavenCentral()
@@ -17,9 +17,9 @@ val betterModel = providers.gradleProperty("betterModelJar").orElse(
 dependencies {
     compileOnly(files(betterModel))
     compileOnly(paper)
-    compileOnly("ro.nibiru:nibiru-core-api:0.4.6")
+    compileOnly("ro.nibiru:nibiru-core-api:0.5.1")
     testImplementation(paper)
-    testImplementation("ro.nibiru:nibiru-core-api:0.4.6")
+    testImplementation("ro.nibiru:nibiru-core-api:0.5.1")
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

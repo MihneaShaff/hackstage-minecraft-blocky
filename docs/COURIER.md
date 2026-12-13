@@ -124,3 +124,9 @@ In the real 26.4 client on a copy of the live map with the new district, on 13 D
 Also seen: a broken fragile parcel, death and respawn, a teleport, flying, stopping from the menu, the daily limit, and a client that left and came back within the 5 minutes (backpack, parcel and trail return, the bonus is gone).
 
 `/nebuniru courier check` walks 126 routes in 10 seconds: **42 of 42 addresses** can be reached and left again.
+
+## Deploy (0.1.1 on top of what is live)
+
+1. Jars: `NibiruCore-0.5.1.jar` (path finder walks around benches and kerbs) and `NibiruCourier-0.1.1.jar` (another floor is off the trail, the parcel lands beside the person); remove 0.5.0 and 0.1.0.
+2. In `plugins/NibiruCore/modules/courier/courier.yml`, set `hanorak` to `at: [143.5, 80, 241.5, 180]` (a file already on the server is never overwritten).
+3. Restart, then `/nebuniru courier check`: it should say 42 of 42.
