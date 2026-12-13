@@ -11,9 +11,9 @@ links:                       # what you can do with points outside the shop
   food: [9.5, 80, 240.5, 0]  # food boulevard, until it has a point of its own
 
 collections:
-  palarii: {name: "Palarii", art: shop_hats, text: "Capul sus, soarele bate."}
-  accesorii: {name: "Accesorii", art: shop_accessories, text: "Detaliile fac nebunul."}
-  haine: {name: "Haine", art: shop_clothes, text: "Moda de plaja, aprobata de mascota."}
+  palarii: {name: "Palarii", art: merch_bucket_hat, text: "Capul sus, soarele bate."}
+  accesorii: {name: "Accesorii", art: merch_sunglasses, text: "Detaliile fac nebunul."}
+  haine: {name: "Haine", art: merch_planet_hoodie, text: "Moda de plaja, aprobata de mascota."}
   drop: {name: "Dropul zilei", art: shop_drop, text: "Un singur model pe zi, putine bucati. Maine e altul."}
 
 racks:                       # which collection a piece of furniture sells
@@ -32,7 +32,9 @@ items:
   cap: {name: "Sapca cu planeta", text: "Cozorocul tine umbra, planeta tine stilul.", price: 90, collection: palarii, slot: head, color: "#8a3ffc", wheel: true}
   sunglasses: {name: "Ochelari de soare", text: "Roz. Vezi totul mai frumos.", price: 90, collection: accesorii, slot: head, color: "#ff5fb0", wheel: true}
   bumbag: {name: "Borseta", text: "Incap bratara, bani de langos si un vis.", price: 110, collection: accesorii, slot: chest, color: "#ff8a3d", wheel: true}
+  cat_ears: {name: "Urechi de pisica", text: "Miau, dar pe ritm.", price: 100, collection: palarii, slot: head, color: "#ff5fb0"}
   bucket_hat: {name: "Palarie bucket", text: "Clasicul plajei. Se spala singura in mare.", price: 120, collection: palarii, slot: head, color: "#43e0ff", wheel: true}
+  star_visor: {name: "Cozoroc cu stele", text: "Tu esti capul de afis.", price: 130, collection: palarii, slot: head, color: "#f5b014"}
   headphones: {name: "Casti de DJ", text: "Nu canta nimic. Arati ca si cum ar canta.", price: 150, collection: accesorii, slot: head, color: "#2a1548"}
   towel_cape: {name: "Prosop pelerina", text: "Supererou pe nisip.", price: 160, collection: haine, slot: chest, color: "#f5b014"}
   backpack: {name: "Rucsac racheta", text: "Nu zboara. Inca.", price: 200, collection: accesorii, slot: chest, color: "#ff5fb0"}

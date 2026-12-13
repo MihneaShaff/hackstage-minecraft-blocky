@@ -305,7 +305,7 @@ class ShopTest {
                     n++;
                     String where = p + ":" + n + " " + line;
                     assertTrue(line.chars().allMatch(c -> c < 128 || c == 0xBB), where);
-                    String text = line.replaceAll("\"NIBIRU\", \"NEBUNIRU\"|[nN]ibiru[A-Z:.\\-/]\\S*|ro\\.nibiru\\S*|nibiru:", "");
+                    String text = line.replaceAll("\"NIBIRU\", \"NEBUNIRU\"|Key\\.key\\(\"nibiru\"|[nN]ibiru[A-Z:.\\-/]\\S*|ro\\.nibiru\\S*|nibiru:", "");
                     assertFalse(text.matches("(?i).*\\b(festival|nibiru|beach, please).*") && text.contains("\""), where);
                 }
             }

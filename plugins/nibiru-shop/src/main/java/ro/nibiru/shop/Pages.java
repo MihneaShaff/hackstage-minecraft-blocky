@@ -388,7 +388,7 @@ final class Pages {
                     x.performCommand(show);
                 }),
                 card("shop_food", "Mancare", "Restaurantele de pe bulevard, cu ospatar la masa.", "", table != null, table == null ? null : x -> go(x, table)),
-                card("shop_clothes", "NEBUNIRU Shop", "Haine, palarii si dropul zilei.", "", true, x -> {
+                card("merch_planet_hoodie", "NEBUNIRU Shop", "Haine, palarii si dropul zilei.", "", true, x -> {
                     if (shop.inShop(x)) hub(x);
                     else shop.travel(x);
                 }),

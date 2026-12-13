@@ -267,7 +267,7 @@ final class Store implements Listener {
         button(desk, 1.6f, 1.4f, clicked::reception);
         layout.numbered("shop.mirror.").forEach((n, at) -> button(at.ahead(1.6), 1.2f, 2.2f, p -> clicked.mirror(p, n)));
         layout.numbered("shop.mannequin.").forEach((n, at) -> {
-            boolean modelled = betterModel && layout.models().stream().anyMatch(m -> m.id().equals("shop_mannequin"));
+            boolean modelled = betterModel && layout.models().stream().anyMatch(m -> m.id().startsWith("shop_mannequin"));
             window.add(spawn(at, ArmorStand.class, a -> {
                 a.setInvisible(modelled);
                 a.setBasePlate(false);
