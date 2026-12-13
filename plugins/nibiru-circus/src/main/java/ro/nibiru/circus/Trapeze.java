@@ -10,8 +10,10 @@ final class Trapeze implements Game {
 
     static final int DAILY = 6;
     private static final double SECONDS = 24;
-    /** From the pivot under the roof down to the hips of somebody who holds on to the bar. */
-    private static final double REACH = 7.1;
+    /** From the pivot under the roof down to the top of the bar in circus_trapeze (89 model pixels). */
+    private static final double REACH = 89 / 16.0;
+    /** The seat sits this far under the hips, like the cannon seat. */
+    private static final double HIPS = -.35;
 
     private final Stage stage;
     private final Cast cast;
@@ -31,7 +33,7 @@ final class Trapeze implements Game {
         this.pivot = model.at;
         this.below = stage.at(pivot.getX(), deck, pivot.getZ());
         this.exit = exit;
-        model.onMade(() -> model.model().turn("circus_trapeze_swing", () -> new Quaternionf().rotateX((float) Math.toRadians(angle))));
+        model.onMade(() -> model.model().turn("circus_trapeze_swing", () -> new Quaternionf().rotateX((float) Math.toRadians(swing()))));
     }
 
 
@@ -47,14 +49,13 @@ final class Trapeze implements Game {
             return;
         }
         angle = 0;
-        Location at = pivot.clone().add(0, -REACH, 0);
+        Location at = pivot.clone().add(0, -REACH + HIPS, 0);
         at.setYaw(0);
         seat = Seat.sit(stage, p, at);
         if (seat == null) return;
         since = stage.now();
         height = best = Swing.START;
         pushedAt = 0;
-        if (model.model() != null) model.model().stop("idle");
         stage.sound(pivot, 40, "item.armor.equip_leather", 1, .8f);
         stage.particle(below.clone().add(0, 1, 0), Particle.POOF, 12, .4, .05);
         Text.title(p, "", "<#4fd8ff>SPACE cand treci prin cel mai jos punct</#4fd8ff>", 3000);
@@ -84,7 +85,7 @@ final class Trapeze implements Game {
         double calm = Math.clamp((SECONDS - t) / 2.5, 0, 1);
         angle = Swing.angle(height * calm, t);
         double a = Math.toRadians(angle);
-        seat.move(pivot.getX(), pivot.getY() - Math.cos(a) * REACH, pivot.getZ() + Math.sin(a) * REACH);
+        seat.move(pivot.getX(), pivot.getY() - Math.cos(a) * REACH + HIPS, pivot.getZ() - Math.sin(a) * REACH);
         if (++ticks % 3 == 0) {
             int bars = (int) Math.round((height - Swing.START / 2) / (Swing.TOP - Swing.START / 2) * 10);
             Text.bar(seat.rider, (Swing.push(t) ? "<b><#7dff7a>ACUM!</#7dff7a></b> " : "<gray>.....</gray> ") + "<#4fd8ff>" + "|".repeat(bars)
@@ -102,12 +103,16 @@ final class Trapeze implements Game {
         purse.pay(p, "trapeze", points, DAILY, "Trapezul");
     }
 
+    /** The rider's swing, or a slow idle sway when the bar is free. */
+    private double swing() {
+        return seat != null ? angle : 10 * Math.sin(stage.now() * Math.PI / 2);
+    }
+
     @Override
     public void stop() {
         Seat was = seat;
         seat = null;
         angle = 0;
-        if (model.model() != null) model.model().play("idle");
         if (was == null) return;
         was.free(exit);
         stage.sound(exit, 24, "entity.slime.squish", .6f, 1.2f);

@@ -6,6 +6,12 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 07:03 — The Big Top games and 60 funny beach scenes are ready to install (test server only)
+- **Human cannon:** click *Tunarul Bum*, aim with the mouse, hold SPACE for the power, fly through three hoops into the net. Up to 9 points a shot, the best shot of the day stands on the podium with the player's skin.
+- **Hammer tower** (*Nea Ciocan*), **trapeze** (*Acrobata Lili*) and free **popcorn** (*Porumbita*). Every game starts at a person you can see.
+- **Beaches:** 60 funny scenes (a duck captain, a crab band, a dolphin, a telescope...) that hop and say a line when clicked. `/nebuniru circus check` tested all 60 places on the test copy of the beaches: none needed moving.
+- Tried with a real player on the test server: [cannon](docs/img/circus/flight-hoop.jpg), [net](docs/img/circus/net.jpg), [hammer](docs/img/circus/hammer.jpg), [trapeze](docs/img/circus/trapeze.jpg), [duck](docs/img/circus/decor-click.jpg). Not on the live server yet. How it works: [CIRCUS.md](docs/CIRCUS.md).
+
 ### 05:33 — Booth 039 guide for Hackstage.ai judges
 - Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
 - Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.

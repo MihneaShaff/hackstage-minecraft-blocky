@@ -65,6 +65,14 @@ final class Check {
         }));
     }
 
+    /** One model where somebody stands, facing where they look (rounded to a quarter turn). */
+    void here(String id, Location at, Consumer<String> say) {
+        double yaw = Math.round(at.getYaw() / 90.0) * 90;
+        Layout.Model m = new Layout.Model(id, new double[]{Math.floor(at.getX()) + .5, Math.floor(at.getY()), Math.floor(at.getZ()) + .5}, yaw);
+        Set<String> wrong = problems(m, m.at()[0], m.at()[2]);
+        say.accept(id + " aici: " + (wrong.isEmpty() ? "loc bun" : String.join(", ", wrong)));
+    }
+
     private double[] better(Layout.Model m) {
         double[] best = null;
         double far = SEARCH + 1;

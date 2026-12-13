@@ -59,6 +59,7 @@ final class CircusModule implements NibiruModule, Listener {
     private Trapeze trapeze;
     private Popcorn popcorn;
     private Check check;
+    private Lights lights;
     private List<Game> games = List.of();
     private Runnable unhook;
     private BukkitTask ticker;
@@ -89,7 +90,11 @@ final class CircusModule implements NibiruModule, Listener {
                     to.sendMessage("Verific decorul de pe plaje...");
                     check.run(to::sendMessage);
                     return Command.SINGLE_SUCCESS;
-                })));
+                }).then(Commands.literal("here").then(Commands.argument("model", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    if (!(c.getSource().getExecutor() instanceof Player p)) return 0;
+                    check.here(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "model"), p.getLocation(), c.getSource().getSender()::sendMessage);
+                    return Command.SINGLE_SUCCESS;
+                })))));
         start();
     }
 
@@ -147,6 +152,7 @@ final class CircusModule implements NibiruModule, Listener {
         for (int i = 0; i < AUDIENCE.size(); i++) cast.audience("spectator." + (i + 1), AUDIENCE.get(i), stage.at(tent.point("spectator." + (i + 1))));
 
         middle = stage.at(X, 82, Z);
+        lights = new Lights(stage, X, Z);
         if (Bukkit.getPluginManager().isPluginEnabled("BetterModel")) {
             try {
                 unhook = Models.onReload(() -> Bukkit.getScheduler().runTask(plugin, () -> {
@@ -167,6 +173,7 @@ final class CircusModule implements NibiruModule, Listener {
         unhook = null;
         games.forEach(Game::stop);
         games = List.of();
+        if (lights != null) lights.close();
         open = false;
         if (cast != null) cast.hide();
         if (scene != null) scene.close();
@@ -197,6 +204,7 @@ final class CircusModule implements NibiruModule, Listener {
             else shut();
         }
         if (!open) return;
+        if (ticks % 100 == 0) lights.refresh(stage.near(middle, OPEN));
         act = cannon.act();
         cast.tick(act);
         if (ticks % 200 == 0) record.midnight();
@@ -205,6 +213,7 @@ final class CircusModule implements NibiruModule, Listener {
     }
 
     private void open() {
+        lights.refresh(stage.near(middle, OPEN));
         cast.show();
         record.show();
         hammer.show();
@@ -216,6 +225,7 @@ final class CircusModule implements NibiruModule, Listener {
 
     /** Nobody is near: every person, sign and click box goes away. The models close by themselves. */
     private void shut() {
+        lights.close();
         games.forEach(Game::stop);
         cast.hide();
         record.hide();

@@ -18,7 +18,8 @@ record Models(DummyTracker tracker) implements Visual {
     static Visual create(String id, Location at) {
         return BetterModel.model(id).map(r -> {
             Models m = new Models(r.create(BukkitAdapter.adapt(at)));
-            m.play("idle");
+            // The trapeze swing is driven from code, so a rider stays on the bar; its idle would add up with it.
+            if (!id.equals("circus_trapeze")) m.play("idle");
             return m;
         }).orElse(null);
     }
@@ -61,7 +62,8 @@ record Models(DummyTracker tracker) implements Visual {
     @Override
     public void turn(String bone, Supplier<Quaternionf> by) {
         var b = tracker.bone(bone);
-        if (b != null) b.addLocalRotModifier(x -> x == b, q -> q.mul(by.get()));
+        // A copy: the quaternion handed in belongs to BetterModel, and changing it would add up every frame.
+        if (b != null) b.addLocalRotModifier(x -> x == b, q -> new Quaternionf(q).mul(by.get()));
     }
 
     @Override

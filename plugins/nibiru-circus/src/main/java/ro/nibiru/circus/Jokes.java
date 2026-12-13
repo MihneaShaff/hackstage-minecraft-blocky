@@ -46,7 +46,7 @@ final class Jokes {
         p.hop();
         stage.sound(p.at, 20, j.sound, .9f, j.pitch);
         stage.particle(p.at.clone().add(0, height * .8, 0), j.particle, 10, .5, .05);
-        TextDisplay line = stage.sign(p.at.clone().add(0, height + .5, 0), "<white>" + j.lines.get(n % j.lines.size()) + "</white>", .85f);
+        TextDisplay line = stage.sign(p.at.clone().add(0, height + 1, 0), "<white>" + j.lines.get(n % j.lines.size()) + "</white>", .85f);
         line.setLineWidth(170);
         stage.later(50, () -> {
             busy.remove(p);

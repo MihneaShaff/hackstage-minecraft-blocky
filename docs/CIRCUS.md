@@ -26,6 +26,7 @@ Who stands where: the ringmaster, Porumbita and Nea Ciocan at the layout's `npc.
 |---|---|
 | `/nebuniru circus` | Is somebody in the tent, how many models are shown, who plays |
 | `/nebuniru circus check` | Looks at the real blocks under all 60 beach scenes and prints each bad place with the nearest good one |
+| `/nebuniru circus check here <model>` | The same test for one model where you stand, facing your look (quarter turns), e.g. before moving a scene |
 | `/nebuniru modules reload circus` | Puts players down, removes everything and starts again |
 
 The check wants, for each scene: plain sand under it and 0.6 blocks around it, only air inside it, no door or gate within 4 blocks, no named point, other game or character next to it, no other scene, and nothing on the zipline landing (X 200..214, Z 373..414). Run it again after any building work on the beaches. To move a scene, add it to `MOVED` in `models/decor/layout.py`, run the script and build the plugin.
@@ -33,14 +34,31 @@ The check wants, for each scene: plain sand under it and 0.6 blocks around it, o
 ## How it works
 
 - **Only near players.** Models are BetterModel dummies (packets). Each is made when somebody comes within 46 blocks (tent) or 60 blocks (beach) and closed when the last one leaves, and so are its animations. People, signs and click boxes of the tent exist while somebody is within 46 blocks of its middle.
+- **Light in the tent.** The Big Top has no windows. Invisible light blocks (level 14, a 6 block grid at Y 85, only where there is air) are sent to the clients of the visitors inside, every 5 seconds; the world itself is not changed and they are taken back when a visitor leaves.
 - **Nothing stays behind.** Entities are not saved with the world. Quit, death, reload and shutdown put the player on the deck and remove the rest. Popcorn never enters the inventory.
 - **The flight is worked out when the cannon fires** (`Flight`), then read from the wall clock, so lag doesn't change the score. It is the contract's arc as a real throw: 2.3 seconds for the perfect shot, `25.5 x t x (1 - t)` over the straight line. Ropes keep the rider in the lane between the mast and the audience; the canvas only bumps the rider down.
 - **Aim.** The barrel follows the look: 8 degrees to each side, 33 to 58 degrees up. `circus_cannon_yaw` and `circus_cannon_pitch` are turned by code, the seat and the muzzle with them.
+- **Trapeze.** The swing bone of `circus_trapeze` is turned by code only (its `idle` is not played, or it would add to the ride): a slow sway when the bar is free, the rider's swing when somebody holds on. The rider sits on the model's bar, 89 model pixels (5.56 blocks) under the pivot, so the player and the painted acrobat move as one.
 - **Points** go through `PointsBank` with the limits above, kept per player by the core (`daily.cannon` and so on). Without NibiruEvents the games run without points.
 - **Without BetterModel** the games still work, without models.
 - Lines, sounds, sizes of the clickable models: `src/main/resources/props.yml`. Record of the day: `plugins/NibiruCore/modules/circus/record.yml`.
 
 Unit tests cover the arc, hoops, landing rings, lane and roof limits for every aim, the daily limit, hammer and trapeze: `gradlew build` in the plugin folder.
+
+## Tested on the test rig (2026-12-13)
+
+On the rig (`tools/rt`, the coast pasted first, NibiruEvents 0.7.11 for the points), with a real client, everything started from the attendants:
+
+| | |
+|---|---|
+| ![Aim](img/circus/aim.jpg) In the barrel: the gold dots and the hint | ![BUM](img/circus/flight-bum.jpg) Third person, the shot |
+| ![Hoop](img/circus/flight-hoop.jpg) Through hoop 3, +3 | ![Net](img/circus/net.jpg) *In plasa! 8 din 9*, +8 points |
+| ![Hammer](img/circus/hammer.jpg) Bell on the hammer tower, +2 | ![Trapeze](img/circus/trapeze.jpg) On the trapeze bar, 26 degrees |
+| ![Popcorn](img/circus/popcorn.jpg) Porumbita throws the popcorn, +1 | ![Duck](img/circus/decor-click.jpg) A click on the duck: hop, sound, one line |
+
+Beach scenes as they stand on the pasted coast: [castle](img/circus/decor-castle.jpg), [crab band](img/circus/decor-crab-band.jpg), [dolphin](img/circus/decor-dolphin.jpg), [duck](img/circus/decor-duck.jpg), [sunbather](img/circus/decor-sunbather.jpg), [telescope](img/circus/decor-telescope.jpg). The check said `60 locuri, 0 de mutat`; [check-a](img/circus/check-a.jpg), [check-b](img/circus/check-b.jpg), [check-c](img/circus/check-c.jpg) show it, [tent](img/circus/tent.jpg) the lit tent.
+
+Seen on the rig and worth knowing: the duck has a street lamp 2 blocks in front of it, so from that side a click hits the lamp; click it from the side. The rig's world is the test copy plus the pasted coast, not a copy of the live server, so run the check again on live.
 
 ## Install
 

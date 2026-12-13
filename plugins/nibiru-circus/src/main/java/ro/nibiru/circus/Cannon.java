@@ -47,7 +47,8 @@ final class Cannon implements Game {
         this.entry = stage.at(layout.point("cannon.entry"));
         double[] s = layout.point("cannon.seat");
         double up = s[1] - field.pivot().y(), out = field.pivot().z() - s[2], r = Math.sqrt(.5);
-        along = (up + out) * r;
+        // The layout's seat leaves the eyes behind the lip in first person: the rider sits 0.7 further out.
+        along = (up + out) * r + .7;
         across = (up - out) * r;
         // BetterModel turns the model half around, so the pitch axis points the other way.
         model.onMade(() -> {
@@ -69,7 +70,7 @@ final class Cannon implements Game {
         }
         Location at = place();
         at.setYaw((float) Flight.NORTH);
-        at.setPitch(5);
+        at.setPitch(-10);
         seat = Seat.sit(stage, p, at);
         if (seat == null) return;
         held = false;
@@ -217,8 +218,12 @@ final class Cannon implements Game {
         var at = flight.at(t);
         seat.move(at.x(), at.y() + HIPS, at.z());
         Location here = location(at);
-        stage.particle(here, Particle.CLOUD, 2, .12, .01);
-        stage.particle(here, Particle.END_ROD, 1, .15, .01);
+        // The trail stays behind the rider, and out of the rider's own camera.
+        var back = flight.at(Math.max(0, t - .12));
+        Location trail = location(back);
+        var others = stage.near(here, 40).stream().filter(v -> v != p).toList();
+        stage.api.audiences().particle(others, Particle.CLOUD, trail, 2, .12, .12, .12, .01, null);
+        stage.api.audiences().particle(others, Particle.END_ROD, trail, 1, .15, .15, .15, .01, null);
         if (ticks % 8 == 0) p.playSound(p, "minecraft:entity.phantom.flap", .5f, 1.5f);
         for (int i = 0; i < 3; i++) {
             if ((seen & 1 << i) != 0 || flight.hoop(i) < 0 || t < flight.hoop(i)) continue;
