@@ -142,7 +142,7 @@ final class Cannon implements Game {
         switch (step) {
             case AIM -> {
                 aim(p);
-                if (ticks % 10 == 0) Text.bar(p, "<white>Tine apasat <b><#ffd166>SPACE</#ffd166></b> si da-i drumul, sau click de doua ori</white> <gray>· SHIFT iesi</gray>");
+                if (ticks % 10 == 0) Text.bar(p, "<white>Tine apasat <b><#ffd166>SPACE</#ffd166></b> si da-i drumul, sau click stanga de doua ori</white> <gray>· SHIFT iesi</gray>");
                 if (t > PATIENCE) {
                     end(entry);
                     say("Urmatorul curajos, va rog!");

@@ -6,13 +6,14 @@ Plugin `plugins/nibiru-circus`, core module `circus`. Models and positions come 
 
 | Where | How | Points | Daily limit |
 |---|---|---|---|
-| **Human cannon** | Click *Tunarul Bum* next to the cannon and you are in the barrel. Look around to aim (gold dots show the way). Hold **SPACE** and let go for the power, or click twice. Drum roll, 3, 2, 1, BUM. | Hoops 1 + 2 + 3, landing 3 gold, 2 pink, 1 cyan. Up to 9 | 30 |
-| **Hammer tower** | Click *Nea Ciocan*, then click again (anywhere) when the white marker is in the gold zone. | Bell 2, and 1 more for every bell in a row (up to 5). Pink zone 1 | 15 |
-| **Trapeze** | Click *Acrobata Lili*: you hang under the acrobat on the bar. Press **SPACE** (or click) at the lowest point to swing higher, for 24 seconds. | 1 to 3 by the highest swing | 6 |
+| **Human cannon** | Click *Tunarul Bum* next to the cannon and you are in the barrel. Look around to aim (gold dots show the way). Hold **SPACE** and let go for the power, or left-click twice. Drum roll, 3, 2, 1, BUM. | Hoops 1 + 2 + 3, landing 3 gold, 2 pink, 1 cyan. Up to 9 | 30 |
+| **Hammer tower** | Click *Nea Ciocan*, then left-click (anywhere) when the white marker is in the gold zone. | Bell 2, and 1 more for every bell in a row (up to 5). Pink zone 1 | 15 |
+| **Trapeze** | Click *Acrobata Lili*: you hang under the acrobat on the bar. Press **SPACE** (or left-click) at the lowest point to swing higher, for 24 seconds. | 1 to 3 by the highest swing | 6 |
 | **Popcorn cart** | Click *Porumbita*, the seller. Free, every 45 seconds. | 1 | 1 |
 | **Seal, bear, 60 beach scenes** | Click: they hop, make a sound and say a line. | none | |
 
 - **Every game starts at a person you can see** (organizers' rule, 2026-12-13): no invisible click spots. Only the seal, the bear and the beach scenes answer a click on the model itself.
+- In the games a click means the **left** button: with an empty hand, a right-click into the air never reaches the server (vanilla). The attendants answer both buttons.
 - **SHIFT** leaves the cannon (before the shot) and the trapeze. Nobody gets hurt: a miss is a soft cartoon landing on the deck and there is no fall damage.
 - The ringmaster, *Domnul Aplauze*, stands on his stand and comments on everything. Eight people in the audience follow the flight, cheer or shake their heads.
 - The best cannon shot of the day stands on the podium, with the player's own skin. It starts empty every day at midnight, Romania time. A draw keeps the first one.
@@ -57,6 +58,8 @@ On the rig (`tools/rt`, the coast pasted first, NibiruEvents 0.7.11 for the poin
 | ![Popcorn](img/circus/popcorn.jpg) Porumbita throws the popcorn, +1 | ![Duck](img/circus/decor-click.jpg) A click on the duck: hop, sound, one line |
 
 Beach scenes as they stand on the pasted coast: [castle](img/circus/decor-castle.jpg), [crab band](img/circus/decor-crab-band.jpg), [dolphin](img/circus/decor-dolphin.jpg), [duck](img/circus/decor-duck.jpg), [sunbather](img/circus/decor-sunbather.jpg), [telescope](img/circus/decor-telescope.jpg). The check said `60 locuri, 0 de mutat`; [check-a](img/circus/check-a.jpg), [check-b](img/circus/check-b.jpg), [check-c](img/circus/check-c.jpg) show it, [tent](img/circus/tent.jpg) the lit tent.
+
+Also tried in survival mode: three shots after the daily limit paid 7, then 0 and 0 (the limit of 30 holds), and a weak shot lands softly on the deck with full hearts.
 
 Seen on the rig and worth knowing: the duck has a street lamp 2 blocks in front of it, so from that side a click hits the lamp; click it from the side. The rig's world is the test copy plus the pasted coast, not a copy of the live server, so run the check again on live.
 

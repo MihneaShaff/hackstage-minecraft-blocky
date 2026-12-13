@@ -125,7 +125,7 @@ final class Hammer implements Game {
             int level = Swing.strength((i + .5) / cells, zone);
             s.append(i == at ? "<white>█" : level == 3 ? "<#ffd166>▌" : level == 2 ? "<#ff4fd8>▌" : "<#4a3560>▌");
         }
-        return s + "  <white>CLICK!</white>";
+        return s + "  <white>CLICK STANGA!</white>";
     }
 
     @Override
