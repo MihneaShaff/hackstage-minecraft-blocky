@@ -6,6 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 03:28 — The AI chat behind the map is in the repo
+- The full conversation about the server and the first map (12 December, 10:20 to 14:39) is now in [chat-history](chat-history/2026-12-12-blocky-map-and-server.md): every message, and a short list of the work done in between.
+- IP addresses, login codes and similar details are removed. Nothing changed on the server.
+
 ### 02:57 — The new district stands on the test server (not on the live server yet)
 - All new areas were built together on a copy of our live map, without errors and without touching what was there: a **beach on every side** with bars, piers and a lighthouse, a **street with 10 caricature fast-food restaurants**, the **NEBUNIRU Shop**, a **brand plaza with 10 pavilions** and a big **skatepark**.
 - **The map is more colourful:** 146,000 grey ground and wall blocks became pink, gold, coral and blue. It can be undone with one command.
@@ -151,7 +155,8 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 ### 18:14 — The big main stage: more screens, more lights, Front of House, crew corridor and runway 🎪
 - **The stage is about 1.5× bigger:** 149 blocks wide and 44 high, with 4 towers of stacked LED screens, NIBIRU portals in the middle, speaker hangs and 3 layers of depth. Preview: [front](docs/img/stage/front.png), [from above](docs/img/stage/top.png).
 - **Many more screens**, with our own animations (palms and sunset, a planet, an equaliser, stars). Two big side screens show the artist, the track and the BPM.
-- **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, unway-sparks...). New demo: `/ne show play main-stage-demo`.
+- **Lights up top and down low:** 132 fixtures on the truss, the towers, under the deck and along the runway, all usable from shows (	owers, underpass, 
+unway-sparks...). New demo: `/ne show play main-stage-demo`.
 - **Front of House** in the crowd, 50 blocks from the stage:
   - the lighting console opens the operator panel;
   - the mixer shows what is playing, with PLAY / LOOP / STOP / BLACKOUT buttons.
