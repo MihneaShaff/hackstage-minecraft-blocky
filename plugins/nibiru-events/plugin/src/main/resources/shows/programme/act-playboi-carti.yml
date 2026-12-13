@@ -3,8 +3,8 @@ id: act-playboi-carti
 name: "Sah, septica si table"
 music: {track: act-playboi-carti, at: 0s}
 cues:
-  - {beat: intro, type: fixture, target: act-heads, action: "on", color: white, dimmer: 0.4}
-  - {beat: intro 5, type: fixture, target: act-heads, action: color, color: "#c4324e", dimmer: 0.6}
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: white}
+  - {beat: intro 5, type: fixture, target: act-heads, action: color, color: "#c4324e"}
   - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -30, to-yaw: 30, period: 16b, duration: 32b, color: white}
   # White and black move in turns: one lamp at a time, every two beats.
   - {beat: verse 5, type: fixture, target: act-heads, action: flash, pattern: alternate, time: 0.5b, color: white, repeat: 8, every-beats: 2}
@@ -16,8 +16,8 @@ cues:
   - {beat: drop 9, type: fixture, target: act-sparks, action: fountain, pattern: alternate, duration: 4b, repeat: 4, every-beats: 8}
   - {beat: drop 9, type: fixture, target: act-heads, action: color, color: purple}
   - {beat: drop 13, type: fixture, target: act-heads, action: color, color: "#c4324e"}
-  - {beat: break, type: fixture, target: act-heads, action: "on", color: purple, dimmer: 0.35}
-  - {beat: break, type: fixture, target: act-wash, action: color, color: purple, dimmer: 0.4}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: purple}
+  - {beat: break, type: fixture, target: act-wash, action: color, color: purple}
   - {beat: drop2, type: fixture, target: act-paper, action: burst, colors: ["#f5f1ea", "#c4324e", "#211637"]}
   - {beat: drop2, type: fixture, target: act-ice, action: blast, duration: 2b}
   - {beat: drop2, type: fixture, target: act-heads, action: sweep, from-yaw: -40, to-yaw: 40, period: 8b, duration: 48b, color: white}

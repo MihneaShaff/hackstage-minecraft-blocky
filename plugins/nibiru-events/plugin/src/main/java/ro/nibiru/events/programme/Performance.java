@@ -17,9 +17,7 @@ import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.sound.SoundStop;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.TextDisplay;
 import org.bukkit.util.Vector;
 import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.api.music.BeatGrid;
@@ -60,14 +58,13 @@ public final class Performance {
     private final Deque<Location> path = new ArrayDeque<>();
     private final Deque<String> lines = new ArrayDeque<>();
 
+    private final Speech speech;
     private Phase phase;
     private long tick;
     private long phaseStart;
     private Location at;
     private String movement = "idle";
     private double tempo = 120;
-    private TextDisplay bubble;
-    private long bubbleUntil;
     private ShowPlayback song;
     private Track track;
     private String section = "";
@@ -87,6 +84,7 @@ public final class Performance {
         this.act = act;
         this.slot = slot;
         this.anchor = anchor;
+        speech = new Speech(act.name(), act.color(), stage.scale());
         boolean walk = arrive && !stage.enter().isEmpty();
         at = Frames.offset(anchor, walk ? stage.enter().getFirst() : home());
         body = Body.create(plugin, act.model(), act.skin(), stage.scale(), at, plugin.getLogger());
@@ -162,7 +160,7 @@ public final class Performance {
             poster();
         }
         step();
-        bubble();
+        speech.tick(path.isEmpty() ? null : at);
         switch (phase) {
             case ENTER -> {
                 if (path.isEmpty()) {
@@ -171,8 +169,8 @@ public final class Performance {
                 }
             }
             case HELLO, TALK -> {
-                if ((tick - phaseStart) % LINE == 0 || bubble == null && tick - phaseStart < 5) speak();
-                if (lines.isEmpty() && tick > bubbleUntil) next(now);
+                if (!speech.talking() && !lines.isEmpty()) speak();
+                else if (!speech.talking()) next(now);
             }
             case SONG -> song(now, audience);
             case PAUSE -> {
@@ -252,40 +250,7 @@ public final class Performance {
     }
 
     private void say(String line) {
-        if (bubble != null) bubble.remove();
-        Location head = head();
-        bubble = head.getWorld().spawn(head, TextDisplay.class, d -> {
-            d.text(Text.mm("<#211637>" + Text.escape(line)));
-            d.setBillboard(Display.Billboard.VERTICAL);
-            d.setBackgroundColor(org.bukkit.Color.fromARGB(0xF0F5F1EA));
-            d.setLineWidth(150);
-            d.setViewRange(1.2f);
-            d.setTeleportDuration(2);
-            d.setBrightness(new Display.Brightness(15, 15));
-            double s = 1.1 * stage.scale();
-            d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(),
-                    new org.joml.Vector3f((float) s), new org.joml.Quaternionf()));
-            Props.tag(d, Fans.OWNER);
-        });
-        bubbleUntil = tick + LINE - 6;
-        var text = Text.mm("<" + act.color() + "><b>" + Text.escape(act.name()) + "</b></" + act.color() + "><white>: " + Text.escape(line));
-        audience().forEach(p -> p.sendActionBar(text));
-    }
-
-    private Location head() {
-        Location head = at.clone().add(0, 2.35 * stage.scale(), 0);
-        head.setPitch(0);
-        return head;
-    }
-
-    private void bubble() {
-        if (bubble == null) return;
-        if (tick > bubbleUntil || !bubble.isValid()) {
-            bubble.remove();
-            bubble = null;
-        } else if (!path.isEmpty()) {
-            bubble.teleport(head());
-        }
+        speech.say(at, line, LINE - 6, audience());
     }
 
     // ------------------------------------------------------------------ songs
@@ -435,8 +400,7 @@ public final class Performance {
         phase = Phase.DONE;
         closing = true;
         stopSong();
-        if (bubble != null) bubble.remove();
-        bubble = null;
+        speech.silence();
         fans.remove();
         body.remove();
         if (!stage.screens().isEmpty()) releaseScreens();

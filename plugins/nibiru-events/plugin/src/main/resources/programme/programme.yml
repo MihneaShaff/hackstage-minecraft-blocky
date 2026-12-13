@@ -19,7 +19,7 @@ stages:
     main: true                   # the only stage whose shows may name Arena A's own fixtures
     anchor: stage_front
     zone: mainstage
-    scale: 1.3
+    scale: 1.6
     speaker: stage_center
     volume: 8                    # heard 8 x 16 = 128 blocks away
     screens: [imag-west, imag-east, arena-info]
@@ -38,24 +38,24 @@ stages:
     dark: [top, bottom, truss, blinders, front, pyro, runway, sparks, wings, celebration]
     fans: {count: 26, up: -5, blocks: [[6, 24, 10, 21], [-28, -15, 10, 21]]}
     calm:
-      - [{target: roof-wash, action: "on", color: purple, dimmer: 0.35}, {target: roof-heads, action: sweep, from-yaw: -18, to-yaw: 18, period: 14s, duration: 27s, color: "#7a5cff", dimmer: 0.4}]
-      - [{target: footlights, action: "on", color: "#43e0ff", dimmer: 0.4}, {target: wings, action: haze, density: 0.6, duration: 12s}]
-      - [{target: roof-wash, action: color, color: "#ff5fb0", dimmer: 0.35}, {target: heads, action: sweep, from-yaw: -12, to-yaw: 12, period: 14s, duration: 27s, color: cold, dimmer: 0.3}]
-      - [{target: footlights, action: "off"}, {target: underlip, action: "on", color: "#ff5fb0", dimmer: 0.5}]
+      - [{target: roof-wash, action: "on", color: purple}, {target: roof-heads, action: sweep, from-yaw: -18, to-yaw: 18, period: 14s, duration: 27s, color: "#7a5cff"}]
+      - [{target: footlights, action: "on", color: "#43e0ff"}, {target: wings, action: haze, density: 0.6, duration: 12s}]
+      - [{target: roof-wash, action: color, color: "#ff5fb0"}, {target: heads, action: sweep, from-yaw: -12, to-yaw: 12, period: 14s, duration: 27s, color: cold}]
+      - [{target: footlights, action: "off"}, {target: underlip, action: "on", color: "#ff5fb0"}]
 
   centralstage:
     name: Central Stage
     anchor: central_front
     radius: 52
-    scale: 1.15
+    scale: 1.4
     volume: 4
     enter: [[15, 0, -9], [9, 0, -6], [6, 0, -3]]
     marks: {front: [0, 0, -2.5], booth: [0, 1, -7], hook: [0, 0, -1.3], break: [-5, 0, -2.5]}
     rig: {heads: [central-heads], wash: [central-wash], sparks: [central-sparks], ice: [central-ice], paper: [central-paper]}
     fans: {count: 12, up: -2, blocks: [[-9, 9, 7, 13.5]]}
     calm:
-      - [{target: act-wash, action: "on", color: purple, dimmer: 0.4}, {target: act-heads, action: sweep, from-yaw: -16, to-yaw: 16, period: 14s, duration: 27s, color: cyan, dimmer: 0.4}]
-      - [{target: act-wash, action: color, color: pink, dimmer: 0.4}]
+      - [{target: act-wash, action: "on", color: purple}, {target: act-heads, action: sweep, from-yaw: -16, to-yaw: 16, period: 14s, duration: 27s, color: cyan}]
+      - [{target: act-wash, action: color, color: pink}]
 
   beach:
     name: Scena de pe plaja
@@ -71,8 +71,8 @@ stages:
       - {model: beraria_speaker, offset: [3.4, 0, -0.6]}
     fans: &smallfans {count: 8, up: 0, blocks: [[-6, 6, 4, 9]]}
     calm:
-      - [{target: act-heads, action: "on", color: amber, dimmer: 0.4}]
-      - [{target: act-heads, action: color, color: "#ff5fb0", dimmer: 0.4}]
+      - [{target: act-heads, action: "on", color: amber}]
+      - [{target: act-heads, action: color, color: "#ff5fb0"}]
 
   chess:
     name: Scena de la tabla de sah
@@ -85,8 +85,8 @@ stages:
     kit: *kit
     fans: *smallfans
     calm:
-      - [{target: act-heads, action: "on", color: white, dimmer: 0.4}]
-      - [{target: act-heads, action: color, color: purple, dimmer: 0.4}]
+      - [{target: act-heads, action: "on", color: white}]
+      - [{target: act-heads, action: color, color: purple}]
 
   foodcourt:
     name: Scena de la mancare
@@ -99,8 +99,8 @@ stages:
     kit: *kit
     fans: *smallfans
     calm:
-      - [{target: act-heads, action: "on", color: orange, dimmer: 0.4}]
-      - [{target: act-heads, action: color, color: gold, dimmer: 0.4}]
+      - [{target: act-heads, action: "on", color: orange}]
+      - [{target: act-heads, action: color, color: gold}]
 
   ferriswheel:
     name: Scena de la roata
@@ -113,8 +113,8 @@ stages:
     kit: *kit
     fans: *smallfans
     calm:
-      - [{target: act-heads, action: "on", color: blue, dimmer: 0.4}]
-      - [{target: act-heads, action: color, color: pink, dimmer: 0.4}]
+      - [{target: act-heads, action: "on", color: blue}]
+      - [{target: act-heads, action: color, color: pink}]
 
   disco:                         # next to Nibi, the DJ who always stands there
     name: Silent disco
@@ -137,8 +137,8 @@ stages:
     kit: *kit
     fans: *smallfans
     calm:
-      - [{target: act-heads, action: "on", color: red, dimmer: 0.4}]
-      - [{target: act-heads, action: color, color: blue, dimmer: 0.4}]
+      - [{target: act-heads, action: "on", color: red}]
+      - [{target: act-heads, action: color, color: blue}]
 
 # An act the timetable has and this file does not.
 other-acts:

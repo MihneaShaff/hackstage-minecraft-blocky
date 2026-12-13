@@ -11,15 +11,15 @@ import org.bukkit.configuration.ConfigurationSection;
 public record ProgrammeSpec(Map<String, Stage> stages, Map<String, Act> acts, Act fallback, int awakeRadius) {
 
     /** A model that always stands at a stage. */
-    record Piece(String model, double[] offset, float yaw) {
+    public record Piece(String model, double[] offset, float yaw) {
     }
 
     /** Free floor for the crowd, {@code [right from, right to, forward from, forward to]}. */
-    record Block(double right0, double right1, double forward0, double forward1) {
+    public record Block(double right0, double right1, double forward0, double forward1) {
     }
 
     /** One step of a calm look: the same keys as a fixture cue. */
-    record Light(List<String> targets, String action, Map<String, Object> params) {
+    public record Light(List<String> targets, String action, Map<String, Object> params) {
     }
 
     /**
@@ -30,17 +30,17 @@ public record ProgrammeSpec(Map<String, Stage> stages, Map<String, Act> acts, Ac
      * @param rig   what the parts of an act's show (heads, wash, sparks, ice, fire, paper, flash) are on this stage
      * @param dark  what goes out at the end of a song: everything in {@code rig} unless the file says otherwise
      */
-    record Stage(String id, String name, String anchor, String zone, double radius, double scale, boolean main, List<double[]> enter,
+    public record Stage(String id, String name, String anchor, String zone, double radius, double scale, boolean main, List<double[]> enter,
                  Map<String, double[]> marks, double[] sign, List<String> screens, String speaker, double volume,
                  Map<String, List<String>> rig, List<String> dark, List<Piece> kit,
                  int fans, List<Block> crowd, double crowdUp, List<List<Light>> calm) {
 
-        double[] mark(String id) {
+        public double[] mark(String id) {
             return marks.getOrDefault(id, marks.get("front"));
         }
     }
 
-    record Act(String id, String name, String model, String skin, String color, String accent, boolean dj, List<String> shows, String encore,
+    public record Act(String id, String name, String model, String skin, String color, String accent, boolean dj, List<String> shows, String encore,
                String picture, String hold, List<String> hello, List<String> talk, List<String> bye) {
     }
 

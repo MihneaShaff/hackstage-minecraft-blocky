@@ -4,11 +4,11 @@ id: act-50-de-bani
 name: "Pret corect"
 music: {track: act-50-de-bani, at: 0s}
 cues:
-  - {beat: intro, type: fixture, target: act-heads, action: "on", color: gold, dimmer: 0.4}
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: gold}
   - {beat: intro, type: fixture, target: wings, action: haze, density: 1.2, duration: 32b}
-  - {beat: intro 1, type: fixture, target: footlights, action: "on", color: gold, dimmer: 0.6}
+  - {beat: intro 1, type: fixture, target: footlights, action: "on", color: gold}
   - {beat: intro 3, type: fixture, target: act-sparks, action: fountain, duration: 4b}
-  - {beat: verse, type: fixture, target: act-wash, action: "on", color: "#ff5fb0", dimmer: 0.6}
+  - {beat: verse, type: fixture, target: act-wash, action: "on", color: "#ff5fb0"}
   - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -22, to-yaw: 22, period: 8b, duration: 16b, color: gold}
   - {beat: verse, type: fixture, target: towers, action: sweep, from-yaw: -30, to-yaw: 30, period: 8b, duration: 16b, color: "#ff5fb0"}
   - {beat: verse 4.3, type: fixture, target: act-ice, action: blast, duration: 2b}
@@ -26,8 +26,8 @@ cues:
   - {beat: hook 5, type: fixture, target: act-sky, action: launch, shell: peony, color: "#ff5fb0", pattern: alternate, lead: 1.4s}
   - {beat: hook 7, type: fixture, target: runway-fire, action: fire, duration: 1b, repeat: 2, every-beats: 4}
   # Second verse: cold and small, he stays alone in the light.
-  - {beat: verse2, type: fixture, target: act-heads, action: "on", color: cyan, dimmer: 0.4}
-  - {beat: verse2, type: fixture, target: act-wash, action: color, color: purple, dimmer: 0.5}
+  - {beat: verse2, type: fixture, target: act-heads, action: "on", color: cyan}
+  - {beat: verse2, type: fixture, target: act-wash, action: color, color: purple}
   - {beat: verse2, type: fixture, target: footlights, action: color, color: cyan}
   - {beat: verse2 5, type: fixture, target: act-heads, action: sweep, from-yaw: -22, to-yaw: 22, period: 8b, duration: 16b, color: "#ff5fb0"}
   - {beat: verse2 8, type: fixture, target: act-ice, action: blast, duration: 2b}

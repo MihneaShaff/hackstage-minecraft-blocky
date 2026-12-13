@@ -4,7 +4,7 @@ id: act-restul
 name: "Restul"
 music: {track: act-restul, at: 0s}
 cues:
-  - {beat: intro, type: fixture, target: act-heads, action: "on", color: cold, dimmer: 0.4}
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: cold}
   - {beat: intro, type: fixture, target: wings, action: haze, density: 1.2, duration: 32b}
   - {beat: build, type: fixture, target: act-heads, action: sweep, from-yaw: -20, to-yaw: 20, period: 4b, duration: 16b, color: "#ff5fb0"}
   - {beat: build, type: fixture, target: footlights, action: flash, pattern: inside-out, time: 0.5b, repeat: 8, every-beats: 2}
@@ -27,8 +27,8 @@ cues:
   - {beat: drop 13, type: fixture, target: act-heads, action: color, color: "#43e0ff"}
   - {beat: drop 13, type: fixture, target: runway-fire, action: fire, duration: 1b, repeat: 4, every-beats: 4}
   - {beat: break, type: fixture, target: act-laser, action: "off"}
-  - {beat: break, type: fixture, target: act-heads, action: "on", color: purple, dimmer: 0.35}
-  - {beat: break, type: fixture, target: act-wash, action: color, color: purple, dimmer: 0.5}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: purple}
+  - {beat: break, type: fixture, target: act-wash, action: color, color: purple}
   - {beat: break 5, type: fixture, target: act-heads, action: sweep, from-yaw: -20, to-yaw: 20, period: 4b, duration: 16b, color: "#ff5fb0"}
   - {beat: break 7, type: fixture, target: act-sparks, action: fountain, duration: 8b}
   - {beat: drop2, type: fixture, target: act-fire, action: fire, style: classic, duration: 1b, repeat: 4, every-beats: 8}

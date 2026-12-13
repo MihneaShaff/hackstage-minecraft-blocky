@@ -79,6 +79,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "programme/programme.yml",
             "programme/fixtures.yml",
             "programme/tracks.yml",
+            "programme/moments.yml",
             "shows/programme/act-wiz-cafealifa.yml",
             "shows/programme/act-playboi-carti.yml",
             "shows/programme/act-tigaia.yml",
@@ -128,6 +129,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private ro.nibiru.events.programme.ProgrammeService programme;
 
     public ro.nibiru.events.programme.ProgrammeService programme() { return programme; }
+    private ro.nibiru.events.sponsor.MomentService moments;
+
+    public ro.nibiru.events.sponsor.MomentService moments() { return moments; }
 
     public BrandReports reports() { return reports; }
 
@@ -159,7 +163,8 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
 
             @Override
             public java.util.List<String> brandIds() {
-                return activations.all().stream().map(ro.nibiru.events.activation.Activation::brand).distinct().toList();
+                return java.util.stream.Stream.concat(activations.all().stream().map(ro.nibiru.events.activation.Activation::brand),
+                        moments.brands().stream()).distinct().toList();
             }
         };
     }
@@ -228,6 +233,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         reports = new BrandReports(this, analytics.directory(), timezone, reportContext());
         ScreenCue.register(shows, screens);
         programme = new ro.nibiru.events.programme.ProgrammeService(this, createModels(), timezone);
+        moments = new ro.nibiru.events.sponsor.MomentService(this);
         cinematics = new ro.nibiru.events.cinematic.CinematicService(this);
 
         BuiltinEffects.registerAll(fixtures.shots(), effects);
@@ -399,6 +405,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (cinematics != null) {
             cinematics.shutdown(); // first: viewers get their game mode and position back while everything still runs
         }
+        if (moments != null) moments.shutdown();
         if (programme != null) programme.shutdown();
         if (events != null) {
             events.shutdown();
@@ -472,6 +479,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         venues.load();
         rides.load();
         programme.load(new File(getDataFolder(), "programme"));
+        moments.load(new File(getDataFolder(), "programme/moments.yml"));
     }
 
     private void loadContent() {

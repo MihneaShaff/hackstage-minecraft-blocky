@@ -74,7 +74,7 @@ public final class Fans {
     }
 
     /** The floor within three blocks up or down; null where nobody can stand (water, walls, void). */
-    static Location ground(Location at) {
+    public static Location ground(Location at) {
         World world = at.getWorld();
         if (!Props.loaded(at)) return null;
         for (int dy : new int[]{0, 1, -1, 2, -2, 3, -3}) {

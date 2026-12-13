@@ -3,18 +3,18 @@ id: act-wiz-cafealifa
 name: "A treia cafea"
 music: {track: act-wiz-cafealifa, at: 0s}
 cues:
-  - {beat: intro, type: fixture, target: act-heads, action: "on", color: amber, dimmer: 0.5}
-  - {beat: intro 1, type: fixture, target: act-wash, action: "on", color: "#c98a4b", dimmer: 0.5}
-  - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -25, to-yaw: 25, period: 8b, duration: 16b, color: "#c98a4b"}
+  - {beat: intro, type: fixture, target: act-heads, action: "on", color: amber}
+  - {beat: intro 1, type: fixture, target: act-wash, action: "on", color: "#ffb347"}
+  - {beat: verse, type: fixture, target: act-heads, action: sweep, from-yaw: -25, to-yaw: 25, period: 8b, duration: 16b, color: "#ffb347"}
   - {beat: hook, type: fixture, target: act-sparks, action: fountain, duration: 6b}
   - {beat: hook, type: fixture, target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 32b, color: "#43e0ff"}
   - {beat: hook 1, type: fixture, target: act-wash, action: color, color: "#43e0ff"}
   - {beat: hook 5, type: fixture, target: act-heads, action: color, color: amber}
   - {beat: hook 5, type: fixture, target: act-sparks, action: fountain, duration: 4b}
-  - {beat: break, type: fixture, target: act-heads, action: "on", color: cold, dimmer: 0.35}
-  - {beat: break 1, type: fixture, target: act-wash, action: color, color: blue, dimmer: 0.4}
+  - {beat: break, type: fixture, target: act-heads, action: "on", color: cold}
+  - {beat: break 1, type: fixture, target: act-wash, action: color, color: blue}
   - {beat: hook2, type: fixture, target: act-paper, action: burst, colors: ["#c98a4b", "#f5f1ea", "#43e0ff"]}
   - {beat: hook2, type: fixture, target: act-sparks, action: fountain, duration: 8b}
   - {beat: hook2, type: fixture, target: act-heads, action: sweep, from-yaw: -35, to-yaw: 35, period: 4b, duration: 16b, color: "#ff5fb0"}
   - {beat: hook2 3, type: fixture, target: act-heads, action: color, color: amber}
-  - {beat: out, type: fixture, target: act-heads, action: "on", color: amber, dimmer: 0.4}
+  - {beat: out, type: fixture, target: act-heads, action: "on", color: amber}

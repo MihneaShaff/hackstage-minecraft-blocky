@@ -41,7 +41,7 @@ public final class ProgrammeService {
     /** The stage sponsored moments and players' shows use too. */
     public static final String MAIN = "arena";
     private static final int CALM_TICKS = 14 * 20;
-    private static final Duration PATIENCE = Duration.ofSeconds(30);
+    private static final Duration PATIENCE = Duration.ofSeconds(75); // a sponsored moment may still be finishing
 
     private final NibiruEventsPlugin plugin;
     private final FixtureModels kit;
@@ -229,7 +229,7 @@ public final class ProgrammeService {
         }
     }
 
-    void dark(ProgrammeSpec.Stage stage) {
+    public void dark(ProgrammeSpec.Stage stage) {
         if (!stage.dark().isEmpty()) plugin.fixtures().trigger(stage.dark(), "all", new FixtureAction("off", Map.of(), List.of(), 0, 0));
     }
 
@@ -309,6 +309,10 @@ public final class ProgrammeService {
     public void hold(String stageId, boolean on) {
         if (on) holds.add(stageId);
         else holds.remove(stageId);
+    }
+
+    public boolean held(String stageId) {
+        return holds.contains(stageId);
     }
 
     /** True when an act should be on this stage now, or within {@code margin}. */
