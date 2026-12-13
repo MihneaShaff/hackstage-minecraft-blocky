@@ -12,14 +12,16 @@
 // Marker: text opacity 253. The block light of the display is a parameter, its sky light the mode.
 // One font pixel = one canvas unit, the canvas is 480 x 270 with (0,0) in the middle and y up.
 #define NB_PLAIN 0
-#define NB_COVER 1      // stretched over the whole window, also outside the canvas
+#define NB_COVER 1      // stretched over the whole window, also outside the canvas; must be centred on the canvas
 #define NB_CURSOR 2     // moves with the mouse
-#define NB_HOVER 3      // only drawn while the mouse is inside its own rectangle
+#define NB_HOVER 3      // only drawn while the mouse is inside its own rectangle; red = its width, green = its height, no tint
 #define NB_PULSE 4      // NB_HOVER with a breathing glow
 #define NB_FLOAT 5      // slowly up and down, param = phase
 #define NB_PARALLAX 6   // moves against the mouse, param = strength
 #define NB_FRAME 7      // one of 4 pictures in turn, param = picture + 4 * speed
 #define NB_BLINK 8      // on and off, param = phase
+#define NB_GRAY 9       // without colour and darker: something you can't have yet
+#define NB_DRIFT 10     // crosses the whole window and comes back in on the other side, param = start (0-7) + 8 for leftwards
 
 const vec2 NB_CANVAS = vec2(480.0, 270.0);
 const vec2 NB_REACH = vec2(24.0, 13.5);     // degrees of head movement from the middle to the edge
@@ -47,8 +49,9 @@ uniform sampler2D Sampler0;
 #if defined(AFFECTED_BY_FOG_AND_LIGHT)
 layout(location = 0) in float sphericalVertexDistance;
 layout(location = 1) in float cylindricalVertexDistance;
-layout(location = 4) in vec4 nbPlace;
+layout(location = 4) in vec2 nbPlace;
 layout(location = 5) flat in vec4 nbState;
+layout(location = 6) flat in vec4 nbQuad;
 #endif
 
 layout(location = 2) in vec4 vertexColor;
@@ -79,12 +82,13 @@ void main() {
     int mode = int(nbState.z + 0.5) - 1;
     if (mode >= 0) {
         if (mode == NB_HOVER || mode == NB_PULSE) {
-            // The quad is an upright rectangle: rebuild its edges from how fast both coordinates change.
-            vec2 size = vec2(dFdx(nbPlace.x) / dFdx(nbPlace.z), dFdy(nbPlace.y) / dFdy(nbPlace.w));
-            vec2 low = nbPlace.xy - nbPlace.zw * size;
-            vec2 inside = (nbState.xy - low) / size;
-            if (any(lessThan(inside, vec2(0.0))) || any(greaterThanEqual(inside, vec2(1.0)))) discard;
+            // nbQuad.xy is a corner, no matter which: the quad lies on the side of it where this pixel is.
+            vec2 side = vec2(nbPlace.x < nbQuad.x ? -1.0 : 0.0, nbPlace.y > nbQuad.y ? 0.0 : -1.0);
+            vec2 low = nbQuad.xy + side * nbQuad.zw;
+            vec2 inside = nbState.xy - low;
+            if (any(lessThan(inside, vec2(0.0))) || any(greaterThanEqual(inside, nbQuad.zw))) discard;
         }
+        if (mode == NB_GRAY) color.rgb = vec3(dot(color.rgb, vec3(0.3, 0.59, 0.11)) * 0.65 + 0.06);
         color.rgb += color.rgb * nbState.w;
     }
 #endif

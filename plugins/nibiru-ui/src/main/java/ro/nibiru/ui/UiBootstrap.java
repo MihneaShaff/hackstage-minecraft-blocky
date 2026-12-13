@@ -17,7 +17,7 @@ import ro.nibiru.ui.Action.Verb;
 import java.util.List;
 
 /**
- * Puts the festival on the client's Quick Actions key (G) and in the Esc menu. Those dialogs are registry data, the
+ * Puts the menu on the client's Quick Actions key (G) and in the Esc menu. Those dialogs are registry data, the
  * same for everyone and fixed at start-up, so this is a small launcher into the real per-player menus. Its texts are
  * translation keys (pack/assets/ui/lang) with an English fallback for clients without the pack.
  */
@@ -39,6 +39,7 @@ public final class UiBootstrap implements PluginBootstrap {
         Component title = Component.text("NEBUNIRU WORLD", TextColor.color(0xFF5FB0), TextDecoration.BOLD);
         return new Screen("quick", title, List.of(), List.of(), List.of(
                 button("menu", "Main menu", Action.of(Verb.OPEN, "hub")),
+                button("warp", "Destinations", Action.of(Verb.OPEN, "warp")),
                 button("programme", "Programme", Action.of(Verb.OPEN, "programme")),
                 button("map", "Map", Action.of(Verb.OPEN, "map")),
                 button("passport", "Passport", Action.of(Verb.OPEN, "passport"))), 1,

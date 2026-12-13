@@ -519,6 +519,8 @@ show.cancel();
 ---
 
 ### Menus, points bank, rewards (0.4.4)
+Pages in our own menu style, with a copy-paste example: [MENUS.md](MENUS.md).
+
 
 Interfaces that another module implements, so you can use them without depending on that plugin:
 

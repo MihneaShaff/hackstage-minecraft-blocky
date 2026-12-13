@@ -142,6 +142,7 @@ What we used to build this project, and which parts were made by AI or with its 
 - **Words players see, the checker and `/ne texts fix`:** [docs/TEXTS.md](docs/TEXTS.md)
 - **Server state and deploy log:** [docs/SERVER.md](docs/SERVER.md)
 - **Core API for modules:** [docs/CORE-API.md](docs/CORE-API.md)
+- **Full-screen menus for any module:** [docs/MENUS.md](docs/MENUS.md)
 - **Events module (concerts, artist reveals, brand campaigns):** [docs/EVENTS-MODULE.md](docs/EVENTS-MODULE.md)
 - **Stage FX, operator console and beat-synced presets:** [docs/STAGE-FX.md](docs/STAGE-FX.md) · [docs/MUSIC-SYNC.md](docs/MUSIC-SYNC.md)
 - [Backstage, artist village and partner fence](docs/BACKSTAGE.md)

@@ -16,6 +16,7 @@ import org.bukkit.Location;
 import org.bukkit.craftbukkit.entity.CraftEntity;
 import org.bukkit.craftbukkit.entity.CraftPlayer;
 import org.bukkit.entity.Display;
+import org.bukkit.entity.Mannequin;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.event.EventHandler;
@@ -58,7 +59,8 @@ final class Canvas implements Listener {
 
     private static final float REACH_YAW = 24f, REACH_PITCH = 13.5f, SLACK = 1.5f;
     private static final double EYE = 1.62, SEAT = 0.6;
-    private static final int SPARE = 100;       // new displays need a client tick to show up, so most are made up front
+    private static final int SPARE = 160;       // new displays need a client tick to show up, so most are made up front
+    private static final double NAMES = 64;     // how far the game shows names
     private static final String HANDLER = "nibiru_canvas";
 
     /** What a player does with mouse and keyboard while the menu is open. The server must not act on it. */
@@ -159,6 +161,7 @@ final class Canvas implements Listener {
         private final Location at;
         private final Entity seat;
         private final List<Slot> slots = new ArrayList<>();
+        private final List<org.bukkit.entity.Entity> hidden = new ArrayList<>();
         private Sheet sheet;
         private Sheet.Zone under;
         private int patience;                       // ticks until the client has surely seen our last rotation
@@ -185,8 +188,20 @@ final class Canvas implements Listener {
             packets.add(new ClientboundPlayerRotationPacket(0, false, 0, false));
             packets.add(new ClientboundSetActionBarTextPacket(net.minecraft.network.chat.Component.empty()));   // hides "press shift to dismount"
             send(packets);
+            hideNames();
             patience = roundTrip() + 5;
             channel.pipeline().addBefore("packet_handler", HANDLER, this);
+        }
+
+        /** The game draws names through walls, so also through the menu. Whoever wears one near the player is away meanwhile. */
+        private void hideNames() {
+            for (org.bukkit.entity.Entity e : player.getNearbyEntities(NAMES, NAMES, NAMES)) {
+                boolean named = e instanceof Player || e instanceof Mannequin || e.isCustomNameVisible()
+                        || e instanceof TextDisplay t && t.isSeeThrough();
+                if (!named || !player.canSee(e)) continue;
+                player.hideEntity(plugin, e);
+                hidden.add(e);
+            }
         }
 
         void show(Sheet next) {
@@ -331,6 +346,7 @@ final class Canvas implements Listener {
                 handle.connection.teleport(handle.getX(), handle.getY(), handle.getZ(), at.getYaw(), at.getPitch());
                 if (input != null) handle.connection.handlePlayerInput(new ServerboundPlayerInputPacket(input));
             }
+            for (org.bukkit.entity.Entity e : hidden) if (restore && e.isValid()) player.showEntity(plugin, e);
             listen.closed(player);
         }
 
