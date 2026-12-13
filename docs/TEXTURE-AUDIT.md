@@ -38,3 +38,8 @@ dither, but up to an entire panel could alternate every pixel. Rebuilt
 `fx_blinder`, `fx_co2_jet`, `fx_firework_rack`, `fx_flame_unit`,
 `fx_laser_head` and `fx_moving_head` together to keep the feet consistent.
 Eight over-dithered fixture textures now pass bbkit.
+
+Applied that shared painter to `stage_deck`, `stage_dj_booth`,
+`stage_line_array` and `stage_sub_stack`. Nine large swatches fall below
+the noise limit. The line array shares its grille with the subs. Its
+original fractional lift was preserved using the repaint option.
