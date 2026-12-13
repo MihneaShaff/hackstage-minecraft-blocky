@@ -49,6 +49,12 @@ void main() {
         if (mode == NB_CURSOR) at.xy += mouse;
         if (mode == NB_FLOAT) at.y += floor(2.5 * sin(seconds * 1.6 + float(param)) + 0.5);
         if (mode == NB_PARALLAX) at.xy -= floor(mouse / NB_CANVAS * 2.0 * float(param) + 0.5);
+        if (mode == NB_DRIFT) {
+            // The same shift for every corner, so it must not depend on `at`. Whole window pixels, or the art would shimmer.
+            float zoom = nb_zoom(ScreenSize), lane = float(param & 7), way = ScreenSize.x / zoom + 130.0;
+            float gone = fract(seconds * (5.0 + 2.5 * mod(lane, 3.0)) / way + lane * 0.3819) - 0.5;
+            at.x += floor(((param & 8) != 0 ? -gone : gone) * way * zoom + 0.5) / zoom;
+        }
         if (mode == NB_FRAME) shown = int(seconds * float(2 + 2 * (param >> 2))) % 4 == (param & 3);
         if (mode == NB_BLINK) shown = fract(seconds * 0.8 + float(param) / 8.0) < 0.6;
 

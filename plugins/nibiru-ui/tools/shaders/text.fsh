@@ -48,6 +48,7 @@ void main() {
             vec2 inside = nbState.xy - low;
             if (any(lessThan(inside, vec2(0.0))) || any(greaterThanEqual(inside, nbQuad.zw))) discard;
         }
+        if (mode == NB_GRAY) color.rgb = vec3(dot(color.rgb, vec3(0.3, 0.59, 0.11)) * 0.65 + 0.06);
         color.rgb += color.rgb * nbState.w;
     }
 #endif

@@ -1,7 +1,7 @@
 # NibiruUI
 
 The in-game menus of NEBUNIRU WORLD: welcome window, main menu, live map, programme, passport, tour and the event bar.
-A [core API](../../docs/CORE-API.md) module (`ui`), needs NibiruCore 0.4.1.
+A [core API](../../docs/CORE-API.md) module (`ui`), needs NibiruCore 0.4.4.
 
 ![Main menu](../../references/renders/ui-v2/hub.png)
 
@@ -27,6 +27,8 @@ Move the mouse, click, **Shift goes back**. Romanian or English follows the play
 - `/nibiru ui reload` applies edits. If a file has mistakes it lists all of them and keeps the old menus.
 - `/nibiru ui open <player> <screen>` shows a screen to someone.
 
+Other plugins open pages in the same style: [docs/MENUS.md](../../docs/MENUS.md).
+
 ## Edit the content
 Files are in `plugins/NibiruCore/modules/ui/`:
 
@@ -41,7 +43,7 @@ Buttons can only do what `menus.yml` lists at the top (open, place, go, show, to
 click again, so nothing sent by a modified client runs a command or opens Backstage.
 
 ## Put it on the server
-1. `./gradlew build` (JDK 25), then copy `build/libs/NibiruUI-<version>.jar` next to NibiruCore 0.4.1 and restart.
+1. `./gradlew build` (JDK 25), then copy `build/libs/NibiruUI-<version>.jar` next to NibiruCore 0.4.4 and restart.
 2. `/nibiru pack build` adds our art to the server pack and prints its sha1.
 3. Host the zip. The repo is private, so either use any public file host or set `pack-host.enabled: true` in `config.yml`.
 4. Put the address and sha1 in NibiruCore's `config.yml` (`resource-pack.url`, `sha1`) and reload.
@@ -50,10 +52,12 @@ click again, so nothing sent by a modified client runs a command or opens Backst
 The pack also restyles every vanilla button and the pink boss bar while it is loaded.
 
 ## Change the art
+- `tools/canvas_art.py` draws the sunrise, the sea, the ships, panels and buttons.
+- `art/cards/*.png` are the card pictures (48 x 48); `tools/make_cards.py` draws ours.
 - `tools/icons.txt` holds the icons as ASCII drawings. `python3 tools/make_ui_pack.py` (needs Pillow) rebuilds the pack folder.
 - `./gradlew test && python3 tools/render_ui.py --client <minecraft client.jar>` draws every screen to `build/ui-preview/` and
   fails if a text doesn't fit. Add `--size 427x240` for the default small window.
-- `tools/canvas_art.py` draws the panels, buttons and scenery. `tools/make_sprites.py` photographs our Blockbench models for
+- `tools/make_sprites.py` photographs our Blockbench models for
   the menus, so a changed model needs one run of it. `make_ui_pack.py` packs both.
 
 ## How the full-screen menus work

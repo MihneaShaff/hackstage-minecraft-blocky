@@ -7,7 +7,7 @@ Output: src/main/resources/pack/... (font, textures, index.txt) and src/main/res
 name -> character + advance table the plugin reads. Edit icons.txt or the palette here, run, rebuild. Nothing in
 pack/ is hand-made.
 """
-import json, math, shutil
+import json, math, re, shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
 import canvas_art
@@ -268,6 +268,17 @@ def canvas():
     (RES / "canvas.properties").write_text("\n".join(lines) + "\n")
     return len(out)
 
+def cards():
+    """art/cards/*.png as they are. The plugin writes a font for each one (Cards.java), also for those of other modules."""
+    out = PACK / "assets/ui/textures/cards"; out.mkdir(parents=True)
+    files = sorted((ART / "cards").glob("*.png"))
+    for f in files:
+        im = Image.open(f)
+        assert im.width <= 48 and im.height <= 48, f"{f.name} is {im.size}, at most 48 x 48"
+        assert re.fullmatch(r"[a-z0-9_-]+", f.stem), f"{f.name}: names use a-z 0-9 - _"
+        shutil.copyfile(f, out / f.name)
+    return len(files)
+
 def main():
     shutil.rmtree(PACK, ignore_errors=True); TEX.mkdir(parents=True)
     ico = icons()
@@ -291,6 +302,7 @@ def main():
     font = PACK / "assets/ui/font/ui.json"; font.parent.mkdir(parents=True)
     font.write_text(json.dumps({"providers": [{"type": "space", "advances": spaces}] + providers}, indent=1) + "\n")
     tiles = canvas()
+    pictures = cards()
     shaders()
     quick = {"ro_ro": ("Meniul principal", "Program", "Harta", "Pasaport", "Inchide"), "en_us": ("Main menu", "Programme", "Map", "Passport", "Close")}
     for code, words in quick.items():       # the launcher on the Quick Actions key (UiBootstrap)
@@ -302,6 +314,6 @@ def main():
     (RES / "glyphs.properties").write_text("\n".join(lines) + "\n")
     files = sorted(str(p.relative_to(PACK)) for p in PACK.rglob("*") if p.is_file())
     (PACK / "index.txt").write_text("\n".join(files) + "\n")
-    print(f"{len(ico)} icons, {len(providers)} glyphs, {tiles} canvas tiles, {len(files)} files")
+    print(f"{len(ico)} icons, {len(providers)} glyphs, {tiles} canvas tiles, {pictures} cards, {len(files)} files")
 
 if __name__ == "__main__": main()

@@ -17,6 +17,7 @@ val paper = "26.4.build.64-alpha"
 dependencies {
     paperweight.paperDevBundle(paper)
     compileOnly("ro.nibiru:nibiru-core-api:0.4.4")
+    testImplementation("ro.nibiru:nibiru-core-api:0.4.4")
     testImplementation("io.papermc.paper:paper-api:$paper")
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

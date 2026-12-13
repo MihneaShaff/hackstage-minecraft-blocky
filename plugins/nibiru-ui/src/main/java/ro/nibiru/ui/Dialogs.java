@@ -34,7 +34,7 @@ final class Dialogs {
                         .body(s.body().stream().map(b -> DialogBody.plainMessage(b.all(), b.width())).toList())
                         .inputs(s.inputs().stream().map(Dialogs::input).toList())
                         .build())
-                .type(DialogType.multiAction(s.buttons().stream().map(Dialogs::button).toList(), button(s.exit()), s.columns()));
+                .type(s.buttons().isEmpty() ? DialogType.notice(button(s.exit())) : DialogType.multiAction(s.buttons().stream().map(Dialogs::button).toList(), button(s.exit()), s.columns()));
     }
 
     private static ActionButton button(Screen.Button b) {

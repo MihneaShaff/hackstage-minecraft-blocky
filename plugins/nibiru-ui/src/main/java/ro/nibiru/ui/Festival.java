@@ -171,6 +171,7 @@ record Festival(Map<String, Place> places, Map<String, Schedule.Show> shows, Map
             boolean ok = switch (a.verb()) {
                 case OPEN -> menus.containsKey(a.arg()) || BUILT_IN.contains(a.arg());
                 case PLACE, GO -> places.containsKey(a.arg());
+                case MENU -> false;
                 case SHOW, REMIND -> shows.containsKey(a.arg());
                 case TOUR -> a.arg().matches("\\d{1,2}") && Integer.parseInt(a.arg()) < stops;
                 default -> true;

@@ -20,6 +20,8 @@
 #define NB_PARALLAX 6   // moves against the mouse, param = strength
 #define NB_FRAME 7      // one of 4 pictures in turn, param = picture + 4 * speed
 #define NB_BLINK 8      // on and off, param = phase
+#define NB_GRAY 9       // without colour and darker: something you can't have yet
+#define NB_DRIFT 10     // crosses the whole window and comes back in on the other side, param = start (0-7) + 8 for leftwards
 
 const vec2 NB_CANVAS = vec2(480.0, 270.0);
 const vec2 NB_REACH = vec2(24.0, 13.5);     // degrees of head movement from the middle to the edge
@@ -86,6 +88,7 @@ void main() {
             vec2 inside = nbState.xy - low;
             if (any(lessThan(inside, vec2(0.0))) || any(greaterThanEqual(inside, nbQuad.zw))) discard;
         }
+        if (mode == NB_GRAY) color.rgb = vec3(dot(color.rgb, vec3(0.3, 0.59, 0.11)) * 0.65 + 0.06);
         color.rgb += color.rgb * nbState.w;
     }
 #endif

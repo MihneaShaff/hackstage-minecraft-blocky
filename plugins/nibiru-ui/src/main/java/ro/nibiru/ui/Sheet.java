@@ -27,7 +27,7 @@ final class Sheet {
     private static final Key FONT = Key.key("ui", "canvas");
 
     /** How the shader treats a piece; same numbers as tools/shaders/canvas.glsl. */
-    enum Mode { PLAIN, COVER, CURSOR, HOVER, PULSE, FLOAT, PARALLAX, FRAME, BLINK }
+    enum Mode { PLAIN, COVER, CURSOR, HOVER, PULSE, FLOAT, PARALLAX, FRAME, BLINK, GRAY, DRIFT }
 
     /** One text display: position of its origin, already in canvas units with y up. */
     record Item(Component text, float x, float y, float z, float scaleX, float scaleY, Mode mode, int param, boolean shadow, boolean left) {
@@ -77,6 +77,8 @@ final class Sheet {
     Zone hintArea;
     /** When above 0 the hint is a single line, cut at this width. */
     int hintLine;
+    /** When above 0 the hint has at most this many lines. */
+    int hintRows;
     private final Text text;
 
     Sheet(String id, Text text) {
@@ -130,7 +132,17 @@ final class Sheet {
 
     /** A character of the {@code ui:ui} font (icons, stamps), by its top-left corner. */
     Sheet glyph(Component character, int width, int ascent, int x, int y, int z) {
-        items.add(glyph(character, x, y, z, 1, 1, ascent, width + 1, Mode.PLAIN, 0));
+        return glyph(character, width, ascent, x, y, z, 1, Mode.PLAIN);
+    }
+
+    Sheet glyph(Component character, int width, int ascent, int x, int y, int z, int scale, Mode mode) {
+        items.add(glyph(character, x, y, z, scale, scale, ascent, width + 1, mode, 0));
+        return this;
+    }
+
+    /** A card picture by its top-left corner. */
+    Sheet art(Cards.Art art, int x, int y, int z, Mode mode) {
+        items.add(glyph(art.glyph(), x, y, z, 1, 1, art.ascent(), art.advance(), mode, 0));
         return this;
     }
 
@@ -157,6 +169,29 @@ final class Sheet {
     Sheet line(Component c, int x, int y, int z, int width) {
         put(List.of(text.fit(c, width)), x, y, z, 1, true);
         return this;
+    }
+
+    /** One line at twice the size, shortened to fit. */
+    Sheet headline(Component c, int x, int y, int z, int width) {
+        put(List.of(text.fit(c, width / 2)), x, y, z, 2, true);
+        return this;
+    }
+
+    /** At most {@code rows} lines; the last one ends in "…" when something is missing. */
+    Sheet write(Component c, int x, int y, int z, int width, int scale, int rows) {
+        List<Text.Line> lines = text.wrap(c, width / scale);
+        if (lines.size() > rows) {
+            var rest = Component.text();
+            for (Text.Line line : lines.subList(rows - 1, lines.size())) rest.append(line.text(), Component.space());
+            lines = new ArrayList<>(lines.subList(0, rows - 1));
+            lines.add(text.fit(rest.build(), width / scale));
+        }
+        put(lines, x, y, z, scale, true);
+        return this;
+    }
+
+    boolean tooLong(Component c, int width) {
+        return text.wrap(c, 100_000).getFirst().width() - 1 > width;
     }
 
     Sheet lineCentered(Component c, int middle, int y, int z, int width) {
@@ -213,6 +248,7 @@ final class Sheet {
         if (hint == null) return items;
         Sheet extra = new Sheet(id, text);
         if (hintLine > 0) extra.line(hint, hintArea.x, hintArea.y, 300, hintLine);
+        else if (hintRows > 0) extra.write(hint, hintArea.x, hintArea.y, 300, hintArea.w, 1, hintRows);
         else extra.write(hint, hintArea.x, hintArea.y, 300, hintArea.w, 1);
         List<Item> all = new ArrayList<>(items);
         all.addAll(extra.items);
