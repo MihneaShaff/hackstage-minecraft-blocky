@@ -1,0 +1,16 @@
+name: NibiruPlaza
+version: '${version}'
+main: ro.nibiru.plaza.PlazaPlugin
+api-version: '26.3'
+description: The ten games of the brand plaza, one on the court of every pavilion.
+authors: [blocky-hackathon]
+dependencies:
+  server:
+    NibiruCore: {load: BEFORE, required: true, join-classpath: true}
+    NibiruEvents: {load: BEFORE, required: false, join-classpath: true}
+    NibiruUI: {load: BEFORE, required: false, join-classpath: false}
+    BetterModel: {load: BEFORE, required: false, join-classpath: true}
+permissions:
+  nibiru.plaza.admin:
+    description: Start, stop and check the games of the brand plaza.
+    default: op
