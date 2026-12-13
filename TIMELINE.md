@@ -6,8 +6,15 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
-### 02:52 — A closer look at the resort signs and textures
-- We checked the models beside a player and looked at the inventory pictures on grey. Both sides of the entrance now say BINE ATI VENIT. [Findings and fixes](docs/TEXTURE-AUDIT.md)
+### 03:02 — Clearer signs and steadier textures around the resort
+- We checked 374 models beside a player and reviewed 116 pictures from the resource pack. Both sides of the gate now say BINE ATI VENIT. We enlarged the small restaurant names and cleaned up stretched and overlapping paint on the rides, shop displays and stage equipment. [What changed and what still needs a look](docs/TEXTURE-AUDIT.md)
+
+### 02:57 — The new district stands on the test server (not on the live server yet)
+- All new areas were built together on a copy of our live map, without errors and without touching what was there: a **beach on every side** with bars, piers and a lighthouse, a **street with 10 caricature fast-food restaurants**, the **NEBUNIRU Shop**, a **brand plaza with 10 pavilions** and a big **skatepark**.
+- **The map is more colourful:** 146,000 grey ground and wall blocks became pink, gold, coral and blue. It can be undone with one command.
+- **Sky:** it is always sunrise, and four spaceships cross the sky.
+- 214 new 3D models are in, including the new Lunapark rides. The code that makes you order, buy, skate and ride is finished next.
+- Pictures: [food street](docs/img/resort/food_street.jpg), [from above](docs/img/resort/food_high.jpg), [shop](docs/img/resort/shop_front.jpg), [brands](docs/img/resort/brands_high.jpg), [skatepark](docs/img/resort/skate_high.jpg), [beach](docs/img/resort/beach_s.jpg).
 
 ### 01:43 — Menu texts on the server have no diacritics any more
 - The gentler descriptions and the texts without diacritics were in the plugin, but the server still used its old text files. They are replaced now, without a restart.
