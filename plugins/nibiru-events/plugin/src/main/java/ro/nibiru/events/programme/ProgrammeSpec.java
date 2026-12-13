@@ -103,7 +103,7 @@ public record ProgrammeSpec(Map<String, Stage> stages, Map<String, Act> acts, Ac
                 s.getInt("fans.count"), crowd, s.getDouble("fans.up"), calm);
     }
 
-    static Light light(Map<?, ?> raw) {
+    public static Light light(Map<?, ?> raw) {
         Map<String, Object> params = new LinkedHashMap<>();
         raw.forEach((k, v) -> {
             if (!k.equals("target") && !k.equals("action") && v != null) params.put(String.valueOf(k), v);

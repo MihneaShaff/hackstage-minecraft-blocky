@@ -22,6 +22,18 @@ public final class AccessZones {
         return operator(player) || player.hasPermission("nibiru.events.crew");
     }
 
+    private static final java.util.Set<java.util.UUID> GUESTS = new java.util.HashSet<>();
+
+    /** Lets one player through the crew gates and lanes for a while, for their own show. Whoever gives a pass takes it back. */
+    public static void pass(Player player, boolean on) {
+        if (on) GUESTS.add(player.getUniqueId());
+        else GUESTS.remove(player.getUniqueId());
+    }
+
+    public static boolean admitted(Player player) {
+        return crew(player) || GUESTS.contains(player.getUniqueId());
+    }
+
     record Exit(int x, int z) {}
 
     static boolean inside(List<StageBox> zones, int x, int y, int z) {
@@ -57,7 +69,7 @@ public final class AccessZones {
             if (p.getGameMode() == GameMode.CREATIVE || p.getGameMode() == GameMode.SPECTATOR) continue;
             Location at = p.getLocation();
             int x = at.getBlockX(), y = at.getBlockY(), z = at.getBlockZ();
-            if (!inside(zones, x, y, z) || crew(p)) continue;
+            if (!inside(zones, x, y, z) || admitted(p)) continue;
             p.sendActionBar(Text.mm("<gold>Zona echipei. Te rugam sa ramai in public.</gold>"));
             for (Exit exit : exits(zones, x, y, z)) {
                 if (!world.isChunkLoaded(exit.x >> 4, exit.z >> 4)) continue;

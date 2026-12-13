@@ -863,6 +863,12 @@ public final class LifeService implements Listener {
         }
     }
 
+    /** True for an NPC of this area: for whoever does more with a click than the talk line. */
+    public boolean is(Entity npc, String areaId) {
+        Live state = live.get(areaId);
+        return state != null && npc instanceof Mannequin m && state.npcs.containsValue(m);
+    }
+
     // ------------------------------------------------------------------ info (commands)
 
     public Collection<LifeSpec.Area> all() {

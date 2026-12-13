@@ -80,6 +80,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
             "programme/fixtures.yml",
             "programme/tracks.yml",
             "programme/moments.yml",
+            "programme/yourshow.yml",
             "shows/programme/act-wiz-cafealifa.yml",
             "shows/programme/act-playboi-carti.yml",
             "shows/programme/act-tigaia.yml",
@@ -132,6 +133,9 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
     private ro.nibiru.events.sponsor.MomentService moments;
 
     public ro.nibiru.events.sponsor.MomentService moments() { return moments; }
+    private ro.nibiru.events.openstage.OpenStageService openStage;
+
+    public ro.nibiru.events.openstage.OpenStageService openStage() { return openStage; }
 
     public BrandReports reports() { return reports; }
 
@@ -234,6 +238,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         ScreenCue.register(shows, screens);
         programme = new ro.nibiru.events.programme.ProgrammeService(this, createModels(), timezone);
         moments = new ro.nibiru.events.sponsor.MomentService(this);
+        openStage = new ro.nibiru.events.openstage.OpenStageService(this, timezone);
         cinematics = new ro.nibiru.events.cinematic.CinematicService(this);
 
         BuiltinEffects.registerAll(fixtures.shots(), effects);
@@ -274,8 +279,10 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         }, autosave, autosave);
 
         command = new EventsCommand(this);
-        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
-                event.registrar().register(command.build(), "NibiruEvents: evenimente, show-uri, efecte", List.of("nevents")));
+        getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            event.registrar().register(command.build(), "NibiruEvents: evenimente, show-uri, efecte", List.of("nevents"));
+            event.registrar().register(ro.nibiru.events.command.OpenStageCommands.player(this), "Show-ul tau pe scena Arena A");
+        });
 
         NibiruEvents.register(this);
         connectCore();
@@ -405,6 +412,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         if (cinematics != null) {
             cinematics.shutdown(); // first: viewers get their game mode and position back while everything still runs
         }
+        if (openStage != null) openStage.shutdown(); // players get their own things back before anything else stops
         if (moments != null) moments.shutdown();
         if (programme != null) programme.shutdown();
         if (events != null) {
@@ -480,6 +488,7 @@ public final class NibiruEventsPlugin extends JavaPlugin implements NibiruEvents
         rides.load();
         programme.load(new File(getDataFolder(), "programme"));
         moments.load(new File(getDataFolder(), "programme/moments.yml"));
+        openStage.load(new File(getDataFolder(), "programme/yourshow.yml"));
     }
 
     private void loadContent() {

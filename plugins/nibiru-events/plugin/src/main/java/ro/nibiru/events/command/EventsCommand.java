@@ -142,6 +142,7 @@ public final class EventsCommand {
         RideCommands.attach(plugin, root, this::isAdmin);
         ProgrammeCommands.attach(plugin, root, this::isAdmin);
         MomentCommands.attach(plugin, root, this::isAdmin);
+        OpenStageCommands.attach(plugin, root, this::isAdmin);
         root.then(Commands.literal("blackout").requires(this::isAdmin).executes(ctx -> {
             plugin.fixtures().blackout();
             reply(ctx, "<yellow>Blackout: toate echipamentele stinse.</yellow>");
@@ -173,6 +174,7 @@ public final class EventsCommand {
             sender.sendMessage(Text.mm("<gray>/ne brands stats • /ne sports|food build|restore|status"));
             sender.sendMessage(Text.mm("<gray>/ne program status | list | start|skip|stop <artist> | next | on | off</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne moment list | start <id> | stop</gray>"));
+            sender.sendMessage(Text.mm("<gray>/ne scena status | on | off | stop | invite <jucator> [piesa]</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne events | event start <id> [secunde] | event cancel <id> <run></gray>"));
             sender.sendMessage(Text.mm("<gray>/ne show play <id> | show stop | show list</gray>"));
             sender.sendMessage(Text.mm("<gray>/ne fx <efect> | anchor set <id> | anchor list | zones | reload</gray>"));

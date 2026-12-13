@@ -63,6 +63,7 @@ public final class EventsModule implements NibiruModule {
         plugin.setAfterReload(this::apply);
         plugin.getServer().getServicesManager().register(ro.nibiru.core.api.points.PointsBank.class,
                 new CoreBank(plugin.points()), plugin, org.bukkit.plugin.ServicePriority.Normal);
+        plugin.openStage().setPages(new CorePages());
         if (!listening) {
             plugin.shows().addFinishListener(this::countShow);
             // Zone intros (life.yml) also start when a player enters one of the core's zones.
@@ -94,6 +95,7 @@ public final class EventsModule implements NibiruModule {
     public void disable() {
         // The core removes our /nebuniru subcommands itself. Everything else goes back to standalone mode.
         plugin.setAfterReload(null);
+        plugin.openStage().setPages(null);
         plugin.getServer().getServicesManager().unregister(ro.nibiru.core.api.points.PointsBank.class);
         plugin.zones().link(null, null);
         plugin.analytics().setForward(null);

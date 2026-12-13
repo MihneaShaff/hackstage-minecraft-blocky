@@ -20,13 +20,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.scheduler.BukkitTask;
-import org.bukkit.util.Vector;
 import ro.nibiru.events.NibiruEventsPlugin;
-import ro.nibiru.events.programme.Body;
 import ro.nibiru.events.programme.Fans;
 import ro.nibiru.events.programme.ProgrammeService;
 import ro.nibiru.events.programme.ProgrammeSpec;
-import ro.nibiru.events.programme.Speech;
 import ro.nibiru.events.screen.ScreenService;
 import ro.nibiru.events.util.Frames;
 import ro.nibiru.events.util.Props;
@@ -109,6 +106,11 @@ public final class MomentService implements Listener {
         return spec == null ? List.of() : spec.moments().values().stream().map(MomentSpec.Moment::brand).distinct().toList();
     }
 
+    /** The stage's host, for whoever else has the stage: runs in at once. Empty while moments.yml is broken. */
+    public Optional<Presenter> presenter(ProgrammeSpec.Stage stage, Location anchor) {
+        return spec == null ? Optional.empty() : Optional.of(new Presenter(plugin, spec.host(), stage, anchor));
+    }
+
     public boolean running() {
         return run != null;
     }
@@ -161,16 +163,13 @@ public final class MomentService implements Listener {
         final String brandName;
         final String color;
         final Mechanic mechanic;
-        final Speech speech;
         final BossBar bar;
         final Set<Player> barViewers = new HashSet<>();
         final Set<UUID> present = new HashSet<>();
         final List<String> lines = new ArrayList<>();
         Phase phase = Phase.WAIT;
         int tick;
-        Body host;
-        Location at;
-        Location goal;
+        Presenter host;
         int slide;
 
         Run(MomentSpec.Moment moment, ProgrammeSpec.Stage stage, Location anchor) {
@@ -180,7 +179,6 @@ public final class MomentService implements Listener {
             brandName = plugin.brands().get(moment.brand()).map(b -> b.name()).orElse(moment.brand());
             color = plugin.brands().get(moment.brand()).map(b -> b.color()).filter(c -> c.matches("#[0-9a-fA-F]{6}")).orElse("#ff5fb0");
             mechanic = Mechanic.of(moment, this);
-            speech = new Speech(spec.host().name(), spec.host().color(), stage.scale());
             bar = BossBar.bossBar(Text.mm("<" + color + "><b>" + Text.escape(brandName) + "</b> <white>" + Text.escape(moment.title())), 1,
                     BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
             programme.hold(ProgrammeService.MAIN, true);
@@ -198,10 +196,9 @@ public final class MomentService implements Listener {
                 return;
             }
             tick++;
-            speech.tick(goal == null ? null : at);
             if (phase != Phase.WAIT) {
                 if (Bukkit.getCurrentTick() % 20 == 0) audienceTick();
-                walk();
+                host.tick();
             }
             switch (phase) {
                 case WAIT -> {
@@ -211,7 +208,7 @@ public final class MomentService implements Listener {
                     if (tick > 150 * 20) close(); // the act left or something else is wrong
                 }
                 case RUN_IN -> {
-                    if (goal == null) {
+                    if (host.arrived()) {
                         host.once("wave");
                         lines.addAll(moment.hello());
                         enter(Phase.HELLO);
@@ -228,30 +225,25 @@ public final class MomentService implements Listener {
                 }
                 case BYE -> {
                     if (talkedOut()) {
-                        goal = Frames.offset(anchor, spec.host().enter());
-                        host.loop("walk", 180);
+                        host.leave();
                         enter(Phase.RUN_OUT);
                     }
                 }
                 case RUN_OUT -> {
-                    if (goal == null) close();
+                    if (host.arrived()) close();
                 }
             }
         }
 
         private boolean talkedOut() {
-            if (speech.talking()) return false;
+            if (host.talking()) return false;
             if (lines.isEmpty()) return true;
-            speech.say(at, lines.removeFirst(), LINE, audience());
+            host.say(lines.removeFirst(), LINE, audience());
             return false;
         }
 
         private void runIn() {
-            at = Frames.offset(anchor, spec.host().enter());
-            goal = Frames.offset(anchor, spec.host().mark());
-            host = Body.create(plugin, spec.host().model(), spec.host().skin(), stage.scale(), at, plugin.getLogger());
-            host.audience(Props.playersNear(at, 96));
-            host.loop("walk", 180);
+            host = new Presenter(plugin, spec.host(), stage, anchor);
             enter(Phase.RUN_IN);
             screens();
             brandLights();
@@ -260,25 +252,9 @@ public final class MomentService implements Listener {
             plugin.analytics().track("sponsor.start", Map.of("brand", moment.brand(), "moment", moment.id(), "jucatori", audience().size()));
         }
 
-        private void walk() {
-            if (goal == null) return;
-            Vector way = goal.toVector().subtract(at.toVector());
-            double speed = 6.0 / 20;
-            if (way.length() <= speed) {
-                at = goal.clone();
-                at.setYaw(anchor.getYaw());
-                goal = null;
-                host.loop("talk", 120);
-            } else {
-                at.add(way.clone().normalize().multiply(speed));
-                at.setDirection(way.setY(0));
-            }
-            host.move(at);
-        }
-
         private void play() {
             enter(Phase.PLAY);
-            host.loop("hype", 120);
+            host.loop("hype");
             var title = net.kyori.adventure.title.Title.title(Text.mm("<" + color + "><b>" + Text.escape(moment.call())), Text.mm("<white>" + Text.escape(brandName)),
                     net.kyori.adventure.title.Title.Times.times(java.time.Duration.ofMillis(150), java.time.Duration.ofMillis(1500), java.time.Duration.ofMillis(300)));
             if (!moment.mechanic().equals("photo")) audience().forEach(p -> p.showTitle(title));
@@ -287,7 +263,7 @@ public final class MomentService implements Listener {
 
         private void result() {
             mechanic.clean();
-            host.loop("talk", 120);
+            host.loop("talk");
             int total = 0;
             int given = 0;
             List<String> names = new ArrayList<>();
@@ -317,7 +293,6 @@ public final class MomentService implements Listener {
         void close() {
             if (run == this) run = null;
             mechanic.clean();
-            speech.silence();
             if (host != null) host.remove();
             barViewers.forEach(p -> p.hideBossBar(bar));
             barViewers.clear();
@@ -334,7 +309,7 @@ public final class MomentService implements Listener {
         private void audienceTick() {
             List<Player> now = audience();
             now.forEach(p -> present.add(p.getUniqueId()));
-            host.audience(Props.playersNear(at, 96));
+            host.seen();
             barViewers.removeIf(p -> {
                 boolean gone = !now.contains(p);
                 if (gone) p.hideBossBar(bar);
@@ -391,13 +366,13 @@ public final class MomentService implements Listener {
 
         @Override
         public Location hands() {
-            return at.clone().add(0, 1.4 * stage.scale(), 0);
+            return host.hands();
         }
 
         @Override
         public void hostDoes(String movement) {
             if (movement.equals("wave")) host.once("wave");
-            else host.loop(movement, 120);
+            else host.loop(movement);
         }
 
         @Override

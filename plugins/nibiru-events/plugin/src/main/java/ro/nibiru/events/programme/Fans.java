@@ -39,7 +39,7 @@ public final class Fans {
     private double lastBeat = Double.NaN;
 
     /** @param face what they look at */
-    Fans(ProgrammeSpec.Stage stage, Location anchor, Location face, String hold, long seed, Logger logger) {
+    public Fans(ProgrammeSpec.Stage stage, Location anchor, Location face, String hold, long seed, Logger logger) {
         SplittableRandom random = new SplittableRandom(seed);
         List<Location> spots = spots(stage, anchor, random);
         ItemStack item = LifeService.item(hold).orElse(null);
@@ -102,7 +102,7 @@ public final class Fans {
     }
 
     /** Every tick. {@code beat} counts beats of the song; NaN between songs. {@code energy} 0..1. */
-    void tick(double beat, double energy) {
+    public void tick(double beat, double energy) {
         boolean onBeat = !Double.isNaN(beat) && !Double.isNaN(lastBeat) && CrowdLayout.crossed(lastBeat, beat) > 0;
         int count = Double.isNaN(beat) ? 0 : (int) Math.floor(beat);
         lastBeat = beat;
@@ -166,7 +166,7 @@ public final class Fans {
     }
 
     /** Arms and jumps, not all at once. */
-    void cheer() {
+    public void cheer() {
         for (int i = 0; i < fans.size(); i++) {
             Fan fan = fans.get(i);
             if (fan.walked < fan.length || !fan.npc.isValid()) continue;
@@ -177,7 +177,7 @@ public final class Fans {
     }
 
     /** Everybody walks off the way they came and disappears. */
-    void leave() {
+    public void leave() {
         for (Fan fan : fans) {
             if (fan.leaving) continue;
             stand(fan);
@@ -191,11 +191,11 @@ public final class Fans {
         }
     }
 
-    boolean isEmpty() {
+    public boolean isEmpty() {
         return fans.isEmpty();
     }
 
-    void remove() {
+    public void remove() {
         fans.forEach(f -> f.npc.remove());
         fans.clear();
     }
