@@ -54,7 +54,7 @@ import java.util.concurrent.CompletableFuture;
 final class Tours implements Listener {
 
     private static final ZoneId ZONE = ZoneId.of("Europe/Bucharest");
-    private static final double CLICK = 4.5, STRAY = 5, GREET = 14, TELEPORT = 8;
+    private static final double CLICK = 4.5, STRAY = 5, GREET = 14, TELEPORT = 8, FLOOR = 2.4;
     private static final int REMEMBER = 6;
 
     enum End {DONE, STOPPED, CLOCK, BROKEN, TOO_LONG, CLOSED}
@@ -250,6 +250,11 @@ final class Tours implements Listener {
         });
     }
 
+    /** Near the line, and on the same floor: upstairs the way may run right under one's feet. */
+    static boolean on(Route route, Route.Spot spot, double y) {
+        return spot.offset() <= STRAY && Math.abs(route.at(spot.at()).y() - y) <= FLOOR;
+    }
+
     private void follow(Player player, Job job) {
         Location l = player.getLocation();
         if (job.route == null) {
@@ -257,8 +262,8 @@ final class Tours implements Listener {
             return;
         }
         Route.Spot spot = job.route.nearest(l.getX(), l.getY(), l.getZ(), job.at - 4, job.at + 14);
-        if (spot.offset() > STRAY) spot = job.route.nearest(l.getX(), l.getY(), l.getZ());
-        if (spot.offset() <= STRAY) {
+        if (!on(job.route, spot, l.getY())) spot = job.route.nearest(l.getX(), l.getY(), l.getZ());
+        if (on(job.route, spot, l.getY())) {
             job.at = spot.at();
             job.strayedAt = 0;
             job.lost = false;

@@ -33,7 +33,7 @@ The older sorting game (`emagie-flash-deals`) is still there as the button **Sor
 The route comes from the [path finder](PATHFINDER.md): it goes where a player can walk, around walls and fences, up stairs and through doors. The sparks run on that line for the next 26 metres, a hand above the floor.
 
 - A spark always ends at the next corner, stair or ledge of the route, so no spark takes a short cut through a wall.
-- More than 5 blocks off the trail for 0.7 seconds: a new route from where the player is. The old one stays until the new one is there.
+- More than 5 blocks off the trail, or on another floor, for 0.7 seconds: a new route from where the player is. The old one stays until the new one is there.
 - Not walkable right now (in the pool, on a ride, in the air): the bar says `intoarce-te pe alee` and it tries again every 2.5 seconds.
 - The fragile tour asks for a *gentle* route: no jumps and no drops.
 
