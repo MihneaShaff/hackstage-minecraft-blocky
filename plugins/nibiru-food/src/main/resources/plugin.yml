@@ -1,0 +1,7 @@
+name: NibiruFood
+version: '${version}'
+main: ro.nibiru.food.FoodPlugin
+api-version: '26.3'
+description: The food boulevard, ten caricature fast-food restaurants that serve you at your table.
+depend: [NibiruCore]
+softdepend: [NibiruEvents, NibiruUI, BetterModel]

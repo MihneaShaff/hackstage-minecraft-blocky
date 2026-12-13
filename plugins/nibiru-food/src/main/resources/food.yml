@@ -27,8 +27,8 @@ extras:
   frisca: {name: "Frisca", price: 2}
   ciocolata: {name: "Topping de ciocolata", price: 2}
 
-# Every effect: speed, jump, glow, slowfall, haste, night, regen, dolphin (seconds), and burp, hearts, flames, sparkle,
-# notes, moo, meow, donkey, yawn (a moment). Good for a laugh, never harmful.
+# Effects: speed, jump, glow, slowfall, haste, night, regen, dolphin (with seconds), and burp, hearts, flames, sparkle,
+# donkey (a moment). Good for a laugh, never harmful. Drinks are always alcohol-free.
 restaurants:
   minedonalds:
     name: "MineDonalds"
@@ -230,7 +230,7 @@ guest-lines:
   - "Dupa asta, direct la coada."
 
 texts:
-  prefix: "<color>{restaurant}</color> <dark_gray>»</dark_gray> "
+  prefix: "<{color}><b>{restaurant}</b></{color}> <dark_gray>|</dark_gray> "
   closed: "<gray>Aici se gateste in curand.</gray>"
   no_bank: "<gray>Casa de marcat e oprita acum. Incearca mai tarziu.</gray>"
   no_points: "<gray>Iti lipsesc <yellow>{missing} {unit}</yellow>. Joaca ceva prin statiune si revino!</gray>"

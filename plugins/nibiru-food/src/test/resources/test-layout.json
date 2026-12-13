@@ -1,0 +1,889 @@
+{
+ "models": [],
+ "points": {
+  "minedonalds.pass": [
+   -21.5,
+   80,
+   263.5,
+   180
+  ],
+  "minedonalds.staff.1": [
+   -24.5,
+   80,
+   265.5,
+   180
+  ],
+  "minedonalds.staff.2": [
+   -20.5,
+   80,
+   265.5,
+   180
+  ],
+  "minedonalds.staff.3": [
+   -17.5,
+   80,
+   265.5,
+   180
+  ],
+  "minedonalds.door": [
+   -21.5,
+   80,
+   246.5,
+   0
+  ],
+  "minedonalds.kiosk.1": [
+   -23.5,
+   80,
+   259.6,
+   0
+  ],
+  "minedonalds.kiosk.2": [
+   -20.5,
+   80,
+   259.6,
+   0
+  ],
+  "minedonalds.kiosk.3": [
+   -17.5,
+   80,
+   259.6,
+   0
+  ],
+  "minedonalds.locators": [
+   -14.5,
+   81,
+   260.5,
+   180
+  ],
+  "minedonalds.table.1": [
+   -26.5,
+   81,
+   253.5,
+   0
+  ],
+  "minedonalds.seat.1.1": [
+   -27.5,
+   80,
+   253.5,
+   -90
+  ],
+  "minedonalds.seat.1.2": [
+   -25.5,
+   80,
+   253.5,
+   90
+  ],
+  "minedonalds.table.2": [
+   -26.5,
+   81,
+   257.5,
+   0
+  ],
+  "minedonalds.seat.2.1": [
+   -27.5,
+   80,
+   257.5,
+   -90
+  ],
+  "minedonalds.seat.2.2": [
+   -25.5,
+   80,
+   257.5,
+   90
+  ],
+  "minedonalds.table.3": [
+   -17.5,
+   81,
+   253.5,
+   0
+  ],
+  "minedonalds.seat.3.1": [
+   -18.5,
+   80,
+   253.5,
+   -90
+  ],
+  "minedonalds.seat.3.2": [
+   -16.5,
+   80,
+   253.5,
+   90
+  ],
+  "minedonalds.table.4": [
+   -14.5,
+   81,
+   257.5,
+   0
+  ],
+  "minedonalds.seat.4.1": [
+   -15.5,
+   80,
+   257.5,
+   -90
+  ],
+  "minedonalds.seat.4.2": [
+   -13.5,
+   80,
+   257.5,
+   90
+  ],
+  "minedonalds.table.5": [
+   -22.5,
+   81,
+   255.5,
+   0
+  ],
+  "minedonalds.seat.5.1": [
+   -23.5,
+   80,
+   255.5,
+   -90
+  ],
+  "minedonalds.seat.5.2": [
+   -21.5,
+   80,
+   255.5,
+   90
+  ],
+  "minedonalds.table.50": [
+   -26.5,
+   81,
+   245.5,
+   0
+  ],
+  "minedonalds.seat.50.1": [
+   -27.5,
+   80,
+   245.5,
+   -90
+  ],
+  "minedonalds.seat.50.2": [
+   -25.5,
+   80,
+   245.5,
+   90
+  ],
+  "minedonalds.table.51": [
+   -17.5,
+   81,
+   245.5,
+   0
+  ],
+  "minedonalds.seat.51.1": [
+   -18.5,
+   80,
+   245.5,
+   -90
+  ],
+  "minedonalds.seat.51.2": [
+   -16.5,
+   80,
+   245.5,
+   90
+  ],
+  "minedonalds.table.52": [
+   -13.5,
+   81,
+   245.5,
+   0
+  ],
+  "minedonalds.seat.52.1": [
+   -14.5,
+   80,
+   245.5,
+   -90
+  ],
+  "minedonalds.seat.52.2": [
+   -12.5,
+   80,
+   245.5,
+   90
+  ],
+  "minedonalds.table.100": [
+   -25.5,
+   86,
+   254.5,
+   0
+  ],
+  "minedonalds.seat.100.1": [
+   -26.5,
+   85,
+   254.5,
+   -90
+  ],
+  "minedonalds.seat.100.2": [
+   -24.5,
+   85,
+   254.5,
+   90
+  ],
+  "minedonalds.table.101": [
+   -19.5,
+   86,
+   254.5,
+   0
+  ],
+  "minedonalds.seat.101.1": [
+   -20.5,
+   85,
+   254.5,
+   -90
+  ],
+  "minedonalds.seat.101.2": [
+   -18.5,
+   85,
+   254.5,
+   90
+  ],
+  "minedonalds.table.102": [
+   -25.5,
+   86,
+   262.5,
+   0
+  ],
+  "minedonalds.seat.102.1": [
+   -26.5,
+   85,
+   262.5,
+   -90
+  ],
+  "minedonalds.seat.102.2": [
+   -24.5,
+   85,
+   262.5,
+   90
+  ],
+  "minedonalds.table.103": [
+   -19.5,
+   86,
+   262.5,
+   0
+  ],
+  "minedonalds.seat.103.1": [
+   -20.5,
+   85,
+   262.5,
+   -90
+  ],
+  "minedonalds.seat.103.2": [
+   -18.5,
+   85,
+   262.5,
+   90
+  ],
+  "saorma_cosmica.pass": [
+   4.5,
+   80,
+   263.5,
+   180
+  ],
+  "saorma_cosmica.staff.1": [
+   1.5,
+   80,
+   265.5,
+   180
+  ],
+  "saorma_cosmica.staff.2": [
+   5.5,
+   80,
+   265.5,
+   180
+  ],
+  "saorma_cosmica.staff.3": [
+   8.5,
+   80,
+   265.5,
+   180
+  ],
+  "saorma_cosmica.door": [
+   4.5,
+   80,
+   246.5,
+   0
+  ],
+  "saorma_cosmica.kiosk.1": [
+   2.5,
+   80,
+   259.6,
+   0
+  ],
+  "saorma_cosmica.kiosk.2": [
+   5.5,
+   80,
+   259.6,
+   0
+  ],
+  "saorma_cosmica.kiosk.3": [
+   8.5,
+   80,
+   259.6,
+   0
+  ],
+  "saorma_cosmica.locators": [
+   11.5,
+   81,
+   260.5,
+   180
+  ],
+  "saorma_cosmica.table.1": [
+   -0.5,
+   81,
+   253.5,
+   0
+  ],
+  "saorma_cosmica.seat.1.1": [
+   -1.5,
+   80,
+   253.5,
+   -90
+  ],
+  "saorma_cosmica.seat.1.2": [
+   0.5,
+   80,
+   253.5,
+   90
+  ],
+  "saorma_cosmica.table.2": [
+   -0.5,
+   81,
+   257.5,
+   0
+  ],
+  "saorma_cosmica.seat.2.1": [
+   -1.5,
+   80,
+   257.5,
+   -90
+  ],
+  "saorma_cosmica.seat.2.2": [
+   0.5,
+   80,
+   257.5,
+   90
+  ],
+  "saorma_cosmica.table.3": [
+   8.5,
+   81,
+   253.5,
+   0
+  ],
+  "saorma_cosmica.seat.3.1": [
+   7.5,
+   80,
+   253.5,
+   -90
+  ],
+  "saorma_cosmica.seat.3.2": [
+   9.5,
+   80,
+   253.5,
+   90
+  ],
+  "saorma_cosmica.table.4": [
+   11.5,
+   81,
+   257.5,
+   0
+  ],
+  "saorma_cosmica.seat.4.1": [
+   10.5,
+   80,
+   257.5,
+   -90
+  ],
+  "saorma_cosmica.seat.4.2": [
+   12.5,
+   80,
+   257.5,
+   90
+  ],
+  "saorma_cosmica.table.5": [
+   3.5,
+   81,
+   255.5,
+   0
+  ],
+  "saorma_cosmica.seat.5.1": [
+   2.5,
+   80,
+   255.5,
+   -90
+  ],
+  "saorma_cosmica.seat.5.2": [
+   4.5,
+   80,
+   255.5,
+   90
+  ],
+  "saorma_cosmica.table.50": [
+   -0.5,
+   81,
+   245.5,
+   0
+  ],
+  "saorma_cosmica.seat.50.1": [
+   -1.5,
+   80,
+   245.5,
+   -90
+  ],
+  "saorma_cosmica.seat.50.2": [
+   0.5,
+   80,
+   245.5,
+   90
+  ],
+  "saorma_cosmica.table.51": [
+   8.5,
+   81,
+   245.5,
+   0
+  ],
+  "saorma_cosmica.seat.51.1": [
+   7.5,
+   80,
+   245.5,
+   -90
+  ],
+  "saorma_cosmica.seat.51.2": [
+   9.5,
+   80,
+   245.5,
+   90
+  ],
+  "saorma_cosmica.table.52": [
+   12.5,
+   81,
+   245.5,
+   0
+  ],
+  "saorma_cosmica.seat.52.1": [
+   11.5,
+   80,
+   245.5,
+   -90
+  ],
+  "saorma_cosmica.seat.52.2": [
+   13.5,
+   80,
+   245.5,
+   90
+  ],
+  "saorma_cosmica.table.100": [
+   0.5,
+   86,
+   254.5,
+   0
+  ],
+  "saorma_cosmica.seat.100.1": [
+   -0.5,
+   85,
+   254.5,
+   -90
+  ],
+  "saorma_cosmica.seat.100.2": [
+   1.5,
+   85,
+   254.5,
+   90
+  ],
+  "saorma_cosmica.table.101": [
+   6.5,
+   86,
+   254.5,
+   0
+  ],
+  "saorma_cosmica.seat.101.1": [
+   5.5,
+   85,
+   254.5,
+   -90
+  ],
+  "saorma_cosmica.seat.101.2": [
+   7.5,
+   85,
+   254.5,
+   90
+  ],
+  "saorma_cosmica.table.102": [
+   0.5,
+   86,
+   262.5,
+   0
+  ],
+  "saorma_cosmica.seat.102.1": [
+   -0.5,
+   85,
+   262.5,
+   -90
+  ],
+  "saorma_cosmica.seat.102.2": [
+   1.5,
+   85,
+   262.5,
+   90
+  ],
+  "saorma_cosmica.table.103": [
+   6.5,
+   86,
+   262.5,
+   0
+  ],
+  "saorma_cosmica.seat.103.1": [
+   5.5,
+   85,
+   262.5,
+   -90
+  ],
+  "saorma_cosmica.seat.103.2": [
+   7.5,
+   85,
+   262.5,
+   90
+  ],
+  "starbarks.pass": [
+   30.5,
+   80,
+   263.5,
+   180
+  ],
+  "starbarks.staff.1": [
+   27.5,
+   80,
+   265.5,
+   180
+  ],
+  "starbarks.staff.2": [
+   31.5,
+   80,
+   265.5,
+   180
+  ],
+  "starbarks.staff.3": [
+   34.5,
+   80,
+   265.5,
+   180
+  ],
+  "starbarks.door": [
+   30.5,
+   80,
+   246.5,
+   0
+  ],
+  "starbarks.kiosk.1": [
+   28.5,
+   80,
+   259.6,
+   0
+  ],
+  "starbarks.kiosk.2": [
+   31.5,
+   80,
+   259.6,
+   0
+  ],
+  "starbarks.kiosk.3": [
+   34.5,
+   80,
+   259.6,
+   0
+  ],
+  "starbarks.locators": [
+   37.5,
+   81,
+   260.5,
+   180
+  ],
+  "starbarks.table.1": [
+   25.5,
+   81,
+   253.5,
+   0
+  ],
+  "starbarks.seat.1.1": [
+   24.5,
+   80,
+   253.5,
+   -90
+  ],
+  "starbarks.seat.1.2": [
+   26.5,
+   80,
+   253.5,
+   90
+  ],
+  "starbarks.table.2": [
+   25.5,
+   81,
+   257.5,
+   0
+  ],
+  "starbarks.seat.2.1": [
+   24.5,
+   80,
+   257.5,
+   -90
+  ],
+  "starbarks.seat.2.2": [
+   26.5,
+   80,
+   257.5,
+   90
+  ],
+  "starbarks.table.3": [
+   34.5,
+   81,
+   253.5,
+   0
+  ],
+  "starbarks.seat.3.1": [
+   33.5,
+   80,
+   253.5,
+   -90
+  ],
+  "starbarks.seat.3.2": [
+   35.5,
+   80,
+   253.5,
+   90
+  ],
+  "starbarks.table.4": [
+   37.5,
+   81,
+   257.5,
+   0
+  ],
+  "starbarks.seat.4.1": [
+   36.5,
+   80,
+   257.5,
+   -90
+  ],
+  "starbarks.seat.4.2": [
+   38.5,
+   80,
+   257.5,
+   90
+  ],
+  "starbarks.table.5": [
+   29.5,
+   81,
+   255.5,
+   0
+  ],
+  "starbarks.seat.5.1": [
+   28.5,
+   80,
+   255.5,
+   -90
+  ],
+  "starbarks.seat.5.2": [
+   30.5,
+   80,
+   255.5,
+   90
+  ],
+  "starbarks.table.50": [
+   25.5,
+   81,
+   245.5,
+   0
+  ],
+  "starbarks.seat.50.1": [
+   24.5,
+   80,
+   245.5,
+   -90
+  ],
+  "starbarks.seat.50.2": [
+   26.5,
+   80,
+   245.5,
+   90
+  ],
+  "starbarks.table.51": [
+   34.5,
+   81,
+   245.5,
+   0
+  ],
+  "starbarks.seat.51.1": [
+   33.5,
+   80,
+   245.5,
+   -90
+  ],
+  "starbarks.seat.51.2": [
+   35.5,
+   80,
+   245.5,
+   90
+  ],
+  "starbarks.table.52": [
+   38.5,
+   81,
+   245.5,
+   0
+  ],
+  "starbarks.seat.52.1": [
+   37.5,
+   80,
+   245.5,
+   -90
+  ],
+  "starbarks.seat.52.2": [
+   39.5,
+   80,
+   245.5,
+   90
+  ],
+  "starbarks.table.100": [
+   26.5,
+   86,
+   254.5,
+   0
+  ],
+  "starbarks.seat.100.1": [
+   25.5,
+   85,
+   254.5,
+   -90
+  ],
+  "starbarks.seat.100.2": [
+   27.5,
+   85,
+   254.5,
+   90
+  ],
+  "starbarks.table.101": [
+   32.5,
+   86,
+   254.5,
+   0
+  ],
+  "starbarks.seat.101.1": [
+   31.5,
+   85,
+   254.5,
+   -90
+  ],
+  "starbarks.seat.101.2": [
+   33.5,
+   85,
+   254.5,
+   90
+  ],
+  "starbarks.table.102": [
+   26.5,
+   86,
+   262.5,
+   0
+  ],
+  "starbarks.seat.102.1": [
+   25.5,
+   85,
+   262.5,
+   -90
+  ],
+  "starbarks.seat.102.2": [
+   27.5,
+   85,
+   262.5,
+   90
+  ],
+  "starbarks.table.103": [
+   32.5,
+   86,
+   262.5,
+   0
+  ],
+  "starbarks.seat.103.1": [
+   31.5,
+   85,
+   262.5,
+   -90
+  ],
+  "starbarks.seat.103.2": [
+   33.5,
+   85,
+   262.5,
+   90
+  ]
+ },
+ "boxes": {
+  "minedonalds.inside": [
+   -30,
+   79,
+   250,
+   -10,
+   84,
+   268
+  ],
+  "minedonalds.terrace": [
+   -31,
+   79,
+   242,
+   -9,
+   83,
+   249
+  ],
+  "minedonalds.roof": [
+   -30,
+   84,
+   250,
+   -10,
+   88,
+   268
+  ],
+  "saorma_cosmica.inside": [
+   -4,
+   79,
+   250,
+   16,
+   84,
+   268
+  ],
+  "saorma_cosmica.terrace": [
+   -5,
+   79,
+   242,
+   17,
+   83,
+   249
+  ],
+  "saorma_cosmica.roof": [
+   -4,
+   84,
+   250,
+   16,
+   88,
+   268
+  ],
+  "starbarks.inside": [
+   22,
+   79,
+   250,
+   42,
+   84,
+   268
+  ],
+  "starbarks.terrace": [
+   21,
+   79,
+   242,
+   43,
+   83,
+   249
+  ],
+  "starbarks.roof": [
+   22,
+   84,
+   250,
+   42,
+   88,
+   268
+  ]
+ }
+}
