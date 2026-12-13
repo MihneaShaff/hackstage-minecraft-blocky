@@ -36,11 +36,9 @@ def pixel_checks(pixels, counts, lit=False):
     tones = len(np.unique(codes[solid]))
     if tones > 32:
         counts['palette'] += 1
-    if not solid.all():
-        return
-    if tones == 1 and not lit:
+    if solid.all() and tones == 1 and not lit:
         counts['flat'] += 1
-    if min(codes.shape) >= 8:
+    if min(codes.shape) >= 8 and solid.all():
         pad = np.pad(codes, 1)
         singles = ((codes != pad[1:-1, :-2]) & (codes != pad[1:-1, 2:]) &
                    (codes != pad[:-2, 1:-1]) & (codes != pad[2:, 1:-1]))
@@ -51,6 +49,8 @@ def pixel_checks(pixels, counts, lit=False):
         y = pixels[..., :3].astype(np.int16) @ np.array([3, 6, 1], np.int16)
         for axis in (0, 1):
             delta = np.diff(y, axis=axis)
+            visible = np.moveaxis(solid, axis, 0)
+            delta[~np.moveaxis(visible[1:] & visible[:-1], 0, axis)] = 0
             if delta.shape[axis] < 7:
                 continue
             for sign in (-1, 1):
@@ -184,7 +184,11 @@ def audit(path):
     px = np.asarray(im)
     model = (PACK/'models'/rel).with_suffix('.json')
     doc = json.loads(model.read_bytes()) if model.exists() else {}
-    if rel.parts[:2] == ('item', 'fx') or rel.parts[:2] == ('font', 'cine') or str(rel) == 'font/flash.png':
+    light = rel.parts[:2] == ('item', 'fx') and (
+        rel.stem.startswith('burst_') or rel.stem in {
+            'beam', 'beam_glow', 'co2', 'flame', 'flame_core', 'glow', 'gobo',
+            'light_cone', 'mist', 'smoke', 'water'})
+    if light or rel.parts[:2] == ('font', 'cine') or str(rel) == 'font/flash.png':
         # Light masks, particles and screen overlays intentionally use alpha.
         pixel_checks(px, counts)
         return 'effect', counts
@@ -192,7 +196,14 @@ def audit(path):
         geometry(doc, px[None], (im.width/16, im.height/16), counts)
         return 'atlas', counts
     if rel.parts[0] == 'item':
-        counts['size'] = int(im.size != (16, 16) or px[..., 3].min() != 0)
+        meta = path.with_suffix('.png.mcmeta')
+        animated = meta.exists() and 'animation' in json.loads(meta.read_bytes())
+        strip = animated and im.width == 16 and im.height % 16 == 0
+        counts['size'] = int((im.size != (16, 16) and not strip) or px[..., 3].min() != 0)
+        if strip:
+            for frame in px.reshape(-1, 16, 16, 4):
+                pixel_checks(frame, counts)
+            return 'sprite', counts
     pixel_checks(px, counts)
     return rel.parts[0], counts
 

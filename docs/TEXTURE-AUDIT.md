@@ -97,3 +97,10 @@ The five older partner stands share a masked plinth seam. This removes eleven pa
 On the original food street, masked the awning brackets on eight counters and the garden table joins (21 pairs).
 
 The base of `burger_king_kong_mascot` had two patches under the arms. The arm texture now owns both.
+
+## Paper sprites
+
+The stage confetti and eight streamer frames use a warm ivory rim in
+place of 135 pure-white pixels. These are solid paper, so the checker
+includes them even though they live in the effects directory. The
+animation timing, silhouette, tint settings and 16 × 16 frame size stay.
