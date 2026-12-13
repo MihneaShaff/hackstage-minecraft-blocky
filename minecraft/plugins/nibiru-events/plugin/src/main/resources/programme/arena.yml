@@ -1,0 +1,32 @@
+# --- Arena A between the acts (owned by the programme and Your show; docs/PROGRAMME.md#arena-a-between-the-acts) ---
+# Boxes are [right from, right to, forward from, forward to] seen from the anchor stage_front (forward = towards the plaza):
+# world X = -16.5 + right, Z = 128.5 - forward. The pit ends at forward 8.5, the FOH starts at 42.
+
+# The people in front of the stage: they appear when a player comes within `radius`, dance to whatever plays (an act, a player's
+# show, the music between the acts) and go when nobody has been near for `linger-seconds`. Simple moves, no pathfinding.
+crowd:
+  enabled: true
+  radius: 96
+  linger-seconds: 30
+  up: -5                                 # the plaza is 5 blocks under the deck
+  front: {count: 46, blocks: [[-38, 37, 9.5, 20]]}     # packed towards the pit
+  back: {count: 12, blocks: [[-28, 27, 20, 38]]}       # inside the funnel of bars, fewer
+  keep-out:
+    - [-4, 3, 0, 25]                     # under the bridge (runway X -19..-15)
+    - [-7, 6, 24, 34]                    # the end of the bridge (B-stage X -22..-12)
+    - [-2, 8, 32, 41]                    # the way to the stage pass
+    - [-15, -8, 8, 42]                   # the crew lane (X -30..-26)
+    - [-25, -23, 9, 40]                  # walkway west
+    - [17, 19, 9, 40]                    # walkway east
+  hold: ["minecraft:end_rod", "minecraft:paper@nibiru:prop/phone"]   # light sticks and phones
+  hold-every: 3                          # one in three holds something up
+  on-shoulders: 4                        # at the back, so nobody's view is blocked
+
+# Music when no act, no player's show, no sponsored moment and no organiser's show is on: the programme's own songs, shuffled,
+# for the players in the arena's audience zone. It comes from the stage and fades with distance (16 x volume blocks).
+music:
+  enabled: true
+  volume: 5
+  gap-ms: 800                            # between two songs, at most 2000
+  tracks: [act-wiz-cafealifa, act-playboi-carti, act-tigaia, act-don-tolanit, act-lil-auzi, act-asap-imediat, act-50-de-bani, act-restul, act-bad-bunica]
+# --- end of Arena A ---

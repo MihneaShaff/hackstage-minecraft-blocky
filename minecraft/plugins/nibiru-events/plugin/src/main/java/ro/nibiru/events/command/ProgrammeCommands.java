@@ -20,8 +20,8 @@ final class ProgrammeCommands {
 
     static void attach(NibiruEventsPlugin plugin, LiteralArgumentBuilder<CommandSourceStack> root, Predicate<CommandSourceStack> admin) {
         root.then(Commands.literal("program").requires(admin)
-                .executes(ctx -> reply(ctx, plugin.programme().status()))
-                .then(Commands.literal("status").executes(ctx -> reply(ctx, plugin.programme().status())))
+                .executes(ctx -> reply(ctx, status(plugin)))
+                .then(Commands.literal("status").executes(ctx -> reply(ctx, status(plugin))))
                 .then(Commands.literal("list").executes(ctx -> reply(ctx, plugin.programme().list())))
                 .then(Commands.literal("next").executes(ctx -> reply(ctx, List.of(plugin.programme().next()))))
                 .then(Commands.literal("on").executes(ctx -> reply(ctx, List.of(plugin.programme().enable(true)))))
@@ -46,5 +46,13 @@ final class ProgrammeCommands {
     private static int reply(CommandContext<CommandSourceStack> ctx, List<String> lines) {
         lines.forEach(line -> ctx.getSource().getSender().sendMessage(Text.prefixed(line)));
         return Command.SINGLE_SUCCESS;
+    }
+
+    private static List<String> status(NibiruEventsPlugin plugin) {
+        List<String> out = new java.util.ArrayList<>(plugin.programme().status());
+        var arena = plugin.arena();
+        if (arena != null) out.add("<gray>Arena A: " + arena.crowdSize() + " oameni in public" + (arena.nowPlaying().isEmpty() ? "" : ", se aude " + ro.nibiru.events.util.Text.escape(arena.nowPlaying()))
+                + ", " + arena.lightShowCount() + " show-uri de lumini</gray>");
+        return out;
     }
 }

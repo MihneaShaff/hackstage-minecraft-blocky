@@ -213,8 +213,26 @@ public final class ProgrammeService {
         }
     }
 
+    /** The crowd that lives at a stage (Arena A's, from arena.yml), if there is one now. */
+    private java.util.function.Function<String, Fans> shared = id -> null;
+
+    public void shareCrowd(java.util.function.Function<String, Fans> crowds) {
+        shared = crowds == null ? id -> null : crowds;
+    }
+
+    /** The people in front of the stage: the crowd that lives there, or a new one that walks up for this act or show. */
+    public Fans crowd(ProgrammeSpec.Stage stage, Location anchor, Location face, String hold, long seed) {
+        Fans here = shared.apply(stage.id());
+        return here != null ? here : new Fans(stage, anchor, face, hold, seed, plugin.getLogger());
+    }
+
     /** Runs a few fixture actions now; targets may name parts of the rig, as in act shows. */
     public void light(ProgrammeSpec.Stage stage, List<ProgrammeSpec.Light> lights, Collection<? extends Player> viewers) {
+        light(stage, lights, viewers, 500, 0);
+    }
+
+    /** The same, on a song's beat: {@code 2b} in a parameter is two beats of it, {@code step} drives the patterns. */
+    public void light(ProgrammeSpec.Stage stage, List<ProgrammeSpec.Light> lights, Collection<? extends Player> viewers, double beatMillis, int step) {
         for (ProgrammeSpec.Light light : lights) {
             List<String> targets = new ArrayList<>();
             for (String target : light.targets()) {
@@ -225,7 +243,7 @@ public final class ProgrammeService {
             Map<String, Object> params = new LinkedHashMap<>(light.params());
             Object pattern = params.remove("pattern");
             plugin.fixtures().trigger(targets, pattern == null ? "all" : String.valueOf(pattern),
-                    new FixtureAction(light.action(), params, viewers, 500, 0));
+                    new FixtureAction(light.action(), params, viewers, beatMillis, step));
         }
     }
 

@@ -91,6 +91,13 @@ Run `/ne show play main-stage-demo` as admin for a 30-second rehearsal for every
 
 The [overlay upgrade](STAGE-OVERLAY.md) merges missing rows when building the legacy Arena A preset. Existing `truss`, `front`, `pyro` and other show targets remain available. The 17 new arrays use `stage-only: true`. They appear in the fixture list at all times. Their 90 fixtures respond only with the expanded overlay built. Restore stops these effects and removes their 34 BetterModel bodies.
 
+## Light-show playlist (Your show)
+
+`programme/lightshows.yml` holds the light shows a player's show on Arena A draws from: seven today, shuffled without repeats. They are
+written with the rig parts of [PROGRAMME.md](PROGRAMME.md) (`act-heads`, `act-laser`...) and the presets below (`midnight`, `ignition`,
+`ice-drop`, `parade`, `skyline`), on the song's sections and beats. Format and list: [YOUR-SHOW.md](YOUR-SHOW.md#light-shows). A pulse with
+a flash or a preset needs at least two beats between two firings.
+
 ## Presets and live console
 
 Add a top-level `presets` section to `fixtures.yml`. Each name contains a list of simultaneous fixture actions. Use letters, digits, hyphens and underscores for names.
@@ -265,7 +272,7 @@ The integration loads only when BetterModel is enabled (`softdepend`). Compiled 
 - All built-in fixtures and single shots share **600 live FX entities**. Each fixture action can own at most **150**. At the limit the rig omits extra pieces or whole rays. Existing displays keep their slots until removed. Stage scenery and optional BetterModel bodies are separate.
 - A laser uses three displays per ray, including a reserved hit dot. A moving head uses two per ray plus one lens. Both allow 1–32 rays. A flame uses 4–12 pairs of segments, then a smoke puff. CO2 recycles cloud displays during long blasts. A fog bank uses up to 28 sprites and a water arc up to 32. Sparks use per-player particles.
 - Client interpolation fills in motion between clock samples. The cost of particles and tracking still grows with the audience. Rehearse with the intended crowd size, and favour chases over repeated full rows.
-- Blackout, explicit show stop, content reload and plugin disable clear running animations, delayed launches, displays and client light blocks. Natural show completion also clears the rig unless `fixtures.blackout-on-show-end` is false. Already emitted particles and short sound samples finish on the client.
+- Blackout, explicit show stop, content reload and plugin disable clear running animations, delayed launches, displays and client light blocks. Natural show completion also clears the rig unless `fixtures.blackout-on-show-end` is false. A show with a `time` cue gives the audience the server's sky back when it ends, also when `/ne show stop` cuts it before its own reset cue (0.8.3; before, the sky stayed dark). Already emitted particles and short sound samples finish on the client.
 
 ## Adding a fixture type (Java)
 

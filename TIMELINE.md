@@ -16,6 +16,13 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 - A small panel on the right side of the screen shows the controls (push, turn, ollie, grind, get off, the 60 second run) while someone is on a board, and disappears when they step off. `/skate ui` hides it.
 - Tested on the test server as a normal visitor in adventure mode, with the same WorldGuard rules as the live server. Not on the live server yet: it needs the new jar, the new pack pictures and a restart.
 
+### 07:00 — Arena A comes alive (branch, not live yet)
+- **Music at the main stage.** When no artist and no show is on, the programme's own songs play shuffled for everybody in the arena, from the stage, fading with distance. They stop at once when an artist, a show or a sponsored moment starts.
+- **A real crowd.** About 60 people stand in front of the stage while players are around: packed at the front, fewer at the back, some with light sticks and phones, a few on shoulders. They dance to the music and cheer on the drops, and keep the bridge, the crew lane and the walkways free.
+- **Paza scenei sells the stage.** The NPC in front of the end of the bridge sells a turn on the main stage for 500 points (it was 80). When it is your turn, a click on it puts you on the bridge and you walk up to the stage. Not enough points: it tells you how many are missing. Money back if the turn doesn't happen, as before.
+- **A light show with every turn.** Seven light shows (lasers, moving heads, flames, CO2, confetti, fireworks, screens) follow the beat of the song; each turn gets the next one, none twice before all have run. Two make the sky night for the audience and give it back at the end.
+- Fixed: the sky stayed dark after an organiser stopped a show with `/ne show stop`.
+- Docs: [PROGRAMME.md](docs/PROGRAMME.md#arena-a-between-the-acts), [YOUR-SHOW.md](docs/YOUR-SHOW.md#light-shows). NibiruEvents 0.8.3.
 ### 07:25 — Repo reorganised: `minecraft/` and `roblox/`
 - Everything for the Minecraft resort (plugins, models, pack, docs, tools, website) is now in [`minecraft/`](minecraft). The new [`roblox/`](roblox) folder is for the Roblox side. The root keeps only the README, this timeline, the license, the AI conversations and the logo.
 - All 3,234 files moved with their history. All links in the docs were rewritten and checked, and all 11 plugins build from the new place. No change on the server.

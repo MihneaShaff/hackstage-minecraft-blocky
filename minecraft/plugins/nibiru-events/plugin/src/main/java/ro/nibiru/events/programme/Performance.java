@@ -88,7 +88,7 @@ public final class Performance {
         boolean walk = arrive && !stage.enter().isEmpty();
         at = Frames.offset(anchor, walk ? stage.enter().getFirst() : home());
         body = Body.create(plugin, act.model(), act.skin(), stage.scale(), at, plugin.getLogger());
-        fans = new Fans(stage, anchor, Frames.offset(anchor, stage.mark("front")), act.hold(), slot.key().hashCode(), plugin.getLogger());
+        fans = service.crowd(stage, anchor, Frames.offset(anchor, stage.mark("front")), act.hold(), slot.key().hashCode());
         body.audience(Props.playersNear(at, 96));
         if (walk) {
             stage.enter().stream().skip(1).forEach(p -> path.add(Frames.offset(anchor, p)));

@@ -25,6 +25,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import ro.nibiru.events.NibiruEventsPlugin;
 import ro.nibiru.events.api.music.BeatGrid;
+import ro.nibiru.events.arena.LightShow;
 import ro.nibiru.events.api.music.Track;
 import ro.nibiru.events.programme.Fans;
 import ro.nibiru.events.programme.ProgrammeService;
@@ -67,6 +68,9 @@ final class PlayerShow {
     private final Set<UUID> heard = new HashSet<>();
     private final Map<String, Integer> variant = new HashMap<>();
     private Riser riser;
+    private LightShow lights;                            // drawn from the playlist when the song starts
+    private long gridBeat = -1;
+    private final Set<UUID> night = new HashSet<>();     // whose sky the light show darkened
     private final Map<UUID, Integer> cheered = new HashMap<>();
     private String section = "";
     private long lastBeat = -1;
@@ -93,7 +97,7 @@ final class PlayerShow {
         AccessZones.pass(player, true);
         title("<#ffd05a><b>E RANDUL TAU!", "<white>Urca pe scena Arena A", 3000);
         player.playSound(player.getLocation(), org.bukkit.Sound.BLOCK_NOTE_BLOCK_BELL, 1, 1.2f);
-        player.sendMessage(Text.prefixed("<white>Scena e a ta! Vino prin culise, poarta te lasa sa treci, sau <#43e0ff><click:run_command:'/scena urca'><u>urca direct</u></click></#43e0ff>. Te asteptam "
+        player.sendMessage(Text.prefixed("<white>Scena e a ta! Click dreapta pe <#ffd05a>Paza scenei</#ffd05a>, la capatul podului, si urci pe pod. Te asteptam "
                 + spec.callTicks() / 20 + " de secunde."));
         poster("URMEAZA", "15s");
     }
@@ -159,22 +163,45 @@ final class PlayerShow {
             close("a intarziat");
             return;
         }
+        // Bought at the stage pass and still standing there: up the bridge at once.
+        if (tick == 40 && spec.board() != null && player.getLocation().distanceSquared(board()) < 14 * 14) climb();
         if (tick % 20 == 0) {
-            Location gate = plugin.zones().anchor("backstage_gate").orElse(anchor);
-            boolean inside = player.getLocation().getZ() < gate.getZ() - 2 && player.getLocation().distanceSquared(gate) < 80 * 80;
-            player.sendActionBar(Text.mm("<#ffd05a>" + left / 20 + " s</#ffd05a> <white>" + (inside ? "Urca treptele si intra pe scena!"
-                    : "Poarta culiselor: " + gate.getBlockX() + " " + gate.getBlockY() + " " + gate.getBlockZ() + ", sau scrie /scena urca")));
+            boolean up = spec.board() != null && onBridge(player.getLocation());
+            player.sendActionBar(Text.mm("<#ffd05a>" + left / 20 + " s</#ffd05a> <white>" + (up ? "Mergi pe pod pana pe scena!"
+                    : "Click dreapta pe Paza scenei, la capatul podului")));
         }
         if (tick % 280 == 0) poster("URMEAZA", "15s");
     }
 
-    /** {@code /scena urca}: straight to the wings. */
+    /** A click on the stage pass, or {@code /scena urca}: up on the end of the bridge (the B-stage), facing the stage; else to the wings. */
     void climb() {
         if (phase != Phase.CALL) return;
         player.leaveVehicle();
-        Location wings = Frames.offset(anchor, stage.enter().size() > 1 ? stage.enter().get(1) : stage.mark("front"));
-        wings.setYaw(anchor.getYaw());
-        if (player.teleport(wings)) player.setFallDistance(0);
+        Location to;
+        if (spec.board() != null) {
+            to = board();
+        } else {
+            to = Frames.offset(anchor, stage.enter().size() > 1 ? stage.enter().get(1) : stage.mark("front"));
+            to.setYaw(anchor.getYaw());
+        }
+        if (player.teleport(to)) player.setFallDistance(0);
+        player.playSound(player.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 0.6f, 1.6f);
+    }
+
+    /** The end of the bridge, looking at the stage. */
+    private Location board() {
+        Location at = Frames.offset(anchor, spec.board());
+        at.setYaw(anchor.getYaw() + 180);
+        at.setPitch(0);
+        return at;
+    }
+
+    /** On the bridge between its end and the deck. */
+    private boolean onBridge(Location at) {
+        Vector d = at.toVector().subtract(anchor.toVector());
+        double right = d.dot(Frames.right(anchor.getYaw()));
+        double forward = d.dot(Frames.forward(anchor.getYaw()));
+        return Math.abs(right - spec.board()[0]) < 6 && forward > spec.deck()[3] - 1 && forward < spec.board()[2] + 4 && d.getY() > -1;
     }
 
     private boolean onDeck(Location at) {
@@ -223,7 +250,7 @@ final class PlayerShow {
         dressed = true;
         if (player.isFlying()) player.setFlying(false);
         ShowKit.give(player, spec, ticket.instrument());
-        fans = new Fans(stage, anchor, mark(), spec.fansHold(), ticket.order().hashCode(), plugin.getLogger());
+        fans = plugin.programme().crowd(stage, anchor, mark(), spec.fansHold(), ticket.order().hashCode());
         words("intro", 0);
         light(spec.look("intro"));
         poster("LIVE", "40s");
@@ -259,6 +286,11 @@ final class PlayerShow {
         startedAt = System.nanoTime();
         audience().forEach(this::hear);
         poster("LIVE", "8s");
+        lights = plugin.arena() == null ? null : plugin.arena().nextLightShow();
+        if (lights != null) {
+            player.sendMessage(Text.prefixed("<gray>Show de lumini: <#43e0ff>" + Text.escape(lights.name()) + "</#43e0ff>"));
+            audience().forEach(this::sky);
+        }
         for (Player p : audience()) if (p != player) p.sendActionBar(Text.mm("<white>Click in aer ca sa aplauzi pentru <#ffd05a>" + Text.escape(player.getName()) + "</#ffd05a>!"));
     }
 
@@ -291,8 +323,13 @@ final class PlayerShow {
         String part = part(grid.sections(), (int) Math.floor(now / grid.barMillis()) + 1);
         if (!part.equals(section)) {
             section = part;
-            light(spec.look(section));
+            light(lights != null ? lights.look(section) : spec.look(section));
             if (section.startsWith("hook") || section.startsWith("drop")) fans.cheer();
+        }
+        long onGrid = (long) Math.floor(now / grid.beatMillis());
+        if (lights != null && onGrid != gridBeat && onGrid >= 0) {
+            gridBeat = onGrid;
+            pulses(onGrid, grid.beatMillis());
         }
         double beats = now / judge.beatMillis();
         fans.tick(beats, score.meter() / 100);
@@ -303,6 +340,44 @@ final class PlayerShow {
             dots((int) (beat % 4));
         }
         if (tick % 20 == 0) second(now);
+    }
+
+    /** The beat pulses of the light show: on the song's grid, so they land on the beat for every song of the playlist. */
+    private void pulses(long beat, double beatMillis) {
+        for (LightShow.Pulse pulse : lights.pulses()) {
+            if (!pulse.fires(section, beat)) continue;
+            int step = (int) ((beat - pulse.offset()) / pulse.every());
+            String color = pulse.color(step);
+            List<ProgrammeSpec.Light> rows = color == null ? pulse.lights() : pulse.lights().stream().map(l -> {
+                Map<String, Object> params = new java.util.LinkedHashMap<>(l.params());
+                params.put("color", color);
+                return new ProgrammeSpec.Light(l.targets(), l.action(), params);
+            }).toList();
+            if (!rows.isEmpty()) plugin.programme().light(stage, rows, audience(), beatMillis, step);
+            if (!pulse.preset().isBlank()) {
+                try {
+                    plugin.fixtures().presets().play(plugin.fixtures(), pulse.preset(), audience(), beatMillis, step, 0);
+                } catch (IllegalArgumentException e) {
+                    plugin.getLogger().warning("Show-ul de lumini " + lights.id() + ": " + e.getMessage());
+                }
+            }
+            if (!pulse.screen().isEmpty()) {
+                Map<String, Object> slide = new java.util.LinkedHashMap<>(pulse.screen());
+                slide.replaceAll((k, v) -> v instanceof String text ? text.replace("{name}", player.getName()) : v);
+                screens(slide);
+            }
+        }
+    }
+
+    /** Night for this viewer, if the light show wants it; who comes later gets it too. */
+    private void sky(Player viewer) {
+        if (lights != null && lights.night() && night.add(viewer.getUniqueId())) viewer.setPlayerTime(18000, false);
+    }
+
+    /** The sky back as the server has it. */
+    private void day() {
+        night.stream().map(Bukkit::getPlayer).filter(java.util.Objects::nonNull).forEach(Player::resetPlayerTime);
+        night.clear();
     }
 
     private static String part(Map<String, Integer> sections, int bar) {
@@ -329,6 +404,7 @@ final class PlayerShow {
         });
         here.forEach(p -> {
             if (barViewers.add(p)) p.showBossBar(bar);
+            sky(p);
         });
         int level = score.meter() >= 90 ? 2 : score.meter() >= 60 ? 1 : 0;
         if (level > wild) {
@@ -465,6 +541,7 @@ final class PlayerShow {
         // Leaving in the middle is fine, but half a show is half a score.
         if (played < 0.95) result = new ShowScore.Result((int) (result.score() * played), Math.max(1, (int) Math.round(result.stars() * played)), result.hits(), result.bestStreak());
         quiet();
+        if (lights != null && played >= 0.95) light(lights.end()); // after the blackout of quiet(), or it would put them out
         undress();
         enter(Phase.SCORE);
         service.played(this);
@@ -518,6 +595,7 @@ final class PlayerShow {
         barViewers.forEach(p -> p.hideBossBar(bar));
         barViewers.clear();
         plugin.programme().dark(stage);
+        day();
     }
 
     private void undress() {
@@ -547,6 +625,7 @@ final class PlayerShow {
         boolean playing = phase == Phase.PLAY;
         phase = Phase.DONE;
         if (playing) quiet();
+        day();
         undress();
         if (!played && !leaving) stepDown();
         AccessZones.pass(player, false);
