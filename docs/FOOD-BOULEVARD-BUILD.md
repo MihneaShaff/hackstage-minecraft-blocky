@@ -17,4 +17,4 @@ Each restaurant has three kiosks, four indoor tables, four on the street terrace
 | -70 278 | Subwai, elevated train with a sandwich conductor |
 | 90 278 | Taco Bloc, twin bell towers and a taco mariachi |
 | -30 330 | Starbarks, singing terrier and steaming espresso mug |
-| 50 330 | Dunkin' Donkey, glazed doughnut arch with a bucktoothed donkey |
+| 50 330 | Dunkin' Donkey, glazed doughnut arch, bucktoothed donkey and illuminated bakery case |

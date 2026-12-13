@@ -513,6 +513,14 @@ final class Restaurant {
             fill(side*11,7,0,side*11,10,5,"orange_terracotta");
             for(int d=1;d<6;d+=2) p(side*11,11,d,"cake");
         }
+        // Illuminated bakery case along the east window.
+        for(int d=6;d<=13;d++) {
+            fill(11,0,d,12,0,d,d%3==0 ? P : "cherry_planks");
+            p(11,1,d,"pink_stained_glass_pane");
+            p(12,1,d,"cake[bites="+(d%4)+"]");
+            fill(11,2,d,12,2,d,"glass");
+            p(12,4,d,d%2==0 ? "end_rod[facing=down]" : "pink_wool");
+        }
         model(id+"_mascot",0,11,-1);
     }
 }

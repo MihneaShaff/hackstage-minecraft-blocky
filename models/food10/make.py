@@ -73,6 +73,8 @@ def brand(key):
         top=lines[0] if len(lines)<3 or key=="kmc" else " ".join(lines[:-1])
         bottom=" ".join(lines[1:]) if key=="kmc" else lines[-1]
         stamp(im,top,100,6,2,PAPER)
+        if key=="dunkin_donkey":
+            d.line([(138,6),(138,9),(136,11)],PAPER,2)
         stamp(im,bottom,100,24,1,GOLD)
     else:
         stamp(im,title.upper(),100,13,2,PAPER)
