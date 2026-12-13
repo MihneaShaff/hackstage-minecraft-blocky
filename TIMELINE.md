@@ -6,6 +6,9 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 04:13 — Ferris wheel station models ready for integration
+- The [operator’s desk, electrical cabinet and countdown board](models/rides/README.md#wheel-station--3-additional-trackers-11-bones-and-one-text-display) are ready for the ride team. The lever moves, the cabinet sparks and the board leaves room for the live countdown. These models have not been deployed.
+
 ### 03:56 — New menus on the live server
 - **Fixed:** the sky behind the menu no longer jumps when you move the mouse.
 - **New:** a sunrise with small spaceships behind every menu, and `/warp` with 24 destinations in 7 neighbourhoods, the new quarter included.
