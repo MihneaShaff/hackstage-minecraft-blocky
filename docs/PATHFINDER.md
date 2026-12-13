@@ -45,7 +45,7 @@ To follow a moving player, ask for a new route only when `nearest(...).offset()`
 - Wooden and copper doors and fence gates count as open, because a hand can open them. Iron doors do not.
 - Never through or into water, lava, fire, cobwebs, powder snow, berry bushes; never onto magma, cactus or campfires.
 - No squeezing between two blocks that touch at the corners.
-- Paving is cheapest, then sand, then grass (1.8 times), and places next to a wall or an edge cost a little extra. So routes
+- Paving is cheapest, then sand, then grass (1.8 times), and places next to a wall or an edge cost a little extra, and so does every jump and low step: benches are walked around. So routes
   follow the paths and keep to the middle where there is room. Leaves, barriers, posts and lanterns are a last resort.
 - Entities are not obstacles. Ladders, boats and ziplines are not used.
 
