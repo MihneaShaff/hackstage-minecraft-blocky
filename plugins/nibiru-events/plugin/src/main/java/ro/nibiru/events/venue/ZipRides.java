@@ -314,7 +314,7 @@ final class ZipRides implements Listener {
         var p=e.getPlayer();
         String key=p.getPersistentDataContainer().get(recovery,PersistentDataType.STRING);
         if (key==null) return;
-        // Before 0.7.12 the key ended in the start x.
+        // The key of older versions ended in the start x.
         for (var w : Bukkit.getWorlds()) for (Line line : lines)
             if (key.equals(w.getUID()+"/"+line.cable.id()) || key.equals(w.getUID()+"/"+line.cable.x())) land(p,w,line.cable);
     }

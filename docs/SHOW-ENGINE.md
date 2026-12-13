@@ -114,6 +114,8 @@ Document every new cue type in the table above.
 4. Rehearse the whole show: `/ne show play <id>`. Stop it with `/ne show stop`. Edit the YAML, run `/ne reload`, repeat.
 5. Schedule it as an event: [EVENTS.md](EVENTS.md).
 
+Shows in `shows/programme/` belong to the [artists of the timetable](PROGRAMME.md): their targets `act-*` are parts of the rig of whatever stage the artist is on. Played with `/ne show play` those cues find nothing, so use `/ne program start <act>`.
+
 ## Demo shows
 
 | Show | Length | What it shows off |

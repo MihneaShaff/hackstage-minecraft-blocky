@@ -127,13 +127,24 @@ public final class SimpleFixtureService implements FixtureService {
 
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         presets.load(yaml.getConfigurationSection("presets"), logger::warning);
+        add(yaml, file.getName());
+        logger.info("Echipamente de scena: " + fixtures.size() + " (grupuri: " + groups().size() + ")");
+    }
+
+    /** More fixtures and rows from another file, on top of the loaded rig. Ids that exist already are reported and skipped. */
+    public void extend(File file) {
+        add(YamlConfiguration.loadConfiguration(file), file.getName());
+    }
+
+    private void add(YamlConfiguration yaml, String file) {
+        Set<String> before = Set.copyOf(fixtures.keySet());
         ConfigurationSection single = yaml.getConfigurationSection("fixtures");
         if (single != null) {
             for (String id : single.getKeys(false)) {
                 try {
                     add(parse(id, single.getConfigurationSection(id), null));
                 } catch (RuntimeException e) {
-                    logger.severe("Fixture '" + id + "' din fixtures.yml e invalid: " + e.getMessage());
+                    logger.severe("Fixture '" + id + "' din " + file + " e invalid: " + e.getMessage());
                 }
             }
         }
@@ -143,16 +154,15 @@ public final class SimpleFixtureService implements FixtureService {
                 try {
                     expandArray(name, arrays.getConfigurationSection(name));
                 } catch (RuntimeException e) {
-                    logger.severe("Randul '" + name + "' din fixtures.yml e invalid: " + e.getMessage());
+                    logger.severe("Randul '" + name + "' din " + file + " e invalid: " + e.getMessage());
                 }
             }
         }
         for (Fixture fixture : fixtures.values()) {
-            if (mounted(fixture) && fixture.modelId().isPresent()) {
+            if (!before.contains(fixture.id()) && mounted(fixture) && fixture.modelId().isPresent()) {
                 locate(fixture).ifPresent(at -> models.place(fixture, at));
             }
         }
-        logger.info("Echipamente de scena: " + fixtures.size() + " (grupuri: " + groups().size() + ")");
     }
 
     private void expandArray(String name, ConfigurationSection section) {

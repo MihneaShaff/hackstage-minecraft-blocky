@@ -1,6 +1,6 @@
-# Dă-i la cap!
+# Da-i la cap!
 
-Run `python3 models/whack/make.py` from the checkout with Pillow and NumPy installed. The generator uses the UI planet artwork and bbkit. Copy the five generated bbmodel files to BetterModel's models directory and include its generated assets in the festival pack. The game module owns placement and animation.
+Run `python3 models/whack/make.py` from the checkout with Pillow and NumPy installed. The generator draws the side planet at 19 × 14 pixels with bbkit. Copy the five generated bbmodel files to BetterModel's models directory and include its generated assets in the resort pack. The game module owns placement and animation.
 
 | ID | Width × height × depth in blocks, approx. | Cubes | Animations | Anchor |
 | --- | --- | ---: | --- | --- |

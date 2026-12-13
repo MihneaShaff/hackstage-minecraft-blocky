@@ -20,5 +20,5 @@ Place at ground centre unless indicated. +Y is up and the front faces north (−
 | veg_lavender | 2.04 × 1.28 × 0.97 | 29 | 1 | — | Path border, repeat every 2 blocks along X |
 | veg_oleander | 2.43 × 2.07 × 2.58 | 30 | 1 | — | Pink garden hedge |
 | veg_vines | 1.93 × 2.31 × 0.89 | 29 | 1 | idle 5.2s | Top centre, 0.02 blocks below a solid pergola for correct lighting |
-| veg_nebun | 1.59 × 1.94 × 1.46 | 28 | 1 | — | PLAJĂ photo spots, shades face north |
+| veg_nebun | 1.59 × 1.94 × 1.46 | 28 | 1 | — | Beach photo spots, shades face north |
 | veg_orbit_bloom | 1.61 × 2.15 × 1.88 | 29 | 1 | — | Planets area |

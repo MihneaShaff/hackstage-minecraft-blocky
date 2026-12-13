@@ -21,6 +21,10 @@ Root command: **`/ne`** (alias `/nevents`). We don't use `/nebuniru` because Nib
 | `/ne fences build`, `/ne fences status`, `/ne fences restore` | Admin | Install, inspect or remove [partner panels](RESORT.md) from `fences.yml` and restore the ground cover. |
 | `/ne` | everyone | Help. |
 | `/ne progress` | everyone | Your progress in the active campaigns. |
+| `/scena`, `/scena urca`, `/scena iesi`, `/scena top` | everyone | [Your own show](YOUR-SHOW.md) on the main stage: page and queue, to the wings on your turn, out of it, best of the day. |
+| `/ne scena status`, `on`, `off`, `stop`, `invite <player> [song]` | admin | Players' shows: who is on and who waits, open or close the stage for the public, end the show with a refund, give somebody a free turn. |
+| `/ne program status`, `list`, `start <act>`, `skip <act>`, `stop [act]`, `next`, `on`, `off` | admin | The [artists of the timetable](PROGRAMME.md) on their stages. |
+| `/ne moment list`, `start <id>`, `stop` | admin | [Sponsored moments](PROGRAMME.md#sponsored-moments) on the main stage. |
 | `/ne events` | admin | Lists every event, run and current state, with a countdown. |
 | `/ne event start <event> [seconds]` | admin | Adds a manual run starting in N seconds (default 10). The warmup countdown is included. |
 | `/ne event cancel <event> <run>` | admin | Cancels a run and stops its show if it's LIVE. |
@@ -87,6 +91,7 @@ Every new command goes in this table, in the same commit.
 | `/ne hypeplay build` | admin | Save the original blocks and open the [Hype Play hall](HYPE-PLAY.md). |
 | `/ne hypeplay status` | admin | Show the overlay, backup, model and game status. |
 | `/ne hypeplay restore` | admin | Stop play and restore the saved blocks before moving anchors. |
+| `/ne play <id>` | everybody | Play the game of the brand stand you are standing at |
 | `/ne activation list` | admin | Brand activations ([ACTIVATIONS.md](ACTIVATIONS.md)) |
 | `/ne activation test <id>` | admin | Start an activation game for yourself |
 | `/ne activation reset <player>` | admin | Clear a player's cooldowns and daily counts |
@@ -99,4 +104,5 @@ Every new command goes in this table, in the same commit.
 | `/ne biome status` | admin | Progress of a paint |
 | `/ne arena build\|status\|restore` | admin | Repaves the sand-coloured main stage arena floor ([STAGE-OVERLAY.md](STAGE-OVERLAY.md#arena-floor-ne-arena-072)) |
 
+| `/ne texts scan`, `/ne texts fix` | Admin | Finds and repairs old words (NIBIRU, festival) and diacritics in saved chunks and config files, with a backup ([TEXTS.md](TEXTS.md)) |
 | `/ne blocks connect`, `/ne blocks status` | Admin | Connects glass panes, iron bars, fences and walls across the site ([BLOCK-CONNECTIONS.md](BLOCK-CONNECTIONS.md)) |

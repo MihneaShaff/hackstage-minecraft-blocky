@@ -93,6 +93,7 @@ The plugin supplies `dyed_color` for the `minecraft:dye` tint. Test partial alph
 |---|---|---|
 | `font/flash.png` | `nibiru:screen_flash` | Must stay **pure white**. The color comes from the text color. |
 | `font/logos/<brand>.png` | brand names in chat and boss bars | About 32×32, rendered at text height. Add a char to `font/logos.json` and set `logo-glyph` in `brands.yml`. |
+| `item/prop/{bubble,coin,parcel}` | things that fall in [sponsored moments](PROGRAMME.md#sponsored-moments) | Models and textures from `tools/make_moment_items.py`. |
 | `item/cosmetic/*.png` | `COSMETIC` rewards | Add matching `items/` + `models/` JSON. |
 
 ## Sounds
@@ -102,6 +103,8 @@ The plugin supplies `dyed_color` for the `minecraft:dye` tint. Test partial alph
 1. Add the `.ogg` (Vorbis) file under `assets/nibiru/sounds/show/<name>.ogg` (or `sounds/fx/`, `sounds/music/`).
 2. Replace the entry: `{ "name": "nibiru:show/<name>", "stream": true }`. Use `stream: true` for long tracks.
 3. Use **mono** files for positional sounds (with an `anchor`). Stereo files play "in the headphones" and ignore position.
+
+The nine songs `music/act_*.ogg` of the [programme](PROGRAMME.md#songs) are ours, composed by a script: about 4.6 MB, by far the biggest part of the pack.
 
 Licensing: only use tracks the artist or label has cleared for the event.
 

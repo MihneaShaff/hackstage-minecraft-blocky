@@ -1,0 +1,16 @@
+name: NibiruCourier
+version: '${version}'
+main: ro.nibiru.courier.CourierPlugin
+api-version: '26.3'
+description: eMagie deliveries - take parcels from the stand and bring them to people all over the resort.
+authors: [blocky-hackathon]
+dependencies:
+  server:
+    NibiruCore: {load: BEFORE, required: true, join-classpath: true}
+    NibiruEvents: {load: BEFORE, required: false, join-classpath: false}
+    NibiruUI: {load: BEFORE, required: false, join-classpath: false}
+    BetterModel: {load: BEFORE, required: false, join-classpath: true}
+permissions:
+  nibiru.courier.admin:
+    description: Check and move the courier addresses.
+    default: op

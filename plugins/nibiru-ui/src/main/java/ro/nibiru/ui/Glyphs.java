@@ -116,6 +116,10 @@ final class Glyphs {
         return x - half + g.advance;
     }
 
+    boolean onMap(double x, double z) {
+        return x >= minX && x <= maxX && z >= minZ && z <= maxZ;
+    }
+
     /** Where a world position is on a site map of w x h pixels. */
     int[] onMap(double x, double z, int w, int h) {
         return new int[]{clamp((x - minX) / (maxX - minX) * w, 6, w - 7), clamp((z - minZ) / (maxZ - minZ) * h, 11, h - 4)};

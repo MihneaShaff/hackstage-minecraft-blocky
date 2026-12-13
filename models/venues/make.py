@@ -86,6 +86,7 @@ def trolley():
         wheels.cube((-4, 33.7, z-1), (4, 35.7, z+1), "steel")
     for x in (-3, 1):
         wheels.cube((x, 29, -8), (x+2, 36, 8), "shell")
+    model.mask_seams()
     return model
 
 

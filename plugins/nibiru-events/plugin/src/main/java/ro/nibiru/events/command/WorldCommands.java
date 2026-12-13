@@ -59,10 +59,15 @@ final class WorldCommands {
                         .then(Commands.argument("brand", StringArgumentType.word())
                                 .suggests(suggest(this::brandKeys))
                                 .then(Commands.literal("here").executes(this::brandsMove)))));
+        root.then(Commands.literal("play")
+                .then(Commands.argument("activation", StringArgumentType.word())
+                        .suggests(suggest(() -> plugin.activations().all().stream().map(Activation::id).toList()))
+                        .executes(this::activationPlay)));
         root.then(Commands.literal("report").requires(this::isAdmin)
                 .then(Commands.argument("brand", StringArgumentType.word())
                         .suggests(suggest(() -> {
                             List<String> keys = new java.util.ArrayList<>(brandKeys());
+                            plugin.moments().brands().stream().filter(b -> plugin.activations().forBrand(b).isEmpty()).forEach(keys::add);
                             keys.add("all");
                             return keys;
                         }))
@@ -405,6 +410,14 @@ final class WorldCommands {
         return Command.SINGLE_SUCCESS;
     }
 
+    private int activationPlay(CommandContext<CommandSourceStack> ctx) {
+        if (ctx.getSource().getSender() instanceof Player player) {
+            plugin.activations().play(player, StringArgumentType.getString(ctx, "activation"))
+                    .ifPresent(reason -> reply(ctx, "<gray>Nu merge acum: " + Text.escape(reason) + ".</gray>"));
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
     private int activationTest(CommandContext<CommandSourceStack> ctx) {
         if (!(ctx.getSource().getSender() instanceof Player player)) {
             return 0;
@@ -506,7 +519,10 @@ final class WorldCommands {
         String brand = StringArgumentType.getString(ctx, "brand").toLowerCase(java.util.Locale.ROOT);
         List<String> brands;
         if (brand.equals("all")) {
-            brands = plugin.activations().all().stream().map(Activation::brand).distinct().toList();
+            brands = java.util.stream.Stream.concat(plugin.activations().all().stream().map(Activation::brand), plugin.moments().brands().stream())
+                    .distinct().toList();
+        } else if (plugin.moments().brands().contains(brand)) {
+            brands = List.of(brand);
         } else {
             Optional<Activation> a = plugin.activations().forBrand(brand);
             if (a.isEmpty()) {

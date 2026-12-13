@@ -108,7 +108,7 @@ class SignatureTest {
         board.record("demo-bulbuc", ana, "Ana", 60, 0);
         assertEquals(80, board.best("demo-bulbuc", ana));
         assertEquals("Ana 80% • Dan 40%", board.leaders("demo-bulbuc"));
-        assertEquals("—", board.leaders("demo-opa"));
+        assertEquals("-", board.leaders("demo-opa"));
         assertFalse(board.claim(ana));
         for (String brand : List.of("demo-transilvampira", "demo-emagie", "demo-ladita", "demo-opa"))
             board.record(brand, ana, "Ana", 10, 5);

@@ -1,0 +1,7 @@
+name: NibiruSkate
+version: '${version}'
+main: ro.nibiru.skate.SkatePlugin
+api-version: '26.3'
+description: Skateparkul NEBUNIRU - placi, trucuri, cursa de 60 de secunde si skateri care se dau singuri.
+depend: [NibiruCore]
+softdepend: [NibiruUI, NibiruEvents, NibiruShop]
