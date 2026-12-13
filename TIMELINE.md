@@ -6,6 +6,10 @@ Live log for the organizers. Newest entries at the top. Times are Romania time (
 
 ## 2026-12-13
 
+### 05:33 — Booth 039 guide for Hackstage.ai judges
+- Updated the [pitch](README.md) with the route from the eMagie stand to Arena A and the two reward wheels, the latest menu and show changes, and two renders of our resort.
+- Separated the Minecraft demo from past Blocky Studios campaigns and the companion Roblox concept. No server changes.
+
 ### 04:13 — Food, shop, skateboards, deliveries and the zipline tower work on the live server
 - **Food street:** right-click a kiosk, order, take a number, sit at any table and a waiter brings the food. Ten restaurants, inside, on the terrace and on the roof.
 - **NEBUNIRU Shop:** clothes to wear, the IRL Rewards wheel with discount codes, all kept in `/inventar`.

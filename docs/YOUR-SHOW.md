@@ -4,12 +4,24 @@ A player pays with points, waits their turn, walks through the backstage gate an
 
 Everything is in [`programme/yourshow.yml`](../plugins/nibiru-events/plugin/src/main/resources/programme/yourshow.yml). The code is the package `ro.nibiru.events.openstage`.
 
+![The stage manager's page with the three instruments](img/programme/yourshow-page.jpg)
+
 ## For the player
 
 1. Click the stage manager at the backstage gate (50, 80, 178), or write `/scena`. Pick an instrument (guitar, microphone, DJ desk) and one of the nine songs of the programme. Picking the song pays and joins the queue.
 2. When the stage is free the player is called: title, bell, chat, and the screens say `URMEAZA` with their name and the face of their skin. They have 75 seconds to come. The gate at (47, 80, 176) opens to a right click for exactly this player, or `/scena urca` takes them to the wings.
 3. The host announces them, the kit replaces their hotbar, the crowd walks up. Then the song starts.
-4. After the song: score, stars, tip, place of the day. They get their own things back and land in front of the stage.
+4. After the song: score, stars, tip, place of the day (and their record of the day, when this show was weaker). They get their own things back and land in front of the stage. `Topul zilei` clicked during the score opens once they are down, because the walk off the stage would close the page.
+
+| | |
+|---|---|
+| ![Songs of the programme, with level](img/programme/yourshow-songs.jpg) | ![Called: the gate opens for this player](img/programme/yourshow-gate.jpg) |
+| ![Guitar on the mark: dots, meter, countdown](img/programme/yourshow-pass.jpg) | ![Microphone](img/programme/yourshow-mic.jpg) |
+| ![DJ desk, on the step behind the console](img/programme/yourshow-dj.jpg) | ![Best shows of the day](img/programme/yourshow-top.jpg) |
+
+The DJ console of Arena A is taller than a player. The desk's `rise: 1` puts the DJ on a one-block step behind it that only their own client gets (barrier blocks sent to that player, refreshed every tick for the first second and every half second after; nothing is built in the world). While on it they may "fly" for the server; a double jump is refused, and the step is taken away with the kit.
+
+Viewers in front of the stage get a line in the action bar when the song starts: a click in the air cheers (hearts over their head, +1 on the meter).
 
 | Slot | What it does | Cooldown |
 |---|---|---|
@@ -56,7 +68,7 @@ Score = 55 x average meter (80 is full) + 25 x accuracy + 20 x different effects
 | Case | Things | Points |
 |---|---|---|
 | Does not come in 75 s, `/scena iesi` or quits before the song | own things back | refunded |
-| Quits, dies, flies away or leaves during the song | own things back, at the latest at the next join | not refunded |
+| Quits, dies, flies away or leaves during the song | own things back, at the latest at the next join; after a quit on the deck they come back between the people, not on the stage | not refunded |
 | Organiser's show, `/ne scena stop`, `/ne reload`, shutdown, an error | own things back | refunded |
 | Server crash | the inventory is on disk (`data/yourshow-things/`) before the kit is handed out and comes back at the next join | refunded at start from `data/yourshow.yml` |
 
@@ -66,7 +78,7 @@ During the show the player cannot drop, move, pick up, place, break, hurt or be 
 
 - `settings.deck` is `[right from, right to, forward from, forward to]` seen from the anchor `stage_front`, `exit` is an offset from it.
 - `manager` is an area as in `venue-staff.yml`.
-- `instruments`: `hold` is an item (`minecraft:<id>` or `minecraft:paper@nibiru:prop/<model>`), `mark` a place of stage `arena` in `programme.yml`, `art` the picture in the menu, `sound` what a hit plays, `tuned` whether it follows the song's key.
+- `instruments`: `hold` is an item (`minecraft:<id>` or `minecraft:paper@nibiru:prop/<model>`), `mark` a place of stage `arena` in `programme.yml`, `art` the picture in the menu, `sound` what a hit plays, `tuned` whether it follows the song's key, `rise` (0 to 2) blocks the player stands above the mark on a step only they see.
 - `songs`: ids of `programme/tracks.yml`; `key` is the root of a minor pentatonic scale that fits the tune, so every note sounds right.
 - `looks`: lights that run by themselves, by the start of the section's name; `other` for the rest.
 - `tools`: at most six. Each has `variants` (lists of fixture actions, with the rig parts of [PROGRAMME.md](PROGRAMME.md)) or `screens` (slides of [SCREENS.md](SCREENS.md), `{name}` is the player). Cooldowns are at least 1 s.
